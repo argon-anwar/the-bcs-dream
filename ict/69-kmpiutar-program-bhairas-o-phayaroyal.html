@@ -1,0 +1,3459 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>কম্পিউটার প্রোগ্রাম, ভাইরাস ও ফায়ারওয়াল</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f545c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents: deep teal & deep indigo */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --indigo: #2e3a87;
+      --indigo-soft: #eceff9;
+      --tertiary: #785008;
+      --tertiary-soft: #f7eed6;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic & Data series */
+      --positive: #1f6b4e;
+      --positive-soft: #e5f3ed;
+      --warning: #8a5300;
+      --warning-soft: #fdf2db;
+      --focus: #1f4e5f;
+
+      --data-1: #1f4e5f;
+      --data-2: #2e3a87;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Typography */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-code: 'Noto Sans Bengali', ui-monospace, monospace;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 1.6vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 0.25rem;
+      --card-shadow: 0 2px 8px rgba(23, 24, 26, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121519;
+      --surface-container-low: #1a1e24;
+      --surface-container: #22272f;
+      --surface-container-high: #2b323d;
+
+      --on-surface: #f0eee6;
+      --on-surface-variant: #b3b9c2;
+
+      --outline: #d9d6cc;
+      --outline-variant: #323945;
+
+      --primary: #5cb4cf;
+      --on-primary: #0d161b;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #6ec4de;
+      --secondary-soft: #1a323b;
+      --indigo: #92a0f2;
+      --indigo-soft: #22294a;
+      --tertiary: #f0bf4c;
+      --tertiary-soft: #332914;
+      --error: #f27c72;
+      --error-soft: #3d1d1c;
+      --on-error: #1a0b0a;
+
+      --positive: #63c79e;
+      --positive-soft: #163327;
+      --warning: #f2b749;
+      --warning-soft: #362811;
+      --focus: #6ec4de;
+
+      --card-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, figure, blockquote {
+      margin: 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--indigo));
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Layout container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    .num-bn {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header / Dossier Masthead */
+    .masthead {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover {
+      background: var(--surface-container);
+    }
+    .theme-btn:active {
+      transform: translateY(1px);
+    }
+
+    .masthead-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .masthead-standfirst {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      max-width: 72ch;
+      line-height: 1.5;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--indigo);
+      line-height: 1.25;
+    }
+    .figure-card-sub {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Navigation Tabs */
+    .nav-shell {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+    }
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0 var(--space-xs);
+    }
+    .nav-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .view-mode-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .view-mode-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-done-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--positive);
+      display: none;
+    }
+    .tab-btn.is-done .tab-done-dot {
+      display: inline-block;
+    }
+    .tab-btn[aria-selected="true"].is-done .tab-done-dot {
+      background: var(--primary-container);
+    }
+
+    /* Sections */
+    .study-section {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .study-section.is-active {
+      display: flex;
+    }
+    body.show-all-sections .study-section {
+      display: flex;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--section-rule);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 70ch;
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .index-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: var(--font-digits);
+      font-weight: 700;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .mark-done-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mark-done-btn:hover {
+      background: var(--surface-container);
+    }
+    .mark-done-btn.is-done {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Callouts */
+    .callout-exam {
+      background: var(--secondary-soft);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .callout-clarify {
+      background: var(--warning-soft);
+      border-left: 5px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .callout-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .callout-pill {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .callout-exam .callout-pill {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .callout-clarify .callout-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .callout-list {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Subheadings & Cards */
+    .sub-heading {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--indigo);
+      margin-bottom: var(--space-sm);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .info-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-card-title {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--secondary);
+    }
+    .info-card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--badge-radius);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Interactive Layer / Step Explorers */
+    .interactive-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .layer-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .layer-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .layer-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .layer-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .layer-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .layer-detail-panel {
+      background: var(--surface-container);
+      border-left: 4px solid var(--indigo);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Filter Pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .filter-pill.is-active {
+      background: var(--indigo);
+      color: var(--on-primary);
+      border-color: var(--indigo);
+    }
+
+    /* Flowchart Shapes Grid */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flow-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+    }
+    .flow-svg {
+      width: 100%;
+      height: 54px;
+      color: var(--secondary);
+    }
+
+    /* Code snippet */
+    .code-block {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-code);
+      font-size: 0.92rem;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      color: var(--on-surface);
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+    .accordion-panel.is-open {
+      display: block;
+    }
+
+    /* Flip Flashcards */
+    .flashcards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      perspective: 1000px;
+      min-height: 220px;
+    }
+    .flashcard-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-btn.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+    .flashcard-front {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .flashcard-back {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo);
+      border-top: 4px solid var(--indigo);
+      color: var(--on-surface);
+      transform: rotateY(180deg);
+    }
+    .flashcard-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .flashcard-back .flashcard-tag {
+      color: var(--indigo);
+    }
+    .flashcard-q {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+    .flashcard-a {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      line-height: 1.5;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Searchable Tables */
+    .table-module {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .table-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+    .search-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .table-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      padding-bottom: 0.55rem;
+    }
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.facts-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: 0.7rem 0.75rem;
+      border-bottom: var(--section-rule);
+    }
+    table.facts-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.facts-table tr.is-hidden {
+      display: none;
+    }
+    .empty-row-msg {
+      padding: var(--space-md);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+    .empty-row-msg.is-visible {
+      display: block;
+    }
+
+    /* One-line Mul Kotha */
+    .mul-kotha {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-badge {
+      background: var(--indigo);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .mul-kotha-text {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Section Footer Pager */
+    .section-pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+    .pager-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pager-btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .pager-btn:hover {
+      opacity: 0.92;
+    }
+
+    /* Quiz Workspace */
+    .quiz-summary-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--indigo);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-stat {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .quiz-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--secondary);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--secondary), var(--positive));
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .quiz-q-topic {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .quiz-q-text {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+    }
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+    .quiz-feedback.is-right {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .layer-stack {
+        grid-template-columns: 1fr;
+      }
+      .tab-list {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-bottom: var(--space-xs);
+      }
+      .tab-btn {
+        white-space: normal;
+        flex-shrink: 1;
+      }
+      .pager-btn, .view-mode-btn, .mark-done-btn {
+        width: 100%;
+      }
+      .table-scroll {
+        overflow-x: visible;
+      }
+      table thead {
+        display: none;
+      }
+      table, table tbody, table tr, table td {
+        display: block;
+        width: 100%;
+      }
+      table tr {
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs);
+      }
+      table td {
+        border: 0;
+        padding: 0.3rem 0;
+      }
+      table td::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+      .interactive-box, .quiz-card, .quiz-summary-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+
+<style>
+.nav-chip.is-active,.nav-tab.is-active,.jump-chip.is-active,.tab-chip.is-active,.tab-btn.is-active,.chip-btn.is-active,.main-tab-btn.is-active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <div class="page-grid">
+    <!-- 1. Header with topic intro -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস আইসিটি প্রস্তুতি</span>
+          <span class="dossier-meta">অপারেটিং সিস্টেম ও প্রোগ্রামিং • বিসিএস-এ <span class="num-bn">২৬</span> বার এসেছে (সর্বশেষ <span class="num-bn">৫০</span>তম)</span>
+        </div>
+        <button type="button" class="theme-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <span id="themeBtnLabel">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1 class="masthead-title">কম্পিউটার প্রোগ্রাম, ভাইরাস ও ফায়ারওয়াল</h1>
+      <p class="masthead-standfirst">বিসিএস ও ব্যাংক-জব পরীক্ষার্থীদের জন্য প্রোগ্রামিং ভাষা, অনুবাদক প্রোগ্রাম
+<!-- VISUAL-ICT: compiler -->
+<div class="ict-visual" data-visual="compiler">
+<h3 class="ict-visual-title">চিত্র: কম্পাইলার বনাম ইন্টারপ্রেটার প্রবাহ চিত্র</h3>
+<svg viewBox="0 0 760 154" width="100%" role="img" aria-label="কম্পাইলার বনাম ইন্টারপ্রেটার প্রবাহ চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="12" width="350" height="38" rx="8" fill="#174957"/><text x="195" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">কম্পাইলার</text><rect x="20" y="62" width="350" height="34" rx="7" fill="#174957" fill-opacity="0.10" stroke="#174957"/><text x="32" y="84" font-size="13.5" fill="#17181a">পুরো প্রোগ্রাম একবারে অনুবাদ করে</text><rect x="20" y="106" width="350" height="34" rx="7" fill="#174957" fill-opacity="0.10" stroke="#174957"/><text x="32" y="128" font-size="13.5" fill="#17181a">মেশিন কোড বানায়</text><rect x="390" y="12" width="350" height="38" rx="8" fill="#2b6e52"/><text x="565" y="37" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">ইন্টারপ্রেটার</text><rect x="390" y="62" width="350" height="34" rx="7" fill="#2b6e52" fill-opacity="0.10" stroke="#2b6e52"/><text x="402" y="84" font-size="13.5" fill="#17181a">এক লাইন করে অনুবাদ ও চালানো হয়</text><rect x="390" y="106" width="350" height="34" rx="7" fill="#2b6e52" fill-opacity="0.10" stroke="#2b6e52"/><text x="402" y="128" font-size="13.5" fill="#17181a">মেশিন কোড বানায় না</text></svg>
+</div>
+, অ্যালগরিদম ও ফ্লোচার্ট, সফটওয়্যার শ্রেণিবিভাগ, ভাইরাস-ম্যালওয়্যার এবং সাইবার নিরাপত্তার পূর্ণাঙ্গ ইন্টারেক্টিভ নোটবুক।</p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <div class="figure-card-label">অধ্যায় ও পরিসর</div>
+          <div class="figure-card-value num-bn">৭টি মূল অধ্যায়</div>
+          <div class="figure-card-sub">সারসংক্ষেপ থেকে ফায়ারওয়াল পর্যন্ত পূর্ণাঙ্গ প্রস্তুতি</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">অধ্যায় পড়া সম্পন্ন</div>
+          <div class="figure-card-value num-bn" id="kpiReadCount">০ / ৭</div>
+          <div class="figure-card-sub">প্রতিটি অধ্যায়ে "পড়া সম্পন্ন" বাটনে ক্লিক করে সংরক্ষণ করুন</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">মডেল কুইজ স্কোর</div>
+          <div class="figure-card-value num-bn" id="kpiQuizScore">০ / ২০</div>
+          <div class="figure-card-sub">৭টি অধ্যায় থেকে সমভাবে বণ্টিত ২০টি প্রশ্ন</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-card-label">ফ্ল্যাশকার্ড অনুশীলন</div>
+          <div class="figure-card-value num-bn" id="kpiFlipCount">০ / ২১</div>
+          <div class="figure-card-sub">প্রতিটি অধ্যায়ে গুরুত্বপূর্ণ সংজ্ঞা ও সূত্রের কার্ড</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Tab Navigation -->
+    <nav class="nav-shell" aria-label="অধ্যায় নেভিগেশন">
+      <div class="nav-top-row">
+        <span class="nav-label">অধ্যায় নির্বাচন করুন</span>
+        <button type="button" class="view-mode-btn" id="viewAllBtn" onclick="toggleShowAll()">সব অধ্যায় একসাথে দেখুন</button>
+      </div>
+      <div class="tab-list" role="tablist" aria-label="অধ্যায় ট্যাবসমূহ">
+        <button type="button" role="tab" class="tab-btn" id="tab-overview" aria-selected="true" onclick="switchTab('overview')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>১. সারসংক্ষেপ</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-programming" aria-selected="false" onclick="switchTab('programming')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>২. প্রোগ্রাম ও ভাষা</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-translator" aria-selected="false" onclick="switchTab('translator')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>৩. অনুবাদক</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-algorithm" aria-selected="false" onclick="switchTab('algorithm')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>৪. অ্যালগরিদম ও ফ্লোচার্ট</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-software" aria-selected="false" onclick="switchTab('software')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>৫. সফটওয়্যার</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-malware" aria-selected="false" onclick="switchTab('malware')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>৬. ভাইরাস ও ম্যালওয়্যার</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-security" aria-selected="false" onclick="switchTab('security')">
+          <span class="tab-done-dot" aria-hidden="true"></span>
+          <span>৭. সাইবার নিরাপত্তা</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-quiz" aria-selected="false" onclick="switchTab('quiz')">
+          <span>৮. মডেল কুইজ (২০)</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+      <section class="study-section is-active" id="sec-overview" aria-labelledby="heading-overview">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০১</span> <span>প্রস্তুতির রূপরেখা</span></div>
+            <h2 class="section-heading" id="heading-overview">সারসংক্ষেপ: যন্ত্র কীভাবে চলে, বোঝে ও সুরক্ষিত থাকে</h2>
+            <p class="section-lead">কম্পিউটারের যন্ত্রাংশ নিজে কিছু করতে পারে না; সে শুধু ০ ও ১-এর বাইনারি নির্দেশ মানে। সফটওয়্যার সেই নির্দেশ দেয়, প্রোগ্রামিং ভাষা তা লেখার মাধ্যম, অনুবাদক তা মেশিন কোডে বদলায়, আর অ্যান্টিভাইরাস ও ফায়ারওয়াল সিস্টেমকে ক্ষতির হাত থেকে রক্ষা করে।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-overview" onclick="toggleSectionDone('overview')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>আগের রাতে এক নজরে মনে রাখার মূল সূত্র</span></div>
+          <ul class="callout-list">
+            <li><strong>সফটওয়্যারের ৩ উপাদান:</strong> প্রোগ্রাম + ডেটা + ডকুমেন্টেশন (ব্যবহার-নির্দেশিকা)।</li>
+            <li><strong>প্রোগ্রাম থেকে যন্ত্রের কাজ:</strong> মানুষের সমস্যা → প্রোগ্রামিং ভাষা → অনুবাদক → যন্ত্রের কাজ।</li>
+            <li><strong>প্রথম সফল উচ্চস্তরের ভাষা:</strong> FORTRAN (১৯৫৭, জন বাকাস, IBM)।</li>
+            <li><strong>বহু ভাষার "মা" (জনক):</strong> C ভাষা (১৯৭২, ডেনিস রিচি, বেল ল্যাবস; UNIX C-তে নতুন করে লেখা)।</li>
+            <li><strong>ফার্মওয়্যার:</strong> ROM বা ফ্ল্যাশ মেমোরিতে স্থায়ী প্রোগ্রাম (যেমন BIOS / UEFI)।</li>
+            <li><strong>সবচেয়ে বেশি প্রশ্ন আসে:</strong> কম্পাইলার বনাম ইন্টারপ্রেটার, ফ্লোচার্টের ডায়মন্ড প্রতীক, ভাইরাস-ওয়ার্ম-ট্রোজান-স্পাইওয়্যার-র‍্যানসমওয়্যার পার্থক্য ও ফায়ারওয়াল।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">সফটওয়্যার ও হার্ডওয়্যারের ৫ স্তর (ক্লিক করে বিস্তারিত দেখুন)</h3>
+          <p>কম্পিউটার নিচ থেকে ওপরে চালু হয়; প্রতিটি স্তর কেবল তার পাশের স্তরের সঙ্গে যোগাযোগ করে।</p>
+          <div class="layer-stack">
+            <div class="layer-buttons" role="group" aria-label="কম্পিউটার স্তরসমূহ">
+              <button type="button" class="layer-btn is-active" data-layer="human" onclick="selectLayer('human')">
+                <span>৫. ব্যবহারকারী (হিউম্যানওয়্যার / লাইভওয়্যার)</span>
+                <span class="num-bn">উপরের স্তর</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="app" onclick="selectLayer('app')">
+                <span>৪. অ্যাপ্লিকেশন সফটওয়্যার (আমার কাজ)</span>
+                <span class="num-bn">স্তর ৪</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="os" onclick="selectLayer('os')">
+                <span>৩. অপারেটিং সিস্টেম + ড্রাইভার + ইউটিলিটি</span>
+                <span class="num-bn">স্তর ৩</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="firmware" onclick="selectLayer('firmware')">
+                <span>২. ফার্মওয়্যার (BIOS / UEFI)</span>
+                <span class="num-bn">স্তর ২</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="hardware" onclick="selectLayer('hardware')">
+                <span>১. হার্ডওয়্যার (যন্ত্র — CPU, RAM, ডিস্ক)</span>
+                <span class="num-bn">নিচের স্তর</span>
+              </button>
+            </div>
+            <div class="layer-detail-panel" id="layerDetailPanel">
+              <strong id="layerTitle">৫. ব্যবহারকারী (হিউম্যানওয়্যার / লাইভওয়্যার)</strong>
+              <p id="layerDesc">কম্পিউটার চালানো ও তৈরি করা মানুষ—যেমন ছাত্র, অফিসকর্মী, প্রোগ্রামার, অপারেটর ও সিস্টেম অ্যানালিস্ট। ব্যবহারকারী অ্যাপকে কাজ দেয় (লেখা, হিসাব, ব্রাউজ করা)।</p>
+              <p id="layerExample"><strong>উদাহরণ:</strong> প্রোগ্রামার, সিস্টেম অ্যানালিস্ট, সাধারণ ব্যবহারকারী।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>প্রযুক্তিগত পার্থক্য: হার্ডওয়্যার, সফটওয়্যার, ফার্মওয়্যার ও হিউম্যানওয়্যার</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <div class="table-scroll">
+                <table class="facts-table">
+                  <thead>
+                    <tr>
+                      <th>নাম</th>
+                      <th>প্রকৃতি</th>
+                      <th>উদাহরণ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="নাম"><strong>হার্ডওয়্যার</strong></td>
+                      <td data-label="প্রকৃতি">চোখে দেখা যায় ও হাত দিয়ে স্পর্শ করা যায় এমন ভৌত যন্ত্র</td>
+                      <td data-label="উদাহরণ">CPU, মনিটর, মাউস, কীবোর্ড, হার্ডডিস্ক, প্রিন্টার</td>
+                    </tr>
+                    <tr>
+                      <td data-label="নাম"><strong>সফটওয়্যার</strong></td>
+                      <td data-label="প্রকৃতি">দেখা বা ছোঁয়া যায় না; ডেটা ও নির্দেশের সমষ্টি</td>
+                      <td data-label="উদাহরণ">Windows, MS Word, PowerPoint, ডিভাইস ড্রাইভার</td>
+                    </tr>
+                    <tr>
+                      <td data-label="নাম"><strong>ফার্মওয়্যার</strong></td>
+                      <td data-label="প্রকৃতি">ROM বা ফ্ল্যাশে কারখানায় স্থায়ীভাবে লেখা কোড; হার্ডওয়্যার ও সফটওয়্যারের মাঝামাঝি</td>
+                      <td data-label="উদাহরণ">BIOS, UEFI, রাউটার ও ওয়াশিং মেশিনের কোড</td>
+                    </tr>
+                    <tr>
+                      <td data-label="নাম"><strong>হিউম্যানওয়্যার (লাইভওয়্যার)</strong></td>
+                      <td data-label="প্রকৃতি">কম্পিউটার চালানো ও প্রোগ্রাম তৈরির সঙ্গে যুক্ত মানুষ</td>
+                      <td data-label="উদাহরণ">প্রোগ্রামার, অপারেটর, সিস্টেম অ্যানালিস্ট</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন (কার্ডে ক্লিক করে উল্টান)</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="ov-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • সারসংক্ষেপ</span>
+                  <span class="flashcard-q">কম্পিউটার সফটওয়্যার কী এবং কেন এটি স্পর্শ করা যায় না?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">সফটওয়্যার হলো ডেটা ও কম্পিউটার নির্দেশের সমষ্টি যা হার্ডওয়্যারকে কর্মক্ষম করে। এটি বিভিন্ন কোড ও প্রোগ্রামিং ভাষায় তৈরি তাই চোখে দেখা বা স্পর্শ করা যায় না।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="ov-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • সারসংক্ষেপ</span>
+                  <span class="flashcard-q">কম্পিউটার তৈরির সময় মেমোরিতে স্থায়ীভাবে রাখা প্রোগ্রামকে কী বলে?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">ফার্মওয়্যার (Firmware)। এটি ROM বা ফ্ল্যাশ মেমোরিতে স্থায়ীভাবে থাকে; বিদ্যুৎ বন্ধ হলেও মুছে যায় না (যেমন: BIOS/UEFI)।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="ov-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • সারসংক্ষেপ</span>
+                  <span class="flashcard-q">বুট (Booting) প্রক্রিয়ায় সবার আগে কোন প্রোগ্রাম জাগে?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">BIOS বা UEFI (ফার্মওয়্যার)। বিদ্যুৎ এলেই এটি যন্ত্রাংশ পরীক্ষা (POST) করে এবং স্টার্টআপ ডিস্ক থেকে অপারেটিং সিস্টেমকে RAM-এ তোলে।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-overview">সারসংক্ষেপের মূল তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-overview" oninput="filterTable('overview', this.value)" placeholder="যেমন: BIOS, C ভাষা, ফার্মওয়্যার…">
+            </div>
+            <span class="table-count num-bn" id="count-overview">মোট ৬টি তথ্যের মধ্যে ৬টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-overview">
+              <thead>
+                <tr>
+                  <th>বিষয়</th>
+                  <th>মূল তথ্য / সংজ্ঞা</th>
+                  <th>পরীক্ষার সূত্র</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বিষয়">সফটওয়্যারের ৩ উপাদান</td>
+                  <td data-label="মূল তথ্য / সংজ্ঞা">প্রোগ্রাম + ডেটা + ডকুমেন্টেশন</td>
+                  <td data-label="পরীক্ষার সূত্র">মৌলিক ধারণা</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">সিস্টেম বনাম অ্যাপ্লিকেশন</td>
+                  <td data-label="মূল তথ্য / সংজ্ঞা">সিস্টেম যন্ত্র চালায়; অ্যাপ্লিকেশন ব্যবহারকারীর নির্দিষ্ট কাজ করে</td>
+                  <td data-label="পরীক্ষার সূত্র">৪৪তম বিসিএস ও ক্লাস-০৬</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">প্রথম সফল উচ্চস্তরের ভাষা</td>
+                  <td data-label="মূল তথ্য / সংজ্ঞা">FORTRAN (১৯৫৭), জন বাকাস (IBM)</td>
+                  <td data-label="পরীক্ষার সূত্র">উচ্চস্তরের ভাষার সূচনা</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">ফার্মওয়্যার</td>
+                  <td data-label="মূল তথ্য / সংজ্ঞা">ROM বা ফ্ল্যাশে স্থায়ী কোড (BIOS, UEFI); বিদ্যুৎ গেলেও থাকে</td>
+                  <td data-label="পরীক্ষার সূত্র">এম্বেডেড সিস্টেমে ROM-এ থাকে</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">১ বাইট / ১ নিবল</td>
+                  <td data-label="মূল তথ্য / সংজ্ঞা">১ বাইট = ৮ বিট; ১ নিবল = ৪ বিট; ১ KB = ১০২৪ বাইট</td>
+                  <td data-label="পরীক্ষার সূত্র">মেমোরি একক</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">GIGO ও API</td>
+                  <td data-label="মূল তথ্য / সংজ্ঞা">GIGO = Garbage In, Garbage Out; API = Application Programming Interface</td>
+                  <td data-label="পরীক্ষার সূত্র">সংক্ষেপ রূপ</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-overview">কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">হার্ডওয়্যার হলো দেহ আর সফটওয়্যার তার প্রাণ—প্রোগ্রামিং ভাষায় লেখা নির্দেশ অনুবাদকের মাধ্যমে যন্ত্রে কাজ করে এবং নিরাপত্তা টুল দিয়ে সুরক্ষিত থাকে।</span>
+        </div>
+
+        <div class="section-pager">
+          <span></span>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('programming')">পরবর্তী: ২. প্রোগ্রাম ও ভাষা →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2: PROGRAMMING LANGUAGES ==================== -->
+      <section class="study-section" id="sec-programming" aria-labelledby="heading-programming">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০২</span> <span>প্রোগ্রামিং ভাষা ও ডিজাইন মডেল</span></div>
+            <h2 class="section-heading" id="heading-programming">কম্পিউটার প্রোগ্রাম ও প্রোগ্রামিং ভাষা (1GL–5GL)</h2>
+            <p class="section-lead">যন্ত্রকে নির্দিষ্ট কাজ করানোর জন্য ধারাবাহিক নির্দেশনার সমষ্টিই প্রোগ্রাম। বিশ্বের প্রথম কম্পিউটার প্রোগ্রামার অ্যাডা লাভলেস (১৮৪৩); তাঁর নামেই Ada ভাষার নামকরণ। প্রজন্ম বাড়ার সাথে সাথে ভাষা মানুষের ভাষার কাছাকাছি এসেছে।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-programming" onclick="toggleSectionDone('programming')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>বিসিএস ও ব্যাংক পরীক্ষায় প্রোগ্রামিং ভাষার হাই-ইল্ড পয়েন্ট</span></div>
+          <ul class="callout-list">
+            <li><strong>৫ প্রজন্ম মনে রাখার সূত্র:</strong> "মা অ্যা হা কু প্র" — মেশিন (1GL), অ্যাসেম্বলি (2GL), হাই-লেভেল (3GL), কুয়েরি/SQL (4GL), প্রলগ/AI (5GL)।</li>
+            <li><strong>বাইনারি ভাষা (1GL):</strong> ৪১তম বিসিএস — যে ভাষায় সবকিছু ০ ও ১ দিয়ে লেখা হয় তা মেশিন ভাষা; এর কোনো অনুবাদক লাগে না।</li>
+            <li><strong>অ্যাসেম্বলি ভাষা (2GL):</strong> নেমনিক বা সাংকেতিক কোড (MOV, ADD, SUB, MUL, DIV, JMP — সর্বোচ্চ ৫ অক্ষরের); অনুবাদক অ্যাসেম্বলার।</li>
+            <li><strong>কৃত্রিম বুদ্ধিমত্তায় (AI):</strong> Python এবং LISP উভয়ই ব্যবহৃত হয় (LISP আদি ভাষা, Python আধুনিক AI/ML-এ সর্বাধিক); আর 5GL-এ Prolog।</li>
+            <li><strong>OOP-এর ৪ স্তম্ভ (A PIE):</strong> Abstraction, Polymorphism (Function Overloading [১০তম বিসিএস]), Inheritance, Encapsulation।</li>
+            <li><strong>সিনট্যাক্স [৯ম বিসিএস]:</strong> প্রোগ্রামিং ভাষার ব্যাকরণগত নিয়মকানুন ও বিশেষ চিহ্ন (যেমন C ভাষায় <code>{}</code> কোড ব্লক ও <code>;</code> স্টেটমেন্ট শেষে)।</li>
+            <li><strong>প্রোগ্রামিং ভাষা নয়:</strong> HTML, CSS, XML, JSON (মার্কআপ/ডেটা বিন্যাস); Excel, Oracle, Notepad++, Photoshop (অ্যাপ/ডিবিএমএস)।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">প্রোগ্রামিং ভাষার প্রজন্ম ও শ্রেণি এক্সপ্লোরার</h3>
+          <div class="filter-row" role="group" aria-label="প্রজন্ম অনুযায়ী ফিল্টার">
+            <button type="button" class="filter-pill is-active" onclick="filterGenerations('all', this)">সব স্তর (1GL–5GL)</button>
+            <button type="button" class="filter-pill" onclick="filterGenerations('low', this)">নিম্নস্তর (1GL–2GL)</button>
+            <button type="button" class="filter-pill" onclick="filterGenerations('high', this)">উচ্চস্তর (3GL)</button>
+            <button type="button" class="filter-pill" onclick="filterGenerations('vhigh', this)">৪র্থ ও ৫ম প্রজন্ম</button>
+          </div>
+          <div class="card-grid" id="genGrid">
+            <div class="info-card" data-gen="low">
+              <span class="info-card-tag">1GL • ১৯৪৫–১৯৫০</span>
+              <div class="info-card-title">মেশিন ভাষা (যান্ত্রিক ভাষা)</div>
+              <p>শুধু ০ ও ১ বাইনারি। CPU সরাসরি বোঝে, অনুবাদক লাগে না, দ্রুত চলে। তবে লেখা, পড়া ও ডিবাগিং অতি কঠিন এবং যন্ত্র-নির্ভর।</p>
+            </div>
+            <div class="info-card" data-gen="low">
+              <span class="info-card-tag">2GL • ১৯৫০–১৯৬০</span>
+              <div class="info-card-title">অ্যাসেম্বলি ভাষা (সাংকেতিক ভাষা)</div>
+              <p>নেমনিক কোড (MOV, ADD, SUB, JMP)। মেশিন থেকে পড়া সহজ, তবু যন্ত্র-নির্ভর। অনুবাদক: অ্যাসেম্বলার। ড্রাইভার ও এমবেডেডে ব্যবহৃত।</p>
+            </div>
+            <div class="info-card" data-gen="high">
+              <span class="info-card-tag">3GL • ১৯৫৭/১৯৬০ থেকে</span>
+              <div class="info-card-title">উচ্চস্তরের ভাষা (High-Level)</div>
+              <p>মানুষের ইংরেজি-গণিতের মতো; যন্ত্র-নিরপেক্ষ (Portable)। উদাহরণ: FORTRAN, COBOL, BASIC, Pascal, C, C++, Java, Python। অনুবাদক: কম্পাইলার বা ইন্টারপ্রেটার।</p>
+            </div>
+            <div class="info-card" data-gen="vhigh">
+              <span class="info-card-tag">4GL • ১৯৭০–১৯৮০ থেকে</span>
+              <div class="info-card-title">অতি উচ্চস্তরের / সমস্যামুখী ভাষা</div>
+              <p>Domain-specific; "কীভাবে" নয়, "কী চাই" তা বলা হয়। ডেটাবেজ ও রিপোর্টিংয়ে ব্যবহৃত। উদাহরণ: SQL, MATLAB, NOMAD, FOCUS।</p>
+            </div>
+            <div class="info-card" data-gen="vhigh">
+              <span class="info-card-tag">5GL • ১৯৮০–বর্তমান</span>
+              <div class="info-card-title">স্বাভাবিক / কৃত্রিম বুদ্ধিমত্তা ভাষা</div>
+              <p>নিয়ম, শর্ত ও যুক্তির ওপর ভিত্তি করে সিস্টেম নিজে উত্তর খোঁজে। উদাহরণ: Prolog, OPS5, Mercury। ইন্টেলিজেন্ট কম্পাইলার বা ইনফারেন্স ইঞ্জিন লাগে।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>প্রোগ্রামিং মডেল, OOP-এর ৪ স্তম্ভ ও ভুলের ৩ ধরন (Syntax, Logical, Runtime)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <div class="card-grid">
+                <div class="info-card">
+                  <div class="info-card-title">OOP-এর ৪ স্তম্ভ (A PIE)</div>
+                  <p><strong>১. Abstraction:</strong> অপ্রয়োজনীয় জটিলতা লুকিয়ে মূল বৈশিষ্ট্য দেখানো।<br>
+                  <strong>২. Polymorphism:</strong> একই নামে ভিন্ন কাজ (Function Overloading)।<br>
+                  <strong>৩. Inheritance:</strong> এক ক্লাসের গুণ অন্য ক্লাস উত্তরাধিকারে পায়।<br>
+                  <strong>৪. Encapsulation:</strong> ডেটা ও ফাংশনকে একটি ক্লাসে আবদ্ধ রাখা।<br>
+                  <em>প্রথম OOP ভাষা: Simula (১৯৬৭); খাঁটি OOP: Smalltalk।</em></p>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">প্রোগ্রামিং মডেলের প্রকারভেদ</div>
+                  <p><strong>১. স্ট্রাকচার্ড (Top-Down):</strong> সমস্যাকে ছোট ধাপে ভাগ করা; একটি Main Module থাকে (C, Pascal, FORTRAN, BASIC)।<br>
+                  <strong>২. ভিজ্যুয়াল:</strong> GUI-নির্ভর বোতাম ও উইন্ডো (Visual Basic, Visual C++, Visual FoxPro)।<br>
+                  <strong>৩. ইভেন্ট ড্রাইভেন:</strong> মাউস ক্লিক বা কী-প্রেস ঘটলে সক্রিয় হয়।</p>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">প্রোগ্রামের ভুল (Bug) ও প্রকারভেদ</div>
+                  <p><strong>Syntax Error:</strong> ভাষার ব্যাকরণ ভাঙা (সেমিকোলন/ব্র্যাকেট ভুল) — কম্পাইলার ধরে।<br>
+                  <strong>Logical Error:</strong> প্রোগ্রাম চলে, কিন্তু ফল ভুল — কম্পাইলার ধরতে পারে না।<br>
+                  <strong>Runtime Error:</strong> চলার সময় ত্রুটি (শূন্য দিয়ে ভাগ, অনুপস্থিত ফাইল)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>"প্রোগ্রামিং ভাষা নয়" ও HTML ট্যাগের স্টক প্রশ্নসমূহ</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel">
+              <p><strong>HTML (HyperText Markup Language, টিম বার্নার্স-লি):</strong> মার্কআপ ভাষা, প্রোগ্রামিং ভাষা নয় (কারণ এতে সিদ্ধান্ত বা গণনার লজিক নেই)। গুরুত্বপূর্ণ ট্যাগ: <code>&lt;h1&gt;...&lt;h6&gt;</code> (শিরোনাম), <code>&lt;p&gt;</code> (অনুচ্ছেদ), <code>&lt;br&gt;</code> (লাইন ব্রেক, বন্ধ ট্যাগ নেই), <code>&lt;img src="..."&gt;</code> (ছবি), <code>&lt;a href="..."&gt;</code> (লিংক), <code>&lt;ul&gt;/&lt;ol&gt;/&lt;li&gt;</code> (তালিকা), <code>&lt;table&gt;/&lt;tr&gt;/&lt;td&gt;</code> (ছক)।</p>
+              <p><strong>ডাটাবেজ ভাষা (৩৫তম বিসিএস):</strong> DDL (CREATE, ALTER, DROP), DML (INSERT, UPDATE, DELETE) ও Query Language (SELECT — SQL) তিনটিই ডাটাবেজ ভাষা।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clarification Notes -->
+        <div class="callout-clarify">
+          <div class="callout-title"><span class="callout-pill">সতর্কতা ও সংশোধন</span> <span>উৎসে থাকা বিভ্রান্তিকর বা পরস্পরবিরোধী তথ্য</span></div>
+          <ul class="callout-list">
+            <li><strong>Python কোন প্রজন্মের ভাষা?</strong> একটি লেকচারের তালিকায় Python-কে 3GL ও 4GL দুই জায়গাতেই রাখা হয়েছে। প্রচলিত কম্পিউটার বিজ্ঞান শ্রেণিবিন্যাস অনুযায়ী <strong>Python একটি 3GL</strong> (সাধারণ উদ্দেশ্যের উচ্চস্তরের ভাষা); SQL ও MATLAB হলো 4GL।</li>
+            <li><strong>WordStar ও dBase মধ্যমস্তরের ভাষা নয়:</strong> একটি পিডিএফে মধ্যমস্তরের ভাষায় এ দুটির নাম আছে, যা ভুল। WordStar একটি ওয়ার্ড প্রসেসর সফটওয়্যার এবং dBase একটি ডেটাবেজ ম্যানেজমেন্ট সিস্টেম।</li>
+            <li><strong>C, C++ ও Oracle-এর সাল:</strong> C ভাষার বিকাশ ১৯৭২ সালে (১৯৭০ সালে PDP-11-এ প্রয়োগের তথ্য সঠিক নয়)। C++ নামকরণ ১৯৮৩ সালে, প্রথম বাণিজ্যিক প্রকাশ ১৯৮৫ সালে (পরীক্ষায় ১৯৮৩ প্রচলিত উত্তর)। Oracle কোম্পানি প্রতিষ্ঠা ১৯৭৭ সালে, প্রথম বাণিজ্যিক Oracle V2 আসে ১৯৭৯ সালে।</li>
+            <li><strong>Y2K Bug সমাধানের ভুল ধারণা:</strong> নোটে বলা হয়েছে <code>dd/mm/yyyy</code> ফরম্যাট দিয়ে Y2K সমস্যার সমাধান হয়েছিল—এটি সঠিক নয়। <code>dd/mm/yyyy</code> কেবল দেখানোর ফরম্যাট; প্রকৃত সমাধান ছিল বছরের ক্ষেত্র ২ অঙ্ক থেকে ৪ অঙ্কে বাড়ানো অথবা windowing/pivot-year পদ্ধতি ব্যবহার।</li>
+            <li><strong>সিনট্যাক্স উদাহরণ:</strong> C ভাষায় <code>{}</code> (কার্লি ব্রেস) দিয়ে কোড ব্লক চিহ্নিত করা হয়, "অ্যালগরিদমের জন্য" নয়।</li>
+          </ul>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="pr-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • প্রোগ্রামিং</span>
+                  <span class="flashcard-q">Function Overloading কী এবং এটি OOP-এর কোন স্তম্ভের অংশ? [১০তম বিসিএস]</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">একই নামে একাধিক ফাংশন তৈরি করা, তবে তাদের প্যারামিটারের সংখ্যা বা ডেটা টাইপ ভিন্ন হওয়া। এটি OOP-এর Polymorphism (পলিমরফিজম) ধারণার অংশ।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="pr-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • প্রোগ্রামিং</span>
+                  <span class="flashcard-q">ক্লাস (Class) ও অবজেক্ট (Object)-এর মধ্যে মৌলিক পার্থক্য কী?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Class হলো একটি নকশা বা ছাঁচ (যেমন: গাড়ি), আর Object হলো সেই ছাঁচে তৈরি বাস্তব বস্তু বা উদাহরণ (যেমন: আমার টয়োটা গাড়ি)।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="pr-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • প্রোগ্রামিং</span>
+                  <span class="flashcard-q">কোন প্রজন্মের কম্পিউটারে প্রথম উচ্চস্তরের ভাষার উদ্ভব হয়, এবং সেই ভাষা কোন প্রজন্মের?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">দ্বিতীয় প্রজন্মের কম্পিউটারে (ট্রানজিস্টরের যুগ: FORTRAN ১৯৫৭, COBOL ১৯৫৯) উদ্ভব হয়; কিন্তু FORTRAN ও COBOL হলো তৃতীয় প্রজন্মের (3GL) ভাষা।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-programming">ভাষার স্রষ্টা, সাল ও তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-programming" oninput="filterTable('programming', this.value)" placeholder="যেমন: FORTRAN, C++, ডেনিস রিচি, ১৯৯৫…">
+            </div>
+            <span class="table-count num-bn" id="count-programming">মোট ১২টি তথ্যের মধ্যে ১২টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-programming">
+              <thead>
+                <tr>
+                  <th>ভাষা</th>
+                  <th>সাল</th>
+                  <th>স্রষ্টা / দল</th>
+                  <th>বৈশিষ্ট্য ও পরীক্ষায় করণীয়</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="ভাষা">FORTRAN</td><td data-label="সাল" class="num-bn">১৯৫৭</td><td data-label="স্রষ্টা / দল">জন বাকাস (IBM)</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">FORmula TRANslation; প্রথম সফল ও প্রাচীনতম উচ্চস্তরের ভাষা</td></tr>
+                <tr><td data-label="ভাষা">LISP</td><td data-label="সাল" class="num-bn">১৯৫৮</td><td data-label="স্রষ্টা / দল">জন ম্যাকার্থি</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">LIST Processing; কৃত্রিম বুদ্ধিমত্তার আদি ভাষা</td></tr>
+                <tr><td data-label="ভাষা">COBOL</td><td data-label="সাল" class="num-bn">১৯৫৯</td><td data-label="স্রষ্টা / দল">CODASYL কমিটি (গ্রেস হপারের প্রভাব)</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">Common Business Oriented Language; ব্যবসা ও ব্যাংক হিসাব</td></tr>
+                <tr><td data-label="ভাষা">BASIC</td><td data-label="সাল" class="num-bn">১৯৬৪</td><td data-label="স্রষ্টা / দল">জন কেমেনি ও টমাস কার্ৎস</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">নতুন শিক্ষার্থীদের জন্য সহজ ভাষা</td></tr>
+                <tr><td data-label="ভাষা">Simula</td><td data-label="সাল" class="num-bn">১৯৬৭</td><td data-label="স্রষ্টা / দল">ওলে-ইয়োহান ডাল ও ক্রিস্টেন নিগার্ড</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">প্রথম অবজেক্ট-ওরিয়েন্টেড (OOP) ভাষা</td></tr>
+                <tr><td data-label="ভাষা">Pascal</td><td data-label="সাল" class="num-bn">১৯৭০</td><td data-label="স্রষ্টা / দল">নিকলাউস ভির্থ</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">স্ট্রাকচার্ড প্রোগ্রামিং ভাষা</td></tr>
+                <tr><td data-label="ভাষা">C</td><td data-label="সাল" class="num-bn">১৯৭২</td><td data-label="স্রষ্টা / দল">ডেনিস রিচি (বেল ল্যাবস)</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">UNIX-এর জন্য তৈরি; বহু আধুনিক ভাষার "মা"; মধ্যম ও উচ্চস্তর</td></tr>
+                <tr><td data-label="ভাষা">Prolog</td><td data-label="সাল" class="num-bn">১৯৭২</td><td data-label="স্রষ্টা / দল">আলাঁ কোলমেরাউয়ার</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">৫GL লজিক প্রোগ্রামিং; কৃত্রিম বুদ্ধিমত্তায় ব্যবহৃত</td></tr>
+                <tr><td data-label="ভাষা">SQL</td><td data-label="সাল" class="num-bn">১৯৭৪</td><td data-label="স্রষ্টা / দল">ডোনাল্ড চেম্বারলিন ও রেমন্ড বয়েস</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">৪GL ডেটাবেজ কুয়েরি ভাষা (SEQUEL থেকে)</td></tr>
+                <tr><td data-label="ভাষা">C++</td><td data-label="সাল" class="num-bn">১৯৮৩ (প্রকাশ ১৯৮৫)</td><td data-label="স্রষ্টা / দল">বিয়ার্ন স্ট্রাউস্ট্রাপ</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">C-র গতি + Simula-র class; OOP ভাষা</td></tr>
+                <tr><td data-label="ভাষা">Python</td><td data-label="সাল" class="num-bn">১৯৯১ (শুরু ১৯৮৯)</td><td data-label="স্রষ্টা / দল">গুইডো ভ্যান রসাম</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">Monty Python থেকে নাম; ৩GL; AI/ML ও ডেটায় সর্বাধিক</td></tr>
+                <tr><td data-label="ভাষা">Java / Kotlin</td><td data-label="সাল" class="num-bn">১৯৯৫ / ২০১১</td><td data-label="স্রষ্টা / দল">জেমস গসলিং / JetBrains</td><td data-label="বৈশিষ্ট্য ও পরীক্ষায় করণীয়">Java (JVM); Kotlin Android-এর প্রথম পছন্দের (first-class) ভাষা</td></tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-programming">কোনো তথ্য পাওয়া যায়নি।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">০-১ এর মেশিন ভাষা থেকে নেমনিক অ্যাসেম্বলি হয়ে ইংরেজির মতো ৩GL, ডেটাবেজের ৪GL ও যুক্তিভিত্তিক ৫GL—প্রতিটি প্রজন্মই মানুষকে যন্ত্রের চেয়ে যুক্তির কাছে এনেছে।</span>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('overview')">← পূর্ববর্তী: ১. সারসংক্ষেপ</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('translator')">পরবর্তী: ৩. অনুবাদক →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3: TRANSLATORS ==================== -->
+      <section class="study-section" id="sec-translator" aria-labelledby="heading-translator">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০৩</span> <span>ল্যাঙ্গুয়েজ প্রসেসর</span></div>
+            <h2 class="section-heading" id="heading-translator">অনুবাদক প্রোগ্রাম: কম্পাইলার, ইন্টারপ্রেটার ও অ্যাসেম্বলার</h2>
+            <p class="section-lead">উচ্চস্তরের বা অ্যাসেম্বলি ভাষায় লেখা সোর্স প্রোগ্রাম (Source Code) কম্পিউটার সরাসরি বোঝে না। যে সিস্টেম সফটওয়্যার সোর্স প্রোগ্রামকে মেশিনের বোধগম্য অবজেক্ট বা মেশিন কোডে রূপান্তর করে, তাকেই অনুবাদক প্রোগ্রাম বা ল্যাঙ্গুয়েজ প্রসেসর বলে।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-translator" onclick="toggleSectionDone('translator')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>কম্পাইলার ও ইন্টারপ্রেটার থেকে বারবার আসা প্রশ্ন</span></div>
+          <ul class="callout-list">
+            <li><strong>৪৬তম বিসিএস:</strong> নিচের কোন বিবৃতিটি কম্পাইলার সম্পর্কে সঠিক? উত্তর: <strong>এটি একবারে পুরো প্রোগ্রাম অনুবাদ করে</strong>।</li>
+            <li><strong>এক লাইন করে অনুবাদ:</strong> কোন অনুবাদক লেখা প্রোগ্রামকে এক লাইন করে মেশিন কোডে রূপান্তর ও নির্বাহ করে? উত্তর: <strong>ইন্টারপ্রেটার</strong>।</li>
+            <li><strong>কম্পাইলার কোন ভুল ধরে?</strong> কম্পাইলার <strong>Syntax error</strong> ধরতে পারে, কিন্তু <strong>Logical error</strong> ধরতে পারে না।</li>
+            <li><strong>প্রথম কম্পাইলার:</strong> ১৯৫২ সালে মার্কিন নৌবাহিনীর রিয়ার অ্যাডমিরাল <strong>গ্রেস হপার</strong> (A-0) প্রথম কম্পাইলার তৈরি করেন।</li>
+            <li><strong>অনুবাদক নয় কারা?</strong> লিংকার (Linker), লোডার (Loader) এবং পাইথন নিজে অনুবাদক নয় (Python একটি ভাষা, এর ভেতরে Python Interpreter থাকে)।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">এক লাইন কোডের যাত্রা: <code>x = a + b;</code> কীভাবে CPU-তে চলে?</h3>
+<!-- VISUAL-ICT: codejourney -->
+<div class="ict-visual" data-visual="codejourney">
+<h3 class="ict-visual-title">চিত্র: এক লাইন কোডের CPU যাত্রা চিত্র</h3>
+<svg viewBox="0 0 760 350" width="100%" role="img" aria-label="এক লাইন কোডের CPU যাত্রা চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">১: সোর্স কোড — x = a + b;</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">২: টোকেন ও পার্সিং</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">৩: অ্যাসেম্বলি</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">৪: মেশিন কোড</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">৫: লোডার ও CPU</text></svg>
+</div>
+
+          <p>প্রতিটি ধাপে ক্লিক করে দেখুন কম্পাইলার ও অ্যাসেম্বলার কীভাবে কোডকে রূপান্তর করে:</p>
+          <div class="filter-row" role="group" aria-label="কোড অনুবাদের ৫টি ধাপ">
+            <button type="button" class="filter-pill is-active" onclick="selectCodeStep(0, this)">ধাপ ১: সোর্স কোড</button>
+            <button type="button" class="filter-pill" onclick="selectCodeStep(1, this)">ধাপ ২: টোকেন ও পার্সিং</button>
+            <button type="button" class="filter-pill" onclick="selectCodeStep(2, this)">ধাপ ৩: অ্যাসেম্বলি</button>
+            <button type="button" class="filter-pill" onclick="selectCodeStep(3, this)">ধাপ ৪: মেশিন কোড</button>
+            <button type="button" class="filter-pill" onclick="selectCodeStep(4, this)">ধাপ ৫: লোডার ও CPU</button>
+          </div>
+          <div class="layer-detail-panel" id="codeStepPanel">
+            <strong id="codeStepTitle">ধাপ ১/৫: প্রোগ্রামার লেখেন — সোর্স কোড</strong>
+            <div class="code-block" id="codeStepSnippet">x = a + b;</div>
+            <p id="codeStepDesc">মানুষের পড়ার মতো লেখা: "a আর b যোগ করে x-এ রাখো"। CPU এটি সরাসরি বোঝে না; এটি তার কাছে কয়েকটি অক্ষর মাত্র।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>কম্পাইলার, ইন্টারপ্রেটার ও অ্যাসেম্বলারের পূর্ণাঙ্গ তুলনা</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <div class="table-scroll">
+                <table class="facts-table">
+                  <thead>
+                    <tr>
+                      <th>তুলনার বিষয়</th>
+                      <th>কম্পাইলার (Compiler)</th>
+                      <th>ইন্টারপ্রেটার (Interpreter)</th>
+                      <th>অ্যাসেম্বলার (Assembler)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="তুলনার বিষয়"><strong>কোন ভাষা অনুবাদ করে</strong></td>
+                      <td data-label="কম্পাইলার (Compiler)">উচ্চস্তরের ভাষা</td>
+                      <td data-label="ইন্টারপ্রেটার (Interpreter)">উচ্চস্তরের ভাষা</td>
+                      <td data-label="অ্যাসেম্বলার (Assembler)">অ্যাসেম্বলি ভাষা (নেমনিক কোড)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="তুলনার বিষয়"><strong>অনুবাদ পদ্ধতি</strong></td>
+                      <td data-label="কম্পাইলার (Compiler)">সম্পূর্ণ প্রোগ্রাম একবারে অনুবাদ করে</td>
+                      <td data-label="ইন্টারপ্রেটার (Interpreter)">লাইন বাই লাইন অনুবাদ ও সাথে সাথে নির্বাহ করে</td>
+                      <td data-label="অ্যাসেম্বলার (Assembler)">সম্পূর্ণ অ্যাসেম্বলি প্রোগ্রাম মেশিন কোডে রূপান্তর</td>
+                    </tr>
+                    <tr>
+                      <td data-label="তুলনার বিষয়"><strong>আউটপুট / Object File</strong></td>
+                      <td data-label="কম্পাইলার (Compiler)">আলাদা Object / Executable ফাইল তৈরি করে</td>
+                      <td data-label="ইন্টারপ্রেটার (Interpreter)">আলাদা Object ফাইল তৈরি করে না</td>
+                      <td data-label="অ্যাসেম্বলার (Assembler)">মেশিন কোড / অবজেক্ট কোড তৈরি করে</td>
+                    </tr>
+                    <tr>
+                      <td data-label="তুলনার বিষয়"><strong>ভুল প্রদর্শন</strong></td>
+                      <td data-label="কম্পাইলার (Compiler)">অনুবাদ শেষে একসাথে সব ত্রুটি দেখায়</td>
+                      <td data-label="ইন্টারপ্রেটার (Interpreter)">প্রথম ভুল পেলেই থেমে যায়, পরের লাইন চালায় না</td>
+                      <td data-label="অ্যাসেম্বলার (Assembler)">অনুবাদের সময় Error Message দেখায়</td>
+                    </tr>
+                    <tr>
+                      <td data-label="তুলনার বিষয়"><strong>চালানোর গতি</strong></td>
+                      <td data-label="কম্পাইলার (Compiler)">অনুবাদের পর দ্রুত চলে (পরের বার অনুবাদ লাগে না)</td>
+                      <td data-label="ইন্টারপ্রেটার (Interpreter)">প্রতিবার লাইন ধরে অনুবাদের কারণে তুলনামূলক ধীর</td>
+                      <td data-label="অ্যাসেম্বলার (Assembler)">অত্যন্ত দ্রুত ও দক্ষ</td>
+                    </tr>
+                    <tr>
+                      <td data-label="তুলনার বিষয়"><strong>ব্যবহার ও উদাহরণ</strong></td>
+                      <td data-label="কম্পাইলার (Compiler)">বড় সফটওয়্যার তৈরি (C, C++, Pascal)</td>
+                      <td data-label="ইন্টারপ্রেটার (Interpreter)">ছোট প্রোগ্রাম পরীক্ষা ও শেখা (Python, JS, Ruby)</td>
+                      <td data-label="অ্যাসেম্বলার (Assembler)">সিস্টেম সফটওয়্যার, ড্রাইভার (NASM, MASM)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>ডিবাগার, লিংকার, লোডার ও JVM (Java Virtual Machine)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel">
+              <p><strong>JVM:</strong> Java সোর্স কোড প্রথমে কম্পাইল হয়ে বাইটকোড (<code>.class</code>) হয়; এরপর JVM সেই বাইটকোডকে নির্দিষ্ট যন্ত্রের মেশিন কোডে চালানোর পরিবেশ দেয়।<br>
+              <strong>লিংকার (Linker):</strong> একাধিক অবজেক্ট কোড ও লাইব্রেরি ফাইলকে যুক্ত করে একটি চালানোর উপযোগী এক্সিকিউটেবল ফাইল বানায় (যেমন <code>ld</code>)।<br>
+              <strong>লোডার (Loader):</strong> এক্সিকিউটেবল মেশিন কোডকে নির্বাহের জন্য RAM-এ তোলে।<br>
+              <strong>ডিবাগার (Debugger):</strong> প্রোগ্রাম ধাপে ধাপে চালিয়ে ভুল (Bug) শনাক্ত ও সংশোধনে সাহায্য করে (যেমন <code>gdb</code>)।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-clarify">
+          <div class="callout-title"><span class="callout-pill">সতর্কতা ও সংশোধন</span> <span>অ্যাসেম্বলি কোডের প্রতীকী উদাহরণ</span></div>
+          <p>কোনো কোনো লেকচারে <code>MOV A,B – 10100011</code> বা <code>ADD A,1 – 0101 0001</code> বাইনারি মান দেওয়া থাকে। মনে রাখবেন, এগুলো কেবল ধারণা বোঝানোর <strong>প্রতীকী উদাহরণ</strong>—কারণ একই নেমনিকের প্রকৃত মেশিন কোড সিপিইউর আর্কিটেকচার (x86 বনাম ARM) অনুযায়ী বদলে যায়।</p>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="tr-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • অনুবাদক</span>
+                  <span class="flashcard-q">কম্পাইলার ও ইন্টারপ্রেটারের প্রধান পার্থক্য কী?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">কম্পাইলার সম্পূর্ণ প্রোগ্রাম একসাথে অনুবাদ করে Object ফাইল তৈরি করে এবং শেষে সব ভুল দেখায়; ইন্টারপ্রেটার লাইন বাই লাইন অনুবাদ ও নির্বাহ করে এবং প্রথম ভুলেই থামে।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="tr-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • অনুবাদক</span>
+                  <span class="flashcard-q">অ্যাসেম্বলার কোন ধরনের ভাষাকে মেশিন কোডে রূপান্তর করে?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">অ্যাসেম্বলি ভাষাকে (Assembly Language)। এটি প্রতিটি নেমনিক ইনস্ট্রাকশনের (যেমন MOV, ADD) জন্য মেশিন ইনস্ট্রাকশন তৈরি করে।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="tr-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • অনুবাদক</span>
+                  <span class="flashcard-q">কম্পাইলার প্রোগ্রামের কোন ধরনের ভুল ধরতে পারে না?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Logical Error (যৌক্তিক ভুল)। কারণ লজিক্যাল ভুলে ভাষার ব্যাকরণ ঠিক থাকে কিন্তু সূত্র/শর্ত ভুল থাকায় ফলাফল ভুল আসে। কম্পাইলার শুধু Syntax Error ধরে।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-translator">অনুবাদক সম্পর্কিত তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-translator" oninput="filterTable('translator', this.value)" placeholder="যেমন: JVM, লিংকার, সিনট্যাক্স, ইন্টারপ্রেটার…">
+            </div>
+            <span class="table-count num-bn" id="count-translator">মোট ৬টি তথ্যের মধ্যে ৬টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-translator">
+              <thead>
+                <tr>
+                  <th>প্রোগ্রাম / ধারণা</th>
+                  <th>কাজ</th>
+                  <th>মনে রাখার সূত্র</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="প্রোগ্রাম / ধারণা">অনুবাদক প্রোগ্রামের কাজ (৪টি)</td><td data-label="কাজ">মেশিন ভাষায় রূপান্তর, নির্বাহ উপযোগী করা, ত্রুটি শনাক্ত, দ্রুত ও সঠিকভাবে চালানো</td><td data-label="মনে রাখার সূত্র">এটি এক ধরনের সিস্টেম সফটওয়্যার</td></tr>
+                <tr><td data-label="প্রোগ্রাম / ধারণা">কম্পাইলার (Compiler)</td><td data-label="কাজ">সম্পূর্ণ প্রোগ্রাম একবারে অনুবাদ ও Object File তৈরি</td><td data-label="মনে রাখার সূত্র">৪৬তম বিসিএস ও দ্রুত নির্বাহ</td></tr>
+                <tr><td data-label="প্রোগ্রাম / ধারণা">ইন্টারপ্রেটার (Interpreter)</td><td data-label="কাজ">এক লাইন করে অনুবাদ ও তাৎক্ষণিক ফলাফল</td><td data-label="মনে রাখার সূত্র">Object File তৈরি করে না</td></tr>
+                <tr><td data-label="প্রোগ্রাম / ধারণা">অ্যাসেম্বলার (Assembler)</td><td data-label="কাজ">অ্যাসেম্বলি ভাষার নেমনিক কোডকে মেশিন কোডে বদলায়</td><td data-label="মনে রাখার সূত্র">Assembler ↔ Assembly</td></tr>
+                <tr><td data-label="প্রোগ্রাম / ধারণা">JVM</td><td data-label="কাজ">Java বাইটকোডকে যেকোনো যন্ত্রে চালানোর পরিবেশ</td><td data-label="মনে রাখার সূত্র">একবার লেখো, সর্বত্র চালাও</td></tr>
+                <tr><td data-label="প্রোগ্রাম / ধারণা">সিনট্যাক্স Error বনাম লজিক্যাল Error</td><td data-label="কাজ">কম্পাইলার সিনট্যাক্স ভুল ধরে; লজিক্যাল ভুল ধরতে পারে না</td><td data-label="মনে রাখার সূত্র">কোডিং ও টেস্টিং ধাপ</td></tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-translator">কোনো তথ্য পাওয়া যায়নি।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">কম্পাইলার পুরো বই একবারে অনুবাদ করে, ইন্টারপ্রেটার পড়ে এক লাইন করে, আর অ্যাসেম্বলার নেমনিক কোডকে সরাসরি যন্ত্রের বাইনারিতে বদলে দেয়।</span>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('programming')">← পূর্ববর্তী: ২. প্রোগ্রাম ও ভাষা</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('algorithm')">পরবর্তী: ৪. অ্যালগরিদম ও ফ্লোচার্ট →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4: ALGORITHM & FLOWCHART ==================== -->
+      <section class="study-section" id="sec-algorithm" aria-labelledby="heading-algorithm">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০৪</span> <span>সমস্যা সমাধানের ধাপ ও চিত্র</span></div>
+            <h2 class="section-heading" id="heading-algorithm">অ্যালগরিদম, সুডোকোড ও ফ্লোচার্ট</h2>
+            <p class="section-lead">কোড লেখার আগে যুক্তি সাজানোর তিনটি ধাপ হলো অ্যালগরিদম, সুডোকোড ও ফ্লোচার্ট। অ্যালগরিদম হলো ভাষা-নিরপেক্ষ সসীম ধাপ, সুডোকোড তার ছদ্ম কোড রূপ, আর ফ্লোচার্ট হলো প্রবাহের চিত্রভিত্তিক উপস্থাপনা।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-algorithm" onclick="toggleSectionDone('algorithm')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>ফ্লোচার্টের প্রতীক ও অ্যালগরিদমের অনিবার্য প্রশ্ন</span></div>
+          <ul class="callout-list">
+            <li><strong>সবচেয়ে কমন প্রশ্ন:</strong> ফ্লোচার্টে Diamond (হীরক/রম্বস) প্রতীক কী নির্দেশ করে? উত্তর: <strong>Decision (সিদ্ধান্ত গ্রহণ / শর্ত যাচাই)</strong>।</li>
+            <li><strong>ইনপুট ও আউটপুট প্রতীক:</strong> সামান্তরিক (Parallelogram) — আয়তক্ষেত্র বা ডিম্বাকৃতি নয়।</li>
+            <li><strong>পিসির কর্মদক্ষতা (৫০তম বিসিএস):</strong> প্রোগ্রামের কর্মদক্ষতা বাড়ানোর সর্বোত্তম পথ কী? উত্তর: <strong>asymptotically faster অ্যালগরিদম</strong> ব্যবহার করা।</li>
+            <li><strong>অ্যালগরিদমের ৪ বৈশিষ্ট্য:</strong> সহজবোধ্য ও স্পষ্ট, সসীম সংখ্যক ধাপ, পরিষ্কার সিদ্ধান্ত এবং প্রয়োগ উপযোগী।</li>
+            <li><strong>ধারার যোগফল:</strong> <code>1 + 2 + 3 + ... + n</code> ধারার যোগফলের সূত্র হলো <code>n(n + 1) / 2</code>।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">ফ্লোচার্টের ৬টি মানসম্মত প্রতীক ও তাদের কাজ</h3>
+          <div class="flow-grid">
+            <div class="flow-card">
+              <svg class="flow-svg" viewBox="0 0 180 54" aria-hidden="true">
+                <rect x="30" y="7" width="120" height="40" rx="20" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
+                <text x="90" y="32" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Start / End</text>
+              </svg>
+              <div class="info-card-title">উপবৃত্ত / ডিম্বাকৃতি (Oval)</div>
+              <p>প্রোগ্রাম শুরু (Start) ও শেষ (End) নির্দেশ করে।</p>
+            </div>
+            <div class="flow-card">
+              <svg class="flow-svg" viewBox="0 0 180 54" aria-hidden="true">
+                <rect x="25" y="7" width="130" height="40" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
+                <text x="90" y="32" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Process</text>
+              </svg>
+              <div class="info-card-title">আয়তক্ষেত্র (Rectangle)</div>
+              <p>গাণিতিক গণনা বা প্রক্রিয়াকরণের (Processing) ধাপ।</p>
+            </div>
+            <div class="flow-card">
+              <svg class="flow-svg" viewBox="0 0 180 54" aria-hidden="true">
+                <polygon points="40,7 160,7 140,47 20,47" fill="none" stroke="currentColor" stroke-width="2.5"></polygon>
+                <text x="90" y="32" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">Input / Output</text>
+              </svg>
+              <div class="info-card-title">সামান্তরিক (Parallelogram)</div>
+              <p>ব্যবহারকারীর কাছ থেকে ডেটা নেওয়া (Input) বা ফল দেখানো (Output)।</p>
+            </div>
+            <div class="flow-card">
+              <svg class="flow-svg" viewBox="0 0 180 54" aria-hidden="true">
+                <polygon points="90,4 162,27 90,50 18,27" fill="none" stroke="currentColor" stroke-width="2.5"></polygon>
+                <text x="90" y="31" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">Decision?</text>
+              </svg>
+              <div class="info-card-title">হীরক / রম্বস (Diamond)</div>
+              <p>সিদ্ধান্ত গ্রহণ (Decision) ও শর্ত যাচাই করে শাখা তৈরি।</p>
+            </div>
+            <div class="flow-card">
+              <svg class="flow-svg" viewBox="0 0 180 54" aria-hidden="true">
+                <circle cx="90" cy="27" r="19" fill="none" stroke="currentColor" stroke-width="2.5"></circle>
+                <text x="90" y="32" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">A</text>
+              </svg>
+              <div class="info-card-title">ছোট বৃত্ত (Circle)</div>
+              <p>সংযোগকারী (Connector) — ফ্লোচার্টের বিচ্ছিন্ন অংশ যুক্ত করে।</p>
+            </div>
+            <div class="flow-card">
+              <svg class="flow-svg" viewBox="0 0 180 54" aria-hidden="true">
+                <line x1="25" y1="27" x2="145" y2="27" stroke="currentColor" stroke-width="2.5"></line>
+                <polygon points="155,27 140,19 140,35" fill="currentColor"></polygon>
+              </svg>
+              <div class="info-card-title">প্রবাহ রেখা / তীরচিহ্ন (Arrow)</div>
+              <p>প্রবাহের দিক নির্দেশনা (Flow Direction) দেখায়।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>প্রোগ্রাম তৈরির চক্র ও সুডোকোড (Pseudocode) লেখার নিয়ম</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p><strong>প্রোগ্রাম তৈরির চক্র (Program Development Cycle):</strong><br>
+              সমস্যা বিশ্লেষণ (Problem Analysis) → প্রোগ্রাম ডিজাইন (Algorithm / Flowchart / Pseudocode) → কোডিং (Coding) → পরীক্ষা ও ডিবাগিং (Testing & Debugging) → রক্ষণাবেক্ষণ (Maintenance)।</p>
+              <p style="margin-top: var(--space-sm);"><strong>সুডোকোড (Pseudocode):</strong> এটি "ছদ্ম কোড" (Fake Code)—প্রকৃত কোড নয়, তবে প্রোগ্রামিং ভাষার কঠোর সিনট্যাক্স ছাড়া সাধারণ ভাষায় যুক্তির খসড়া। প্রচলিত শব্দ: <code>START, INPUT, IF, ELSE, FOR, WHILE, PRINT, END</code>।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-clarify">
+          <div class="callout-title"><span class="callout-pill">সতর্কতা ও সংশোধন</span> <span>বানান ও ফ্লোচার্ট আকৃতি সংক্রান্ত নোট</span></div>
+          <ul class="callout-list">
+            <li><strong>সঠিক বানান:</strong> অ্যালগরিদমের বৈশিষ্ট্যে "সসীমসংখ্যক" একসাথে নয়, আলাদা করে <strong>"সসীম সংখ্যক"</strong> (নির্দিষ্ট/সীমিত সংখ্যক ধাপ) হবে।</li>
+            <li><strong>ফ্লোচার্ট প্রতীকের আকৃতি:</strong> কিছু নোটে প্রতীকের নামের পাশে আকৃতি উল্লেখ নেই; পরীক্ষায় "কোন প্রতীকের আকৃতি কী" এলে মানসম্মত জ্যামিতিক আকার (Oval, Rectangle, Parallelogram, Diamond, Circle) মনে রাখতে হবে।</li>
+          </ul>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="al-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • ফ্লোচার্ট</span>
+                  <span class="flashcard-q">ফ্লোচার্টে Diamond (হীরক) ও Parallelogram (সামান্তরিক) প্রতীক কী কাজে ব্যবহৃত হয়?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Diamond = সিদ্ধান্ত গ্রহণ / শর্ত যাচাই (Decision); Parallelogram = ডেটা গ্রহণ ও ফলাফল প্রদর্শন (Input / Output)।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="al-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • অ্যালগরিদম</span>
+                  <span class="flashcard-q">অ্যালগরিদম ও সুডোকোডের মধ্যে মূল সম্পর্ক কী?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">অ্যালগরিদম হলো সমস্যা সমাধানের সসীম ক্রমিক ধাপ; আর সুডোকোড (Fake Code) হলো অ্যালগরিদম ও প্রকৃত কোডের মাঝখানের সেতু—যা সংক্ষিপ্ত নির্দেশে লেখা হয়।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="al-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • ডেটা স্ট্রাকচার</span>
+                  <span class="flashcard-q">LIFO এবং FIFO কোন কোন ডেটা স্ট্রাকচারের নীতি?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">LIFO (Last In, First Out) = Stack; FIFO (First In, First Out) = Queue।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-algorithm">অ্যালগরিদম ও ফ্লোচার্টের তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-algorithm" oninput="filterTable('algorithm', this.value)" placeholder="যেমন: Diamond, Connector, LIFO, Mbps…">
+            </div>
+            <span class="table-count num-bn" id="count-algorithm">মোট ৬টি তথ্যের মধ্যে ৬টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-algorithm">
+              <thead>
+                <tr>
+                  <th>বিষয়</th>
+                  <th>বৈশিষ্ট্য / মান</th>
+                  <th>পরীক্ষার প্রাসঙ্গিকতা</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="বিষয়">অ্যালগরিদম</td><td data-label="বৈশিষ্ট্য / মান">সসীম, ক্রমিক, দ্ব্যর্থহীন ও ভাষা-নিরপেক্ষ সমাধান ধাপ</td><td data-label="পরীক্ষার প্রাসঙ্গিকতা">কোডিংয়ের পূর্ববর্তী পরিকল্পনা</td></tr>
+                <tr><td data-label="বিষয়">সুডোকোড (Pseudocode)</td><td data-label="বৈশিষ্ট্য / মান">START, INPUT, IF, ELSE, PRINT, END ব্যবহৃত ছদ্ম কোড</td><td data-label="পরীক্ষার প্রাসঙ্গিকতা">Fake Code নামেও পরিচিত</td></tr>
+                <tr><td data-label="বিষয়">ফ্লোচার্ট প্রতীক</td><td data-label="বৈশিষ্ট্য / মান">Oval (শুরু/শেষ), Rectangle (প্রক্রিয়া), Diamond (সিদ্ধান্ত), Parallelogram (ইনপুট/আউটপুট)</td><td data-label="পরীক্ষার প্রাসঙ্গিকতা">সবচেয়ে বেশি প্রশ্ন আসে</td></tr>
+                <tr><td data-label="বিষয়">কর্মদক্ষতা বৃদ্ধি (৫০তম বিসিএস)</td><td data-label="বৈশিষ্ট্য / মান">Asymptotically faster অ্যালগরিদম ব্যবহার</td><td data-label="পরীক্ষার প্রাসঙ্গিকতা">পিসির প্রোগ্রামের গতি বাড়ায়</td></tr>
+                <tr><td data-label="বিষয়">Stack ও Queue</td><td data-label="বৈশিষ্ট্য / মান">Stack = LIFO; Queue = FIFO</td><td data-label="পরীক্ষার প্রাসঙ্গিকতা">মৌলিক ডেটা স্ট্রাকচার</td></tr>
+                <tr><td data-label="বিষয়">গতি ও একক (৪৬তম বিসিএস)</td><td data-label="বৈশিষ্ট্য / মান">Mbps = Megabits per second; ১ গিগাবিট = ১০০০ মেগাবিট (দশমিক হিসাব); ১ KB = ১০২৪ বাইট</td><td data-label="পরীক্ষার প্রাসঙ্গিকতা">ছোট b = bit; বড় B = Byte</td></tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-algorithm">কোনো তথ্য পাওয়া যায়নি।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">অ্যালগরিদম হলো যুক্তির লিখিত নকশা, সুডোকোড তার কোড-সদৃশ খসড়া, আর ফ্লোচার্ট হলো প্রবাহের দৃশ্যমান মানচিত্র—যেখানে রম্বস মানেই সিদ্ধান্ত।</span>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('translator')">← পূর্ববর্তী: ৩. অনুবাদক</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('software')">পরবর্তী: ৫. সফটওয়্যার →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5: SOFTWARE & APPLICATIONS ==================== -->
+      <section class="study-section" id="sec-software" aria-labelledby="heading-software">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০৫</span> <span>সিস্টেম, ইউটিলিটি ও অ্যাপ্লিকেশন</span></div>
+            <h2 class="section-heading" id="heading-software">সফটওয়্যার ও অ্যাপ্লিকেশন সফটওয়্যার</h2>
+            <p class="section-lead">সফটওয়্যার মূলত দুই প্রকার—সিস্টেম সফটওয়্যার (যা হার্ডওয়্যারকে চালায় ও নিয়ন্ত্রণ করে) এবং অ্যাপ্লিকেশন সফটওয়্যার (যা ব্যবহারকারীর নির্দিষ্ট কাজ করে)। ইউটিলিটি সফটওয়্যার কম্পিউটার রক্ষণাবেক্ষণে সিস্টেমকে সাহায্য করে।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-software" onclick="toggleSectionDone('software')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>ব্যতিক্রম ও ইউটিলিটি সফটওয়্যারের পরীক্ষামূলক ফাঁদ</span></div>
+          <ul class="callout-list">
+            <li><strong>৪৪তম বিসিএস:</strong> নিচের কোনটি System Software নয়? উত্তর: <strong>Mozilla Firefox</strong> (এটি একটি অ্যাপ্লিকেশন সফটওয়্যার — ওয়েব ব্রাউজার)।</li>
+            <li><strong>৪৩তম বিসিএস:</strong> কোন Job Scheduling Policy Starvation থেকে মুক্ত? উত্তর: <strong>Round-robin</strong> (প্রতি কাজ সমান time quantum পায়)।</li>
+            <li><strong>৩৫তম বিসিএস:</strong> প্রোগ্রাম থেকে কপি বা কাট করা ডেটা পেস্টের আগ পর্যন্ত অস্থায়ীভাবে কোথায় থাকে? উত্তর: <strong>Clipboard</strong> (RAM, Hard Disk বা Terminal নয়)।</li>
+            <li><strong>BB AD 2022:</strong> কোনটি Utility Software? উত্তর: <strong>WinZip</strong> (WinRAR, 7-Zip, PeaZip ফাইল কমপ্রেশন ইউটিলিটি)।</li>
+            <li><strong>সিস্টেম না অ্যাপ?</strong> প্যাকেজ অ্যাপ (MS Office, Chrome, Photoshop) সবার জন্য, আর কাস্টমাইজড অ্যাপ (ব্যাংকিং সফটওয়্যার) নির্দিষ্ট প্রতিষ্ঠানের জন্য।</li>
+            <li><strong>স্প্রেডশিট ও ডেটাবেজ ফাঁদ:</strong> MS Excel একটি স্প্রেডশিট (প্রথম স্প্রেডশিট: VisiCalc ১৯৭৯); MS Access ও Oracle হলো ডেটাবেজ সফটওয়্যার (DBMS)।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">স্প্রেডশিট (MS Excel) ফর্মুলা ও সেল রেফারেন্স পরিচিতি</h3>
+          <p>প্রতিটি ঘরকে <strong>সেল (Cell)</strong> বলে (ঠিকানা যেমন B2)। সূত্র সবসময় <code>=</code> দিয়ে শুরু হয়। এক্সেলের একটি শিটে ১০,৪৮,৫৭৬টি সারি ও ১৬,৩৮৪টি কলাম (শেষ কলাম XFD) থাকে।</p>
+          <div class="table-scroll">
+            <table class="facts-table">
+              <thead>
+                <tr>
+                  <th>সেল / ফর্মুলা</th>
+                  <th>গাণিতিক বা যৌক্তিক কাজ</th>
+                  <th>ব্যাখ্যা</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="সেল / ফর্মুলা"><code>=B2+C2</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">দুই সেলের যোগ</td><td data-label="ব্যাখ্যা">নিচের সারিতে কপি করলে <code>=B3+C3</code> হয় (রিলেটিভ রেফারেন্স)</td></tr>
+                <tr><td data-label="সেল / ফর্মুলা"><code>$B$2</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">স্থির সেল ঠিকানা</td><td data-label="ব্যাখ্যা">কপি করলেও সেল ঠিকানা বদলায় না (অ্যাবসোলিউট রেফারেন্স)</td></tr>
+                <tr><td data-label="সেল / ফর্মুলা"><code>=SUM(D2:D4)</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">পরিসরের যোগফল</td><td data-label="ব্যাখ্যা">D2 থেকে D4 পর্যন্ত সকল সেলের যোগফল</td></tr>
+                <tr><td data-label="সেল / ফর্মুলা"><code>=AVERAGE(B2:C2)</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">গড় নির্ণয়</td><td data-label="ব্যাখ্যা">পরিসরের মানগুলোর যোগফল ÷ সংখ্যা</td></tr>
+                <tr><td data-label="সেল / ফর্মুলা"><code>=MAX(B2:B4)</code> / <code>MIN</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">সর্বোচ্চ / সর্বনিম্ন মান</td><td data-label="ব্যাখ্যা">পরিসরের সবচেয়ে বড় বা ছোট সংখ্যা বের করে</td></tr>
+                <tr><td data-label="সেল / ফর্মুলা"><code>=IF(E2>=40,"পাস","ফেল")</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">শর্ত যাচাই</td><td data-label="ব্যাখ্যা">শর্ত সত্য হলে প্রথম মান, মিথ্যা হলে দ্বিতীয় মান দেখায়</td></tr>
+                <tr><td data-label="সেল / ফর্মুলা"><code>=COUNTIF(F2:F4,"পাস")</code></td><td data-label="গাণিতিক বা যৌক্তিক কাজ">শর্ত সাপেক্ষে গোনা</td><td data-label="ব্যাখ্যা">নির্দিষ্ট পরিসরে কতটি ঘরে "পাস" আছে তা গোনে</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>ইউটিলিটি সফটওয়্যার, কম্প্রেশন ও লাইসেন্সের প্রকারভেদ</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p><strong>ইউটিলিটি সফটওয়্যারের মূল কাজ:</strong> ডিস্ক ক্লিনআপ (অদরকারি ফাইল মুছে জায়গা খালি করা), ডিস্ক ডিফ্র্যাগমেন্টার (HDD-তে ছড়িয়ে থাকা ফাইল গুছিয়ে পড়া দ্রুত করা — <em>ভাইরাস মোছে না, SSD-তে লাভ নেই</em>), ফাইল কম্প্রেশন (WinZip, WinRAR, 7-Zip), ব্যাকআপ (Google Drive, Dropbox, OneDrive — ৩-২-১ পরামর্শ: ৩টি কপি, ২ ধরনের মাধ্যম, ১টি দূরে/ক্লাউডে), ডেটা রিকভারি (Recuva)।</p>
+              <p style="margin-top: var(--space-sm);"><strong>লসলেস বনাম লসি কম্প্রেশন:</strong> লসলেস (<code>.zip, .rar, .7z, .png</code> — হুবহু আগের ফাইল ফেরে) বনাম লসি (<code>.jpg, .mp3, .mp4</code> — ফাইল ছোট করতে কিছু তথ্য স্থায়ীভাবে বাদ দেয়)।</p>
+              <p style="margin-top: var(--space-sm);"><strong>লাইসেন্স ধরন:</strong> মালিকানাধীন (Windows, MS Office), ফ্রিওয়্যার (Adobe Reader, Skype — বিনামূল্যে কিন্তু সোর্স কোড বন্ধ), শেয়ারওয়্যার (WinRAR, WinZip — ট্রায়ালের পর টাকা), ওপেন সোর্স (Linux, Firefox, LibreOffice, VLC, Python — কোড উন্মুক্ত), ফ্রি সফটওয়্যার/FSF (রিচার্ড স্টলম্যান, GNU/GPL), SaaS (Google Docs, Microsoft 365)। বাংলাদেশের বাণিজ্য সংগঠন: <strong>BASIS</strong>; সরকারি অ্যাপ: <strong>সদাই</strong> (কৃষিপণ্য) ও <strong>আলাপ</strong> (প্রথম সরকারি OTT অ্যাপ)।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>অ্যাপ্লিকেশন সফটওয়্যার, ফাইল এক্সটেনশন ও কীবোর্ড শর্টকাট</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="card-grid">
+                <div class="info-card">
+                  <div class="info-card-title">ব্রাউজার বনাম সার্চ ইঞ্জিন</div>
+                  <p><strong>ব্রাউজার:</strong> Chrome, Firefox, Safari (Apple), Edge, Opera, Brave, Netscape Navigator। (Notepad++, Finder, FileZilla, Adobe Reader ব্রাউজার নয়)।<br>
+                  <strong>সার্চ ইঞ্জিন:</strong> Google, Bing, Yahoo, DuckDuckGo, Baidu, Yandex, Pipilika, Archie (প্রথম, ১৯৯০)। (Apache, WWW, microsoft.com সার্চ ইঞ্জিন নয়)।</p>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">ফাইল এক্সটেনশন</div>
+                  <p><strong>ছবি:</strong> .jpg/.jpeg (লসি), .png (লসলেস, স্বচ্ছ পটভূমি), .gif, .bmp<br>
+                  <strong>নথি:</strong> .doc/.docx, .pdf (Portable Document Format), .txt, .html<br>
+                  <strong>স্প্রেডশিট:</strong> .xls/.xlsx, .csv (Comma-Separated Values)<br>
+                  <strong>অডিও/ভিডিও/প্রোগ্রাম:</strong> .mp3, .wav / .mp4, .avi / .exe (ভাইরাস ছড়ায় বেশি)</p>
+                </div>
+                <div class="info-card">
+                  <div class="info-card-title">জরুরি কীবোর্ড শর্টকাট</div>
+                  <p><code>Ctrl + C / X / V</code>: কপি / কাট / পেস্ট<br>
+                  <code>Ctrl + Z / Y</code>: Undo / Redo<br>
+                  <code>Ctrl + B / I / U</code>: বোল্ড / ইটালিক / আন্ডারলাইন<br>
+                  <code>Ctrl + W</code>: ট্যাব বা ডকুমেন্ট বন্ধ<br>
+                  <code>Ctrl + Shift + Esc</code>: সরাসরি Task Manager<br>
+                  <code>Alt + F4</code>: চালু অ্যাপ বন্ধ</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-clarify">
+          <div class="callout-title"><span class="callout-pill">সতর্কতা ও সংশোধন</span> <span>পিডিএফের ভুল বানান ও বিভ্রান্তি সংশোধন</span></div>
+          <ul class="callout-list">
+            <li><strong>HTML-এর পূর্ণরূপ:</strong> একটি পিডিএফে "hyper link markup language" লেখা হয়েছে। সঠিক পূর্ণরূপ হলো <strong>HyperText Markup Language</strong>।</li>
+            <li><strong>ছবির এক্সটেনশন:</strong> পিডিএফে "jif" ছাপা হয়েছে। ছবির প্রচলিত ফরম্যাট <strong>JFIF</strong> (JPEG File Interchange Format), যার এক্সটেনশন <code>.jfif</code> বা <code>.jpg</code>; "jif" কোনো প্রমিত এক্সটেনশন নয়।</li>
+            <li><strong>ডিফ্র্যাগ বনাম ক্লিনআপ:</strong> ডিস্ক ডিফ্র্যাগমেন্টার ফাইল গুছিয়ে দেয় (ভাইরাস মোছে না); আর ডিস্ক ক্লিনআপ অপ্রয়োজনীয় ফাইল মুছে জায়গা খালি করে।</li>
+            <li><strong>কনফারেন্স ও এডিটর:</strong> <strong>Azure</strong> একটি ক্লাউড প্ল্যাটফর্ম (ভিডিও কনফারেন্স অ্যাপ নয়); <strong>Notepad++</strong> কোড-এডিটর (ব্রাউজার নয়)।</li>
+          </ul>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="sw-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • সফটওয়্যার</span>
+                  <span class="flashcard-q">কোন Job Scheduling Policy স্টার্ভেশন (Starvation) থেকে মুক্ত? [৪৩তম বিসিএস]</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Round-robin। এতে প্রতিটি কাজ ঘুরে ঘুরে সমান সময়-খণ্ড (time quantum) পায়, ফলে কোনো কাজ অনন্তকাল অপেক্ষায় থাকে না। (SJF ও Priority-তে Starvation হয়)।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="sw-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • সফটওয়্যার</span>
+                  <span class="flashcard-q">কপি বা কাট করা তথ্য পেস্টের আগ পর্যন্ত কোথায় জমা থাকে? [৩৫তম বিসিএস]</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Clipboard (ক্লিপবোর্ড)। এটি RAM-এর একটি অস্থায়ী অংশ; নতুন কপি করলে আগেরটি হারায় এবং কম্পিউটার বন্ধ হলে মুছে যায়।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="sw-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • সফটওয়্যার</span>
+                  <span class="flashcard-q">লজিক্যাল অ্যাড্রেসকে RAM-এর আসল ফিজিক্যাল অ্যাড্রেসে কে রূপান্তর করে?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">MMU (Memory Management Unit) হার্ডওয়্যার। (MAC ও IP হলো নেটওয়ার্ক অ্যাড্রেস, মেমোরির নয়)।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-software">সফটওয়্যার ও অ্যাপ্লিকেশনের তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-software" oninput="filterTable('software', this.value)" placeholder="যেমন: Firefox, WinZip, Excel, BASIS…">
+            </div>
+            <span class="table-count num-bn" id="count-software">মোট ৭টি তথ্যের মধ্যে ৭টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-software">
+              <thead>
+                <tr>
+                  <th>সফটওয়্যার / টার্ম</th>
+                  <th>শ্রেণি / ধরন</th>
+                  <th>গুরুত্বপূর্ণ উদাহরণ / তথ্য</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="সফটওয়্যার / টার্ম">অপারেটিং সিস্টেম</td><td data-label="শ্রেণি / ধরন">সিস্টেম সফটওয়্যার</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">Windows, Linux, UNIX, macOS, Ubuntu, Android, DOS</td></tr>
+                <tr><td data-label="সফটওয়্যার / টার্ম">ডিভাইস ড্রাইভার</td><td data-label="শ্রেণি / ধরন">সিস্টেম সফটওয়্যার</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">OS ও হার্ডওয়্যার ডিভাইসের (প্রিন্টার, গ্রাফিক্স) মাঝে দোভাষী</td></tr>
+                <tr><td data-label="সফটওয়্যার / টার্ম">ইউটিলিটি সফটওয়্যার</td><td data-label="শ্রেণি / ধরন">সহায়ক সিস্টেম সফটওয়্যার</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">WinZip (BB AD 22), WinRAR, 7-Zip, Disk Cleanup, Recuva</td></tr>
+                <tr><td data-label="সফটওয়্যার / টার্ম">ওয়েব ব্রাউজার</td><td data-label="শ্রেণি / ধরন">অ্যাপ্লিকেশন সফটওয়্যার</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">Mozilla Firefox (৪৪তম বিসিএস), Chrome, Safari, Edge</td></tr>
+                <tr><td data-label="সফটওয়্যার / টার্ম">ডেটাবেজ (DBMS)</td><td data-label="শ্রেণি / ধরন">অ্যাপ্লিকেশন সফটওয়্যার</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">Oracle (অ্যান্টিভাইরাস নয়), MySQL, MS Access, PostgreSQL</td></tr>
+                <tr><td data-label="সফটওয়্যার / টার্ম">কাস্টমাইজড সফটওয়্যার</td><td data-label="শ্রেণি / ধরন">বিশেষ-উদ্দেশ্য অ্যাপ</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">ব্যাংকিং সফটওয়্যার, বেতন-বিল, বিমানের আসন-বুকিং</td></tr>
+                <tr><td data-label="সফটওয়্যার / টার্ম">ডিজাইন ও পরিসংখ্যান</td><td data-label="শ্রেণি / ধরন">প্যাকেজ অ্যাপ্লিকেশন</td><td data-label="গুরুত্বপূর্ণ উদাহরণ / তথ্য">CAD (Computer Aided Design), Photoshop, SPSS, Stata, R</td></tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-software">কোনো তথ্য পাওয়া যায়নি।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">যন্ত্র সচল রাখে সিস্টেম, যন্ত্রের যত্ন নেয় ইউটিলিটি, আর ব্যবহারকারীর কাজ করে দেয় অ্যাপ্লিকেশন সফটওয়্যার।</span>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('algorithm')">← পূর্ববর্তী: ৪. অ্যালগরিদম ও ফ্লোচার্ট</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('malware')">পরবর্তী: ৬. ভাইরাস ও ম্যালওয়্যার →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6: VIRUS & MALWARE ==================== -->
+      <section class="study-section" id="sec-malware" aria-labelledby="heading-malware">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০৬</span> <span>ক্ষতিকর সফটওয়্যারের পরিচয়</span></div>
+            <h2 class="section-heading" id="heading-malware">কম্পিউটার ভাইরাস ও ম্যালওয়্যার</h2>
+            <p class="section-lead">Malware-এর পূর্ণরূপ Malicious Software (ক্ষতিকর সফটওয়্যার)। ভাইরাস, ওয়ার্ম, ট্রোজান হর্স, র‍্যানসমওয়্যার, স্পাইওয়্যার, অ্যাডওয়্যার, রুটকিট ও ব্রাউজার হাইজ্যাকার—সবই ম্যালওয়্যারের অন্তর্ভুক্ত।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-malware" onclick="toggleSectionDone('malware')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>ভাইরাস ও ম্যালওয়্যার থেকে সবচেয়ে বেশি পুনরাবৃত্ত তথ্য</span></div>
+          <ul class="callout-list">
+            <li><strong>VIRUS-এর পূর্ণরূপ:</strong> Vital Information Resources Under <strong>Siege</strong>।</li>
+            <li><strong>নামকরণ ও প্রথম ভাইরাস:</strong> "কম্পিউটার ভাইরাস" নামকরণ করেন <strong>ফ্রেড কোহেন (Fred Cohen)</strong> ১৯৮৩ সালে; বিশ্বের প্রথম ভাইরাস <strong>ক্রিপার (Creeper)</strong>, ১৯৭১ সালে তৈরি করেন <strong>বব থমাস (Bob Thomas)</strong>; IBM PC-র প্রথম ভাইরাস <strong>Brain (১৯৮৬)</strong>।</li>
+            <li><strong>৩২তম বিসিএস:</strong> কম্পিউটার ভাইরাস হলো — একটি ক্ষতিকর প্রোগ্রাম।</li>
+            <li><strong>৫০তম বিসিএস:</strong> Computer Science-এ Trojan Horse একটি — <strong>Malware</strong>। (Sonali Bank 16: Trojan ছড়ায় ই-মেইল অ্যাটাচমেন্টের মাধ্যমে)।</li>
+            <li><strong>৩৮তম ও ৪৫তম বিসিএস:</strong> Spyware একটি Malware; Spyware-এর উদাহরণ হলো <strong>Key Loggers</strong> (কীবোর্ডে টাইপ করা তথ্য গোপনে ধারণ করে)।</li>
+            <li><strong>BEZA AD 20 & BREB:</strong> নিজের প্রতিলিপি তৈরি করে নিজে নিজে নেটওয়ার্কে কপি হয় — <strong>Worm</strong>। আর SQL/SPSS/Blueray/CIH-এর মধ্যে ভাইরাস হলো <strong>CIH (Chernobyl)</strong>।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">ম্যালওয়্যার চেনার সূত্র (ধরন অনুযায়ী ফিল্টার করুন)</h3>
+          <div class="filter-row" role="group" aria-label="ম্যালওয়্যার শ্রেণি">
+            <button type="button" class="filter-pill is-active" onclick="filterMalware('all', this)">সব ম্যালওয়্যার (৮টি)</button>
+            <button type="button" class="filter-pill" onclick="filterMalware('spread', this)">নিজে ছড়ায় / প্রতিলিপি বানায়</button>
+            <button type="button" class="filter-pill" onclick="filterMalware('deceive', this)">ছদ্মবেশ ও চুরি</button>
+            <button type="button" class="filter-pill" onclick="filterMalware('extort', this)">তালা, বিজ্ঞাপন ও দখল</button>
+          </div>
+          <div class="card-grid" id="malwareGrid">
+            <div class="info-card" data-mal="spread">
+              <span class="info-card-tag">হোস্ট লাগে • ফাইল সংক্রমণ</span>
+              <div class="info-card-title">ভাইরাস (Virus)</div>
+              <p>অন্য বৈধ ফাইল বা প্রোগ্রামে যুক্ত হয়ে ছড়ায়; সংক্রমিত ফাইল চালালে সক্রিয় হয় ও নিজে বাড়ে।<br><strong>উদাহরণ:</strong> Creeper, Brain, CIH (Chernobyl), Michelangelo।</p>
+            </div>
+            <div class="info-card" data-mal="spread">
+              <span class="info-card-tag">হোস্ট লাগে না • নেটওয়ার্কে ছড়ায়</span>
+              <div class="info-card-title">ওয়ার্ম (Worm)</div>
+              <p>ব্যবহারকারীর হস্তক্ষেপ ছাড়াই নেটওয়ার্কে নিজে নিজে কপি হয় (Self-Replicating) এবং ব্যান্ডউইথ নষ্ট করে।<br><strong>উদাহরণ:</strong> Morris Worm, Conficker, Storm Worm, Stuxnet, Code Red, ILOVEYOU।</p>
+            </div>
+            <div class="info-card" data-mal="deceive">
+              <span class="info-card-tag">নিজে ছড়ায় না • ছদ্মবেশী</span>
+              <div class="info-card-title">ট্রোজান হর্স (Trojan Horse)</div>
+              <p>বৈধ বা উপকারী সফটওয়্যারের ছদ্মবেশ ধারণ করে (প্রায়ই ই-মেইল অ্যাটাচমেন্ট বা ক্র্যাক ফাইলে) প্রবেশ করে ও হ্যাকারকে নিয়ন্ত্রণ দেয়।<br><strong>উদাহরণ:</strong> Zeus, Emotet, Backdoor।</p>
+            </div>
+            <div class="info-card" data-mal="deceive">
+              <span class="info-card-tag">তথ্য চুরি • গোপন নজরদারি</span>
+              <div class="info-card-title">স্পাইওয়্যার (Spyware)</div>
+              <p>ব্যবহারকারীর অজান্তে কার্যক্রম, পাসওয়ার্ড ও ব্রাউজিং অভ্যাস পর্যবেক্ষণ করে বাইরে পাঠায়।<br><strong>উদাহরণ:</strong> Key Loggers, Infostealers, Red Shell।</p>
+            </div>
+            <div class="info-card" data-mal="extort">
+              <span class="info-card-tag">এনক্রিপ্ট + মুক্তিপণ</span>
+              <div class="info-card-title">র‍্যানসমওয়্যার (Ransomware)</div>
+              <p>কম্পিউটারের ফাইল বা পুরো সিস্টেম এনক্রিপ্ট (লক) করে এবং আনলক করার জন্য ডিজিটাল অর্থ (Ransom) দাবি করে।<br><strong>উদাহরণ:</strong> WannaCry, CryptoLocker, Locky।</p>
+            </div>
+            <div class="info-card" data-mal="extort">
+              <span class="info-card-tag">পপ-আপ বিজ্ঞাপন</span>
+              <div class="info-card-title">অ্যাডওয়্যার (Adware)</div>
+              <p>ব্যবহারকারীর সম্মতি ছাড়া বারবার অনাকাঙ্ক্ষিত পপ-আপ বিজ্ঞাপন দেখায় এবং ব্রাউজিং অভ্যাস সংগ্রহ করতে পারে।<br><strong>উদাহরণ:</strong> Fireball, Gator।</p>
+            </div>
+            <div class="info-card" data-mal="extort">
+              <span class="info-card-tag">রুট লেভেল নিয়ন্ত্রণ</span>
+              <div class="info-card-title">রুটকিট (Rootkit)</div>
+              <p>অপারেটিং সিস্টেমের গভীরে প্রশাসনিক (রুট) নিয়ন্ত্রণ নিয়ে আত্মগোপন করে থাকে।<br><strong>উদাহরণ:</strong> Kernel Mode, Bootloader Rootkits।</p>
+            </div>
+            <div class="info-card" data-mal="extort">
+              <span class="info-card-tag">ব্রাউজার দখল</span>
+              <div class="info-card-title">ব্রাউজার হাইজ্যাকার</div>
+              <p>ব্রাউজারের হোমপেজ বা সার্চ ইঞ্জিন বদলে দিয়ে জোরপূর্বক নির্দিষ্ট ওয়েবসাইটে ট্রাফিক নিয়ে যায়।<br><strong>উদাহরণ:</strong> Search Baron, Conduit।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>ভাইরাস আক্রান্ত হওয়ার সাধারণ লক্ষণ ও স্প্যাম/ফিশিং ধারণা</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p><strong>কম্পিউটার ভাইরাসের লক্ষণসমূহ:</strong><br>
+              ১. কম্পিউটার ধীরগতির হয়ে যাওয়া ও ঘন ঘন হ্যাং (Hang) বা Crash করা।<br>
+              ২. ফাইলের আকার হঠাৎ বেড়ে যাওয়া, ফাইল হারিয়ে যাওয়া বা নাম স্বয়ংক্রিয়ভাবে বদলে যাওয়া।<br>
+              ৩. অপ্রত্যাশিত Error Message বা অনাকাঙ্ক্ষিত Pop-up ভেসে ওঠা।<br>
+              ৪. হার্ডডিস্কের ফাঁকা জায়গা হঠাৎ কমে যাওয়া এবং প্রোগ্রাম নিজে থেকেই চালু বা বন্ধ হয়ে যাওয়া।</p>
+              <p style="margin-top: var(--space-sm);"><strong>স্প্যাম ও ফিশিং:</strong> অযাচিত ইমেইল বা মেসেজ পাঠানোকে বলে <strong>Spamming</strong>। আর প্রতারণামূলক ইমেইল বা নকল লিংকের মাধ্যমে গোপন তথ্য (পাসওয়ার্ড/ব্যাংক তথ্য) হাতিয়ে নেওয়াকে বলে <strong>Phishing</strong> [BB AD 2022]।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-clarify">
+          <div class="callout-title"><span class="callout-pill">সতর্কতা ও সংশোধন</span> <span>বানান ও তথ্য সংক্রান্ত পিডিএফ সতর্কতা</span></div>
+          <ul class="callout-list">
+            <li><strong>VIRUS-এ "Siege" বনাম "Seize":</strong> একটি পিডিএফে "Vital Information Resources Under Seize" ছাপা হয়েছে। প্রচলিত ও সঠিক রূপ হলো <strong>Vital Information Resources Under Siege</strong> (অবরোধের অধীনে)।</li>
+            <li><strong>Phishing বানান:</strong> একটি পিডিএফে "Phising" লেখা হয়েছে; সঠিক বানান হলো <strong>Phishing</strong>।</li>
+            <li><strong>Adware ও দ্বিরুক্তি সংশোধন:</strong> একটি পিডিএফে অ্যাডওয়্যারের শুধু শিরোনাম ছিল, ব্যাখ্যা ছিল না—এখানে প্রমিত সংজ্ঞা যোগ করা হয়েছে। এছাড়া "নিজে নিজে নিজের প্রতিলিপি" এর পরিবর্তে প্রমিত রূপ "নিজে নিজের প্রতিলিপি" ব্যবহার করা হয়েছে।</li>
+          </ul>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="mw-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • ভাইরাস</span>
+                  <span class="flashcard-q">বিশ্বের প্রথম কম্পিউটার ভাইরাসের নাম কী, কে ও কত সালে এটি তৈরি করেন?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">প্রথম ভাইরাস: Creeper (ক্রিপার), ১৯৭১ সালে বব থমাস (Bob Thomas) ARPANET-এ তৈরি করেন। আর "ভাইরাস" নামকরণ করেন ফ্রেড কোহেন (১৯৮৩)।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="mw-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • ম্যালওয়্যার</span>
+                  <span class="flashcard-q">ভাইরাস, ওয়ার্ম ও ট্রোজান হর্সের মধ্যে মূল পার্থক্য কী?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">ভাইরাস: হোস্ট ফাইল লাগে, সংক্রমিত ফাইল চালালে ছড়ায়। ওয়ার্ম: হোস্ট লাগে না, নেটওয়ার্কে নিজেই ছড়ায়। ট্রোজান: উপকারী প্রোগ্রামের ছদ্মবেশে ঢোকে, নিজে ছড়ায় না।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="mw-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • ম্যালওয়্যার</span>
+                  <span class="flashcard-q">ফাইল এনক্রিপ্ট বা লক করে দিয়ে মুক্তিপণ দাবি করে কোন ম্যালওয়্যার?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Ransomware (র‍্যানসমওয়্যার)। যেমন: WannaCry, CryptoLocker, Locky।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-malware">ম্যালওয়্যার ও বিগত পরীক্ষার তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-malware" oninput="filterTable('malware', this.value)" placeholder="যেমন: WannaCry, Key Logger, CIH, Trojan…">
+            </div>
+            <span class="table-count num-bn" id="count-malware">মোট ৬টি তথ্যের মধ্যে ৬টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-malware">
+              <thead>
+                <tr>
+                  <th>ধরন</th>
+                  <th>হোস্ট লাগে? / নিজে ছড়ায়?</th>
+                  <th>মূল কাজ ও বিগত প্রশ্ন</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="ধরন">ভাইরাস (Virus)</td><td data-label="হোস্ট লাগে? / নিজে ছড়ায়?">হ্যাঁ / ফাইল চালালে</td><td data-label="মূল কাজ ও বিগত প্রশ্ন">ফাইল ও সিস্টেম নষ্ট (CIH [BREB], Creeper, Brain)</td></tr>
+                <tr><td data-label="ধরন">ওয়ার্ম (Worm)</td><td data-label="হোস্ট লাগে? / নিজে ছড়ায়?">না / হ্যাঁ, নেটওয়ার্কে</td><td data-label="মূল কাজ ও বিগত প্রশ্ন">নিজে কপি হয়ে নেটওয়ার্ক অচল [BEZA AD 20] (ILOVEYOU, Stuxnet)</td></tr>
+                <tr><td data-label="ধরন">ট্রোজান হর্স</td><td data-label="হোস্ট লাগে? / নিজে ছড়ায়?">না (ছদ্মবেশ) / না</td><td data-label="মূল কাজ ও বিগত প্রশ্ন">ই-মেইল অ্যাটাচমেন্টে ঢুকে গোপন নিয়ন্ত্রণ [৫০তম বিসিএস, Sonali Bank]</td></tr>
+                <tr><td data-label="ধরন">স্পাইওয়্যার (Spyware)</td><td data-label="হোস্ট লাগে? / নিজে ছড়ায়?">না / না</td><td data-label="মূল কাজ ও বিগত প্রশ্ন">তথ্য চুরি — Key Loggers [৩৮তম ও ৪৫তম বিসিএস]</td></tr>
+                <tr><td data-label="ধরন">র‍্যানসমওয়্যার</td><td data-label="হোস্ট লাগে? / নিজে ছড়ায়?">না / কখনো (WannaCry)</td><td data-label="মূল কাজ ও বিগত প্রশ্ন">তথ্য এনক্রিপ্ট করে মুক্তিপণ (Ransom) দাবি</td></tr>
+                <tr><td data-label="ধরন">অ্যাডওয়্যার ও রুটকিট</td><td data-label="হোস্ট লাগে? / নিজে ছড়ায়?">না / না</td><td data-label="মূল কাজ ও বিগত প্রশ্ন">অ্যাডওয়্যার বিজ্ঞাপন দেখায়; রুটকিট OS-এর গভীরে লুকিয়ে থাকে</td></tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-malware">কোনো তথ্য পাওয়া যায়নি।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">হোস্ট ফাইলে লুকিয়ে বাড়ে ভাইরাস, নেটওয়ার্কে নিজেই ছড়ায় ওয়ার্ম, ছদ্মবেশে ঢোকে ট্রোজান, তথ্য চুরি করে স্পাইওয়্যার, আর তালা লাগিয়ে টাকা চায় র‍্যানসমওয়্যার।</span>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('software')">← পূর্ববর্তী: ৫. সফটওয়্যার</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('security')">পরবর্তী: ৭. সাইবার নিরাপত্তা →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 7: CYBER SECURITY & FIREWALL ==================== -->
+      <section class="study-section" id="sec-security" aria-labelledby="heading-security">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০৭</span> <span>প্রতিরোধ ও নিরাপত্তা ব্যবস্থা</span></div>
+            <h2 class="section-heading" id="heading-security">সাইবার নিরাপত্তা ও ফায়ারওয়াল</h2>
+            <p class="section-lead">ক্ষতিকর ম্যালওয়্যার ও অননুমোদিত প্রবেশ ঠেকাতে অ্যান্টিভাইরাস, ফায়ারওয়াল, টু-ফ্যাক্টর অথেনটিকেশন (2FA), সঠিক অ্যাক্সেস নিয়ন্ত্রণ এবং নিয়মিত ব্যাকআপ—এই পাঁচটি সুরক্ষাবলয় অপরিহার্য।</p>
+          </div>
+          <button type="button" class="mark-done-btn" id="done-btn-security" onclick="toggleSectionDone('security')">পড়া সম্পন্ন চিহ্নিত করুন</button>
+        </div>
+
+        <div class="callout-exam">
+          <div class="callout-title"><span class="callout-pill">পরীক্ষায় আসে</span> <span>ফায়ারওয়াল ও অ্যান্টিভাইরাস থেকে কমন প্রশ্ন</span></div>
+          <ul class="callout-list">
+            <li><strong>৪৬তম বিসিএস ও BREB:</strong> বাইরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষায় সর্বাধিক ব্যবহৃত নিরাপত্তা ব্যবস্থা কোনটি? উত্তর: <strong>Firewall (ফায়ারওয়াল)</strong>।</li>
+            <li><strong>৪৩তম বিসিএস:</strong> নিচের কোনটি Anti-virus সফটওয়্যার নয়? (Norton / McAfee / Kaspersky / Oracle) — উত্তর: <strong>Oracle</strong> (এটি একটি RDBMS ডেটাবেজ সফটওয়্যার)।</li>
+            <li><strong>অন্যান্য "অ্যান্টিভাইরাস নয়" ফাঁদ:</strong> <strong>Security Point</strong> অ্যান্টিভাইরাস নয় (Dr. Solomon's Toolkit একটি পুরোনো অ্যান্টিভাইরাস); <strong>WinZip, Recuva, CCleaner</strong> ইউটিলিটি হলেও অ্যান্টিভাইরাস নয়।</li>
+            <li><strong>২ ধাপের নিরাপত্তা:</strong> লগইন করার সময় পাসওয়ার্ড যাচাই = <strong>Authentication</strong> (আগে হয়); লগইনের পর কোন ফাইল দেখতে পাবেন তা নির্ধারণ = <strong>Authorization</strong> (পরে হয়)।</li>
+          </ul>
+        </div>
+
+        <div class="interactive-box">
+          <h3 class="sub-heading">Authentication বনাম Authorization (ক্লিক করে ধাপ যাচাই করুন)</h3>
+          <div class="card-grid">
+            <div class="info-card">
+              <span class="info-card-tag">ধাপ ১ • পরিচয় যাচাই</span>
+              <div class="info-card-title">Authentication (অথেনটিকেশন)</div>
+              <p><strong>মূল প্রশ্ন:</strong> "তুমি কে?" — ব্যবহারকারীর সঠিক পরিচয় যাচাই করা।<br>
+              <strong>উপাদান:</strong> Username, Password, OTP, Fingerprint (2FA)।<br>
+              <strong>বাস্তব উদাহরণ:</strong> পাসওয়ার্ড ও OTP দিয়ে অ্যাকাউন্টে লগইন করা।</p>
+            </div>
+            <div class="info-card">
+              <span class="info-card-tag">ধাপ ২ • অধিকার নির্ধারণ</span>
+              <div class="info-card-title">Authorization (অথরাইজেশন)</div>
+              <p><strong>মূল প্রশ্ন:</strong> "তুমি কী করতে পারবে?" — লগইন সফল হওয়ার পর ব্যবহারকারী কী কী দেখার বা পরিবর্তন করার অনুমোদন রাখেন তা নির্ধারণ করা।<br>
+              <strong>উপাদান:</strong> Role-based permissions, Access Control List (ACL)।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>অ্যান্টিভাইরাস সফটওয়্যারের তালিকা ও প্রতিরোধের ৫ উপায়</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p><strong>অ্যান্টিভাইরাসের ৩ প্রধান কাজ:</strong> (১) ভাইরাস শনাক্ত করা, (২) ক্ষতিকর ফাইল অপসারণ করা, (৩) রিয়েল-টাইম সুরক্ষা প্রদান করা।</p>
+              <p style="margin-top: var(--space-sm);"><strong>জনপ্রিয় অ্যান্টিভাইরাসসমূহ:</strong> Microsoft Windows Defender (Windows-এর ডিফল্ট সুরক্ষা), Bitdefender, Norton 360, ESET NOD32 (দ্রুত ও হালকা), Kaspersky, Avast, Avira, Symantec, Panda, McAfee, AVG, Malwarebytes, Quick Heal, Dr. Solomon's Toolkit।</p>
+              <p style="margin-top: var(--space-sm);"><strong>নিরাপদ থাকার ৫ উপায়:</strong><br>
+              ১. নিয়মিত আপডেটকৃত বিশ্বস্ত অ্যান্টিভাইরাস ও ফায়ারওয়াল ব্যবহার করা।<br>
+              ২. অপারেটিং সিস্টেম ও সফটওয়্যার নিয়মিত আপডেট রাখা।<br>
+              ৩. অপরিচিত ই-মেইল অ্যাটাচমেন্ট, ফিশিং লিংক ও পাইরেটেড "ক্র্যাক/কী-জেন" ফাইল পরিহার করা (এগুলোতে ট্রোজান লুকানো থাকে)।<br>
+              ৪. টু-ফ্যাক্টর অথেনটিকেশন (2FA) সক্রিয় রাখা।<br>
+              ৫. ৩-২-১ নিয়মে (৩টি কপি, ২ ধরনের মাধ্যম, ১টি দূরে/ক্লাউডে) নিয়মিত ডেটা ব্যাকআপ রাখা।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout-clarify">
+          <div class="callout-title"><span class="callout-pill">সতর্কতা ও সংশোধন</span> <span>অ্যান্টিভাইরাস ও অথেনটিকেশন বানান সতর্কতা</span></div>
+          <ul class="callout-list">
+            <li><strong>Symantec ও Kaspersky বানান:</strong> একটি পিডিএফে "Symanatec" ও "Kasperasky" ভুল বানানে ছাপা হয়েছে। পরীক্ষায় সঠিক বানান <strong>Symantec</strong> এবং <strong>Kaspersky</strong> চিহ্নিত করতে হবে।</li>
+            <li><strong>শিরোনাম বানান:</strong> নোটে শিরোনামে "অ্যান্টিকেসন vs অথরাইজেশন" ছাপা ছিল; সঠিক শব্দ হলো <strong>অথেনটিকেশন (Authentication)</strong>।</li>
+          </ul>
+        </div>
+
+        <div class="flashcards-wrap">
+          <h3 class="sub-heading">ফ্ল্যাশকার্ড অনুশীলন</h3>
+          <div class="flashcard-grid">
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="sc-1" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ১ • ফায়ারওয়াল</span>
+                  <span class="flashcard-q">বাইরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষায় কী ব্যবহৃত হয়? [৪৬তম বিসিএস]</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Firewall (ফায়ারওয়াল)। এটি অননুমোদিত প্রবেশ ঠেকায় এবং নেটওয়ার্কের ট্রাফিক নিয়ন্ত্রণ করে।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="sc-2" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ২ • নিরাপত্তা</span>
+                  <span class="flashcard-q">Authentication ও Authorization-এর মধ্যে কোনটি আগে সম্পন্ন হয়?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">Authentication (পরিচয় যাচাই) প্রথম ধাপে সম্পন্ন হয়; এটি সফল হওয়ার পর দ্বিতীয় ধাপে Authorization (কাজের অনুমোদন) সম্পন্ন হয়।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+            <div class="flashcard">
+              <button type="button" class="flashcard-btn" data-card-id="sc-3" onclick="flipCard(this)">
+                <span class="flashcard-face flashcard-front">
+                  <span class="flashcard-tag">ফ্ল্যাশকার্ড ৩ • ব্যাকআপ</span>
+                  <span class="flashcard-q">ডেটা ব্যাকআপের ক্ষেত্রে বিশেষজ্ঞদের "৩-২-১" পরামর্শ কী?</span>
+                  <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="flashcard-tag">উত্তর</span>
+                  <span class="flashcard-a">গুরুত্বপূর্ণ ডেটার ৩টি কপি রাখা, ২ ধরনের মাধ্যমে (যেমন পিসি + এক্সটার্নাল ড্রাইভ) সংরক্ষণ এবং ১টি কপি দূরে বা ক্লাউডে (Google Drive/OneDrive) রাখা।</span>
+                  <span class="flashcard-hint">আবার ক্লিক করে সামনে ফিরুন</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-module">
+          <div class="table-controls">
+            <div class="search-field">
+              <label class="search-label" for="search-security">সাইবার নিরাপত্তা ও ফায়ারওয়ালের তথ্য খুঁজুন</label>
+              <input type="search" class="search-input" id="search-security" oninput="filterTable('security', this.value)" placeholder="যেমন: Firewall, 2FA, Oracle, ACL…">
+            </div>
+            <span class="table-count num-bn" id="count-security">মোট ৫টি তথ্যের মধ্যে ৫টি প্রদর্শিত</span>
+          </div>
+          <div class="table-scroll">
+            <table class="facts-table" id="table-security">
+              <thead>
+                <tr>
+                  <th>সুরক্ষা ব্যবস্থা</th>
+                  <th>কার্যকারিতা</th>
+                  <th>পরীক্ষার নোট</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="সুরক্ষা ব্যবস্থা">ফায়ারওয়াল (Firewall)</td><td data-label="কার্যকারিতা">বাইরের আক্রমণ ও অননুমোদিত প্রবেশ ঠেকায়</td><td data-label="পরীক্ষার নোট">৪৬তম বিসিএস ও BREB (সর্বাধিক ব্যবহৃত)</td></tr>
+                <tr><td data-label="সুরক্ষা ব্যবস্থা">অ্যান্টিভাইরাস</td><td data-label="কার্যকারিতা">ভাইরাস শনাক্ত, অপসারণ ও রিয়েল-টাইম সুরক্ষা</td><td data-label="পরীক্ষার নোট">Kaspersky, Symantec, Norton, Avast, Defender</td></tr>
+                <tr><td data-label="সুরক্ষা ব্যবস্থা">অ্যান্টিভাইরাস নয়</td><td data-label="কার্যকারিতা">Oracle (DBMS), Security Point, WinZip, CCleaner</td><td data-label="পরীক্ষার নোট">৪৩তম বিসিএস ও বিগত প্রশ্ন</td></tr>
+                <tr><td data-label="সুরক্ষা ব্যবস্থা">Authentication vs Authorization</td><td data-label="কার্যকারিতা">পরিচয় যাচাই (OTP/পাসওয়ার্ড) vs অনুমোদন (ACL/Role)</td><td data-label="পরীক্ষার নোট">১ম ধাপ অথেনটিকেশন, ২য় ধাপ অথরাইজেশন</td></tr>
+                <tr><td data-label="সুরক্ষা ব্যবস্থা">টু-ফ্যাক্টর (2FA) ও ব্যাকআপ</td><td data-label="কার্যকারিতা">দ্বিতীয় স্তরের কোড + ৩-২-১ নিয়মে ব্যাকআপ</td><td data-label="পরীক্ষার নোট">র‍্যানসমওয়্যার থেকে পুনরুদ্ধারের সেরা উপায়</td></tr>
+              </tbody>
+            </table>
+            <div class="empty-row-msg" id="empty-security">কোনো তথ্য পাওয়া যায়নি।</div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">অননুমোদিত প্রবেশ আটকায় ফায়ারওয়াল, ক্ষতিকর প্রোগ্রাম সরায় অ্যান্টিভাইরাস, পরিচয় যাচাই করে অথেনটিকেশন, আর ডেটা বাঁচিয়ে রাখে নিয়মিত ব্যাকআপ।</span>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('malware')">← পূর্ববর্তী: ৬. ভাইরাস ও ম্যালওয়্যার</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('quiz')">পরবর্তী: ৮. মডেল কুইজ (২০ প্রশ্ন) →</button>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 8: 20-QUESTION INTERACTIVE QUIZ ==================== -->
+      <section class="study-section" id="sec-quiz" aria-labelledby="heading-quiz">
+        <div class="section-header">
+          <div class="section-title-group">
+            <div class="section-kicker"><span class="index-badge">০৮</span> <span>মূল্যায়ন ও অনুশীলন</span></div>
+            
+<!-- VISUAL-ICT: ict69-software-stack -->
+<div class="ict-visual" data-visual="ict69-software-stack">
+<h3 class="ict-visual-title">চিত্র: সফটওয়্যারের পাঁচ স্তর (নিচ থেকে উপরে)</h3>
+<svg viewBox="0 0 760 310" width="100%" role="img" aria-label="সফটওয়্যারের পাঁচ স্তর (নিচ থেকে উপরে)" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="16" width="640" height="44" rx="8" fill="#174957" fill-opacity="0.14" stroke="#174957" stroke-width="1.6"/><text x="380" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">ব্যবহারকারী (হিউম্যানওয়্যার / লাইভওয়্যার)</text><rect x="80" y="72" width="600" height="44" rx="8" fill="#d99000" fill-opacity="0.14" stroke="#d99000" stroke-width="1.6"/><text x="380" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">অ্যাপ্লিকেশন সফটওয়্যার</text><rect x="100" y="128" width="560" height="44" rx="8" fill="#2b6e52" fill-opacity="0.14" stroke="#2b6e52" stroke-width="1.6"/><text x="380" y="156" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">অপারেটিং সিস্টেম + ড্রাইভার + ইউটিলিটি</text><rect x="120" y="184" width="520" height="44" rx="8" fill="#b84a39" fill-opacity="0.14" stroke="#b84a39" stroke-width="1.6"/><text x="380" y="212" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">ফার্মওয়্যার (BIOS / UEFI)</text><rect x="140" y="240" width="480" height="44" rx="8" fill="#2f3e75" fill-opacity="0.14" stroke="#2f3e75" stroke-width="1.6"/><text x="380" y="268" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">হার্ডওয়্যার (CPU, RAM, ডিস্ক)</text></svg>
+</div>
+<h2 class="section-heading" id="heading-quiz">বিসিএস মডেল কুইজ (২০টি প্রশ্ন)</h2>
+            <p class="section-lead">সবকটি অধ্যায় থেকে সমানভাবে নির্বাচিত ২০টি প্রশ্ন। যেকোনো বিকল্পে ক্লিক করলে তাৎক্ষণিক সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা দেখতে পাবেন।</p>
+          </div>
+        </div>
+
+        <div class="quiz-summary-card" id="quizSummaryCard">
+          <div class="quiz-stats-row">
+            <div class="quiz-stat">
+              <div class="quiz-stat-label">উত্তর দেওয়া হয়েছে</div>
+              <div class="quiz-stat-val num-bn" id="quizAnsweredCount">০ / ২০</div>
+            </div>
+            <div class="quiz-stat">
+              <div class="quiz-stat-label">সঠিক উত্তর</div>
+              <div class="quiz-stat-val num-bn" id="quizCorrectCount">০</div>
+            </div>
+            <div class="quiz-stat">
+              <div class="quiz-stat-label">ভুল উত্তর</div>
+              <div class="quiz-stat-val num-bn" id="quizWrongCount">০</div>
+            </div>
+            <div class="quiz-stat">
+              <div class="quiz-stat-label">সাফল্যের হার</div>
+              <div class="quiz-stat-val num-bn" id="quizPercent">০%</div>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track" aria-label="কুইজ অগ্রগতি">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+
+          <div class="quiz-actions-row">
+            <span id="quizStatusMessage" class="num-bn">কুইজ শুরু করতে নিচের যেকোনো প্রশ্নের উত্তর নির্বাচন করুন।</span>
+            <button type="button" class="pager-btn" id="quizRetryBtn" onclick="resetQuiz(this)">পুনরায় চেষ্টা করুন</button>
+          </div>
+        </div>
+
+        <div class="quiz-list" id="quizContainer"></div>
+
+        <div class="section-pager">
+          <button type="button" class="pager-btn" onclick="switchTab('security')">← পূর্ববর্তী: ৭. সাইবার নিরাপত্তা</button>
+          <button type="button" class="pager-btn is-primary" onclick="switchTab('overview')">প্রথম অধ্যায়ে ফিরুন</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <strong>তথ্যসূত্র ও ভিত্তি:</strong>
+      <span>অপারেটিং সিস্টেম ও কম্পিউটার সিস্টেম নোটবুক (আইসিটি এক্সপার্ট লেকচার ০৬, ১২ ও ১৩; নোট #৬ ও #৭; টপিক পাঠ ও কুইক রিভিশন সামারি; এবং ৩২তম–৫০তম বিসিএস ও ব্যাংক নিয়োগ পরীক্ষার প্রশ্নোত্তর)।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(num) {
+      return String(num).replace(/[0-9]/g, function (d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    const SECTION_IDS = ['overview', 'programming', 'translator', 'algorithm', 'software', 'malware', 'security', 'quiz'];
+    const READABLE_SECTIONS = ['overview', 'programming', 'translator', 'algorithm', 'software', 'malware', 'security'];
+    const TOTAL_FLASHCARDS = 21;
+
+    const LAYER_DATA = {
+      human: {
+        title: `৫. ব্যবহারকারী (হিউম্যানওয়্যার / লাইভওয়্যার)`,
+        desc: `কম্পিউটার চালানো ও প্রোগ্রাম তৈরির সঙ্গে যুক্ত মানুষ। ব্যবহারকারী অ্যাপ্লিকেশন সফটওয়্যারকে কাজের নির্দেশ দেন—যেমন লেখা, হিসাব কষা বা ব্রাউজ করা।`,
+        example: `উদাহরণ: ছাত্র, অফিসকর্মী, প্রোগ্রামার, অপারেটর, সিস্টেম অ্যানালিস্ট।`
+      },
+      app: {
+        title: `৪. অ্যাপ্লিকেশন সফটওয়্যার (আমার কাজ)`,
+        desc: `সরাসরি ব্যবহারকারীর নির্দিষ্ট কাজ সম্পাদন করে। এটি নিজে হার্ডওয়্যার স্পর্শ করে না, বরং অপারেটিং সিস্টেমকে ফাইল খোলা বা প্রিন্ট করার নির্দেশ দেয়।`,
+        example: `উদাহরণ: MS Word, MS Excel, Chrome, Photoshop, ব্যাংকিং সফটওয়্যার।`
+      },
+      os: {
+        title: `৩. অপারেটিং সিস্টেম + ড্রাইভার + ইউটিলিটি`,
+        desc: `হার্ডওয়্যার ও ব্যবহারকারীর মধ্যে ইন্টারফেস বা ব্যবস্থাপক হিসেবে কাজ করে। মেমোরি, প্রসেস ও ফাইল নিয়ন্ত্রণ করে, ড্রাইভার যন্ত্রের সঙ্গে কথা বলে এবং ইউটিলিটি রক্ষণাবেক্ষণ করে।`,
+        example: `উদাহরণ: Windows, Linux, Android; প্রিন্টার ড্রাইভার; অ্যান্টিভাইরাস ও WinZip।`
+      },
+      firmware: {
+        title: `২. ফার্মওয়্যার (BIOS / UEFI)`,
+        desc: `কারখানাতেই ROM বা ফ্ল্যাশ মেমোরিতে স্থায়ীভাবে লেখা প্রোগ্রাম। বিদ্যুৎ এলেই চালু হয়ে যন্ত্রাংশ পরীক্ষা (POST) করে ও বুট ডিস্ক থেকে অপারেটিং সিস্টেম মেমোরিতে তোলে।`,
+        example: `উদাহরণ: BIOS, UEFI, রাউটার ও ওয়াশিং মেশিনের নিয়ন্ত্রক কোড।`
+      },
+      hardware: {
+        title: `১. হার্ডওয়্যার (ভৌত যন্ত্র)`,
+        desc: `কম্পিউটারের যেসব অংশ চোখে দেখা যায় ও স্পর্শ করা যায়। এটি কেবল ০ এবং ১-এর মেশিন-নির্দেশ বোঝে এবং সফটওয়্যার ছাড়া অচল।`,
+        example: `উদাহরণ: CPU, RAM, SSD/হার্ডডিস্ক, মাদারবোর্ড, কীবোর্ড, মনিটর।`
+      }
+    };
+
+    const CODE_STEPS = [
+      {
+        title: `ধাপ ১/৫: প্রোগ্রামার লেখেন — সোর্স কোড`,
+        snippet: `x = a + b;`,
+        desc: `মানুষের পড়ার মতো লেখা: "a আর b যোগ করে x-এ রাখো"। CPU এটি সরাসরি বোঝে না; এটি তার কাছে কেবল কয়েকটি অক্ষর মাত্র।`
+      },
+      {
+        title: `ধাপ ২/৫: কম্পাইলারের লেক্সার ও পার্সার — টোকেন`,
+        snippet: `[x] [=] [a] [+] [b] [;]`,
+        desc: `কম্পাইলার প্রথমে লেখাকে শব্দ বা টোকেনে ভাঙে এবং ব্যাকরণ (পার্সিং) মিলিয়ে দেখে। এখানে কোনো ভুল ধরা পড়লে তাকে Syntax Error বলে।`
+      },
+      {
+        title: `ধাপ ৩/৫: কম্পাইলারের কোড-জেনারেটর — অ্যাসেম্বলি`,
+        snippet: `LOAD a\nADD b\nSTORE x`,
+        desc: `অর্থ বুঝে কম্পাইলার একে CPU-র ছোট ছোট নেমনিক নির্দেশে ভাঙে: a আনো, b যোগ করো এবং ফলাফল মেমোরির x ঘরে রাখো।`
+      },
+      {
+        title: `ধাপ ৪/৫: অ্যাসেম্বলার — বাইনারি মেশিন কোড`,
+        snippet: `0001 0110 / 0010 0111 / 0011 0101`,
+        desc: `প্রতিটি নির্দেশ এখন ০ ও ১-এর বাইনারি সংখ্যা (অপকোড + ঠিকানা)। এটিই CPU-র একমাত্র নিজস্ব ভাষা এবং এটি নির্দিষ্ট CPU-পরিবারের জন্য তৈরি।`
+      },
+      {
+        title: `ধাপ ৫/৫: লোডার ও CPU — নির্বাহ (Execution)`,
+        snippet: `Fetch -> Decode -> Execute (× ৩ নির্দেশ)`,
+        desc: `লোডার মেশিন কোডকে RAM-এ তোলে এবং CPU প্রতিটি নির্দেশ ফেচ-ডিকোড-এক্সিকিউট করে চূড়ান্ত যোগফল বের করে।`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `১. সারসংক্ষেপ`,
+        q: `কম্পিউটার তৈরির সময় ROM বা ফ্ল্যাশ মেমোরিতে স্থায়ীভাবে রাখা প্রোগ্রামকে কী বলা হয়?`,
+        options: [`অ্যাপ্লিকেশন সফটওয়্যার`, `ফার্মওয়্যার`, `মিডলওয়্যার`, `শেয়ারওয়্যার`],
+        answer: 1,
+        explanation: `ফার্মওয়্যার (যেমন BIOS বা UEFI) কারখানাতেই ROM বা ফ্ল্যাশে স্থায়ীভাবে লেখা থাকে; বিদ্যুৎ চলে গেলেও এটি মুছে যায় না।`
+      },
+      {
+        topic: `১. সারসংক্ষেপ`,
+        q: `সফটওয়্যারের তিনটি মৌলিক উপাদান কী কী?`,
+        options: [`হার্ডওয়্যার, ডেটা ও নেটওয়ার্ক`, `প্রোগ্রাম, ডেটা ও ডকুমেন্টেশন`, `কোড, ইন্টারনেট ও CPU`, `বাগ, ডিবাগ ও আউটপুট`],
+        answer: 1,
+        explanation: `একটি পূর্ণাঙ্গ সফটওয়্যারে তিনটি জিনিস থাকে: প্রোগ্রাম (নির্দেশমালা), ডেটা এবং ডকুমেন্টেশন (ব্যবহার-নির্দেশিকা)।`
+      },
+      {
+        topic: `২. প্রোগ্রাম ও ভাষা`,
+        q: `যে প্রোগ্রামিং ভাষায় সবকিছু কেবল ০ ও ১-এর বাইনারি কোডে লেখা হয়, তাকে কী বলে? [৪১তম বিসিএস]`,
+        options: [`অ্যাসেম্বলি ভাষা`, `উচ্চস্তরের ভাষা`, `মেশিন ভাষা`, `চতুর্থ প্রজন্মের ভাষা`],
+        answer: 2,
+        explanation: `মেশিন ভাষা (1GL) কেবল ০ এবং ১ বাইনারি কোডে লেখা হয়। CPU সরাসরি এটি বুঝতে পারে, তাই কোনো অনুবাদক লাগে না।`
+      },
+      {
+        topic: `২. প্রোগ্রাম ও ভাষা`,
+        q: `একই নামে একাধিক ফাংশন তৈরি করা কিন্তু তাদের প্যারামিটারের সংখ্যা বা ডেটা টাইপ ভিন্ন হওয়াকে কী বলে? [১০তম বিসিএস]`,
+        options: [`Inheritance`, `Encapsulation`, `Function Overloading`, `Abstraction`],
+        answer: 2,
+        explanation: `একে Function Overloading বলে, যা Object-Oriented Programming (OOP)-এর Polymorphism ধারণার অংশ।`
+      },
+      {
+        topic: `২. প্রোগ্রাম ও ভাষা`,
+        q: `কৃত্রিম বুদ্ধিমত্তা (AI) প্রয়োগের জন্য প্রদত্ত ভাষাগুলোর মধ্যে কোনটি ব্যবহৃত হয়?`,
+        options: [`শুধুমাত্র COBOL`, `Python ও LISP উভয়ই`, `শুধুমাত্র HTML`, `WordStar`],
+        answer: 1,
+        explanation: `LISP কৃত্রিম বুদ্ধিমত্তার আদি ভাষা এবং Python আধুনিক AI ও মেশিন লার্নিংয়ে সর্বাধিক ব্যবহৃত ভাষাগুলোর একটি (৫ম প্রজন্মের লজিক ভাষা Prolog-ও AI-তে ব্যবহৃত হয়)।`
+      },
+      {
+        topic: `৩. অনুবাদক প্রোগ্রাম`,
+        q: `নিচের কোন বিবৃতিটি কম্পাইলার সম্পর্কে সঠিক? [৪৬তম বিসিএস]`,
+        options: [`এটি এক লাইন করে অনুবাদ করে`, `এটি একবারে পুরো প্রোগ্রাম অনুবাদ করে`, `এটি Object File তৈরি করে না`, `এটি শুধু অ্যাসেম্বলি ভাষা অনুবাদ করে`],
+        answer: 1,
+        explanation: `কম্পাইলার উচ্চস্তরের ভাষায় লেখা সম্পূর্ণ প্রোগ্রামকে একবারে মেশিন কোডে অনুবাদ করে এবং আলাদা Object বা Executable ফাইল তৈরি করে।`
+      },
+      {
+        topic: `৩. অনুবাদক প্রোগ্রাম`,
+        q: `একজন প্রোগ্রামারের লেখা প্রোগ্রামের কোন ধরনের ত্রুটি কম্পাইলার ধরতে পারে না?`,
+        options: [`Syntax Error`, `ব্যাকরণগত ভুল`, `Logical Error`, `কীওয়ার্ড বানান ভুল`],
+        answer: 2,
+        explanation: `কম্পাইলার Syntax Error (বাক্যগত ভুল) ধরতে পারে, কিন্তু Logical Error ধরতে পারে না—কারণ লজিক্যাল ভুলে কোডের ব্যাকরণ ঠিক থাকে, শুধু সূত্র বা শর্ত ভুল থাকায় ফলাফল ভুল আসে।`
+      },
+      {
+        topic: `৩. অনুবাদক প্রোগ্রাম`,
+        q: `কোন অনুবাদক প্রোগ্রামটি উৎস প্রোগ্রামকে এক লাইন করে মেশিন কোডে রূপান্তর করে ও তাৎক্ষণিক নির্বাহ করে?`,
+        options: [`কম্পাইলার`, `ইন্টারপ্রেটার`, `লিংকার`, `লোডার`],
+        answer: 1,
+        explanation: `ইন্টারপ্রেটার (Interpreter) লাইন বাই লাইন অনুবাদ ও নির্বাহ করে, আলাদা Object File তৈরি করে না এবং প্রথম ভুল লাইনেই থেমে যায়।`
+      },
+      {
+        topic: `৪. অ্যালগরিদম ও ফ্লোচার্ট`,
+        q: `ফ্লোচার্টে Diamond (হীরক/রম্বস) প্রতীক সাধারণত কী নির্দেশ করে?`,
+        options: [`প্রোগ্রাম শুরু বা শেষ`, `গাণিতিক প্রক্রিয়াকরণ`, `ইনপুট ও আউটপুট`, `সিদ্ধান্ত গ্রহণ (Decision)`],
+        answer: 3,
+        explanation: `ফ্লোচার্টে Diamond প্রতীক দিয়ে শর্ত যাচাই বা সিদ্ধান্ত গ্রহণ (Decision) নির্দেশ করা হয়; ইনপুট/আউটপুটের জন্য সামান্তরিক (Parallelogram) ব্যবহৃত হয়।`
+      },
+      {
+        topic: `৪. অ্যালগরিদম ও ফ্লোচার্ট`,
+        q: `পিসির প্রোগ্রামের কর্মদক্ষতা বাড়ানোর সর্বোত্তম পথ কোনটি? [৫০তম বিসিএস]`,
+        options: [`ফাইল সাইজ বড় করা`, `asymptotically faster অ্যালগরিদম ব্যবহার`, `রঙিন ইন্টারফেস যোগ করা`, `ডিফ্র্যাগমেন্টার চালানো`],
+        answer: 1,
+        explanation: `৫০তম বিসিএস-এর প্রশ্ন অনুযায়ী, প্রোগ্রামের কর্মদক্ষতা বাড়ানোর সর্বোত্তম উপায় হলো asymptotically faster অ্যালগরিদম ব্যবহার করা।`
+      },
+      {
+        topic: `৪. অ্যালগরিদম ও ফ্লোচার্ট`,
+        q: `কোনো ডেটা স্ট্রাকচারে LIFO (Last In, First Out) নীতি অনুসৃত হয়?`,
+        options: [`Queue`, `Stack`, `Array`, `Flowchart`],
+        answer: 1,
+        explanation: `Stack ডেটা স্ট্রাকচার LIFO নীতি মেনে চলে; আর Queue মেনে চলে FIFO (First In, First Out) নীতি।`
+      },
+      {
+        topic: `৫. সফটওয়্যার`,
+        q: `নিচের কোনটি System Software নয়? [৪৪তম বিসিএস]`,
+        options: [`Linux`, `Microsoft Windows`, `Mozilla Firefox`, `MS-DOS`],
+        answer: 2,
+        explanation: `Mozilla Firefox একটি ওয়েব ব্রাউজার, যা ব্যবহারকারীর নির্দিষ্ট কাজ করে—তাই এটি অ্যাপ্লিকেশন সফটওয়্যার (সিস্টেম সফটওয়্যার নয়)।`
+      },
+      {
+        topic: `৫. সফটওয়্যার`,
+        q: `কোন Job Scheduling Policy স্টার্ভেশন (Starvation) থেকে মুক্ত? [৪৩তম বিসিএস]`,
+        options: [`SJF`, `Priority Scheduling`, `Round-robin`, `FCFS`],
+        answer: 2,
+        explanation: `Round-robin নীতিতে প্রতিটি কাজ ঘুরে ঘুরে সমান সময়-খণ্ড (quantum) পায় বলে কোনো কাজ অনন্তকাল অপেক্ষায় থাকে না (Starvation-মুক্ত)।`
+      },
+      {
+        topic: `৫. সফটওয়্যার`,
+        q: `প্রোগ্রাম থেকে কপি বা কাট করা ডেটা পেস্ট করার আগ পর্যন্ত অস্থায়ীভাবে কোথায় থাকে? [৩৫তম বিসিএস]`,
+        options: [`Hard Disk`, `Terminal`, `Clipboard`, `BIOS`],
+        answer: 2,
+        explanation: `কপি বা কাট করা তথ্য পেস্টের আগ পর্যন্ত RAM-এর একটি অস্থায়ী অংশ Clipboard-এ জমা থাকে।`
+      },
+      {
+        topic: `৬. ভাইরাস ও ম্যালওয়্যার`,
+        q: `VIRUS-এর সঠিক পূর্ণরূপ কী?`,
+        options: [`Vital Information Resources Under Seize`, `Vital Information Resources Under Siege`, `Virtual Internet Resource Under System`, `Visual Information Recovery Utility System`],
+        answer: 1,
+        explanation: `VIRUS-এর প্রচলিত ও সঠিক পূর্ণরূপ Vital Information Resources Under Siege ("Siege" অর্থ অবরোধ, "Seize" নয়)।`
+      },
+      {
+        topic: `৬. ভাইরাস ও ম্যালওয়্যার`,
+        q: `নিচের কোনটি Spyware-এর উদাহরণ? [৪৫তম বিসিএস]`,
+        options: [`Avast`, `Key Loggers`, `Norton`, `Kaspersky`],
+        answer: 1,
+        explanation: `Key Loggers হলো স্পাইওয়্যার, যা ব্যবহারকারীর অজান্তে কীবোর্ডে টাইপ করা তথ্য গোপনে ধারণ করে। বাকিগুলো অ্যান্টিভাইরাস সফটওয়্যার।`
+      },
+      {
+        topic: `৬. ভাইরাস ও ম্যালওয়্যার`,
+        q: `কম্পিউটার সায়েন্সে Trojan Horse একটি কী এবং সাধারণত কীভাবে প্রবেশ করে? [৫০তম বিসিএস ও Sonali Bank 16]`,
+        options: [`সিস্টেম ড্রাইভার; প্রিন্টারের মাধ্যমে`, `ম্যালওয়্যার; ই-মেইল অ্যাটাচমেন্ট ও ছদ্মবেশী ফাইলে`, `অ্যান্টিভাইরাস; আপডেটের মাধ্যমে`, `প্রোগ্রামিং ভাষা; কম্পাইলারের মাধ্যমে`],
+        answer: 1,
+        explanation: `Trojan Horse একটি ক্ষতিকর ম্যালওয়্যার, যা উপকারী সফটওয়্যারের ছদ্মবেশে সাধারণত ই-মেইল অ্যাটাচমেন্ট বা ক্র্যাক ফাইলের মাধ্যমে সিস্টেমে প্রবেশ করে।`
+      },
+      {
+        topic: `৭. সাইবার নিরাপত্তা ও ফায়ারওয়াল`,
+        q: `বাইরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ক রক্ষায় সর্বাধিক ব্যবহৃত নিরাপত্তা ব্যবস্থা কোনটি? [৪৬তম বিসিএস ও BREB]`,
+        options: [`WinZip`, `Firewall`, `Compiler`, `Defragmenter`],
+        answer: 1,
+        explanation: `Firewall (ফায়ারওয়াল) হলো অননুমোদিত প্রবেশ ও বাইরের আক্রমণ থেকে প্রাইভেট নেটওয়ার্ককে সুরক্ষিত রাখার প্রধান নিরাপত্তা ব্যবস্থা।`
+      },
+      {
+        topic: `৭. সাইবার নিরাপত্তা ও ফায়ারওয়াল`,
+        q: `নিচের কোনটি Anti-virus সফটওয়্যার নয়? [৪৩তম বিসিএস]`,
+        options: [`Norton`, `McAfee`, `Kaspersky`, `Oracle`],
+        answer: 3,
+        explanation: `Oracle একটি RDBMS (Relational Database Management System) ডেটাবেজ সফটওয়্যার, কোনো অ্যান্টিভাইরাস প্রোগ্রাম নয়।`
+      },
+      {
+        topic: `৭. সাইবার নিরাপত্তা ও ফায়ারওয়াল`,
+        q: `পাসওয়ার্ড বা OTP দিয়ে ব্যবহারকারীর পরিচয় যাচাই করাকে কী বলে, এবং এটি কোন ধাপে সম্পন্ন হয়?`,
+        options: [`Authorization; প্রথম ধাপে`, `Authentication; প্রথম ধাপে`, `Encryption; দ্বিতীয় ধাপে`, `Compression; শেষ ধাপে`],
+        answer: 1,
+        explanation: `পরিচয় যাচাই ("তুমি কে?") হলো Authentication, যা প্রথম ধাপে সম্পন্ন হয়। লগইন সফল হওয়ার পর দ্বিতীয় ধাপে Authorization (কী করতে পারবে) নির্ধারিত হয়।`
+      }
+    ];
+
+    let appState = {
+      activeTab: 'overview',
+      theme: 'light',
+      showAll: false,
+      readSections: [],
+      flippedCards: [],
+      quizAnswers: {}
+    };
+
+    function applyTheme(theme) {
+      appState.theme = theme === 'dark' ? 'dark' : 'light';
+      if (appState.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const label = document.getElementById('themeBtnLabel');
+      if (label) {
+        label.textContent = appState.theme === 'dark' ? `দিনের মোড` : `রাতের মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      if (SECTION_IDS.indexOf(tabId) === -1) return;
+      appState.activeTab = tabId;
+      if (appState.showAll) {
+        appState.showAll = false;
+        document.body.classList.remove('show-all-sections');
+        const viewBtn = document.getElementById('viewAllBtn');
+        if (viewBtn) viewBtn.textContent = `সব অধ্যায় একসাথে দেখুন`;
+      }
+
+      SECTION_IDS.forEach(function (id) {
+        const btn = document.getElementById('tab-' + id);
+        const sec = document.getElementById('sec-' + id);
+        const active = id === tabId;
+        if (btn) btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (sec) {
+          if (active) sec.classList.add('is-active');
+          else sec.classList.remove('is-active');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+    }
+
+    function toggleShowAll() {
+      appState.showAll = !appState.showAll;
+      const viewBtn = document.getElementById('viewAllBtn');
+      if (appState.showAll) {
+        document.body.classList.add('show-all-sections');
+        if (viewBtn) viewBtn.textContent = `ট্যাব ভিউতে ফিরুন`;
+      } else {
+        document.body.classList.remove('show-all-sections');
+        if (viewBtn) viewBtn.textContent = `সব অধ্যায় একসাথে দেখুন`;
+        switchTab(appState.activeTab);
+        return;
+      }
+      saveState();
+    }
+
+    function toggleSectionDone(secId) {
+      const idx = appState.readSections.indexOf(secId);
+      if (idx === -1) {
+        appState.readSections.push(secId);
+      } else {
+        appState.readSections.splice(idx, 1);
+      }
+      renderDoneStates();
+      saveState();
+    }
+
+    function renderDoneStates() {
+      READABLE_SECTIONS.forEach(function (id) {
+        const done = appState.readSections.indexOf(id) !== -1;
+        const btn = document.getElementById('done-btn-' + id);
+        const tab = document.getElementById('tab-' + id);
+        if (btn) {
+          if (done) {
+            btn.classList.add('is-done');
+            btn.textContent = ` পড়া সম্পন্ন হয়েছে`;
+          } else {
+            btn.classList.remove('is-done');
+            btn.textContent = `পড়া সম্পন্ন চিহ্নিত করুন`;
+          }
+        }
+        if (tab) {
+          if (done) tab.classList.add('is-done');
+          else tab.classList.remove('is-done');
+        }
+      });
+      const kpiRead = document.getElementById('kpiReadCount');
+      if (kpiRead) {
+        kpiRead.textContent = toBn(appState.readSections.length) + ` / ` + toBn(READABLE_SECTIONS.length);
+      }
+    }
+
+    function selectLayer(layerKey) {
+      const data = LAYER_DATA[layerKey];
+      if (!data) return;
+      const btns = document.querySelectorAll('.layer-btn');
+      btns.forEach(function (b) {
+        if (b.getAttribute('data-layer') === layerKey) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+      const titleEl = document.getElementById('layerTitle');
+      const descEl = document.getElementById('layerDesc');
+      const exEl = document.getElementById('layerExample');
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (exEl) exEl.innerHTML = `<strong>` + data.example.split(':')[0] + `:</strong>` + data.example.split(':').slice(1).join(':');
+    }
+
+    function selectCodeStep(idx, btn) {
+      const step = CODE_STEPS[idx];
+      if (!step) return;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('is-active'); });
+      }
+      if (btn) btn.classList.add('is-active');
+      const t = document.getElementById('codeStepTitle');
+      const s = document.getElementById('codeStepSnippet');
+      const d = document.getElementById('codeStepDesc');
+      if (t) t.textContent = step.title;
+      if (s) s.textContent = step.snippet;
+      if (d) d.textContent = step.desc;
+    }
+
+    function filterGenerations(cat, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('is-active'); });
+      }
+      if (btn) btn.classList.add('is-active');
+      const grid = document.getElementById('genGrid');
+      if (!grid) return;
+      grid.querySelectorAll('.info-card').forEach(function (card) {
+        const g = card.getAttribute('data-gen');
+        card.style.display = (cat === 'all' || g === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function filterMalware(cat, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.filter-pill').forEach(function (p) { p.classList.remove('is-active'); });
+      }
+      if (btn) btn.classList.add('is-active');
+      const grid = document.getElementById('malwareGrid');
+      if (!grid) return;
+      grid.querySelectorAll('.info-card').forEach(function (card) {
+        const m = card.getAttribute('data-mal');
+        card.style.display = (cat === 'all' || m === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleAccordion(triggerBtn) {
+      if (!triggerBtn) return;
+      const expanded = triggerBtn.getAttribute('aria-expanded') === 'true';
+      triggerBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const panel = triggerBtn.nextElementSibling;
+      if (panel) {
+        if (expanded) panel.classList.remove('is-open');
+        else panel.classList.add('is-open');
+      }
+    }
+
+    function flipCard(btn) {
+      if (!btn) return;
+      const cardId = btn.getAttribute('data-card-id');
+      btn.classList.toggle('is-flipped');
+      if (cardId && appState.flippedCards.indexOf(cardId) === -1) {
+        appState.flippedCards.push(cardId);
+        updateFlipKpi();
+        saveState();
+      }
+    }
+
+    function updateFlipKpi() {
+      const el = document.getElementById('kpiFlipCount');
+      if (el) {
+        el.textContent = toBn(appState.flippedCards.length) + ` / ` + toBn(TOTAL_FLASHCARDS);
+      }
+    }
+
+    function filterTable(secKey, query) {
+      const table = document.getElementById('table-' + secKey);
+      const countEl = document.getElementById('count-' + secKey);
+      const emptyEl = document.getElementById('empty-' + secKey);
+      if (!table) return;
+
+      const q = (query || '').trim().toLowerCase();
+      const rows = table.querySelectorAll('tbody tr');
+      let visible = 0;
+
+      rows.forEach(function (row) {
+        const text = (row.textContent || '').toLowerCase();
+        const match = !q || text.indexOf(q) !== -1;
+        if (match) {
+          row.classList.remove('is-hidden');
+          visible += 1;
+        } else {
+          row.classList.add('is-hidden');
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = `মোট ` + toBn(rows.length) + `টি তথ্যের মধ্যে ` + toBn(visible) + `টি প্রদর্শিত`;
+      }
+      if (emptyEl) {
+        if (visible === 0) emptyEl.classList.add('is-visible');
+        else emptyEl.classList.remove('is-visible');
+      }
+    }
+
+    var quizPageIdx = 0;
+var quizVisibleTotal = 0;
+function quizPagerHtml() {
+  var total = quizVisibleTotal || 1;
+  var prevDis = quizPageIdx === 0 ? `disabled` : ``;
+  var isLast = quizPageIdx >= total - 1;
+  return `<div class="quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);"><button type="button" class="btn" id="quiz-prev-btn" ${prevDis} onclick="quizPrevPage()">পূর্ববর্তী প্রশ্ন</button><span class="dossier-meta">প্রশ্ন ${toBn(quizPageIdx + 1)} / ${toBn(total)}</span><button type="button" class="btn" id="quiz-next-btn" onclick="quizNextPage()">${isLast ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button></div>`;
+}
+function quizPrevPage() {
+  if (quizPageIdx > 0) { quizPageIdx--; buildQuiz(); }
+}
+function quizNextPage() {
+  if (quizPageIdx < quizVisibleTotal - 1) { quizPageIdx++; buildQuiz(); }
+  else {
+    var sum = document.querySelector(`[id*="quiz-summary"], [id*="quiz-stats"], [id*="quiz-scoreboard"], [id*="quiz-result"], [id*="quiz-final"]`);
+    if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+function buildQuiz() {
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+      const optionLabels = ['ক', 'খ', 'গ', 'ঘ'];
+      let html = '';
+
+            quizVisibleTotal = QUIZ_QUESTIONS.length;
+      if (quizPageIdx >= quizVisibleTotal) quizPageIdx = Math.max(0, quizVisibleTotal - 1);
+      QUIZ_QUESTIONS.slice(quizPageIdx, quizPageIdx + 1).forEach(function (item, qIdx) {
+        qIdx = quizPageIdx;
+        const chosen = appState.quizAnswers[String(qIdx)];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === item.answer;
+
+        html += `<article class="quiz-card" id="quiz-card-` + qIdx + `">`;
+        html += `<div class="quiz-q-meta">`;
+        html += `<span class="quiz-q-topic">` + item.topic + `</span>`;
+        html += `<span class="dossier-meta num-bn">প্রশ্ন ` + toBn(qIdx + 1) + ` / ` + toBn(QUIZ_QUESTIONS.length) + `</span>`;
+        html += `</div>`;
+        html += `<h3 class="quiz-q-text"><span class="num-bn">` + toBn(qIdx + 1) + `. </span>` + item.q + `</h3>`;
+        html += `<div class="quiz-options">`;
+
+        item.options.forEach(function (optText, optIdx) {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (optIdx === item.answer) cls += ' is-correct';
+            else if (optIdx === chosen) cls += ' is-wrong';
+          }
+          html += `<button type="button" class="` + cls + `" ` + (hasAnswered ? `disabled ` : ``) + `onclick="answerQuiz(` + qIdx + `, ` + optIdx + `)">`;
+          html += `<strong class="num-bn">(` + optionLabels[optIdx] + `)</strong> <span>` + optText + `</span>`;
+          html += `</button>`;
+        });
+
+        html += `</div>`;
+        let fbCls = 'quiz-feedback';
+        let fbText = '';
+        if (hasAnswered) {
+          fbCls += ' is-visible ' + (isCorrect ? 'is-right' : 'is-wrong');
+          fbText = (isCorrect ? `<strong>সঠিক উত্তর!</strong> ` : `<strong>ভুল উত্তর।</strong> সঠিক উত্তর: (` + optionLabels[item.answer] + `) ` + item.options[item.answer] + `। `) + item.explanation;
+        }
+        html += `<div class="` + fbCls + `" id="quiz-fb-` + qIdx + `">` + fbText + `</div>`;
+        html += `</article>`;
+      });
+
+      html += quizPagerHtml();
+      container.innerHTML = html;
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      if (typeof appState.quizAnswers[String(qIdx)] === 'number') return;
+      appState.quizAnswers[String(qIdx)] = optIdx;
+      buildQuiz();
+      saveState();
+    }
+
+    function updateQuizSummary() {
+      const total = QUIZ_QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        const chosen = appState.quizAnswers[String(idx)];
+        if (typeof chosen === 'number') {
+          answered += 1;
+          if (chosen === item.answer) correct += 1;
+        }
+      });
+
+      const wrong = answered - correct;
+      const pct = answered > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const ansEl = document.getElementById('quizAnsweredCount');
+      const corEl = document.getElementById('quizCorrectCount');
+      const wrgEl = document.getElementById('quizWrongCount');
+      const pctEl = document.getElementById('quizPercent');
+      const fillEl = document.getElementById('quizProgressFill');
+      const msgEl = document.getElementById('quizStatusMessage');
+      const kpiQuiz = document.getElementById('kpiQuizScore');
+
+      if (ansEl) ansEl.textContent = toBn(answered) + ` / ` + toBn(total);
+      if (corEl) corEl.textContent = toBn(correct);
+      if (wrgEl) wrgEl.textContent = toBn(wrong);
+      if (pctEl) pctEl.textContent = toBn(pct) + `%`;
+      if (fillEl) fillEl.style.width = Math.round((answered / total) * 100) + `%`;
+      if (kpiQuiz) kpiQuiz.textContent = toBn(correct) + ` / ` + toBn(total);
+
+      if (msgEl) {
+        if (answered === 0) {
+          msgEl.textContent = `কুইজ শুরু করতে নিচের যেকোনো প্রশ্নের উত্তর নির্বাচন করুন।`;
+        } else if (answered < total) {
+          msgEl.textContent = `আপনি ` + toBn(answered) + `টি প্রশ্নের উত্তর দিয়েছেন; বাকি ` + toBn(total - answered) + `টি প্রশ্ন।`;
+        } else {
+          msgEl.textContent = `অভিনন্দন! সবগুলো প্রশ্নের উত্তর সম্পন্ন হয়েছে। চূড়ান্ত স্কোর: ` + toBn(correct) + `/` + toBn(total) + ` (` + toBn(pct) + `%)।`;
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `পুনরায় চেষ্টা করুন`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `পুনরায় চেষ্টা করুন`;
+      }
+      quizPageIdx = 0;
+      appState.quizAnswers = {};
+      buildQuiz();
+      saveState();
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgress');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence error in non-host previews
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab && SECTION_IDS.indexOf(saved.activeTab) !== -1) appState.activeTab = saved.activeTab;
+            if (typeof saved.showAll === 'boolean') appState.showAll = saved.showAll;
+            if (Array.isArray(saved.readSections)) appState.readSections = saved.readSections;
+            if (Array.isArray(saved.flippedCards)) appState.flippedCards = saved.flippedCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          // Fallback to default state
+        }
+      }
+
+      applyTheme(appState.theme);
+      renderDoneStates();
+      updateFlipKpi();
+      buildQuiz();
+
+      if (appState.showAll) {
+        document.body.classList.add('show-all-sections');
+        const viewBtn = document.getElementById('viewAllBtn');
+        if (viewBtn) viewBtn.textContent = `ট্যাব ভিউতে ফিরুন`;
+      } else {
+        SECTION_IDS.forEach(function (id) {
+          const btn = document.getElementById('tab-' + id);
+          const sec = document.getElementById('sec-' + id);
+          const active = id === appState.activeTab;
+          if (btn) btn.setAttribute('aria-selected', active ? 'true' : 'false');
+          if (sec) {
+            if (active) sec.classList.add('is-active');
+            else sec.classList.remove('is-active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+    <script>
+        // KaTeX: $...$ সূত্র রেন্ডার (পেজ লোডের সময় + window load-এ আবার, কুইজের জন্য)
+        function renderPageMath() {
+            if (typeof renderMathInElement === "function") {
+                try { renderMathInElement(document.body, {
+                    delimiters: [
+                        { left: "$$", right: "$$", display: true },
+                        { left: "$", right: "$", display: false }
+                    ],
+                    throwOnError: false }); } catch (e) {}
+            }
+        }
+        renderPageMath();
+        window.addEventListener("load", renderPageMath);
+    </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.nav-shell");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

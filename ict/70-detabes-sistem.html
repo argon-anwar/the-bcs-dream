@@ -1,0 +1,3372 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>ডেটাবেস সিস্টেম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5257;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6f0f3;
+      --indigo-accent: #273b7a;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b4a;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5300;
+      --warning-soft: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Typography */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-ui: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3125rem, 1.12rem + 0.65vw, 1.6875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.18vw, 1.03125rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 999px;
+      --badge-radius: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --callout-rule: 4px solid var(--secondary);
+      --highlight-rule: 4px solid var(--primary-container);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+
+      /* Scroll progress */
+      --progress-bg: var(--outline-variant);
+      --progress-fill: var(--secondary);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a2f37;
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #b2b8c2;
+      --outline: #e4e1d8;
+      --outline-variant: #323842;
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --on-secondary: #0f171c;
+      --secondary-soft: #1c2c35;
+      --indigo-accent: #9ab3f5;
+      --tertiary: #f2c45a;
+      --tertiary-soft: #2b2414;
+      --error: #f97066;
+      --error-soft: #311a1a;
+      --on-error: #121417;
+      --positive: #5fd39b;
+      --positive-soft: #172b22;
+      --warning: #f5b951;
+      --warning-soft: #2e2412;
+      --focus: #7cc4e8;
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #5fd39b;
+      --data-4: #f97066;
+      --data-context: #4a515d;
+      --progress-bg: #2a2f37;
+      --progress-fill: #7cc4e8;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-ui);
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--progress-bg);
+      z-index: 100;
+      pointer-events: none;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-fill);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Page layout */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* Header */
+    .site-header {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover { background: var(--surface-container-high); }
+
+    .header-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .header-standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+      line-height: 1.5;
+    }
+
+    /* Top KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Sticky navigation chips */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 50;
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+    }
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .nav-chip.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .chip-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.85;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab panels */
+    .tab-panel {
+      display: none;
+      animation: fadeUp var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section typography and blocks */
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .section-badge {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    h3.subhead {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      line-height: 1.3;
+    }
+    h4.card-title {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 72ch;
+    }
+    .short-para {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 68ch;
+    }
+
+    /* Grids & Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card.accent-top {
+      border-top: 3px solid var(--secondary);
+    }
+    .figure-card.gold-top {
+      border-top: 3px solid var(--primary-container);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .mini-tag {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .mini-tag.teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: transparent;
+    }
+    .mini-tag.gold {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      border-color: transparent;
+    }
+
+    /* Exam important callout ('পরীক্ষায় আসে') */
+    .exam-callout {
+      background: var(--warning-soft);
+      border-left: var(--highlight-rule);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .exam-callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .exam-callout li {
+      line-height: 1.55;
+    }
+
+    /* Mul Kotha (One-line summary) */
+    .mul-kotha {
+      background: var(--secondary-soft);
+      border-left: var(--callout-rule);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-label {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.875rem;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .mul-kotha-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section navigation footer */
+    .section-nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--indigo-accent);
+      border-color: var(--indigo-accent);
+    }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    /* Hierarchy flow strip (CSS shapes) */
+    .flow-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .flow-node {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .flow-node.highlight {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .flow-arrow {
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 0;
+      color: var(--on-surface);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface-container); }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+      color: var(--secondary);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur-short) var(--ease-out);
+    }
+    .accordion-item.open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-content {
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--card-border);
+      padding-top: var(--space-md);
+    }
+
+    /* Searchable Key-Facts Table */
+    .table-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .search-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+      max-width: 420px;
+    }
+    .input-label {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+    .search-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      width: 100%;
+    }
+    .search-input:focus { border-color: var(--secondary); }
+    .table-count {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+      padding-bottom: var(--space-xs);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    table.data-table thead th {
+      text-align: left;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    table.data-table tbody tr:last-child td { border-bottom: 0; }
+    table.data-table tbody tr:hover { background: var(--surface-container); }
+    .table-empty-msg {
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+    }
+
+    /* Flashcards */
+    .flashcards-section {
+      margin: var(--space-lg) 0;
+    }
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      background: transparent;
+      perspective: 1000px;
+      min-height: 215px;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+      display: block;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 215px;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-front {
+      border-top: 3px solid var(--secondary);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      border-top: 3px solid var(--primary-container);
+    }
+    .fc-kicker {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fc-q {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      line-height: 1.45;
+    }
+    .fc-a {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      line-height: 1.5;
+    }
+    .fc-hint {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Chronological Timeline */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: var(--space-xl);
+      border-left: 2px solid var(--outline-variant);
+      margin: var(--space-md) 0 var(--space-lg) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: calc(-1 * var(--space-xl) - 8px);
+      top: 1.15rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--secondary);
+      border: 3px solid var(--background);
+    }
+    .timeline-item.milestone .timeline-dot {
+      background: var(--primary-container);
+    }
+    .timeline-year {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--secondary);
+      background: var(--secondary-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Interactive Key & Relation Explorer */
+    .schema-explorer {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .schema-tables {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .schema-table-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .schema-table-head {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .schema-field-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: transparent;
+      border: 0;
+      border-bottom: var(--card-border);
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+    .schema-field-btn:last-child { border-bottom: 0; }
+    .schema-field-btn:hover { background: var(--surface-container); }
+    .schema-field-btn.selected {
+      background: var(--tertiary-soft);
+      font-weight: 700;
+    }
+    .schema-detail-box {
+      background: var(--surface-container-low);
+      border-left: var(--highlight-rule);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* SQL Simulator */
+    .sql-sim {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .sql-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+    }
+    .sql-code-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--callout-rule);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    /* BCS Question Bar Chart (CSS bars) */
+    .bar-chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 210px) 1fr auto;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .bar-label {
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded-full);
+    }
+    .bar-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+
+    /* MCQ Quiz Module */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-text {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: var(--space-sm) 0 var(--space-md) 0;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .quiz-option-btn.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-option-btn.correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-error);
+    }
+    .quiz-option-btn.wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+    .quiz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Summary */
+    .quiz-result-hero {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    .score-big {
+      font-family: var(--font-label);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Responsiveness (down to 360px) */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-xl);
+      }
+      .sticky-nav {
+        position: static;
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .quiz-shell {
+        padding: var(--space-md);
+      }
+      /* Card-stacked tables on small screens */
+      table.data-table thead {
+        display: none;
+      }
+      table.data-table, table.data-table tbody, table.data-table tr, table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table tbody tr {
+        background: var(--background);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs) var(--space-sm);
+      }
+      table.data-table tbody td {
+        border-bottom: var(--card-border);
+        padding: var(--space-xs) 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      table.data-table tbody td:last-child {
+        border-bottom: 0;
+      }
+      table.data-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-ui);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--secondary);
+      }
+          .btn {
+        width: 100%;
+      }
+      .quiz-option {
+        width: 100%;
+      }
+}
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+            বিসিএস তথ্য ও যোগাযোগ প্রযুক্তি
+          </span>
+          <span class="dossier-meta">৩৬তম থেকে ৫০তম বিসিএস ও নিয়োগ পরীক্ষার সমন্বিত নোট</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+            <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <span id="theme-label">রাতের মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="header-title">ডেটাবেস সিস্টেম</h1>
+      <p class="header-standfirst">
+        ডেটা ও ইনফরমেশন থেকে শুরু করে রিলেশনাল মডেল, কী ফিল্ড, SQL কমান্ড, ACID লেনদেন, এনক্রিপশন এবং ডেটা স্ট্রাকচার— বিসিএস প্রিলিমিনারি ও লিখিত পরীক্ষার সম্পূর্ণ বিষয়বস্তু এক জায়গায়।
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <span class="kpi-label">বিসিএস পরীক্ষায় উপস্থিতি</span>
+          <span class="kpi-value">৩৬–৫০তমে ৬ বার</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">মূল পাঠ্যাংশের অধ্যায়</span>
+          <span class="kpi-value">৬টি মূল বিষয়</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ফ্ল্যাশকার্ড চর্চা</span>
+          <span class="kpi-value" id="kpi-flashcard-stat">০ / ২০টি দেখা হয়েছে</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">সর্বশেষ এমসিকিউ স্কোর</span>
+          <span class="kpi-value" id="kpi-quiz-stat">এখনো দেওয়া হয়নি</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="sticky-nav" aria-label="বিষয়ভিত্তিক নেভিগেশন">
+      <div class="nav-chips" id="nav-chips">
+        <button type="button" class="nav-chip active" data-tab="overview" onclick="switchTab('overview')">
+          <span class="chip-num">০১</span> সারসংক্ষেপ
+        </button>
+        <button type="button" class="nav-chip" data-tab="data-basics" onclick="switchTab('data-basics')">
+          <span class="chip-num">০২</span> ডেটা ও উপাদান
+        </button>
+        <button type="button" class="nav-chip" data-tab="models-history" onclick="switchTab('models-history')">
+          <span class="chip-num">০৩</span> মডেল ও ইতিহাস
+        </button>
+        <button type="button" class="nav-chip" data-tab="keys-relations" onclick="switchTab('keys-relations')">
+          <span class="chip-num">০৪</span> কী ও সম্পর্ক
+        </button>
+        <button type="button" class="nav-chip" data-tab="sql-query" onclick="switchTab('sql-query')">
+          <span class="chip-num">০৫</span> কুয়েরি ও SQL
+        </button>
+        <button type="button" class="nav-chip" data-tab="security-ds" onclick="switchTab('security-ds')">
+          <span class="chip-num">০৬</span> নিরাপত্তা ও স্ট্রাকচার
+        </button>
+        <button type="button" class="nav-chip" data-tab="conflicts" onclick="switchTab('conflicts')">
+          <span class="chip-num">০৭</span> অসঙ্গতি ও সংশোধন
+        </button>
+        <button type="button" class="nav-chip" data-tab="quiz" onclick="switchTab('quiz')">
+          <span class="chip-num">০৮</span> এমসিকিউ পরীক্ষা (২০টি)
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <!-- ==================== TAB 1: সারসংক্ষেপ ==================== -->
+      <section class="tab-panel active" id="panel-overview" aria-label="সারসংক্ষেপ">
+        <div class="section-header">
+          <h2 class="section-title">এক নজরে ডেটাবেস সিস্টেম ও বিসিএস বিশ্লেষণ</h2>
+          <span class="section-badge">শেষ মুহূর্তের রিভিশন</span>
+        </div>
+
+        <p class="short-para">
+          পরস্পর সম্পর্কযুক্ত উপাত্ত বা তথ্যের সুসংগঠিত সংগ্রহই ডেটাবেস, যা চালানোর সফটওয়্যার হলো DBMS এবং কথা বলার ভাষা SQL। ৩৬তম থেকে ৫০তম বিসিএস-এ এই অধ্যায় থেকে সরাসরি ৬টি প্রশ্ন এসেছে— মূলত সংজ্ঞা, পূর্ণরূপ, এবং DBMS বনাম ভাষা চেনার ওপর।
+        </p>
+
+        <div class="card-grid">
+          <div class="figure-card accent-top">
+            <h4 class="card-title">তথ্য, সফটওয়্যার ও ভাষা আলাদা করুন</h4>
+            <p class="short-para">তথ্যের সুসংগঠিত সংগ্রহ = <strong>ডেটাবেস</strong> (প্রোগ্রাম বা হার্ডওয়্যার নয়)। তথ্য সামলানোর সফটওয়্যার = <strong>DBMS</strong> (Oracle, MySQL, Access)। আর DBMS-এর সঙ্গে কথা বলার ভাষা = <strong>SQL</strong>।</p>
+            <div class="tag-row">
+              <span class="mini-tag teal">৫০তম ও ৪৪তম বিসিএস</span>
+            </div>
+          </div>
+
+          <div class="figure-card gold-top">
+            <h4 class="card-title">অচেনা প্রশ্নের ৩টি সমাধান সূত্র</h4>
+            <p class="short-para">১) এটি কি তথ্য, সফটওয়্যার নাকি ভাষা? ২) কোন স্তরের একক (ফিল্ড &lt; রেকর্ড &lt; টেবিল &lt; ডেটাবেস)? ৩) এক দিকে কয়টি ও অন্য দিকে কয়টি সম্পর্ক?</p>
+            <div class="tag-row">
+              <span class="mini-tag gold">পরীক্ষার কৌশল</span>
+            </div>
+          </div>
+
+          <div class="figure-card accent-top">
+            <h4 class="card-title">উৎস অনুযায়ী ৪টি দ্রুত সমাধান</h4>
+            <p class="short-para"><strong>DROP TABLE</strong> → DDL; ফোনের কন্টাক্ট অ্যাপ → <strong>SQLite</strong>; বইয়ের ISBN → <strong>Primary Key</strong>; ব্যাংকের একসাথে হাজার লেনদেন → <strong>Isolation</strong>।</p>
+            <div class="tag-row">
+              <span class="mini-tag teal">প্রয়োগমূলক প্রশ্ন</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead">৩৬তম থেকে ৫০তম বিসিএস-এ আসা বাস্তব প্রশ্ন</h3>
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <div class="bar-chart-list" aria-label="বিসিএস প্রশ্নব্যাংকে সংযুক্ত টপিকের গুরুত্ব">
+              <div class="bar-row">
+                <span class="bar-label">সফটওয়্যার, প্রোগ্রামিং ও ভাইরাস</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 100%"></div></div>
+                <span class="bar-val">২৬ বার</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">সংখ্যা পদ্ধতি ও লজিক গেট</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+                <span class="bar-val">২৪ বার</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">সোশ্যাল মিডিয়া ও প্রতিষ্ঠান</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 42%"></div></div>
+                <span class="bar-val">১১ বার</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">ডেটাবেস সিস্টেম (সরাসরি)</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 23%"></div></div>
+                <span class="bar-val">৬ বার</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">দৈনন্দিন জীবনে কম্পিউটার</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 8%"></div></div>
+                <span class="bar-val">২ বার</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <h4 class="card-title">সংযুক্ত ৭টি টপিক (প্রশ্নব্যাংক অনুযায়ী)</h4>
+            <p class="short-para">ডেটাবেসের প্রশ্নগুলো যে ৭টি টপিকের সঙ্গে ভাগ হয়ে আসে: সফটওয়্যার ও ভাইরাস (DBMS একটি অ্যাপ্লিকেশন সফটওয়্যার), সংখ্যা পদ্ধতি (বিট–বাইট–EB), দৈনন্দিন কম্পিউটার (ব্যাংক, NID), সাইবার নিরাপত্তা (এনক্রিপশন), বিগ ডেটা ও ডেটা মাইনিং, কৃত্রিম বুদ্ধিমত্তা (RAG ও ভেক্টর ডেটাবেস), এবং প্রযুক্তি প্রতিষ্ঠান (Oracle ও IBM)।</p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: অতি গুরুত্বপূর্ণ ৫টি তথ্য
+          </div>
+          <ul>
+            <li><strong>৫০তম বিসিএস:</strong> ডেটাবেস হলো— তথ্যসমূহের সুসংগঠিত রূপ (হার্ডওয়্যার বা প্রোগ্রাম নয়)।</li>
+            <li><strong>৪৭তম বিসিএস:</strong> SQL-এর পূর্ণরূপ— Structured Query Language (IBM, ১৯৭৪)।</li>
+            <li><strong>৪৫তম বিসিএস:</strong> DBMS-এর পূর্ণরূপ— Database Management System।</li>
+            <li><strong>৪৩তম ও ৪০তম বিসিএস:</strong> Open Source DBMS হলো MySQL; রিলেশনাল মডেলে Relation প্রকাশ করা হয় Tables দ্বারা।</li>
+            <li><strong>৪৪তম ও ৩৬তম বিসিএস:</strong> Oracle, MySQL ও Java— কোনোটিই Structured Query Language নয় (Oracle/MySQL হলো DBMS, Java প্রোগ্রামিং ভাষা)।</li>
+          </ul>
+        </div>
+
+        <!-- Searchable Table for Overview -->
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-overview">কুইক রিভিশন সারণি খুঁজুন</label>
+              <input type="search" id="search-overview" class="search-input" placeholder="শব্দ লিখুন (যেমন: কড, টেবিল, ACID, বিসিএস)..." oninput="filterTable('overview')">
+            </div>
+            <span class="table-count" id="count-overview"></span>
+          </div>
+          <table class="data-table" id="table-overview">
+            <thead>
+              <tr>
+                <th>বিষয় / প্রশ্ন</th>
+                <th>মূল উত্তর</th>
+                <th>মনে রাখার সূত্র / পরীক্ষা</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-overview"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-overview" style="display:none;">কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>
+        </div>
+
+        <!-- Accordions for Written & Additional Exams -->
+        <h3 class="subhead">বিসিএস লিখিত ও অন্যান্য নিয়োগ পরীক্ষার প্রশ্নোত্তর</h3>
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>২১তম, ২৭তম, ৩১তম, ৪৩তম ও ৪৫তম বিসিএস লিখিত প্রস্তুতি</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>১. Data বনাম Information (২১তম/২৭তম লিখিত):</strong> ডেটা হলো কাঁচা, অপরিশোধিত ও বিচ্ছিন্ন উপাদান যা সিস্টেমে ইনপুট হয়। তথ্য হলো প্রক্রিয়াজাত ও অর্থবোধক উপাত্ত যা ডেটার ওপর নির্ভরশীল এবং সিদ্ধান্ত গ্রহণে ব্যবহৃত হয়।</p>
+                  <p class="short-para"><strong>২. ডেটা প্রসেসিং ও IPOS চক্র (৩১তম লিখিত):</strong> কাঁচা ডেটাকে তথ্যে রূপান্তর করার ৪টি ধাপ: Input (গ্রহণ) → Processing (CPU দ্বারা বিশ্লেষণ) → Output (মনিটর বা প্রিন্টারে প্রদর্শন) → Storage (HDD/SSD বা RAM-এ সংরক্ষণ)।</p>
+                  <p class="short-para"><strong>৩. প্রক্রিয়াজাত ও অর্থবহ ডেটা (৪৩তম লিখিত):</strong> উত্তর— ইনফরমেশন (Information)।</p>
+                  <p class="short-para"><strong>৪. Primary Key কেন ব্যবহৃত হয় (৪৫তম লিখিত):</strong> অনন্যতা (Uniqueness) নিশ্চিত করে ডুপ্লিকেট ঠেকায়, Null ভ্যালু প্রতিরোধ করে ইন্টেগ্রিটি রক্ষা করে, স্বয়ংক্রিয় Index তৈরি করে দ্রুত অনুসন্ধানে সহায়তা করে এবং Foreign Key-র মাধ্যমে টেবিল রিলেশন স্থাপন করে।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>পূর্ণরূপ ও অন্যান্য নিয়োগ পরীক্ষার প্রশ্ন (NSI, Biman, DOICT, NBR, SPCBL, Bank)</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>গুরুত্বপূর্ণ পূর্ণরূপ:</strong> DBMS = Database Management System; SQL = Structured Query Language; DDL = Data Definition Language; DML = Data Manipulation Language; DQL = Data Query Language; DCL = Data Control Language; TCL = Transaction Control Language; QBE = Query By Example; ACID = Atomicity, Consistency, Isolation, Durability; CAD = Computer Aided Design।</p>
+                  <p class="short-para"><strong>নিয়োগ প্রশ্ন:</strong> NSI AD (২০১৭): Records are composed of Fields; Biman Admin Asst (২০২৩): Field → Record → Table → DB; DOICT AP (২০২০): Uniqueness নিশ্চিত করে Primary Key; Trainee Asst (২০১৯): অন্য টেবিলের রেকর্ড অ্যাকসেস করে Foreign Key; NBR DEO (২০২৫): গোপনীয়তা রক্ষায় Encryption; SPCBL Officer (২০২৫): Biometric = Fingerprint Scan; Combined 5 Bank Officer (২০২৫): LIFO = Stack।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcards for Overview -->
+        <h3 class="subhead">দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টান)</h3>
+        <div class="flashcards-grid" id="fc-overview"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">তথ্যের সুসংগঠিত সংগ্রহ হলো ডেটাবেস, একে পরিচালনার সফটওয়্যার DBMS, আর কথা বলার ভাষা SQL— বিসিএস-এ এই তিন স্তরের পার্থক্য থেকেই সবচেয়ে বেশি প্রশ্ন আসে।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <span></span>
+          <button type="button" class="btn btn-primary" onclick="switchTab('data-basics')">পরবর্তী অধ্যায়: ডেটা ও উপাদান</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ডেটা ও উপাদান ==================== -->
+      <section class="tab-panel" id="panel-data-basics" aria-label="ডেটা ও উপাদান">
+        <div class="section-header">
+          <h2 class="section-title">১. ডেটা, ইনফরমেশন ও ডেটাবেসের মৌলিক উপাদান</h2>
+          <span class="section-badge">ভিত্তি ও পরিভাষা</span>
+        </div>
+
+        <p class="short-para">
+          <strong>ডেটা (উপাত্ত)</strong> শব্দটি লাতিন <em>Datum</em> (অর্থ: তথ্যের উপাদান)-এর বহুবচন। এটি বাস্তব জগতের কাঁচা তথ্য বা প্রক্রিয়াকরণের কাঁচামাল— যেমন রান্নার জন্য চাল বা আটা— যার এককভাবে অর্থ থাকে না এবং কম্পিউটারে বাইনারি আকারে সংরক্ষিত থাকে।
+        </p>
+        <p class="short-para">
+          ডেটাকে প্রক্রিয়াজাত (Processing) করে যে সাজানো ও অর্থবহ রূপ পাওয়া যায়, তা-ই <strong>ইনফরমেশন (তথ্য)</strong>। যেমন ‘রাহিম’ ও ‘২৫’ কাঁচা ডেটা, কিন্তু “রাহিম ২৫ বছর বয়সি” একটি অর্থবহ ইনফরমেশন।
+        </p>
+
+        <div class="flow-strip" aria-label="তথ্যের ধারাবাহিক স্তর ও ডেটা হায়ারার্কি">
+          <span class="flow-node">Datum (একক উপাত্ত)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node">Data (কাঁচা উপাত্ত)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node highlight">Information (অর্থবহ তথ্য)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node">Knowledge (বোঝাপড়া ও সিদ্ধান্ত)</span>
+        </div>
+
+        <h3 class="subhead">ডেটার প্রকারভেদ ও অ্যাকসেস শ্রেণিবিভাগ</h3>
+        <div class="card-grid">
+          <div class="figure-card accent-top">
+            <h4 class="card-title">ক) Numeric Data (সংখ্যাবাচক)</h4>
+            <p class="short-para">বয়স, নম্বর, মূল্য বা দূরত্ব প্রকাশে ব্যবহৃত হয় এবং এতে গাণিতিক কাজ করা যায়। এর দুই ধরন: <strong>Integer</strong> (পূর্ণসংখ্যা, যেমন ২৫) ও <strong>Floating Point</strong> (দশমিক সংখ্যা, যেমন ৩.১৪)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">খ) Non-Numeric Data (অ-সংখ্যাবাচক)</h4>
+            <p class="short-para">যেসব ডেটায় গাণিতিক কাজ হয় না: <strong>Character</strong> (A/ক), <strong>Text/String</strong> (Rahim এবং ফোন নম্বর 01701377322), <strong>Date/Time</strong> (07-09-2026), <strong>Hyperlink</strong>, <strong>Memo</strong> (দীর্ঘ লেখা) ও <strong>OLE Object</strong> (ছবি/ফাইল)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">গ) Boolean Data (বুলিয়ান)</h4>
+            <p class="short-para">এতে শুধু দুটি সম্ভাব্য মান থাকে— <strong>True / False</strong> বা <strong>Yes / No</strong>। কম্পিউটারে প্রায়ই বাইনারি ১ / ০ দিয়ে প্রকাশ করা হয়।</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">ডেটাবেসের উপাদান ও হায়ারার্কি</h3>
+<!-- VISUAL-ICT: hierarchy -->
+<div class="ict-visual" data-visual="hierarchy">
+<h3 class="ict-visual-title">চিত্র: ডেটাবেসের উপাদান ও হায়ারার্কি চিত্র</h3>
+<svg viewBox="0 0 760 414" width="100%" role="img" aria-label="ডেটাবেসের উপাদান ও হায়ারার্কি চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">বিট</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">অক্ষর (Character)</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">ফিল্ড (Field)</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">রেকর্ড (Record)</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">ফাইল/টেবিল (Table)</text><text x="380" y="334" text-anchor="middle" font-size="18" fill="#2f3e75">&#9660;</text><rect x="90" y="340" width="580" height="46" rx="10" fill="#785008" fill-opacity="0.12" stroke="#785008" stroke-width="1.6"/><circle cx="118" cy="363" r="15" fill="#785008"/><text x="118" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="142" y="368" font-size="15" fill="#17181a">ডেটাবেস (Database)</text></svg>
+</div>
+
+        <p class="short-para">
+          <strong>ডেটা হায়ারার্কি:</strong> বিট → অক্ষর (Character) → ফিল্ড (Field) → রেকর্ড (Record) → ফাইল/টেবিল (Table) → ডেটাবেস (Database)। রিলেশনাল মডেলে একটি কলামকে Attribute/Field এবং একটি সারিকে Tuple/Record বলে।
+        </p>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>অ্যাকসেস অনুযায়ী তথ্যের ৪টি শ্রেণি ও ইনফরমেশনের ৬টি বৈশিষ্ট্য</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>অ্যাকসেস শ্রেণিবিভাগ:</strong> ১) <strong>Public:</strong> সবার জন্য উন্মুক্ত (ঘোষণা); ২) <strong>Internal:</strong> প্রতিষ্ঠানের অভ্যন্তরীণ নোট ও প্রক্রিয়া; ৩) <strong>Restricted:</strong> নির্দিষ্ট দায়িত্বপ্রাপ্তদের জন্য; ৪) <strong>Confidential:</strong> অত্যন্ত সংবেদনশীল, কঠোর নিয়ন্ত্রণ প্রয়োজন।</p>
+                  <p class="short-para"><strong>ইনফরমেশনের ৬ বৈশিষ্ট্য:</strong> অর্থবহ (Meaningful), সাজানো (Organized), উপকারী (Useful), সিদ্ধান্তে সহায়ক (Decision), সহজবোধ্য (Clear) ও সংক্ষিপ্ত (Summarized)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>এনটিটি (Entity), অ্যাট্রিবিউট (Attribute), ভ্যালু (Value) ও স্কিমা বনাম ইনস্ট্যান্স</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>Entity:</strong> বাস্তব বা ধারণামূলক সত্তা (যেমন কর্মচারী বা ছাত্র), যা একটি Record-কে নির্দেশ করে। পুরো টেবিলটি হলো <strong>Entity Set</strong>। <strong>Attribute</strong> হলো এনটিটির বৈশিষ্ট্য বা Field, আর প্রতিটি ফিল্ডের মানকে <strong>Value</strong> বলে।</p>
+                  <p class="short-para"><strong>স্কিমা বনাম ইনস্ট্যান্স:</strong> ডেটাবেসের নকশা ও নিয়ম (কোন টেবিল, কোন ফিল্ড) হলো <strong>Schema</strong> (বাড়ির নকশার মতো); আর কোনো এক মুহূর্তে জমা থাকা আসল ডেটা হলো <strong>Instance</strong> (বাড়ির আসবাবের মতো)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>সাধারণ ডেটাবেস (Flat) বনাম রিলেশনাল ডেটাবেস (RDBMS) এবং পুরোনো ফাইল-পদ্ধতি</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>Flat Database:</strong> একটি মাত্র টেবিল বা সম্পর্কহীন একাধিক টেবিল, একসাথে কেবল একটি টেবিল নিয়ে কাজ করা যায়। <strong>RDBMS:</strong> পরস্পর সম্পর্কযুক্ত একাধিক টেবিল যুক্ত করে কাজ করা যায়।</p>
+                  <p class="short-para"><strong>পুরোনো ফাইল-পদ্ধতির সমস্যা:</strong> প্রতিটি বিভাগ আলাদা ফাইলে একই তথ্য রাখায় পুনরাবৃত্তি (Redundancy) ও অসামঞ্জস্য দেখা দিত। <strong>DBMS</strong>-এ তথ্য এক জায়গায় থাকায় পুনরাবৃত্তি কমে, সামঞ্জস্য ও অখণ্ডতা (Integrity) রক্ষা হয়, এবং একসাথে একাধিক ব্যবহারকারী নিরাপদে কাজ করতে পারে।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: ডেটা ও মৌলিক উপাদান
+          </div>
+          <ul>
+            <li><strong>ডেটাবেসের ক্ষুদ্রতম একক:</strong> ফিল্ড (Field) — এতে Validation Rule সেট করা যায়।</li>
+            <li><strong>ফোন নম্বর কী ধরনের ডেটা?</strong> Text / String — কারণ ফোন নম্বরে গাণিতিক যোগ-বিয়োগ করা হয় না।</li>
+            <li><strong>সঠিক অনুক্রম (Biman ২০২৩):</strong> Field → Record → Table → Database।</li>
+            <li><strong>তাপল ও অ্যাট্রিবিউট:</strong> রিলেশনাল মডেলে সারি = Record / Tuple, কলাম = Field / Attribute, টেবিল = Relation।</li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-data-basics">ডেটা ও উপাদান সারণি খুঁজুন</label>
+              <input type="search" id="search-data-basics" class="search-input" placeholder="খুঁজুন (যেমন: বুলিয়ান, টাপল, স্কিমা, IPOS)..." oninput="filterTable('data-basics')">
+            </div>
+            <span class="table-count" id="count-data-basics"></span>
+          </div>
+          <table class="data-table" id="table-data-basics">
+            <thead>
+              <tr>
+                <th>উপাদান / পরিভাষা</th>
+                <th>সংজ্ঞা ও বৈশিষ্ট্য</th>
+                <th>উদাহরণ / বিশেষ তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-data-basics"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-data-basics" style="display:none;">কোনো মিল পাওয়া যায়নি।</div>
+        </div>
+
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন — ডেটা ও উপাদান</h3>
+        <div class="flashcards-grid" id="fc-data-basics"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">কাঁচা ডেটা প্রক্রিয়াজাত হয়ে অর্থবহ ইনফরমেশন তৈরি করে, আর ফিল্ড–রেকর্ড–টেবিল–ডেটাবেস এই ক্রমেই ডেটাবেসের মূল কাঠামো গড়ে ওঠে।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <button type="button" class="btn" onclick="switchTab('overview')">পূর্ববর্তী: সারসংক্ষেপ</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('models-history')">পরবর্তী: মডেল ও ইতিহাস</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: মডেল ও ইতিহাস ==================== -->
+      <section class="tab-panel" id="panel-models-history" aria-label="মডেল ও ইতিহাস">
+        <div class="section-header">
+          <h2 class="section-title">২. ডেটাবেস মডেল, DBMS সফটওয়্যার ও ইতিহাস</h2>
+          <span class="section-badge">১৯৬৩–২০২৬ কালানুক্রম</span>
+        </div>
+
+        <p class="short-para">
+          ১৯৫৯ সালের দিকে IBM পাঞ্চ কার্ডের বিশাল ফাইল-পদ্ধতির পুনরাবৃত্তি ও খোঁজার কষ্ট থেকেই ১৯৬০–৭০-এর দশকে আধুনিক ডেটাবেসের জন্ম। উচ্চমাধ্যমিক বই অনুযায়ী DBMS-এর প্রধান কাজ তিনটি: <strong>ডেটাবেস তৈরি</strong>, <strong>ইন্টারোগেশন</strong> (কুয়েরি ও রিপোর্ট) এবং <strong>রক্ষণাবেক্ষণ</strong> (“মুদ্রণ” বা “লিখিত” কাজ নয়)।
+        </p>
+
+        <h3 class="subhead">৬টি প্রধান ডেটাবেস মডেল</h3>
+<!-- VISUAL-ICT: models -->
+<div class="ict-visual" data-visual="models">
+<h3 class="ict-visual-title">চিত্র: ৬টি ডেটাবেস মডেলের চিত্র</h3>
+<svg viewBox="0 0 760 238" width="100%" role="img" aria-label="৬টি ডেটাবেস মডেলের চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="364" height="62" rx="9" fill="#174957" fill-opacity="0.10" stroke="#174957" stroke-width="1.4"/><text x="20" y="38" font-size="14" font-weight="600" fill="#17181a">Hierarchical (শ্রেণিবদ্ধ): গাছের মতো গঠন</text><rect x="388" y="12" width="364" height="62" rx="9" fill="#d99000" fill-opacity="0.10" stroke="#d99000" stroke-width="1.4"/><text x="400" y="38" font-size="14" font-weight="600" fill="#17181a">Network (নেটওয়ার্ক): জালের মতো একাধিক লিংক</text><rect x="8" y="86" width="364" height="62" rx="9" fill="#2b6e52" fill-opacity="0.10" stroke="#2b6e52" stroke-width="1.4"/><text x="20" y="112" font-size="14" font-weight="600" fill="#17181a">Relational (রিলেশনাল): টেবিল ও কী-ফিল্ড, ভাষা SQL</text><rect x="388" y="86" width="364" height="62" rx="9" fill="#b84a39" fill-opacity="0.10" stroke="#b84a39" stroke-width="1.4"/><text x="400" y="112" font-size="14" font-weight="600" fill="#17181a">Object-Oriented: ডেটা ও মেথড একসঙ্গে</text><rect x="8" y="160" width="364" height="62" rx="9" fill="#2f3e75" fill-opacity="0.10" stroke="#2f3e75" stroke-width="1.4"/><text x="20" y="186" font-size="14" font-weight="600" fill="#17181a">NoSQL: ডকুমেন্ট, কী-ভ্যালু, কলাম বা গ্রাফ</text><rect x="388" y="160" width="364" height="62" rx="9" fill="#785008" fill-opacity="0.10" stroke="#785008" stroke-width="1.4"/><text x="400" y="186" font-size="14" font-weight="600" fill="#17181a">Vector Database: এমবেডিং, AI-এর RAG-এ ব্যবহৃত</text></svg>
+</div>
+
+        <div class="card-grid">
+          <div class="figure-card accent-top">
+            <h4 class="card-title">১. Hierarchical (শ্রেণিবদ্ধ)</h4>
+            <p class="short-para">গাছের মতো গঠন (Parent → Child); প্রতিটি সন্তানের একটিমাত্র অভিভাবক (১:অনেক)। উদাহরণ: IBM-এর IMS (১৯৬৬, অ্যাপোলো চন্দ্রাভিযানে), ফোল্ডার-সাবফোল্ডার।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">২. Network (নেটওয়ার্ক)</h4>
+            <p class="short-para">জালের মতো একাধিক লিংক; একটি রেকর্ডের একাধিক অভিভাবক থাকতে পারে। উদাহরণ: চার্লস বাকম্যানের IDS (১৯৬৩), CODASYL মান, পুরোনো বিমান-বুকিং।</p>
+          </div>
+          <div class="figure-card gold-top">
+            <h4 class="card-title">৩. Relational (রিলেশনাল)</h4>
+            <p class="short-para">ই. এফ. কড (IBM, জুন ১৯৭০)। সব ডেটা টেবিলে থাকে এবং কী-ফিল্ড দিয়ে যুক্ত হয়; ভাষা SQL। উদাহরণ: Oracle, MySQL, PostgreSQL, MS Access।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৪. Object-Oriented</h4>
+            <p class="short-para">ডেটা ও তার আচরণ (মেথড) একসঙ্গে প্রোগ্রামিংয়ের অবজেক্ট হিসেবে সংরক্ষিত থাকে। জটিল নকশা ও মাল্টিমিডিয়া ডেটার জন্য উপযোগী।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৫. NoSQL (নন-রিলেশনাল)</h4>
+            <p class="short-para">নির্দিষ্ট টেবিল-কাঠামো ছাড়াই ডকুমেন্ট (MongoDB), কী-ভ্যালু (Redis), কলাম (Cassandra) বা গ্রাফ (Neo4j) আকারে বিপুল ও দ্রুত বদলানো ডেটা রাখে।</p>
+          </div>
+          <div class="figure-card gold-top">
+            <h4 class="card-title">৬. Vector Database (ভেক্টর)</h4>
+            <p class="short-para">লেখা বা ছবিকে সংখ্যার তালিকা (এমবেডিং) বানিয়ে রাখে এবং AI-এর RAG-এ অর্থে কাছাকাছি তথ্য খোঁজে। উদাহরণ: Pinecone, Milvus, pgvector।</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">কালানুক্রমিক ইতিহাস (১৯৬৩ – ২০২৬)</h3>
+        <div class="timeline-controls" role="group" aria-label="ইতিহাস ফিল্টার">
+          <button type="button" class="btn btn-primary" id="tl-btn-all" onclick="filterTimeline('all')">সব ঘটনা (১৩টি)</button>
+          <button type="button" class="btn" id="tl-btn-early" onclick="filterTimeline('early')">প্রাথমিক ও রিলেশনাল (১৯৬৩–১৯৮৭)</button>
+          <button type="button" class="btn" id="tl-btn-modern" onclick="filterTimeline('modern')">ওয়েব, NoSQL ও AI যুগ (১৯৯২–২০২৬)</button>
+        </div>
+        <div class="timeline-list" id="timeline-list"></div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>অবস্থান ও ব্যবহারভেদে ৬ ধরনের ডেটাবেস এবং DBMS বনাম যা DBMS নয়</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>অবস্থানভেদে:</strong> ব্যক্তিগত (Access, SQLite), কর্পোরেট (শাখা ও কেন্দ্রীয় সমন্বিত), কেন্দ্রীভূত (এক সার্ভারে), বিতরণকৃত/ডিস্ট্রিবিউটেড (বিভিন্ন স্থানে কিন্তু এক ডেটাবেস হিসেবে দেখায়), ক্লাউড (Amazon RDS/Aurora, Google Spanner, Azure SQL, Firebase), এবং ডেটা ওয়্যারহাউস (যেখান থেকে প্যাটার্ন খোঁজাকে ডেটা মাইনিং বলে)।</p>
+                  <p class="short-para"><strong>যা DBMS নয়:</strong> MS Excel (স্প্রেডশিট), MS Word, PowerPoint, SPSS (পরিসংখ্যান), Apache Hadoop (বিগ ডেটা কাঠামো), Java, C, Python (প্রোগ্রামিং ভাষা), HTML, CSS, WinRAR, Avira, Safari, Opera।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>DBMS-এর ৮টি প্রধান সুবিধা ও মাইক্রোসফট অফিসের চার ভাই</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>সুবিধা:</strong> ডুপ্লিকেশন কমানো, Consistency, Security, Sharing, Backup/Recovery, Integrity, Fast Search ও Easy Update। CRUD অপারেশন: Create, Read, Update, Delete।</p>
+                  <p class="short-para"><strong>অফিসের চার ভাই:</strong> Word-এ লেখা (ওয়ার্ড প্রসেসর), Excel-এ হিসাব (স্প্রেডশিট — শব্দের অর্থ “শ্রেষ্ঠতর হওয়া”), PowerPoint-এ দেখানো (প্রেজেন্টেশন), Access-এ জমা (ডেটাবেস)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: মডেল, ইতিহাস ও সফটওয়্যার
+          </div>
+          <ul>
+            <li><strong>ওপেন সোর্স DBMS (“মাই-পোস্ট-লাইট”):</strong> MySQL (১৯৯৫, উইডেনিয়াস; পরে MariaDB), PostgreSQL (১৯৯৬), SQLite (২০০০, পাবলিক ডোমেইন)।</li>
+            <li><strong>রিলেশনাল মডেলের জনক:</strong> ই. এফ. কড (১৯৭০, টুরিং পুরস্কার ১৯৮১); নেটওয়ার্ক মডেলের চার্লস বাকম্যান (টুরিং ১৯৭৩)।</li>
+            <li><strong>ওরাকল প্রতিষ্ঠা (৩৫তম BCS):</strong> ল্যারি এলিসন ১৯৭৭ সালে ওরাকল প্রতিষ্ঠা করেন এবং ১৯৭৯ সালে প্রথম বাণিজ্যিক SQL RDBMS আনেন।</li>
+            <li><strong>অসত্য বিকল্প ধরুন:</strong> Excel ও MongoDB কোনোটিই RDBMS নয় (Excel স্প্রেডশিট, MongoDB NoSQL)।</li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-models-history">পরিচিত DBMS ও মডেল সারণি খুঁজুন</label>
+              <input type="search" id="search-models-history" class="search-input" placeholder="খুঁজুন (যেমন: ওপেন সোর্স, Oracle, ১৯৯৫, NoSQL)..." oninput="filterTable('models-history')">
+            </div>
+            <span class="table-count" id="count-models-history"></span>
+          </div>
+          <table class="data-table" id="table-models-history">
+            <thead>
+              <tr>
+                <th>সফটওয়্যার / মডেল</th>
+                <th>নির্মাতা ও সাল</th>
+                <th>লাইসেন্স ও বৈশিষ্ট্য</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-models-history"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-models-history" style="display:none;">কোনো মিল পাওয়া যায়নি।</div>
+        </div>
+
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন — মডেল ও ইতিহাস</h3>
+        <div class="flashcards-grid" id="fc-models-history"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">হায়ারার্কিক্যাল ও নেটওয়ার্ক থেকে ১৯৭০-এ কডের রিলেশনাল মডেল ডেটাবেসকে আধুনিক রূপ দেয়, আর আজ ওপেন সোর্স MySQL থেকে AI-যুগের ভেক্টর ডেটাবেস পর্যন্ত এর বিস্তার।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <button type="button" class="btn" onclick="switchTab('data-basics')">পূর্ববর্তী: ডেটা ও উপাদান</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('keys-relations')">পরবর্তী: কী ও সম্পর্ক</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: কী ও সম্পর্ক ==================== -->
+      <section class="tab-panel" id="panel-keys-relations" aria-label="কী ও সম্পর্ক">
+        <div class="section-header">
+          <h2 class="section-title">৩. কী ফিল্ড (Key), রিলেশন ও ER ডায়াগ্রাম</h2>
+<!-- VISUAL-ICT: er -->
+<div class="ict-visual" data-visual="er">
+<h3 class="ict-visual-title">চিত্র: ER ডায়াগ্রাম (সত্তা-সম্পর্ক চিত্র)</h3>
+<svg viewBox="0 0 760 300" width="100%" role="img" aria-label="ER ডায়াগ্রাম (সত্তা-সম্পর্ক চিত্র)" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="60" width="200" height="120" rx="9" fill="#174957" fill-opacity="0.10" stroke="#174957" stroke-width="1.6"/><text x="140" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">শিক্ষার্থী (students)</text><text x="140" y="112" text-anchor="middle" font-size="12.5" fill="#17181a">id — PK</text><text x="140" y="134" text-anchor="middle" font-size="12.5" fill="#17181a">name</text><text x="140" y="156" text-anchor="middle" font-size="12.5" fill="#17181a">district</text><rect x="280" y="60" width="200" height="120" rx="9" fill="#174957" fill-opacity="0.10" stroke="#174957" stroke-width="1.6"/><text x="380" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">ভর্তি (enroll)</text><text x="380" y="112" text-anchor="middle" font-size="12.5" fill="#17181a">student_id — PK + FK</text><text x="380" y="134" text-anchor="middle" font-size="12.5" fill="#17181a">course_code — PK + FK</text><rect x="520" y="60" width="200" height="120" rx="9" fill="#174957" fill-opacity="0.10" stroke="#174957" stroke-width="1.6"/><text x="620" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">কোর্স (courses)</text><text x="620" y="112" text-anchor="middle" font-size="12.5" fill="#17181a">course_code — PK</text><text x="620" y="134" text-anchor="middle" font-size="12.5" fill="#17181a">title</text><line x1="240" y1="120" x2="280" y2="120" stroke="#174957" stroke-width="2"/><text x="260" y="108" text-anchor="middle" font-size="12" fill="#174957">1</text><line x1="480" y1="120" x2="520" y2="120" stroke="#174957" stroke-width="2"/><text x="500" y="108" text-anchor="middle" font-size="12" fill="#174957">N</text><text x="380" y="230" text-anchor="middle" font-size="13.5" fill="#17181a">শিক্ষার্থী ও কোর্সের অনেক-অনেক (M:N) সম্পর্ক মাঝের জাংশন টেবিল enroll দিয়ে যুক্ত</text><text x="380" y="258" text-anchor="middle" font-size="13" fill="#4d5156">Primary Key: প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করে; Duplicate বা Null থাকতে পারে না</text></svg>
+</div>
+
+          <span class="section-badge">টেবিল জোড়ার কৌশল</span>
+        </div>
+
+        <p class="short-para">
+          রিলেশনাল ডেটাবেসের মূল কৌশল হলো একই তথ্য বারবার না লিখে আলাদা টেবিলে রাখা এবং কী-ফিল্ড দিয়ে সেগুলো জুড়ে দেওয়া। যে ফিল্ডের মান দিয়ে প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করা যায় এবং যাতে <strong>Duplicate বা Null</strong> মান থাকতে পারে না, তাকে <strong>Primary Key</strong> বলে।
+        </p>
+
+        <!-- Interactive Schema & Key Explorer -->
+        <h3 class="subhead">ইন্টারঅ্যাকটিভ কী ও জাংশন টেবিল এক্সপ্লোরার</h3>
+        <div class="schema-explorer">
+          <p class="short-para">শিক্ষার্থী (students) ও কোর্স (courses)-এর অনেক-অনেক (M:N) সম্পর্ক মাঝের জাংশন টেবিল <strong>enroll</strong> দিয়ে যুক্ত। যেকোনো ফিল্ডে চাপুন:</p>
+          <div class="schema-tables">
+            <div class="schema-table-card">
+              <div class="schema-table-head">students (শিক্ষার্থী)</div>
+              <button type="button" class="schema-field-btn selected" data-field="s_id" onclick="selectSchemaField('s_id', this)">
+                <span>id</span><span class="mini-tag gold">PK</span>
+              </button>
+              <button type="button" class="schema-field-btn" data-field="s_name" onclick="selectSchemaField('s_name', this)">
+                <span>name</span><span class="mini-tag">সাধারণ</span>
+              </button>
+              <button type="button" class="schema-field-btn" data-field="s_dist" onclick="selectSchemaField('s_dist', this)">
+                <span>district</span><span class="mini-tag">সাধারণ</span>
+              </button>
+            </div>
+
+            <div class="schema-table-card">
+              <div class="schema-table-head">enroll (ভর্তি / জাংশন)</div>
+              <button type="button" class="schema-field-btn" data-field="e_sid" onclick="selectSchemaField('e_sid', this)">
+                <span>student_id</span><span class="mini-tag teal">PK + FK</span>
+              </button>
+              <button type="button" class="schema-field-btn" data-field="e_cid" onclick="selectSchemaField('e_cid', this)">
+                <span>course_code</span><span class="mini-tag teal">PK + FK</span>
+              </button>
+              <button type="button" class="schema-field-btn" data-field="e_yr" onclick="selectSchemaField('e_yr', this)">
+                <span>year</span><span class="mini-tag">সাধারণ</span>
+              </button>
+            </div>
+
+            <div class="schema-table-card">
+              <div class="schema-table-head">courses (কোর্স)</div>
+              <button type="button" class="schema-field-btn" data-field="c_code" onclick="selectSchemaField('c_code', this)">
+                <span>code</span><span class="mini-tag gold">PK</span>
+              </button>
+              <button type="button" class="schema-field-btn" data-field="c_title" onclick="selectSchemaField('c_title', this)">
+                <span>title</span><span class="mini-tag">সাধারণ</span>
+              </button>
+              <button type="button" class="schema-field-btn" data-field="c_cr" onclick="selectSchemaField('c_cr', this)">
+                <span>credit</span><span class="mini-tag">সাধারণ</span>
+              </button>
+            </div>
+          </div>
+          <div class="schema-detail-box" id="schema-detail-box">
+            <strong>STUDENTS.ID — প্রাইমারি কী (Primary Key):</strong> এই টেবিলে প্রতিটি রেকর্ড আলাদা করে চেনায়; একই মান দুবার বা ফাঁকা (Null) চলে না।
+          </div>
+        </div>
+
+        <h3 class="subhead">টেবিলের মধ্যে ৪ ধরনের সম্পর্ক</h3>
+        <div class="card-grid-2">
+          <div class="figure-card accent-top">
+            <h4 class="card-title">১. One to One (1:1)</h4>
+            <p class="short-para">একটি রেকর্ডের সাথে অপর টেবিলের মাত্র একটি রেকর্ড সম্পর্কিত। উদাহরণ: একজন ব্যক্তি — একটি পাসপোর্ট; একজন নাগরিক — একটি NID; একটি দেশ — একটি রাজধানী।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">২. One to Many (1:M / 1:N)</h4>
+            <p class="short-para">একটি রেকর্ডের সাথে অন্য টেবিলের অনেক রেকর্ড সম্পর্কিত। উদাহরণ: একটি বিভাগ (ICT) — অনেক কর্মচারী; একজন গ্রাহক — অনেক অর্ডার; একটি বিভাগে অনেক জেলা।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৩. Many to One (M:1 / N:1)</h4>
+            <p class="short-para">One to Many-এর বিপরীত; অনেক রেকর্ডের সাথে একটি রেকর্ড। উদাহরণ: অনেক কর্মী — একজন ম্যানেজার; অনেক ছাত্র — একটি হোস্টেল; Child ফাইল থেকে Parent ফাইল।</p>
+          </div>
+          <div class="figure-card gold-top">
+            <h4 class="card-title">৪. Many to Many (M:M / M:N)</h4>
+            <p class="short-para">অনেকের সাথে অনেক। উদাহরণ: অনেক ছাত্র — অনেক কোর্স; একজন লেখকের অনেক বই ও একটি বইয়ের অনেক লেখক। মাঝখানে <strong>জাংশন টেবিল</strong> (দুটি Foreign Key-সহ) লাগে।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>ER ডায়াগ্রাম (পিটার চেন, ১৯৭৬) ও অ্যাট্রিবিউটের ৪ ধরন</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>ER ডায়াগ্রাম প্রতীক:</strong> আয়তক্ষেত্র = Entity (যেমন শিক্ষার্থী), উপবৃত্ত = Attribute (যেমন নাম), রম্বস/হীরা = Relationship (যেমন “ভর্তি হয়”)। একটি সত্তা নিজের সঙ্গেই সম্পর্কিত হলে (কর্মী → তার ম্যানেজারও কর্মী) তাকে <strong>Unary Relationship</strong> বলে।</p>
+                  <p class="short-para"><strong>অ্যাট্রিবিউটের ধরন:</strong> Simple (একক মান: নাম, বয়স), Composite (একাধিক অংশ: ঠিকানা = গ্রাম + জেলা), Multi-valued (একাধিক মান: ফোন নম্বর), Derived (অন্য মান থেকে নির্ণীত: জন্মতারিখ থেকে বয়স)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>সতর্কতা: যেগুলো কী নয় এবং যেগুলো প্রাইমারি কী হতে পারে না</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>কী-ফিল্ডের ধরন নয়:</strong> “মাস্টার কী”, “সেকেন্ডারি কী”, “সর্ট কী”— প্রশ্নব্যাংকে এগুলো কী-ফিল্ডের ধরন হিসেবে গ্রহণযোগ্য নয়।</p>
+                  <p class="short-para"><strong>প্রাইমারি কী চলে না:</strong> বয়স, নাম, ঠিকানা, রক্তের গ্রুপ, জেলা (কারণ একাধিক ব্যক্তির মান এক হতে পারে)। প্রাইমারি কী হিসেবে চলে রোল, রেজিস্ট্রেশন নম্বর, Student ID, NID, ISBN।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: কী ও সম্পর্ক
+          </div>
+          <ul>
+            <li><strong>Primary Key [DOICT AP ২০২০]:</strong> প্রতিটি রেকর্ডকে Unique করে, Duplicate বা Null মান নেয় না।</li>
+            <li><strong>Foreign Key [Trainee Asst ২০১৯]:</strong> এক টেবিলের Primary Key অন্য টেবিলে ব্যবহৃত হয়ে টেবিল-থেকে-টেবিল সম্পর্ক তৈরি করে।</li>
+            <li><strong>Composite Primary Key:</strong> এক ফিল্ড একা অনন্য না হলে একাধিক ফিল্ড মিলে কী হয় (যেমন ছাত্রের নাম + পিতার নাম, বা StudentID + CourseID)।</li>
+            <li><strong>Candidate বনাম Alternate Key:</strong> রোল ও NID উভয়ই প্রাইমারি হওয়ার যোগ্য (Candidate); রোল প্রাইমারি হলে বাকি NID হলো Alternate Key।</li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-keys-relations">কী ও সম্পর্ক সারণি খুঁজুন</label>
+              <input type="search" id="search-keys-relations" class="search-input" placeholder="খুঁজুন (যেমন: Foreign, Super, রম্বস, জাংশন)..." oninput="filterTable('keys-relations')">
+            </div>
+            <span class="table-count" id="count-keys-relations"></span>
+          </div>
+          <table class="data-table" id="table-keys-relations">
+            <thead>
+              <tr>
+                <th>কী / ধারণা</th>
+                <th>কাজ ও শর্ত</th>
+                <th>বাস্তব উদাহরণ</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-keys-relations"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-keys-relations" style="display:none;">কোনো মিল পাওয়া যায়নি।</div>
+        </div>
+
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন — কী ও সম্পর্ক</h3>
+        <div class="flashcards-grid" id="fc-keys-relations"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">প্রাইমারি কী প্রতিটি রেকর্ডকে অনন্যভাবে চেনায় (Null নয়), ফরেন কী দুই টেবিলের সেতু গড়ে, আর অনেক-অনেক (M:N) সম্পর্ক জুড়তে মাঝখানে জাংশন টেবিল লাগে।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <button type="button" class="btn" onclick="switchTab('models-history')">পূর্ববর্তী: মডেল ও ইতিহাস</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('sql-query')">পরবর্তী: কুয়েরি ও SQL</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: কুয়েরি ও SQL ==================== -->
+      <section class="tab-panel" id="panel-sql-query" aria-label="কুয়েরি ও SQL">
+        <div class="section-header">
+          <h2 class="section-title">৪. সর্টিং, ইনডেক্সিং, কুয়েরি ও SQL</h2>
+          <span class="section-badge">তথ্য সাজানো ও খোঁজা</span>
+        </div>
+
+        <p class="short-para">
+          <strong>সর্টিং (Sorting)</strong> রেকর্ডগুলোকে ঊর্ধ্বক্রম (Ascending: A→Z, ছোট→বড়) বা অধঃক্রমে (Descending: বড়→ছোট) নতুন ক্রমে সাজায় (বা আলাদা ফাইল বানায়), ফলে পরবর্তীতে রেকর্ড যোগ করলে তা স্বয়ংক্রিয় আপডেট হয় না। বিপরীতে <strong>ইনডেক্সিং (Indexing)</strong> মূল টেবিল অক্ষত রেখে আলাদা সূচি-ফাইল তৈরি করে— এটি দ্রুততর এবং রেকর্ড যোগ করলে নিজেই আপডেট হয়।
+        </p>
+
+        <!-- Interactive SQL Simulator from dataset -->
+        <h3 class="subhead">হাতে-কলমে SQL কুয়েরি সিমুলেটর</h3>
+        <div class="sql-sim">
+          <div class="sql-controls">
+            <div class="control-group">
+              <label class="input-label" for="sql-cols">কলাম নির্বাচন (SELECT)</label>
+              <select id="sql-cols" class="select-input" onchange="runSqlSim()">
+                <option value="name_marks">নাম ও নম্বর (name, marks)</option>
+                <option value="all">সব কলাম (*)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="sql-where">শর্ত (WHERE)</label>
+              <select id="sql-where" class="select-input" onchange="runSqlSim()">
+                <option value="dhaka">জেলা = 'ঢাকা'</option>
+                <option value="ge80">নম্বর &gt;= ৮০</option>
+                <option value="none">শর্ত নেই</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="input-label" for="sql-order">সাজানো (ORDER BY)</label>
+              <select id="sql-order" class="select-input" onchange="runSqlSim()">
+                <option value="marks_desc">নম্বর বেশি থেকে কম (marks DESC)</option>
+                <option value="name_asc">নাম অনুযায়ী (name)</option>
+                <option value="none">যেমন আছে</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sql-code-box" id="sql-preview-code">SELECT name, marks FROM students WHERE district = 'ঢাকা' ORDER BY marks DESC;</div>
+          <p class="short-para" id="sql-result-summary">মোট ৬টি রেকর্ডের মধ্যে ফলাফল ৩টি।</p>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="sql-sim-table">
+              <thead id="sql-sim-thead"></thead>
+              <tbody id="sql-sim-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="subhead">SQL কমান্ডের ৫টি পরিবার</h3>
+        <div class="card-grid">
+          <div class="figure-card gold-top">
+            <h4 class="card-title">DDL — Data Definition Language</h4>
+            <p class="short-para">টেবিল বা ডেটাবেসের গঠন/স্ট্রাকচার তৈরি ও বদল: <strong>CREATE, ALTER, DROP, TRUNCATE</strong> (সব রো মুছে গঠন রাখে), <strong>RENAME</strong>।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">DML — Data Manipulation Language</h4>
+            <p class="short-para">ডেটা যোগ, বদল ও মোছা: <strong>INSERT, UPDATE, DELETE</strong> (অনেক বইয়ে SELECT-ও DML-এ ধরা হয়)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">DQL — Data Query Language</h4>
+            <p class="short-para">নির্দিষ্ট শর্তে ডেটা খুঁজে দেখা: <strong>SELECT ... FROM ... WHERE</strong>।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">DCL — Data Control Language</h4>
+            <p class="short-para">ব্যবহারকারীর অনুমতি ও অ্যাকসেস নিয়ন্ত্রণ: <strong>GRANT</strong> (privilege দেওয়া) ও <strong>REVOKE</strong> (প্রত্যাহার করা)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">TCL — Transaction Control Language</h4>
+            <p class="short-para">লেনদেন স্থায়ী বা বাতিল করা: <strong>COMMIT</strong> (স্থায়ী), <strong>ROLLBACK</strong> (বাতিল), <strong>SAVEPOINT</strong> (মাঝখানে চেকপয়েন্ট)।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>SQL উদাহরণ কোড (CREATE, INSERT, GRANT, SAVEPOINT ও JOIN)</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>DDL (টেবিল তৈরি):</strong> <code>CREATE TABLE Student (StudentID INT PRIMARY KEY, Name VARCHAR(50), DeptID VARCHAR(10), Marks INT);</code></p>
+                  <p class="short-para"><strong>DML (নতুন রো যোগ):</strong> <code>INSERT INTO Student (StudentID, Name, DeptID, Marks) VALUES (106, 'Riya', 'CSE', 94);</code></p>
+                  <p class="short-para"><strong>DCL ও TCL:</strong> <code>GRANT SELECT ON Student TO user1;</code> / <code>REVOKE SELECT ON Student FROM user1;</code> এবং <code>SAVEPOINT s1; ROLLBACK TO s1;</code></p>
+                  <p class="short-para"><strong>JOIN:</strong> একাধিক টেবিলের ডেটা মেলানো— যেমন <code>Student.DeptID = Department.DeptID</code> মেলালে প্রতি ছাত্রের পাশে বিভাগের পূর্ণ নাম পাওয়া যায়।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>কুয়েরি প্রকারভেদ, ৬টি কুয়েরি ভাষা ও ডেটাবেস অবজেক্ট</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>কুয়েরির ধরন:</strong> Select Query, Parameter Query, Crosstab Query, এবং <strong>Action Query</strong> (Delete, Update, Append, Make Table Query)।</p>
+                  <p class="short-para"><strong>কুয়েরি ভাষা:</strong> <strong>SQL</strong> (রিলেশনাল), <strong>QBE</strong> (Query By Example — গ্রাফিক্যাল গ্রিডে শর্ত বসিয়ে), <strong>QUEL</strong> (রিলেশনাল), <strong>OQL</strong> (অবজেক্ট ডেটাবেস), <strong>XQuery</strong> (XML ডেটা), <strong>Cypher</strong> (গ্রাফ ডেটাবেস)।</p>
+                  <p class="short-para"><strong>ডেটাবেস অবজেক্ট:</strong> Table (সংরক্ষণ), Query (অনুসন্ধান), Form (ডেটা ঢোকানোর ইনপুট পর্দা), Report (ছাপার উপযোগী আউটপুট), Macro (অটোমেশন), Module (প্রোগ্রাম কোড)।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: সর্টিং, ইনডেক্সিং ও SQL
+          </div>
+          <ul>
+            <li><strong>DDL বনাম DML সূত্র:</strong> কাঠামো বানাই-বদলাই-ভাঙি = DDL (CREATE, ALTER, DROP); ডেটা ঢোকাই-বদলাই-মুছি = DML (INSERT, UPDATE, DELETE)।</li>
+            <li><strong>SQL ইতিহাস:</strong> ১৯৭৪ সালে IBM-এ ডোনাল্ড চেম্বারলিন ও রেমন্ড বয়েস তৈরি করেন (তখন নাম ছিল SEQUEL); ১৯৮৬-তে ANSI এবং ১৯৮৭-তে ISO মান পায়।</li>
+            <li><strong>সর্টিং বনাম ইনডেক্সিং:</strong> মূল টেবিল অক্ষত রেখে আলাদা সূচি-ফাইলে দ্রুত খোঁজা এবং রেকর্ড যোগে স্বয়ংক্রিয় আপডেট হয়— ইনডেক্সিংয়ে।</li>
+            <li><strong>৩৫তম বিসিএস:</strong> Database Language হলো— DDL, DML ও Query Language (উপরের সবগুলো)।</li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-sql-query">SQL ও কুয়েরি সারণি খুঁজুন</label>
+              <input type="search" id="search-sql-query" class="search-input" placeholder="খুঁজুন (যেমন: DROP, GRANT, QBE, ইনডেক্সিং)..." oninput="filterTable('sql-query')">
+            </div>
+            <span class="table-count" id="count-sql-query"></span>
+          </div>
+          <table class="data-table" id="table-sql-query">
+            <thead>
+              <tr>
+                <th>কমান্ড / ধারণা</th>
+                <th>বিভাগ / ধরন</th>
+                <th>কাজ ও ব্যাখ্যা</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-sql-query"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-sql-query" style="display:none;">কোনো মিল পাওয়া যায়নি।</div>
+        </div>
+
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন — কুয়েরি ও SQL</h3>
+        <div class="flashcards-grid" id="fc-sql-query"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">ইনডেক্সিং মূল টেবিল অক্ষত রেখে দ্রুত খোঁজার সূচি বানায়, আর SQL কমান্ড কাঠামো (DDL), ডেটা (DML), খোঁজা (DQL), অনুমতি (DCL) ও লেনদেন (TCL)— এই পাঁচ ভাগে কাজ করে।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <button type="button" class="btn" onclick="switchTab('keys-relations')">পূর্ববর্তী: কী ও সম্পর্ক</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('security-ds')">পরবর্তী: নিরাপত্তা ও স্ট্রাকচার</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: নিরাপত্তা ও স্ট্রাকচার ==================== -->
+      <section class="tab-panel" id="panel-security-ds" aria-label="নিরাপত্তা ও স্ট্রাকচার">
+        <div class="section-header">
+          <h2 class="section-title">৫. লেনদেন (ACID), নিরাপত্তা, এনক্রিপশন ও ডেটা স্ট্রাকচার</h2>
+          <span class="section-badge">অখণ্ডতা, সুরক্ষা ও গঠন</span>
+        </div>
+
+        <h3 class="subhead">ব্যাংকের টাকা কেন হারায় না — ACID-এর ৪টি গুণ</h3>
+        <div class="card-grid">
+          <div class="figure-card gold-top">
+            <h4 class="card-title">A — Atomicity (অবিভাজ্যতা / পরমাণুতা)</h4>
+            <p class="short-para">হয় পুরোটা, নয় কিছুই না। টাকা কাটা ও জমা— দুটোই হবে, মাঝপথে বিদ্যুৎ গেলে ROLLBACK হয়ে আগের অবস্থায় ফিরবে।</p>
+            <div class="tag-row"><span class="mini-tag gold">বিসিএস প্রিয়</span></div>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">C — Consistency (সামঞ্জস্য)</h4>
+            <p class="short-para">লেনদেনের আগে ও পরে সব নিয়ম ঠিক থাকে (যেমন ব্যালান্স ঋণাত্মক হবে না)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">I — Isolation (বিচ্ছিন্নতা)</h4>
+            <p class="short-para">হাজার গ্রাহক একসঙ্গে লেনদেন করলেও একটি অন্যটির হিসাবকে প্রভাবিত করে না বা গুলিয়ে দেয় না।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">D — Durability (স্থায়িত্ব)</h4>
+            <p class="short-para">একবার COMMIT নিশ্চিত হলে সার্ভার বিকল হলেও সেই লেনদেন আর হারায় না।</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">এনক্রিপশন, নিরাপত্তা ও হুমকি নিয়ন্ত্রণ</h3>
+        <div class="flow-strip" aria-label="এনক্রিপশন ও ডিক্রিপশন প্রবাহ">
+          <span class="flow-node">Plain Text (পাঠযোগ্য)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node highlight">Encrypt (অ্যালগরিদম + কি)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node">Cipher Text (অপাঠ্য)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node highlight">Decrypt (কি)</span>
+          <span class="flow-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="flow-node">Plain Text</span>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="figure-card accent-top">
+            <h4 class="card-title">সুরক্ষার ৩ স্তম্ভ ও প্রমাণীকরণ</h4>
+            <p class="short-para"><strong>Authentication:</strong> আপনি কে? (পরিচয় যাচাই)। <strong>Authorization:</strong> কী করতে পারবেন? (অনুমতি)। <strong>Access Control:</strong> কোন ডেটা পাবেন? (প্রবেশ নিয়ন্ত্রণ)।</p>
+            <p class="short-para"><strong>Password</strong> = Something you know; <strong>Biometric</strong> = Something you are (Fingerprint/Face); <strong>2FA</strong> = দুটি ফ্যাক্টর একসাথে (Password + OTP)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">ডেটার মান রক্ষা ও আধুনিক AI</h4>
+            <p class="short-para"><strong>নর্মালাইজেশন:</strong> বড় টেবিল ভেঙে পুনরাবৃত্তি দূর করা (1NF, 2NF, 3NF)। <strong>ডেটা ইন্টেগ্রিটি:</strong> সঠিকতা (Correctness) ও পূর্ণাঙ্গতা (Completeness); যেমন ছাত্র না থাকলে তার ভর্তি রাখা যাবে না (রেফারেনশিয়াল ইন্টেগ্রিটি)।</p>
+            <p class="short-para"><strong>AI ও ডেটাবেস:</strong> সাধারণ ভাষাকে SQL-এ রূপান্তর হলো <strong>Text-to-SQL</strong>, আর ভেক্টর ডেটাবেস থেকে অর্থের কাছাকাছি নথি এনে উত্তর দেওয়া হলো <strong>RAG</strong>।</p>
+          </div>
+        </div>
+
+        <h3 class="subhead">ডেটা স্ট্রাকচার (Data Structure)</h3>
+        <div class="card-grid">
+          <div class="figure-card accent-top">
+            <h4 class="card-title">Linear (ধারাবাহিক)</h4>
+            <p class="short-para"><strong>Array:</strong> একই ধরনের ডেটা, Index (0–4) দিয়ে সরাসরি অ্যাকসেস। <strong>Linked List</strong>, <strong>Stack (LIFO)</strong>: শেষে ঢোকা আগে বের হয় (PUSH, POP, PEEK)। <strong>Queue (FIFO)</strong>: আগে ঢোকা আগে বের হয় (Enqueue, Dequeue)।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <h4 class="card-title">Non-Linear (অ-ধারাবাহিক)</h4>
+            <p class="short-para"><strong>Tree (Hierarchical):</strong> Parent → Child ও Leaf-সহ গাছের মতো গঠন। <strong>Graph (Network):</strong> বহু-সংযোগ বিশিষ্ট জালের মতো গঠন।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>System Security বনাম Data Security এবং Firewall ও Antivirus-এর নাম</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para"><strong>System Security:</strong> Firewall (নেটওয়ার্ক ট্রাফিক ফিল্টার), Antivirus (ম্যালওয়্যার শনাক্ত ও অপসারণ), OS Security। <strong>Data Security:</strong> Encryption, Access Control, Backup/Recovery ও Logging/Audit।</p>
+                  <p class="short-para"><strong>পরিচিত Firewall:</strong> Windows Defender Firewall, ZoneAlarm, Comodo, Norton Personal, McAfee Personal, Sygate, Tiny Personal।</p>
+                  <p class="short-para"><strong>পরিচিত Antivirus:</strong> Microsoft Defender, Norton, Kaspersky, McAfee, Avast, AVG, Avira, Bitdefender, ESET NOD32, Quick Heal।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৬ ধরনের সাইবার হুমকি (Threat) ও প্রতিকার (Control)</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-inner">
+                <div class="accordion-content">
+                  <p class="short-para">১) Unauthorized Access → Authentication + Access Control; ২) Malware → Antivirus + System Security; ৩) Data Theft → Encryption + Permission; ৪) Data Loss → Backup + Recovery; ৫) Suspicious Activity → Audit + Logging; ৬) SQL Injection → Input validation + parameterized query।</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: নিরাপত্তা, ACID ও ডেটা স্ট্রাকচার
+          </div>
+          <ul>
+            <li><strong>Push ও Pop [৩৭তম BCS]:</strong> Stack-এর অপারেশন; Stack কাজ করে LIFO (Last In, First Out) নীতিতে [Bank Officer ২০২৫]।</li>
+            <li><strong>গোপনীয়তা রক্ষা [NBR DEO ২০২৫]:</strong> ডেটার গোপনীয়তা রক্ষায় Encryption (Plain Text → Cipher Text) ব্যবহৃত হয়।</li>
+            <li><strong>বায়োমেট্রিক [SPCBL ২০২৫]:</strong> Fingerprint Scan বা Face হলো Biometric Authentication (“Something you are”)।</li>
+            <li><strong>বাস্তবের শিক্ষা:</strong> ২০২৩ সালে সরকারি ওয়েবসাইটের দুর্বলতায় নাগরিকের তথ্য উন্মুক্ত হওয়ার পর নিরাপত্তা আরও গুরুত্বপূর্ণ হয়েছে; বাংলাদেশে এসেছে ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬।</li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-security-ds">নিরাপত্তা, ACID ও স্ট্রাকচার সারণি খুঁজুন</label>
+              <input type="search" id="search-security-ds" class="search-input" placeholder="খুঁজুন (যেমন: LIFO, SQL Injection, Atomicity, Firewall)..." oninput="filterTable('security-ds')">
+            </div>
+            <span class="table-count" id="count-security-ds"></span>
+          </div>
+          <table class="data-table" id="table-security-ds">
+            <thead>
+              <tr>
+                <th>বিষয় / প্রযুক্তি</th>
+                <th>বিভাগ / নীতি</th>
+                <th>কাজ ও পরীক্ষার তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-security-ds"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-security-ds" style="display:none;">কোনো মিল পাওয়া যায়নি।</div>
+        </div>
+
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন — নিরাপত্তা ও স্ট্রাকচার</h3>
+        <div class="flashcards-grid" id="fc-security-ds"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">ACID লেনদেনের নির্ভরযোগ্যতা নিশ্চিত করে, Encryption ও Access Control ডেটাকে সুরক্ষিত রাখে, আর Array, Stack (LIFO) ও Queue (FIFO) মেমোরিতে ডেটা সাজায়।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <button type="button" class="btn" onclick="switchTab('sql-query')">পূর্ববর্তী: কুয়েরি ও SQL</button>
+          <button type="button" class="btn btn-primary" onclick="switchTab('conflicts')">পরবর্তী: অসঙ্গতি ও সংশোধন</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: অসঙ্গতি ও সংশোধন ==================== -->
+      <section class="tab-panel" id="panel-conflicts" aria-label="অসঙ্গতি ও সংশোধন">
+        <div class="section-header">
+          <h2 class="section-title">৬. উৎসসমূহের অসঙ্গতি, ছাপার ভুল ও বিভ্রান্তিকর পয়েন্ট</h2>
+          <span class="section-badge">যাচাইকৃত সংশোধন</span>
+        </div>
+
+        <p class="short-para">
+          বিসিএস প্রস্তুতির একাধিক নোট ও শিট পর্যালোচনায় কিছু ছাপার ভুল, সংজ্ঞার অস্পষ্টতা ও শ্রেণিবিভাগের পার্থক্য পাওয়া গেছে। পরীক্ষার হলে বিভ্রান্তি এড়াতে প্রতিটি পয়েন্টের সঠিক ব্যাখ্যা নিচে দেওয়া হলো।
+        </p>
+
+        <div class="card-grid-2">
+          <div class="figure-card gold-top">
+            <h4 class="card-title">১. SQL-এর পূর্ণরূপ: Structured না Standard?</h4>
+            <p class="short-para"><strong>উৎস অসঙ্গতি:</strong> লেকচার-১৪ পিডিএফের এক জায়গায় “Standard Query Language” লেখা আছে।</p>
+            <p class="short-para"><strong>সঠিক তথ্য:</strong> ৪৭তম বিসিএস ও মূল নথি অনুযায়ী সঠিক পূর্ণরূপ <strong>Structured Query Language</strong>। ১৯৭৪ সালে IBM-এর ডোনাল্ড চেম্বারলিন ও রেমন্ড বয়েস এর মূল নাম দিয়েছিলেন SEQUEL (Structured English Query Language)।</p>
+          </div>
+
+          <div class="figure-card gold-top">
+            <h4 class="card-title">২. One-to-One রিলেশনের সংজ্ঞা বিভ্রান্তি</h4>
+            <p class="short-para"><strong>উৎস অসঙ্গতি:</strong> লেকচার-১৪ পিডিএফে লেখা আছে— “একটি রেকর্ড অপর এক বা একাধিক ফাইলের একটি রেকর্ডের সঙ্গে সম্পর্কিত থাকলে One to One হয়।”</p>
+            <p class="short-para"><strong>সঠিক তথ্য:</strong> সঠিক সংজ্ঞা হলো একটি ফাইলের একটি রেকর্ডের সাথে অপর ফাইলের <strong>মাত্র একটি</strong> রেকর্ডের সম্পর্কই One-to-One; একাধিক রেকর্ডের সাথে সম্পর্ক হলে তা One-to-Many হয়ে যায়।</p>
+          </div>
+
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৩. SELECT কমান্ড: DML না DQL?</h4>
+            <p class="short-para"><strong>পার্থক্য:</strong> ক্লাস-১১ শিটে SELECT-কে DML-এ (INSERT, UPDATE, DELETE-এর সাথে) রাখা হয়েছে; আবার শিটে SELECT-কে আলাদা <strong>DQL (Data Query Language)</strong> হিসেবে দেখানো হয়েছে।</p>
+            <p class="short-para"><strong>পরীক্ষায় করণীয়:</strong> অপশনে DQL থাকলে SELECT = DQL বেছে নিন; আর চারটি মৌলিক ভাগ (DDL, DML, DCL, TCL) দিলে SELECT-কে DML-এর অন্তর্ভুক্ত ধরা হয়।</p>
+          </div>
+
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৪. Oracle ও MySQL কি SQL (ভাষা)?</h4>
+            <p class="short-para"><strong>ফাঁদ (৪৪তম ও ৩৬তম বিসিএস):</strong> পরীক্ষায় প্রশ্ন আসে “নিচের কোনটি Structured Query Language নয়?” বা “কোনটি ডাটাবেজ language?” যেখানে অপশনে Oracle, MySQL থাকে।</p>
+            <p class="short-para"><strong>ব্যাখ্যা:</strong> Oracle ও MySQL কোনো ভাষা নয়— এগুলো <strong>DBMS সফটওয়্যার</strong>, যারা SQL ভাষা বোঝে। আর Java ও C হলো প্রোগ্রামিং ভাষা; MS Excel হলো স্প্রেডশিট (DBMS নয়)।</p>
+          </div>
+
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৫. ফোন নম্বর Numeric নয়, Text কেন?</h4>
+            <p class="short-para"><strong>বিভ্রান্তি:</strong> `01701377322` দেখতে সংখ্যার মতো হলেও এটি Numeric (Integer) নয়।</p>
+            <p class="short-para"><strong>ব্যাখ্যা:</strong> ফোন নম্বর বা পিন কোডের মতো নম্বরে কোনো গাণিতিক হিসাব (যোগ-বিয়োগ-গড়) করা হয় না এবং শুরুর `0` ধরে রাখতে হয়— তাই এটি <strong>Text / String</strong> ডেটা টাইপ।</p>
+          </div>
+
+          <div class="figure-card accent-top">
+            <h4 class="card-title">৬. বানান, ছাপার ভুল ও অধ্যায় নম্বর</h4>
+            <p class="short-para"><strong>সংশোধন:</strong> (ক) ৩১তম বিসিএস লিখিতের IPOS চক্রে নোটে Output ধাপে “প্রন্টারে” ছাপা হয়েছে; সঠিক শব্দ <strong>প্রিন্টারে</strong>। (খ) উৎসগুলোতে “ডেটাবেস/ডাটাবেজ” ও “তথ্যের ভাণ্ডার/ভান্ডার” দুই বানানই আছে; এই পাঠে সর্বত্র মানসম্মত “ডেটাবেস” ও “তথ্যের ভাণ্ডার” রাখা হয়েছে। (গ) নোটে ৩-এর পর সরাসরি ৮ নম্বর অধ্যায় থাকায় এখানে ধারাবাহিক বিন্যাস করা হয়েছে।</p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            পরীক্ষায় আসে: ফাঁদ এড়ানোর ৩টি নিয়ম
+          </div>
+          <ul>
+            <li><strong>SQL পূর্ণরূপ:</strong> সবসময় <em>Structured</em> Query Language (কখনো Standard নয়)।</li>
+            <li><strong>Access বনাম Excel:</strong> উভয়ই মাইক্রোসফট অফিসের, কিন্তু Excel স্প্রেডশিট এবং Access হলো DBMS।</li>
+            <li><strong>DBMS-এর কাজ নয়:</strong> উচ্চমাধ্যমিক পাঠ্যবই অনুযায়ী “ডেটাবেস মুদ্রণ” বা “লিখিত” DBMS-এর কাজ নয়।</li>
+          </ul>
+        </div>
+
+        <div class="table-box">
+          <div class="table-toolbar">
+            <div class="search-field-wrap">
+              <label class="input-label" for="search-conflicts">সংশোধন ও বিভ্রান্তি সারণি খুঁজুন</label>
+              <input type="search" id="search-conflicts" class="search-input" placeholder="খুঁজুন (যেমন: Standard, প্রিন্টারে, SELECT, Excel)..." oninput="filterTable('conflicts')">
+            </div>
+            <span class="table-count" id="count-conflicts"></span>
+          </div>
+          <table class="data-table" id="table-conflicts">
+            <thead>
+              <tr>
+                <th>ভ্রান্তি / অসঙ্গতি</th>
+                <th>উৎসের অবস্থান</th>
+                <th>সঠিক ও যাচাইকৃত তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-conflicts"></tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-conflicts" style="display:none;">কোনো মিল পাওয়া যায়নি।</div>
+        </div>
+
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন — সংশোধন ও বিভ্রান্তি</h3>
+        <div class="flashcards-grid" id="fc-conflicts"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">SQL মানে Structured Query Language, Oracle/MySQL হলো DBMS (ভাষা নয়), Excel স্প্রেডশিট, এবং ফোন নম্বর গাণিতিক না হওয়ায় Text ডেটা টাইপ।</p>
+        </div>
+
+        <div class="section-nav-footer">
+          <button type="button" class="btn" onclick="switchTab('security-ds')">পূর্ববর্তী: নিরাপত্তা ও স্ট্রাকচার</button>
+          <button type="button" class="btn btn-gold" onclick="switchTab('quiz')">২০টি এমসিকিউ পরীক্ষা শুরু করুন</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 8: এমসিকিউ পরীক্ষা ==================== -->
+      <section class="tab-panel" id="panel-quiz" aria-label="এমসিকিউ পরীক্ষা">
+        <div class="section-header">
+          <h2 class="section-title">বিসিএস মডেল টেস্ট — ২০টি এমসিকিউ (সকল অধ্যায়)</h2>
+          <span class="section-badge">প্রতি অধ্যায় থেকে ৪টি প্রশ্ন</span>
+        </div>
+
+        <p class="short-para">
+          পাঁচটি মূল অধ্যায় থেকে সমান ৪টি করে মোট ২০টি প্রশ্ন সাজানো হয়েছে। প্রতিটি প্রশ্নে উত্তর দেওয়ার সাথে সাথে তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখা যাবে।
+        </p>
+
+        <div class="quiz-shell" id="quiz-container">
+          <div id="quiz-active-view">
+            <div class="quiz-topbar">
+              <span class="section-badge" id="quiz-topic-badge">অধ্যায় ১: ডেটা ও উপাদান</span>
+              <span class="dossier-meta" id="quiz-counter-text">প্রশ্ন ১ / ২০</span>
+            </div>
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 5%"></div>
+            </div>
+
+            <div id="quiz-exam-tag-wrap" style="margin-bottom: var(--space-xs);"></div>
+            <div class="quiz-question-text" id="quiz-question-text"></div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></div>
+
+            <div class="quiz-controls">
+              <button type="button" class="btn" id="quiz-reset-btn" onclick="resetQuizInline(this)">পরীক্ষা রিসেট</button>
+              <button type="button" class="btn btn-primary" id="quiz-prev-btn" onclick="prevQuizQuestion()" disabled>পূর্ববর্তী প্রশ্ন</button>
+<button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+            </div>
+          </div>
+
+          <div id="quiz-result-view" style="display: none;">
+            <div class="quiz-result-hero">
+              <span class="section-badge">পরীক্ষার ফলাফল</span>
+              <div class="score-big" id="quiz-final-score">০ / ২০</div>
+              <p class="short-para" id="quiz-final-remark" style="margin: var(--space-sm) auto 0;"></p>
+            </div>
+
+            <h3 class="subhead">অধ্যায়ভিত্তিক ফলাফল বিশ্লেষণ</h3>
+            <div class="bar-chart-list" id="quiz-breakdown-bars" style="margin-bottom: var(--space-lg);"></div>
+
+            <div class="quiz-controls">
+              <button type="button" class="btn btn-primary" onclick="restartQuiz()">আবার চেষ্টা করুন</button>
+              <button type="button" class="btn" onclick="switchTab('overview')">সারসংক্ষেপে ফিরে যান</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p class="short-para">
+        <strong>তথ্যসূত্র (সাদামাটা উল্লেখ):</strong> নোটবুকের উৎসসমূহ— "Database Management System (Class-11)" (আইসিটি এক্সপার্ট, লায়ন মাহমুদ নয়ন), "ডাটাবেজ সিস্টেম — Lecture: 14", "ডেটাবেস সিস্টেম — " এবং "পঞ্চম অধ্যায়: ডেটাবেস সিস্টেম — নোট" ।
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== DATA STORE (Backtick template literals) ====================
+    const TABLE_DATA = {
+      'overview': [
+        { c1: `ডেটাবেস (৫০তম বিসিএস)`, c2: `তথ্যসমূহের সুসংগঠিত রূপ`, c3: `প্রোগ্রাম বা হার্ডওয়্যার নয়` },
+        { c1: `DBMS (৪৫তম বিসিএস)`, c2: `Database Management System`, c3: `তথ্য সামলানোর সফটওয়্যার (Oracle, MySQL)` },
+        { c1: `SQL (৪৭তম বিসিএস)`, c2: `Structured Query Language`, c3: `IBM তৈরি করে ১৯৭৪ সালে` },
+        { c1: `ফিল্ড / রেকর্ড / টেবিল`, c2: `কলাম (Attribute) / সারি (Tuple) / Relation`, c3: `৪০তম বিসিএস: Relation = Tables` },
+        { c1: `স্কিমা বনাম ইনস্ট্যান্স`, c2: `ডেটাবেসের নকশা ও নিয়ম / মুহূর্তে জমা আসল ডেটা`, c3: `বাড়ির নকশা বনাম আসবাব` },
+        { c1: `প্রাইমারি ও ফরেন কী`, c2: `অনন্য শনাক্তকরণ / টেবিলে সম্পর্ক`, c3: `প্রাইমারি কী-তে Null বা ডুপ্লিকেট চলে না` },
+        { c1: `M:N সম্পর্ক`, c2: `অনেকের সাথে অনেক`, c3: `মাঝখানে জাংশন টেবিল লাগে` },
+        { c1: `সর্টিং বনাম ইনডেক্সিং`, c2: `ক্রম বদলায় / আলাদা সূচি-ফাইল`, c3: `ইনডেক্সিংয়ে মূল টেবিল অক্ষত ও দ্রুত` },
+        { c1: `DDL / DML`, c2: `CREATE-ALTER-DROP / INSERT-UPDATE-DELETE`, c3: `কাঠামো বদলায় DDL, ডেটা বদলায় DML` },
+        { c1: `ই. এফ. কড ও পিটার চেন`, c2: `রিলেশনাল মডেল (১৯৭০) / ER ডায়াগ্রাম (১৯৭৬)`, c3: `কড ১৯৮১ সালে টুরিং পুরস্কার পান` },
+        { c1: `ACID`, c2: `Atomicity, Consistency, Isolation, Durability`, c3: `লেনদেনের চার মৌলিক বৈশিষ্ট্য` },
+        { c1: `MongoDB ও Excel`, c2: `NoSQL ডকুমেন্ট ডেটাবেস / স্প্রেডশিট`, c3: `কোনোটিই RDBMS নয়` }
+      ],
+      'data-basics': [
+        { c1: `ডেটা (Data)`, c2: `প্রক্রিয়াহীন কাঁচা উপাত্ত, এককভাবে অর্থহীন`, c3: `Datum (লাতিন)-এর বহুবচন; যেমন ৮২, রাফি` },
+        { c1: `ইনফরমেশন (Information)`, c2: `প্রক্রিয়াজাত, সাজানো ও অর্থবহ রূপ`, c3: `“রাফি ৮২ নম্বর পেয়েছে” (৪৩তম লিখিত)` },
+        { c1: `Numeric Data`, c2: `সংখ্যাবাচক; গাণিতিক কাজ করা যায়`, c3: `Integer (২৫), Floating Point (৩.১৪)` },
+        { c1: `Non-Numeric Data`, c2: `গাণিতিক কাজ হয় না এমন ডেটা`, c3: `Character, Text (ফোন নম্বর), Date, Memo, OLE` },
+        { c1: `Boolean Data`, c2: `শুধু দুটি মান (True/False বা Yes/No)`, c3: `কম্পিউটারে ১/০ দিয়ে প্রকাশ` },
+        { c1: `ফিল্ড (Field / Attribute)`, c2: `টেবিলের একটি কলাম; ক্ষুদ্রতম একক`, c3: `নাম, বয়স; Validation Rule দেওয়া যায়` },
+        { c1: `রেকর্ড (Record / Tuple)`, c2: `কয়েকটি ফিল্ডের পূর্ণ সারি`, c3: `একজন শিক্ষার্থীর সম্পূর্ণ তথ্য (NSI AD ২০১৭)` },
+        { c1: `টেবিল (Table / Relation)`, c2: `অনেকগুলো রেকর্ডের সমষ্টি`, c3: `ডেটাবেসের প্রাণ ও প্রধান মৌলিক উপাদান` },
+        { c1: `ডেটা হায়ারার্কি`, c2: `ক্ষুদ্র থেকে বৃহৎ স্তর`, c3: `বিট → অক্ষর → ফিল্ড → রেকর্ড → ফাইল → ডেটাবেস` },
+        { c1: `IPOS চক্র`, c2: `ডেটা প্রসেসিংয়ের ৪টি চক্রাকার ধাপ`, c3: `Input → Processing → Output → Storage` }
+      ],
+      'models-history': [
+        { c1: `Oracle Database`, c2: `Oracle (প্রতিষ্ঠা ১৯৭৭), প্রকাশ ১৯৭৯`, c3: `মালিকানাধীন; প্রথম বাণিজ্যিক SQL RDBMS` },
+        { c1: `MySQL`, c2: `মাইকেল উইডেনিয়াস ও অ্যাক্সমার্ক, ১৯৯৫`, c3: `ওপেন সোর্স (৪৩তম BCS); ২০১০ থেকে Oracle-এর` },
+        { c1: `PostgreSQL`, c2: `বার্কলি বিশ্ববিদ্যালয়, ১৯৯৬`, c3: `ওপেন সোর্স; AI ভেক্টর খোঁজ (pgvector)` },
+        { c1: `SQLite`, c2: `২০০০ সাল`, c3: `পাবলিক ডোমেইন; সার্ভারহীন এক ফাইলের ডেটাবেস` },
+        { c1: `Microsoft SQL Server`, c2: `মাইক্রোসফট, ১৯৮৯`, c3: `মালিকানাধীন; প্রাতিষ্ঠানিক RDBMS` },
+        { c1: `IBM Db2`, c2: `IBM, ১৯৮৩`, c3: `মালিকানাধীন; IBM-এর RDBMS` },
+        { c1: `Microsoft Access`, c2: `মাইক্রোসফট, ১৯৯২`, c3: `মালিকানাধীন; অফিস প্যাকেজের ছোট ডেটাবেস` },
+        { c1: `MongoDB / Redis`, c2: `২০০৯ ও পরে`, c3: `NoSQL (ডকুমেন্ট / কী-ভ্যালু); RDBMS নয়` },
+        { c1: `Pinecone / Milvus`, c2: `আধুনিক ভেক্টর ডেটাবেস`, c3: `AI-এর RAG-এ এমবেডিং অনুসন্ধান` },
+        { c1: `Hierarchical ও Network`, c2: `IBM IMS (১৯৬৬) / IDS (১৯৬৩)`, c3: `গাছের মতো (১:অনেক) / জালের মতো (অনেক:অনেক)` }
+      ],
+      'keys-relations': [
+        { c1: `Primary Key`, c2: `অদ্বিতীয় শনাক্তকরণ; Duplicate বা Null নয়`, c3: `রোল নম্বর, NID, StudentID [DOICT ২০২০]` },
+        { c1: `Foreign Key`, c2: `অন্য টেবিলের Primary Key, সম্পর্ক তৈরি করে`, c3: `ভর্তি টেবিলে student_id [Trainee Asst ২০১৯]` },
+        { c1: `Composite Primary Key`, c2: `একাধিক ফিল্ড একসাথে প্রাইমারি কী হলে`, c3: `(student_id, course_code) বা (ছাত্র + পিতার নাম)` },
+        { c1: `Candidate Key`, c2: `প্রাইমারি কী হওয়ার যোগ্য সব ফিল্ড`, c3: `রোল, Email ও NID সবগুলোই যোগ্য` },
+        { c1: `Alternate Key`, c2: `যে Candidate Key প্রাইমারি হিসেবে নির্বাচিত নয়`, c3: `রোল প্রাইমারি হলে NID ও Email হলো Alternate` },
+        { c1: `Super Key`, c2: `অনন্য শনাক্তকারী যেকোনো ফিল্ড-সমষ্টি`, c3: `(রোল, নাম) — প্রয়োজনের বেশি ফিল্ডসহ` },
+        { c1: `One to One (1:1)`, c2: `এক রেকর্ডের সাথে অপর টেবিলের ১টি রেকর্ড`, c3: `ব্যক্তি ↔ পাসপোর্ট; দেশ ↔ রাজধানী` },
+        { c1: `One to Many (1:M)`, c2: `এক রেকর্ডের সাথে একাধিক রেকর্ড`, c3: `বিভাগ → কর্মচারী; গ্রাহক → অর্ডার` },
+        { c1: `Many to Many (M:M)`, c2: `বহু রেকর্ডের সাথে বহু রেকর্ড`, c3: `ছাত্র ↔ কোর্স (জাংশন টেবিল প্রয়োজন)` },
+        { c1: `ER ডায়াগ্রাম প্রতীক`, c2: `পিটার চেন, ১৯৭৬`, c3: `আয়তক্ষেত্র = Entity, উপবৃত্ত = Attribute, রম্বস = Relation` }
+      ],
+      'sql-query': [
+        { c1: `DDL`, c2: `Data Definition Language`, c3: `CREATE, ALTER, DROP, TRUNCATE, RENAME` },
+        { c1: `DML`, c2: `Data Manipulation Language`, c3: `INSERT, UPDATE, DELETE (অনেকে SELECT-ও ধরেন)` },
+        { c1: `DQL`, c2: `Data Query Language`, c3: `SELECT ... FROM ... WHERE` },
+        { c1: `DCL`, c2: `Data Control Language`, c3: `GRANT (অনুমতি দেওয়া), REVOKE (প্রত্যাহার)` },
+        { c1: `TCL`, c2: `Transaction Control Language`, c3: `COMMIT, ROLLBACK, SAVEPOINT` },
+        { c1: `সর্টিং (Sorting)`, c2: `Ascending / Descending ক্রম`, c3: `অন্য নামে সংরক্ষণ; নতুন ডেটায় আপডেট হয় না` },
+        { c1: `ইনডেক্সিং (Indexing)`, c2: `আলাদা সূচি-ফাইল তৈরি`, c3: `মূল টেবিল অক্ষত, দ্রুততর ও স্বয়ংক্রিয় আপডেট` },
+        { c1: `Action Query`, c2: `ডেটা বা টেবিল পরিবর্তনকারী কুয়েরি`, c3: `Delete, Update, Append ও Make Table Query` },
+        { c1: `অন্যান্য কুয়েরি ভাষা`, c2: `বিশেষায়িত ডেটাবেস ভাষা`, c3: `QBE, QUEL, OQL (অবজেক্ট), XQuery (XML), Cypher (গ্রাফ)` },
+        { c1: `JOIN`, c2: `একাধিক টেবিলের ডেটা মেলানো`, c3: `Student.DeptID = Department.DeptID` }
+      ],
+      'security-ds': [
+        { c1: `Atomicity`, c2: `ACID-এর অবিভাজ্যতা`, c3: `হয় পুরো লেনদেন সম্পন্ন, নয়তো বাতিল (ROLLBACK)` },
+        { c1: `Consistency`, c2: `ACID-এর সামঞ্জস্য`, c3: `লেনদেনের আগে-পরে নিয়ম (ব্যালান্স ≥ ০) অটুট` },
+        { c1: `Isolation`, c2: `ACID-এর বিচ্ছিন্নতা`, c3: `একসঙ্গে বহু লেনদেনে একটি অন্যটিকে প্রভাবিত করে না` },
+        { c1: `Durability`, c2: `ACID-এর স্থায়িত্ব`, c3: `COMMIT-এর পর সার্ভার বিকল হলেও ডেটা হারায় না` },
+        { c1: `Encryption`, c2: `গোপনীয়তা রক্ষার প্রক্রিয়া [NBR ২০২৫]`, c3: `Plain Text → Cipher Text (অপাঠ্য রূপ)` },
+        { c1: `Authentication বনাম Authorization`, c2: `পরিচয় যাচাই বনাম কাজের অনুমতি`, c3: `2FA = Password + OTP; Biometric = Fingerprint` },
+        { c1: `SQL Injection`, c2: `ডেটাবেস আক্রমণ (Threat)`, c3: `প্রতিরোধ: Input validation + parameterized query` },
+        { c1: `নর্মালাইজেশন ও ইন্টেগ্রিটি`, c2: `মান ও অখণ্ডতা রক্ষা`, c3: `পুনরাবৃত্তি কমাতে 1NF–3NF; সঠিকতা ও পূর্ণাঙ্গতা` },
+        { c1: `Stack (LIFO)`, c2: `Linear Data Structure`, c3: `PUSH, POP, PEEK [৩৭তম BCS, Bank ২০২৫]` },
+        { c1: `Queue (FIFO) ও Array`, c2: `Linear Data Structure`, c3: `Enqueue/Dequeue; Array-তে Index দিয়ে সরাসরি অ্যাকসেস` }
+      ],
+      'conflicts': [
+        { c1: `SQL পূর্ণরূপে “Standard” লেখা`, c2: `লেকচার-১৪ পিডিএফের এক জায়গা`, c3: `সঠিক: Structured Query Language (৪৭তম BCS)` },
+        { c1: `One-to-One সংজ্ঞায় “এক বা একাধিক ফাইল”`, c2: `লেকচার-১৪ পিডিএফ`, c3: `সঠিক: অপর ফাইলের মাত্র ১টি রেকর্ডের সাথে সম্পর্ক` },
+        { c1: `SELECT কোন ভাগের কমান্ড?`, c2: `ক্লাস-১১ (DML) বনাম (DQL)`, c3: `DQL থাকলে DQL; ৪ ভাগে ভাগ করলে DML` },
+        { c1: `Oracle ও MySQL কি ভাষা?`, c2: `৪৪তম ও ৩৬তম বিসিএসের ফাঁদ`, c3: `না, এগুলো DBMS সফটওয়্যার যারা SQL ব্যবহার করে` },
+        { c1: `ফোন নম্বর (017...) Numeric কি না`, c2: `সংখ্যা দেখে ভুল ধারণা`, c3: `গাণিতিক কাজ হয় না বলে এটি Text / String` },
+        { c1: `“প্রন্টারে” ছাপার ভুল ও বানান`, c2: `নোটে IPOS ও বানান ভেদ`, c3: `সঠিক শব্দ “প্রিন্টারে”; মানসম্মত বানান “ডেটাবেস”` }
+      ]
+    };
+
+    const FLASHCARDS = {
+      'overview': [
+        { q: `৫০তম বিসিএস অনুযায়ী ডেটাবেস কী?`, a: `তথ্যসমূহের সুসংগঠিত রূপ (এটি কোনো প্রোগ্রাম বা হার্ডওয়্যার নয়; প্রোগ্রামটি হলো DBMS)।` },
+        { q: `উচ্চমাধ্যমিক বই অনুযায়ী DBMS-এর তিনটি প্রধান কাজ কী কী?`, a: `১. ডেটাবেস তৈরি, ২. ডেটাবেস ইন্টারোগেশন (কুয়েরি/রিপোর্ট) এবং ৩. রক্ষণাবেক্ষণ (“মুদ্রণ” নয়)।` },
+        { q: `ফোনের কন্টাক্ট অ্যাপের ডেটা সাধারণত কোন ডেটাবেসে থাকে?`, a: `SQLite — সার্ভার ছাড়া একটি ফাইলেই পুরো ডেটাবেস।` }
+      ],
+      'data-basics': [
+        { q: `Data শব্দটি কোন লাতিন শব্দের বহুবচন এবং এর অর্থ কী?`, a: `লাতিন শব্দ Datum-এর বহুবচন; Datum অর্থ তথ্যের উপাদান।` },
+        { q: `টেবিলে Schema এবং Instance-এর মধ্যে পার্থক্য কী?`, a: `Schema হলো ডেটাবেসের নকশা ও নিয়ম (বাড়ির নকশা), আর Instance হলো কোনো মুহূর্তে জমা থাকা আসল ডেটা (আসবাব)।` },
+        { q: `ডেটা হায়ারার্কির সঠিক ক্রম কোনটি?`, a: `বিট → অক্ষর → ফিল্ড → রেকর্ড → ফাইল (টেবিল) → ডেটাবেস।` }
+      ],
+      'models-history': [
+        { q: `রিলেশনাল ডেটাবেস মডেলের জনক কে এবং কত সালে প্রবন্ধ প্রকাশ করেন?`, a: `IBM-এর ই. এফ. কড, জুন ১৯৭০ (টুরিং পুরস্কার ১৯৮১)।` },
+        { q: `ওপেন সোর্স তিনটি DBMS মনে রাখার সূত্র “মাই-পোস্ট-লাইট” কী?`, a: `MySQL (১৯৯৫), PostgreSQL (১৯৯৬) এবং SQLite (২০০০, পাবলিক ডোমেইন)।` },
+        { q: `অ্যাপোলো চন্দ্রাভিযানের লাখো যন্ত্রাংশের হিসাবে কোন মডেল ব্যবহৃত হয়েছিল?`, a: `হায়ারার্কিক্যাল মডেল — IBM-এর IMS (১৯৬৬)।` }
+      ],
+      'keys-relations': [
+        { q: `প্রাইমারি কী-র দুটি অপরিহার্য শর্ত কী কী?`, a: `মান অদ্বিতীয় (Unique) হতে হবে এবং কখনো ফাঁকা (Null) থাকতে পারবে না।` },
+        { q: `ER ডায়াগ্রামে আয়তক্ষেত্র, উপবৃত্ত ও রম্বস কী নির্দেশ করে?`, a: `আয়তক্ষেত্র = Entity (সত্তা), উপবৃত্ত = Attribute (বৈশিষ্ট্য), রম্বস = Relationship (সম্পর্ক)।` },
+        { q: `কোন কোন ফিল্ড প্রাইমারি কী হওয়ার অযোগ্য?`, a: `নাম, বয়স, ঠিকানা, রক্তের গ্রুপ ও জেলা (কারণ একাধিক ব্যক্তির একই মান হতে পারে)।` }
+      ],
+      'sql-query': [
+        { q: `মূল টেবিলে হাত না দিয়ে আলাদা সূচি-ফাইল বানিয়ে দ্রুত খোঁজার পদ্ধতি কী?`, a: `ইনডেক্সিং (Indexing) — রেকর্ড যোগ করলে এটি নিজেই হালনাগাদ হয়।` },
+        { q: `TRUNCATE এবং DROP-এর মধ্যে পার্থক্য কী?`, a: `TRUNCATE সব রো মুছে টেবিলের গঠন রাখে; DROP পুরো টেবিল বা অবজেক্ট অপসারণ করে।` },
+        { q: `QBE এবং Cypher কী ধরনের ভাষা?`, a: `QBE (Query By Example) হলো গ্রাফিক্যাল কুয়েরি, আর Cypher হলো গ্রাফ ডেটাবেসের ভাষা।` }
+      ],
+      'security-ds': [
+        { q: `ব্যাংকিং লেনদেনে মাঝপথে সার্ভার বিকল হলে ROLLBACK হওয়া ACID-এর কোন গুণ?`, a: `Atomicity (অবিভাজ্যতা — হয় পুরোটা, নয় কিছুই না)।` },
+        { q: `Stack এবং Queue-এর মূল নীতি ও অপারেশনগুলো কী কী?`, a: `Stack = LIFO (PUSH, POP, PEEK); Queue = FIFO (Enqueue, Dequeue)।` },
+        { q: `SQL Injection প্রতিরোধের উপায় কী?`, a: `Input validation এবং parameterized query ব্যবহার করা।` }
+      ],
+      'conflicts': [
+        { q: `SQL-এর সঠিক পূর্ণরূপ কী (Standard নাকি Structured)?`, a: `Structured Query Language (৪৭তম বিসিএস; মূল নাম ছিল SEQUEL)।` },
+        { q: `MS Excel এবং MS Access-এর মূল পার্থক্য কী?`, a: `MS Excel হলো স্প্রেডশিট (হিসাবের জন্য), আর MS Access হলো ডেটাবেস (DBMS)।` }
+      ]
+    };
+
+    const TIMELINE_EVENTS = [
+      { year: `১৯৬৩`, era: `early`, milestone: false, title: `IDS নেটওয়ার্ক মডেল`, desc: `চার্লস বাকম্যান (টুরিং পুরস্কার ১৯৭৩) প্রথম দিকের নেটওয়ার্ক ডেটাবেস ব্যবস্থা তৈরি করেন; CODASYL মান প্রতিষ্ঠিত হয়।` },
+      { year: `১৯৬৬`, era: `early`, milestone: false, title: `IBM IMS — হায়ারার্কিক্যাল মডেল`, desc: `অ্যাপোলো চন্দ্রাভিযানের লাখো যন্ত্রাংশের হিসাব রাখতে গাছের মতো কাঠামোর (১:অনেক) IMS চালু হয়।` },
+      { year: `জুন ১৯৭০`, era: `early`, milestone: true, title: `কডের রিলেশনাল মডেল`, desc: `IBM-এর ই. এফ. কডের যুগান্তকারী প্রবন্ধ: ডেটা থাকবে টেবিলে, সম্পর্ক হবে কী-তে (টুরিং পুরস্কার ১৯৮১)।` },
+      { year: `১৯৭৪`, era: `early`, milestone: true, title: `SQL (তখন SEQUEL) উদ্ভাবন`, desc: `IBM রিসার্চ সেন্টারে ডোনাল্ড চেম্বারলিন ও রেমন্ড বয়েস Structured English Query Language তৈরি করেন।` },
+      { year: `১৯৭৬`, era: `early`, milestone: false, title: `ER ডায়াগ্রাম`, desc: `পিটার চেন সত্তা (Entity), বৈশিষ্ট্য (Attribute) ও সম্পর্ক (Relationship) ছবিতে আঁকার পদ্ধতি দেন।` },
+      { year: `১৯৭৯`, era: `early`, milestone: true, title: `Oracle V2 — প্রথম বাণিজ্যিক SQL RDBMS`, desc: `ল্যারি এলিসন ১৯৭৭ সালে ওরাকল প্রতিষ্ঠা করে কডের মডেল পড়ে ১৯৭৯-এ বাজারে আনেন।` },
+      { year: `১৯৮৬–১৯৮৭`, era: `early`, milestone: false, title: `SQL-এর ANSI ও ISO মান`, desc: `১৯৮৬ সালে ANSI এবং ১৯৮৭ সালে ISO মান হিসেবে SQL স্বীকৃতি পায়। (মাঝে ১৯৮৩-তে IBM Db2 আসে)।` },
+      { year: `১৯৯২`, era: `modern`, milestone: false, title: `Microsoft Access`, desc: `মাইক্রোসফট অফিস প্যাকেজে সাধারণ ব্যবহারকারীর ডেস্কটপ ডেটাবেস চালু (১৯৮৯-এ SQL Server আসে)।` },
+      { year: `১৯৯৫`, era: `modern`, milestone: true, title: `MySQL (ওপেন সোর্স)`, desc: `মাইকেল “মন্টি” উইডেনিয়াস ও ডেভিড অ্যাক্সমার্ক তৈরি করেন; ২০১০ থেকে Oracle-এর অধীনে (পরে MariaDB তৈরি)।` },
+      { year: `২০০০`, era: `modern`, milestone: false, title: `SQLite ও সার্ভারহীন যুগ`, desc: `১৯৯৬-এ PostgreSQL-এর পর ২০০০ সালে আসে এক ফাইলের সার্ভারহীন SQLite, যা আজ শত কোটি ফোনে।` },
+      { year: `২০০৯`, era: `modern`, milestone: true, title: `MongoDB ও NoSQL বিপ্লব`, desc: `নির্দিষ্ট টেবিল কাঠামোর বাইরে ডকুমেন্ট-ভিত্তিক ও দ্রুত বদলানো ডেটার জন্য NoSQL-এর উত্থান।` },
+      { year: `২০২৩`, era: `modern`, milestone: true, title: `ভেক্টর ডেটাবেসের জোয়ার`, desc: `ChatGPT-এর পর AI-এর RAG-এ অর্থে কাছাকাছি লেখা খুঁজতে Pinecone, Milvus ও pgvector-এর ব্যবহার।` },
+      { year: `২০২৬`, era: `modern`, milestone: false, title: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬`, desc: `নাগরিক ডেটার সুরক্ষা ও নিরাপত্তা জোরদারে আইন ও নীতিমালা।` }
+    ];
+
+    const SCHEMA_DETAILS = {
+      s_id: `<strong>STUDENTS.ID — প্রাইমারি কী (Primary Key):</strong> এই টেবিলে প্রতিটি শিক্ষার্থীকে আলাদা করে চেনায়; একই মান দুবার বা ফাঁকা (Null) চলে না।`,
+      s_name: `<strong>STUDENTS.NAME — সাধারণ ফিল্ড:</strong> কী নয়; কারণ একই নামের একাধিক শিক্ষার্থী থাকতে পারে।`,
+      s_dist: `<strong>STUDENTS.DISTRICT — সাধারণ ফিল্ড:</strong> কী নয়; একই জেলায় অনেক শিক্ষার্থী থাকতে পারে।`,
+      e_sid: `<strong>ENROLL.STUDENT_ID — কম্পোজিট প্রাইমারি কী-র অংশ এবং ফরেন কী:</strong> student_id ও course_code মিলে একটি ভর্তি অনন্য হয়; আবার এটি students.id-কে নির্দেশ করে।`,
+      e_cid: `<strong>ENROLL.COURSE_CODE — কম্পোজিট প্রাইমারি কী-র অংশ এবং ফরেন কী:</strong> student_id ও course_code মিলে একটি ভর্তি অনন্য হয়; আবার এটি courses.code-কে নির্দেশ করে।`,
+      e_yr: `<strong>ENROLL.YEAR — সাধারণ ফিল্ড:</strong> ভর্তির সাল নির্দেশ করে, কী নয়।`,
+      c_code: `<strong>COURSES.CODE — প্রাইমারি কী (Primary Key):</strong> প্রতিটি কোর্সকে আলাদা করে চেনায়; ফাঁকা বা পুনরাবৃত্তি চলে না।`,
+      c_title: `<strong>COURSES.TITLE — সাধারণ ফিল্ড:</strong> কোর্সের শিরোনাম, কী নয়।`,
+      c_cr: `<strong>COURSES.CREDIT — সাধারণ ফিল্ড:</strong> কোর্সের ক্রেডিট সংখ্যা, কী নয়।`
+    };
+
+    const SQL_STUDENTS = [
+      { id: `১০১`, name: `রাফি`, district: `ঢাকা`, marks: 82, marksBn: `৮২` },
+      { id: `১০২`, name: `নুসরাত`, district: `খুলনা`, marks: 91, marksBn: `৯১` },
+      { id: `১০৩`, name: `তানভীর`, district: `ঢাকা`, marks: 67, marksBn: `৬৭` },
+      { id: `১০৪`, name: `মিতু`, district: `রাজশাহী`, marks: 78, marksBn: `৭৮` },
+      { id: `১০৫`, name: `সাকিব`, district: `চট্টগ্রাম`, marks: 88, marksBn: `৮৮` },
+      { id: `১০৬`, name: `আয়েশা`, district: `ঢাকা`, marks: 74, marksBn: `৭৪` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // Topic 1: ডেটা ও উপাদান (0..3)
+      {
+        topic: `ডেটা ও উপাদান`,
+        examTag: `৫০তম বিসিএস`,
+        q: `ডেটাবেস হলো—`,
+        options: [
+          `তথ্য রাখার হার্ডওয়্যারসমূহ`,
+          `তথ্য রাখার প্রোগ্রামসমূহ`,
+          `তথ্যসমূহের সুসংগঠিত রূপ`,
+          `তথ্য স্থানান্তরের ইন্টারনেট পরিষেবা`
+        ],
+        answer: 2,
+        exp: `ডেটাবেস হলো পরস্পর সম্পর্কযুক্ত তথ্যের সুসংগঠিত সংগ্রহ বা রূপ। তথ্য রাখার প্রোগ্রামটি হলো DBMS (হার্ডওয়্যার নয়)।`
+      },
+      {
+        topic: `ডেটা ও উপাদান`,
+        examTag: `বিমান অ্যাডমিন অ্যাসিস্ট্যান্ট ২০২৩`,
+        q: `ডেটা ফাইল তৈরির সঠিক অনুক্রম কোনটি?`,
+        options: [
+          `Record → Field → Table → Database`,
+          `Field → Record → Table → Database`,
+          `Table → Field → Record → Database`,
+          `Database → Table → Record → Field`
+        ],
+        answer: 1,
+        exp: `ক্ষুদ্রতম একক Field (কলাম) দিয়ে গঠিত হয় Record (সারি), অনেক Record মিলে Table, এবং সম্পর্কযুক্ত Table মিলে Database তৈরি হয়।`
+      },
+      {
+        topic: `ডেটা ও উপাদান`,
+        examTag: `ধারণাগত প্রশ্ন`,
+        q: `একটি ফোন নম্বর (যেমন 01701377322) ডেটাবেসে কোন ধরনের ডেটা টাইপ হিসেবে ধরা হয়?`,
+        options: [
+          `Numeric (Integer)`,
+          `Numeric (Floating Point)`,
+          `Boolean Data`,
+          `Text / String`
+        ],
+        answer: 3,
+        exp: `ফোন নম্বরে কোনো গাণিতিক কাজ (যোগ-বিয়োগ) করা হয় না এবং শুরুর শূন্য ধরে রাখতে হয়, তাই এটি সংখ্যা নয়, Text হিসেবে ধরা হয়।`
+      },
+      {
+        topic: `ডেটা ও উপাদান`,
+        examTag: `৩১তম বিসিএস লিখিত ভিত্তিক`,
+        q: `ডেটা প্রসেসিংয়ের IPOS চক্রের সঠিক ধারাবাহিকতা কোনটি?`,
+        options: [
+          `Input → Processing → Output → Storage`,
+          `Input → Output → Processing → Storage`,
+          `Processing → Input → Storage → Output`,
+          `Input → Storage → Processing → Output`
+        ],
+        answer: 0,
+        exp: `IPOS = Input (গ্রহণ) → Processing (CPU বিশ্লেষণ) → Output (মনিটর/প্রিন্টারে প্রদর্শন) → Storage (মেমোরিতে সংরক্ষণ)।`
+      },
+
+      // Topic 2: মডেল ও ইতিহাস (4..7)
+      {
+        topic: `মডেল ও ইতিহাস`,
+        examTag: `৪৫তম বিসিএস`,
+        q: `DBMS-এর পূর্ণরূপ কী?`,
+        options: [
+          `Data Backup Management System`,
+          `Database Management Service`,
+          `Database Management System`,
+          `Data of Binary Management System`
+        ],
+        answer: 2,
+        exp: `DBMS-এর পূর্ণরূপ Database Management System— যা ডেটাবেস তৈরি, পরিচালনা ও নিয়ন্ত্রণের সফটওয়্যার।`
+      },
+      {
+        topic: `মডেল ও ইতিহাস`,
+        examTag: `৪৩তম বিসিএস`,
+        q: `নিচের কোনটি Open Source DBMS?`,
+        options: [
+          `MySQL`,
+          `Microsoft SQL Server`,
+          `Microsoft Access`,
+          `Oracle`
+        ],
+        answer: 0,
+        exp: `MySQL, PostgreSQL এবং SQLite উন্মুক্ত উৎস বা ওপেন সোর্স (SQLite পাবলিক ডোমেইন); বাকি তিনটি মালিকানাধীন।`
+      },
+      {
+        topic: `মডেল ও ইতিহাস`,
+        examTag: `মডেল ও ইতিহাস`,
+        q: `১৯৭০ সালে রিলেশনাল ডেটাবেস মডেলের প্রবর্তক কে ছিলেন?`,
+        options: [
+          `চার্লস ব্যাবেজ`,
+          `ই. এফ. কড`,
+          `টিম বার্নার্স-লি`,
+          `পিটার চেন`
+        ],
+        answer: 1,
+        exp: `IBM-এর ই. এফ. কড জুন ১৯৭০ সালে রিলেশনাল ডেটাবেস মডেলের প্রবন্ধ প্রকাশ করেন এবং ১৯৮১ সালে টুরিং পুরস্কার পান। পিটার চেন ১৯৭৬-এ ER ডায়াগ্রাম দেন।`
+      },
+      {
+        topic: `মডেল ও ইতিহাস`,
+        examTag: `ধারণাগত প্রশ্ন`,
+        q: `নিচের কোনটি রিলেশনাল ডেটাবেস (RDBMS) নয়?`,
+        options: [
+          `MySQL`,
+          `PostgreSQL`,
+          `MongoDB`,
+          `Oracle`
+        ],
+        answer: 2,
+        exp: `MongoDB হলো ডকুমেন্ট-ভিত্তিক NoSQL ডেটাবেস (২০০৯), এটি টেবিল-ভিত্তিক RDBMS নয়।`
+      },
+
+      // Topic 3: কী ও সম্পর্ক (8..11)
+      {
+        topic: `কী ও সম্পর্ক`,
+        examTag: `DOICT AP ২০২০`,
+        q: `ডেটাবেস টেবিলে প্রতিটি রেকর্ডের অনন্যতা (Uniqueness) নিশ্চিত করে কোনটি?`,
+        options: [
+          `Foreign Key`,
+          `Primary Key`,
+          `Alternate Key`,
+          `Derived Attribute`
+        ],
+        answer: 1,
+        exp: `Primary Key প্রতিটি রেকর্ডকে অদ্বিতীয়ভাবে শনাক্ত করে এবং এতে কোনো Duplicate বা Null মান থাকতে পারে না।`
+      },
+      {
+        topic: `কী ও সম্পর্ক`,
+        examTag: `Trainee Asst ২০১৯`,
+        q: `অন্য টেবিলের রেকর্ড অ্যাকসেস করতে বা দুই টেবিলের মধ্যে সম্পর্ক স্থাপনে কোন কী ব্যবহৃত হয়?`,
+        options: [
+          `Primary Key`,
+          `Foreign Key`,
+          `Super Key`,
+          `Candidate Key`
+        ],
+        answer: 1,
+        exp: `এক টেবিলের Primary Key অন্য টেবিলে ব্যবহৃত হলে তাকে Foreign Key বলে; এটি টেবিল-থেকে-টেবিল সম্পর্ক তৈরি করে।`
+      },
+      {
+        topic: `কী ও সম্পর্ক`,
+        examTag: `সম্পর্ক বিষয়ক`,
+        q: `শিক্ষার্থী ও কোর্সের অনেক-অনেক (M:N) সম্পর্ক ডেটাবেসে রাখতে মাঝখানে কী প্রয়োজন হয়?`,
+        options: [
+          `একটি একক বড় টেবিল`,
+          `জাংশন টেবিল (দুই ফরেন কী-সহ)`,
+          `আলাদা সর্ট ফাইল`,
+          `ম্যাক্রো ও মডিউল`
+        ],
+        answer: 1,
+        exp: `M:N সম্পর্ক ভেঙে সংরক্ষণের জন্য মাঝখানে জাংশন টেবিল (যেমন enroll: student_id + course_code কম্পোজিট কী) প্রয়োজন হয়।`
+      },
+      {
+        topic: `কী ও সম্পর্ক`,
+        examTag: `ধারণাগত প্রশ্ন`,
+        q: `একটি টেবিলে “নাম” ফিল্ডকে প্রাইমারি কী করা ঠিক নয় কেন?`,
+        options: [
+          `নাম খুব লম্বা হতে পারে`,
+          `একই নামের দুজন ব্যক্তি থাকতে পারে`,
+          `নাম বাংলায় লেখা হতে পারে`,
+          `নাম সংখ্যাবাচক ডেটা নয়`
+        ],
+        answer: 1,
+        exp: `প্রাইমারি কী-র মান অবশ্যই অনন্য হতে হয়। একই নামের একাধিক মানুষ থাকতে পারে বলে রোল নম্বর বা Student ID ব্যবহার করা হয়।`
+      },
+
+      // Topic 4: কুয়েরি ও SQL (12..15)
+      {
+        topic: `কুয়েরি ও SQL`,
+        examTag: `৪৭তম বিসিএস`,
+        q: `SQL-এর সঠিক পূর্ণরূপ কী?`,
+        options: [
+          `Standard Query Language`,
+          `Structured Query Language`,
+          `Sequential Query Language`,
+          `Simple Query Language`
+        ],
+        answer: 1,
+        exp: `SQL-এর পূর্ণরূপ Structured Query Language (১৯৭৪ সালে IBM-এ তৈরি; মূল নাম ছিল SEQUEL)।`
+      },
+      {
+        topic: `কুয়েরি ও SQL`,
+        examTag: `৪৪তম বিসিএস`,
+        q: `নিচের কোনটি Structured Query Language নয়?`,
+        options: [
+          `Java`,
+          `MySQL`,
+          `Oracle`,
+          `উপরের সবগুলো`
+        ],
+        answer: 3,
+        exp: `MySQL ও Oracle হলো DBMS সফটওয়্যার (যারা SQL ভাষা ব্যবহার করে) এবং Java হলো প্রোগ্রামিং ভাষা— তাই এদের কোনোটিই SQL নয়।`
+      },
+      {
+        topic: `কুয়েরি ও SQL`,
+        examTag: `৪০তম বিসিএস`,
+        q: `রিলেশনাল ডেটাবেস মডেলে নিচের কোনটি দ্বারা Relation প্রকাশ করা হয়?`,
+        options: [
+          `Tuples`,
+          `Attributes`,
+          `Tables`,
+          `Rows`
+        ],
+        answer: 2,
+        exp: `রিলেশনাল মডেলে টেবিলকে বলা হয় Relation, সারিকে বলে Tuple বা Record, আর কলামকে বলে Attribute বা Field।`
+      },
+      {
+        topic: `কুয়েরি ও SQL`,
+        examTag: `SQL কমান্ড`,
+        q: `বিদ্যমান টেবিলের কাঠামো বদলাতে (যেমন— নতুন কলাম যোগ করতে) কোন SQL কমান্ড ব্যবহৃত হয়?`,
+        options: [
+          `INSERT`,
+          `UPDATE`,
+          `ALTER`,
+          `SELECT`
+        ],
+        answer: 2,
+        exp: `ALTER হলো DDL কমান্ড যা টেবিলের গঠন পরিবর্তন করে; INSERT ও UPDATE ডেটা বদলায় (DML)।`
+      },
+
+      // Topic 5: নিরাপত্তা ও স্ট্রাকচার (16..19)
+      {
+        topic: `নিরাপত্তা ও স্ট্রাকচার`,
+        examTag: `ACID বৈশিষ্ট্য`,
+        q: `টাকা পাঠানোর মাঝপথে সার্ভার বিকল হলে পুরো লেনদেন বাতিল হয়ে আগের অবস্থায় ফিরে যায়— এটি ACID-এর কোন গুণ?`,
+        options: [
+          `Atomicity`,
+          `Consistency`,
+          `Isolation`,
+          `Durability`
+        ],
+        answer: 0,
+        exp: `Atomicity (অবিভাজ্যতা) মানে হয় লেনদেনের পুরোটা সম্পন্ন হবে, নয়তো কিছুই হবে না (ROLLBACK)।`
+      },
+      {
+        topic: `নিরাপত্তা ও স্ট্রাকচার`,
+        examTag: `NBR DEO ২০২৫`,
+        q: `ডেটার গোপনীয়তা রক্ষায় মূল পাঠযোগ্য তথ্যকে অপাঠ্য রূপে বদলানোর কোন প্রক্রিয়া ব্যবহৃত হয়?`,
+        options: [
+          `সর্টিং (Sorting)`,
+          `এনক্রিপশন (Encryption)`,
+          `ইনডেক্সিং (Indexing)`,
+          `ব্যাকআপ (Backup)`
+        ],
+        answer: 1,
+        exp: `এনক্রিপশন Plain Text-কে অ্যালগরিদম ও কি-এর সাহায্যে অপাঠ্য Cipher Text-এ রূপান্তর করে ডেটার গোপনীয়তা রক্ষা করে।`
+      },
+      {
+        topic: `নিরাপত্তা ও স্ট্রাকচার`,
+        examTag: `SPCBL Officer ২০২৫`,
+        q: `নিচের কোনটি বায়োমেট্রিক অথেনটিকেশন (Biometric Authentication)-এর উদাহরণ?`,
+        options: [
+          `পিন নম্বর (PIN)`,
+          `পাসওয়ার্ড (Password)`,
+          `ফিঙ্গারপ্রিন্ট স্ক্যান`,
+          `ওয়ান-টাইম পাসওয়ার্ড (OTP)`
+        ],
+        answer: 2,
+        exp: `Biometric হলো “Something you are” (যেমন Fingerprint বা Face Scan)। পিন/পাসওয়ার্ড হলো “Something you know”।`
+      },
+      {
+        topic: `নিরাপত্তা ও স্ট্রাকচার`,
+        examTag: `৩৭তম বিসিএস`,
+        q: `Push ও Pop কোন ডেটা স্ট্রাকচার (Data Structure)-এর অপারেশন?`,
+        options: [
+          `Array`,
+          `Queue`,
+          `Stack`,
+          `Tree`
+        ],
+        answer: 2,
+        exp: `Stack (LIFO: Last In, First Out) ডেটা স্ট্রাকচারে Top-এ উপাদান যোগ করাকে PUSH এবং সরানোকে POP বলে।`
+      }
+    ];
+
+    // ==================== APP STATE ====================
+    let appState = {
+      theme: 'light',
+      activeTab: 'overview',
+      flippedCards: {},
+      quizIndex: 0,
+      quizAnswers: {},
+      quizBestScore: null,
+      quizCompleted: false
+    };
+
+    // ==================== HELPER FUNCTIONS ====================
+    function toBanglaDigits(val) {
+      const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+      return String(val).replace(/[0-9]/g, function(d) { return map[d]; });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore transient host errors
+        }
+      }
+    }
+
+    // ==================== THEME ====================
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
+      const labelEl = document.getElementById('theme-label');
+      const iconEl = document.getElementById('theme-icon-sun');
+      if (labelEl) {
+        labelEl.textContent = theme === 'dark' ? `দিনের মোড` : `রাতের মোড`;
+      }
+      if (iconEl) {
+        if (theme === 'dark') {
+          iconEl.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+        } else {
+          iconEl.innerHTML = `<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>`;
+        }
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      persistState();
+    }
+
+    // ==================== TABS & NAVIGATION ====================
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(function(p) {
+        p.classList.toggle('active', p.id === 'panel-' + tabId);
+      });
+      const chips = document.querySelectorAll('.nav-chip');
+      chips.forEach(function(c) {
+        c.classList.toggle('active', c.getAttribute('data-tab') === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateScrollProgress();
+      persistState();
+    }
+
+    // ==================== ACCORDIONS ====================
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const item = btn.closest('.accordion-item');
+      if (!item) return;
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    // ==================== TABLES & SEARCH ====================
+    function renderTable(sectionKey, query) {
+      const rows = TABLE_DATA[sectionKey] || [];
+      const tbody = document.getElementById('tbody-' + sectionKey);
+      const countEl = document.getElementById('count-' + sectionKey);
+      const emptyEl = document.getElementById('empty-' + sectionKey);
+      const tableEl = document.getElementById('table-' + sectionKey);
+      if (!tbody || !tableEl) return;
+
+      const headers = Array.from(tableEl.querySelectorAll('thead th')).map(function(th) { return th.textContent.trim(); });
+      const q = (query || '').trim().toLowerCase();
+      const filtered = rows.filter(function(r) {
+        if (!q) return true;
+        return r.c1.toLowerCase().includes(q) || r.c2.toLowerCase().includes(q) || r.c3.toLowerCase().includes(q);
+      });
+
+      tbody.innerHTML = filtered.map(function(r) {
+        return `<tr>
+          <td data-label="${headers[0] || ''}"><strong>${r.c1}</strong></td>
+          <td data-label="${headers[1] || ''}">${r.c2}</td>
+          <td data-label="${headers[2] || ''}">${r.c3}</td>
+        </tr>`;
+      }).join('');
+
+      if (countEl) {
+        countEl.textContent = `দেখানো হচ্ছে ${toBanglaDigits(filtered.length)} / ${toBanglaDigits(rows.length)}টি তথ্য`;
+      }
+      if (emptyEl) {
+        emptyEl.style.display = filtered.length === 0 ? 'block' : 'none';
+      }
+    }
+
+    function filterTable(sectionKey) {
+      const input = document.getElementById('search-' + sectionKey);
+      renderTable(sectionKey, input ? input.value : '');
+    }
+
+    // ==================== FLASHCARDS ====================
+    function renderFlashcards() {
+      let totalCount = 0;
+      let flippedCount = 0;
+      Object.keys(FLASHCARDS).forEach(function(sectionKey) {
+        const container = document.getElementById('fc-' + sectionKey);
+        if (!container) return;
+        const cards = FLASHCARDS[sectionKey];
+        container.innerHTML = cards.map(function(card, idx) {
+          const cardId = sectionKey + '-' + idx;
+          totalCount += 1;
+          const isFlipped = !!appState.flippedCards[cardId];
+          if (isFlipped) flippedCount += 1;
+          return `<button type="button" class="flashcard ${isFlipped ? 'flipped' : ''}" id="card-${cardId}" onclick="flipCard('${cardId}')" aria-pressed="${isFlipped ? 'true' : 'false'}">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="fc-kicker">
+                  <span>প্রশ্ন #${toBanglaDigits(idx + 1)}</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                </div>
+                <div class="fc-q">${card.q}</div>
+                <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="fc-kicker">
+                  <span>সঠিক উত্তর</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                </div>
+                <div class="fc-a">${card.a}</div>
+                <div class="fc-hint">আবার প্রশ্নে ফিরতে ক্লিক করুন</div>
+              </div>
+            </div>
+          </button>`;
+        }).join('');
+      });
+      updateFlashcardKpi(flippedCount, totalCount);
+    }
+
+    function flipCard(cardId) {
+      const el = document.getElementById('card-' + cardId);
+      if (!el) return;
+      const nowFlipped = !el.classList.contains('flipped');
+      el.classList.toggle('flipped', nowFlipped);
+      el.setAttribute('aria-pressed', nowFlipped ? 'true' : 'false');
+      if (nowFlipped) {
+        appState.flippedCards[cardId] = true;
+      } else {
+        delete appState.flippedCards[cardId];
+      }
+      const totalCount = Object.values(FLASHCARDS).reduce(function(sum, arr) { return sum + arr.length; }, 0);
+      const flippedCount = Object.keys(appState.flippedCards).length;
+      updateFlashcardKpi(flippedCount, totalCount);
+      persistState();
+    }
+
+    function updateFlashcardKpi(flipped, total) {
+      const el = document.getElementById('kpi-flashcard-stat');
+      if (el) {
+        el.textContent = `${toBanglaDigits(flipped)} / ${toBanglaDigits(total)}টি দেখা হয়েছে`;
+      }
+    }
+
+    // ==================== TIMELINE ====================
+    function filterTimeline(era) {
+      const list = document.getElementById('timeline-list');
+      if (!list) return;
+      const btnAll = document.getElementById('tl-btn-all');
+      const btnEarly = document.getElementById('tl-btn-early');
+      const btnModern = document.getElementById('tl-btn-modern');
+      [btnAll, btnEarly, btnModern].forEach(function(b) { if (b) b.classList.remove('btn-primary'); });
+      const activeBtn = document.getElementById('tl-btn-' + era);
+      if (activeBtn) activeBtn.classList.add('btn-primary');
+
+      const items = TIMELINE_EVENTS.filter(function(ev) {
+        return era === 'all' || ev.era === era;
+      });
+      list.innerHTML = items.map(function(ev) {
+        return `<div class="timeline-item ${ev.milestone ? 'milestone' : ''}">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="timeline-year">${ev.year}</span>
+          <h4 class="card-title">${ev.title}</h4>
+          <p class="short-para">${ev.desc}</p>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== SCHEMA EXPLORER ====================
+    function selectSchemaField(key, btn) {
+      const box = document.getElementById('schema-detail-box');
+      if (box && SCHEMA_DETAILS[key]) {
+        box.innerHTML = SCHEMA_DETAILS[key];
+      }
+      const btns = document.querySelectorAll('.schema-field-btn');
+      btns.forEach(function(b) { b.classList.remove('selected'); });
+      if (btn) btn.classList.add('selected');
+    }
+
+    // ==================== SQL SIMULATOR ====================
+    function runSqlSim() {
+      const colsEl = document.getElementById('sql-cols');
+      const whereEl = document.getElementById('sql-where');
+      const orderEl = document.getElementById('sql-order');
+      const codeEl = document.getElementById('sql-preview-code');
+      const summaryEl = document.getElementById('sql-result-summary');
+      const thead = document.getElementById('sql-sim-thead');
+      const tbody = document.getElementById('sql-sim-tbody');
+      if (!colsEl || !whereEl || !orderEl || !codeEl || !thead || !tbody) return;
+
+      const colsVal = colsEl.value;
+      const whereVal = whereEl.value;
+      const orderVal = orderEl.value;
+
+      const selectPart = colsVal === 'all' ? 'SELECT *' : 'SELECT name, marks';
+      let wherePart = '';
+      if (whereVal === 'dhaka') wherePart = " WHERE district = 'ঢাকা'";
+      else if (whereVal === 'ge80') wherePart = ' WHERE marks >= 80';
+
+      let orderPart = '';
+      if (orderVal === 'marks_desc') orderPart = ' ORDER BY marks DESC';
+      else if (orderVal === 'name_asc') orderPart = ' ORDER BY name';
+
+      codeEl.textContent = `${selectPart} FROM students${wherePart}${orderPart};`;
+
+      let rows = SQL_STUDENTS.slice();
+      if (whereVal === 'dhaka') {
+        rows = rows.filter(function(r) { return r.district === 'ঢাকা'; });
+      } else if (whereVal === 'ge80') {
+        rows = rows.filter(function(r) { return r.marks >= 80; });
+      }
+
+      if (orderVal === 'marks_desc') {
+        rows.sort(function(a, b) { return b.marks - a.marks; });
+      } else if (orderVal === 'name_asc') {
+        rows.sort(function(a, b) { return a.name.localeCompare(b.name, 'bn'); });
+      }
+
+      if (summaryEl) {
+        summaryEl.textContent = `মোট ৬টি রেকর্ডের মধ্যে ফলাফল ${toBanglaDigits(rows.length)}টি।`;
+      }
+
+      if (colsVal === 'all') {
+        thead.innerHTML = `<tr><th>আইডি (ID)</th><th>নাম (Name)</th><th>জেলা (District)</th><th>নম্বর (Marks)</th></tr>`;
+        tbody.innerHTML = rows.map(function(r) {
+          return `<tr>
+            <td data-label="আইডি">${r.id}</td>
+            <td data-label="নাম">${r.name}</td>
+            <td data-label="জেলা">${r.district}</td>
+            <td data-label="নম্বর">${r.marksBn}</td>
+          </tr>`;
+        }).join('');
+      } else {
+        thead.innerHTML = `<tr><th>নাম (Name)</th><th>নম্বর (Marks)</th></tr>`;
+        tbody.innerHTML = rows.map(function(r) {
+          return `<tr>
+            <td data-label="নাম">${r.name}</td>
+            <td data-label="নম্বর">${r.marksBn}</td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    // ==================== MCQ QUIZ ====================
+    function renderQuiz() {
+      const activeView = document.getElementById('quiz-active-view');
+      const resultView = document.getElementById('quiz-result-view');
+      if (!activeView || !resultView) return;
+
+      if (appState.quizCompleted) {
+        activeView.style.display = 'none';
+        resultView.style.display = 'block';
+        renderQuizResults();
+        return;
+      }
+
+      activeView.style.display = 'block';
+      resultView.style.display = 'none';
+
+      const idx = Math.min(Math.max(0, appState.quizIndex), QUIZ_QUESTIONS.length - 1);
+      const qObj = QUIZ_QUESTIONS[idx];
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+
+      const topicBadge = document.getElementById('quiz-topic-badge');
+      const counterText = document.getElementById('quiz-counter-text');
+      const progressFill = document.getElementById('quiz-progress-fill');
+      const examTagWrap = document.getElementById('quiz-exam-tag-wrap');
+      const qTextEl = document.getElementById('quiz-question-text');
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (topicBadge) topicBadge.textContent = `অধ্যায়: ${qObj.topic}`;
+      if (counterText) counterText.textContent = `প্রশ্ন ${toBanglaDigits(idx + 1)} / ${toBanglaDigits(QUIZ_QUESTIONS.length)}`;
+      if (progressFill) progressFill.style.width = `${((idx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      if (examTagWrap) {
+        examTagWrap.innerHTML = `<span class="mini-tag gold">${qObj.examTag}</span>`;
+      }
+      if (qTextEl) qTextEl.textContent = `${toBanglaDigits(idx + 1)}. ${qObj.q}`;
+
+      const chosen = appState.quizAnswers[idx];
+      const answered = typeof chosen === 'number';
+
+      if (optsEl) {
+        optsEl.innerHTML = qObj.options.map(function(optText, optIdx) {
+          let cls = 'quiz-option-btn';
+          if (answered) {
+            if (optIdx === qObj.answer) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="selectQuizOption(${optIdx})" ${answered ? 'disabled' : ''}>
+            <span class="opt-letter">${letters[optIdx]}</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (fbEl) {
+        if (answered) {
+          const isOk = chosen === qObj.answer;
+          fbEl.className = `quiz-feedback show ${isOk ? 'ok' : 'bad'}`;
+          fbEl.innerHTML = `<strong>${isOk ? 'সঠিক উত্তর!' : 'ভুল উত্তর। সঠিক উত্তর: ' + letters[qObj.answer] + '।'}</strong> ${qObj.exp}`;
+        } else {
+          fbEl.className = 'quiz-feedback';
+          fbEl.innerHTML = '';
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !answered;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = idx === 0; }
+
+    }
+
+    function selectQuizOption(optIdx) {
+      const idx = appState.quizIndex;
+      if (typeof appState.quizAnswers[idx] === 'number') return;
+      appState.quizAnswers[idx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizCompleted = true;
+        const score = calculateScore();
+        if (appState.quizBestScore === null || score > appState.quizBestScore) {
+          appState.quizBestScore = score;
+        }
+        updateQuizKpi();
+      }
+      renderQuiz();
+      persistState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) { appState.quizIndex -= 1; }
+      renderQuiz();
+      persistState()
+    }
+
+
+    function calculateScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (appState.quizAnswers[i] === q.answer) score += 1;
+      });
+      return score;
+    }
+
+    function renderQuizResults() {
+      const score = calculateScore();
+      const total = QUIZ_QUESTIONS.length;
+      const pct = Math.round((score / total) * 100);
+      const scoreEl = document.getElementById('quiz-final-score');
+      const remarkEl = document.getElementById('quiz-final-remark');
+      const barsEl = document.getElementById('quiz-breakdown-bars');
+
+      if (scoreEl) scoreEl.textContent = `${toBanglaDigits(score)} / ${toBanglaDigits(total)} (${toBanglaDigits(pct)}%)`;
+      if (remarkEl) {
+        if (score >= 17) remarkEl.textContent = `অসাধারণ প্রস্তুতি! আপনি বিসিএস-এর ডেটাবেস অংশে সম্পূর্ণ প্রস্তুত।`;
+        else if (score >= 12) remarkEl.textContent = `ভালো ফলাফল! যেসব অধ্যায়ে নম্বর কম এসেছে সেগুলো আরেকবার ঝালিয়ে নিন।`;
+        else remarkEl.textContent = `আরও অনুশীলন প্রয়োজন। উপরের অধ্যায় ও ফ্ল্যাশকার্ডগুলো পড়ে আবার পরীক্ষা দিন।`;
+      }
+
+      const topicOrder = [`ডেটা ও উপাদান`, `মডেল ও ইতিহাস`, `কী ও সম্পর্ক`, `কুয়েরি ও SQL`, `নিরাপত্তা ও স্ট্রাকচার`];
+      const stats = {};
+      topicOrder.forEach(function(t) { stats[t] = { ok: 0, total: 0 }; });
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        stats[q.topic].total += 1;
+        if (appState.quizAnswers[i] === q.answer) stats[q.topic].ok += 1;
+      });
+
+      if (barsEl) {
+        barsEl.innerHTML = topicOrder.map(function(t) {
+          const st = stats[t];
+          const w = st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0;
+          return `<div class="bar-row">
+            <span class="bar-label">${t}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: ${w}%"></div></div>
+            <span class="bar-val">${toBanglaDigits(st.ok)} / ${toBanglaDigits(st.total)}</span>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    function updateQuizKpi() {
+      const el = document.getElementById('kpi-quiz-stat');
+      if (!el) return;
+      if (appState.quizBestScore !== null) {
+        el.textContent = `${toBanglaDigits(appState.quizBestScore)} / ২০ (সর্বোচ্চ)`;
+      } else {
+        el.textContent = `এখনো দেওয়া হয়নি`;
+      }
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `পরীক্ষা রিসেট`;
+      restartQuiz();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+      const resetBtn = document.getElementById('quiz-reset-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = `পরীক্ষা রিসেট`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    // ==================== SCROLL PROGRESS ====================
+    function updateScrollProgress() {
+      const bar = document.getElementById('scroll-progress-bar');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      bar.style.width = `${Math.min(100, Math.max(0, scrolled))}%`;
+    }
+
+    // ==================== INITIALIZATION ====================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {
+          // Use defaults
+        }
+      }
+
+      applyTheme(appState.theme);
+      Object.keys(TABLE_DATA).forEach(function(key) { renderTable(key, ''); });
+      renderFlashcards();
+      filterTimeline('all');
+      runSqlSim();
+      renderQuiz();
+      updateQuizKpi();
+
+      // Restore tab without scrolling
+      const targetTab = appState.activeTab || 'overview';
+      document.querySelectorAll('.tab-panel').forEach(function(p) {
+        p.classList.toggle('active', p.id === 'panel-' + targetTab);
+      });
+      document.querySelectorAll('.nav-chip').forEach(function(c) {
+        c.classList.toggle('active', c.getAttribute('data-tab') === targetTab);
+      });
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

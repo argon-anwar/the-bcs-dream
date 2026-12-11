@@ -1,0 +1,2886 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>ই-কমার্স</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm paper-like light palette (Briefing style + deep teal accent + soft gold highlight) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5256;
+
+      --outline: #17181a;
+      --outline-variant: #d8d3c8;
+
+      --primary: #144d53;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e4f0f1;
+      --tertiary: #785008;
+      --tertiary-soft: #fbf2d6;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1d6b4c;
+      --positive-soft: #e3f4ec;
+      --warning: #8a5600;
+      --warning-soft: #fdf3dc;
+      --focus: #144d53;
+
+      /* Data series */
+      --data-1: #144d53;
+      --data-2: #d99000;
+      --data-3: #1d6b4c;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts per user request with Google Fonts Bengali fallbacks */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.4rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 1vw, 1.85rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 9999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-subtle: 0 2px 8px rgba(23, 24, 26, 0.05);
+      --shadow-card: 0 4px 14px rgba(23, 24, 26, 0.07);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #14171a;
+      --surface-container-low: #1c2024;
+      --surface-container: #24292f;
+      --surface-container-high: #2e343c;
+
+      --on-surface: #f1efe9;
+      --on-surface-variant: #b3b9c2;
+
+      --outline: #d5d0c5;
+      --outline-variant: #343b44;
+
+      --primary: #57b8c2;
+      --on-primary: #0f1417;
+      --primary-container: #f2b705;
+      --on-primary-container: #14171a;
+      --secondary: #76cbd4;
+      --secondary-soft: #1b3439;
+      --tertiary: #f3c14b;
+      --tertiary-soft: #312915;
+      --error: #f27c72;
+      --error-soft: #381e1d;
+      --on-error: #14171a;
+
+      --positive: #5fd19d;
+      --positive-soft: #173327;
+      --warning: #f5b942;
+      --warning-soft: #352a14;
+      --focus: #57b8c2;
+
+      --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.34);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: var(--font-label);
+      color: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    h3, h4 {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--secondary);
+    }
+    h2 {
+      font-family: var(--font-subhead);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+
+    .num {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width 80ms linear;
+    }
+
+    /* Main Container */
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    /* Dossier Header */
+    .dossier-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-pill);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .header-intro {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-md);
+      max-width: 72ch;
+    }
+
+    .header-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-tile .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .stat-tile .stat-value {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+    }
+
+    /* Section Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+      padding: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    /* Sticky Section Chips */
+    .sticky-chips-wrap {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .chip-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-pill);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-link:hover, .chip-link.active-chip {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-num {
+      font-family: var(--font-digits);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--secondary-soft);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Callouts */
+    .exam-callout {
+      background: var(--tertiary-soft);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .exam-callout-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+    }
+    .exam-callout li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .discrepancy-box {
+      background: var(--warning-soft);
+      border: 1px dashed var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.94rem;
+    }
+    .discrepancy-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--warning);
+      margin-bottom: var(--space-xs);
+    }
+
+    .takeaway-line {
+      background: var(--secondary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin-top: var(--space-md);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .takeaway-tag {
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      margin-right: var(--space-xs);
+    }
+
+    /* Adaptive Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+
+    .mini-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mini-card h4 {
+      margin-bottom: var(--space-xs);
+    }
+    .mini-card p {
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    .badge-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive 3x3 Matrix */
+    .matrix-wrap {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .matrix-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .matrix-btn:hover {
+      background: var(--secondary-soft);
+    }
+    .matrix-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .matrix-detail {
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    /* Search & Tables */
+    .table-tools {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .search-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .search-input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .search-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: var(--space-md);
+      background: var(--surface-container-low);
+    }
+    .data-table th, .data-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      border-bottom: 1.5px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .data-table tr.hidden-row {
+      display: none;
+    }
+    .empty-table-msg {
+      display: none;
+      padding: var(--space-md);
+      text-align: center;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      text-align: left;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .flashcard {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      perspective: 1000px;
+      min-height: 175px;
+      width: 100%;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 175px;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: var(--card-border);
+      box-shadow: var(--shadow-subtle);
+    }
+    .flashcard-front {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .flashcard-back {
+      background: var(--secondary-soft);
+      color: var(--on-surface);
+      border-color: var(--primary);
+      transform: rotateY(180deg);
+    }
+    .flashcard-kicker {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .flashcard-text {
+      font-family: var(--font-subhead);
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Timeline */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-filter-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded-pill);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timeline-filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 7px);
+      top: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+    }
+    .timeline-date {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    /* Interactive Stepper (Card Payment & Fraud Simulator) */
+    .stepper-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .step-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .step-stage {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .actors-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .actor-node {
+      padding: var(--space-sm);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .actor-node.active-node {
+      border-color: var(--primary);
+      background: var(--secondary-soft);
+      color: var(--primary);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    /* Fraud Verdict Panel */
+    .verdict-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--error);
+      background: var(--error-soft);
+      margin-top: var(--space-sm);
+    }
+    .verdict-box.safe-verdict {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+
+    /* MCQ Quiz Section */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 5%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-q-meta {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-text {
+      font-family: var(--font-subhead);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--secondary-soft);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      opacity: 0.92;
+    }
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .footer-note {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile-First Responsive Rules (tested at 360px) */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .dossier-header, .section-card, .quiz-shell {
+        padding: var(--space-md);
+      }
+      .primary-btn, .secondary-btn, .theme-toggle {
+        width: 100%;
+      }
+      .tab-btn {
+        flex: 1 1 calc(50% - var(--space-xs));
+        justify-content: center;
+      }
+      .actors-diagram {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      /* Tables transform to stacked cards on mobile */
+      .data-table thead {
+        display: none;
+      }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table tr {
+        background: var(--surface-container);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs);
+      }
+      .data-table td {
+        border-bottom: 1px solid var(--outline-variant);
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .data-table td:last-child {
+        border-bottom: 0;
+      }
+      .data-table td::before {
+        content: attr(data-label) ": ";
+        display: block;
+        font-family: var(--font-label);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+<style>.tabs-bar{position:sticky;top:4px;z-index:40;background:var(--background,#fff)}</style>
+
+<style>
+.nav-chip.is-active,.nav-tab.is-active,.jump-chip.is-active,.tab-chip.is-active,.tab-btn.is-active,.chip-btn.is-active,.main-tab-btn.is-active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস ও চাকরি প্রস্তুতি</span>
+          <span class="dossier-meta">তথ্য ও যোগাযোগ প্রযুক্তি · ডিজিটাল বাণিজ্য ও আর্থিক সেবা</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="theme-label">ডার্ক মোড</span>
+        </button>
+      </div>
+
+      <h1>ই-কমার্স</h1>
+      <p class="header-intro">
+        ইলেকট্রনিক মাধ্যমে পণ্য ও সেবা কেনাবেচার কাঠামো, ব্যবসায়িক মডেল, পেমেন্ট ব্যবস্থা, MFS ও ডিজিটাল ব্যাংক, সাইবার নিরাপত্তা এবং বাংলাদেশের প্রচলিত আইন ও ভোক্তা সুরক্ষা নিয়ে বিসিএস ও সরকারি চাকরির পরীক্ষার পূর্ণাঙ্গ ইন্টারেক্টিভ পাঠ।
+      </p>
+
+      <div class="header-stats">
+        <div class="stat-tile">
+          <span class="stat-label">অনলাইন শপিংয়ের সূচনা</span>
+          <span class="stat-value num">১৯৭৯ (মাইকেল অলড্রিচ)</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">দেশে প্রথম মোবাইল ব্যাংকিং</span>
+          <span class="stat-value num">৩১ মার্চ ২০১১ (ডাচ-বাংলা)</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">বাংলা কিউআর বাধ্যতামূলক</span>
+          <span class="stat-value num">১ জুলাই ২০২৬</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">ভোক্তা অভিযোগের সময়সীমা</span>
+          <span class="stat-value num">৩০ দিন (প্রাপ্তি ২৫%)</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section Navigation Tabs -->
+    <nav class="tabs-bar" aria-label="অধ্যায় নেভিগেশন">
+      <button type="button" class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">সারসংক্ষেপ</button>
+      <button type="button" class="tab-btn" data-tab="models" onclick="switchTab('models')">১. ধারণা ও মডেল</button>
+      <button type="button" class="tab-btn" data-tab="payments" onclick="switchTab('payments')">২. পেমেন্ট অবকাঠামো</button>
+      <button type="button" class="tab-btn" data-tab="mfs" onclick="switchTab('mfs')">৩. MFS ও ডিজিটাল ব্যাংক</button>
+      <button type="button" class="tab-btn" data-tab="security" onclick="switchTab('security')">৪. নিরাপত্তা ও প্রতারণা</button>
+      <button type="button" class="tab-btn" data-tab="law" onclick="switchTab('law')">৫. আইন ও ভোক্তা সুরক্ষা</button>
+      <button type="button" class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">২০ প্রশ্নের পরীক্ষা</button>
+    </nav>
+
+    <!-- Sticky Section Chips -->
+    <div class="sticky-chips-wrap">
+      <div class="chips-row" id="sticky-chips" aria-label="দ্রুত যাওয়ার চিপস">
+        <button type="button" class="chip-link" onclick="jumpTo('overview', 'sec-timeline')">সময়রেখা (১৯৭৯–২০২৬)</button>
+        <button type="button" class="chip-link" onclick="jumpTo('models', 'sec-models-matrix')">মডেল ম্যাট্রিক্স</button>
+        <button type="button" class="chip-link" onclick="jumpTo('payments', 'sec-card-flow')">৬ পক্ষের কার্ড পেমেন্ট</button>
+        <button type="button" class="chip-link" onclick="jumpTo('mfs', 'sec-mfs-stats')">MFS পরিসংখ্যান</button>
+        <button type="button" class="chip-link" onclick="jumpTo('security', 'sec-fraud-checker')">প্রতারণা যাচাই</button>
+        <button type="button" class="chip-link" onclick="jumpTo('law', 'sec-guideline-rules')">নির্দেশিকা ও আইন</button>
+        <button type="button" class="chip-link" onclick="switchTab('quiz')">MCQ যাচাই</button>
+      </div>
+    </div>
+
+    <!-- TAB 0: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <article class="section-card">
+        <div class="section-head">
+          <h2>এক নজরে পুরো অধ্যায়</h2>
+          <span class="section-num">সারসংক্ষেপ</span>
+        </div>
+        <p>
+          ই-কমার্স মানে ইলেকট্রনিক নেটওয়ার্ক বা ইন্টারনেট ব্যবহার করে পণ্য, সেবা ও তথ্য ক্রয়-বিক্রয়। সফল ই-কমার্সের জন্য তিনটি স্তম্ভ লাগে: দোকান (ওয়েবসাইট বা অ্যাপ), টাকা চলার পথ (পেমেন্ট ব্যবস্থা ও ব্যাংকিং) এবং পণ্য পৌঁছানোর পথ (লজিস্টিকস), আর এদের ঘিরে থাকে আইন ও ভোক্তা সুরক্ষা।
+        </p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <span>পরীক্ষায় আসে: সর্বশেষ ও সবচেয়ে গুরুত্বপূর্ণ তথ্য</span>
+          </div>
+          <ul>
+            <li><strong>বিসিএস রেকর্ড:</strong> ৩৭তম বিসিএস-এ Amazon প্রতিষ্ঠা (১৯৯৪) ও প্রথম মোবাইল ব্যাংকিং, ৪৭তম বিসিএস-এ নিরাপদ প্রোটোকল (HTTPS/SSL-TLS) এবং ৫০তম বিসিএস-এ ই-কমার্স প্ল্যাটফর্ম থেকে প্রশ্ন এসেছে।</li>
+            <li><strong>অর্থ বনাম বাণিজ্য নিয়ন্ত্রক:</strong> MFS ও পেমেন্ট ব্যবস্থা নিয়ন্ত্রণ করে <strong>বাংলাদেশ ব্যাংক</strong>; আর ই-কমার্স নীতিমালা (২০১৮), নির্দেশিকা (২০২১) ও ভোক্তা সুরক্ষা দেখে <strong>বাণিজ্য মন্ত্রণালয়</strong> ও <strong>DNCRP</strong>।</li>
+            <li><strong>নির্দেশিকার চারটি সংখ্যা:</strong> <span class="num">৪৮ ঘণ্টা</span> (ডেলিভারিম্যানের হাতে), <span class="num">৫ দিন</span> (একই শহর), <span class="num">১০ দিন</span> (অন্য শহর ও টাকা ফেরত), <span class="num">১০%</span> (পণ্য প্রস্তুত না থাকলে সর্বোচ্চ অগ্রিম)।</li>
+            <li><strong>ভোক্তার দুটি সংখ্যা:</strong> কারণ ঘটার <span class="num">৩০ দিনের</span> মধ্যে অভিযোগ (ধারা ৬০) এবং জরিমানার <span class="num">২৫%</span> অভিযোগকারীর প্রাপ্তি (ধারা ৭৬)।</li>
+          </ul>
+        </div>
+
+        <div class="card-grid">
+          <div class="mini-card">
+            <span class="badge-tag">পূর্ণরূপ ফাঁদ</span>
+            <h4>সংক্ষিপ্ত রূপ ও আসল অর্থ</h4>
+            <p><strong>RTGS:</strong> Real Time Gross Settlement (General নয়)। <strong>BEFTN:</strong> Bangladesh Electronic Funds Transfer Network (Finance নয়)। <strong>NPSB:</strong> National Payment Switch Bangladesh (Board নয়)। <strong>BACH:</strong> Bangladesh Automated Clearing House।</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge-tag">মনে রাখার কৌশল</span>
+            <h4>কোনটি কীসের ব্যবস্থা</h4>
+            <p>চেক নিষ্পত্তি কাগজের ছবিতে <strong>BACPS</strong>; দলবদ্ধ বেতন-ভাতা <strong>BEFTN</strong>; ছোট তাৎক্ষণিক লেনদেন <strong>NPSB</strong>; বড় জরুরি অঙ্ক <strong>RTGS</strong>; দোকানে এক কোড <strong>বাংলা কিউআর</strong>।</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge-tag">কে কার অধীন</span>
+            <h4>প্রধান MFS ও মালিকানা</h4>
+            <p><strong>রকেট:</strong> ডাচ-বাংলা ব্যাংক (প্রথম, ৩১ মার্চ ২০১১)। <strong>বিকাশ:</strong> ব্র্যাক ব্যাংক (৫১% মালিকানা, ২১ জুলাই ২০১১)। <strong>নগদ:</strong> বাংলাদেশ ডাক বিভাগ (২৬ মার্চ ২০১৯)।</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Timeline -->
+      <article class="section-card" id="sec-timeline">
+        <div class="section-head">
+          <h2>ই-কমার্স ও ডিজিটাল পেমেন্টের ইতিহাস (১৯৭৯–২০২৬)</h2>
+          <span class="section-num">ইন্টারেক্টিভ সময়রেখা</span>
+        </div>
+        <p>উৎসসমূহে উল্লিখিত বৈশ্বিক ও বাংলাদেশের গুরুত্বপূর্ণ মাইলফলকসমূহ সময় ও ধরন অনুযায়ী ফিল্টার করে দেখুন।</p>
+
+        <div class="timeline-controls" role="group" aria-label="সময়রেখা ফিল্টার">
+          <button type="button" class="timeline-filter-btn active" onclick="filterTimeline('all', this)">সবগুলো (<span class="num">২৫</span>টি)</button>
+          <button type="button" class="timeline-filter-btn" onclick="filterTimeline('global', this)">বৈশ্বিক মাইলফলক</button>
+          <button type="button" class="timeline-filter-btn" onclick="filterTimeline('bd-pay', this)">বাংলাদেশ পেমেন্ট ও MFS</button>
+          <button type="button" class="timeline-filter-btn" onclick="filterTimeline('bd-law', this)">নীতি, আইন ও ২০২৬</button>
+        </div>
+
+        <div class="timeline-list" id="timeline-container"></div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> ১৯৭৯ সালে মাইকেল অলড্রিচের অনলাইন শপিং থেকে শুরু হয়ে ২০১০–১৫ সালে বাংলাদেশের BACH-NPSB-RTGS কাঠামো গড়ে ওঠে এবং ২০২৬ সালে বাংলা কিউআর ও ডিজিটাল আইনে নতুন যুগে প্রবেশ করেছে।
+        </div>
+      </article>
+
+      <!-- Overview Quick Search Table -->
+      <article class="section-card">
+        <div class="section-head">
+          <h2>এক পাতায় পূর্ণরূপ ও দ্রুত রিভিশন সারণি</h2>
+          <span class="section-num">খোঁজার সারণি</span>
+        </div>
+        <div class="table-tools">
+          <label class="search-label" for="search-overview">সারণি খুঁজুন (সংক্ষেপ, পূর্ণরূপ বা তথ্য লিখুন):</label>
+          <div class="search-input-row">
+            <input type="text" id="search-overview" class="search-input" placeholder="যেমন: RTGS, e-CAB, বিকাশ, এসক্রো..." oninput="filterTable('table-overview', this.value, 'count-overview', 'empty-overview')">
+            <span class="search-count" id="count-overview">মোট <span class="num">১২</span>টি তথ্য</span>
+          </div>
+        </div>
+        <table class="data-table" id="table-overview">
+          <thead>
+            <tr>
+              <th>সংক্ষেপ / বিষয়</th>
+              <th>পূর্ণরূপ বা সঠিক উত্তর</th>
+              <th>গুরুত্বপূর্ণ তথ্য / সাল</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="সংক্ষেপ / বিষয়">e-CAB</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">e-Commerce Association of Bangladesh</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">ই-কমার্স ব্যবসায়ীদের সংগঠন (নিয়ন্ত্রক কর্তৃপক্ষ নয়)</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">DBID</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Digital Business Identification</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">৬ ফেব্রুয়ারি ২০২২ (নির্দেশিকা ২০২২); ডিজিটাল ব্যবসার পরিচয় সনদ</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">BACH</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Bangladesh Automated Clearing House</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">অক্টোবর ২০১০; এর দুই অংশ BACPS ও BEFTN</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">BACPS</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Bangladesh Automated Cheque Processing System</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">অক্টোবর ২০১০ (ছবিভিত্তিক চেক নিষ্পত্তি)</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">BEFTN</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Bangladesh Electronic Funds Transfer Network</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">ফেব্রুয়ারি ২০১১ (দলবদ্ধ স্থানান্তর; ২০২৩-এ Nikash-BEFTN)</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">NPSB</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">National Payment Switch Bangladesh</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">২০১২ (ATM, POS, টাকা পে ও বাংলা কিউআরের মেরুদণ্ড)</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">RTGS</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Real Time Gross Settlement</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">২৯ অক্টোবর ২০১৫ (তাৎক্ষণিক বড় লেনদেন; ২০২২-এ বৈদেশিক মুদ্রা)</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">PSP / PSO</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Payment Service Provider / Payment System Operator</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">PSP হলো ই-ওয়ালেট সেবাদাতা; PSO হলো গেটওয়ে ও সুইচ পরিচালনাকারী</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">MDR / IRF</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Merchant Discount Rate / Interchange Reimbursement Fee</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">মার্চেন্ট ব্যাংককে MDR দেয়; অ্যাকোয়ারার ইস্যুয়ারকে IRF দেয়</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">BNPL / COD</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">Buy Now Pay Later / Cash on Delivery</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">BNPL হলো কিস্তিতে পরিশোধ; COD হলো হাতে পেয়ে নগদ দেওয়া</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">এসক্রো (Escrow)</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">পণ্য বুঝে পাওয়া পর্যন্ত মূল্য তৃতীয় পক্ষের কাছে জমা</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">সেবা চালাতে বাংলাদেশ ব্যাংকের অনুমতি লাগে; ক্রেতা-বিক্রেতা উভয়ে সুরক্ষিত</td></tr>
+            <tr><td data-label="সংক্ষেপ / বিষয়">SWIFT / QR Code</td><td data-label="পূর্ণরূপ বা সঠিক উত্তর">ব্যাংকিং লেনদেনে SWIFT; Quick Response Code</td><td data-label="গুরুত্বপূর্ণ তথ্য / সাল">PKSF ও BREB পরীক্ষায় আসা প্রশ্ন</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-overview">কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন।</div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>চাকরির পরীক্ষায় বারবার আসা প্রশ্নোত্তর (এক নজরে)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>৩৭তম বিসিএস-সংশ্লিষ্ট:</strong> Amazon-এর প্রতিষ্ঠা ১৯৯৪ সালে এবং দেশে প্রথম মোবাইল ব্যাংকিং চালু করে ডাচ-বাংলা ব্যাংক (৩১ মার্চ ২০১১)।</li>
+                <li><strong>৪৭তম বিসিএস-সংশ্লিষ্ট:</strong> ই-কমার্সে নিরাপদ লেনদেনের প্রোটোকল হলো HTTPS (SSL/TLS)।</li>
+                <li><strong>PKSF ২০২৩ ও BREB ২০২৪:</strong> QR Code-এর পূর্ণরূপ Quick Response Code; SWIFT Code সাধারণত ব্যাংক ব্যবহার করে।</li>
+                <li><strong>e-CAB ও বাণিজ্য মন্ত্রণালয়:</strong> e-CAB একটি ব্যবসায়ী সংগঠন (নিয়ন্ত্রক নয়); ২০১৮ নীতিমালা ও ২০২১ নির্দেশিকা বাণিজ্য মন্ত্রণালয় জারি করে।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3>সারসংক্ষেপ ফ্ল্যাশকার্ড</h3>
+        <div class="flashcard-grid">
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ১ · সারসংক্ষেপ</span>
+                <span class="flashcard-text">ই-কমার্সে বাংলাদেশ ব্যাংক এবং বাণিজ্য মন্ত্রণালয়ের মধ্যে কাজের মূল পার্থক্য কী?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">বাংলাদেশ ব্যাংক MFS, পেমেন্ট গেটওয়ে ও অর্থ নিষ্পত্তি (RTGS, BEFTN, NPSB) নিয়ন্ত্রণ করে; বাণিজ্য মন্ত্রণালয় নীতিমালা, নির্দেশিকা ও ভোক্তা-অধিকার (DNCRP) দেখে।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ২ · সারসংক্ষেপ</span>
+                <span class="flashcard-text">ই-কমার্স ও ই-বিজনেসের মধ্যে পার্থক্য কী এবং কোনটি বৃহত্তর ধারণা?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">ই-কমার্স কেবল অনলাইনে পণ্য ও সেবা কেনাবেচা; আর ই-বিজনেস বৃহত্তর ধারণা, যেখানে গুদাম, হিসাব ও কর্মী ব্যবস্থাপনাসহ সব কাজ ইলেকট্রনিকভাবে চলে।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> পুরো অধ্যায়ে '১০-১১-১২-১৫' পেমেন্ট ক্রম, '৪৮ ঘণ্টা-৫ দিন-১০ দিন-১০%' নির্দেশিকা এবং '৩০ দিন-২৫%' ভোক্তা অধিকার সবচেয়ে বেশি পরীক্ষায় আসে।
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 1: MODELS -->
+    <section id="tab-models" class="tab-panel">
+      <article class="section-card">
+        <div class="section-head">
+          <h2>১. ই-কমার্সের ধারণা ও ব্যবসায়িক মডেলসমূহ</h2>
+          <span class="section-num">অধ্যায় ১</span>
+        </div>
+        <p>
+          ই-কমার্স (Electronic Commerce) হলো কম্পিউটার নেটওয়ার্ক বা ইলেকট্রনিক প্রযুক্তির মাধ্যমে পণ্য, সেবা ও তথ্য ক্রয়-বিক্রয়। আর <strong>ই-বিজনেস</strong> হলো আরও বড় ধারণা—যেখানে গুদাম, হিসাব ও কর্মী ব্যবস্থাপনাসহ ব্যবসার সব কাজ ডিজিটালভাবে চলে। বাংলাদেশে ২০১১–১২ সাল থেকে ই-কমার্স দ্রুত প্রসার লাভ করে, যদিও দেশের প্রথম অনলাইন ব্যবসায়িক প্রতিষ্ঠান ছিল <strong>মুন্সিজি ডট কম (Munshiji.com, ১৯৯৯/২০০০)</strong>।
+        </p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <span>পরীক্ষায় আসে: মূল মডেল চেনার সূত্র</span>
+          </div>
+          <ul>
+            <li><strong>প্রথম অক্ষর বেচে, শেষ অক্ষর কেনে:</strong> B2C মানে ব্যবসা (Business) বেচে, ভোক্তা (Consumer) কেনে; C2B মানে ব্যক্তি বেচে, ব্যবসা কেনে।</li>
+            <li><strong>মোট ই-কমার্সের বড় অংশ:</strong> <strong>B2B</strong> মডেলে পরিচালিত হয়। বাংলাদেশের প্রথম/বৃহত্তম B2B প্ল্যাটফর্ম হিসেবে <strong>BDTDC / Bangladesh Trade Development Council</strong> উল্লেখযোগ্য।</li>
+            <li><strong>বৈশ্বিক উদাহরণ:</strong> পরীক্ষায় মূল মডেল চাইলে <strong>Amazon = B2C</strong>, <strong>eBay = C2C</strong> এবং <strong>Alibaba.com = B2B</strong>।</li>
+            <li><strong>সরকারি ও সামাজিক ধরন:</strong> <strong>B2G</strong> হলো ঠিকাদারের e-GP দরপত্র; <strong>G2B</strong> হলো কর্পোরেট ট্যাক্স/লাইসেন্স; <strong>G2C</strong> হলো পাসপোর্ট, ভূমি সেবা ও MFS-এ ভাতা (G2P)।</li>
+          </ul>
+        </div>
+
+        <!-- 3x3 Matrix Explorer -->
+        <div class="matrix-wrap" id="sec-models-matrix">
+          <h3>ইন্টারেক্টিভ ৩×৩ মডেল ম্যাট্রিক্স (সারি = কে বেচে, কলাম = কে কেনে)</h3>
+          <p>যেকোনো একটি মডেল বাটনে ক্লিক করে তার সংজ্ঞা ও পরীক্ষায় আসার মতো উদাহরণ দেখুন:</p>
+          <div class="matrix-grid" role="group" aria-label="ই-কমার্স মডেল ম্যাট্রিক্স">
+            <button type="button" class="matrix-btn active" onclick="selectMatrix('B2B', this)">B2B</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('B2C', this)">B2C</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('B2G', this)">B2G</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('C2B', this)">C2B</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('C2C', this)">C2C</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('C2G', this)">C2G</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('G2B', this)">G2B</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('G2C', this)">G2C</button>
+            <button type="button" class="matrix-btn" onclick="selectMatrix('G2G', this)">G2G</button>
+          </div>
+          <div class="matrix-detail" id="matrix-output">
+            <strong>B2B (Business to Business — ব্যবসা থেকে ব্যবসা):</strong> একটি ব্যবসা প্রতিষ্ঠান আরেক ব্যবসা প্রতিষ্ঠানের কাছে পাইকারি পণ্য, কাঁচামাল, সফটওয়্যার বা কর্পোরেট সেবা বিক্রি করে। মোট ই-কমার্সের সবচেয়ে বড় অংশ এটি।<br>
+            <strong>উদাহরণ:</strong> Alibaba.com, Amazon Business, Microsoft Azure, Google Cloud, IndiaMART, Salesforce, Cisco, ShopUp, bizbangladesh.com, bgmea.com.bd, BDTDC।
+          </div>
+        </div>
+
+        <!-- Accordions for Detailed Content -->
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>B2C-এর অভ্যন্তরীণ ৭টি ব্যবসার ধরন (মার্কেটপ্লেস, ড্রপশিপিং, D2C, F-কমার্স, M-কমার্স)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>মার্কেটপ্লেস:</strong> প্ল্যাটফর্ম নিজে পণ্য রাখে না, অন্যের বিক্রির ওপর কমিশন নেয় (যেমন: Daraz, eBay)।</li>
+                <li><strong>ইনভেন্টরি:</strong> নিজের গুদামের পণ্য নিজে বিক্রি করে (যেমন: Chaldal, Rokomari)।</li>
+                <li><strong>ড্রপশিপিং:</strong> বিক্রেতার নিজের মজুত থাকে না; পণ্য সরবরাহকারী থেকে সরাসরি ক্রেতার কাছে যায়।</li>
+                <li><strong>D2C (Direct to Consumer):</strong> ব্র্যান্ড মধ্যস্থতাকারী ছাড়া নিজস্ব সাইটে সরাসরি ক্রেতার কাছে বিক্রি করে।</li>
+                <li><strong>M-commerce (Mobile Commerce):</strong> স্মার্টফোন বা ট্যাবলেট অ্যাপের মাধ্যমে লেনদেন। ১৯৯৯ সালে <strong>ফিনল্যান্ডে</strong> প্রথম মোবাইল কমার্স ও Merita Bank-এর মোবাইল ব্যাংকিং চালু হয়। উদাহরণ: bKash, Nagad, Uber, Pathao, Foodpanda, Daraz।</li>
+                <li><strong>F-commerce (Facebook Commerce):</strong> Facebook, Instagram ও WhatsApp-এ ব্যবসা। ২০১৬ সালে Facebook Marketplace চালু হয়।</li>
+                <li><strong>সাবস্ক্রিপশন:</strong> নিয়মিত সেবার জন্য মাসিক ফি (যেমন: Netflix, Spotify, YouTube Premium, অনলাইন শিক্ষা)।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>ই-কমার্স বনাম F-Commerce ও নারী ক্ষমতায়নে সামাজিক প্রভাব</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>মূল পার্থক্য:</strong> প্রচলিত ই-কমার্স পরিচালিত হয় নিজস্ব ওয়েবসাইট বা অ্যাপে (যেমন: Daraz), আর F-Commerce চলে ফেসবুক পেজ, গ্রুপ, লাইভ বা মার্কেটপ্লেসে।</p>
+              <p><strong>নারী ক্ষমতায়নে F-Commerce-এর ৪টি প্রভাব:</strong> (১) <strong>অর্থনৈতিক ক্ষমতায়ন:</strong> স্বল্প পুঁজিতে ঘরে বসে উপার্জন; (২) <strong>কর্মসংস্থান:</strong> ডেলিভারি, সেলাই ও প্যাকেজিংয়ে নতুন কাজ সৃষ্টি; (৩) <strong>সামাজিক মর্যাদা:</strong> পারিবারিক ও সামাজিক বাধা পেরিয়ে আত্মবিশ্বাস অর্জন; (৪) <strong>কাজের নমনীয়তা:</strong> গৃহস্থালি ও সন্তানের যত্নের পাশাপাশি ব্যবসার ভারসাম্য।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discrepancy Note Box -->
+        <div class="discrepancy-box">
+          <div class="discrepancy-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>তথ্য যাচাই নোট (Walmart ও Daraz-এর সাল)</span>
+          </div>
+          <p style="margin-bottom:0;">
+            <strong>Walmart:</strong> মূল প্রতিষ্ঠানটি <strong>১৯৬২ সালে</strong> (Sam Walton) প্রতিষ্ঠিত; এর অনলাইন সাইট Walmart.com চালু হয় <strong>২০০০ সালে</strong>। (২০০৭ সালে চালু হয়েছিল অনলাইনে কিনে দোকান থেকে নেওয়ার Site to Store সেবা—একটি PDF নোটে ২০০৭ সালটি প্রতিষ্ঠাকাল বা অনলাইন যাত্রা হিসেবে ভুলে লেখা হয়েছে; পরীক্ষার জন্য ১৯৬২ ও ২০০০ সঠিক।)<br>
+            <strong>Daraz:</strong> ২০১২ সালটি মূল প্রতিষ্ঠানের জন্মসাল (পাকিস্তানে Rocket Internet-এর উদ্যোগে); বাংলাদেশে Daraz-এর কার্যক্রম শুরু হয় <strong>২০১৫ সালে</strong> এবং ২০১৮ সালে Alibaba Group এটি কিনে নেয়।
+          </p>
+        </div>
+
+        <!-- Searchable Table -->
+        <div class="table-tools">
+          <label class="search-label" for="search-models">শীর্ষ আন্তর্জাতিক ও দেশীয় প্রতিষ্ঠান খুঁজুন:</label>
+          <div class="search-input-row">
+            <input type="text" id="search-models" class="search-input" placeholder="যেমন: Amazon, ১৯৯৯, Daraz, Rokomari..." oninput="filterTable('table-models', this.value, 'count-models', 'empty-models')">
+            <span class="search-count" id="count-models">মোট <span class="num">১০</span>টি প্রতিষ্ঠান</span>
+          </div>
+        </div>
+        <table class="data-table" id="table-models">
+          <thead>
+            <tr>
+              <th>প্রতিষ্ঠান</th>
+              <th>প্রতিষ্ঠাকাল</th>
+              <th>প্রতিষ্ঠাতা / CEO / মালিকানা</th>
+              <th>মডেল ও বৈশিষ্ট্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="প্রতিষ্ঠান">Amazon.com (পূর্বনাম: Cadabra, Inc.)</td><td data-label="প্রতিষ্ঠাকাল">১৯৯৪ (৫ জুলাই; সাইট ১৯৯৫)</td><td data-label="প্রতিষ্ঠাতা / CEO">জেফ বেজোস / Andy Jassy</td><td data-label="মডেল ও বৈশিষ্ট্য">বিশ্বের সর্ববৃহৎ খুচরা অনলাইন ই-কমার্স (B2C)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">eBay Inc. (AuctionWeb নামে শুরু)</td><td data-label="প্রতিষ্ঠাকাল">১৯৯৫</td><td data-label="প্রতিষ্ঠাতা / CEO">পিয়েরে ওমিদিয়ার / Jamie Iannone</td><td data-label="মডেল ও বৈশিষ্ট্য">মূল মডেল C2C (ও B2C), অনলাইন নিলাম</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">Alibaba Group Holding Ltd.</td><td data-label="প্রতিষ্ঠাকাল">১৯৯৯ (২৮ জুন)</td><td data-label="প্রতিষ্ঠাতা / CEO">জ্যাক মা / Eddie Wu (চীন)</td><td data-label="মডেল ও বৈশিষ্ট্য">বিশ্বের অন্যতম বৃহৎ B2B; দারাজ এর অধীন</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">Walmart Inc.</td><td data-label="প্রতিষ্ঠাকাল">১৯৬২ (অনলাইন ২০০০)</td><td data-label="প্রতিষ্ঠাতা / CEO">স্যাম ওয়ালটন / Doug McMillon</td><td data-label="মডেল ও বৈশিষ্ট্য">যুক্তরাষ্ট্রের সর্ববৃহৎ খুচরা বিক্রেতা (নোট: ২০০৭ সালে Site to Store)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">OLX Group (Online eXchange)</td><td data-label="প্রতিষ্ঠাকাল">২০০৬</td><td data-label="প্রতিষ্ঠাতা / CEO">Fabrice Grinda ও Alec Oxenford / Christian Gisy</td><td data-label="মডেল ও বৈশিষ্ট্য">B2C ও C2C শ্রেণিবদ্ধ প্ল্যাটফর্ম</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">মুন্সিজি ডট কম (Munshiji.com)</td><td data-label="প্রতিষ্ঠাকাল">১৯৯৯/২০০০</td><td data-label="প্রতিষ্ঠাতা / CEO">বাংলাদেশ</td><td data-label="মডেল ও বৈশিষ্ট্য">বাংলাদেশের প্রথম অনলাইনভিত্তিক ব্যবসায়িক প্রতিষ্ঠান</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">Daraz Group</td><td data-label="প্রতিষ্ঠাকাল">২০১২ (বাংলাদেশে ২০১৫)</td><td data-label="প্রতিষ্ঠাতা / CEO">মালিকানা: Alibaba Group (২০১৮)</td><td data-label="মডেল ও বৈশিষ্ট্য">মাল্টি-ভেন্ডর মার্কেটপ্লেস (B2C)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">Bikroy.com Limited</td><td data-label="প্রতিষ্ঠাকাল">২০১২</td><td data-label="প্রতিষ্ঠাতা / CEO">বাংলাদেশ</td><td data-label="মডেল ও বৈশিষ্ট্য">ক্লাসিফায়েড বিজ্ঞাপন ও C2C প্ল্যাটফর্ম</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">Rokomari.com</td><td data-label="প্রতিষ্ঠাকাল">২০১২</td><td data-label="প্রতিষ্ঠাতা / CEO">বাংলাদেশ</td><td data-label="মডেল ও বৈশিষ্ট্য">বই, ইলেকট্রনিক্স (ইনভেন্টরি মডেল)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">Chaldal Limited / Pickaboo</td><td data-label="প্রতিষ্ঠাকাল">২০১৩ / ২০১৬</td><td data-label="প্রতিষ্ঠাতা / CEO">বাংলাদেশ</td><td data-label="মডেল ও বৈশিষ্ট্য">Chaldal গ্রোসারি (ইনভেন্টরি); Pickaboo ইলেকট্রনিক্স</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-models">কোনো প্রতিষ্ঠান পাওয়া যায়নি।</div>
+
+        <h3>অনুশীলন ফ্ল্যাশকার্ড (ক্লিক করে উল্টান)</h3>
+        <div class="flashcard-grid">
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ১ · অধ্যায় ১</span>
+                <span class="flashcard-text">একটি কোম্পানি অন্য কোম্পানিকে সফটওয়্যার সার্ভিস দেয় এবং সরাসরি সাধারণ গ্রাহকের কাছে পণ্য বেচে। মডেল দুটি কী কী?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">প্রথমটি B2B (Business to Business) এবং দ্বিতীয়টি B2C (Business to Consumer)।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ২ · অধ্যায় ১</span>
+                <span class="flashcard-text">ফ্রিল্যান্সিং (Upwork, Fiverr) এবং Shutterstock-এ ছবি বিক্রি কোন ই-কমার্স মডেলের উদাহরণ?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">C2B (Consumer to Business)—যেখানে ব্যক্তি নিজের দক্ষতা বা কনটেন্ট ব্যবসা প্রতিষ্ঠানের কাছে বিক্রি করেন। এটি B2C-এর বিপরীত।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ৩ · অধ্যায় ১</span>
+                <span class="flashcard-text">বিশ্বের প্রথম অনলাইন শপিং ব্যবস্থা ১৯৭৯ সালে কে আবিষ্কার করেন এবং প্রথম মোবাইল কমার্স কোথায় চালু হয়?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">১৯৭৯ সালে ইংল্যান্ডের মাইকেল অলড্রিচ (টেলিভিশন ও ফোনলাইনে) এবং ১৯৯৯ সালে ফিনল্যান্ডে প্রথম মোবাইল কমার্স (Merita Bank) চালু হয়।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> মডেলের প্রশ্নে বিক্রেতা আগে আর ক্রেতা পরে বসে—Amazon মূলত B2C, eBay হলো C2C, Alibaba হলো B2B এবং Upwork-Fiverr হলো C2B।
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 2: PAYMENTS -->
+    <section id="tab-payments" class="tab-panel">
+      <article class="section-card">
+        <div class="section-head">
+          <h2>২. অনলাইন পেমেন্ট ও বাংলাদেশের অবকাঠামো</h2>
+          <span class="section-num">অধ্যায় ২</span>
+        </div>
+        <p>
+          একটি অনলাইন অর্ডারের যাত্রা ৬টি ধাপে সম্পন্ন হয়: খোঁজা ও কার্ট → চেকআউট → পেমেন্ট → প্যাকিং → ডেলিভারি (যেখানে শেষ ধাপ বা last mile সবচেয়ে ব্যয়বহুল) → ফেরত ও রিভিউ। বাংলাদেশে প্রচলিত <strong>ক্যাশ অন ডেলিভারিতে (COD)</strong> ক্রেতার ঝুঁকি কম কিন্তু ক্রেতা পণ্য না নিলে বিক্রেতার ফেরত খরচ বাড়ে; বিপরীতে <strong>এসক্রো সার্ভিসে</strong> ডেলিভারি নিশ্চিত না হওয়া পর্যন্ত টাকা নিরপেক্ষ তৃতীয় পক্ষের কাছে জমা থাকে।
+        </p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <span>পরীক্ষায় আসে: নিষ্পত্তি ও পেমেন্ট তথ্য</span>
+          </div>
+          <ul>
+            <li><strong>নিট বনাম গ্রস নিষ্পত্তি:</strong> দিনশেষে শুধু পাওনা-দেনার ফল মেটানো হলো <strong>নিট নিষ্পত্তি</strong> (BACPS, BEFTN, NPSB); আর প্রতিটি লেনদেন তাৎক্ষণিক পুরো অঙ্কে মেটানো হলো <strong>গ্রস নিষ্পত্তি</strong> (RTGS)।</li>
+            <li><strong>EFT-এর ৫ ধাপ:</strong> নির্দেশ প্রদান → তথ্য ও ব্যালেন্স যাচাই → ডেটা এনক্রিপশন ও প্রেরণ → রিসিভিং ব্যাংকে জমা → SMS/Email নিশ্চিতকরণ।</li>
+            <li><strong>টাকা পে (Taka Pay):</strong> ১ নভেম্বর ২০২৩ চালু হওয়া দেশীয় ডেবিট কার্ড (সোনালী, ব্র্যাক ও সিটি ব্যাংক দিয়ে শুরু), যা NPSB-তে চলে।</li>
+            <li><strong>বাংলা কিউআর ২০২৬:</strong> EMVCO মানের অভিন্ন QR কোড; ১ জুলাই ২০২৬ থেকে বাধ্যতামূলক (১,০০০ টাকায় ফির সীমা ১১.৫০ টাকা) এবং ১ নভেম্বর ২০২৬ থেকে P2P চালু।</li>
+          </ul>
+        </div>
+
+        <!-- 6-Party Interactive Card Payment Flow -->
+        <div class="matrix-wrap" id="sec-card-flow">
+          <h3>ইন্টারেক্টিভ কার্ড পেমেন্ট: অনুমোদন ও নিষ্পত্তির ৬ ধাপ</h3>
+<!-- VISUAL-ICT: cardpay -->
+<div class="ict-visual" data-visual="cardpay">
+<h3 class="ict-visual-title">চিত্র: কার্ড পেমেন্টের ৬ ধাপের প্রবাহ চিত্র</h3>
+<svg viewBox="0 0 760 542" width="100%" role="img" aria-label="কার্ড পেমেন্টের ৬ ধাপের প্রবাহ চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">অনুশীলন ফ্ল্যাশকার্ড</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">১ এপ্রিল ২০২৬</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">১ জুলাই ২০২৬</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">আগস্ট ও ১ অক্টোবর ২০২৬</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">১ নভেম্বর ২০২৬</text><text x="380" y="334" text-anchor="middle" font-size="18" fill="#2f3e75">&#9660;</text><rect x="90" y="340" width="580" height="46" rx="10" fill="#785008" fill-opacity="0.12" stroke="#785008" stroke-width="1.6"/><circle cx="118" cy="363" r="15" fill="#785008"/><text x="118" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="142" y="368" font-size="15" fill="#17181a">বিনিময় (Binimoy) ও Mojaloop</text><text x="380" y="398" text-anchor="middle" font-size="18" fill="#785008">&#9660;</text><rect x="90" y="404" width="580" height="46" rx="10" fill="#1f6b48" fill-opacity="0.12" stroke="#1f6b48" stroke-width="1.6"/><circle cx="118" cy="427" r="15" fill="#1f6b48"/><text x="118" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text><text x="142" y="432" font-size="15" fill="#17181a">ইস্যুয়ার (Issuer)</text><text x="380" y="462" text-anchor="middle" font-size="18" fill="#1f6b48">&#9660;</text><rect x="90" y="468" width="580" height="46" rx="10" fill="#8a5600" fill-opacity="0.12" stroke="#8a5600" stroke-width="1.6"/><circle cx="118" cy="491" r="15" fill="#8a5600"/><text x="118" y="496" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">8</text><text x="142" y="496" font-size="15" fill="#17181a">কার্ড নেটওয়ার্ক</text></svg>
+</div>
+
+          <p>কার্ডে 'সফল' দেখালেও মার্চেন্ট টাকা পরে পান, কারণ অনুমোদন (সেকেন্ডে) ও নিষ্পত্তি (দিনশেষে) দুটি আলাদা ভাগ। ধাপগুলোতে ক্লিক করে পথ দেখুন:</p>
+          <div class="stepper-btns" role="group" aria-label="কার্ড পেমেন্টের ধাপ">
+            <button type="button" class="step-pill active" onclick="setPayStep(1, this)">ধাপ ১: ক্রেতা → মার্চেন্ট</button>
+            <button type="button" class="step-pill" onclick="setPayStep(2, this)">ধাপ ২: গেটওয়ে → অ্যাকোয়ারার</button>
+            <button type="button" class="step-pill" onclick="setPayStep(3, this)">ধাপ ৩: নেটওয়ার্ক → ইস্যুয়ার</button>
+            <button type="button" class="step-pill" onclick="setPayStep(4, this)">ধাপ ৪: OTP ও যাচাই</button>
+            <button type="button" class="step-pill" onclick="setPayStep(5, this)">ধাপ ৫: তাৎক্ষণিক উত্তর</button>
+            <button type="button" class="step-pill" onclick="setPayStep(6, this)">ধাপ ৬: ক্লিয়ারিং ও সেটেলমেন্ট</button>
+          </div>
+          <div class="step-stage">
+            <div class="actors-diagram" id="pay-actors">
+              <div class="actor-node active-node" data-actor="buyer">ক্রেতা (গ্রাহক)</div>
+              <div class="actor-node active-node" data-actor="merchant">মার্চেন্ট (দোকান)</div>
+              <div class="actor-node" data-actor="gateway">পেমেন্ট গেটওয়ে</div>
+              <div class="actor-node" data-actor="issuer">ইস্যুয়ার (ক্রেতার ব্যাংক)</div>
+              <div class="actor-node" data-actor="network">নেটওয়ার্ক (Visa/NPSB)</div>
+              <div class="actor-node" data-actor="acquirer">অ্যাকোয়ারার (মার্চেন্টের ব্যাংক)</div>
+            </div>
+            <p id="pay-step-desc" style="margin-bottom:0;">
+              <strong>ধাপ ১ (অনুমোদন শুরু):</strong> ক্রেতা মার্চেন্টের ওয়েবসাইটে কার্ডের তথ্য দেন। সাইট HTTPS প্রোটোকলে চলায় তথ্য TLS দিয়ে এনক্রিপ্ট হয়ে নিরাপদে যায়।
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>বাংলা কিউআর ২০২৬ সার্কুলার, জরিমানা ও নগদহীন লক্ষ্য (২০২৭ বনাম ২০৩২ নোট)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>১ এপ্রিল ২০২৬:</strong> সার্কুলার জারি—৩০ জুনের মধ্যে সব মার্চেন্ট পয়েন্টে একটি অভিন্ন QR।</li>
+                <li><strong>১ জুলাই ২০২৬:</strong> বাংলা কিউআর বাধ্যতামূলক; ফির সর্বোচ্চ সীমা ১,০০০ টাকায় ১১.৫০ টাকা। না মানলে পেমেন্ট আইনের ধারা ৩৭(৫)-এ ৩০ লাখ টাকা পর্যন্ত জরিমানা, ৩ বছর কারাদণ্ড বা উভয়।</li>
+                <li><strong>আগস্ট ও ১ অক্টোবর ২০২৬:</strong> ইন্টারচেঞ্জ ফি শূন্য ও ন্যূনতম ১% MDR বাতিল; ছোট বিক্রেতার খরচ মেটাতে ১০০ কোটি টাকার তহবিল এবং ২,০০০ টাকা পর্যন্ত লেনদেনে প্রণোদনা।</li>
+                <li><strong>১ নভেম্বর ২০২৬:</strong> P2P (QR স্ক্যান করে ব্যক্তি থেকে ব্যক্তিতে টাকা পাঠানো) চালু।</li>
+                <li><strong>বিনিময় (Binimoy) ও Mojaloop:</strong> নভেম্বর ২০২২-এ চালু বিনিময় অনিয়মের কারণে আগস্ট ২০২৫-এ স্থগিত হয়; এর বদলে নভেম্বর ২০২৫-এ NPSB দিয়ে MFS আন্তঃলেনদেন চালু হয় (সর্বোচ্চ ফি: MFS ০.৮৫%, PSP ০.২০%, ব্যাংক ০.১৫%) এবং Mojaloop-ভিত্তিক ওপেন সোর্স প্ল্যাটফর্ম তৈরির কাজ চলে।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>কার্ড ও পেমেন্টের গুরুত্বপূর্ণ পরিভাষা (Issuer, Acquirer, MDR, IRF, চার্জব্যাক, BNPL)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>ইস্যুয়ার (Issuer):</strong> ক্রেতাকে যে ব্যাংক কার্ড দেয়। <strong>অ্যাকোয়ারার (Acquirer):</strong> মার্চেন্টের পক্ষে পেমেন্ট গ্রহণকারী ব্যাংক।</li>
+                <li><strong>কার্ড নেটওয়ার্ক:</strong> Visa, Mastercard, UnionPay, Amex; দেশে NPSB ও টাকা পে।</li>
+                <li><strong>ডেবিট / ক্রেডিট / প্রিপেইড কার্ড:</strong> ডেবিট মানে নিজের হিসাবের টাকা; ক্রেডিট মানে ব্যাংকের ধার; প্রিপেইড মানে আগে টাকা ভরে খরচ।</li>
+                <li><strong>চার্জব্যাক:</strong> লেনদেন নিয়ে বিরোধ হলে টাকা ফেরানো। <strong>ডিজিটাল ওয়ালেট:</strong> ফোনে কার্ড বা ব্যালান্স রাখা।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="discrepancy-box">
+          <div class="discrepancy-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>তথ্য যাচাই নোট (BACPS/BEFTN সাল ও নগদহীন লক্ষ্য)</span>
+          </div>
+          <p style="margin-bottom:0;">
+            <strong>১) BACPS ও BEFTN-এর সাল:</strong> কেন্দ্রীয় ব্যাংকের বিস্তারিত সময়রেখা অনুযায়ী BACH: BACPS চালু হয় <strong>অক্টোবর ২০১০</strong> এবং BEFTN চালু হয় <strong>ফেব্রুয়ারি ২০১১</strong>। (তবে ক্লাস-১৮ সারাংশ শিটের ছকে BACPS ২০০৪ ও BEFTN ২০১০ উল্লেখ আছে—অপশনে অক্টোবর ২০১০ ও ফেব্রুয়ারি ২০১১ থাকলে সেটিই সবচেয়ে নির্ভুল।)<br>
+            <strong>২) ৭৫% নগদহীন লেনদেনের লক্ষ্য:</strong> উৎসের এক অংশে <strong>২০২৭</strong> (বাংলাদেশ ব্যাংকের ২০২৩-এর ঘোষণা অনুযায়ী বহুল প্রচলিত) এবং বাংলা কিউআর অংশে <strong>২০৩২</strong> সালের উল্লেখ রয়েছে। প্রশ্নের প্রসঙ্গ ও অপশন দেখে উত্তর বাছুন।
+          </p>
+        </div>
+
+        <div class="table-tools">
+          <label class="search-label" for="search-payments">বাংলাদেশের পেমেন্ট ব্যবস্থা খুঁজুন:</label>
+          <div class="search-input-row">
+            <input type="text" id="search-payments" class="search-input" placeholder="যেমন: RTGS, চেক, ২০১৫, বাংলা কিউআর..." oninput="filterTable('table-payments', this.value, 'count-payments', 'empty-payments')">
+            <span class="search-count" id="count-payments">মোট <span class="num">৬</span>টি ব্যবস্থা</span>
+          </div>
+        </div>
+        <table class="data-table" id="table-payments">
+          <thead>
+            <tr>
+              <th>ব্যবস্থা</th>
+              <th>প্রবর্তন / চালু</th>
+              <th>নিষ্পত্তির ধরন ও গতি</th>
+              <th>মূল কাজ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="ব্যবস্থা">BACPS</td><td data-label="প্রবর্তন / চালু">অক্টোবর ২০১০ (বিকল্প নোট: ২০০৪)</td><td data-label="নিষ্পত্তির ধরন ও গতি">ব্যাচে, নিট নিষ্পত্তি</td><td data-label="মূল কাজ">কাগজের চেকের ছবি স্ক্যান করে দ্রুত নিষ্পত্তি</td></tr>
+            <tr><td data-label="ব্যবস্থা">BEFTN</td><td data-label="প্রবর্তন / চালু">ফেব্রুয়ারি ২০১১ (বিকল্প নোট: ২০১০)</td><td data-label="নিষ্পত্তির ধরন ও গতি">দিনে কয়েক দফায়, নিট</td><td data-label="মূল কাজ">কাগজবিহীন দলবদ্ধ লেনদেন: বেতন, লভ্যাংশ, ভাতা</td></tr>
+            <tr><td data-label="ব্যবস্থা">NPSB</td><td data-label="প্রবর্তন / চালু">২০১২</td><td data-label="নিষ্পত্তির ধরন ও গতি">গ্রাহকের কাছে তাৎক্ষণিক, নিষ্পত্তি নিট</td><td data-label="মূল কাজ">ATM, POS, টাকা পে, বাংলা কিউআর ও আন্তঃব্যাংক সংযোগ</td></tr>
+            <tr><td data-label="ব্যবস্থা">RTGS</td><td data-label="প্রবর্তন / চালু">২৯ অক্টোবর ২০১৫ (বৈদেশিক মুদ্রা ২০২২)</td><td data-label="নিষ্পত্তির ধরন ও গতি">রিয়েল টাইম, প্রতিটি আলাদা (গ্রস)</td><td data-label="মূল কাজ">বড় অঙ্কের জরুরি ও তাৎক্ষণিক আন্তঃব্যাংক লেনদেন</td></tr>
+            <tr><td data-label="ব্যবস্থা">বাংলা কিউআর</td><td data-label="প্রবর্তন / চালু">২০২৩ (বাধ্যতামূলক ১ জুলাই ২০২৬)</td><td data-label="নিষ্পত্তির ধরন ও গতি">তাৎক্ষণিক (NPSB-তে)</td><td data-label="মূল কাজ">EMVCO মানের এক QR কোডে দোকান ও P2P (১ নভে ২০২৬) পেমেন্ট</td></tr>
+            <tr><td data-label="ব্যবস্থা">MFS আন্তঃলেনদেন</td><td data-label="প্রবর্তন / চালু">১ নভেম্বর ২০২৫</td><td data-label="নিষ্পত্তির ধরন ও গতি">তাৎক্ষণিক (NPSB-এর মাধ্যমে)</td><td data-label="মূল কাজ">বিকাশ-নগদ-রকেট ও ব্যাংকের মধ্যে সরাসরি টাকা পাঠানো</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-payments">কোনো পেমেন্ট ব্যবস্থা পাওয়া যায়নি।</div>
+
+        <h3>অনুশীলন ফ্ল্যাশকার্ড</h3>
+        <div class="flashcard-grid">
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ১ · অধ্যায় ২</span>
+                <span class="flashcard-text">একটি কারখানা আজই দেশের সরবরাহকারীকে ১০ কোটি টাকা জরুরি পাঠাবে, আবার একটি অফিস ৫০০ কর্মীর বেতন একসঙ্গে দেবে। কোন ব্যবস্থা দুটি ব্যবহার হবে?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">বড় ও জরুরি ১০ কোটি টাকার জন্য RTGS; আর ৫০০ কর্মীর বেতন একসঙ্গে (batch) দেওয়ার জন্য BEFTN।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ২ · অধ্যায় ২</span>
+                <span class="flashcard-text">কার্ড পেমেন্টে ইস্যুয়ার ও অ্যাকোয়ারারের মধ্যে মূল পার্থক্য কী এবং কোন ফি অ্যাকোয়ারার ইস্যুয়ারকে দেয়?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">ইস্যুয়ার হলো ক্রেতার কার্ড দেওয়া ব্যাংক, আর অ্যাকোয়ারার হলো মার্চেন্টের ব্যাংক। অ্যাকোয়ারার ইস্যুয়ারকে IRF (Interchange Reimbursement Fee) দেয়।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> পেমেন্ট ব্যবস্থা চালুর ক্রম মনে রাখুন '১০-১১-১২-১৫' (BACPS ২০১০, BEFTN ২০১১, NPSB ২০১২, RTGS ২০১৫)—সবই বাংলাদেশ ব্যাংকের তদারকিতে চলে।
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 3: MFS & DIGITAL BANK -->
+    <section id="tab-mfs" class="tab-panel">
+      <article class="section-card">
+        <div class="section-head">
+          <h2>৩. MFS, অনলাইন ব্যাংকিং ও ডিজিটাল ব্যাংক</h2>
+          <span class="section-num">অধ্যায় ৩</span>
+        </div>
+        <p>
+          বাংলাদেশে ২০০৪ সালে <strong>Dutch-Bangla Bank, AB Bank ও Dhaka Bank</strong> ইন্টারনেট ব্যাংকিং চালু করে (যেমন: Nexus Pay, BRAC Bank Astha, Citytouch, EBL Skybanking, IBBL iBanking ও CellFin, Sonali e-Wallet, PI Banking, MyPrime, MTB Smart Banking)। এরপর ব্যাংক হিসাব ছাড়াই সাধারণ মানুষের জন্য <strong>MFS (Mobile Financial Services)</strong> চালু হয়, যার প্রধান নিয়ন্ত্রক বাংলাদেশ ব্যাংকের পেমেন্ট সিস্টেমস বিভাগ (MFS প্রবিধানমালা ২০২২)।
+        </p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <span>পরীক্ষায় আসে: MFS মডেল, সীমা ও ডিজিটাল ব্যাংক</span>
+          </div>
+          <ul>
+            <li><strong>ব্যাংকচালিত বনাম অপারেটরচালিত:</strong> বাংলাদেশের MFS হলো <strong>ব্যাংকচালিত</strong> (বিকাশ, রকেট); কেনিয়ার <strong>M-Pesa</strong> (মার্চ ২০০৭, Safaricom ও Vodafone) হলো <strong>অপারেটরচালিত</strong>।</li>
+            <li><strong>ব্যক্তি হিসাবের সীমা (মার্চ ২০২৫):</strong> ক্যাশ ইন দিনে <span class="num">৫০,০০০</span> ও মাসে <span class="num">৩,০০,০০০</span> টাকা; ক্যাশ আউট দিনে <span class="num">৩০,০০০</span> ও মাসে <span class="num">২,০০,০০০</span> টাকা; সর্বোচ্চ ব্যালান্স <span class="num">৫,০০,০০০</span> টাকা।</li>
+            <li><strong>বিকাশের মালিকানা (মে ২০২৬):</strong> ব্র্যাক ব্যাংক <span class="num">৫১%</span>, Money in Motion <span class="num">১৬.৪৫%</span>, Alipay Singapore <span class="num">১৪.৮৭%</span>, IFC <span class="num">১০.৩৬%</span>, SoftBank <span class="num">৭.৩২%</span>।</li>
+            <li><strong>ডিজিটাল ব্যাংক:</strong> ন্যূনতম পরিশোধিত মূলধন ১২৫ কোটি থেকে আগস্ট ২০২৫-এ বাড়িয়ে <span class="num">৩০০ কোটি টাকা</span> করা হয়েছে (প্রচলিত ব্যাংকে ৫০০ কোটি টাকা)।</li>
+          </ul>
+        </div>
+
+        <div class="card-grid" id="sec-mfs-stats">
+          <div class="mini-card">
+            <span class="badge-tag">বাংলাদেশ ব্যাংক · ফেব্রুয়ারি ২০২৫</span>
+            <h4 class="num">২৩.৯২ কোটি নিবন্ধিত হিসাব</h4>
+            <p>সক্রিয় হিসাব <span class="num">৮.৭২ কোটি</span> (আগের ৩ মাসে লেনদেন), এজেন্ট <span class="num">১৮.৫৬ লাখ</span>, মাসিক লেনদেন <span class="num">১.৬৫ লাখ কোটি টাকা</span> ও দৈনিক গড় <span class="num">৫,৮৮৩ কোটি টাকা</span>। MFS সেবাদাতা ১৩–১৪টি।</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge-tag">প্রবাসী আয় ও কিশোর হিসাব</span>
+            <h4>G2P, রেমিট্যান্স ও বয়সসীমা</h4>
+            <p>অক্টোবর ২০২৩ থেকে <span class="num">১৪–১৮ বছর</span> বয়সীরা অভিভাবকের সাথে যুক্ত হিসাব খুলতে পারে (সর্বোচ্চ ব্যালান্স <span class="num">৩০,০০০ টাকা</span>)। ২০২৪-এ MFS-এ <span class="num">১০,৭৮৬ কোটি টাকা</span> প্রবাসী আয় ও G2P ভাতা আসে।</p>
+          </div>
+          <div class="mini-card">
+            <span class="badge-tag">২৪ সেপ্টেম্বর ২০২৬ (LoI)</span>
+            <h4>৫ ডিজিটাল ব্যাংকের প্রাথমিক অনুমোদন</h4>
+            <p><strong>bKash Digital Bank</strong>, <strong>Nova Digital Bank</strong> (VEON ও স্কয়ার), <strong>Boost Digital Bank</strong> (Axiata), <strong>Kori Digital Bank</strong> ও <strong>Digital Banking of Bhutan</strong> (DK Bank)—এগুলো চূড়ান্ত লাইসেন্স নয়।</p>
+          </div>
+        </div>
+
+        <div class="discrepancy-box">
+          <div class="discrepancy-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            <span>তথ্য যাচাই নোট (নগদের অবস্থা, MFS হিসাব সংখ্যা ও প্রথম ডিজিটাল ব্যাংক)</span>
+          </div>
+          <p style="margin-bottom:0;">
+            <strong>১) নগদ (Nagad):</strong> পরীক্ষার সাধারণ উত্তর—<strong>বাংলাদেশ ডাক বিভাগের</strong> ডিজিটাল আর্থিক সেবা (২৬ মার্চ ২০১৯)। তবে বাস্তবে রাজস্ব ভাগের চুক্তিতে বেসরকারি পরিচালনায় চলায় পূর্ণ লাইসেন্স পায়নি; আগস্ট ২০২৪-এ বাংলাদেশ ব্যাংক প্রশাসক বসায় ও ডিজিটাল ব্যাংক লাইসেন্স স্থগিত করে, মে ২০২৫-এ হাইকোর্টের স্থগিতাদেশের পর বিরোধ চলে এবং ডিসেম্বর ২০২৫-এ আন্তঃলেনদেনের চূড়ান্ত অনুমোদন পায়।<br>
+            <strong>২) MFS হিসাব সংখ্যা:</strong> বাংলাদেশ ব্যাংকের ফেব্রুয়ারি ২০২৫-এর তথ্যমতে নিবন্ধিত হিসাব <strong>২৩.৯২ কোটি</strong> (সক্রিয় ৮.৭২ কোটি), তবে ২০২৫-এর একটি সংবাদে ১৪.৬ কোটির উল্লেখও রয়েছে। একজনের একাধিক হিসাব থাকায় হিসাব সংখ্যা জনসংখ্যার চেয়ে বেশি।<br>
+            <strong>৩) প্রথম ডিজিটাল ব্যাংক:</strong> পুরোনো সংবাদে নগদকে প্রথম বলা হলেও ২০২৪-এ তার লাইসেন্স স্থগিত হয়; নভেম্বর ২০২৬ পর্যন্ত কোনো ডিজিটাল ব্যাংকের পূর্ণ কার্যক্রম শুরু হয়নি।
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>বিশ্বের প্রধান পেমেন্ট ও ই-কমার্স মডেল (বাংলাদেশ, কেনিয়া, ভারত, ব্রাজিল, চীন, যুক্তরাষ্ট্র)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>বাংলাদেশ (ঢাকা):</strong> ব্যাংকচালিত MFS (বিকাশ, রকেট, নগদ), বাংলা কিউআর ২০২৩ (বাধ্যতামূলক ১ জুলাই ২০২৬)।</li>
+                <li><strong>কেনিয়া (নাইরোবি):</strong> M-Pesa (মার্চ ২০০৭, Safaricom ও Vodafone)—মোবাইল অপারেটরচালিত বিশ্ব মডেল।</li>
+                <li><strong>ভারত (মুম্বাই):</strong> UPI (এপ্রিল ২০১৬, NPCI)—ব্যাংক হিসাবের মধ্যে সরাসরি তাৎক্ষণিক ও আন্তঃপরিচালনযোগ্য পেমেন্ট।</li>
+                <li><strong>ব্রাজিল (ব্রাসিলিয়া):</strong> Pix (নভেম্বর ২০২০)—দেশটির কেন্দ্রীয় ব্যাংক নিজে তৈরি করে ও চালায়।</li>
+                <li><strong>চীন (হাংঝৌ):</strong> Alibaba (২৮ জুন ১৯৯৯, জ্যাক মা)—B2B ও Alipay-এর উৎস।</li>
+                <li><strong>যুক্তরাষ্ট্র (সিয়াটল):</strong> Amazon (৫ জুলাই ১৯৯৪, জেফ বেজোস)—অনলাইন বইয়ের দোকান থেকে B2C জায়ান্ট।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>এজেন্ট ব্যাংকিং, ই-ওয়ালেট (PSP) ও কার্ড-থেকে-MFS নিয়ম (মে ২০২৬)</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>এজেন্ট ব্যাংকিং</strong> MFS এজেন্টের চেয়ে আলাদা, কারণ এখানে গ্রামে গ্রাহকের আসল ব্যাংক হিসাব খোলা হয়। <strong>ই-ওয়ালেট (PSP)</strong> বাংলাদেশ ব্যাংকের লাইসেন্সে ব্যাংক হিসাবের সাথে যুক্ত থাকে। আর মে ২০২৬-এর নির্দেশনা অনুযায়ী, প্রতারণা ঠেকাতে কার্ড ও MFS হিসাবের নাম এক না হলে ৫০০ টাকা পর্যন্ত টোকেন লেনদেন লাগে।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-tools">
+          <label class="search-label" for="search-mfs">বাংলাদেশের MFS ও ব্যাংকিং সেবা খুঁজুন:</label>
+          <div class="search-input-row">
+            <input type="text" id="search-mfs" class="search-input" placeholder="যেমন: রকেট, বিকাশ, ডাক বিভাগ, ইসলামী..." oninput="filterTable('table-mfs', this.value, 'count-mfs', 'empty-mfs')">
+            <span class="search-count" id="count-mfs">মোট <span class="num">১০</span>টি সেবা</span>
+          </div>
+        </div>
+        <table class="data-table" id="table-mfs">
+          <thead>
+            <tr>
+              <th>MFS সেবা</th>
+              <th>সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান</th>
+              <th>শুরুর তারিখ</th>
+              <th>বিশেষ তথ্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="MFS সেবা">Rocket (রকেট)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ডাচ-বাংলা ব্যাংক পিএলসি (Dutch-Bangla Bank)</td><td data-label="শুরুর তারিখ">৩১ মার্চ ২০১১</td><td data-label="বিশেষ তথ্য">দেশের প্রথম মোবাইল ব্যাংকিং সেবা (মোবাইল অ্যাপ: Nexus Pay)</td></tr>
+            <tr><td data-label="MFS সেবা">bKash (বিকাশ)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ব্র্যাক ব্যাংক পিএলসি (৫১% মালিকানা) ও Money in Motion</td><td data-label="শুরুর তারিখ">২১ জুলাই ২০১১</td><td data-label="বিশেষ তথ্য">USSD *247#; ৮.৪ কোটির বেশি যাচাইকৃত গ্রাহক (জুলাই ২০২৬)</td></tr>
+            <tr><td data-label="MFS সেবা">Nagad (নগদ)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">বাংলাদেশ ডাক বিভাগ (রাজস্ব ভাগের চুক্তি)</td><td data-label="শুরুর তারিখ">২৬ মার্চ ২০১৯</td><td data-label="বিশেষ তথ্য">লেনদেনের মূল্যে দ্বিতীয়; ২০২৬-এর প্রথম প্রান্তিকে ১,১১,৩৬৫ কোটি টাকা</td></tr>
+            <tr><td data-label="MFS সেবা">Upay (উপায়)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ইউনাইটেড কমার্শিয়াল ব্যাংক পিএলসি (UCB)</td><td data-label="শুরুর তারিখ">ব্যাংকের সহযোগী</td><td data-label="বিশেষ তথ্য">ব্যাংকচালিত MFS প্ল্যাটফর্ম</td></tr>
+            <tr><td data-label="MFS সেবা">mCash (এমক্যাশ)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ইসলামী ব্যাংক পিএলসি</td><td data-label="শুরুর তারিখ">ব্যাংকভিত্তিক</td><td data-label="বিশেষ তথ্য">ইসলামী ব্যাংকের মোবাইল সেবা (অ্যাপ: CellFin)</td></tr>
+            <tr><td data-label="MFS সেবা">MyCash (মাইক্যাশ)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">মার্কেন্টাইল ব্যাংক পিএলসি</td><td data-label="শুরুর তারিখ">ব্যাংকভিত্তিক</td><td data-label="বিশেষ তথ্য">ব্যাংকচালিত MFS</td></tr>
+            <tr><td data-label="MFS সেবা">OK Wallet (ওকে ওয়ালেট)</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ওয়ান ব্যাংক পিএলসি</td><td data-label="শুরুর তারিখ">ব্যাংকভিত্তিক</td><td data-label="বিশেষ তথ্য">ব্যাংকচালিত MFS</td></tr>
+            <tr><td data-label="MFS সেবা">First Cash</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ফার্স্ট সিকিউরিটি ইসলামী ব্যাংক পিএলসি</td><td data-label="শুরুর তারিখ">ব্যাংকভিত্তিক</td><td data-label="বিশেষ তথ্য">ব্যাংকচালিত MFS</td></tr>
+            <tr><td data-label="MFS সেবা">T-Cash</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">ট্রাস্ট ব্যাংক পিএলসি</td><td data-label="শুরুর তারিখ">ব্যাংকভিত্তিক</td><td data-label="বিশেষ তথ্য">ব্যাংকচালিত MFS</td></tr>
+            <tr><td data-label="MFS সেবা">Telecash / Meghna Pay</td><td data-label="সংশ্লিষ্ট ব্যাংক / প্রতিষ্ঠান">সাউথইস্ট ব্যাংক / মেঘনা ব্যাংক</td><td data-label="শুরুর তারিখ">ব্যাংকভিত্তিক</td><td data-label="বিশেষ তথ্য">ব্যাংকচালিত MFS সেবা</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-mfs">কোনো MFS সেবা পাওয়া যায়নি।</div>
+
+        <h3>অনুশীলন ফ্ল্যাশকার্ড</h3>
+        <div class="flashcard-grid">
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ১ · অধ্যায় ৩</span>
+                <span class="flashcard-text">বাংলাদেশের প্রথম মোবাইল ব্যাংকিং সেবা কোন ব্যাংক কবে চালু করে এবং বিকাশের যাত্রা কবে শুরু হয়?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">ডাচ-বাংলা ব্যাংক ৩১ মার্চ ২০১১ সালে প্রথম চালু করে (বর্তমান নাম রকেট); এরপর ব্র্যাক ব্যাংকের সহযোগী হিসেবে বিকাশ ২১ জুলাই ২০১১ সালে চালু হয়।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ২ · অধ্যায় ৩</span>
+                <span class="flashcard-text">মার্চ ২০২৫-এর নির্দেশনা অনুযায়ী MFS ব্যক্তি হিসাবে দৈনিক ও মাসিক ক্যাশ আউটের সর্বোচ্চ সীমা কত?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">ক্যাশ আউট দৈনিক ৩০,০০০ টাকা ও মাসিক ২,০০,০০০ টাকা (আর ক্যাশ ইন দৈনিক ৫০,০০০ ও মাসিক ৩,০০,০০০ টাকা; সর্বোচ্চ ব্যালান্স ৫,০০,০০০ টাকা)।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> মনে রাখুন 'বিকাশ ব্র্যাকে, রকেট ডাচে, নগদ ডাকে'—এবং MFS-এ দৈনিক ক্যাশ ইন ৫০ হাজার ও ক্যাশ আউট ৩০ হাজার টাকা।
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 4: SECURITY & FRAUD -->
+    <section id="tab-security" class="tab-panel">
+      <article class="section-card">
+        <div class="section-head">
+          <h2>৪. সাইবার নিরাপত্তা, প্রতারণা ও বড় আর্থিক কেলেঙ্কারি</h2>
+          <span class="section-num">অধ্যায় ৪</span>
+        </div>
+        <p>
+          অনলাইন লেনদেনে ব্রাউজার ও সার্ভারের সংযোগ এনক্রিপ্ট করে <strong>SSL/TLS ও HTTPS</strong> (পোর্ট ৪৪৩)। তবে ব্রাউজারের <strong>তালা (Padlock) চিহ্ন</strong> কেবল সংযোগ এনক্রিপ্ট হওয়ার প্রমাণ—এটি বিক্রেতার সততা প্রমাণ করে না, কারণ ফিশিং সাইটেও HTTPS সার্টিফিকেট থাকতে পারে। লেনদেনের তিনটি গোপন তথ্য <strong>OTP, PIN ও CVV</strong> কখনোই কাউকে দেওয়া যাবে না।
+        </p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <span>পরীক্ষায় আসে: নিরাপত্তা প্রোটোকল ও রিজার্ভ চুরি</span>
+          </div>
+          <ul>
+            <li><strong>৪৭তম বিসিএস ও চাকরির প্রশ্ন:</strong> ই-কমার্সে তথ্য এনক্রিপ্ট করার নিরাপদ প্রোটোকল হলো <strong>HTTPS / SSL-TLS</strong> (FTP, SMTP, POP3 নয়)।</li>
+            <li><strong>PCI DSS:</strong> কার্ড তথ্য ধারণকারীদের নিরাপত্তা মান (PCI SSC পরিচালিত; প্রথম সংস্করণ ডিসেম্বর ২০০৪, সর্বশেষ <strong>৪.০.১</strong>)।</li>
+            <li><strong>রিজার্ভ চুরি (৪ ফেব্রুয়ারি ২০১৬):</strong> SWIFT ব্যবহার করে ৩৫টি জাল নির্দেশে চেষ্টা <strong>৯৫.১ কোটি ডলার</strong>; সফল স্থানান্তর <strong>১০.১ কোটি ডলার</strong>; ফিলিপাইনের RCBC-তে যায় <strong>৮.১ কোটি ডলার</strong> (Lazarus দল দায়ী; Shalika Foundation বানান ভুলে শ্রীলঙ্কার ২ কোটি ডলার আটকে যায়)।</li>
+            <li><strong>২০২১ ই-কমার্স সংকট:</strong> ইভ্যালি, আলেশা মার্ট, ধামাকা ও ই-অরেঞ্জে অন্তত <strong>৩,০০০ কোটি টাকা</strong> আটকে যায়; ২০২৫-এ ইভ্যালির মোহাম্মদ রাসেল ও শামীমা নাসরিনের ৫ মামলায় মোট ১২ বছরের দণ্ড হয়।</li>
+          </ul>
+        </div>
+
+        <!-- Interactive Fraud Checker -->
+        <div class="matrix-wrap" id="sec-fraud-checker">
+          <h3>ইন্টারেক্টিভ প্রতারণা যাচাইকারী (৬টি বাস্তবধর্মী বার্তা)</h3>
+          <p>নিচের প্রতিটি বার্তা নিজে যাচাই করুন এবং প্রতারণার ধরন ও করণীয় দেখুন:</p>
+          <div class="stepper-btns" role="group" aria-label="প্রতারণা বার্তা বাছাই">
+            <button type="button" class="step-pill active" onclick="showFraudMsg(1, this)">বার্তা ১: ভুলে কোড</button>
+            <button type="button" class="step-pill" onclick="showFraudMsg(2, this)">বার্তা ২: ৭০% ছাড়</button>
+            <button type="button" class="step-pill" onclick="showFraudMsg(3, this)">বার্তা ৩: অ্যাকাউন্ট বন্ধ</button>
+            <button type="button" class="step-pill" onclick="showFraudMsg(4, this)">বার্তা ৪: ৫ মিনিটে ঋণ</button>
+            <button type="button" class="step-pill" onclick="showFraudMsg(5, this)">বার্তা ৫: টাকা দ্বিগুণ</button>
+            <button type="button" class="step-pill" onclick="showFraudMsg(6, this)">বার্তা ৬: নিরাপদ অর্ডার</button>
+          </div>
+          <div class="step-stage">
+            <p id="fraud-msg-text" style="font-weight:600; margin-bottom:var(--space-sm);">
+              “ভাই, ভুলে আপনার নম্বরে একটা কোড চলে গেছে। কোডটা একটু বলবেন?”
+            </p>
+            <div class="verdict-box" id="fraud-verdict-box">
+              <strong>রায়: প্রতারণা (সামাজিক প্রকৌশল / ভিশিং)</strong> — কোডটি আপনার হিসাবের OTP বা পিন রিসেট কোড। কোনো ব্যাংক বা MFS কর্মী এটি চান না।
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>ই-কমার্স ও কার্ড নিরাপত্তার ৬টি স্তর এবং সেপ্টেম্বর–অক্টোবর ২০২৬-এর সতর্কতা</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>SSL/TLS ও HTTPS (পোর্ট ৪৪৩):</strong> ব্রাউজার ও সার্ভারের সংযোগ এনক্রিপ্ট করে (SSL পুরোনো নাম, এখন TLS)।</li>
+                <li><strong>3-D Secure:</strong> অনলাইন কার্ড লেনদেনে OTP বা অ্যাপে দ্বিতীয় ধাপের যাচাই।</li>
+                <li><strong>EMV চিপ:</strong> প্রতিটি লেনদেনে আলাদা কোড তৈরি করে, তাই ম্যাগনেটিক স্ট্রিপের মতো সহজে নকল হয় না।</li>
+                <li><strong>টোকেনাইজেশন ও 2FA:</strong> আসল কার্ড নম্বরের বদলে বিকল্প টোকেন রাখা এবং দুই ধাপের যাচাই (যা জানেন পিন + যা আছে ফোন)।</li>
+                <li><strong>২০২৬-এর সতর্কতা:</strong> ১৭ সেপ্টেম্বর ২০২৬ (অনুমোদনহীন ঋণ অ্যাপের পেমেন্ট বন্ধ ও BTRC-কে অপসারণের অনুরোধ), ২৭ সেপ্টেম্বর ২০২৬ (২২টি লাইসেন্সহীন পেমেন্ট প্ল্যাটফর্মের বিরুদ্ধে গণসতর্কতা, পেমেন্ট আইন ২০২৪-এর ধারা ৪(২), ৩৭(১)) এবং ২৯ অক্টোবর ২০২৬ (ভার্চুয়াল মুদ্রা লেনদেনের নিষেধ, FERA ১৯৪৭)।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-tools">
+          <label class="search-label" for="search-security">প্রতারণার ধরন খুঁজুন:</label>
+          <div class="search-input-row">
+            <input type="text" id="search-security" class="search-input" placeholder="যেমন: ফিশিং, স্কিমিং, কার্ডিং, সিম..." oninput="filterTable('table-security', this.value, 'count-security', 'empty-security')">
+            <span class="search-count" id="count-security">মোট <span class="num">৯</span>টি ঝুঁকি</span>
+          </div>
+        </div>
+        <table class="data-table" id="table-security">
+          <thead>
+            <tr>
+              <th>প্রতারণার ধরন</th>
+              <th>কীভাবে ঘটে</th>
+              <th>প্রতিরোধের উপায়</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="প্রতারণার ধরন">ফিশিং (Phishing)</td><td data-label="কীভাবে ঘটে">ভুয়া ওয়েবসাইট বা SMS লিংকের মাধ্যমে পাসওয়ার্ড বা কার্ড তথ্য চুরি</td><td data-label="প্রতিরোধের উপায়">ডোমেইন মেলান; লিংকে লগইন বা পিন দেবেন না</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">ভিশিং (Vishing)</td><td data-label="কীভাবে ঘটে">ফোনে ব্যাংক কর্মকর্তা সেজে OTP বা পিন সংগ্রহ</td><td data-label="প্রতিরোধের উপায়">কোড কাউকে নয়; ফোন কেটে অফিসিয়াল হেল্পলাইনে কথা বলুন</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">সিম সোয়াপ</td><td data-label="কীভাবে ঘটে">নকল সিম তুলে ভুক্তভোগীর OTP দখল</td><td data-label="প্রতিরোধের উপায়">সিম হঠাৎ বন্ধ হলে অপারেটর ও ব্যাংকে জানান</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">স্কিমিং</td><td data-label="কীভাবে ঘটে">ATM বা POS-এ গোপন যন্ত্র বসিয়ে কার্ডের তথ্য চুরি</td><td data-label="প্রতিরোধের উপায়">EMV চিপ কার্ড ব্যবহার করুন; পিন ঢেকে দিন; SMS সতর্কতা চালু রাখুন</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">কার্ডিং ও কার্ড-নট-প্রেজেন্ট</td><td data-label="কীভাবে ঘটে">চুরি করা কার্ড নম্বর দিয়ে অবৈধ অনলাইন কেনাকাটা</td><td data-label="প্রতিরোধের উপায়">3-D Secure OTP ও লেনদেন সীমা নির্ধারণ</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">অগ্রিম প্রতারণা ও ভুয়া শপ</td><td data-label="কীভাবে ঘটে">অস্বাভাবিক ছাড়ে বা অস্তিত্বহীন পণ্যে টাকা নিয়ে উধাও</td><td data-label="প্রতিরোধের উপায়">ক্যাশ অন ডেলিভারি (COD), এসক্রো ও ট্রেড লাইসেন্স যাচাই</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">মিউল হিসাব</td><td data-label="কীভাবে ঘটে">অন্যের নামে MFS বা ব্যাংক হিসাবে অবৈধ অর্থ পাচার</td><td data-label="প্রতিরোধের উপায়">নিজের NID বা সিম কখনো অন্যকে ব্যবহার করতে দেবেন না</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">BEC ও জাল নির্দেশ</td><td data-label="কীভাবে ঘটে">কর্মকর্তা সেজে বড় অঙ্কের তহবিল স্থানান্তর</td><td data-label="প্রতিরোধের উপায়">দ্বিতীয় পথে যাচাই (২০১৬-র রিজার্ভ চুরির শিক্ষা)</td></tr>
+            <tr><td data-label="প্রতারণার ধরন">অনুমোদনহীন ঋণ অ্যাপ ও MLM</td><td data-label="কীভাবে ঘটে">কনট্যাক্ট-গ্যালারির অনুমতি নিয়ে ব্ল্যাকমেইল বা পনজি/টাকা দ্বিগুণ ফাঁদ</td><td data-label="প্রতিরোধের উপায়">নির্দেশিকায় MLM নিষিদ্ধ; ১৭ সেপ্টে ২০২৬-এ অবৈধ ঋণ অ্যাপ বন্ধের নির্দেশ</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-security">কোনো ঝুঁকি পাওয়া যায়নি।</div>
+
+        <h3>অনুশীলন ফ্ল্যাশকার্ড</h3>
+        <div class="flashcard-grid">
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ১ · অধ্যায় ৪</span>
+                <span class="flashcard-text">ব্রাউজারে তালা (Padlock) চিহ্ন দেখলে কী নিশ্চিত হওয়া যায় এবং HTTPS কোন পোর্ট ব্যবহার করে?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">তালা চিহ্ন কেবল সংযোগ এনক্রিপ্টেড (SSL/TLS) হওয়ার নিশ্চয়তা দেয়, সাইটটি সৎ কি না তা নয়। HTTPS-এর পোর্ট হলো ৪৪৩।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ২ · অধ্যায় ৪</span>
+                <span class="flashcard-text">২০১৬ সালের বাংলাদেশ ব্যাংকের রিজার্ভ চুরিতে ৮১ মিলিয়ন, ১০১ মিলিয়ন ও ৯৫১ মিলিয়ন ডলারের পার্থক্য কী?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">মোট জাল নির্দেশের চেষ্টা ছিল ৯৫.১ কোটি (৯৫১ মিলিয়ন) ডলার, সফল স্থানান্তর ১০.১ কোটি (১০১ মিলিয়ন) ডলার এবং ফিলিপাইনের RCBC-তে যাওয়া অংশ ৮.১ কোটি (৮১ মিলিয়ন) ডলার।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> HTTPS/TLS সংযোগ নিরাপদ রাখে, কিন্তু প্রতারণা ঠেকাতে OTP-PIN-CVV গোপন রাখা ও যাচাই ছাড়া অগ্রিম না দেওয়াই আসল সুরক্ষা।
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 5: LAW & CONSUMER -->
+    <section id="tab-law" class="tab-panel">
+      <article class="section-card">
+        <div class="section-head">
+          <h2>৫. বাংলাদেশের আইন, নির্দেশিকা ও ভোক্তা সুরক্ষা</h2>
+          <span class="section-num">অধ্যায় ৫</span>
+        </div>
+        <p>
+          নভেম্বর ২০২৬ পর্যন্ত বাংলাদেশে আলাদা 'ডিজিটাল কমার্স আইন' পাস না হলেও জাতীয় ডিজিটাল কমার্স নীতিমালা (২০১৮, সংশোধন ২০২০), ডিজিটাল কমার্স পরিচালনা নির্দেশিকা (৪ জুলাই ২০২১), বাংলাদেশ ব্যাংকের পেমেন্ট নির্দেশনা (৩০ জুন ২০২১) এবং পেমেন্ট, ভোক্তা ও সাইবার আইন মিলে একটি পূর্ণাঙ্গ কাঠামো তৈরি করেছে।
+        </p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <span>পরীক্ষায় আসে: নির্দেশিকা ও ভোক্তা-অধিকার ধারা</span>
+          </div>
+          <ul>
+            <li><strong>বাণিজ্য মন্ত্রণালয় বনাম অন্যান্য:</strong> ২০১৮-এর নীতিমালা ও ২০২১-এর নির্দেশিকা দুটিই <strong>বাণিজ্য মন্ত্রণালয়ের</strong> (ICT বা অর্থ মন্ত্রণালয় নয়)।</li>
+            <li><strong>ভোক্তা-অধিকার সংরক্ষণ আইন, ২০০৯ (DNCRP, হটলাইন ১৬১২১):</strong> ধারা <strong>৪৪</strong> (মিথ্যা বিজ্ঞাপন: ১ বছর কারাদণ্ড / ২ লাখ টাকা), ধারা <strong>৪৫</strong> (প্রতিশ্রুত পণ্য না দেওয়া: ১ বছর / ৫০ হাজার টাকা), ধারা <strong>৬০</strong> (কারণ ঘটার <strong>৩০ দিনের</strong> মধ্যে অভিযোগ), ধারা <strong>৬১</strong> (৯০ দিনের মধ্যে অভিযোগপত্র), ধারা <strong>৭৬</strong> (জরিমানার <strong>২৫%</strong> অভিযোগকারী পাবেন)।</li>
+            <li><strong>পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন, ২০২৪:</strong> ধারা <strong>৪(২)</strong> অনুযায়ী লাইসেন্স ছাড়া পেমেন্ট সেবা নিষিদ্ধ এবং ধারা <strong>৩৭</strong>-এ দণ্ড।</li>
+            <li><strong>১০ এপ্রিল ২০২৬-এর দুটি আইন:</strong> ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ এবং সাইবার সুরক্ষা আইন, ২০২৬ (পূর্বের ২০১৮, ২০২৩ ও ২০২৫-এর আইন-অধ্যাদেশ বদলে)।</li>
+          </ul>
+        </div>
+
+        <!-- Interactive 2021 Guideline Simulator -->
+        <div class="matrix-wrap" id="sec-guideline-rules">
+          <h3>ডিজিটাল কমার্স পরিচালনা নির্দেশিকা ২০২১ (পরিস্থিতি অনুযায়ী নিয়ম)</h3>
+          <p>পণ্য প্রস্তুত অবস্থা, শহর ও পেমেন্টের ধরন নির্বাচন করে সঠিক সময়সীমা ও অগ্রিমের নিয়ম দেখুন:</p>
+          <div class="stepper-btns" role="group" aria-label="নির্দেশিকা পরিস্থিতি">
+            <button type="button" class="step-pill active" onclick="showGuideline('not-ready-other-adv', this)">প্রস্তুত নয় · অন্য শহর · অগ্রিম</button>
+            <button type="button" class="step-pill" onclick="showGuideline('not-ready-same-adv', this)">প্রস্তুত নয় · একই শহর · অগ্রিম</button>
+            <button type="button" class="step-pill" onclick="showGuideline('ready-same-adv', this)">প্রস্তুত · একই শহর · অগ্রিম</button>
+            <button type="button" class="step-pill" onclick="showGuideline('ready-other-adv', this)">প্রস্তুত · অন্য শহর · অগ্রিম</button>
+            <button type="button" class="step-pill" onclick="showGuideline('cod-same', this)">COD · একই শহর</button>
+            <button type="button" class="step-pill" onclick="showGuideline('cod-other', this)">COD · অন্য শহর</button>
+          </div>
+          <div class="step-stage" id="guideline-output">
+            <strong>অগ্রিম সীমা:</strong> পণ্য প্রস্তুত না থাকলে মূল্যের <strong>১০%-এর বেশি অগ্রিম নেওয়া যাবে না</strong> (ব্যতিক্রম: বাংলাদেশ ব্যাংক অনুমোদিত এসক্রো থাকলে ১০০%)।<br>
+            <strong>ডেলিভারি:</strong> পূর্ণ মূল্য পাওয়ার <strong>৪৮ ঘণ্টার</strong> মধ্যে ডেলিভারিম্যানের হাতে হস্তান্তর; অন্য শহরে <strong>১০ দিনের</strong> মধ্যে ডেলিভারি।<br>
+            <strong>ফেরত ও অভিযোগ:</strong> সময়মতো না এলে <strong>১০ দিনের</strong> মধ্যে পুরো টাকা একই মাধ্যমে ফেরত; অভিযোগের সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে জানাতে হবে।
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>নির্দেশিকার আরও নিয়ম, ঠকলে ৫ করণীয় ও অজানা MCQ সমাধানের ৫ ধাপ</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>নিষিদ্ধ ও শর্তসাপেক্ষ পণ্য:</strong> মাদক, বিস্ফোরক, অনলাইন জুয়া ও বাজি এবং <strong>MLM (নেটওয়ার্ক ব্যবসা) নিষিদ্ধ</strong>। ওষুধ বিক্রিতে ঔষধ প্রশাসন অধিদপ্তরের লাইসেন্স এবং লটারিতে সরকারের পূর্বানুমতি লাগে। সাইটে ট্রেড লাইসেন্স, ভ্যাট, TIN বা DBID/UBIN প্রদর্শন বাধ্যতামূলক। বিক্রেতার নিয়ন্ত্রণের বাইরের কারণে অর্ডার বাতিল হলে ৪৮ ঘণ্টার মধ্যে জানিয়ে পরের ৭২ ঘণ্টায় পুরো টাকা ফেরত দিতে হবে।</p>
+              <p><strong>ঠকলে ৫ ধাপ:</strong> (১) অর্ডার নম্বর, রসিদ ও স্ক্রিনশট প্রমাণ রাখা; (২) বিক্রেতাকে লিখিত জানানো (৭২ ঘণ্টায় সমাধান); (৩) টাকা গেলে ব্যাংক/MFS হেল্পলাইনে জানানো; (৪) ৩০ দিনের মধ্যে DNCRP-তে (১৬১২১) লিখিত/অনলাইন অভিযোগ; (৫) সাইবার অপরাধে থানায় জিডি বা জরুরি হলে ৯৯৯।</p>
+              <p><strong>অজানা MCQ সমাধানের ৫ কৌশল:</strong> (১) কে বেচে, কে কেনে; (২) কত বড় ও দ্রুত (বড় হলে RTGS, দলবদ্ধ BEFTN, ছোট NPSB, দোকানে QR); (৩) নিয়ন্ত্রক কে (টাকায় বাংলাদেশ ব্যাংক, ক্রেতা-বিক্রিতে বাণিজ্য মন্ত্রণালয়/DNCRP, নেটওয়ার্কে BTRC); (৪) পূর্ণরূপ ভেঙে পড়া; (৫) 'বর্তমানে' চাইলে ২০২৪–২৬-এর নিয়ম, 'প্রথম' চাইলে ২০১১।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-tools">
+          <label class="search-label" for="search-law">আইন, নীতিমালা ও ধারা খুঁজুন:</label>
+          <div class="search-input-row">
+            <input type="text" id="search-law" class="search-input" placeholder="যেমন: ২০০৯, ধারা ৬০, ২০২৪, DBID, সাইবার..." oninput="filterTable('table-law', this.value, 'count-law', 'empty-law')">
+            <span class="search-count" id="count-law">মোট <span class="num">১০</span>টি দলিল</span>
+          </div>
+        </div>
+        <table class="data-table" id="table-law">
+          <thead>
+            <tr>
+              <th>আইন / নীতিমালা / নির্দেশিকা</th>
+              <th>সাল / তারিখ ও কর্তৃপক্ষ</th>
+              <th>মূল বিধান ও পরীক্ষার তথ্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="দলিল">জাতীয় ডিজিটাল কমার্স নীতিমালা</td><td data-label="তারিখ ও কর্তৃপক্ষ">২০১৮ (সংশোধন ২০২০) · বাণিজ্য মন্ত্রণালয়</td><td data-label="মূল বিধান">নীতি কাঠামো (সরাসরি শাস্তির আইন নয়)</td></tr>
+            <tr><td data-label="দলিল">ই-কমার্স পেমেন্ট নির্দেশনা</td><td data-label="তারিখ ও কর্তৃপক্ষ">৩০ জুন ২০২১ · বাংলাদেশ ব্যাংক</td><td data-label="মূল বিধান">ঝুঁকিপূর্ণ শ্রেণিতে ডেলিভারি নিশ্চিত হলে অর্থ ছাড়</td></tr>
+            <tr><td data-label="দলিল">ডিজিটাল কমার্স পরিচালনা নির্দেশিকা</td><td data-label="তারিখ ও কর্তৃপক্ষ">৪ জুলাই ২০২১ · বাণিজ্য মন্ত্রণালয়</td><td data-label="মূল বিধান">৪৮ ঘণ্টা হস্তান্তর, ৫/১০ দিন ডেলিভারি, ১০% অগ্রিম, ৭২ ঘণ্টায় অভিযোগ সমাধান</td></tr>
+            <tr><td data-label="দলিল">DBID নির্দেশিকা</td><td data-label="তারিখ ও কর্তৃপক্ষ">৬ ফেব্রুয়ারি ২০২২ · বাণিজ্য মন্ত্রণালয় ও RJSC</td><td data-label="মূল বিধান">Digital Business Identification (অনলাইন ব্যবসার পরিচয় নম্বর)</td></tr>
+            <tr><td data-label="দলিল">ভোক্তা-অধিকার সংরক্ষণ আইন</td><td data-label="তারিখ ও কর্তৃপক্ষ">২০০৯ · DNCRP (হটলাইন ১৬১২১)</td><td data-label="মূল বিধান">ধারা ৪৪ (মিথ্যা বিজ্ঞাপন), ৪৫, ৬০ (৩০ দিন), ৬১ (৯০ দিন), ৭৬ (২৫% পুরস্কার)</td></tr>
+            <tr><td data-label="দলিল">পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন</td><td data-label="তারিখ ও কর্তৃপক্ষ">জুলাই ২০২৪ · বাংলাদেশ ব্যাংক</td><td data-label="মূল বিধান">ধারা ৪(২): লাইসেন্স ছাড়া পেমেন্ট নয়; ধারা ৩৭: দণ্ড</td></tr>
+            <tr><td data-label="দলিল">বাংলাদেশ MFS প্রবিধানমালা</td><td data-label="তারিখ ও কর্তৃপক্ষ">২০২২ · পেমেন্ট সিস্টেমস বিভাগ</td><td data-label="মূল বিধান">MFS লাইসেন্স ও তদারকি (BFIU, BTRC, RJSC সংশ্লিষ্ট)</td></tr>
+            <tr><td data-label="দলিল">তথ্য ও যোগাযোগ প্রযুক্তি আইন</td><td data-label="তারিখ ও কর্তৃপক্ষ">২০০৬ · ICT বিভাগ</td><td data-label="মূল বিধান">ইলেকট্রনিক রেকর্ড ও ডিজিটাল স্বাক্ষরের আইনি স্বীকৃতি</td></tr>
+            <tr><td data-label="দলিল">ব্যক্তিগত উপাত্ত ও সাইবার সুরক্ষা আইন</td><td data-label="তারিখ ও কর্তৃপক্ষ">১০ এপ্রিল ২০২৬</td><td data-label="মূল বিধান">ক্রেতার তথ্য সুরক্ষা ও অনলাইন প্রতারণা রোধ (২০১৮/২৩/২৫ আইন বদলে)</td></tr>
+            <tr><td data-label="দলিল">মানি লন্ডারিং প্রতিরোধ আইন</td><td data-label="তারিখ ও কর্তৃপক্ষ">২০১২ · BFIU</td><td data-label="মূল বিধান">সন্দেহজনক লেনদেন ও অপরাধলব্ধ অর্থ তদারকি</td></tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-law">কোনো আইন বা নীতিমালা পাওয়া যায়নি।</div>
+
+        <h3>অনুশীলন ফ্ল্যাশকার্ড</h3>
+        <div class="flashcard-grid">
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ১ · অধ্যায় ৫</span>
+                <span class="flashcard-text">ভোক্তা-অধিকার সংরক্ষণ আইন ২০০৯-এর কোন ধারায় ৩০ দিনের অভিযোগের সময়সীমা এবং কোন ধারায় ২৫% প্রাপ্তির কথা বলা আছে?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">ধারা ৬০ অনুযায়ী ৩০ দিনের মধ্যে অভিযোগ করতে হয় এবং ধারা ৭৬ অনুযায়ী প্রমাণিত হলে আদায়কৃত জরিমানার ২৫% অভিযোগকারী পান।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">ফ্ল্যাশকার্ড ২ · অধ্যায় ৫</span>
+                <span class="flashcard-text">পণ্য স্টকে নেই—তবু এসক্রো ছাড়া একজন ই-কমার্স বিক্রেতা সর্বোচ্চ কত শতাংশ অগ্রিম নিতে পারেন এবং কত দিনে টাকা ফেরত দিতে হয়?</span>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <span class="flashcard-text">মূল্যের সর্বোচ্চ ১০% অগ্রিম নিতে পারেন এবং ডেলিভারি ব্যর্থ হলে ১০ দিনের মধ্যে পুরো টাকা একই মাধ্যমে ফেরত দিতে হয়।</span>
+                <span class="flashcard-hint">আবার ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা:</span> বাণিজ্য মন্ত্রণালয়ের ২০২১ নির্দেশিকার '৪৮ ঘণ্টা, ৫ দিন, ১০ দিন, ১০%' এবং ভোক্তা আইনের '৩০ দিন ও ২৫%' পরীক্ষার জন্য মুখস্থ রাখুন।
+        </div>
+      </article>
+    </section>
+
+    <!-- TAB 6: 20-QUESTION MCQ QUIZ -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div>
+            <h2>২০ প্রশ্নের চূড়ান্ত অনুশীলন পরীক্ষা</h2>
+            <span class="dossier-meta">৫টি অধ্যায় থেকে সমান ৪টি করে মোট <span class="num">২০</span>টি প্রশ্ন</span>
+          </div>
+          <div class="stat-tile" style="margin:0;">
+            <span class="stat-label">বর্তমান স্কোর</span>
+            <span class="stat-value num" id="quiz-live-score">০ / ২০</span>
+          </div>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div id="quiz-active-view">
+          <span class="quiz-q-meta" id="quiz-q-meta">প্রশ্ন ১ / ২০ · অধ্যায় ১</span>
+          <div class="quiz-q-text" id="quiz-q-text"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <div style="display:flex; justify-content:space-between; gap:var(--space-sm); flex-wrap:wrap;">
+            <button type="button" class="secondary-btn" onclick="restartQuiz()">নতুন করে শুরু করি</button>
+            <button type="button" class="primary-btn" id="quiz-prev-btn" onclick="prevQuestion()">পূর্ববর্তী প্রশ্ন</button>
+<button type="button" class="primary-btn" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+
+        <div id="quiz-result-view" style="display:none;">
+          <h3>পরীক্ষার চূড়ান্ত ফলাফল</h3>
+          <p id="quiz-summary-text"></p>
+          <div class="breakdown-grid" id="quiz-breakdown"></div>
+          <button type="button" class="primary-btn" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      তথ্যসূত্র: নোটবুকের অন্তর্ভুক্ত আইসিটি ক্লাস-১৮ সারাংশ-শিট, ই-কমার্স ও ডিজিটাল আর্থিক সেবা (পূর্ণ পাঠ ও কুইক রিভিশন সামারি) এবং ই-কমার্স ও ডিজিটাল ব্যবসা নোট ও সারাংশ-শিট। সকল তারিখ, আইন ও পরিসংখ্যান ৪ নভেম্বর ২০২৬ পর্যন্ত উৎস অনুযায়ী সংকলিত।
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Bengali numeral converter
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    function toBn(num) {
+      return String(num).replace(/\d/g, function(d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    // State persisted via notebookAppApi
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: [], // array of { idx, selected, correct, section }
+      flippedCards: []
+    };
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    // Theme Toggle
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const lbl = document.getElementById(`theme-label`);
+      if (theme === `dark`) {
+        root.setAttribute(`data-theme`, `dark`);
+        if (lbl) lbl.textContent = `লাইট মোড`;
+      } else {
+        root.removeAttribute(`data-theme`);
+        if (lbl) lbl.textContent = `ডার্ক মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    // Tab Navigation
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const panels = document.querySelectorAll(`.tab-panel`);
+      panels.forEach(function(p) {
+        p.classList.toggle(`active`, p.id === `tab-` + tabId);
+      });
+      const btns = document.querySelectorAll(`.tab-btn`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-tab`) === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: `smooth` });
+      saveState();
+    }
+
+    function jumpTo(tabId, elemId) {
+      switchTab(tabId);
+      setTimeout(function() {
+        const el = document.getElementById(elemId);
+        if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }, 60);
+    }
+
+    // Scroll Progress Bar
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress`);
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct + `%`;
+    }
+    window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+    // Accordions
+    function toggleAccordion(btn) {
+      if (!btn || !btn.parentElement) return;
+      btn.parentElement.classList.toggle(`open`);
+    }
+
+    // Flashcards
+    function flipCard(cardBtn) {
+      if (!cardBtn) return;
+      cardBtn.classList.toggle(`flipped`);
+    }
+
+    // Live Table Filter
+    function filterTable(tableId, query, countId, emptyId) {
+      const table = document.getElementById(tableId);
+      const countEl = document.getElementById(countId);
+      const emptyEl = document.getElementById(emptyId);
+      if (!table) return;
+      const q = (query || ``).trim().toLowerCase();
+      const rows = table.querySelectorAll(`tbody tr`);
+      let visible = 0;
+      rows.forEach(function(row) {
+        const txt = row.textContent.toLowerCase();
+        const match = !q || txt.indexOf(q) !== -1;
+        row.classList.toggle(`hidden-row`, !match);
+        if (match) visible += 1;
+      });
+      if (countEl) countEl.innerHTML = `পাওয়া গেছে <span class="num">` + toBn(visible) + `</span>টি`;
+      if (emptyEl) emptyEl.style.display = visible === 0 ? `block` : `none`;
+    }
+
+    // Timeline Data & Filtering
+    const TIMELINE_DATA = [
+      { date: `১৯৭৯`, cat: `global`, title: `অনলাইন শপিংয়ের উদ্ভাবন`, desc: `ব্রিটিশ উদ্ভাবক মাইকেল অলড্রিচ টেলিভিশন ও ফোনলাইন জুড়ে প্রথম অনলাইন কেনাকাটার ব্যবস্থা দেখান।` },
+      { date: `১৯৯৪ (৫ জুলাই)`, cat: `global`, title: `Amazon ও প্রথম নিরাপদ অনলাইন বিক্রি`, desc: `জেফ বেজোস Amazon (পূর্বনাম Cadabra) প্রতিষ্ঠা করেন; সাইট খোলে ১৯৯৫-এ। একই বছর NetMarket-এ এনক্রিপ্ট লেনদেনে প্রথম বিক্রি হয়।` },
+      { date: `১৯৯৫`, cat: `global`, title: `eBay-এর সূচনা`, desc: `পিয়েরে ওমিদিয়ার AuctionWeb নামে C2C অনলাইন নিলাম প্ল্যাটফর্ম চালু করেন।` },
+      { date: `ডিসেম্বর ১৯৯৮`, cat: `global`, title: `PayPal-এর পূর্বসূরি Fieldlink/Confinity`, desc: `২০০০-এ X.com-এর সাথে একীভূত হয়ে ২০০১-এ PayPal নাম পায়।` },
+      { date: `২৮ জুন ১৯৯৯`, cat: `global`, title: `Alibaba ও প্রথম মোবাইল কমার্স`, desc: `জ্যাক মা চীনের হাংঝৌতে Alibaba শুরু করেন; একই বছর ফিনল্যান্ডে (Merita Bank) প্রথম মোবাইল কমার্স চালু হয়।` },
+      { date: `১৯৯৯ / ২০০০`, cat: `bd-pay`, title: `মুন্সিজি ডট কম (Munshiji.com)`, desc: `বাংলাদেশের প্রথম অনলাইনভিত্তিক ব্যবসায়িক প্রতিষ্ঠান যাত্রা শুরু করে।` },
+      { date: `২০০৪`, cat: `bd-pay`, title: `ইন্টারনেট ব্যাংকিং ও PCI DSS ১.০`, desc: `বাংলাদেশে ডাচ-বাংলা, এবি ও ঢাকা ব্যাংক ইন্টারনেট ব্যাংকিং শুরু করে; ডিসেম্বরে কার্ড নিরাপত্তা মান PCI DSS ১.০ আসে।` },
+      { date: `মার্চ ২০০৭`, cat: `global`, title: `M-Pesa (কেনিয়া)`, desc: `Safaricom ও Vodafone-এর অপারেটরচালিত মোবাইল মানি সেবা চালু হয়।` },
+      { date: `অক্টোবর ২০১০`, cat: `bd-pay`, title: `BACH: BACPS`, desc: `বাংলাদেশ অটোমেটেড ক্লিয়ারিং হাউসের অধীনে চেকের ছবিভিত্তিক নিষ্পত্তি চালু (বিকল্প নোট: ২০০৪)।` },
+      { date: `ফেব্রুয়ারি ২০১১`, cat: `bd-pay`, title: `BEFTN চালু`, desc: `দেশের প্রথম কাগজবিহীন আন্তঃব্যাংক ফান্ড ট্রান্সফার ব্যবস্থা (বিকল্প নোট: ২০১০)।` },
+      { date: `৩১ মার্চ ২০১১`, cat: `bd-pay`, title: `দেশের প্রথম মোবাইল ব্যাংকিং`, desc: `ডাচ-বাংলা ব্যাংক দেশে প্রথম MFS সেবা চালু করে (বর্তমান নাম রকেট)।` },
+      { date: `২১ জুলাই ২০১১`, cat: `bd-pay`, title: `বিকাশের (bKash) যাত্রা`, desc: `ব্র্যাক ব্যাংক (৫১%) ও Money in Motion-এর যৌথ উদ্যোগে বিকাশ চালু হয়।` },
+      { date: `২০১২`, cat: `bd-pay`, title: `NPSB ও দেশীয় ই-কমার্সের উত্থান`, desc: `ন্যাশনাল পেমেন্ট সুইচ বাংলাদেশ চালু হয়; একই বছর Daraz (পাকিস্তানে), Bikroy ও Rokomari প্রতিষ্ঠিত হয়।` },
+      { date: `২৯ অক্টোবর ২০১৫`, cat: `bd-pay`, title: `RTGS চালু`, desc: `বড় অঙ্কের তাৎক্ষণিক আন্তঃব্যাংক লেনদেন ব্যবস্থা শুরু (বৈদেশিক মুদ্রায় ২০২২)।` },
+      { date: `ফেব্রুয়ারি ২০১৬`, cat: `bd-pay`, title: `বাংলাদেশ ব্যাংকের রিজার্ভ চুরি ও UPI`, desc: `৪ ফেব্রুয়ারি SWIFT ব্যবহার করে রিজার্ভ থেকে ১০.১ কোটি ডলার স্থানান্তর (ফিলিপাইনে ৮.১ কোটি); এপ্রিলে ভারতে UPI।` },
+      { date: `২০১৮`, cat: `bd-law`, title: `জাতীয় ডিজিটাল কমার্স নীতিমালা`, desc: `দেশে প্রথম ডিজিটাল কমার্স নীতিমালা প্রণীত হয় (২০২০-এ সংশোধন)।` },
+      { date: `২৬ মার্চ ২০১৯`, cat: `bd-pay`, title: `নগদের আনুষ্ঠানিক যাত্রা`, desc: `বাংলাদেশ ডাক বিভাগের সেবা হিসেবে নগদ কার্যক্রম শুরু করে।` },
+      { date: `৩০ জুন ও ৪ জুলাই ২০২১`, cat: `bd-law`, title: `ই-কমার্স নির্দেশনা ও পরিচালনা নির্দেশিকা`, desc: `বাংলাদেশ ব্যাংক পেমেন্ট নিষ্পত্তির নির্দেশনা এবং বাণিজ্য মন্ত্রণালয় পরিচালনা নির্দেশিকা জারি করে; সেপ্টেম্বরে ইভ্যালি সংকট।` },
+      { date: `২০২২`, cat: `bd-law`, title: `DBID, MFS বিধিমালা ও বিনিময়`, desc: `৬ ফেব্রুয়ারি DBID ও নভেম্বরে বিনিময় চালু (আগস্ট ২০২৫-এ অনিয়মে বিনিময় স্থগিত)।` },
+      { date: `২০২৩`, cat: `bd-pay`, title: `বাংলা কিউআর ও টাকা পে`, desc: `১ নভেম্বর দেশীয় ডেবিট কার্ড 'টাকা পে' ও আন্তঃপরিচালনযোগ্য বাংলা কিউআর চালু।` },
+      { date: `জুলাই ২০২৪`, cat: `bd-law`, title: `পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন`, desc: `সংসদে পাস; লাইসেন্সহীন পেমেন্ট সেবা অপরাধ হিসেবে চিহ্নিত (ধারা ৪(২), ৩৭)।` },
+      { date: `১ নভেম্বর ২০২৫`, cat: `bd-pay`, title: `NPSB দিয়ে MFS আন্তঃলেনদেন`, desc: `বিকাশ, নগদ, রকেট ও ব্যাংকের মধ্যে সরাসরি টাকা পাঠানোর নিয়ম কার্যকর।` },
+      { date: `১০ এপ্রিল ২০২৬`, cat: `bd-law`, title: `উপাত্ত সুরক্ষা ও সাইবার সুরক্ষা আইন`, desc: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন ও সাইবার সুরক্ষা আইন, ২০২৬ জারি।` },
+      { date: `১ জুলাই ও ২৪ সেপ্টেম্বর ২০২৬`, cat: `bd-law`, title: `বাংলা কিউআর বাধ্যতামূলক ও ৫ ডিজিটাল ব্যাংক`, desc: `১ জুলাই সব মার্চেন্টে বাংলা কিউআর বাধ্যতামূলক; ২৪ সেপ্টেম্বর ৫ ডিজিটাল ব্যাংকের প্রাথমিক অনুমোদন (LoI)।` },
+      { date: `১ নভেম্বর ২০২৬`, cat: `bd-pay`, title: `P2P বাংলা কিউআর চালু`, desc: `QR কোড স্ক্যান করে ব্যক্তি থেকে ব্যক্তিতে সরাসরি টাকা পাঠানো শুরু।` }
+    ];
+
+    function renderTimeline(filterCat) {
+      const container = document.getElementById(`timeline-container`);
+      if (!container) return;
+      const list = filterCat === `all`
+        ? TIMELINE_DATA
+        : TIMELINE_DATA.filter(function(item) { return item.cat === filterCat; });
+      container.innerHTML = list.map(function(item) {
+        return `<div class="timeline-item">
+          <div class="timeline-date">${item.date}</div>
+          <strong>${item.title}</strong>
+          <p style="margin:4px 0 0 0;">${item.desc}</p>
+        </div>`;
+      }).join(``);
+    }
+
+    function filterTimeline(cat, btn) {
+      const btns = document.querySelectorAll(`.timeline-filter-btn`);
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderTimeline(cat);
+    }
+
+    // 3x3 Matrix Explorer
+    const MATRIX_DETAILS = {
+      B2B: `<strong>B2B (Business to Business — ব্যবসা থেকে ব্যবসা):</strong> একটি ব্যবসা প্রতিষ্ঠান আরেক ব্যবসা প্রতিষ্ঠানের কাছে পাইকারি পণ্য, কাঁচামাল, সফটওয়্যার বা কর্পোরেট সেবা বিক্রি করে। মোট ই-কমার্সের সবচেয়ে বড় অংশ এটি।<br><strong>উদাহরণ:</strong> Alibaba.com, Amazon Business, Microsoft Azure, Google Cloud, IndiaMART, Salesforce, Cisco, ShopUp, bizbangladesh.com, bgmea.com.bd, BDTDC।`,
+      B2C: `<strong>B2C (Business to Consumer — ব্যবসা থেকে গ্রাহক):</strong> ব্যবসা প্রতিষ্ঠান সরাসরি সাধারণ ক্রেতার কাছে পণ্য বা ডিজিটাল সাবস্ক্রিপশন বিক্রি করে। এটি সবচেয়ে প্রচলিত ধরন।<br><strong>উদাহরণ:</strong> Amazon, Walmart, Daraz, Chaldal, Rokomari, Netflix, Spotify, YouTube Premium, Uber।`,
+      B2G: `<strong>B2G (Business to Government — ব্যবসা থেকে সরকার):</strong> ব্যবসা প্রতিষ্ঠান বা ঠিকাদার সরকারকে অনলাইন দরপত্রে পণ্য বা সেবা সরবরাহ করে।<br><strong>উদাহরণ:</strong> e-GP (Electronic Government Procurement)-তে সরকারি দরপত্র দাখিল।`,
+      C2B: `<strong>C2B (Consumer to Business — গ্রাহক থেকে ব্যবসা):</strong> সাধারণ ব্যক্তি নিজের দক্ষতা, সেবা বা কনটেন্ট কোনো ব্যবসা প্রতিষ্ঠানের কাছে বিক্রি করেন। এটি B2C-এর বিপরীতধর্মী মডেল।<br><strong>উদাহরণ:</strong> Upwork, Fiverr, Freelancer.com, Google AdSense, Shutterstock ও Adobe Stock-এ ফটোগ্রাফারদের ছবি বিক্রি, ব্লগারের প্রচার।`,
+      C2C: `<strong>C2C (Consumer to Consumer — গ্রাহক থেকে গ্রাহক):</strong> একজন সাধারণ গ্রাহক অনলাইন মার্কেটপ্লেসের মাধ্যমে নিজের নতুন বা পুরাতন পণ্য অন্য গ্রাহকের কাছে বিক্রি করেন; সরাসরি দরদামের সুযোগ থাকে।<br><strong>উদাহরণ:</strong> Bikroy.com, eBay, OLX, Facebook Marketplace, Ekhanei.com।`,
+      C2G: `<strong>C2G (Consumer to Government — নাগরিক থেকে সরকার):</strong> নাগরিক সরকারকে অনলাইনে কর, ফি বা বিল পরিশোধ করেন।<br><strong>উদাহরণ:</strong> ই-রিটার্নে আয়কর প্রদান, ই-চালান।`,
+      G2B: `<strong>G2B (Government to Business — সরকার থেকে ব্যবসা):</strong> সরকার ব্যবসা প্রতিষ্ঠানগুলোর জন্য ডিজিটাল সেবা প্রদান করে।<br><strong>উদাহরণ:</strong> কর্পোরেট ট্যাক্স প্রদান, অনলাইন লাইসেন্স নবায়ন, ই-নিবন্ধন, e-GP ও NBR eTax।`,
+      G2C: `<strong>G2C (Government to Citizen — সরকার থেকে নাগরিক):</strong> সরকার নাগরিকদের অনলাইন সেবা বা ভাতা (G2P) প্রদান করে।<br><strong>উদাহরণ:</strong> জাতীয় পরিচয়পত্র সংশোধন, পাসপোর্ট আবেদন (passport.gov.bd), ভূমি সেবা (land.gov.bd), বিদ্যুৎ বিল, ট্রাফিক ফাইন, MFS-এ উপবৃত্তি ও সামাজিক ভাতা।`,
+      G2G: `<strong>G2G (Government to Government — সরকার থেকে সরকার):</strong> সরকারি বিভিন্ন দপ্তরের মধ্যে আন্তঃদপ্তর ডিজিটাল লেনদেন ও তথ্য বিনিময় (পরীক্ষায় কম আসে)।`
+    };
+
+    function selectMatrix(code, btn) {
+      const btns = document.querySelectorAll(`.matrix-btn`);
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      const out = document.getElementById(`matrix-output`);
+      if (out && MATRIX_DETAILS[code]) out.innerHTML = MATRIX_DETAILS[code];
+    }
+
+    // Card Payment 6-Step Explorer
+    const PAY_STEPS = {
+      1: {
+        actors: [`buyer`, `merchant`],
+        text: `<strong>ধাপ ১ (অনুমোদন শুরু):</strong> ক্রেতা মার্চেন্টের ওয়েবসাইটে কার্ডের তথ্য দেন। সাইট HTTPS প্রোটোকলে চলায় তথ্য TLS দিয়ে এনক্রিপ্ট হয়ে নিরাপদে যায়।`
+      },
+      2: {
+        actors: [`merchant`, `gateway`, `acquirer`],
+        text: `<strong>ধাপ ২ (গেটওয়ে ও অ্যাকোয়ারার):</strong> পেমেন্ট গেটওয়ে তথ্যটি নিরাপদে মার্চেন্টের ব্যাংক অর্থাৎ অ্যাকোয়ারারের (Acquirer) কাছে পৌঁছে দেয়।`
+      },
+      3: {
+        actors: [`acquirer`, `network`, `issuer`],
+        text: `<strong>ধাপ ৩ (কার্ড নেটওয়ার্ক):</strong> Visa, Mastercard বা দেশের ভেতরে NPSB অনুরোধটি ক্রেতার কার্ড দেওয়া ব্যাংক অর্থাৎ ইস্যুয়ারের (Issuer) কাছে নিয়ে যায়।`
+      },
+      4: {
+        actors: [`buyer`, `issuer`],
+        text: `<strong>ধাপ ৪ (যাচাই ও 3-D Secure):</strong> ইস্যুয়ার ব্যাংক ব্যালান্স, লেনদেনের সীমা ও প্রতারণার সংকেত যাচাই করে। 3-D Secure-এ ক্রেতার ফোনে OTP আসে।`
+      },
+      5: {
+        actors: [`merchant`, `gateway`, `acquirer`, `network`, `issuer`],
+        text: `<strong>ধাপ ৫ (তাৎক্ষণিক উত্তর):</strong> সেকেন্ডের মধ্যে 'হ্যাঁ' বা 'না' উত্তর একই পথে মার্চেন্টের কাছে ফেরে। এই ধাপ পর্যন্ত এখনো আসল টাকা নড়েনি।`
+      },
+      6: {
+        actors: [`merchant`, `gateway`, `acquirer`, `network`, `issuer`],
+        text: `<strong>ধাপ ৬ (ক্লিয়ারিং ও সেটেলমেন্ট):</strong> দিনশেষে হিসাব মিলিয়ে ইস্যুয়ার থেকে অ্যাকোয়ারারের কাছে টাকা যায় এবং MDR ফি কেটে মার্চেন্ট তাঁর প্রাপ্য টাকা পান।`
+      }
+    };
+
+    function setPayStep(step, btn) {
+      const pills = document.querySelectorAll(`#sec-card-flow .step-pill`);
+      pills.forEach(function(p) { p.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      const data = PAY_STEPS[step];
+      if (!data) return;
+      const nodes = document.querySelectorAll(`#pay-actors .actor-node`);
+      nodes.forEach(function(n) {
+        const actor = n.getAttribute(`data-actor`);
+        n.classList.toggle(`active-node`, data.actors.indexOf(actor) !== -1);
+      });
+      const desc = document.getElementById(`pay-step-desc`);
+      if (desc) desc.innerHTML = data.text;
+    }
+
+    // Fraud Checker
+    const FRAUD_CASES = {
+      1: {
+        msg: `“ভাই, ভুলে আপনার নম্বরে একটা কোড চলে গেছে। কোডটা একটু বলবেন?”`,
+        verdict: `<strong>রায়: প্রতারণা (সামাজিক প্রকৌশল / ভিশিং)</strong> — কোডটি আপনার হিসাবের OTP বা পিন রিসেটের কোড। কোনো ব্যাংক বা MFS কর্মী এটি চান না।`,
+        safe: false
+      },
+      2: {
+        msg: `ফেসবুক পেজ: “৭০% ছাড়! স্টক শেষ হওয়ার আগে পুরো টাকা এই ব্যক্তিগত নম্বরে পাঠান।”`,
+        verdict: `<strong>রায়: ঝুঁকিপূর্ণ অগ্রিম প্রতারণা</strong> — ব্যক্তিগত নম্বর, অস্বাভাবিক ছাড় ও তাড়া—তিনটিই প্রতারণার সংকেত। ক্যাশ অন ডেলিভারি চান এবং ট্রেড লাইসেন্স দেখুন।`,
+        safe: false
+      },
+      3: {
+        msg: `SMS: “আপনার বিকাশ হিসাব বন্ধ হয়ে যাবে। এখনই ভুয়া লিংকে লগইন করে তথ্য আপডেট করুন।”`,
+        verdict: `<strong>রায়: প্রতারণা (ফিশিং)</strong> — হুমকি, তাড়া ও ভুয়া ডোমেইন দেখলে বুঝবেন ফিশিং। অফিসিয়াল অ্যাপ নিজে খুলে দেখুন; লিংকে পিন দেবেন না।`,
+        safe: false
+      },
+      4: {
+        msg: `অ্যাপ বিজ্ঞাপন: “৫ মিনিটে ঋণ! শুধু আপনার কনট্যাক্ট ও গ্যালারির অনুমতি দিন।”`,
+        verdict: `<strong>রায়: অবৈধ ও অনুমোদনহীন ঋণ অ্যাপ</strong> — বাংলাদেশ ব্যাংকের অনুমোদন ছাড়া এমন ঋণ অবৈধ; সেপ্টেম্বর ২০২৬-এ এদের পেমেন্ট সেবা বন্ধের নির্দেশ দেওয়া হয়েছে।`,
+        safe: false
+      },
+      5: {
+        msg: `গ্রুপ পোস্ট: “৯০ দিনে টাকা দ্বিগুণ! নতুন সদস্য আনলে আরও কমিশন পাবেন।”`,
+        verdict: `<strong>রায়: প্রতারণা (পনজি / MLM)</strong> — নতুন সদস্যের টাকায় পুরোনোদের লাভ দেওয়া হয়। ডিজিটাল কমার্স নির্দেশিকায় ডিজিটাল মাধ্যমে MLM সম্পূর্ণ নিষিদ্ধ।`,
+        safe: false
+      },
+      6: {
+        msg: `অ্যাপ অর্ডার: “বিক্রেতার ট্রেড লাইসেন্স ও পরিচয় আছে, ক্যাশ অন ডেলিভারি (COD), ট্র্যাকিং নম্বর ও ফেরতের নিয়ম লেখা।”`,
+        verdict: `<strong>রায়: স্বাভাবিক ও নিরাপদ লক্ষণ</strong> — তবু ডেলিভারিম্যানের সামনে প্যাকেট খুলে দেখা ভালো এবং অভিযোগের প্রয়োজনে রসিদ ৩০ দিন সংরক্ষণ করুন।`,
+        safe: true
+      }
+    };
+
+    function showFraudMsg(id, btn) {
+      const pills = document.querySelectorAll(`#sec-fraud-checker .step-pill`);
+      pills.forEach(function(p) { p.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      const c = FRAUD_CASES[id];
+      if (!c) return;
+      const msgEl = document.getElementById(`fraud-msg-text`);
+      const boxEl = document.getElementById(`fraud-verdict-box`);
+      if (msgEl) msgEl.textContent = c.msg;
+      if (boxEl) {
+        boxEl.innerHTML = c.verdict;
+        boxEl.classList.toggle(`safe-verdict`, c.safe);
+      }
+    }
+
+    // 2021 Guideline Simulator
+    const GUIDELINE_CASES = {
+      'not-ready-other-adv': `<strong>অগ্রিম সীমা:</strong> পণ্য প্রস্তুত না থাকলে মূল্যের <strong>১০%-এর বেশি অগ্রিম নেওয়া যাবে না</strong> (ব্যতিক্রম: বাংলাদেশ ব্যাংক অনুমোদিত এসক্রো থাকলে ১০০%)।<br><strong>ডেলিভারি:</strong> পূর্ণ মূল্য পাওয়ার <strong>৪৮ ঘণ্টার</strong> মধ্যে ডেলিভারিম্যানের হাতে হস্তান্তর; অন্য শহরে <strong>১০ দিনের</strong> মধ্যে ডেলিভারি।<br><strong>ফেরত ও অভিযোগ:</strong> সময়মতো না এলে <strong>১০ দিনের</strong> মধ্যে পুরো টাকা একই মাধ্যমে ফেরত; অভিযোগের সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে জানাতে হবে।`,
+      'not-ready-same-adv': `<strong>অগ্রিম সীমা:</strong> পণ্য প্রস্তুত না থাকলে মূল্যের <strong>১০%-এর বেশি অগ্রিম নয়</strong> (এসক্রো ছাড়া)।<br><strong>ডেলিভারি:</strong> পূর্ণ মূল্য পাওয়ার <strong>৪৮ ঘণ্টার</strong> মধ্যে ডেলিভারিম্যানের হাতে হস্তান্তর এবং একই শহরে <strong>৫ দিনের</strong> মধ্যে ডেলিভারি।<br><strong>ফেরত ও অভিযোগ:</strong> না পেলে <strong>১০ দিনের</strong> মধ্যে ফেরত; অভিযোগ সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে।`,
+      'ready-same-adv': `<strong>অগ্রিম সীমা:</strong> পণ্য প্রস্তুত (ready to ship) হলে <strong>১০০% অগ্রিম</strong> নেওয়া যায়।<br><strong>ডেলিভারি:</strong> পূর্ণ মূল্য পাওয়ার <strong>৪৮ ঘণ্টার</strong> মধ্যে ডেলিভারিম্যানের হাতে হস্তান্তর এবং একই শহরে <strong>৫ দিনের</strong> মধ্যে ডেলিভারি।<br><strong>ফেরত ও অভিযোগ:</strong> ব্যর্থ হলে <strong>১০ দিনের</strong> মধ্যে ফেরত; অভিযোগ সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে।`,
+      'ready-other-adv': `<strong>অগ্রিম সীমা:</strong> পণ্য প্রস্তুত (ready to ship) হলে <strong>১০০% অগ্রিম</strong> নেওয়া যায়।<br><strong>ডেলিভারি:</strong> পূর্ণ মূল্য পাওয়ার <strong>৪৮ ঘণ্টার</strong> মধ্যে ডেলিভারিম্যানের হাতে হস্তান্তর এবং অন্য শহরে <strong>১০ দিনের</strong> মধ্যে ডেলিভারি।<br><strong>ফেরত ও অভিযোগ:</strong> ব্যর্থ হলে <strong>১০ দিনের</strong> মধ্যে ফেরত; অভিযোগ সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে।`,
+      'cod-same': `<strong>অগ্রিম সীমা:</strong> ক্যাশ অন ডেলিভারিতে অগ্রিমের নিয়ম প্রযোজ্য নয়; ক্রেতা হাতে পেয়ে মূল্য পরিশোধ করবেন।<br><strong>ডেলিভারি:</strong> একই শহর বা গ্রামে <strong>৫ দিনের</strong> মধ্যে ডেলিভারি।<br><strong>অভিযোগ:</strong> সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে জানাতে হবে।`,
+      'cod-other': `<strong>অগ্রিম সীমা:</strong> ক্যাশ অন ডেলিভারিতে অগ্রিমের নিয়ম প্রযোজ্য নয়; ক্রেতা হাতে পেয়ে মূল্য পরিশোধ করবেন।<br><strong>ডেলিভারি:</strong> ভিন্ন শহর বা গ্রামে <strong>১০ দিনের</strong> মধ্যে ডেলিভারি।<br><strong>অভিযোগ:</strong> সমাধান <strong>৭২ ঘণ্টার</strong> মধ্যে জানাতে হবে।`
+    };
+
+    function showGuideline(key, btn) {
+      const pills = document.querySelectorAll(`#sec-guideline-rules .step-pill`);
+      pills.forEach(function(p) { p.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      const out = document.getElementById(`guideline-output`);
+      if (out && GUIDELINE_CASES[key]) out.innerHTML = GUIDELINE_CASES[key];
+    }
+
+    // 20 MCQ Questions (4 per core section, evenly distributed)
+    const QUIZ_QUESTIONS = [
+      // Section 1: Models (4)
+      {
+        sec: `১. ধারণা ও মডেল`,
+        q: `১৯৭৯ সালে ইংল্যান্ডে টেলিভিশন ও ফোনলাইনের মাধ্যমে অনলাইন শপিংয়ের পদ্ধতি প্রথম কে আবিষ্কার করেন?`,
+        opts: [`জেফ বেজোস`, `মাইকেল অলড্রিচ`, `পিয়েরে ওমিদিয়ার`, `জ্যাক মা`],
+        ans: 1,
+        exp: `১৯৭৯ সালে ব্রিটিশ উদ্ভাবক মাইকেল অলড্রিচ প্রথম অনলাইন শপিং পদ্ধতি আবিষ্কার করেন। জেফ বেজোস ১৯৯৪-এ Amazon এবং পিয়েরে ওমিদিয়ার ১৯৯৫-এ eBay শুরু করেন।`
+      },
+      {
+        sec: `১. ধারণা ও মডেল`,
+        q: `Bikroy.com-এ এক ব্যক্তি নিজের পুরোনো ফোন আরেকজনের কাছে বিক্রি করলেন এবং ঠিকাদার e-GP-তে সরকারকে সেবা দিলেন—মডেল দুটি যথাক্রমে কী?`,
+        opts: [`B2C ও G2B`, `C2C ও B2G`, `C2B ও G2C`, `B2B ও B2G`],
+        ans: 1,
+        exp: `ব্যক্তি থেকে ব্যক্তি হলো C2C (Bikroy, eBay) এবং ব্যবসা/ঠিকাদার সরকারকে অনলাইন দরপত্রে সেবা দিলে তা B2G।`
+      },
+      {
+        sec: `১. ধারণা ও মডেল`,
+        q: `বাংলাদেশের প্রথম অনলাইনভিত্তিক ব্যবসায়িক প্রতিষ্ঠান কোনটি এবং মোট ই-কমার্সের বড় অংশ কোন মডেলে পরিচালিত হয়?`,
+        opts: [`Daraz ও B2C`, `Munshiji.com ও B2B`, `Rokomari ও C2C`, `Chaldal ও C2B`],
+        ans: 1,
+        exp: `বাংলাদেশের প্রথম অনলাইনভিত্তিক ব্যবসায়িক প্রতিষ্ঠান মুন্সিজি ডট কম (১৯৯৯/২০০০) এবং মোট ই-কমার্সের বৃহত্তম অংশ B2B (Business to Business)।`
+      },
+      {
+        sec: `১. ধারণা ও মডেল`,
+        q: `Amazon, Walmart-এর মূল প্রতিষ্ঠান এবং Alibaba.com-এর প্রতিষ্ঠার সঠিক সাল যথাক্রমে কোনটি?`,
+        opts: [`১৯৯৪, ১৯৬২ ও ১৯৯৯`, `১৯৯৫, ২০০৭ ও ১৯৯৯`, `১৯৯৪, ২০০৭ ও ১৯৯৮`, `১৯৯৯, ১৯৬২ ও ১৯৯৫`],
+        ans: 0,
+        exp: `Amazon ১৯৯৪ সালে, Walmart-এর মূল প্রতিষ্ঠান ১৯৬২ সালে (অনলাইন ২০০০-এ, ২০০৭ সালে Site to Store) এবং Alibaba ১৯৯৯ সালে প্রতিষ্ঠিত হয়।`
+      },
+      // Section 2: Payments (4)
+      {
+        sec: `২. পেমেন্ট অবকাঠামো`,
+        q: `একটি ব্যবসা প্রতিষ্ঠান একসঙ্গে ৫০০ কর্মীর বেতন পাঠাবে এবং আরেকটি প্রতিষ্ঠান আজই ১০ কোটি টাকা জরুরি স্থানান্তর করবে—উপযোগী ব্যবস্থা দুটি কী?`,
+        opts: [`RTGS ও BACPS`, `BEFTN ও RTGS`, `NPSB ও BEFTN`, `BACPS ও NPSB`],
+        ans: 1,
+        exp: `বহু লেনদেন একসঙ্গে (batch) পাঠানো BEFTN-এর কাজ এবং বড় অঙ্কের তাৎক্ষণিক জরুরি লেনদেন (গ্রস নিষ্পত্তি) হয় RTGS-এ।`
+      },
+      {
+        sec: `২. পেমেন্ট অবকাঠামো`,
+        q: `RTGS-এ 'G' কী বোঝায় এবং দেশীয় কার্ড 'টাকা পে' কোন সুইচের মাধ্যমে চলে?`,
+        opts: [`General ও BEFTN`, `Gateway ও BACPS`, `Gross ও NPSB`, `Global ও BINIMOY`],
+        ans: 2,
+        exp: `RTGS মানে Real Time Gross Settlement—প্রতিটি লেনদেন আলাদা পুরো অঙ্কে নিষ্পত্তি হয়। 'টাকা পে' (১ নভেম্বর ২০২৩) চলে NPSB-এর মাধ্যমে।`
+      },
+      {
+        sec: `২. পেমেন্ট অবকাঠামো`,
+        q: `কার্ড পেমেন্টে 'ইস্যুয়ার' (Issuer) কে এবং 'এসক্রো সার্ভিস' বলতে কী বোঝায়?`,
+        opts: [
+          `মার্চেন্টের ব্যাংক ও বাকিতে কেনা`,
+          `ক্রেতার কার্ড দেওয়া ব্যাংক ও পণ্য বুঝে পাওয়া পর্যন্ত মূল্য তৃতীয় পক্ষের কাছে জমা থাকা`,
+          `Visa নেটওয়ার্ক ও হোম ডেলিভারি`,
+          `পেমেন্ট গেটওয়ে ও পণ্য ফেরতের ব্যবস্থা`
+        ],
+        ans: 1,
+        exp: `ইস্যুয়ার হলো ক্রেতাকে কার্ড দেওয়া ব্যাংক (মার্চেন্টের ব্যাংক অ্যাকোয়ারার)। এসক্রোতে ডেলিভারি নিশ্চিত হওয়া পর্যন্ত টাকা নিরপেক্ষ তৃতীয় পক্ষের কাছে থাকে।`
+      },
+      {
+        sec: `২. পেমেন্ট অবকাঠামো`,
+        q: `EMVCO মানের 'বাংলা কিউআর' সব মার্চেন্ট পয়েন্টে কবে থেকে বাধ্যতামূলক হয়েছে এবং P2P বাংলা কিউআর কবে চালু হয়?`,
+        opts: [
+          `১ জুলাই ২০২৬ ও ১ নভেম্বর ২০২৬`,
+          `১ এপ্রিল ২০২৬ ও ১ অক্টোবর ২০২৬`,
+          `১ নভেম্বর ২০২৫ ও ১ জুলাই ২০২৬`,
+          `৩০ জুন ২০২১ ও ১ জুলাই ২০২৩`
+        ],
+        ans: 0,
+        exp: `বাংলা কিউআর ১ জুলাই ২০২৬ থেকে বাধ্যতামূলক (সময়সীমা ছিল ৩০ জুন) এবং ১ নভেম্বর ২০২৬ থেকে P2P বাংলা কিউআর চালু হয়।`
+      },
+      // Section 3: MFS & Digital Bank (4)
+      {
+        sec: `৩. MFS ও ডিজিটাল ব্যাংক`,
+        q: `বাংলাদেশে প্রথম মোবাইল ব্যাংকিং সেবা কবে কোন ব্যাংক চালু করে এবং বিশ্বের অপারেটরচালিত MFS মডেল কোনটি?`,
+        opts: [
+          `ব্র্যাক ব্যাংক (২১ জুলাই ২০১১) ও UPI`,
+          `ডাচ-বাংলা ব্যাংক (৩১ মার্চ ২০১১) ও কেনিয়ার M-Pesa`,
+          `ডাক বিভাগ (২৬ মার্চ ২০১৯) ও ব্রাজিলের Pix`,
+          `সোনালী ব্যাংক (২০১০) ও Alipay`
+        ],
+        ans: 1,
+        exp: `ডাচ-বাংলা ব্যাংক ৩১ মার্চ ২০১১ দেশে প্রথম মোবাইল ব্যাংকিং (রকেট) চালু করে। বাংলাদেশেরটি ব্যাংকচালিত, আর কেনিয়ার M-Pesa (২০০৭) অপারেটরচালিত মডেল।`
+      },
+      {
+        sec: `৩. MFS ও ডিজিটাল ব্যাংক`,
+        q: `বাংলাদেশে MFS নিয়ন্ত্রণ ও লাইসেন্স প্রদান করে কোন প্রতিষ্ঠান এবং নগদ কোন প্রতিষ্ঠানের সেবা হিসেবে চালু হয়?`,
+        opts: [
+          `BTRC ও ব্র্যাক ব্যাংক`,
+          `বাণিজ্য মন্ত্রণালয় ও ইউসিবি`,
+          `বাংলাদেশ ব্যাংক ও বাংলাদেশ ডাক বিভাগ`,
+          `অর্থ মন্ত্রণালয় ও ইসলামী ব্যাংক`
+        ],
+        ans: 2,
+        exp: `বাংলাদেশ ব্যাংকের পেমেন্ট সিস্টেমস বিভাগ MFS নিয়ন্ত্রণ করে। নগদ বাংলাদেশ ডাক বিভাগের সেবা হিসেবে ২৬ মার্চ ২০১৯ যাত্রা শুরু করে।`
+      },
+      {
+        sec: `৩. MFS ও ডিজিটাল ব্যাংক`,
+        q: `মার্চ ২০২৫-এর নির্দেশনা অনুযায়ী MFS ব্যক্তি হিসাবে এজেন্ট থেকে দৈনিক ক্যাশ ইন ও ক্যাশ আউটের সর্বোচ্চ সীমা কত?`,
+        opts: [
+          `২৫,০০০ ও ২০,০০০ টাকা`,
+          `৫০,০০০ ও ৩০,০০০ টাকা`,
+          `১,০০,০০০ ও ৫০,০০০ টাকা`,
+          `৩,০০,০০০ ও ২,০০,০০০ টাকা`
+        ],
+        ans: 1,
+        exp: `দৈনিক ক্যাশ ইন ৫০,০০০ টাকা (মাসিক ৩ লাখ) এবং দৈনিক ক্যাশ আউট ৩০,০০০ টাকা (মাসিক ২ লাখ); সর্বোচ্চ ব্যালান্স ৫ লাখ টাকা।`
+      },
+      {
+        sec: `৩. MFS ও ডিজিটাল ব্যাংক`,
+        q: `ডিজিটাল ব্যাংকের ন্যূনতম পরিশোধিত মূলধন কত নির্ধারণ করা হয়েছে এবং ১৪–১৮ বছর বয়সী কিশোরদের MFS হিসাবের সর্বোচ্চ ব্যালান্স কত?`,
+        opts: [
+          `১২৫ কোটি টাকা ও ৫০,০০০ টাকা`,
+          `৫০০ কোটি টাকা ও ১,০০,০০০ টাকা`,
+          `৩০০ কোটি টাকা ও ৩০,০০০ টাকা`,
+          `২০০ কোটি টাকা ও ২০,০০০ টাকা`
+        ],
+        ans: 2,
+        exp: `আগস্ট ২০২৫-এ ডিজিটাল ব্যাংকের মূলধন ৩০০ কোটি টাকা করা হয় (২৪ সেপ্টে ২০২৬-এ ৫টি LoI পায়)। ১৪–১৮ বছর বয়সীরা অভিভাবকের সাথে যুক্ত হিসাবে সর্বোচ্চ ৩০,০০০ টাকা রাখতে পারে।`
+      },
+      // Section 4: Security & Fraud (4)
+      {
+        sec: `৪. নিরাপত্তা ও প্রতারণা`,
+        q: `অনলাইন লেনদেনে তথ্য এনক্রিপ্ট করতে কোন প্রোটোকল ব্যবহৃত হয় এবং HTTPS কোন পোর্ট ব্যবহার করে?`,
+        opts: [
+          `FTP ও পোর্ট ২১`,
+          `SMTP ও পোর্ট ২৫`,
+          `SSL/TLS ও পোর্ট ৪৪৩`,
+          `POP3 ও পোর্ট ১১০`
+        ],
+        ans: 2,
+        exp: `অনলাইন লেনদেনে ব্রাউজার ও সার্ভারের সংযোগ এনক্রিপ্ট করে SSL/TLS ও HTTPS; HTTPS-এর পোর্ট হলো ৪৪৩ (৪৭তম বিসিএস-এ আসা টপিক)।`
+      },
+      {
+        sec: `৪. নিরাপত্তা ও প্রতারণা`,
+        q: `ব্রাউজারে তালা (Padlock) চিহ্ন দেখলে কী নিশ্চিত হওয়া যায় এবং PCI DSS কিসের নিরাপত্তা মান?`,
+        opts: [
+          `সাইটটি শতভাগ সৎ ও MFS ব্যালান্স মান`,
+          `সংযোগ এনক্রিপ্টেড ও কার্ড তথ্যের নিরাপত্তা মান`,
+          `পণ্য আসল ও সরকারি লাইসেন্স`,
+          `বাংলাদেশ ব্যাংক অনুমোদিত ও ক্রেডিট সীমা`
+        ],
+        ans: 1,
+        exp: `তালা চিহ্ন শুধু সংযোগ এনক্রিপ্টেড থাকার নিশ্চয়তা দেয় (ফিশিং সাইটেও থাকতে পারে)। PCI DSS হলো কার্ডের তথ্য ধারণকারীদের নিরাপত্তা মান (সর্বশেষ ৪.০.১)।`
+      },
+      {
+        sec: `৪. নিরাপত্তা ও প্রতারণা`,
+        q: `২০১৬ সালের বাংলাদেশ ব্যাংকের রিজার্ভ চুরিতে ফিলিপাইনে কত ডলার যায় এবং ফোনে কর্মকর্তা সেজে OTP নেওয়াকে কী বলে?`,
+        opts: [
+          `৯৫.১ কোটি ডলার ও স্কিমিং`,
+          `১০.১ কোটি ডলার ও কার্ডিং`,
+          `৮.১ কোটি ডলার ও ভিশিং (Vishing)`,
+          `২ কোটি ডলার ও মিউল হিসাব`
+        ],
+        ans: 2,
+        exp: `মোট স্থানান্তর ১০.১ কোটি ডলারের মধ্যে ৮.১ কোটি ডলার ফিলিপাইনের RCBC-তে যায় (চেষ্টা ৯৫.১ কোটি)। ফোনে কথা বলে প্রতারণা করে OTP নেওয়াকে ভিশিং বলে।`
+      },
+      {
+        sec: `৪. নিরাপত্তা ও প্রতারণা`,
+        q: `ইলেকট্রনিক ফান্ড ট্রান্সফারের (EFT) সঠিক ধাপক্রম কোনটি এবং EMV চিপ কার্ডের সুবিধা কী?`,
+        opts: [
+          `যাচাই → নির্দেশ → এনক্রিপশন; চিপের দাম কম`,
+          `নির্দেশ → তথ্য/ব্যালেন্স যাচাই → এনক্রিপশন ও প্রেরণ → জমা → নিশ্চিতকরণ; প্রতিটি লেনদেনে আলাদা কোড`,
+          `জমা → এনক্রিপশন → নির্দেশ; ম্যাগনেটিক স্ট্রিপের মতো এক কোড`,
+          `নির্দেশ → SMS → যাচাই; কোনো কোড লাগে না`
+        ],
+        ans: 1,
+        exp: `EFT-এর ৫ ধাপ: নির্দেশ → যাচাই → এনক্রিপশন ও ব্যাকএন্ডে প্রেরণ → জমা → SMS/Email নিশ্চিতকরণ। EMV চিপ প্রতিটি লেনদেনে আলাদা কোড তৈরি করায় সহজে নকল হয় না।`
+      },
+      // Section 5: Law & Consumer (4)
+      {
+        sec: `৫. আইন ও ভোক্তা সুরক্ষা`,
+        q: `ডিজিটাল কমার্স পরিচালনা নির্দেশিকা, ২০২১ কোন মন্ত্রণালয় জারি করে এবং এর অধীনে পণ্য প্রস্তুত না থাকলে এসক্রো ছাড়া সর্বোচ্চ কত অগ্রিম নেওয়া যায়?`,
+        opts: [
+          `অর্থ মন্ত্রণালয় ও ২৫%`,
+          `ICT বিভাগ ও ৫০%`,
+          `বাণিজ্য মন্ত্রণালয় ও ১০%`,
+          `ডাক ও টেলিযোগাযোগ মন্ত্রণালয় ও ১০০%`
+        ],
+        ans: 2,
+        exp: `২০১৮ নীতিমালা ও ৪ জুলাই ২০২১-এর নির্দেশিকা বাণিজ্য মন্ত্রণালয়ের। পণ্য ৪৮ ঘণ্টায় ডেলিভারির জন্য প্রস্তুত না থাকলে মূল্যের সর্বোচ্চ ১০% অগ্রিম নেওয়া যায়।`
+      },
+      {
+        sec: `৫. আইন ও ভোক্তা সুরক্ষা`,
+        q: `ঢাকায় অর্ডার করে অগ্রিম দিলেন, বিক্রেতাও ঢাকার। নির্দেশিকা অনুযায়ী কত দিনে ডেলিভারি দিতে হবে এবং ভিন্ন শহরে সময় কত?`,
+        opts: [
+          `৩ দিন ও ৭ দিন`,
+          `৫ দিন ও ১০ দিন`,
+          `৪৮ ঘণ্টা ও ৭২ ঘণ্টা`,
+          `১০ দিন ও ৩০ দিন`
+        ],
+        ans: 1,
+        exp: `পূর্ণ মূল্য পাওয়ার ৪৮ ঘণ্টার মধ্যে ডেলিভারিম্যানকে দিয়ে একই শহরে ৫ দিন ও অন্য শহরে ১০ দিনের মধ্যে ডেলিভারি দিতে হবে। অভিযোগ সমাধান ৭২ ঘণ্টার মধ্যে।`
+      },
+      {
+        sec: `৫. আইন ও ভোক্তা সুরক্ষা`,
+        q: `ভোক্তা-অধিকার সংরক্ষণ আইন, ২০০৯-এর কোন ধারায় ৩০ দিনের অভিযোগের সময়সীমা ও কোন ধারায় জরিমানার ২৫% প্রাপ্তির কথা রয়েছে?`,
+        opts: [
+          `ধারা ৪৪ ও ধারা ৪৫`,
+          `ধারা ৬০ ও ধারা ৭৬`,
+          `ধারা ৪৫ ও ধারা ৬১`,
+          `ধারা ৬১ ও ধারা ৭৬`
+        ],
+        ans: 1,
+        exp: `ধারা ৬০-এ কারণ ঘটার ৩০ দিনের মধ্যে অভিযোগ (৯০ দিনে অভিযোগপত্র ধারা ৬১) এবং ধারা ৭৬-এ আদায়কৃত জরিমানার ২৫% অভিযোগকারীর প্রাপ্তির বিধান রয়েছে।`
+      },
+      {
+        sec: `৫. আইন ও ভোক্তা সুরক্ষা`,
+        q: `লাইসেন্স ছাড়া পেমেন্ট গেটওয়ে চালালে কোন আইনে অপরাধ হয় এবং ২০২৬ সালের ব্যক্তিগত উপাত্ত ও সাইবার সুরক্ষা আইন কবে জারি হয়?`,
+        opts: [
+          `ICT আইন ২০০৬ ও ১ জুলাই ২০২৬`,
+          `পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন ২০২৪ ও ১০ এপ্রিল ২০২৬`,
+          `ভোক্তা-অধিকার আইন ২০০৯ ও ২৪ সেপ্টেম্বর ২০২৬`,
+          `মানি লন্ডারিং আইন ২০১২ ও ৪ জুলাই ২০২১`
+        ],
+        ans: 1,
+        exp: `পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন ২০২৪-এর ধারা ৪(২) ও ৩৭ অনুযায়ী লাইসেন্স ছাড়া পেমেন্ট সেবা অপরাধ। উপাত্ত ও সাইবার সুরক্ষা আইন, ২০২৬ জারি হয় ১০ এপ্রিল ২০২৬।`
+      }
+    ];
+
+    function renderQuiz() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const resultView = document.getElementById(`quiz-result-view`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      if (!activeView || !resultView) return;
+
+      if (scoreEl) scoreEl.textContent = toBn(appState.quizScore) + ` / ` + toBn(QUIZ_QUESTIONS.length);
+
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) {
+        activeView.style.display = `none`;
+        resultView.style.display = `block`;
+        if (fillEl) fillEl.style.width = `100%`;
+        renderQuizResult();
+        return;
+      }
+
+      activeView.style.display = `block`;
+      resultView.style.display = `none`;
+
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      const metaEl = document.getElementById(`quiz-q-meta`);
+      const textEl = document.getElementById(`quiz-q-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (fillEl) fillEl.style.width = Math.round(((appState.quizIndex + 1) / QUIZ_QUESTIONS.length) * 100) + `%`;
+      if (metaEl) metaEl.textContent = `প্রশ্ন ` + toBn(appState.quizIndex + 1) + ` / ` + toBn(QUIZ_QUESTIONS.length) + ` · ` + qObj.sec;
+      if (textEl) textEl.textContent = qObj.q;
+
+      const existing = appState.quizAnswered.find(function(a) { return a.idx === appState.quizIndex; });
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+
+      if (optsEl) {
+        optsEl.innerHTML = qObj.opts.map(function(opt, i) {
+          let cls = `quiz-opt-btn`;
+          if (existing) {
+            if (i === qObj.ans) cls += ` correct`;
+            else if (i === existing.selected && !existing.correct) cls += ` wrong`;
+          }
+          const dis = existing ? `disabled` : ``;
+          return `<button type="button" class="${cls}" ${dis} onclick="answerQuestion(${i})">
+            <strong class="num">${letters[i]}.</strong> <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (existing) {
+          fbEl.className = `quiz-feedback show ` + (existing.correct ? `ok` : `bad`);
+          fbEl.innerHTML = `<strong>` + (existing.correct ? `সঠিক উত্তর!` : `ভুল উত্তর!`) + `</strong> ` + qObj.exp;
+        } else {
+          fbEl.className = `quiz-feedback`;
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.style.display = existing ? `inline-flex` : `none`;
+        nextBtn.textContent = appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? `চূড়ান্ত ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = appState.quizIndex === 0; }
+
+    }
+
+    function answerQuestion(optIdx) {
+      const already = appState.quizAnswered.find(function(a) { return a.idx === appState.quizIndex; });
+      if (already) return;
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      const isCorrect = optIdx === qObj.ans;
+      if (isCorrect) appState.quizScore += 1;
+      appState.quizAnswered.push({
+        idx: appState.quizIndex,
+        selected: optIdx,
+        correct: isCorrect,
+        section: qObj.sec
+      });
+      renderQuiz();
+      saveState();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        saveState();
+      }
+    }
+    function prevQuestion() {
+      if (appState.quizIndex > 0) { appState.quizIndex -= 1; }
+      renderQuiz();
+      saveState()
+    }
+
+
+    function renderQuizResult() {
+      const sumEl = document.getElementById(`quiz-summary-text`);
+      const gridEl = document.getElementById(`quiz-breakdown`);
+      const total = QUIZ_QUESTIONS.length;
+      const pct = Math.round((appState.quizScore / total) * 100);
+      if (sumEl) {
+        sumEl.innerHTML = `আপনি মোট <strong class="num">${toBn(total)}</strong>টি প্রশ্নের মধ্যে <strong class="num">${toBn(appState.quizScore)}</strong>টি সঠিক উত্তর দিয়েছেন (<strong class="num">${toBn(pct)}%</strong>)। নিচে অধ্যায়ভিত্তিক ফলাফল দেখুন:`;
+      }
+      const sections = [
+        `১. ধারণা ও মডেল`,
+        `২. পেমেন্ট অবকাঠামো`,
+        `৩. MFS ও ডিজিটাল ব্যাংক`,
+        `৪. নিরাপত্তা ও প্রতারণা`,
+        `৫. আইন ও ভোক্তা সুরক্ষা`
+      ];
+      if (gridEl) {
+        gridEl.innerHTML = sections.map(function(sec) {
+          const items = appState.quizAnswered.filter(function(a) { return a.section === sec; });
+          const ok = items.filter(function(a) { return a.correct; }).length;
+          return `<div class="breakdown-card">
+            <span class="badge-tag">${sec}</span>
+            <div style="font-size:1.25rem; font-weight:700;" class="num">${toBn(ok)} / ৪</div>
+            <div style="font-size:0.85rem; color:var(--on-surface-variant);">সঠিক উত্তর</div>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswered = [];
+      renderQuiz();
+      saveState();
+    }
+
+    // Initialization
+    async function initApp() {
+      renderTimeline(`all`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (typeof saved.quizScore === `number`) appState.quizScore = saved.quizScore;
+            if (Array.isArray(saved.quizAnswered)) appState.quizAnswered = saved.quizAnswered;
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      applyTheme(appState.theme);
+      // Restore tab without scrolling
+      const panels = document.querySelectorAll(`.tab-panel`);
+      panels.forEach(function(p) {
+        p.classList.toggle(`active`, p.id === `tab-` + appState.activeTab);
+      });
+      const btns = document.querySelectorAll(`.tab-btn`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active`, b.getAttribute(`data-tab`) === appState.activeTab);
+      });
+
+      renderQuiz();
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+
+<!-- VISUAL-ICT: matrix -->
+<div class="ict-visual" data-visual="matrix">
+<h3 class="ict-visual-title">চিত্র: ৩×৩ ই-কমার্স মডেল ম্যাট্রিক্স</h3>
+<svg viewBox="0 0 760 300" width="100%" role="img" aria-label="৩×৩ ই-কমার্স মডেল ম্যাট্রিক্স" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="380" y="24" text-anchor="middle" font-size="13.5" fill="#4d5156">কলাম = কে কেনে →</text><text x="24" y="160" text-anchor="middle" font-size="13.5" fill="#4d5156" transform="rotate(-90 24 160)">সারি = কে বেচে ↓</text><text x="150" y="72" text-anchor="end" font-size="13.5" font-weight="700" fill="#174957">ব্যবসা (B)</text><rect x="170" y="40" width="170" height="52" rx="8" fill="#174957" fill-opacity="0.13" stroke="#174957" stroke-width="1.5"/><text x="255" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">B2B</text><rect x="348" y="40" width="170" height="52" rx="8" fill="#d99000" fill-opacity="0.13" stroke="#d99000" stroke-width="1.5"/><text x="433" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">B2C</text><rect x="526" y="40" width="170" height="52" rx="8" fill="#2b6e52" fill-opacity="0.13" stroke="#2b6e52" stroke-width="1.5"/><text x="611" y="73" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">B2G</text><text x="150" y="134" text-anchor="end" font-size="13.5" font-weight="700" fill="#174957">ভোক্তা (C)</text><rect x="170" y="102" width="170" height="52" rx="8" fill="#b84a39" fill-opacity="0.13" stroke="#b84a39" stroke-width="1.5"/><text x="255" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">C2B</text><rect x="348" y="102" width="170" height="52" rx="8" fill="#2f3e75" fill-opacity="0.13" stroke="#2f3e75" stroke-width="1.5"/><text x="433" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">C2C</text><rect x="526" y="102" width="170" height="52" rx="8" fill="#785008" fill-opacity="0.13" stroke="#785008" stroke-width="1.5"/><text x="611" y="135" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">C2G</text><text x="150" y="196" text-anchor="end" font-size="13.5" font-weight="700" fill="#174957">সরকার (G)</text><rect x="170" y="164" width="170" height="52" rx="8" fill="#1f6b48" fill-opacity="0.13" stroke="#1f6b48" stroke-width="1.5"/><text x="255" y="197" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">G2B</text><rect x="348" y="164" width="170" height="52" rx="8" fill="#8a5600" fill-opacity="0.13" stroke="#8a5600" stroke-width="1.5"/><text x="433" y="197" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">G2C</text><rect x="526" y="164" width="170" height="52" rx="8" fill="#174957" fill-opacity="0.13" stroke="#174957" stroke-width="1.5"/><text x="611" y="197" text-anchor="middle" font-size="15" font-weight="700" fill="#17181a">G2G</text><text x="380" y="250" text-anchor="middle" font-size="13" fill="#4d5156">উদাহরণ: B2C — দারাজ, অ্যামাজন; C2C — ক্রেতা-বিক্রেতা উভয়েই ভোক্তা</text></svg>
+</div>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.tabs-bar");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>দৈনন্দিন জীবনে কম্পিউটারের ব্যবহার</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm paper-like light background */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4a4d52;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents: deep teal + soft gold highlight */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --highlight-soft: #fdf3d1;
+      --highlight-border: #d99000;
+      --teal-soft: #e6f0f3;
+
+      /* Semantic */
+      --positive: #1f6b48;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5300;
+      --warning-soft: #fef4e0;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', 'SolaimanLipi', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.15rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      --badge-radius: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-card: 0 2px 8px rgb(23 24 26 / 0.05), 0 1px 2px rgb(23 24 26 / 0.04);
+      --shadow-elevated: 0 8px 24px rgb(23 24 26 / 0.08);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181c21;
+      --surface-container: #20252c;
+      --surface-container-high: #2a3039;
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #b0b6bf;
+      --outline: #e5e2d9;
+      --outline-variant: #2f3540;
+      --primary: #5cb8cf;
+      --on-primary: #0e1417;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #7cc4e8;
+      --tertiary: #f5c842;
+      --highlight-soft: #2b2514;
+      --highlight-border: #e0a810;
+      --teal-soft: #1a2d35;
+      --positive: #6ad19e;
+      --positive-soft: #142c21;
+      --warning: #f5b942;
+      --warning-soft: #2c2312;
+      --error: #f2867c;
+      --error-soft: #331816;
+      --on-error: #17181a;
+      --focus: #7cc4e8;
+      --shadow-card: 0 2px 10px rgb(0 0 0 / 0.35);
+      --shadow-elevated: 0 10px 28px rgb(0 0 0 / 0.45);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .digit {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 120;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width 80ms linear;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    /* Header */
+    .hero-header {
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--section-rule);
+      background-color: var(--background);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover { background: var(--surface-container); }
+    .theme-toggle:active { transform: scale(0.98); }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-intro {
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      font-weight: 500;
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg);
+      line-height: 1.6;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-card);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Sticky Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 90;
+      background: var(--background);
+      border-bottom: var(--card-border);
+      box-shadow: var(--shadow-card);
+      padding: var(--space-sm) 0;
+    }
+    .nav-header-mobile {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--teal-soft);
+      color: var(--primary);
+    }
+    .nav-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Content Flow */
+    .main-flow {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    .section-block {
+      scroll-margin-top: 96px;
+    }
+    .section-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-index {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .index-badge {
+      background: var(--teal-soft);
+      color: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-family: var(--font-digit);
+      font-weight: 700;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .sub-heading {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-lg) 0 var(--space-sm);
+      line-height: 1.35;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .card-compact {
+      padding: var(--space-md);
+    }
+    .card-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .card p {
+      margin: 0 0 var(--space-sm);
+      max-width: 65ch;
+    }
+    .card p:last-child { margin-bottom: 0; }
+
+    /* Callouts & Summary */
+    .exam-callout {
+      background: var(--highlight-soft);
+      border: 1px solid var(--highlight-border);
+      border-left: 5px solid var(--highlight-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .exam-callout-head {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .exam-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mul-kotha {
+      margin-top: var(--space-md);
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Interactive 4-Step Cycle */
+    .cycle-diagram {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .cycle-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .cycle-btn {
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cycle-btn:hover { background: var(--teal-soft); }
+    .cycle-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .cycle-detail {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Sector Tabs (8 Sectors) */
+    .sector-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .sector-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .sector-tab:hover { background: var(--teal-soft); }
+    .sector-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .sector-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Embedded Interactive Widgets (ATM Flow, CT Angles, Smart Irrigation) */
+    .mini-widget {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .mini-widget-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .flow-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.9375rem;
+    }
+    .flow-step strong {
+      display: block;
+      color: var(--primary);
+      font-family: var(--font-label);
+      margin-bottom: var(--space-xs);
+    }
+    .flow-step.npsb-highlight {
+      background: var(--highlight-soft);
+      border-color: var(--highlight-border);
+    }
+
+    /* Slider + IoT Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+    .status-banner.on {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    .status-banner.off {
+      background: var(--teal-soft);
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .acc-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .acc-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      color: var(--on-surface);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+    }
+    .acc-trigger:hover { background: var(--surface-container); }
+    .acc-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .acc-trigger[aria-expanded="true"] .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-panel {
+      padding: 0 var(--space-lg) var(--space-md);
+      border-top: var(--card-border);
+    }
+    .acc-panel[hidden] { display: none; }
+
+    /* Tables & Live Search */
+    .search-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .search-input-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .data-table tbody tr:last-child td { border-bottom: none; }
+    .cat-tag {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--teal-soft);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      white-space: nowrap;
+    }
+
+    /* Timeline */
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--primary);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 7px);
+      top: 1.25rem;
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+    }
+    .timeline-year {
+      display: inline-block;
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Corrections Section */
+    .correction-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .trap-row {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--error-soft);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .truth-row {
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--positive-soft);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .flashcard-card {
+      min-height: 220px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .flashcard-card.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      box-shadow: var(--shadow-elevated);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--teal-soft);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .primary-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .primary-btn:hover { opacity: 0.92; }
+    .secondary-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .secondary-btn:hover { background: var(--teal-soft); }
+
+    /* Quiz Section */
+    .quiz-hud {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--teal-soft);
+      border-color: var(--primary);
+    }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-opt.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+    }
+    .quiz-feedback.correct {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.wrong {
+      background: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+    .quiz-summary {
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-elevated);
+      margin-top: var(--space-lg);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .breakdown-item {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Inline SVG sizing */
+    .icon-sm { width: 18px; height: 18px; flex-shrink: 0; }
+    .icon-md { width: 22px; height: 22px; flex-shrink: 0; }
+
+    /* Responsive Mobile Rules */
+    @media (max-width: 820px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .cycle-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 var(--space-md); }
+      .hero-header { padding: var(--space-lg) 0 var(--space-md); }
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+      .quiz-options { grid-template-columns: 1fr; }
+      .nav-header-mobile { display: flex; }
+      .nav-chips { display: none; margin-top: var(--space-sm); }
+      .nav-chips.open { display: flex; }
+      .nav-chip { flex: 1 1 auto; justify-content: center; }
+      .primary-btn, .secondary-btn { width: 100%; }
+
+      /* Stacked cards for tables on mobile */
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table tr {
+        border-bottom: 2px solid var(--outline-variant);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .data-table tbody td {
+        border-bottom: none;
+        padding: var(--space-xs) 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .data-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: var(--label-size);
+        color: var(--primary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-wrap" role="progressbar" aria-label="পড়ার অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scroll-progress-wrap">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="hero-header">
+    <div class="container">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg class="icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            বিসিএস ও চাকরির পরীক্ষা প্রস্তুতি
+          </span>
+          <span class="dossier-meta">বিষয়: কম্পিউটার ও তথ্যপ্রযুক্তি · সর্বশেষ ৪৭তম বিসিএস পর্যন্ত আপডেট</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="রাতের ও দিনের মোড পরিবর্তন">
+          <svg id="theme-icon-moon" class="icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <svg id="theme-icon-sun" class="icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="theme-toggle-text">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">দৈনন্দিন জীবনে কম্পিউটারের ব্যবহার</h1>
+      <p class="hero-intro">
+        ভাত রান্নার রাইস কুকার থেকে মেট্রোরেলের গেট, ব্যাংকের এটিএম থেকে হাসপাতালের সিটি স্ক্যান—দৃশ্যমান ও অদৃশ্য প্রতিটি কম্পিউটার কীভাবে চার ধাপের একই চক্রে কাজ করে এবং পরীক্ষায় কী ধরনের প্রশ্ন আসে, তার গুছানো পাঠ।
+      </p>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-value digit">৪টি ধাপ</div>
+          <div class="kpi-label">ইনপুট → প্রক্রিয়া → সংরক্ষণ → আউটপুট: সব খাতে একই মূল চক্র</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value digit">প্রায় ৯৮%</div>
+          <div class="kpi-label">পৃথিবীর প্রসেসরের বড় অংশ যায় যন্ত্রের ভেতরের এমবেডেড সিস্টেমে</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value digit">৮টি খাত</div>
+          <div class="kpi-label">ব্যাংকিং, স্বাস্থ্য, শিক্ষা, যাতায়াত, সরকার, কৃষি, গণমাধ্যম ও ঘর</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value digit">১৯৬৪ সাল</div>
+          <div class="kpi-label">বাংলাদেশে প্রথম কম্পিউটার: আইবিএম ১৬২০, পরমাণু শক্তি কেন্দ্র, ঢাকা</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Section Navigation -->
+  <nav class="sticky-nav" aria-label="বিভাগ নেভিগেশন">
+    <div class="container">
+      <div class="nav-header-mobile">
+        <button type="button" class="nav-toggle-btn" id="mobile-nav-toggle" onclick="toggleMobileNav()" aria-expanded="false" aria-controls="nav-chips-list">
+          <span>বিভাগ সূচি (দ্রুত যান)</span>
+          <svg class="icon-sm" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+      </div>
+      <div class="nav-chips" id="nav-chips-list">
+        <a href="#sec-cycle" class="nav-chip active" onclick="closeMobileNav()">মূল চক্র ও ধরন</a>
+        <a href="#sec-sectors" class="nav-chip" onclick="closeMobileNav()">আটটি খাত</a>
+        <a href="#sec-embedded" class="nav-chip" onclick="closeMobileNav()">এমবেডেড ও স্মার্ট যন্ত্র</a>
+        <a href="#sec-global-ai" class="nav-chip" onclick="closeMobileNav()">বিশ্বগ্রাম, ভিআর, এআই ও রোবট</a>
+        <a href="#sec-bio-nano" class="nav-chip" onclick="closeMobileNav()">ক্রায়ো, বায়োমেট্রিক্স ও ন্যানো</a>
+        <a href="#sec-office-cyber" class="nav-chip" onclick="closeMobileNav()">অফিস, ই-কমার্স ও নিরাপত্তা</a>
+        <a href="#sec-timeline" class="nav-chip" onclick="closeMobileNav()">সময়রেখা</a>
+        <a href="#sec-tables" class="nav-chip" onclick="closeMobileNav()">তথ্য-ভান্ডার (ছক)</a>
+        <a href="#sec-corrections" class="nav-chip" onclick="closeMobileNav()">বিভ্রান্তি ও সংশোধনী</a>
+        <a href="#sec-flashcards" class="nav-chip" onclick="closeMobileNav()">ফ্ল্যাশকার্ড</a>
+        <a href="#sec-quiz" class="nav-chip" onclick="closeMobileNav()">মডেল টেস্ট (২০ প্রশ্ন)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-flow">
+
+    <!-- Section 1: Core Cycle & Types -->
+    <section id="sec-cycle" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০১</span> মূল কাঠামো ও কার্যপদ্ধতি</div>
+      </div>
+      <h2 class="section-title">যেকোনো ব্যবহারের ভেতরে একটিই চক্র: ইনপুট, প্রক্রিয়া, সংরক্ষণ, আউটপুট</h2>
+<!-- VISUAL-ICT: ipos -->
+<div class="ict-visual" data-visual="ipos">
+<h3 class="ict-visual-title">চিত্র: IPOS চক্র চিত্র (ইনপুট-প্রক্রিয়া-সংরক্ষণ-আউটপুট)</h3>
+<svg viewBox="0 0 760 430" width="100%" role="img" aria-label="IPOS চক্র চিত্র (ইনপুট-প্রক্রিয়া-সংরক্ষণ-আউটপুট)" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><circle cx="380" cy="210" r="118" fill="none" stroke="#174957" stroke-width="2" stroke-dasharray="6 6"/><circle cx="380" cy="60" r="17" fill="#174957"/><text x="380" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="380" y="-2" text-anchor="middle" font-size="13.5" fill="#17181a">ইনপুট</text><circle cx="530" cy="210" r="17" fill="#d99000"/><text x="530" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="592" y="210" text-anchor="middle" font-size="13.5" fill="#17181a">প্রক্রিয়া</text><circle cx="380" cy="360" r="17" fill="#2b6e52"/><text x="380" y="365" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="380" y="422" text-anchor="middle" font-size="13.5" fill="#17181a">সংরক্ষণ</text><circle cx="230" cy="210" r="17" fill="#b84a39"/><text x="230" y="215" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="168" y="210" text-anchor="middle" font-size="13.5" fill="#17181a">আউটপুট</text><text x="380" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#174957">IPOS চক্র চিত্র (ইনপুট-প</text></svg>
+</div>
+
+      <p class="section-lead">
+        ব্যবহার যত আলাদাই হোক, কম্পিউটার চারটি কাজই করে। সহজ ভাষায়—নেয়, ভাবে, রাখে, দেয়। নিচের ধাপগুলোতে ক্লিক করে দেখুন প্রতিটি ধাপের ভূমিকা কী।
+      </p>
+
+      <div class="cycle-diagram">
+        <div class="cycle-steps" role="tablist" aria-label="কম্পিউটারের চার ধাপের চক্র">
+          <button type="button" class="cycle-btn active" onclick="selectCycleStep(0)" id="cycle-btn-0">
+            <svg class="icon-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+            <span class="digit">১. ইনপুট (নেয়)</span>
+          </button>
+          <button type="button" class="cycle-btn" onclick="selectCycleStep(1)" id="cycle-btn-1">
+            <svg class="icon-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            <span class="digit">২. প্রক্রিয়া (ভাবে)</span>
+          </button>
+          <button type="button" class="cycle-btn" onclick="selectCycleStep(2)" id="cycle-btn-2">
+            <svg class="icon-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg>
+            <span class="digit">৩. সংরক্ষণ (রাখে)</span>
+          </button>
+          <button type="button" class="cycle-btn" onclick="selectCycleStep(3)" id="cycle-btn-3">
+            <svg class="icon-md" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3m0 0-4 4m4-4 4 4M4 19h16"/></svg>
+            <span class="digit">৪. আউটপুট (দেয়)</span>
+          </button>
+        </div>
+        <div class="cycle-detail" id="cycle-detail-box">
+          <strong>ইনপুট:</strong> যন্ত্রটি বাইরে থেকে ডেটা বা সংকেত গ্রহণ করে। যেমন: এটিএম কার্ড ও পিন, ওএমআর খাতা, মাটির আর্দ্রতা সেন্সর কিংবা সিটি স্ক্যানের এক্স-রে সংকেত।
+        </div>
+      </div>
+
+      <h3 class="sub-heading">কাজ চলার দুই পদ্ধতি ও কম্পিউটারের চার রূপ</h3>
+      <div class="two-col">
+        <div class="card">
+          <h4 class="card-title">ব্যাচ প্রসেসিং বনাম রিয়েল-টাইম প্রসেসিং</h4>
+          <p><strong>ব্যাচ প্রসেসিং (Batch):</strong> কাজ জমিয়ে একসঙ্গে প্রক্রিয়া করা হয়। এতে খরচ কম হয়, তবে ফল একটু পরে মেলে। উদাহরণ: বিইএফটিএন (BEFTN), মাসিক বেতন, আদমশুমারি ও পরীক্ষার ফল।</p>
+          <p><strong>রিয়েল-টাইম (Real-time):</strong> সঙ্গে সঙ্গে নির্দিষ্ট মিলিসেকেন্ড বা সেকেন্ডের মধ্যে সিদ্ধান্ত আসে; দেরি হলে ক্ষতি বা বিপদ হয়। উদাহরণ: এটিএম, আরটিজিএস (RTGS), গাড়ির এয়ারব্যাগ, পেসমেকার ও মেট্রোর গেট।</p>
+        </div>
+        <div class="card">
+          <h4 class="card-title">কম্পিউটারের গুণাবলি ও সীমাবদ্ধতা</h4>
+          <p><strong>প্রধান গুণ:</strong> দ্রুতগতি (সেকেন্ডে কোটি কোটি নির্দেশ), নির্ভুলতা, সূক্ষ্মতা, বিশ্বাসযোগ্যতা, ক্লান্তিহীনতা, বহুমুখিতা, বিপুল স্মৃতি ও স্বয়ংক্রিয়তা।</p>
+          <p><strong>সীমাবদ্ধতা:</strong> কম্পিউটারের নিজস্ব চিন্তাশক্তি বা বিচারবোধ নেই; আগে লেখা প্রোগ্রাম অনুযায়ী চলে। ভুল ইনপুট দিলে ভুল ফল দেয় (Garbage In, Garbage Out)। চার রূপ: এমবেডেড, ব্যক্তিগত, সার্ভার ও ক্লাউড এবং সুপারকম্পিউটার।</p>
+        </div>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-head">পরীক্ষায় আসে</div>
+        <ul class="exam-list">
+          <li>একজন শিক্ষার্থীর একটি দিন: সকাল ৬:৩০ রাইস কুকার → ৮:০০ মেট্রোর গেট → ১০:০০ এটিএম → ১২:৩০ সিটি স্ক্যান → ৩:০০ ই-পর্চা → ৫:০০ খেতে সেন্সর → ৭:৩০ ওএমআর ফল → ৯:৩০ খেলা দেখা (ভিএআর)।</li>
+          <li>গাড়ির এয়ারব্যাগ, পেসমেকার ও মেট্রোর গেট <strong>রিয়েল-টাইম প্রসেসিং</strong>; আর মাসের বেতন, বিইএফটিএন ও আদমশুমারি <strong>ব্যাচ প্রসেসিং</strong>।</li>
+          <li>র‌্যাম (RAM) বাড়ালে একসঙ্গে বেশি প্রোগ্রাম দ্রুত চলে, কারণ ডিস্কের চেয়ে র‌্যাম থেকে ডেটা অনেক দ্রুত আসে।</li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>কম্পিউটারের রূপ ও খাত আলাদা হলেও প্রতিটি কাজের ভেতরে চলে একই চার ধাপ—ইনপুট, প্রক্রিয়া, সংরক্ষণ ও আউটপুট।</span>
+      </div>
+    </section>
+
+    <!-- Section 2: Eight Sectors Interactive Explorer -->
+    <section id="sec-sectors" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০২</span> খাতভিত্তিক প্রয়োগ</div>
+      </div>
+      <h2 class="section-title">দৈনন্দিন জীবনের আটটি প্রধান খাতে কম্পিউটার</h2>
+      <p class="section-lead">
+        ব্যাংক, হাসপাতাল, বিদ্যালয়, রাস্তাঘাট, সরকারি দপ্তর, কৃষিজমি, গণমাধ্যম ও ঘর—নিচের যেকোনো খাতে ট্যাপ করে বিস্তারিত ও অনুকরণমূলক মডেল দেখুন।
+      </p>
+
+      <div class="sector-tabs" role="tablist" aria-label="আটটি খাত নির্বাচন">
+        <button type="button" class="sector-tab active" onclick="selectSector('banking')" id="tab-banking">১. ব্যাংকিং</button>
+        <button type="button" class="sector-tab" onclick="selectSector('health')" id="tab-health">২. স্বাস্থ্য</button>
+        <button type="button" class="sector-tab" onclick="selectSector('education')" id="tab-education">৩. শিক্ষা</button>
+        <button type="button" class="sector-tab" onclick="selectSector('transport')" id="tab-transport">৪. যাতায়াত</button>
+        <button type="button" class="sector-tab" onclick="selectSector('govt')" id="tab-govt">৫. সরকার</button>
+        <button type="button" class="sector-tab" onclick="selectSector('agri')" id="tab-agri">৬. কৃষি</button>
+        <button type="button" class="sector-tab" onclick="selectSector('media')" id="tab-media">৭. গণমাধ্যম ও খেলা</button>
+        <button type="button" class="sector-tab" onclick="selectSector('home')" id="tab-home">৮. ঘর ও স্মার্ট হোম</button>
+      </div>
+
+      <div class="sector-panel" id="sector-panel-content">
+        <!-- Populated dynamically by JS; also Banking default rendered on load -->
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-head">পরীক্ষায় আসে</div>
+        <ul class="exam-list">
+          <li><strong>৪৫তম বিসিএস:</strong> চিকিৎসা ক্ষেত্রে কম্পিউটারের কাজ তিনটি—তথ্য সংরক্ষণ (EHR), ইমেজ বিশ্লেষণ (CT/MRI) ও রোগী পর্যবেক্ষণ (ICU মনিটর)।</li>
+          <li><strong>জিপিএস (GPS):</strong> ৩টি উপগ্রহে অবস্থান নির্ণয় (ট্রাইল্যাটারেশন) এবং ৪র্থ উপগ্রহে ফোনের ঘড়ির ত্রুটি দূর হয়; সংকেত আসে রেডিও তরঙ্গে।</li>
+          <li><strong>ওএমআর (OMR) বনাম ওসিআর (OCR):</strong> OMR আলো ফেলে গাঢ় কালো দাগ পড়ে (হালকা দাগ পড়ে না, দুটি দাগ বাতিল); OCR ছবি থেকে সম্পাদনাযোগ্য অক্ষর চেনে; MICR চেকের নিচের চৌম্বকীয় সংখ্যা পড়ে।</li>
+          <li><strong>ই-সেবা:</strong> ই-পর্চা ও ই-নামজারি (ভূমি), ই-পুর্জি (আখচাষি), ইএমটিএস (বাংলাদেশ ডাক বিভাগ), ইজিপি (সরকারি ক্রয়, ২০১১; পিপিআর ২০২৫-এ বাধ্যতামূলক)।</li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>প্রতিটি খাতের যন্ত্রগুলো সেন্সর বা রিডার দিয়ে তথ্য নেয়, ডেটাবেজের সঙ্গে মেলায় এবং তাৎক্ষণিক বা দলগতভাবে ফল পৌঁছে দেয়।</span>
+      </div>
+    </section>
+
+    <!-- Section 3: Embedded Computer & Microcontroller -->
+    <section id="sec-embedded" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৩</span> অদৃশ্য কম্পিউটার</div>
+      </div>
+      <h2 class="section-title">এমবেডেড কম্পিউটার ও মাইক্রোকন্ট্রোলার: যে যন্ত্রগুলো চোখে পড়ে না</h2>
+      <p class="section-lead">
+        বড় কোনো যন্ত্রের ভেতরে একটি নির্দিষ্ট কাজ করার জন্য বসানো কম্পিউটারই এমবেডেড সিস্টেম। এর প্রোগ্রাম চিপের রম (ROM) বা ফ্ল্যাশ মেমোরিতে স্থায়ীভাবে থাকে, যাকে <strong>ফার্মওয়্যার</strong> বলা হয়।
+      </p>
+
+      <div class="card" style="margin-bottom: var(--space-lg);">
+        <h3 class="card-title">এমবেডেড যন্ত্রের তিন ধাপের চক্র (ইনলাইন চিত্র)</h3>
+        <svg viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; max-height:190px; display:block;" role="img" aria-label="সেন্সর থেকে মাইক্রোকন্ট্রোলার, সেখান থেকে অ্যাকচুয়েটর চক্র">
+          <rect x="14" y="24" width="200" height="84" rx="10" fill="var(--teal-soft)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="114" y="56" text-anchor="middle" fill="var(--primary)" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="16">১. সেন্সর (মাপে)</text>
+          <text x="114" y="82" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Bengali, sans-serif" font-size="13">তাপমাত্রা, আর্দ্রতা, চাপ, তড়িৎ</text>
+
+          <line x1="214" y1="66" x2="274" y2="66" stroke="var(--primary)" stroke-width="2.5"/>
+          <polygon points="274,60 286,66 274,72" fill="var(--primary)"/>
+
+          <rect x="286" y="24" width="200" height="84" rx="10" fill="var(--highlight-soft)" stroke="var(--highlight-border)" stroke-width="2"/>
+          <text x="386" y="56" text-anchor="middle" fill="var(--on-surface)" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="16">২. মাইক্রোকন্ট্রোলার</text>
+          <text x="386" y="82" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Bengali, sans-serif" font-size="13">এক চিপে CPU + মেমোরি + I/O</text>
+
+          <line x1="486" y1="66" x2="546" y2="66" stroke="var(--primary)" stroke-width="2.5"/>
+          <polygon points="546,60 558,66 546,72" fill="var(--primary)"/>
+
+          <rect x="558" y="24" width="188" height="84" rx="10" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="2"/>
+          <text x="652" y="56" text-anchor="middle" fill="var(--positive)" font-family="Hind Siliguri, sans-serif" font-weight="700" font-size="16">৩. অ্যাকচুয়েটর</text>
+          <text x="652" y="82" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Bengali, sans-serif" font-size="13">মোটর, হিটার, ভালভ, এয়ারব্যাগ</text>
+
+          <path d="M652,108 L652,148 L114,148 L114,114" fill="none" stroke="var(--outline-variant)" stroke-width="2" stroke-dasharray="6,4"/>
+          <polygon points="108,118 114,108 120,118" fill="var(--primary)"/>
+          <text x="386" y="142" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Bengali, sans-serif" font-size="13">যন্ত্রের নতুন অবস্থা আবার সেন্সর মাপে</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 class="card-title">মাইক্রোকন্ট্রোলার (MCU) বনাম মাইক্রোপ্রসেসর (MPU)</h3>
+          <p><strong>মাইক্রোকন্ট্রোলার (MCU):</strong> একই চিপে প্রসেসর, মেমোরি ও ইনপুট-আউটপুট পোর্ট থাকে। একটি নির্দিষ্ট কাজ করে, সস্তা ও কম বিদ্যুৎ লাগে। প্রোগ্রাম ফার্মওয়্যার হয়ে চিপেই থাকে (যেমন: ওভেন, রিমোট, খেলনা, ঘড়ি, Arduino Uno)।</p>
+          <p><strong>মাইক্রোপ্রসেসর (MPU):</strong> চিপে শুধু সিপিইউ (CPU) থাকে; মেমোরি ও পোর্ট আলাদা। অপারেটিং সিস্টেম চলে এবং নানাবিধ কাজ করে (যেমন: ল্যাপটপ, ডেস্কটপ, সার্ভার)।</p>
+        </div>
+        <div class="card">
+          <h3 class="card-title">অচেনা যন্ত্র চেনার তিনটি প্রশ্ন</h3>
+          <p><strong class="digit">১. কী পড়ছে?</strong> আলো (OMR, বারকোড, ক্যামেরা), চুম্বক (MICR), বেতার (RFID, GPS), না শরীর (বায়োমেট্রিক্স)।</p>
+          <p><strong class="digit">২. কোথায় হিসাব হচ্ছে?</strong> যন্ত্রের ভেতরের এমবেডেড চিপে, না দূরের সার্ভারে।</p>
+          <p><strong class="digit">৩. কখন ফল চাই?</strong> সঙ্গে সঙ্গে (রিয়েল-টাইম), না জমিয়ে (ব্যাচ)। উদাহরণ: প্রিপেইড বিদ্যুৎ মিটার (ব্যবহার রিয়েল-টাইম, বিল ব্যাচে) ও বিমানবন্দরের ই-গেট (পাসপোর্ট চিপ + মুখের ছবি, রিয়েল-টাইম)।</p>
+        </div>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-head">পরীক্ষায় আসে</div>
+        <ul class="exam-list">
+          <li><strong>৪৭তম বিসিএস:</strong> নিচের কোন ডিভাইসটি প্রধানত এমবেডেড সিস্টেমে ব্যবহৃত হয়? উত্তর: <strong>মাইক্রোকন্ট্রোলার</strong>।</li>
+          <li>এমবেডেডের উদাহরণ: ওভেন, রাইস কুকার, ঘড়ি, প্রিন্টার, গাড়ি, এটিএম ও রাউটার। ভিডিও এডিটিং বা ডেস্কটপ/মেইনফ্রেম এমবেডেড নয়।</li>
+          <li>আধুনিক এমবেডেডের শুরু ১৯৬০-এর দশকের <strong>অ্যাপোলো গাইডেন্স কম্পিউটার</strong> দিয়ে; অ্যাকচুয়েটরকে রোবটের হাত-পায়ের পেশি বলা হয়।</li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>এক চিপে প্রসেসর, মেমোরি ও আই/ও যুক্ত মাইক্রোকন্ট্রোলারই এমবেডেড যন্ত্রের মস্তিষ্ক, যার ৯৮% প্রসেসর আমাদের অগোচরে কাজ করে।</span>
+      </div>
+    </section>
+
+    <!-- Section 4: Global Village, VR, AI, Robotics -->
+    <section id="sec-global-ai" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৪</span> সংযুক্ত বিশ্ব ও আধুনিক প্রযুক্তি</div>
+      </div>
+      <h2 class="section-title">বিশ্বগ্রাম, ভার্চুয়াল রিয়েলিটি, কৃত্রিম বুদ্ধিমত্তা ও রোবটিক্স</h2>
+      <p class="section-lead">
+        দূরত্বহীন যোগাযোগের বিশ্বগ্রাম ধারণা থেকে শুরু করে ত্রিমাত্রিক কৃত্রিম জগৎ ও যন্ত্রের চিন্তাশক্তি—প্রতিটি অংশ সাজানো হয়েছে পরীক্ষার গুরুত্বপূর্ণ তথ্যসহ।
+      </p>
+
+      <div class="accordion-list">
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>বিশ্বগ্রাম (Global Village), দূরশিক্ষণ, আউটসোর্সিং ও টেলিমেডিসিন</span>
+            <svg class="icon-sm acc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acc-panel">
+            <p><strong>বিশ্বগ্রাম:</strong> তথ্য ও যোগাযোগ প্রযুক্তিনির্ভর বিশ্ব, যেখানে পৃথিবীর সকল মানুষ একক সমাজের ন্যায় বসবাস ও যোগাযোগ করে। ১৯৬২ সালে কানাডিয়ান দার্শনিক <strong>মার্শাল ম্যাকলুহান</strong> তাঁর <em>The Gutenberg Galaxy</em> বইয়ে প্রথম ধারণাটি দেন; তাঁকে বিশ্বগ্রামের জনক বলা হয়।</p>
+            <p><strong>৫টি উপাদান:</strong> হার্ডওয়্যার, সফটওয়্যার, ইন্টারনেট কানেক্টিভিটি, ডাটা এবং মানুষের জ্ঞান বা সক্ষমতা। বিশ্বগ্রামের সাথে সরাসরি সম্পর্ক <strong>ইন্টারনেটের</strong>।</p>
+            <p><strong>সংশ্লিষ্ট সেবা:</strong> ই-মেইল (প্রতিটি ব্যবহারকারীর অদ্বিতীয় ঠিকানা), টেলিকনফারেন্সিং (অডিও ও ভিডিও কনফারেন্সিং), আউটসোর্সিং (তৃতীয় পক্ষের মাধ্যমে কাজ করিয়ে নেওয়া), ফ্রিল্যান্সিং ও ফ্রিল্যান্সার (স্বাধীনভাবে মুক্ত পেশাজীবী হিসেবে কাজ করা; প্ল্যাটফর্ম: upwork.com, fiverr.com, freelancer.com), ই-বুক ও দূরশিক্ষণ।</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>ভার্চুয়াল রিয়েলিটি (VR) ও অগমেন্টেড রিয়েলিটি (AR)</span>
+            <svg class="icon-sm acc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acc-panel" hidden>
+            <p><strong>ভার্চুয়াল রিয়েলিটি (VR):</strong> কম্পিউটার সিমুলেশনের সাহায্যে তৈরি ত্রিমাত্রিক (3D) কাল্পনিক পরিবেশ, যা বাস্তবের মতো অনুভূতি (ইমারশন) দেয়—অর্থাৎ অভূত বাস্তবতার জগতে হারিয়ে যাওয়া। ১৯৬২ সালে <strong>মর্টন হেইলিগ</strong> তাঁর তৈরি <em>সেনসোরামা সিমুলেটর</em> যন্ত্রের মাধ্যমে প্রথম এর আত্মপ্রকাশ ঘটান।</p>
+            <p><strong>ডিভাইস ও সফটওয়্যার:</strong> মাথায় <em>Head-Mounted Display (HMD)</em>, হাতে <em>Data Glove</em>, শরীরে <em>Body Suit</em>। সফটওয়্যার: Vizard, VRToolKit, 3D Studio Max, Maya।</p>
+            <p><strong>VR বনাম AR:</strong> VR চোখ পুরো ঢেকে সম্পূর্ণ কৃত্রিম জগৎ বানায়; আর অগমেন্টেড রিয়েলিটি (AR) ক্যামেরার আসল দৃশ্যের ওপর কম্পিউটারের আঁকা ছবি বসায়।</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>কৃত্রিম বুদ্ধিমত্তা (AI) ও পঞ্চম প্রজন্মের কম্পিউটার</span>
+            <svg class="icon-sm acc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acc-panel" hidden>
+            <p><strong>সংজ্ঞা ও প্রজন্ম:</strong> মানুষের চিন্তা-ভাবনাকে যন্ত্রের মাধ্যমে সিমুলেশন করে সিদ্ধান্ত নেওয়ার প্রযুক্তিই কৃত্রিম বুদ্ধিমত্তা। এটি <strong>পঞ্চম প্রজন্মের</strong> কম্পিউটারে সংযোজন করা হয়েছে।</p>
+            <p><strong>জনক ও প্রবর্তক:</strong> ধারণার জনক ব্রিটিশ বিজ্ঞানী <strong>অ্যালান টুরিং</strong> (১৯৫০, টুরিং টেস্ট)। আর <em>'Artificial Intelligence'</em> পরিভাষাটি সর্বপ্রথম ব্যবহার করেন <strong>জন ম্যাকার্থি</strong> (১৯৫৬)।</p>
+            <p><strong>প্রয়োগক্ষেত্র:</strong> এক্সপার্ট সিস্টেম, রোবোটিক্স, নিউরাল নেটওয়ার্কস, ইমেজ প্রসেসিং, মেশিন লার্নিং, ফাজি লজিক, ন্যাচারাল ল্যাঙ্গুয়েজ প্রসেসিং (NLP)। ChatGPT ও Gemini হলো Narrow AI; এরা ভুল তথ্য আত্মবিশ্বাসের সাথে বানালে তাকে <strong>হ্যালুসিনেশন</strong> বলে।</p>
+          </div>
+        </div>
+
+        <div class="acc-item">
+          <button type="button" class="acc-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>রোবটিক্স (Robotics) ও রোবট</span>
+            <svg class="icon-sm acc-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="acc-panel" hidden>
+            <p><strong>পরিচয়:</strong> রোবট হলো কৃত্রিম বুদ্ধিমত্তার নীতিতে তৈরি ও কম্পিউটার প্রোগ্রাম দ্বারা নিয়ন্ত্রিত ইলেকট্রো-মেকানিক্যাল যন্ত্র। মানুষের মতো দেখতে রোবটকে বলা হয় <strong>হিউম্যানয়েড</strong>।</p>
+            <p><strong>বৈশিষ্ট্য ও ব্যবহার:</strong> কাজের প্রয়োজনে রোবটকে <strong class="digit">৩৬০ ডিগ্রি</strong> কোণ পর্যন্ত ঘোরানো যায়; দূর থেকে লেজার রশ্মি বা রেডিও সিগন্যালের সাহায্যে নিয়ন্ত্রণ করা যায়। গাড়ি তৈরির কারখানায় ওয়েল্ডিং, ভারী মাল ওঠানামা, বোমা নিষ্ক্রিয়করণ, মাইন শনাক্তকরণ ও জটিল সার্জারিতে ব্যবহৃত হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-head">পরীক্ষায় আসে</div>
+        <ul class="exam-list">
+          <li>বিশ্বগ্রামের ধারণা ১৯৬২ সালে দেন <strong>মার্শাল ম্যাকলুহান</strong> (<em>The Gutenberg Galaxy</em>)।</li>
+          <li>কাজের প্রয়োজনে রোবটকে <strong>৩৬০ ডিগ্রি</strong> কোণ পর্যন্ত ঘোরানো যায়; কৃত্রিম বুদ্ধিমত্তা <strong>পঞ্চম প্রজন্মে</strong> যুক্ত।</li>
+          <li>ভার্চুয়াল রিয়েলিটিতে <strong>ত্রিমাত্রিক (3D)</strong> ছবি দেখানো হয় এবং HMD ব্যবহৃত হয়।</li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>ইন্টারনেট বিশ্বগ্রামকে যুক্ত করেছে, ভার্চুয়াল রিয়েলিটি 3D অভিজ্ঞতা দিয়েছে, আর কৃত্রিম বুদ্ধিমত্তা ও রোবটিক্স যন্ত্রকে সিদ্ধান্ত ও পরিশ্রমের সক্ষমতা দিয়েছে।</span>
+      </div>
+    </section>
+
+    <!-- Section 5: Cryosurgery, Biometrics, Genetic Engineering, Nanotechnology -->
+    <section id="sec-bio-nano" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৫</span> চিকিৎসা, জীবপ্রযুক্তি ও অতিক্ষুদ্র বিজ্ঞান</div>
+      </div>
+      <h2 class="section-title">ক্রায়োসার্জারি, বায়োমেট্রিক্স, জেনেটিক ইঞ্জিনিয়ারিং ও ন্যানো টেকনোলজি</h2>
+      <p class="section-lead">
+        অতিশীতল চিকিৎসা থেকে দেহের গঠন শনাক্তকরণ এবং ডিএনএ থেকে ন্যানোমিটার স্কেলের প্রযুক্তি—প্রতিটি বিষয়ের মূল পরিভাষা ও জনক।
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">ক্রায়োসার্জারি (Cryosurgery)</h3>
+          <p>গ্রিক <em>kryos</em> অর্থ <strong>বরফের মতো ঠান্ডা</strong> ও <em>surgery</em> অর্থ চিকিৎসা। অত্যধিক শীতল তাপমাত্রা প্রয়োগে অস্বাভাবিক বা রোগাক্রান্ত টিস্যু ধ্বংস করা হয় (ক্রায়োথেরাপি/ক্রায়োবায়োলজি)।</p>
+          <p><strong>ক্রায়োজেনিক এজেন্ট:</strong> তরল নাইট্রোজেন, তরল আর্গন গ্যাস, তরল কার্বন-ডাই-অক্সাইড, ডাই-মিথাইল ইথাইল প্রোপেন।</p>
+          <p><strong>চিকিৎসা:</strong> চামড়ার ক্যান্সার, ছোট টিউমার, তিল, আঁচিল, মেছতা; অভ্যন্তরীণ যকৃত, প্রস্টেট, ফুসফুস ও স্তন ক্যান্সার; Plantar Fasciitis ও Fibroma।</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">বায়োমেট্রিক্স (Biometrics)</h3>
+          <p>গ্রিক <em>bio</em> (প্রাণ) ও <em>metric</em> (পরিমাপ)। ব্যক্তির শারীরবৃত্তীয় বা আচরণগত বৈশিষ্ট্যের ভিত্তিতে অদ্বিতীয়ভাবে শনাক্তকরণ। আঙুলের ছাপের রেখার বাঁক ও শেষবিন্দু (minutiae) মেলায়।</p>
+          <p><strong>শারীরবৃত্তীয় (গঠনগত):</strong> ফেইস, আইরিস ও রেটিনা, ফিঙ্গার প্রিন্ট, হ্যান্ড জিওমেট্রি, ডিএনএ (DNA)।</p>
+          <p><strong>আচরণগত:</strong> ভয়েস (কণ্ঠস্বর), সিগনেচার (স্বাক্ষর), টাইপিং কী-স্ট্রোক, হাঁটার ধরন। এক বৈশিষ্ট্যে ইউনিমোডাল, একাধিক বৈশিষ্ট্যে মাল্টিমোডাল।</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">জেনেটিক ইঞ্জিনিয়ারিং</h3>
+          <p>কোষের জেনেটিক কাঠামো পরিবর্তন করে উন্নত বা অভিনব জীব উৎপাদন (যেমন—পুকুরে ইলিশের চাষ, হাইব্রিড ফসল, মিষ্টি ও উচ্চফলনশীল আম)। <strong>জিন</strong> হলো বংশগতির আণবিক একক।</p>
+          <p><strong>ক্রম:</strong> কোষ → নিউক্লিয়াস → ক্রোমোজোম → DNA (Deoxyribose Nucleic Acid) → জিন।</p>
+          <p><strong>জনক:</strong> <strong>পল বার্গ (Paul Berg)</strong>, যিনি ১৯৭২ সালে SV40 ও lambda virus-এর DNA যুক্ত করে প্রথম রিকম্বিন্যান্ট ডিএনএ অণু তৈরি করেন।</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">ন্যানো টেকনোলজি</h3>
+          <p>পারমাণবিক বা আণবিক স্কেলে (<span class="digit">১–১০০</span> ন্যানোমিটার) অতিক্ষুদ্র ডিভাইস তৈরির প্রযুক্তি। গ্রিক <em>nanos</em> শব্দের অর্থ <em>dwarf</em> (বামন)।</p>
+          <p><strong>পরিমাপ:</strong> <span class="digit">১ ন্যানোমিটার = ১০⁻⁹ মিটার</span> (১ মিটারের ১০০ কোটি ভাগের এক ভাগ)। ব্যবহার: চিপের ট্রানজিস্টর, ওষুধ পৌঁছানো, সানস্ক্রিন, কাপড়।</p>
+          <p><strong>জনক:</strong> মার্কিন পদার্থবিদ <strong>রিচার্ড ফাইনম্যান</strong> (১৯৫৯, <em>"There's Plenty of Room at the Bottom"</em> আলোচনা)।</p>
+        </article>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-head">পরীক্ষায় আসে</div>
+        <ul class="exam-list">
+          <li><strong>Cryo</strong> শব্দের অর্থ বরফের মতো ঠান্ডা; ক্রায়োসার্জারি প্রধানত <strong>চামড়ার ক্যান্সারের</strong> চিকিৎসায় আসে।</li>
+          <li><strong>স্বাক্ষর ও কণ্ঠস্বর</strong> আচরণগত বায়োমেট্রিক্স; আর <strong>আঙুলের ছাপ, আইরিস ও DNA</strong> শারীরবৃত্তীয় বায়োমেট্রিক্স।</li>
+          <li>জেনেটিক ইঞ্জিনিয়ারিংয়ের জনক <strong>পল বার্গ (১৯৭২)</strong> এবং ন্যানো প্রযুক্তির জনক <strong>রিচার্ড ফাইনম্যান (১৯৫৯)</strong>; ১ ন্যানোমিটার = <span class="digit">10⁻⁹ m</span>।</li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>অতিশীতল টিস্যু ধ্বংস (ক্রায়ো), দেহ-আচরণ যাচাই (বায়োমেট্রিক্স), জিন সংযোজন (জেনেটিক্স) ও পরমাণু স্কেল (ন্যানো)—সবই কম্পিউটার-নির্ভর আধুনিক বিজ্ঞান।</span>
+      </div>
+    </section>
+
+    <!-- Section 6: Office Automation, E-Commerce & Cyber Security -->
+    <section id="sec-office-cyber" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৬</span> কর্মক্ষেত্র, বাণিজ্য ও সাইবার নিরাপত্তা</div>
+      </div>
+      <h2 class="section-title">অফিস অটোমেশন, ই-কমার্স ও সাইবার অপরাধ প্রতিরোধ</h2>
+      <p class="section-lead">
+        ডিজিটাল অফিস পরিচালনা ও অনলাইন বাণিজ্যের পাশাপাশি ইন্টারনেটভিত্তিক হ্যাকিং, প্রতারণা এবং মেধাস্বত্বের ঝুঁকি জানা পরীক্ষার জন্য অপরিহার্য।
+      </p>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 class="card-title">অফিস অটোমেশন ও ই-কমার্সের চার ধরন</h3>
+          <p><strong>অফিস অটোমেশন:</strong> তথ্য ও যোগাযোগ প্রযুক্তির প্রয়োগে অফিসের ডকুমেন্ট তৈরি ও সংরক্ষণ, অভ্যন্তরীণ ও বহিঃযোগাযোগ এবং সিদ্ধান্ত বাস্তবায়ন ডিজিটাল পদ্ধতিতে সম্পন্ন করা।</p>
+          <p><strong>ই-কমার্স:</strong> ইন্টারনেটে পণ্য বা সেবা ক্রয়-বিক্রয় (alibaba.com, amazon.com, daraz.com.bd, rokomari.com)।</p>
+          <ul>
+            <li><strong>B2C (ব্যবসা → ভোক্তা):</strong> Apple থেকে আপনি, Bata, Apex।</li>
+            <li><strong>B2B (ব্যবসা → ব্যবসা):</strong> Car manufacturing, BATA থেকে Super Shop।</li>
+            <li><strong>C2B (ভোক্তা → ব্যবসা):</strong> Farmer থেকে Swapno বা Arong।</li>
+            <li><strong>C2C (ভোক্তা → ভোক্তা):</strong> Farmer থেকে আপনি।</li>
+          </ul>
+          <p><strong>সুবিধা ও অসুবিধা:</strong> সময় ও ভৌগোলিক সীমাবদ্ধতা দূর হয়, খরচ কম; অসুবিধা হলো দূরবর্তী অর্ডারে খরচ বেশি, লেনদেনের নিরাপত্তা ঝুঁকি ও আসল পণ্য না দেখা।</p>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">হ্যাকারের শ্রেণিবিভাগ ও সাইবার অপরাধ</h3>
+          <p><strong>সফটওয়্যার পাইরেসি:</strong> মালিকের অনুমতি ছাড়া সফটওয়্যার কপি, ব্যবহার বা নিজের নামে বিতরণ।</p>
+          <p><strong>হ্যাকার (Hat বা টুপি দিয়ে চিহ্নিত):</strong>
+            (১) <strong>White hat:</strong> ত্রুটি বের করে মালিককে দ্রুত জানায়;
+            (২) <strong>Grey hat:</strong> মনমতো কাজ করে (বেশিরভাগ হ্যাকার এ শ্রেণির);
+            (৩) <strong>Black hat:</strong> ত্রুটি কাজে লাগিয়ে সিস্টেম দখল বা ভাইরাস ছড়িয়ে নষ্ট করে।</p>
+          <p><strong>অন্যান্য অপরাধ:</strong> <strong>স্প্যাম</strong> (অপ্রয়োজনীয় অযাচিত ই-মেইল); <strong>স্পুফিং</strong> (ভুল তথ্য দিয়ে নেটওয়ার্ককে ধোঁকা দেওয়া); <strong>ফিশিং</strong> (আসল ব্যাংক/ওয়েবসাইট নকল করে পাসওয়ার্ড ও কার্ডের তথ্য চুরি); <strong>প্ল্যাজিয়ারিজম</strong> (অন্যের সাহিত্য বা গবেষণা নিজের নামে প্রকাশ)।</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: var(--space-md);">
+        <h3 class="card-title">ডিজিটাল ঝুঁকি ও বাংলাদেশের সাইবার আইন</h3>
+        <p><strong>স্বাস্থ্য ও পরিবেশ ঝুঁকি:</strong> চোখের চাপ, ঘাড় ও কবজির ব্যথা (RSI); পুরোনো ই-বর্জ্যে থাকা সিসা ও পারদ; ডিজিটাল বিভাজন। সমাধান: বিরতি, শক্ত পাসওয়ার্ড, দুই ধাপের যাচাই (2FA) ও পুনর্ব্যবহার।</p>
+        <p><strong>আইনের ধারাক্রম:</strong> ডিজিটাল নিরাপত্তা আইন ২০১৮ → সাইবার নিরাপত্তা আইন ২০২৩ → সাইবার সুরক্ষা অধ্যাদেশ ২০২৫ → <strong>সাইবার সুরক্ষা আইন, ২০২৬</strong>। ব্যক্তিগত তথ্যের সুরক্ষায়: <strong>ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬</strong>।</p>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-head">পরীক্ষায় আসে</div>
+        <ul class="exam-list">
+          <li><strong>B2C, B2B, C2B, C2C</strong>-এর উৎসভিত্তিক উদাহরণ (যেমন: কৃষক থেকে স্বপ্ন = C2B, বাটা থেকে সুপারশপ = B2B)।</li>
+          <li>বেশিরভাগ হ্যাকার <strong>Grey hat hacker</strong> ক্যাটাগরির মধ্যে পড়ে।</li>
+          <li>ভুয়া বা নকল ওয়েবসাইট বানিয়ে ব্যক্তিগত তথ্য ও পাসওয়ার্ড হাতিয়ে নেওয়া হলো <strong>ফিশিং (Phishing)</strong>।</li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>ডিজিটাল কর্মক্ষেত্র ও ই-কমার্স সময়-খরচ বাঁচায়, তবে ফিশিং, স্পুফিং, পাইরেসি ও হ্যাকিং থেকে বাঁচতে সচেতনতা ও শক্ত আইন অপরিহার্য।</span>
+      </div>
+    </section>
+
+    <!-- Section 7: Interactive Timeline -->
+    <section id="sec-timeline" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৭</span> ঐতিহাসিক বিবর্তন</div>
+      </div>
+      <h2 class="section-title">দৈনন্দিন জীবনে কম্পিউটারের সময়রেখা (১৮৯০–২০২২+)</h2>
+      <p class="section-lead">
+        ঘরজোড়া যন্ত্র থেকে পকেটের স্মার্টফোন ও মেট্রোর গেট পর্যন্ত গুরুত্বপূর্ণ মাইলফলকসমূহ।
+      </p>
+
+      <div class="btn-group" style="margin-bottom: var(--space-md);" role="group" aria-label="সময়রেখা ফিল্টার">
+        <button type="button" class="pill-btn active" onclick="filterTimeline('all', this)">সব মাইলফলক (১৫+)</button>
+        <button type="button" class="pill-btn" onclick="filterTimeline('early', this)">১৮৯০–১৯৬৭</button>
+        <button type="button" class="pill-btn" onclick="filterTimeline('chip', this)">১৯৭১–১৯৯১</button>
+        <button type="button" class="pill-btn" onclick="filterTimeline('modern', this)">২০০৭–২০২৬</button>
+      </div>
+
+      <div class="timeline-list" id="timeline-container">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>১৯৭১-এ এক চিপে প্রসেসর (ইন্টেল ৪০০৪) ও ১৯৯১-এ ওয়ার্ল্ড ওয়াইড ওয়েব কম্পিউটারকে ঘর, অফিস ও পকেটে পৌঁছে দিয়েছে।</span>
+      </div>
+    </section>
+
+    <!-- Section 8: Key-Facts Tables with Live Search -->
+    <section id="sec-tables" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৮</span> এক পাতায় রিভিশন ছক</div>
+      </div>
+      <h2 class="section-title">পরীক্ষার মূল তথ্য-ভান্ডার (তাৎক্ষণিক অনুসন্ধানযোগ্য ছক)</h2>
+<!-- VISUAL-ICT: ict63-keyfacts-table -->
+<div class="ict-visual" data-visual="ict63-keyfacts-table">
+<h3 class="ict-visual-title">চিত্র: দৈনন্দিন জীবনে কম্পিউটার: মূল তথ্য-ভান্ডার</h3>
+<table class="ict-table"><thead><tr><th>বিষয়</th><th>তথ্য</th></tr></thead><tbody><tr><td>OMR</td><td>Optical Mark Reader</td></tr><tr><td>OCR</td><td>Optical Character Recognition</td></tr><tr><td>MICR</td><td>Magnetic Ink Character Recognition</td></tr><tr><td>QR</td><td>Quick Response Code</td></tr><tr><td>RFID</td><td>Radio Frequency Identification</td></tr><tr><td>কোর ব্যাংকিং (CBS)</td><td>সব শাখার হিসাব এক কেন্দ্রীয় ডেটাবেজে</td></tr><tr><td>বিশ্বগ্রাম (১৯৬২)</td><td>মার্শাল ম্যাকলুহান (The Gutenberg Galaxy)</td></tr><tr><td>ব্যাংকিং</td><td>ইনপুট: কার্ড, PIN, OTP, MICR → আউটপুট: টাকা, রসিদ, SMS</td></tr></tbody></table>
+</div>
+
+      <p class="section-lead">
+        পূর্ণরূপ, খাতভিত্তিক যন্ত্র, ই-সেবা, জনক ও শর্টকাট—যেকোনো শব্দ লিখে বা বিভাগ বেছে মুহূর্তেই খুঁজে নিন।
+      </p>
+
+      <div class="search-toolbar">
+        <div class="search-input-wrap">
+          <label for="facts-search-input" class="field-label">তথ্য-ভান্ডারে খুঁজুন (যেমন: ওএমআর, ১৯৬২, সুইফট, পল বার্গ, পর্চা):</label>
+          <input type="search" id="facts-search-input" class="text-input" placeholder="এখানে বাংলা বা সংক্ষিপ্ত নাম লিখুন…" oninput="filterFactsTable()">
+        </div>
+        <div class="btn-group" role="group" aria-label="তথ্যের বিভাগ ফিল্টার">
+          <button type="button" class="pill-btn active" onclick="setFactCategory('all', this)">সব তথ্য</button>
+          <button type="button" class="pill-btn" onclick="setFactCategory('পূর্ণরূপ', this)">পূর্ণরূপ</button>
+          <button type="button" class="pill-btn" onclick="setFactCategory('আট খাত', this)">আট খাতের চক্র</button>
+          <button type="button" class="pill-btn" onclick="setFactCategory('ই-সেবা ও ব্যাংক', this)">ই-সেবা ও ব্যাংক</button>
+          <button type="button" class="pill-btn" onclick="setFactCategory('জনক ও আবিষ্কার', this)">জনক ও আবিষ্কার</button>
+          <button type="button" class="pill-btn" onclick="setFactCategory('শর্টকাট ও যন্ত্র', this)">শর্টকাট ও যন্ত্র</button>
+        </div>
+        <div class="dossier-meta" id="facts-count-label">মোট প্রদর্শিত তথ্য: ০টি</div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>বিভাগ</th>
+              <th>বিষয় / সংক্ষেপ</th>
+              <th>মূল তথ্য / পূর্ণরূপ / উদাহরণ</th>
+              <th>পরীক্ষার সহায়ক নোট</th>
+            </tr>
+          </thead>
+          <tbody id="facts-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>পূর্ণরূপ, জনক, ই-সেবা ও ব্যাংকিং যন্ত্রের পার্থক্যগুলো এক ছকে ঝালাই করলে পরীক্ষার আগে দ্রুত পুনরাবৃত্তি সম্ভব হয়।</span>
+      </div>
+    </section>
+
+    <!-- Section 9: Confusing Info & Corrections -->
+    <section id="sec-corrections" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">০৯</span> সতর্কতা ও সংশোধনী</div>
+      </div>
+      <h2 class="section-title">বিভ্রান্তিকর তথ্য ও জরুরি সংশোধনী (পরীক্ষার ফাঁদ এড়ান)</h2>
+      <p class="section-lead">
+        বিভিন্ন গাইড বা প্রশ্নব্যাংকে প্রায়ই বিভ্রান্তি বা ভুল উত্তর থাকে। মূল উৎস থেকে যাচাইকৃত সঠিক তথ্যগুলো মিলিয়ে নিন।
+      </p>
+
+      <div class="card-grid">
+        <div class="correction-card">
+          <h3 class="card-title">১. বিশ্বগ্রামের ধারণা কত সালে রূপ নেয়?</h3>
+          <div class="trap-row">ভুল / বিভ্রান্তি: পিডিএফের উত্তরমালায় ১৯৭০ সাল লেখা আছে।</div>
+          <div class="truth-row">সঠিক তথ্য: ১৯৬২ সাল (মার্শাল ম্যাকলুহান তাঁর The Gutenberg Galaxy বইয়ে উল্লেখ করেন)।</div>
+        </div>
+
+        <div class="correction-card">
+          <h3 class="card-title">২. কৃত্রিম বুদ্ধিমত্তার (AI) জনক কে?</h3>
+          <div class="trap-row">বিভ্রান্তি: অ্যালান টুরিং বনাম জন ম্যাকার্থি।</div>
+          <div class="truth-row">সঠিক তথ্য: ধারণার জনক অ্যালান টুরিং (১৯৫০, টুরিং টেস্ট); আর 'Artificial Intelligence' পরিভাষাটি প্রথম ব্যবহার করেন জন ম্যাকার্থি (১৯৫৬)।</div>
+        </div>
+
+        <div class="correction-card">
+          <h3 class="card-title">৩. সুইফট (SWIFT) কি সরাসরি টাকা পাঠায়?</h3>
+          <div class="trap-row">প্রশ্নব্যাংক: অন্য বিকল্প না থাকলে 'একটি পরিশোধ পদ্ধতি' উত্তর আসে।</div>
+          <div class="truth-row">প্রকৃত কাজ: SWIFT টাকা পাঠায় না; এটি ব্যাংকগুলোর মধ্যে নিরাপদ অর্থবার্তার নেটওয়ার্ক (কোড ৮ বা ১১ অক্ষর)। টাকা সরে হিসাবের খাতায়।</div>
+        </div>
+
+        <div class="correction-card">
+          <h3 class="card-title">৪. ব্যাংকের চেক পড়ে কোন যন্ত্র? (OCR বনাম MICR)</h3>
+          <div class="trap-row">বিভ্রান্তি: কিছু সূত্রে ওসিআর (OCR)-এর ব্যবহারে ব্যাংক লেখা থাকে।</div>
+          <div class="truth-row">সঠিক পার্থক্য: চেকের নিচের চৌম্বকীয় কালির সংখ্যা পড়ে MICR; আর OCR ছবি থেকে সম্পাদনাযোগ্য লেখা চেনে।</div>
+        </div>
+
+        <div class="correction-card">
+          <h3 class="card-title">৫. এটিএম, সিডিএম ও সিআরএম-এর পার্থক্য</h3>
+          <div class="trap-row">বিভ্রান্তি: সব এটিএম মেশিনে টাকা জমা দেওয়া যায় ভাবা।</div>
+          <div class="truth-row">সঠিক তথ্য: ATM শুধু টাকা তোলে, CDM শুধু জমা নেয়, আর CRM (Cash Recycling Machine) জমা ও উত্তোলন দুটোই করে।</div>
+        </div>
+
+        <div class="correction-card">
+          <h3 class="card-title">৬. ক্রায়োসার্জারির তরল ও স্ক্যানের বিকিরণ</h3>
+          <div class="trap-row">ভুল বিকল্প: ক্রায়োসার্জারিতে 'তরল ক্লোরিন' বা 'তরল সোডিয়াম ক্লোরাইড'; এবং MRI-তে এক্স-রশ্মি।</div>
+          <div class="truth-row">সঠিক তথ্য: ক্রায়োসার্জারিতে তরল নাইট্রোজেন বা আর্গন লাগে; MRI-তে চুম্বক ও বেতার তরঙ্গ (আয়নকারী বিকিরণ নেই), CT-তে এক্স-রশ্মি।</div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>বিশ্বগ্রাম ১৯৬২, টুরিং বনাম ম্যাকার্থি, SWIFT-এর বার্তা-নেটওয়ার্ক ও MICR-এর চৌম্বকীয় কালি—এই সূক্ষ্ম পার্থক্যগুলোই পরীক্ষায় এগিয়ে রাখে।</span>
+      </div>
+    </section>
+
+    <!-- Section 10: Interactive Flashcards -->
+    <section id="sec-flashcards" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">১০</span> সক্রিয় অনুশীলন</div>
+      </div>
+      <h2 class="section-title">ইন্টারঅ্যাকটিভ ফ্ল্যাশকার্ড (প্রতি বিভাগ থেকে ২টি করে মোট ১৮টি কার্ড)</h2>
+      <p class="section-lead">
+        কার্ডের ওপর ক্লিক করে বা 'কার্ড উল্টান' বোতামে ট্যাপ করে উত্তর যাচাই করুন। আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।
+      </p>
+
+      <div class="flashcard-stage">
+        <div class="flashcard-controls">
+          <div class="btn-group" role="group" aria-label="ফ্ল্যাশকার্ড ফিল্টার">
+            <button type="button" class="pill-btn active" onclick="filterFlashcards('all', this)">সব কার্ড (১৮)</button>
+            <button type="button" class="pill-btn" onclick="filterFlashcards('খাত ও ব্যাংকিং', this)">খাত ও ব্যাংকিং</button>
+            <button type="button" class="pill-btn" onclick="filterFlashcards('এমবেডেড ও বিজ্ঞান', this)">এমবেডেড ও বিজ্ঞান</button>
+            <button type="button" class="pill-btn" onclick="filterFlashcards('বিশ্বগ্রাম ও নিরাপত্তা', this)">বিশ্বগ্রাম ও নিরাপত্তা</button>
+          </div>
+          <div class="dossier-meta digit" id="flashcard-progress-text">কার্ড ১ / ১৮ · উল্টানো হয়েছে: ০টি</div>
+        </div>
+
+        <div class="flashcard-card" id="flashcard-el" tabindex="0" role="button" aria-pressed="false" aria-label="ফ্ল্যাশকার্ড উল্টাতে ট্যাপ করুন" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span class="cat-tag" id="fc-cat-front">বিভাগ</span>
+              <h3 class="sub-heading" id="fc-question" style="margin:0; color:var(--on-surface);">প্রশ্ন লোড হচ্ছে…</h3>
+              <span class="dossier-meta">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="cat-tag" id="fc-cat-back">উত্তর</span>
+              <p id="fc-answer" style="font-size:1.125rem; font-weight:600; margin:0; max-width:52ch;"></p>
+              <span class="dossier-meta" id="fc-hint"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <div class="btn-group">
+            <button type="button" class="secondary-btn" onclick="prevFlashcard()">আগের কার্ড</button>
+            <button type="button" class="primary-btn" onclick="flipFlashcard()">কার্ড উল্টান</button>
+            <button type="button" class="secondary-btn" onclick="nextFlashcard()">পরের কার্ড</button>
+          </div>
+          <button type="button" class="pill-btn" onclick="resetFlashcards()">ফ্ল্যাশকার্ড রিসেট</button>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা:</span>
+        <span>নিজে উত্তর মনে করে কার্ড উল্টানোর অনুশীলন স্মৃতিতে তথ্য দীর্ঘস্থায়ী করে।</span>
+      </div>
+    </section>
+
+    <!-- Section 11: Interactive MCQ Model Test (20 Questions) -->
+    <section id="sec-quiz" class="section-block">
+      <div class="section-bar">
+        <div class="section-index"><span class="index-badge digit">১১</span> চূড়ান্ত মূল্যায়ন</div>
+      </div>
+      <h2 class="section-title">মডেল টেস্ট: ২০টি বহুনির্বাচনী প্রশ্ন (বিসিএস ও মূল অধ্যায়সমূহ)</h2>
+      <p class="section-lead">
+        সব অধ্যায় থেকে সুষমভাবে বাছাইকৃত ২০টি প্রশ্ন (৪৭তম ও ৪৫তম বিসিএস-এর প্রশ্নসহ)। যেকোনো বিকল্পে ট্যাপ করলেই তাৎক্ষণিক সঠিক উত্তর ও ব্যাখ্যা দেখতে পাবেন।
+      </p>
+
+      <div class="quiz-hud">
+        <div>
+          <strong class="digit" id="quiz-answered-stat">উত্তর দেওয়া হয়েছে: ০ / ২০</strong>
+          <div class="dossier-meta digit" id="quiz-score-stat">সঠিক উত্তর: ০টি · নির্ভুলতা: ০%</div>
+        </div>
+        <button type="button" class="secondary-btn" onclick="retryQuiz()">আবার চেষ্টা করি</button>
+      </div>
+
+      <div class="quiz-list" id="quiz-container">
+        <!-- 20 MCQs rendered here -->
+      </div>
+
+      <div class="quiz-summary" id="quiz-summary-panel" hidden>
+        <h3 class="section-title" style="margin-bottom:var(--space-xs);">মডেল টেস্টের চূড়ান্ত ফলাফল</h3>
+        <p class="section-lead" id="quiz-final-headline" style="margin-bottom:var(--space-md);"></p>
+        <div class="breakdown-grid" id="quiz-breakdown-grid"></div>
+        <button type="button" class="primary-btn" onclick="retryQuiz()">আবার চেষ্টা করি</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p style="margin:0;">
+        উৎস: প্রদত্ত নোটবুকের পাঠ্যসূত্র (কার্যক্ষেত্রে কম্পিউটারের ব্যবহার এবং দৈনন্দিন জীবনে কম্পিউটার)। সকল তারিখ, নাম ও তথ্য মূল উৎসের ওপর ভিত্তি করে উপস্থাপিত।
+      </p>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================
+       1. DATA DEFINITIONS
+       ========================= */
+    const CYCLE_STEPS = [
+      {
+        title: `১. ইনপুট (নেয়)`,
+        text: `যন্ত্রটি বাইরে থেকে ডেটা বা সংকেত গ্রহণ করে। যেমন: এটিএম কার্ড ও পিন, ওএমআর খাতা, মাটির আর্দ্রতা সেন্সর, মেট্রো কার্ড কিংবা সিটি স্ক্যানের এক্স-রে সংকেত।`
+      },
+      {
+        title: `২. প্রক্রিয়া (ভাবে)`,
+        text: `আগে লেখা প্রোগ্রাম বা নিয়ম অনুযায়ী হিসাব করে। যেমন: কার্ডের পিন যাচাই, উত্তরমালা মেলানো, সেচের সিদ্ধান্ত নেওয়া বা শত শত কোণের এক্স-রে থেকে প্রস্থচ্ছেদ আঁকা।`
+      },
+      {
+        title: `৩. সংরক্ষণ (রাখে)`,
+        text: `প্রক্রিয়ার সময় ডেটাবেজ থেকে পুরোনো তথ্য আনে এবং নতুন ফল জমা রাখে। যেমন: কোর ব্যাংকিং ডেটাবেজ, রোগীর ইএইচআর (EHR), ফলের ডেটাবেজ, ক্লাউড বা চিপের ফ্ল্যাশ মেমোরি।`
+      },
+      {
+        title: `৪. আউটপুট (দেয়)`,
+        text: `ব্যবহারকারীর কাছে চূড়ান্ত ফল বা যন্ত্রের কাজ প্রকাশ করে। যেমন: নগদ টাকা ও এসএমএস, পর্চা ও সনদ, মেধাক্রম, পাম্প চালু হওয়া বা গেট খুলে যাওয়া।`
+      }
+    ];
+
+    const SECTORS_DATA = {
+      banking: {
+        title: `১. ব্যাংকিং: টাকা এখন ডেটাবেজের একটি সংখ্যা`,
+        body: `
+          <p><strong>কোর ব্যাংকিং (CBS):</strong> সব শাখার হিসাব এক কেন্দ্রীয় ডেটাবেজে থাকে; তাই যেকোনো শাখা বা এটিএম থেকে লেনদেন করা যায়।</p>
+          <p><strong>তিন যন্ত্রের পার্থক্য:</strong> <strong>ATM</strong> (Automated Teller Machine, প্রথম: লন্ডন, ২৭ জুন ১৯৬৭) শুধু টাকা তোলে ও ব্যালান্স দেখায়; <strong>CDM</strong> শুধু টাকা জমা নেয়; আর <strong>CRM</strong> (Cash Recycling Machine) জমা ও উত্তোলন দুটোই করে।</p>
+          <p><strong>POS, MICR, MFS ও বাংলা QR:</strong> দোকানে কার্ড পড়তে POS (কন্টাক্টলেসে NFC), চেকের নিচের চৌম্বকীয় কালির সংখ্যা পড়তে MICR (BACPS ২০১০), বিকাশ/নগদ/রকেটে MFS, এবং সব ব্যবসায় বাংলা QR বাধ্যতামূলক (জুলাই ২০২৬)।</p>
+          <p><strong>SWIFT ও নিরাপত্তা:</strong> SWIFT (১৯৭৩, বেলজিয়াম) ব্যাংকের মধ্যে নিরাপদ অর্থবার্তার নেটওয়ার্ক (কোড ৮ বা ১১ অক্ষর, যেমন DEUTDEFF); ফেব্রুয়ারি ২০১৬-তে বাংলাদেশ ব্যাংকের রিজার্ভ থেকে ১০ কোটি ১০ লাখ ডলার চুরিতে ভুয়া সুইফট বার্তা ব্যবহৃত হয়েছিল। নিরাপত্তার ৩ ভিত্তি: আপনি জানেন (PIN/পাসওয়ার্ড), আপনার কাছে আছে (কার্ড/OTP), আপনি নিজে (আঙুলের ছাপ/মুখ) — দুটি মিলিয়ে টু-ফ্যাক্টর অথেনটিকেশন; অনলাইনে HTTPS ও PKI এবং বিকেন্দ্রীভূত খাতায় ব্লকচেইন (প্রথম প্রয়োগ বিটকয়েন, ২০০৯)।</p>
+        `,
+        widget: `atm`
+      },
+      health: {
+        title: `২. স্বাস্থ্য: সংকেত থেকে ছবি, ছবি থেকে সিদ্ধান্ত`,
+        body: `
+          <p><strong>চিকিৎসায় ৩ কাজ (৪৫তম বিসিএস):</strong> তথ্য সংরক্ষণ (রোগীর ডেটাবেজ), ইমেজ বিশ্লেষণ (দেহের ভেতরের ছবি) ও রোগী পর্যবেক্ষণ (ICU-র মনিটর)।</p>
+          <p><strong>CT বনাম MRI ও অন্যান্য:</strong> <strong>CT</strong> (Computed Tomography)-তে এক্স-রশ্মি ও কম্পিউটার বহু কোণের মাপ থেকে প্রস্থচ্ছেদ (slice) আঁকে (গডফ্রে হাউন্সফিল্ড ও অ্যালান কোরম্যাক ১৯৭৯ সালে নোবেল পান; ঘনত্বের একক হাউন্সফিল্ড ইউনিট, পানি ০)। <strong>MRI</strong>-তে শক্তিশালী চুম্বক ও বেতার তরঙ্গ ব্যবহৃত হয় (আয়নকারী বিকিরণ নেই; পেসমেকারে সাবধানতা)। আলট্রাসনোগ্রাফিতে শব্দোত্তর তরঙ্গ, আর <strong>ECG</strong> হৃৎপিণ্ডের তড়িৎ সংকেত ডিজিটাল করে (হাইব্রিড কম্পিউটারের উদাহরণ)।</p>
+          <p><strong>হাসপাতাল ব্যবস্থা:</strong> EHR (Electronic Health Record), HIS (ভর্তি, বিল, শয্যা), PACS (CT-MRI-র ছবি রাখা), টেলিমেডিসিন (স্বাস্থ্য বাতায়ন ১৬২৬৩), রোবটিক সার্জারি (দা ভিঞ্চি সিস্টেম), ক্রায়োসার্জারি ও বায়োইনফরমেটিক্স (DNA ক্রম ও জিন)।</p>
+        `,
+        widget: `ct`
+      },
+      education: {
+        title: `৩. শিক্ষা: OMR খাতা থেকে অনলাইন ক্লাস`,
+        body: `
+          <p><strong>পাঠদান ও অনলাইন শিক্ষা:</strong> মাল্টিমিডিয়া সিমুলেশন, LMS, MOOC (Coursera, edX, Khan Academy), Zoom (বিনামূল্যের সভা ৪০ মিনিট), এবং বাংলাদেশের প্ল্যাটফর্ম <strong>মুক্তপাঠ, শিক্ষক বাতায়ন ও কিশোর বাতায়ন</strong>।</p>
+          <p><strong>পড়ার উপকরণ ও গবেষণা:</strong> ই-বুক (Kindle), ই-জার্নাল (অনলাইনে গবেষণাপত্র প্রকাশ), দূরশিক্ষণ। গবেষণায় Mean, Correlation ও Regression-এর জন্য পরিসংখ্যানের সফটওয়্যার এবং নকল ধরার সফটওয়্যার (Plagiarism প্রতিরোধে)।</p>
+          <p><strong>আলো, চুম্বক ও বেতারের পাঠক:</strong> <strong>OMR</strong> (Optical Mark Reader) খাতায় আলো ফেলে গাঢ় দাগ পড়ে (হালকা দাগ পড়ে না, দুটি দাগ দিলে বাতিল); <strong>OCR</strong> ছবি থেকে অক্ষর চিনে সম্পাদনাযোগ্য লেখা বানায়; <strong>BCR</strong> দোকানে/গ্রন্থাগারে বারকোড পড়ে; <strong>QR</strong> দ্বিমাত্রিক নকশা; <strong>RFID</strong> বেতার তরঙ্গে ট্যাগ চেনে।</p>
+        `,
+        widget: `none`
+      },
+      transport: {
+        title: `৪. যাতায়াত: অবস্থান, মেট্রো টিকিট ও সংকেত`,
+        body: `
+          <p><strong>GPS (তিনে জায়গা, চারে সময়):</strong> তিনটি উপগ্রহের বৃত্তের ছেদ-বিন্দুতে অবস্থান নির্ণয় (<strong>ট্রাইল্যাটারেশন</strong>), আর চতুর্থ উপগ্রহ ফোনের ঘড়ির ত্রুটি দূর করে। সংকেত আসে রেডিও তরঙ্গে (দূরত্ব = আলোর বেগ × সময়)।</p>
+          <p><strong>বিমান, জাহাজ ও রেল:</strong> বিমানে ফ্লাইট কম্পিউটার ও অটোপাইলট; জাহাজে GPS ও AIS (Automatic Identification System); রেলে আসন ও টিকিটের কেন্দ্রীয় ডেটাবেজ ও সিগন্যাল ইন্টারলকিং।</p>
+          <p><strong>মেট্রো ও সড়ক:</strong> ঢাকা মেট্রো MRT লাইন-৬ চালু ২৯ ডিসেম্বর ২০২২; কন্টাক্টলেস কার্ড ছোঁয়ালে ঢোকা-বের হওয়ার স্টেশন মিলিয়ে ভাড়া কাটে (MRT পাস ও র‌্যাপিড পাসে ১০% ছাড়)। গাড়িতে <strong>ECU</strong> (Electronic Control Unit) জ্বালানি, ABS ও এয়ারব্যাগ চালায়; ট্রাফিকে নম্বরপ্লেট চিনতে OCR ও টোল প্লাজায় RFID।</p>
+        `,
+        widget: `none`
+      },
+      govt: {
+        title: `৫. সরকার: লাইনের জায়গায় ডেটাবেজ (ই-গভর্ন্যান্স)`,
+        body: `
+          <p><strong>সব ই-সেবার ৫ অংশ:</strong> ডেটাবেজ, পরিচয় যাচাই (NID/আঙুলের ছাপ/OTP), পেমেন্ট গেটওয়ে, ডিজিটাল স্বাক্ষর (ই-নথির ভিত্তি) এবং যোগাযোগ (SMS, ৩৩৩ কল সেন্টার, ডিজিটাল সেন্টার)।</p>
+          <p><strong>প্রধান ই-সেবা:</strong> <strong>ই-পর্চা</strong> (খতিয়ান ও মৌজা ম্যাপ—ভূমি), <strong>ই-নামজারি</strong> (মালিকানা হালনাগাদ—ভূমি), <strong>ই-পুর্জি</strong> (চিনিকলে আখচাষির অনুমতিপত্র SMS-এ), <strong>ইএমটিএস</strong> (ডাক বিভাগ থেকে দ্রুত টাকা পাঠানো), <strong>ই-জিপি</strong> (অনলাইন দরপত্র; ২০১১ থেকে, PPR ২০২৫-এ বাধ্যতামূলক), <strong>ই-পাসপোর্ট</strong> (২২ জানুয়ারি ২০২০; PKI যাচাই), <strong>স্মার্ট NID</strong> (২০১৬ থেকে; ছবিসহ ভোটার তালিকা ২০০৮), ই-রিটার্ন ও ই-নথি।</p>
+          <p><strong>ভোট ও EVM:</strong> বাংলাদেশে প্রথম EVM ব্যবহৃত হয় ২০১০ সালে চট্টগ্রাম সিটি করপোরেশনের কয়েকটি কেন্দ্রে; ২০১৮-র জাতীয় নির্বাচনে কয়েকটি আসনে; ১২ ফেব্রুয়ারি ২০২৬-এর জাতীয় নির্বাচনে প্রবাসী, ভোট কর্মকর্তা ও বন্দিদের জন্য ডাকযোগে ভোট যুক্ত হয় (ভোটার প্রায় ১২ কোটি ৭৯ লাখ)।</p>
+        `,
+        widget: `none`
+      },
+      agri: {
+        title: `৬. কৃষি: সেন্সর, আবহাওয়ার মডেল ও কৃষকের ফোন`,
+        body: `
+          <p><strong>IoT, সেন্সর, ড্রোন ও GIS:</strong> মাটির আর্দ্রতা, তাপমাত্রা ও pH মেপে সেচের সিদ্ধান্ত নেওয়া হয় (চাকরির প্রশ্নের উত্তর: IoT ও Sensor)। কৃষি ড্রোন (UAV) ও উপগ্রহের ছবি দিয়ে রিমোট সেন্সিং এবং <strong>GIS</strong> (Geographic Information System) দিয়ে জমির খোপে খোপে মানচিত্র বিশ্লেষণ করা হয়।</p>
+          <p><strong>আবহাওয়া, তথ্য ও বাজার:</strong> ১৯৫০ সালে ENIAC-এ প্রথম কম্পিউটার আবহাওয়ার পূর্বাভাস শুরু হয় (Ensemble পূর্বাভাস পদ্ধতি)। সরকারি ই-কৃষি সেবা: কৃষি বাতায়ন, কৃষকের জানালা, কৃষকের ডিজিটাল ঠিকানা, কৃষি কল সেন্টার <strong>১৬১২৩</strong>, এবং দেশের প্রথম উন্মুক্ত কৃষি মার্কেট প্ল্যাটফর্ম <strong>ফুড ফর নেশন</strong>। গবেষণায় পাটের জিনোম ও বায়োইনফরমেটিক্স।</p>
+        `,
+        widget: `iot`
+      },
+      media: {
+        title: `৭. গণমাধ্যম, খেলা ও অফিস`,
+        body: `
+          <p><strong>গণমাধ্যম ও স্ট্রিমিং:</strong> পত্রিকায় DTP (বিজয় ও অভ্র), সরাসরি ছাপার প্লেট CTP (Computer to Plate) ও ওয়েবে CMS। টিভিতে IPTV ও OTT (ইন্টারনেট সংযোগ লাগে)। ভিডিও স্ট্রিমিংয়ে <strong>কোডেক</strong> আকার কমায় (যেমন ১০৮০p ১ মিনিটে ~১১,১৯৭ মেগাবাইট থেকে সংকুচিত হয়ে ~৩৮ মেগাবাইট) এবং কাছের <strong>CDN</strong> সার্ভার বাফারিং কমায়।</p>
+          <p><strong>খেলাধুলা:</strong> ফুটবলে <strong>VAR</strong> (Video Assistant Referee, বিশ্বকাপে প্রথম ২০১৮); ক্রিকেটে <strong>DRS</strong> (হক-আই, আল্ট্রাএজ ও হট স্পট তাপ-ক্যামেরা); দৌড়ে ফটো ফিনিশ।</p>
+          <p><strong>অফিস সফটওয়্যার ও শর্টকাট:</strong> ওয়ার্ড প্রসেসর (.docx, .txt, .pdf), স্প্রেডশিট (.xlsx), প্রেজেন্টেশন (.pptx), ডেটাবেজ (Oracle, SQL, Access)। শর্টকাট: Ctrl+C কপি, Ctrl+V পেস্ট, Ctrl+X কাট, Ctrl+S সেভ, <strong>F12 Save As</strong>, Ctrl+P প্রিন্ট, Shift+Enter লাইন-ব্রেক। সিডিতে ডেটা লেখাকে বলে <strong>Burning</strong>।</p>
+        `,
+        widget: `none`
+      },
+      home: {
+        title: `৮. ঘর ও স্মার্ট হোম: রাইস কুকার থেকে এআই সহকারী`,
+        body: `
+          <p><strong>হোম অটোমেশন ও স্মার্ট হোম:</strong> বাড়ির আলো, নিরাপত্তা ও তাপমাত্রা স্বয়ংক্রিয়ভাবে নিয়ন্ত্রণ। এমবেডেড যন্ত্র ইন্টারনেটে যুক্ত হলে হয় IoT; সরল "যদি-তবে" নিয়মে কাজ করে। রাইস কুকারে তলার সেন্সর ১০০° সেলসিয়াস ছাড়ালে পানি শেষ ধরে হিটার কমিয়ে দেয়।</p>
+          <p><strong>কণ্ঠ ও চ্যাট সহকারী (NLP ও Narrow AI):</strong> Siri (Apple), Alexa (Amazon), Gemini [আগের নাম Bard] (Google DeepMind), Cortana (Microsoft), ChatGPT [২০২২] (OpenAI)। এরা ভুল তথ্য আত্মবিশ্বাসের সাথে বানিয়ে দিলে তাকে <strong>হ্যালুসিনেশন</strong> বলে।</p>
+        `,
+        widget: `none`
+      }
+    };
+
+    const TIMELINE_DATA = [
+      { year: `১৮৯০`, group: `early`, title: `হলেরিথের পাঞ্চ কার্ড`, desc: `হারমান হলেরিথের ট্যাবুলেটিং যন্ত্র যুক্তরাষ্ট্রের আদমশুমারির হিসাব কয়েক বছরের কাজ থেকে অনেক কমিয়ে আনে; তাঁর কোম্পানি পরে IBM-এর অংশ হয়।` },
+      { year: `১৯৪৬`, group: `early`, title: `ENIAC: প্রথম সাধারণ-উদ্দেশ্যের ইলেকট্রনিক কম্পিউটার`, desc: `প্রায় ১৮ হাজার ভ্যাকুয়াম টিউব ও একটি বড় ঘর জুড়ে তৈরি; কামানের গোলার পথ হিসাব করতে বানানো হয়েছিল।` },
+      { year: `১৯৫০`, group: `early`, title: `কম্পিউটারে প্রথম আবহাওয়ার পূর্বাভাস ও টুরিং টেস্ট`, desc: `ENIAC-এ বায়ুমণ্ডলের সমীকরণ সমাধান করে ২৪ ঘণ্টার পূর্বাভাস। একই বছর অ্যালান টুরিং তাঁর বিখ্যাত "টুরিং টেস্ট" দিয়ে কৃত্রিম বুদ্ধিমত্তার ভিত্তি স্থাপন করেন (১৯৫৬ সালে জন ম্যাকার্থি AI পরিভাষা প্রবর্তন করেন)।` },
+      { year: `১৯৫৯`, group: `early`, title: `ন্যানো টেকনোলজির প্রথম ধারণা`, desc: `আমেরিকান পদার্থবিদ রিচার্ড ফাইনম্যান তাঁর "There's Plenty of Room at the Bottom" আলোচনায় পরমাণুর ম্যানিপুলেশনের ধারণা দেন।` },
+      { year: `১৯৬২`, group: `early`, title: `বিশ্বগ্রাম ও ভার্চুয়াল রিয়েলিটির সূচনা`, desc: `মার্শাল ম্যাকলুহান তাঁর "The Gutenberg Galaxy" বইয়ে বিশ্বগ্রাম ধারণা দেন এবং মর্টন হেইলিগ "সেনসোরামা সিমুলেটর" যন্ত্রে প্রথম ভার্চুয়াল রিয়েলিটির আত্মপ্রকাশ করেন।` },
+      { year: `১৯৬৪`, group: `early`, title: `বাংলাদেশে প্রথম কম্পিউটার`, desc: `ঢাকার পরমাণু শক্তি কেন্দ্রে গবেষণার হিসাবের জন্য IBM 1620 কম্পিউটার স্থাপন করা হয়।` },
+      { year: `১৯৬৭`, group: `early`, title: `বিশ্বের প্রথম ATM (লন্ডন)`, desc: `২৭ জুন ১৯৬৭ লন্ডনের বার্কলেজ ব্যাংকের এনফিল্ড শাখায় প্রথম এটিএম চালু হয় (তখন কার্ডের বদলে বিশেষ কাগজের ভাউচার লাগত)।` },
+      { year: `১৯৭১`, group: `chip`, title: `ইন্টেল ৪০০৪: এক চিপে পুরো মাইক্রোপ্রসেসর`, desc: `প্রথম বাণিজ্যিক মাইক্রোপ্রসেসর, যা কম্পিউটারকে ছোট গৃহস্থালি যন্ত্রের ভেতরে ঢোকার সুযোগ করে দেয়।` },
+      { year: `১৯৭২`, group: `chip`, title: `প্রথম রিকম্বিন্যান্ট ডিএনএ অণু`, desc: `জেনেটিক ইঞ্জিনিয়ারিংয়ের জনক পল বার্গ বানরের ভাইরাস SV40 ও lambda virus-এর DNA যুক্ত করে বিশ্বপ্রথম রিকম্বিন্যান্ট ডিএনএ তৈরি করেন।` },
+      { year: `১৯৭৩–১৯৭৪`, group: `chip`, title: `SWIFT প্রতিষ্ঠা ও দোকানে প্রথম বারকোড স্ক্যান`, desc: `১৯৭৩ সালে বেলজিয়ামে SWIFT গঠিত হয়। ২৬ জুন ১৯৭৪ যুক্তরাষ্ট্রের ওহাইওতে এক প্যাকেট চুইংগামে প্রথম বারকোড স্ক্যান হয়।` },
+      { year: `১৯৮১`, group: `chip`, title: `IBM PC: অফিস ও ঘরে ব্যক্তিগত কম্পিউটার`, desc: `ওয়ার্ড প্রসেসর ও স্প্রেডশিট সফটওয়্যার দিয়ে অফিসের কাগজের কাজ বদলে যায়।` },
+      { year: `১৯৯১`, group: `chip`, title: `ওয়ার্ল্ড ওয়াইড ওয়েব (WWW) সবার জন্য`, desc: `টিম বার্নার্স-লির ওয়েব থেকে ই-মেইল, ই-কমার্স, অনলাইন ব্যাংকিং ও ই-সেবার পথ তৈরি হয়।` },
+      { year: `২০০৭–২০০৯`, group: `modern`, title: `স্মার্টফোনের যুগ ও বিটকয়েন`, desc: `২০০৭ সালে আইফোন ও পরে অ্যান্ড্রয়েড কম্পিউটারকে পকেটে আনে; ২০০৯ সালে ব্লকচেইনের প্রথম প্রয়োগ বিটকয়েন আসে।` },
+      { year: `২০১০–২০২০`, group: `modern`, title: `বাংলাদেশে EVM, NPSB, স্মার্ট NID ও ই-পাসপোর্ট`, desc: `২০১০-এ চট্টগ্রামে প্রথম EVM ও BACPS; ২০১২-তে NPSB; ২০১৬-তে স্মার্ট NID; ২২ জানুয়ারি ২০২০-এ ই-পাসপোর্ট চালু।` },
+      { year: `২০২২`, group: `modern`, title: `ChatGPT ও ঢাকা মেট্রো MRT লাইন-৬`, desc: `৩০ নভেম্বর ChatGPT চালু হয় এবং ২৯ ডিসেম্বর ঢাকা মেট্রো MRT লাইন-৬ চালু হয়ে কন্টাক্টলেস কার্ডে ভাড়া কাটা শুরু করে।` }
+    ];
+
+    const FACTS_DATA = [
+      { cat: `পূর্ণরূপ`, key: `OMR`, val: `Optical Mark Reader`, note: `আলো ফেলে কালো দাগ পড়ে (MCQ খাতা)` },
+      { cat: `পূর্ণরূপ`, key: `OCR`, val: `Optical Character Recognition`, note: `ছবি থেকে সম্পাদনাযোগ্য অক্ষর চেনে` },
+      { cat: `পূর্ণরূপ`, key: `MICR`, val: `Magnetic Ink Character Recognition`, note: `ব্যাংকের চেকের নিচের চৌম্বকীয় কালি পড়ে` },
+      { cat: `পূর্ণরূপ`, key: `BCR`, val: `Bar Code Reader`, note: `সরু-মোটা দাগের সংখ্যা পড়ে (দোকান, গ্রন্থাগার)` },
+      { cat: `পূর্ণরূপ`, key: `QR`, val: `Quick Response Code`, note: `দ্বিমাত্রিক নকশা, ক্যামেরায় পড়া যায়` },
+      { cat: `পূর্ণরূপ`, key: `RFID`, val: `Radio Frequency Identification`, note: `বেতার তরঙ্গে ট্যাগের পরিচয় (টোল প্লাজা, গুদাম)` },
+      { cat: `পূর্ণরূপ`, key: `EHR`, val: `Electronic Health Record`, note: `রোগীর ইতিহাস ও পরীক্ষার ডিজিটাল ডেটাবেজ` },
+      { cat: `পূর্ণরূপ`, key: `HIS`, val: `Hospital Information System`, note: `রোগী ভর্তি, বিল, ওষুধ ও শয্যা ব্যবস্থাপনা` },
+      { cat: `পূর্ণরূপ`, key: `PACS`, val: `Picture Archiving and Communication System`, note: `CT-MRI-র ডিজিটাল ছবি রাখা ও পাঠানো` },
+      { cat: `পূর্ণরূপ`, key: `CT ও MRI`, val: `Computed Tomography / Magnetic Resonance Imaging`, note: `CT-তে এক্স-রশ্মি; MRI-তে চুম্বক ও বেতার তরঙ্গ` },
+      { cat: `পূর্ণরূপ`, key: `VAR ও DRS`, val: `Video Assistant Referee / Decision Review System`, note: `VAR ফুটবলের (২০১৮); DRS ক্রিকেটের` },
+      { cat: `পূর্ণরূপ`, key: `SWIFT`, val: `Society for Worldwide Interbank Financial Telecommunication`, note: `ব্যাংকগুলোর অর্থবার্তার নেটওয়ার্ক; কোড ৮ বা ১১ অক্ষর` },
+      { cat: `পূর্ণরূপ`, key: `GIS ও GPS`, val: `Geographic Information System / Global Positioning System`, note: `GIS মানচিত্র স্তরে বিশ্লেষণ; GPS ৩+১ উপগ্রহ` },
+      { cat: `পূর্ণরূপ`, key: `EVM ও HMD`, val: `Electronic Voting Machine / Head-Mounted Display`, note: `EVM ভোটে (২০১০ চট্টগ্রাম); HMD ভার্চুয়াল রিয়েলিটিতে` },
+      { cat: `আট খাত`, key: `ব্যাংকিং`, val: `ইনপুট: কার্ড, PIN, OTP, MICR → আউটপুট: টাকা, রসিদ, SMS`, note: `ATM-এ এমবেডেড, ব্যাংকে কোর ব্যাংকিং সার্ভার` },
+      { cat: `আট খাত`, key: `স্বাস্থ্য`, val: `ইনপুট: CT-MRI সংকেত, ECG → আউটপুট: ছবি, রিপোর্ট, অ্যালার্ম`, note: `ECG হাইব্রিড কম্পিউটারের উদাহরণ; স্বাস্থ্য বাতায়ন ১৬২৬৩` },
+      { cat: `আট খাত`, key: `কৃষি`, val: `ইনপুট: মাটির সেন্সর, ড্রোন ছবি → আউটপুট: সেচ চালু, পুর্জি SMS`, note: `IoT সেন্সর, GIS; কৃষি কল সেন্টার ১৬১২৩` },
+      { cat: `আট খাত`, key: `সরকার ও যাতায়াত`, val: `ইনপুট: NID, আঙুলের ছাপ, মেট্রো কার্ড → আউটপুট: পর্চা, সনদ, টিকিট`, note: `গাড়িতে ECU; মেট্রো গেটে এমবেডেড কম্পিউটার` },
+      { cat: `ই-সেবা ও ব্যাংক`, key: `কোর ব্যাংকিং (CBS)`, val: `সব শাখার হিসাব এক কেন্দ্রীয় ডেটাবেজে`, note: `হিসাব শাখার নয়, পুরো ব্যাংকের` },
+      { cat: `ই-সেবা ও ব্যাংক`, key: `NPSB`, val: `National Payment Switch Bangladesh (২০১২)`, note: `এক ব্যাংকের ATM-কে অন্য ব্যাংকের কার্ডের সাথে জোড়ে` },
+      { cat: `ই-সেবা ও ব্যাংক`, key: `CRM বনাম CDM`, val: `Cash Recycling Machine / Cash Deposit Machine`, note: `CRM জমা ও উত্তোলন দুটোই করে; CDM শুধু জমা নেয়` },
+      { cat: `ই-সেবা ও ব্যাংক`, key: `ই-পর্চা ও ই-নামজারি`, val: `খতিয়ান/মৌজা ম্যাপ অনুলিপি ও মালিকানা হালনাগাদ`, note: `ভূমি মন্ত্রণালয়ের সেবা; কল সেন্টার ৩৩৩` },
+      { cat: `ই-সেবা ও ব্যাংক`, key: `ই-পুর্জি ও ইএমটিএস`, val: `চিনিকলে আখ দেওয়ার অনুমতি (SMS) / ডাকঘর থেকে টাকা পাঠানো`, note: `ই-পুর্জি আখচাষির; ইএমটিএস বাংলাদেশ ডাক বিভাগের` },
+      { cat: `জনক ও আবিষ্কার`, key: `বিশ্বগ্রাম (১৯৬২)`, val: `মার্শাল ম্যাকলুহান (The Gutenberg Galaxy)`, note: `উত্তরমালায় ১৯৭০ থাকলে তা ভুল; সঠিক ১৯৬২` },
+      { cat: `জনক ও আবিষ্কার`, key: `কৃত্রিম বুদ্ধিমত্তা (AI)`, val: `অ্যালান টুরিং (জনক, ১৯৫০) ও জন ম্যাকার্থি (পরিভাষা, ১৯৫৬)`, note: `পঞ্চম প্রজন্মের কম্পিউটারে যুক্ত` },
+      { cat: `জনক ও আবিষ্কার`, key: `জেনেটিক ইঞ্জিনিয়ারিং (১৯৭২)`, val: `পল বার্গ (Paul Berg)`, note: `SV40 ও lambda virus থেকে প্রথম রিকম্বিন্যান্ট DNA` },
+      { cat: `জনক ও আবিষ্কার`, key: `ন্যানো টেকনোলজি (১৯৫৯)`, val: `রিচার্ড ফাইনম্যান (Richard Feynman)`, note: `১ ন্যানোমিটার = ১০⁻⁹ মিটার; nanos = dwarf` },
+      { cat: `জনক ও আবিষ্কার`, key: `ভার্চুয়াল রিয়েলিটি (১৯৬২)`, val: `মর্টন হেইলিগ (সেনসোরামা সিমুলেটর)`, note: `3D পরিবেশ; HMD, Data Glove ও Body Suit` },
+      { cat: `শর্টকাট ও যন্ত্র`, key: `প্রয়োজনীয় শর্টকাট`, val: `Ctrl+C (কপি), Ctrl+V (পেস্ট), Ctrl+X (কাট), Ctrl+S (সেভ)`, note: `F12 = Save As (Word); Shift+Enter = লাইন-ব্রেক` },
+      { cat: `শর্টকাট ও যন্ত্র`, key: `ফাইল ও সিডি`, val: `.txt (Notepad), .wav (শব্দ), .pdf (Portable Document Format)`, note: `সিডিতে ডেটা লেখাকে বলে Burning` }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { cat: `খাত ও ব্যাংকিং`, q: `কোর ব্যাংকিং সিস্টেম (CBS) কী?`, a: `সব শাখার হিসাব এক কেন্দ্রীয় ডেটাবেজে রাখা ব্যবস্থা।`, hint: `এর ফলে হিসাব নির্দিষ্ট শাখার বদলে ব্যাংকের হয়` },
+      { cat: `খাত ও ব্যাংকিং`, q: `কোন যন্ত্রে টাকা জমা ও উত্তোলন দুটোই করা যায়?`, a: `CRM (Cash Recycling Machine)।`, hint: `CDM শুধু জমা নেয় এবং ATM শুধু টাকা তোলে` },
+      { cat: `খাত ও ব্যাংকিং`, q: `অন্য ব্যাংকের এটিএম থেকে টাকা তুলতে বাড়তি কোন সুইচ কাজ করে?`, a: `NPSB (National Payment Switch Bangladesh, ২০১২)।`, hint: `নিজের ব্যাংকের এটিএমে NPSB লাগে না` },
+      { cat: `খাত ও ব্যাংকিং`, q: `সঠিক জিপিএস অবস্থানের জন্য কয়টি উপগ্রহ লাগে এবং চতুর্থটির কাজ কী?`, a: `৩টি উপগ্রহে অবস্থান (ট্রাইল্যাটারেশন) ও ৪র্থটি ফোনের ঘড়ির ত্রুটি কাটায়।`, hint: `তিনে জায়গা, চারে সময়; সংকেত রেডিও তরঙ্গে` },
+      { cat: `খাত ও ব্যাংকিং`, q: `ই-পুর্জি ও ইএমটিএস কোন খাত বা সংস্থার সেবা?`, a: `ই-পুর্জি চিনিকলের আখচাষিদের জন্য এবং ইএমটিএস বাংলাদেশ ডাক বিভাগের সেবা।`, hint: `ই-পর্চা ও ই-নামজারি ভূমি সংক্রান্ত সেবা` },
+      { cat: `খাত ও ব্যাংকিং`, q: `ফুটবল ও ক্রিকেটে ভিডিও সিদ্ধান্ত যাচাইয়ের ব্যবস্থার নাম কী?`, a: `ফুটবলে VAR (বিশ্বকাপে ২০১৮) এবং ক্রিকেটে DRS।`, hint: `হট স্পট ক্রিকেটের তাপ-ক্যামেরা` },
+      { cat: `এমবেডেড ও বিজ্ঞান`, q: `এমবেডেড সিস্টেমে প্রধানত কোন ডিভাইস ব্যবহৃত হয় (৪৭তম বিসিএস)?`, a: `মাইক্রোকন্ট্রোলার (MCU)।`, hint: `একই চিপে CPU, মেমোরি ও I/O থাকে; প্রোগ্রাম থাকে ROM/ফ্ল্যাশে (ফার্মওয়্যার)` },
+      { cat: `এমবেডেড ও বিজ্ঞান`, q: `পৃথিবীতে তৈরি প্রসেসরের কত শতাংশ এমবেডেড কম্পিউটারে যায়?`, a: `প্রায় ৯৮ শতাংশ প্রসেসর।`, hint: `রাইস কুকার, ওয়াশিং মেশিন, গাড়ি ও পেসমেকারে থাকে` },
+      { cat: `এমবেডেড ও বিজ্ঞান`, q: `জেনেটিক ইঞ্জিনিয়ারিংয়ের জনক কে এবং কবে প্রথম রিকম্বিন্যান্ট ডিএনএ তৈরি হয়?`, a: `পল বার্গ (Paul Berg), ১৯৭২ সালে।`, hint: `SV40 ও lambda virus-এর DNA সংযোগ ঘটিয়ে` },
+      { cat: `এমবেডেড ও বিজ্ঞান`, q: `ন্যানো টেকনোলজির জনক কে এবং ১ ন্যানোমিটার সমান কত মিটার?`, a: `রিচার্ড ফাইনম্যান (১৯৫৯); ১ ন্যানোমিটার = ১০⁻⁹ মিটার।`, hint: `গ্রিক nanos শব্দের অর্থ dwarf বা বামন` },
+      { cat: `এমবেডেড ও বিজ্ঞান`, q: `'Cryo' শব্দের অর্থ কী এবং ক্রায়োসার্জারিতে কোন গ্যাস ব্যবহৃত হয়?`, a: `'Cryo' অর্থ বরফের মতো ঠান্ডা; তরল নাইট্রোজেন বা আর্গন গ্যাস ব্যবহৃত হয়।`, hint: `চামড়ার ক্যান্সার, তিল, আঁচিল চিকিৎসায় ব্যবহৃত` },
+      { cat: `এমবেডেড ও বিজ্ঞান`, q: `স্বাক্ষর ও কণ্ঠস্বর কোন ধরনের বায়োমেট্রিক্স?`, a: `আচরণগত বায়োমেট্রিক্স।`, hint: `আঙুলের ছাপ, আইরিস, মুখ ও DNA হলো শারীরবৃত্তীয় বায়োমেট্রিক্স` },
+      { cat: `বিশ্বগ্রাম ও নিরাপত্তা`, q: `বিশ্বগ্রাম ধারণার জনক কে ও কবে এটি প্রকাশিত হয়?`, a: `মার্শাল ম্যাকলুহান, ১৯৬২ সালে (The Gutenberg Galaxy বইয়ে)।`, hint: `উত্তরমালায় ১৯৭০ লেখা থাকলে তা ভুল` },
+      { cat: `বিশ্বগ্রাম ও নিরাপত্তা`, q: `ভার্চুয়াল রিয়েলিটিতে HMD কী এবং এর আবিষ্কারক কে?`, a: `Head-Mounted Display; ১৯৬২ সালে মর্টন হেইলিগ সেনসোরামা যন্ত্র দিয়ে শুরু করেন।`, hint: `VR পুরো 3D জগৎ বানায়, AR আসল দৃশ্যে ছবি যোগ করে` },
+      { cat: `বিশ্বগ্রাম ও নিরাপত্তা`, q: `কৃত্রিম বুদ্ধিমত্তা (AI) কোন প্রজন্মের কম্পিউটারে যুক্ত এবং পরিভাষাটি কার?`, a: `পঞ্চম প্রজন্মে; পরিভাষার প্রবর্তক জন ম্যাকার্থি (১৯৫৬) ও ধারণার জনক অ্যালান টুরিং (১৯৫০)।`, hint: `রোবটকে কাজের প্রয়োজনে ৩৬০ ডিগ্রি ঘোরানো যায়` },
+      { cat: `বিশ্বগ্রাম ও নিরাপত্তা`, q: `কোন ক্যাটাগরির হ্যাকার সিস্টেমের ত্রুটি পেয়ে মালিককে জানিয়ে দেয়?`, a: `White hat hacker।`, hint: `বেশিরভাগ হ্যাকার Grey hat; ক্ষতিকারক হ্যাকার Black hat` },
+      { cat: `বিশ্বগ্রাম ও নিরাপত্তা`, q: `আসল ব্যাংক বা প্রতিষ্ঠানের ওয়েবসাইট নকল করে পাসওয়ার্ড চুরিকে কী বলে?`, a: `ফিশিং (Phishing)।`, hint: `মিথ্যা তথ্যে নেটওয়ার্ক বিভ্রান্ত করা হলো স্পুফিং` },
+      { cat: `বিশ্বগ্রাম ও নিরাপত্তা`, q: `কৃষক থেকে স্বপ্ন (Swapno)-তে পণ্য বিক্রি কোন ধরনের ই-কমার্স?`, a: `C2B (Consumer to Business)।`, hint: `B2C (Apple → আপনি), B2B (BATA → Super Shop), C2C (Farmer → আপনি)` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        cat: `এমবেডেড সিস্টেম`,
+        tag: `৪৭তম বিসিএস`,
+        q: `নিচের কোন ডিভাইসটি প্রধানত এমবেডেড সিস্টেমে ব্যবহৃত হয়?`,
+        opts: [`রাউটার`, `সুপার কম্পিউটার`, `হাই-এন্ড সার্ভার`, `মাইক্রোকন্ট্রোলার`],
+        ans: 3,
+        exp: `মাইক্রোকন্ট্রোলারের এক চিপেই প্রসেসর, মেমোরি ও ইনপুট-আউটপুট থাকে, যা এমবেডেড সিস্টেমের মূল মস্তিষ্ক।`
+      },
+      {
+        cat: `স্বাস্থ্য ও চিকিৎসা`,
+        tag: `৪৫তম বিসিএস`,
+        q: `চিকিৎসা ক্ষেত্রে কম্পিউটারের কাজ কোনটি?`,
+        opts: [`তথ্য সংরক্ষণ`, `ইমেজ বিশ্লেষণ`, `রোগী পর্যবেক্ষণ`, `উপরের সবগুলো`],
+        ans: 3,
+        exp: `হাসপাতালে EHR-এ তথ্য সংরক্ষণ, CT-MRI-তে ইমেজ বিশ্লেষণ এবং ICU-তে রোগী পর্যবেক্ষণ—তিনটিই কম্পিউটারের কাজ।`
+      },
+      {
+        cat: `ব্যাংকিং`,
+        tag: `ব্যাংকিং`,
+        q: `কোন যন্ত্রটির মাধ্যমে টাকা জমা ও উত্তোলন দুটোই করা যায়?`,
+        opts: [`MICR চেক`, `POS`, `ATM`, `CRM`],
+        ans: 3,
+        exp: `Cash Recycling Machine (CRM) একই যন্ত্রে টাকা জমা ও উত্তোলন দুটোই করে; CDM শুধু জমা নেয় এবং ATM শুধু তোলে।`
+      },
+      {
+        cat: `ব্যাংকিং`,
+        tag: `ব্যাংকিং`,
+        q: `অন্য ব্যাংকের এটিএম থেকে টাকা তোলার সময় বাড়তি কোন ধাপ লাগে?`,
+        opts: [`SWIFT`, `NPSB`, `RTGS`, `BACPS`],
+        ans: 1,
+        exp: `NPSB (National Payment Switch Bangladesh, ২০১২) এক ব্যাংকের কার্ডকে অন্য ব্যাংকের এটিএমের সাথে যুক্ত করে।`
+      },
+      {
+        cat: `ব্যাংকিং`,
+        tag: `সংশোধনী`,
+        q: `SWIFT সম্পর্কে নিচের কোনটি সবচেয়ে সঠিক?`,
+        opts: [`টাকা নিজে বহন করে`, `ব্যাংকের মধ্যে নিরাপদ অর্থবার্তা পাঠায়`, `শুধু বাংলাদেশের ব্যবস্থা`, `এটিএম-এর অপারেটিং সিস্টেম`],
+        ans: 1,
+        exp: `SWIFT টাকা সরায় না; এটি ব্যাংকের মধ্যে ৮ বা ১১ অক্ষরের কোডে নিরাপদ অর্থবার্তা পাঠানোর আন্তর্জাতিক নেটওয়ার্ক।`
+      },
+      {
+        cat: `শিক্ষা ও পাঠক`,
+        tag: `শিক্ষা`,
+        q: `বহুনির্বাচনী (MCQ) পরীক্ষার খাতা মূল্যায়নে কোনটি ব্যবহৃত হয়?`,
+        opts: [`OCR`, `OMR`, `MICR`, `BCR`],
+        ans: 1,
+        exp: `OMR (Optical Mark Reader) আলো ফেলে খাতার বৃত্তে গাঢ় কালো দাগ আছে কি না মাপে; হালকা দাগ পড়তে পারে না।`
+      },
+      {
+        cat: `স্বাস্থ্য ও চিকিৎসা`,
+        tag: `স্বাস্থ্য`,
+        q: `নিচের কোন মেডিকেল স্ক্যানে কোনো আয়নকারী বিকিরণ (Ionizing Radiation) নেই?`,
+        opts: [`এক্স-রে ও সিটি স্ক্যান`, `এমআরআই ও আলট্রাসনোগ্রাফি`, `শুধু সিটি স্ক্যান`, `কেবল এক্স-রে`],
+        ans: 1,
+        exp: `MRI-তে শক্তিশালী চুম্বক ও বেতার তরঙ্গ এবং আলট্রাসনোগ্রাফিতে শব্দোত্তর তরঙ্গ ব্যবহৃত হয়, তাই আয়নকারী বিকিরণ নেই।`
+      },
+      {
+        cat: `যাতায়াত ও জিপিএস`,
+        tag: `যাতায়াত`,
+        q: `মোবাইলে নির্ভুল জিপিএস (GPS) অবস্থান পেতে চতুর্থ উপগ্রহ কেন লাগে?`,
+        opts: [`ফোনের ঘড়ির ত্রুটি কাটাতে`, `রং ও মানচিত্র দেখাতে`, `ব্যাটারি সাশ্রয় করতে`, `ইন্টারনেট গতি বাড়াতে`],
+        ans: 0,
+        exp: `তিনটি উপগ্রহে অবস্থান নির্ণয় (ট্রাইল্যাটারেশন) হলেও দূরত্ব মাপতে সময়ের হিসাব লাগে, তাই ফোনের ঘড়ির ত্রুটি কাটাতে ৪র্থ উপগ্রহ লাগে।`
+      },
+      {
+        cat: `সরকার ও ই-সেবা`,
+        tag: `সরকার`,
+        q: `চিনিকলে আখ সরবরাহের অনুমতিপত্র এসএমএস-এ পাঠানোর সরকারি ই-সেবা কোনটি?`,
+        opts: [`ই-পর্চা`, `ই-নামজারি`, `ই-পুর্জি`, `ইএমটিএস`],
+        ans: 2,
+        exp: `ই-পুর্জি আখচাষিদের জন্য এসএমএস ভিত্তিক সেবা; ই-পর্চা ভূমির খতিয়ান ও ইএমটিএস ডাক বিভাগের অর্থ প্রেরণ সেবা।`
+      },
+      {
+        cat: `কৃষি ও গণমাধ্যম`,
+        tag: `কৃষি ও খেলা`,
+        q: `ফুটবলে ভিডিও দেখে রেফারির সিদ্ধান্ত যাচাই ও কৃষিতে মাটির আর্দ্রতা পর্যবেক্ষণে যথাক্রমে কী ব্যবহৃত হয়?`,
+        opts: [`DRS ও MICR`, `VAR ও IoT সেন্সর`, `হট স্পট ও OCR`, `ফটো ফিনিশ ও CRM`],
+        ans: 1,
+        exp: `ফুটবলে VAR (ক্রিকেটে DRS) এবং কৃষিতে মাটির আর্দ্রতা ও তাপমাত্রা পর্যবেক্ষণে IoT ও সেন্সর ব্যবহৃত হয়।`
+      },
+      {
+        cat: `মূল চক্র`,
+        tag: `মূল চক্র`,
+        q: `নিচের কোনটি রিয়েল-টাইম প্রসেসিংয়ের উদাহরণ?`,
+        opts: [`মাসের বেতন তৈরি`, `আদমশুমারির গণনা`, `গাড়ির এয়ারব্যাগ`, `বার্ষিক অডিট রিপোর্ট`],
+        ans: 2,
+        exp: `গাড়ির এয়ারব্যাগকে ধাক্কার মিলিসেকেন্ডের মধ্যেই সিদ্ধান্ত নিয়ে খুলতে হয়, তাই এটি রিয়েল-টাইম প্রসেসিং।`
+      },
+      {
+        cat: `সময়রেখা`,
+        tag: `ইতিহাস`,
+        q: `বাংলাদেশে প্রথম কম্পিউটার (IBM 1620) কত সালে ও কোথায় স্থাপিত হয়?`,
+        opts: [`১৯৬২ সালে, ঢাকা বিশ্ববিদ্যালয়ে`, `১৯৬৪ সালে, পরমাণু শক্তি কেন্দ্রে`, `১৯৭১ সালে, বুয়েটে`, `১৯৬৭ সালে, বাংলাদেশ ব্যাংকে`],
+        ans: 1,
+        exp: `১৯৬৪ সালে ঢাকার পরমাণু শক্তি কেন্দ্রে গবেষণার হিসাবের জন্য IBM 1620 কম্পিউটার স্থাপন করা হয়।`
+      },
+      {
+        cat: `বিশ্বগ্রাম`,
+        tag: `সংশোধনী`,
+        q: `বিশ্বগ্রামের (Global Village) ধারণা কত সালে মার্শাল ম্যাকলুহানের বইয়ে প্রকাশিত হয়?`,
+        opts: [`১৯৭০ সালে`, `১৯৬২ সালে`, `১৯৫৬ সালে`, `১৯৯১ সালে`],
+        ans: 1,
+        exp: `মার্শাল ম্যাকলুহান ১৯৬২ সালে তাঁর 'The Gutenberg Galaxy' বইয়ে বিশ্বগ্রাম ধারণা উল্লেখ করেন (১৯৭০ সালটি উত্তরমালার ভুল)।`
+      },
+      {
+        cat: `ভিআর ও এআই`,
+        tag: `এআই ও ভিআর`,
+        q: `ভার্চুয়াল রিয়েলিটিতে HMD কী এবং 'কৃত্রিম বুদ্ধিমত্তা' পরিভাষাটির প্রবর্তক কে?`,
+        opts: [`Head-Mounted Display ও জন ম্যাকার্থি`, `High Motion Device ও অ্যালান টুরিং`, `Head-Motion Detector ও পল বার্গ`, `Human Machine Display ও রিচার্ড ফাইনম্যান`],
+        ans: 0,
+        exp: `HMD অর্থ Head-Mounted Display; ১৯৫৬ সালে জন ম্যাকার্থি 'Artificial Intelligence' পরিভাষাটি প্রথম ব্যবহার করেন।`
+      },
+      {
+        cat: `রোবটিক্স ও ক্রায়ো`,
+        tag: `রোবটিক্স ও ক্রায়ো`,
+        q: `কাজের প্রয়োজনে রোবটকে কত ডিগ্রি কোণ পর্যন্ত ঘোরানো যায় এবং ক্রায়োসার্জারিতে কোন গ্যাস লাগে?`,
+        opts: [`১৮০ ডিগ্রি ও তরল ক্লোরিন`, `৩৬০ ডিগ্রি ও তরল নাইট্রোজেন`, `২৭০ ডিগ্রি ও সোডিয়াম ক্লোরাইড`, `৯০ ডিগ্রি ও অক্সিজেন`],
+        ans: 1,
+        exp: `রোবটকে ৩৬০ ডিগ্রি পর্যন্ত ঘোরানো যায় এবং ক্রায়োসার্জারিতে অতিশীতল ক্রায়োজেনিক এজেন্ট হিসেবে তরল নাইট্রোজেন বা আর্গন ব্যবহৃত হয়।`
+      },
+      {
+        cat: `বায়োমেট্রিক্স`,
+        tag: `বায়োমেট্রিক্স`,
+        q: `নিচের কোনটি আচরণগত (Behavioral) বায়োমেট্রিক্সের উদাহরণ?`,
+        opts: [`আঙুলের ছাপ`, `আইরিস স্ক্যান`, `হাতে করা স্বাক্ষর ও কণ্ঠস্বর`, `ডিএনএ (DNA)`],
+        ans: 2,
+        exp: `স্বাক্ষর, কণ্ঠস্বর, টাইপিং কী-স্ট্রোক ও হাঁটার ধরন আচরণগত বায়োমেট্রিক্স; বাকিগুলো শারীরবৃত্তীয়।`
+      },
+      {
+        cat: `জেনেটিক ও ন্যানো`,
+        tag: `জেনেটিক্স ও ন্যানো`,
+        q: `জেনেটিক ইঞ্জিনিয়ারিং ও ন্যানো টেকনোলজির জনক যথাক্রমে কে?`,
+        opts: [`পল বার্গ ও রিচার্ড ফাইনম্যান`, `মর্টন হেইলিগ ও অ্যালান টুরিং`, `জন ম্যাকার্থি ও হারমান হলেরিথ`, `টিম বার্নার্স-লি ও মার্শাল ম্যাকলুহান`],
+        ans: 0,
+        exp: `১৯৭২ সালে পল বার্গ প্রথম রিকম্বিন্যান্ট DNA (জেনেটিক ইঞ্জিনিয়ারিং) এবং ১৯৫৯ সালে রিচার্ড ফাইনম্যান ন্যানো টেকনোলজির ধারণা দেন।`
+      },
+      {
+        cat: `জেনেটিক ও ন্যানো`,
+        tag: `ন্যানো প্রযুক্তি`,
+        q: `১ ন্যানোমিটার সমান কত মিটার?`,
+        opts: [`10⁻⁶ মিটার`, `10⁻⁹ মিটার`, `10⁻¹² মিটার`, `10⁻³ মিটার`],
+        ans: 1,
+        exp: `১ মিটারের ১০০ কোটি ভাগের এক ভাগকে ১ ন্যানোমিটার বলে, অর্থাৎ 1 nm = 10⁻⁹ m।`
+      },
+      {
+        cat: `ই-কমার্স ও অফিস`,
+        tag: `ই-কমার্স`,
+        q: `কৃষক (Farmer) থেকে সরাসরি ব্যবসা প্রতিষ্ঠান (Swapno)-তে পণ্য বিক্রয় কোন ধরনের ই-কমার্স?`,
+        opts: [`B2C`, `B2B`, `C2B`, `C2C`],
+        ans: 2,
+        exp: `ভোক্তা বা উৎপাদনকারী ব্যক্তি থেকে ব্যবসা প্রতিষ্ঠানে লেনদেন হলে তা C2B (Consumer to Business)।`
+      },
+      {
+        cat: `সাইবার নিরাপত্তা`,
+        tag: `নিরাপত্তা`,
+        q: `কোনো সুপ্রতিষ্ঠিত ব্যাংক বা ওয়েবসাইটের চেহারা নকল করে প্রতারণার মাধ্যমে পাসওয়ার্ড ও কার্ডের তথ্য চুরিকে কী বলে?`,
+        opts: [`স্প্যামিং`, `ফিশিং (Phishing)`, `প্ল্যাজিয়ারিজম`, `হোয়াইট হ্যাট হ্যাকিং`],
+        ans: 1,
+        exp: `আসল ওয়েবসাইটের নকল তৈরি করে ব্যবহারকারীর ব্যক্তিগত তথ্য, পাসওয়ার্ড বা ক্রেডিট কার্ডের তথ্য সংগ্রহ করাই ফিশিং।`
+      }
+    ];
+
+    /* =========================
+       2. APP STATE & PERSISTENCE
+       ========================= */
+    const appState = {
+      theme: `light`,
+      atmMode: `other`,
+      ctStage: 1,
+      iotMoisture: 28,
+      iotRain: false,
+      fcCategory: `all`,
+      fcIndex: 0,
+      fcFlippedSet: [],
+      quizAnswers: {}
+    };
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* ignore transient save errors */
+        }
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const moon = document.getElementById(`theme-icon-moon`);
+      const sun = document.getElementById(`theme-icon-sun`);
+      const label = document.getElementById(`theme-toggle-text`);
+      if (moon && sun && label) {
+        if (appState.theme === `dark`) {
+          moon.style.display = `none`;
+          sun.style.display = `inline`;
+          label.textContent = `দিনের মোড`;
+        } else {
+          moon.style.display = `inline`;
+          sun.style.display = `none`;
+          label.textContent = `রাতের মোড`;
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      saveState();
+    }
+
+    /* =========================
+       3. NAVIGATION & SCROLL
+       ========================= */
+    function toggleMobileNav() {
+      const list = document.getElementById(`nav-chips-list`);
+      const btn = document.getElementById(`mobile-nav-toggle`);
+      if (!list || !btn) return;
+      const isOpen = list.classList.toggle(`open`);
+      btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+    }
+
+    function closeMobileNav() {
+      const list = document.getElementById(`nav-chips-list`);
+      const btn = document.getElementById(`mobile-nav-toggle`);
+      if (list) list.classList.remove(`open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress-bar`);
+      const wrap = document.getElementById(`scroll-progress-wrap`);
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
+      if (bar) bar.style.width = `${pct}%`;
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(pct));
+
+      const sections = document.querySelectorAll(`.section-block`);
+      const chips = document.querySelectorAll(`.nav-chip`);
+      let activeId = `sec-cycle`;
+      sections.forEach(function (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 140) activeId = sec.id;
+      });
+      chips.forEach(function (chip) {
+        const target = chip.getAttribute(`href`);
+        if (target === `#${activeId}`) chip.classList.add(`active`);
+        else chip.classList.remove(`active`);
+      });
+    }
+
+    /* =========================
+       4. CYCLE & SECTORS WIDGETS
+       ========================= */
+    function selectCycleStep(idx) {
+      const box = document.getElementById(`cycle-detail-box`);
+      const item = CYCLE_STEPS[idx];
+      if (!box || !item) return;
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`cycle-btn-${i}`);
+        if (btn) btn.classList.toggle(`active`, i === idx);
+      }
+      box.innerHTML = `<strong>${item.title}:</strong> ${item.text}`;
+    }
+
+    function selectSector(key) {
+      const panel = document.getElementById(`sector-panel-content`);
+      const data = SECTORS_DATA[key];
+      if (!panel || !data) return;
+
+      document.querySelectorAll(`.sector-tab`).forEach(function (t) {
+        t.classList.remove(`active`);
+      });
+      const activeBtn = document.getElementById(`tab-${key}`);
+      if (activeBtn) activeBtn.classList.add(`active`);
+
+      let extraHtml = ``;
+      if (data.widget === `atm`) {
+        extraHtml = `
+          <div class="mini-widget">
+            <div class="mini-widget-head">
+              <strong>এটিএম লেনদেনের ধাপ দেখুন (৬ ধাপ বনাম ৫ ধাপ):</strong>
+              <div class="btn-group">
+                <button type="button" class="pill-btn ${appState.atmMode === `other` ? `active` : ``}" onclick="setAtmMode('other')">অন্য ব্যাংকের কার্ড (৬ ধাপ)</button>
+                <button type="button" class="pill-btn ${appState.atmMode === `own` ? `active` : ``}" onclick="setAtmMode('own')">নিজের ব্যাংকের এটিএম (৫ ধাপ)</button>
+              </div>
+            </div>
+            <div class="flow-steps" id="atm-flow-steps"></div>
+          </div>
+        `;
+      } else if (data.widget === `ct`) {
+        extraHtml = `
+          <div class="mini-widget">
+            <div class="mini-widget-head">
+              <strong>সিটি (CT) স্ক্যানে কোণ বাড়লে ছবি কীভাবে স্পষ্ট হয়:</strong>
+              <div class="btn-group">
+                <button type="button" class="pill-btn ${appState.ctStage === 1 ? `active` : ``}" onclick="setCtStage(1)">১টি কোণ</button>
+                <button type="button" class="pill-btn ${appState.ctStage === 2 ? `active` : ``}" onclick="setCtStage(2)">২টি কোণ</button>
+                <button type="button" class="pill-btn ${appState.ctStage === 4 ? `active` : ``}" onclick="setCtStage(4)">৪টি+ কোণ</button>
+                <button type="button" class="pill-btn ${appState.ctStage === 0 ? `active` : ``}" onclick="setCtStage(0)">আসল প্রস্থচ্ছেদ</button>
+              </div>
+            </div>
+            <p id="ct-stage-desc" style="margin:0;"></p>
+          </div>
+        `;
+      } else if (data.widget === `iot`) {
+        extraHtml = `
+          <div class="mini-widget">
+            <div class="mini-widget-head">
+              <strong>স্মার্ট সেচ (IoT সেন্সর) সিদ্ধান্ত যাচাই করুন (সীমা: ৩৫% আর্দ্রতা):</strong>
+            </div>
+            <div class="control-row">
+              <div class="field-group">
+                <label for="iot-moisture-slider" class="field-label digit">মাটির আর্দ্রতা: <span id="iot-moisture-val">${appState.iotMoisture}%</span></label>
+                <input type="range" id="iot-moisture-slider" class="range-input" min="15" max="60" value="${appState.iotMoisture}" oninput="updateIotMoisture(this.value)">
+              </div>
+              <div class="btn-group">
+                <button type="button" class="pill-btn ${!appState.iotRain ? `active` : ``}" onclick="setIotRain(false)">বৃষ্টির পূর্বাভাস নেই</button>
+                <button type="button" class="pill-btn ${appState.iotRain ? `active` : ``}" onclick="setIotRain(true)">আজ বৃষ্টির পূর্বাভাস</button>
+              </div>
+            </div>
+            <div id="iot-status-box" class="status-banner"></div>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `<h3 class="card-title" style="margin-bottom:var(--space-sm);">${data.title}</h3>${data.body}${extraHtml}`;
+
+      if (data.widget === `atm`) renderAtmFlow();
+      if (data.widget === `ct`) renderCtStage();
+      if (data.widget === `iot`) renderIotStatus();
+    }
+
+    function setAtmMode(mode) {
+      appState.atmMode = mode;
+      selectSector(`banking`);
+      saveState();
+    }
+
+    function renderAtmFlow() {
+      const box = document.getElementById(`atm-flow-steps`);
+      if (!box) return;
+      const steps = appState.atmMode === `other`
+        ? [
+            { title: `১/৬ কার্ড ও PIN`, desc: `কীপ্যাডেই PIN এনক্রিপ্ট হয়; খোলা তারে যায় না।` },
+            { title: `২/৬ ATM কম্পিউটার`, desc: `অনুরোধ-বার্তা বানিয়ে ব্যাংকের নেটওয়ার্কে পাঠায়।` },
+            { title: `৩/৬ মালিক ব্যাংকের সুইচ`, desc: `কার্ড নিজের কি না দেখে অন্য ব্যাংক হলে NPSB-তে পাঠায়।` },
+            { title: `৪/৬ NPSB (২০১২)`, desc: `বাংলাদেশ ব্যাংকের সুইচ অন্য ব্যাংকের কার্ড ও ATM জোড়ে।`, npsb: true },
+            { title: `৫/৬ কোর ব্যাংকিং`, desc: `PIN, ব্যালান্স ও সীমা মিলিয়ে টাকা বাদ দেয়।` },
+            { title: `৬/৬ টাকা গোনা ও রসিদ`, desc: `সেন্সর নোট গোনে; না বের হলে reversal হয়; SMS আসে।` }
+          ]
+        : [
+            { title: `১/৫ কার্ড ও PIN`, desc: `কীপ্যাডেই PIN এনক্রিপ্ট হয়।` },
+            { title: `২/৫ ATM কম্পিউটার`, desc: `অনুরোধ-বার্তা পাঠায়।` },
+            { title: `৩/৫ মালিক ব্যাংকের সুইচ`, desc: `কার্ড নিজের হওয়ায় সোজা কোর ব্যাংকিংয়ে পাঠায়।` },
+            { title: `৪/৫ কোর ব্যাংকিং`, desc: `হিসাব যাচাই করে অনুমোদন দেয়।` },
+            { title: `৫/৫ টাকা গোনা ও রসিদ`, desc: `নোট বের করে এবং ফোনে SMS পাঠায়।` }
+          ];
+      box.innerHTML = steps.map(function (s) {
+        return `<div class="flow-step ${s.npsb ? `npsb-highlight` : ``}"><strong>${s.title}</strong><span>${s.desc}</span></div>`;
+      }).join(``);
+    }
+
+    function setCtStage(stage) {
+      appState.ctStage = stage;
+      selectSector(`health`);
+      saveState();
+    }
+
+    function renderCtStage() {
+      const desc = document.getElementById(`ct-stage-desc`);
+      if (!desc) return;
+      const map = {
+        1: `১টি কোণ: সাধারণ এক্স-রে-র মতোই শুধু বোঝা যায় কোন সারিতে ঘন বস্তু আছে; গভীরতা বা সঠিক অবস্থান বোঝা যায় না।`,
+        2: `২টি কোণ: আড়াআড়ি ও খাড়া মাপ যে বিন্দুতে কাটে সেখানে উজ্জ্বল হয়—অবস্থান ধরা পড়লেও ছায়া রয়ে যায়।`,
+        4: `৪টি+ কোণ: আসল সিটি স্ক্যান শত শত কোণের মাপ নিয়ে ফিল্টার করে ছায়া কমায়—এই বিপুল হিসাবের জন্যই নামে "Computed"।`,
+        0: `আসল প্রস্থচ্ছেদ (Slice): কম্পিউটার সব কোণের মাপ মিলিয়ে দেহের ভেতরের ঘন টিউমার বা আঘাতের স্পষ্ট ছবি আঁকে।`
+      };
+      desc.textContent = map[appState.ctStage] || map[1];
+    }
+
+    function updateIotMoisture(val) {
+      appState.iotMoisture = Number(val);
+      const valEl = document.getElementById(`iot-moisture-val`);
+      if (valEl) valEl.textContent = `${appState.iotMoisture}%`;
+      renderIotStatus();
+      saveState();
+    }
+
+    function setIotRain(hasRain) {
+      appState.iotRain = Boolean(hasRain);
+      selectSector(`agri`);
+      saveState();
+    }
+
+    function renderIotStatus() {
+      const box = document.getElementById(`iot-status-box`);
+      if (!box) return;
+      const m = appState.iotMoisture;
+      if (m < 35 && !appState.iotRain) {
+        box.className = `status-banner on`;
+        box.textContent = `পাম্প চালু: মাটি শুকনো (${m}%), বৃষ্টিও আসছে না—কৃষকের ফোনে বার্তা যাবে।`;
+      } else if (m < 35 && appState.iotRain) {
+        box.className = `status-banner off`;
+        box.textContent = `পাম্প বন্ধ: মাটি শুকনো (${m}%), তবে আজ বৃষ্টি আসছে; তাই পানি ও বিদ্যুৎ বাঁচবে।`;
+      } else {
+        box.className = `status-banner off`;
+        box.textContent = `পাম্প বন্ধ: মাটি যথেষ্ট ভেজা (${m}%, সীমা ৩৫%-এর বেশি বা সমান)।`;
+      }
+    }
+
+    /* =========================
+       5. ACCORDION
+       ========================= */
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) panel.hidden = expanded;
+    }
+
+    /* =========================
+       6. TIMELINE
+       ========================= */
+    let currentTimelineGroup = `all`;
+
+    function filterTimeline(group, btn) {
+      currentTimelineGroup = group;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-btn`).forEach(function (b) {
+          b.classList.remove(`active`);
+        });
+        btn.classList.add(`active`);
+      }
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById(`timeline-container`);
+      if (!container) return;
+      const items = currentTimelineGroup === `all`
+        ? TIMELINE_DATA
+        : TIMELINE_DATA.filter(function (i) { return i.group === currentTimelineGroup; });
+
+      container.innerHTML = items.map(function (item) {
+        return `
+          <div class="timeline-item">
+            <span class="timeline-year">${item.year}</span>
+            <h3 class="card-title" style="margin-bottom:var(--space-xs);">${item.title}</h3>
+            <p style="margin:0; color:var(--on-surface-variant);">${item.desc}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    /* =========================
+       7. KEY FACTS TABLE SEARCH
+       ========================= */
+    let currentFactCat = `all`;
+
+    function setFactCategory(cat, btn) {
+      currentFactCat = cat;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-btn`).forEach(function (b) {
+          b.classList.remove(`active`);
+        });
+        btn.classList.add(`active`);
+      }
+      filterFactsTable();
+    }
+
+    function filterFactsTable() {
+      const input = document.getElementById(`facts-search-input`);
+      const tbody = document.getElementById(`facts-table-body`);
+      const countEl = document.getElementById(`facts-count-label`);
+      if (!tbody) return;
+
+      const query = input ? input.value.trim().toLowerCase() : ``;
+      const filtered = FACTS_DATA.filter(function (row) {
+        const catMatch = currentFactCat === `all` || row.cat === currentFactCat;
+        if (!catMatch) return false;
+        if (!query) return true;
+        const hay = `${row.cat} ${row.key} ${row.val} ${row.note}`.toLowerCase();
+        return hay.indexOf(query) !== -1;
+      });
+
+      if (countEl) countEl.textContent = `মোট প্রদর্শিত তথ্য: ${toBnDigits(filtered.length)}টি`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td data-label="" colspan="4" style="text-align:center; padding:var(--space-lg); color:var(--on-surface-variant);">কোনো তথ্য পাওয়া যায়নি। অনুগ্রহ করে ভিন্ন শব্দ দিয়ে খুঁজুন অথবা 'সব তথ্য' নির্বাচন করুন।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return `
+          <tr>
+            <td data-label="বিভাগ"><span class="cat-tag">${row.cat}</span></td>
+            <td data-label="বিষয় / সংক্ষেপ"><strong>${row.key}</strong></td>
+            <td data-label="মূল তথ্য / পূর্ণরূপ">${row.val}</td>
+            <td data-label="পরীক্ষার নোট">${row.note}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    /* =========================
+       8. FLASHCARDS
+       ========================= */
+    function getFilteredFlashcards() {
+      if (appState.fcCategory === `all`) return FLASHCARDS_DATA;
+      return FLASHCARDS_DATA.filter(function (c) { return c.cat === appState.fcCategory; });
+    }
+
+    function filterFlashcards(cat, btn) {
+      appState.fcCategory = cat;
+      appState.fcIndex = 0;
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.pill-btn`).forEach(function (b) {
+          b.classList.remove(`active`);
+        });
+        btn.classList.add(`active`);
+      }
+      const el = document.getElementById(`flashcard-el`);
+      if (el) {
+        el.classList.remove(`flipped`);
+        el.setAttribute(`aria-pressed`, `false`);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      const card = list[appState.fcIndex];
+
+      const catFront = document.getElementById(`fc-cat-front`);
+      const catBack = document.getElementById(`fc-cat-back`);
+      const qEl = document.getElementById(`fc-question`);
+      const aEl = document.getElementById(`fc-answer`);
+      const hEl = document.getElementById(`fc-hint`);
+      const progEl = document.getElementById(`flashcard-progress-text`);
+
+      if (catFront) catFront.textContent = card.cat;
+      if (catBack) catBack.textContent = `${card.cat} — উত্তর`;
+      if (qEl) qEl.textContent = card.q;
+      if (aEl) aEl.textContent = card.a;
+      if (hEl) hEl.textContent = card.hint;
+      if (progEl) {
+        progEl.textContent = `কার্ড ${toBnDigits(appState.fcIndex + 1)} / ${toBnDigits(list.length)} · উল্টানো হয়েছে: ${toBnDigits(appState.fcFlippedSet.length)}টি`;
+      }
+    }
+
+    function flipFlashcard() {
+      const el = document.getElementById(`flashcard-el`);
+      if (!el) return;
+      const isFlipped = el.classList.toggle(`flipped`);
+      el.setAttribute(`aria-pressed`, isFlipped ? `true` : `false`);
+      const list = getFilteredFlashcards();
+      const card = list[appState.fcIndex];
+      if (card && appState.fcFlippedSet.indexOf(card.q) === -1) {
+        appState.fcFlippedSet.push(card.q);
+        renderFlashcard();
+        saveState();
+      }
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      const el = document.getElementById(`flashcard-el`);
+      if (el) {
+        el.classList.remove(`flipped`);
+        el.setAttribute(`aria-pressed`, `false`);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      const el = document.getElementById(`flashcard-el`);
+      if (el) {
+        el.classList.remove(`flipped`);
+        el.setAttribute(`aria-pressed`, `false`);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    function resetFlashcards() {
+      appState.fcIndex = 0;
+      appState.fcFlippedSet = [];
+      const el = document.getElementById(`flashcard-el`);
+      if (el) {
+        el.classList.remove(`flipped`);
+        el.setAttribute(`aria-pressed`, `false`);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    /* =========================
+       9. INTERACTIVE 20-MCQ QUIZ
+       ========================= */
+    const BN_LETTERS = [`ক`, `খ`, `গ`, `ঘ`];
+
+    function toBnDigits(num) {
+      const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/\d/g, function (d) { return map[Number(d)]; });
+    }
+
+    var quizPageIdx = 0;
+var quizVisibleTotal = 0;
+function quizPagerHtml() {
+  var total = quizVisibleTotal || 1;
+  var prevDis = quizPageIdx === 0 ? `disabled` : ``;
+  var isLast = quizPageIdx >= total - 1;
+  return `<div class="quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);"><button type="button" class="btn" id="quiz-prev-btn" ${prevDis} onclick="quizPrevPage()">পূর্ববর্তী প্রশ্ন</button><span class="dossier-meta">প্রশ্ন ${toBnDigits(quizPageIdx + 1)} / ${toBnDigits(total)}</span><button type="button" class="btn" id="quiz-next-btn" onclick="quizNextPage()">${isLast ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button></div>`;
+}
+function quizPrevPage() {
+  if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); }
+}
+function quizNextPage() {
+  if (quizPageIdx < quizVisibleTotal - 1) { quizPageIdx++; renderQuiz(); }
+  else {
+    var sum = document.querySelector(`[id*="quiz-summary"], [id*="quiz-stats"], [id*="quiz-scoreboard"], [id*="quiz-result"], [id*="quiz-final"]`);
+    if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+            quizVisibleTotal = QUIZ_QUESTIONS.length;
+      if (quizPageIdx >= quizVisibleTotal) quizPageIdx = Math.max(0, quizVisibleTotal - 1);
+      container.innerHTML = QUIZ_QUESTIONS.slice(quizPageIdx, quizPageIdx + 1).map(function (item, qIdx) {
+        qIdx = quizPageIdx;
+        const chosen = appState.quizAnswers[qIdx];
+        const answered = typeof chosen === `number`;
+        const isCorrect = answered && chosen === item.ans;
+
+        const optsHtml = item.opts.map(function (opt, oIdx) {
+          let cls = `quiz-opt`;
+          if (answered) {
+            if (oIdx === item.ans) cls += ` correct`;
+            else if (oIdx === chosen) cls += ` wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${answered ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${oIdx})">
+              <strong class="digit">${BN_LETTERS[oIdx]}.</strong>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const fbHtml = answered
+          ? `<div class="quiz-feedback ${isCorrect ? `correct` : `wrong`}">
+               <strong>${isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${BN_LETTERS[item.ans]}. ${item.opts[item.ans]}`}</strong>
+               <p style="margin:var(--space-xs) 0 0;">ব্যাখ্যা: ${item.exp}</p>
+             </div>`
+          : ``;
+
+        return `
+          <article class="quiz-q" id="quiz-q-${qIdx}">
+            <div class="quiz-q-meta">
+              <span class="cat-tag">${item.cat}</span>
+              <span class="dossier-meta">${item.tag} · প্রশ্ন ${toBnDigits(qIdx + 1)} / ${toBnDigits(QUIZ_QUESTIONS.length)}</span>
+            </div>
+            <h3 class="quiz-q-title">${toBnDigits(qIdx + 1)}. ${item.q}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${fbHtml}
+          </article>
+        `;
+      }).join(``) + quizPagerHtml();
+
+      updateQuizSummary();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (typeof appState.quizAnswers[qIdx] === `number`) return;
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function updateQuizSummary() {
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      const total = QUIZ_QUESTIONS.length;
+      const answeredCount = answeredKeys.length;
+      let correctCount = 0;
+
+      const catStats = {};
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (!catStats[q.cat]) catStats[q.cat] = { total: 0, correct: 0 };
+        catStats[q.cat].total += 1;
+        if (appState.quizAnswers[idx] === q.ans) {
+          correctCount += 1;
+          catStats[q.cat].correct += 1;
+        }
+      });
+
+      const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+      const ansStat = document.getElementById(`quiz-answered-stat`);
+      const scrStat = document.getElementById(`quiz-score-stat`);
+      if (ansStat) ansStat.textContent = `উত্তর দেওয়া হয়েছে: ${toBnDigits(answeredCount)} / ${toBnDigits(total)}`;
+      if (scrStat) scrStat.textContent = `সঠিক উত্তর: ${toBnDigits(correctCount)}টি · নির্ভুলতা: ${toBnDigits(pct)}%`;
+
+      const summaryPanel = document.getElementById(`quiz-summary-panel`);
+      const headline = document.getElementById(`quiz-final-headline`);
+      const grid = document.getElementById(`quiz-breakdown-grid`);
+      if (summaryPanel && headline && grid) {
+        if (answeredCount === total) {
+          summaryPanel.hidden = false;
+          headline.textContent = `আপনি ${toBnDigits(total)}টি প্রশ্নের মধ্যে ${toBnDigits(correctCount)}টির সঠিক উত্তর দিয়েছেন (${toBnDigits(Math.round((correctCount / total) * 100))}%)। নিচে অধ্যায়ভিত্তিক দক্ষতা দেখুন:`;
+          grid.innerHTML = Object.keys(catStats).map(function (cat) {
+            const st = catStats[cat];
+            const cpct = Math.round((st.correct / st.total) * 100);
+            return `
+              <div class="breakdown-item">
+                <div style="display:flex; justify-content:space-between; gap:8px; font-weight:600;">
+                  <span>${cat}</span>
+                  <span class="digit">${toBnDigits(st.correct)}/${toBnDigits(st.total)}</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${cpct}%;"></div></div>
+              </div>
+            `;
+          }).join(``);
+        } else {
+          summaryPanel.hidden = true;
+        }
+      }
+    }
+
+    function retryQuiz() {
+      quizPageIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      saveState();
+      const quizSec = document.getElementById(`sec-quiz`);
+      if (quizSec) quizSec.scrollIntoView({ behavior: `smooth` });
+    }
+
+    /* =========================
+       10. INITIALIZATION
+       ========================= */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.atmMode) appState.atmMode = saved.atmMode;
+            if (typeof saved.ctStage === `number`) appState.ctStage = saved.ctStage;
+            if (typeof saved.iotMoisture === `number`) appState.iotMoisture = saved.iotMoisture;
+            if (typeof saved.iotRain === `boolean`) appState.iotRain = saved.iotRain;
+            if (saved.fcCategory) appState.fcCategory = saved.fcCategory;
+            if (typeof saved.fcIndex === `number`) appState.fcIndex = saved.fcIndex;
+            if (Array.isArray(saved.fcFlippedSet)) appState.fcFlippedSet = saved.fcFlippedSet;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          /* start with defaults */
+        }
+      }
+
+      applyTheme(appState.theme);
+      selectCycleStep(0);
+      selectSector(`banking`);
+      renderTimeline();
+      filterFactsTable();
+      renderFlashcard();
+      renderQuiz();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3081 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>কম্পিউটার নেটওয়ার্ক</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Mina:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing Palette: Warm stone-white paper, deep petrol-teal, warm gold highlight */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-highlight: #f7ecc8;
+      --surface-teal-soft: #e6eff2;
+      --surface-danger-soft: #fbeae8;
+      --surface-success-soft: #e7f4ed;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5257;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dad5c9;
+
+      /* Accents */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --positive: #1f6b47;
+      --warning: #8f5c00;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Role-specific Bengali fonts */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Mina', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.75vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-card: 0 2px 8px rgba(23, 24, 26, 0.05);
+      --shadow-elevated: 0 6px 20px rgba(23, 24, 26, 0.09);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #14171a;
+      --surface-container-low: #1c2025;
+      --surface-container: #242930;
+      --surface-container-high: #2e343d;
+      --surface-highlight: #322a16;
+      --surface-teal-soft: #1a2d34;
+      --surface-danger-soft: #331e1d;
+      --surface-success-soft: #182e24;
+
+      --on-surface: #f1efe8;
+      --on-surface-variant: #b3b8c0;
+
+      --outline: #d7d2c6;
+      --outline-variant: #343b45;
+
+      --primary: #6cb8cf;
+      --on-primary: #14171a;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #7cc4e8;
+      --tertiary: #f2c96b;
+      --error: #f2746b;
+      --on-error: #14171a;
+      --positive: #63c796;
+      --warning: #f2c96b;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #63c796;
+      --data-4: #e67c6b;
+      --data-context: #525965;
+
+      --focus: #7cc4e8;
+      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    p, li, td, th, span, h1, h2, h3, h4 {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Page Container */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Typography Roles */
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    h1 {
+      font-size: var(--display-size);
+    }
+    h2 {
+      font-size: var(--headline-size);
+    }
+    h3, h4 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--secondary);
+    }
+    h3 {
+      font-size: var(--subhead-size);
+    }
+    .num {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums;
+    }
+    .ui-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Header */
+    .masthead {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .masthead-intro {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* Sticky Nav & Section Chips */
+    .sticky-nav-wrap {
+      position: sticky;
+      top: 4px;
+      z-index: 60;
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+    }
+    .tab-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .tab-chip {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tab-chip:hover {
+      background: var(--surface-container);
+    }
+    .tab-chip[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(31, 78, 95, 0.25);
+    }
+    .tab-chip.quiz-chip[aria-selected="false"] {
+      background: var(--surface-highlight);
+      color: var(--on-surface);
+      border-color: var(--tertiary);
+    }
+
+    /* Focus Rings */
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Global Live Search Bar */
+    .search-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-size: 0.925rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .search-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+    .search-results-box {
+      margin-top: var(--space-md);
+      display: none;
+    }
+    .search-results-box.active {
+      display: block;
+    }
+
+    /* Section Panels */
+    .section-panel {
+      display: none;
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .section-panel.active {
+      display: block;
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-intro {
+      margin: var(--space-sm) 0 var(--space-lg);
+      color: var(--on-surface);
+      max-width: 70ch;
+    }
+
+    /* Grid & Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .card p {
+      margin: var(--space-xs) 0 0;
+    }
+    .card-index {
+      font-family: var(--font-digits);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+      display: inline-block;
+      background: var(--surface-teal-soft);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin: var(--space-xs) 0;
+    }
+    .clean-list {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+    }
+    .clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Callouts: Exam Important, Correction Note, Key Summary */
+    .exam-callout {
+      background: var(--surface-highlight);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .exam-callout-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .conflict-box {
+      background: var(--surface-danger-soft);
+      border: 1px solid var(--error);
+      border-left: 5px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .conflict-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--error);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .source-tag {
+      display: inline-block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .mul-kotha {
+      background: var(--surface-teal-soft);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      font-weight: 500;
+    }
+    .mul-kotha strong {
+      font-family: var(--font-label);
+      color: var(--primary);
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    details.acc-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.acc-item summary {
+      list-style: none;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+    }
+    details.acc-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.acc-item summary .acc-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    details.acc-item[open] summary .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      padding: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Tables (Desktop table -> Mobile stacked cards at <= 640px) */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      margin: var(--space-md) 0 var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .table-caption-bar {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--secondary);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.data-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.7rem 0.9rem;
+      border-bottom: var(--section-rule);
+    }
+    table.data-table tbody td {
+      padding: 0.68rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Interactive Visual Boxes (SVG Schematics) */
+    .viz-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .viz-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .svg-stage {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      display: block;
+    }
+    .viz-readout {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+    }
+
+    /* Timeline */
+    .timeline-list {
+      position: relative;
+      padding-left: 1.75rem;
+      margin: var(--space-md) 0 var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-list::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      width: 3px;
+      background: var(--outline-variant);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.625rem;
+      top: 0.9rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+    .timeline-year {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      max-width: 640px;
+      margin: var(--space-md) auto;
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 230px;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-elevated);
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .flashcard-btn.flipped {
+      background: var(--surface-teal-soft);
+      border-color: var(--secondary);
+    }
+    .flashcard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .flashcard-prompt {
+      font-family: var(--font-subhead);
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .flashcard-answer {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      padding-top: var(--space-sm);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Quiz */
+    .quiz-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option-btn {
+      min-height: 48px;
+      width: 100%;
+      text-align: left;
+      padding: 0.7rem 1rem;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.correct {
+      background: var(--surface-success-soft);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-option-btn.wrong {
+      background: var(--surface-danger-soft);
+      border-color: var(--error);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background: var(--surface-success-soft);
+      border-left: 5px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background: var(--surface-danger-soft);
+      border-left: 5px solid var(--error);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile Rules (tested at 360px) */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .masthead, .card, .quiz-card {
+        padding: var(--space-md);
+      }
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+      .btn, .tab-chip, .theme-toggle {
+        width: 100%;
+      }
+      .tab-chip-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-xs);
+      }
+      .viz-controls .btn, .flashcard-controls .btn {
+        width: 100%;
+      }
+      /* Tables become stacked cards */
+      table.data-table thead {
+        display: none;
+      }
+      table.data-table,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table tbody tr {
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 2px solid var(--outline-variant);
+      }
+      table.data-table tbody td {
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed var(--outline-variant);
+      }
+      table.data-table tbody td:last-child {
+        border-bottom: none;
+      }
+      table.data-table tbody td::before {
+        content: attr(data-label) ': ';
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--secondary);
+        display: inline-block;
+        margin-right: 0.35rem;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+
+<style>
+.nav-chip.is-active,.nav-tab.is-active,.jump-chip.is-active,.tab-chip.is-active,.tab-btn.is-active,.chip-btn.is-active,.main-tab-btn.is-active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            বিসিএস ও আইসিটি সহায়িকা
+          </span>
+          <span class="dossier-meta num">৬ অধ্যায় · ২০ এমসিকিউ · ১৮ ফ্ল্যাশকার্ড</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="theme-toggle-label">রাত মোড</span>
+        </button>
+      </div>
+      <h1>কম্পিউটার নেটওয়ার্ক</h1>
+      <p class="masthead-intro">
+        নেটওয়ার্কের প্রকারভেদ, টপোলজি, ডিভাইস, ট্রান্সমিশন মোড ও মাধ্যম থেকে শুরু করে OSI/TCP-IP মডেল ও পোর্ট-প্রোটোকলের পূর্ণাঙ্গ পরীক্ষাভিত্তিক সংকলন। তথ্যগত বিভ্রান্তি ও বিগত বিসিএস প্রশ্নের সমাধানসহ দ্রুত রিভিশনের জন্য সাজানো।
+      </p>
+    </header>
+
+    <nav class="sticky-nav-wrap" aria-label="অধ্যায় ও অনুশীলনী নেভিগেশন">
+      <div class="tab-chip-list" role="tablist">
+        <button type="button" class="tab-chip" role="tab" id="tab-overview" aria-selected="true" onclick="switchTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-sec1" aria-selected="false" onclick="switchTab('sec1')">১. প্রকারভেদ ও সুইচিং</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-sec2" aria-selected="false" onclick="switchTab('sec2')">২. টপোলজি ও ডিভাইস</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-sec3" aria-selected="false" onclick="switchTab('sec3')">৩. ডেটা ও ট্রান্সমিশন</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-sec4" aria-selected="false" onclick="switchTab('sec4')">৪. মাধ্যম ও তারহীন</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-sec5" aria-selected="false" onclick="switchTab('sec5')">৫. OSI ও TCP/IP মডেল</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-sec6" aria-selected="false" onclick="switchTab('sec6')">৬. প্রোটোকল ও পোর্ট</button>
+        <button type="button" class="tab-chip" role="tab" id="tab-cards" aria-selected="false" onclick="switchTab('cards')">ফ্ল্যাশকার্ড</button>
+        <button type="button" class="tab-chip quiz-chip" role="tab" id="tab-quiz" aria-selected="false" onclick="switchTab('quiz')">২০ প্রশ্নের কুইজ</button>
+      </div>
+    </nav>
+
+    <!-- Live Search Bar -->
+    <section class="search-panel" aria-label="তাৎক্ষণিক তথ্য অনুসন্ধান">
+      <div class="search-row">
+        <div class="field-group">
+          <label for="global-search-input" class="field-label">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            সব অধ্যায়ের মূল তথ্য খুঁজুন (যেকোনো শব্দ লিখুন)
+          </label>
+          <input type="search" id="global-search-input" class="text-input" placeholder="যেমন: রাউটার, ৮০২.১১, পোর্ট ৪৪৩, সিমপ্লেক্স, সাবমেরিন, ARP..." oninput="handleGlobalSearch(this.value)">
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="clearGlobalSearch()">মুছে ফেলুন</button>
+      </div>
+      <div class="search-status num" id="global-search-status">সব ৬টি অধ্যায়ের গুরুত্বপূর্ণ তথ্যের সারণি থেকে তাৎক্ষণিক খুঁজুন।</div>
+      <div class="search-results-box" id="global-search-results">
+        <div class="table-wrap">
+          <div class="table-caption-bar">অনুসন্ধানের ফলাফল</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>অধ্যায়</th>
+                <th>বিষয় / পদ</th>
+                <th>মূল তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="global-search-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content">
+      <!-- ==================== OVERVIEW ==================== -->
+      <section id="panel-overview" class="section-panel active" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="section-header">
+          <h2>এক নজরে কম্পিউটার নেটওয়ার্ক: সারসংক্ষেপ ও কালপঞ্জি</h2>
+        </div>
+        <p class="section-intro">
+          ৩১তম থেকে ৫০তম বিসিএস পরীক্ষায় এই অধ্যায় থেকে অন্তত ২৫টি প্রশ্ন এসেছে। নিচে গুরুত্বপূর্ণ সূচক, এক পাতার রিভিশন তালিকা, ঐতিহাসিক কালপঞ্জি এবং যেকোনো অধ্যায়ে সরাসরি যাওয়ার পথ দেওয়া হলো।
+        </p>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-index">সূচক ০১</span>
+            <div class="stat-value num">২৫ বার</div>
+            <h3>বিসিএস প্রিলিতে উপস্থিতি</h3>
+            <p>৩১তম থেকে ৫০তম বিসিএসে আইসিটির সবচেয়ে বেশি আসা অধ্যায়গুলোর একটি।</p>
+          </article>
+          <article class="card">
+            <span class="card-index">সূচক ০২</span>
+            <div class="stat-value num">৭ ও ৪ স্তর</div>
+            <h3>OSI ও TCP/IP মডেল</h3>
+            <p>OSI মডেলে ৭টি স্তর (ISO ১৯৮৪) এবং TCP/IP মডেলে ৪টি স্তর (ARPANET ১৯৮৩)।</p>
+          </article>
+          <article class="card">
+            <span class="card-index">সূচক ০৩</span>
+            <div class="stat-value num">৪৮ বিট</div>
+            <h3>MAC অ্যাড্রেসের দৈর্ঘ্য</h3>
+            <p>প্রতিটি NIC কার্ডে ৬ বাইট বা ৪৮ বিটের অনন্য MAC ঠিকানা স্থায়ীভাবে সংরক্ষিত থাকে।</p>
+          </article>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            এক পাতার দ্রুত রিভিশন (দেখলে যা মনে করবেন)
+          </div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>প্রশ্নে যা দেখবেন</th>
+                  <th>সরাসরি যা মনে রাখবেন</th>
+                  <th>প্রাসঙ্গিক বিসিএস</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="প্রশ্নে">কিবোর্ড, টিভি, প্রিন্টার, মাউস</td><td data-label="উত্তর">সিমপ্লেক্স (একমুখী প্রবাহ)</td><td data-label="বিসিএস" class="num">৪৩তম</td></tr>
+                <tr><td data-label="প্রশ্নে">ওয়াকিটকি, ফ্যাক্স, Wi-Fi</td><td data-label="উত্তর">হাফ-ডুপ্লেক্স (পালাক্রমে দ্বিমুখী)</td><td data-label="বিসিএস">—</td></tr>
+                <tr><td data-label="প্রশ্নে">মোবাইল, টেলিফোন</td><td data-label="উত্তর">ফুল-ডুপ্লেক্স (একই সময়ে দ্বিমুখী)</td><td data-label="বিসিএস" class="num">৪০তম</td></tr>
+                <tr><td data-label="প্রশ্নে">আলোর পালস / পূর্ণ অভ্যন্তরীণ প্রতিফলন</td><td data-label="উত্তর">অপটিক্যাল ফাইবার</td><td data-label="বিসিএস" class="num">৩২, ৩৮, ৪৩তম</td></tr>
+                <tr><td data-label="প্রশ্নে">টিভি রিমোট কন্ট্রোল</td><td data-label="উত্তর">ইনফ্রারেড (প্রায় ৩০০ GHz–৪০০ THz)</td><td data-label="বিসিএস" class="num">৩৬, ৪০তম</td></tr>
+                <tr><td data-label="প্রশ্নে">ব্লুটুথ (PAN, পিকোনেট)</td><td data-label="উত্তর">IEEE 802.15 (দূরত্ব ১০–১০০ মি.)</td><td data-label="বিসিএস" class="num">৪০, ৪১, ৪৩, ৪৪তম</td></tr>
+                <tr><td data-label="প্রশ্নে">Wi-Fi (WLAN) / WiMAX (WMAN)</td><td data-label="উত্তর">Wi-Fi: 802.11 / WiMAX: 802.16</td><td data-label="বিসিএস" class="num">৩৬তম</td></tr>
+                <tr><td data-label="প্রশ্নে">LAN থেকে WAN সংযোগ</td><td data-label="উত্তর">রাউটার (একই প্রোটোকল)</td><td data-label="বিসিএস" class="num">৪৫, ৪৭তম</td></tr>
+                <tr><td data-label="প্রশ্নে">ভিন্ন প্রোটোকলের নেটওয়ার্ক সংযোগ</td><td data-label="উত্তর">গেটওয়ে (প্রোটোকল অনুবাদক)</td><td data-label="বিসিএস">—</td></tr>
+                <tr><td data-label="প্রশ্নে">TCP কোন স্তরের প্রোটোকল</td><td data-label="উত্তর">ট্রান্সপোর্ট লেয়ার (OSI-র ৪র্থ স্তর)</td><td data-label="বিসিএস" class="num">৫০তম</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3>নেটওয়ার্ক ও যোগাযোগ প্রযুক্তির ঐতিহাসিক কালপঞ্জি</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <span class="timeline-year num">১৯৬০ ও ১৯৬৬</span>
+            <p><strong>ফাইবার অপটিক্সের সূচনা:</strong> ১৯৬০ সালে নরিন্দর সিং কাপানি "ফাইবার অপটিক্স" শব্দটি দেন এবং ১৯৬৬ সালে চার্লস কাও বিশুদ্ধ কাচের তন্তুতে দূরবর্তী যোগাযোগের তত্ত্ব দেন (২০০৯ সালে নোবেল পুরস্কার)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year num">১৯৭৩ ও ১৯৮৩</span>
+            <p><strong>TCP/IP-এর যাত্রা:</strong> ১৯৭৩ সালে ভিন্ট সার্ফ ও বব কান TCP/IP-এর ধারণা দেন এবং ১৯৮৩ সালে ARPANET-এ এটি আনুষ্ঠানিকভাবে চালু হয়।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year num">১৯৭৭ ও ১৯৮৪</span>
+            <p><strong>OSI মডেল:</strong> ১৯৭৭ সালে ISO কাজ শুরু করে এবং ১৯৮৪ সালে OSI Reference Model (ISO 7498) প্রকাশিত হয়।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year num">১৯৯৬–২০১৯</span>
+            <p><strong>স্মার্টফোন ওএসের যুগ:</strong> Palm OS (১৯৯৬), Symbian (১৯৯৮), BlackBerry OS (১৯৯৯), iOS (২০০৭), Android (২০০৮), Windows Phone ও Bada (২০১০), Tizen (২০১২) এবং HarmonyOS (২০১৯)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year num">২০০৫/২০০৬ ও ২০১৭</span>
+            <p><strong>বাংলাদেশের সাবমেরিন ক্যাবল:</strong> SEA-ME-WE-4 (২০০৫/কক্সবাজার ২০০৬) এবং SEA-ME-WE-5 (২১ ফেব্রুয়ারি ২০১৭ চালু; ১০ ডিসেম্বর ২০১৭ বাণিজ্যিক, কুয়াকাটা)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year num">১২ মে ২০১৮ ও ২০২৬</span>
+            <p><strong>স্যাটেলাইট ও পরবর্তী ধাপ:</strong> ২০১৮-তে বাংলাদেশ স্যাটেলাইট-১ উৎক্ষেপণ (৫৭তম দেশ, ১১৯.১° পূর্ব); ২০২৫-এ নাম হালনাগাদ এবং ২০২৬-এর শেষে SEA-ME-WE-6 কক্সবাজারে চালুর লক্ষ্য।</p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="card">
+            <h3>অধ্যায়ভিত্তিক সরাসরি প্রবেশ</h3>
+            <p>নিচের যেকোনো বোতামে চাপ দিয়ে কাঙ্ক্ষিত অধ্যায়ে চলে যান।</p>
+            <div class="viz-controls" style="margin-top: var(--space-sm); margin-bottom: 0;">
+              <button type="button" class="btn btn-secondary" onclick="switchTab('sec1')">১. প্রকারভেদ</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('sec2')">২. টপোলজি</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('sec3')">৩. ডেটা ও মোড</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('sec4')">৪. মাধ্যম</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('sec5')">৫. মডেল</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('sec6')">৬. প্রোটোকল</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>নিজেকে যাচাই করুন</h3>
+            <p>৬টি অধ্যায় থেকে সমানভাবে সাজানো ২০টি এমসিকিউ ও ১৮টি ফ্ল্যাশকার্ড দিয়ে অনুশীলন করুন।</p>
+            <div class="viz-controls" style="margin-top: var(--space-sm); margin-bottom: 0;">
+              <button type="button" class="btn btn-primary" onclick="switchTab('quiz')">২০ প্রশ্নের কুইজ শুরু করি</button>
+              <button type="button" class="btn btn-highlight" onclick="switchTab('cards')">ফ্ল্যাশকার্ড দেখি</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 1 ==================== -->
+      <section id="panel-sec1" class="section-panel" role="tabpanel" aria-labelledby="tab-sec1">
+        <div class="section-header">
+          <h2>১. নেটওয়ার্কের মৌলিক ধারণা, প্রকারভেদ ও সুইচিং</h2>
+        </div>
+        <p class="section-intro">
+          দুই বা ততোধিক কম্পিউটার কোনো মাধ্যম ও নিয়মের সাহায্যে যুক্ত হয়ে তথ্য ও রিসোর্স আদান-প্রদান করলে তাকে কম্পিউটার নেটওয়ার্ক বলে (৩৫তম বিসিএস)। নেটওয়ার্কের তিনটি মূল উপাদান হলো প্রেরক, মাধ্যম ও গ্রাহক।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-index">রিসোর্স শেয়ার</span>
+            <h3>তিন ধরনের রিসোর্স</h3>
+            <ul class="clean-list">
+              <li><strong>হার্ডওয়্যার:</strong> এক প্রিন্টার একাধিক কম্পিউটারে ব্যবহার।</li>
+              <li><strong>সফটওয়্যার:</strong> একটি কপি কিনে নেটওয়ার্কের সবার মাঝে ব্যবহার।</li>
+              <li><strong>ইনফরমেশন:</strong> মূল সার্ভারের ডেটাবেজ বা ফাইল সবার সঙ্গে শেয়ার।</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-index">মালিকানা ও প্রবেশাধিকার</span>
+            <h3>ইন্টারনেট, ইন্ট্রানেট ও এক্সট্রানেট</h3>
+            <ul class="clean-list">
+              <li><strong>ইন্টারনেট:</strong> সবার জন্য উন্মুক্ত, পৃথিবীর বৃহত্তম পাবলিক নেটওয়ার্ক।</li>
+              <li><strong>ইন্ট্রানেট:</strong> প্রতিষ্ঠানের নিজস্ব প্রাইভেট নেটওয়ার্ক; বাইরের কেউ ঢুকতে পারে না।</li>
+              <li><strong>এক্সট্রানেট:</strong> ইন্ট্রানেটের অংশ, যেখানে নির্দিষ্ট বাইরের অংশীদার পাসওয়ার্ড দিয়ে ঢোকে।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Concentric Scale Explorer -->
+        <div class="viz-box">
+          <h3>ইন্টারঅ্যাক্টিভ নেটওয়ার্ক বিস্তৃতি (PAN থেকে WAN)</h3>
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">বিস্তৃতির ভিত্তিতে পাঁচ ধরনের নেটওয়ার্ক দেখতে যেকোনো স্তরে চাপ দিন:</p>
+          <div class="viz-controls">
+            <button type="button" class="btn btn-primary" id="scale-btn-PAN" onclick="selectNetScale('PAN')">PAN (~১০ মি.)</button>
+            <button type="button" class="btn btn-secondary" id="scale-btn-LAN" onclick="selectNetScale('LAN')">LAN (~১–১০ কিমি)</button>
+            <button type="button" class="btn btn-secondary" id="scale-btn-CAN" onclick="selectNetScale('CAN')">CAN (১–৫ কিমি)</button>
+            <button type="button" class="btn btn-secondary" id="scale-btn-MAN" onclick="selectNetScale('MAN')">MAN (~১০–১০০ কিমি)</button>
+            <button type="button" class="btn btn-secondary" id="scale-btn-WAN" onclick="selectNetScale('WAN')">WAN (বিশ্বব্যাপী)</button>
+          </div>
+          <svg class="svg-stage" viewBox="0 0 560 220" role="img" aria-label="নেটওয়ার্ক বিস্তৃতির চিত্র">
+            <rect id="svg-ring-WAN" x="10" y="10" width="540" height="200" rx="14" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2" onclick="selectNetScale('WAN')" style="cursor:pointer"/>
+            <text x="26" y="34" fill="var(--on-surface)" font-size="13" font-weight="700">WAN — দেশ, মহাদেশ ও পৃথিবী</text>
+
+            <rect id="svg-ring-MAN" x="30" y="44" width="500" height="156" rx="12" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" onclick="selectNetScale('MAN')" style="cursor:pointer"/>
+            <text x="46" y="66" fill="var(--on-surface)" font-size="13" font-weight="700">MAN — শহর ও মহানগর</text>
+
+            <rect id="svg-ring-CAN" x="55" y="76" width="450" height="114" rx="10" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2" onclick="selectNetScale('CAN')" style="cursor:pointer"/>
+            <text x="72" y="98" fill="var(--on-surface)" font-size="13" font-weight="700">CAN — বিশ্ববিদ্যালয় বা করপোরেট ক্যাম্পাস</text>
+
+            <rect id="svg-ring-LAN" x="85" y="108" width="390" height="72" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2" onclick="selectNetScale('LAN')" style="cursor:pointer"/>
+            <text x="102" y="129" fill="var(--on-surface)" font-size="13" font-weight="700">LAN — ভবন, অফিস বা ল্যাব</text>
+
+            <rect id="svg-ring-PAN" x="135" y="138" width="290" height="34" rx="6" fill="var(--primary)" stroke="var(--primary)" stroke-width="2" onclick="selectNetScale('PAN')" style="cursor:pointer"/>
+            <text id="svg-text-PAN" x="280" y="160" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">PAN — ব্যক্তির চারপাশ (~১০ মি.)</text>
+          </svg>
+          <div class="viz-readout" id="scale-readout">
+            <strong>PAN (Personal Area Network):</strong> ব্যক্তির আশপাশের ১০ মিটারের মধ্যে ব্লুটুথ, ইউএসবি ও ওয়াই-ফাই দিয়ে ফোন, ল্যাপটপ ও হেডসেট যুক্ত থাকে (WPAN: IEEE 802.15)।
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="acc-item" open>
+            <summary>
+              <span>নিয়ন্ত্রণ ও সেবাভিত্তিক প্রকারভেদ (Client-Server, P2P ও Hybrid)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>ক্লায়েন্ট-সার্ভার (কেন্দ্রীভূত):</strong> এক বা একাধিক ডেডিকেটেড সার্ভার থাকে; ইউজার লেভেল অ্যাক্সেস কন্ট্রোল ও নিরাপত্তা বেশি। ১০ থেকে হাজার ব্যবহারকারীর বড় প্রতিষ্ঠান ও ব্যাংকে উপযোগী।</li>
+                <li><strong>পিয়ার-টু-পিয়ার (P2P / বিকেন্দ্রীভূত):</strong> কেন্দ্রীয় সার্ভার নেই; প্রতিটি কম্পিউটারই ক্লায়েন্ট ও সার্ভার। ১০ জন বা তার কম ইউজার, বাসা বা ছোট ল্যাবে ব্যবহৃত (উদা: BitTorrent, ব্লুটুথ)।</li>
+                <li><strong>হাইব্রিড ও মালিকানা:</strong> ক্লায়েন্ট-সার্ভার ও P2P-এর সমন্বয়ে হাইব্রিড গঠিত। প্রাইভেট নেটওয়ার্ক একক মালিকানাধীন ও নিরাপদ; পাবলিক নেটওয়ার্কে (ইন্টারনেট) যে কেউ যুক্ত হতে পারে। <strong>VPN</strong> পাবলিক নেটওয়ার্কের ওপর প্রাইভেট নেটওয়ার্কের নিরাপত্তা নিশ্চিত করে।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>নেটওয়ার্ক সুইচিং: Message, Circuit ও Packet (৩৬তম বিসিএস লিখিত)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>Message Switching:</strong> পুরো ডেটা ব্লক বা মেসেজ একবারে পাঠানো হয়; এটি পুরোনো ও সময়সাপেক্ষ পদ্ধতি।</li>
+                <li><strong>Circuit Switching:</strong> প্রেরক ও গ্রাহকের মাঝে সরাসরি ডেডিকেটেড সংযোগ তৈরি করে সম্পূর্ণ ব্যান্ডউইথে ডেটা যায় (যেমন: সাধারণ টেলিফোন লাইন)।</li>
+                <li><strong>Packet Switching:</strong> ডেটাকে ছোট ছোট প্যাকেটে ভাগ করে পাঠানো হয়; প্রতিটি প্যাকেট স্বাধীনভাবে বিভিন্ন পথে গন্তব্যে পৌঁছে পুনরায় একত্রিত হয়। ইন্টারনেটে ব্যবহৃত প্রধান ও কার্যকর পদ্ধতি।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>সমাজ ও জীবনে কম্পিউটার নেটওয়ার্কের প্রভাব (৪৩তম বিসিএস লিখিত)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>যোগাযোগ ও শিক্ষা:</strong> ই-মেইল, সোশ্যাল মিডিয়া, ভিডিও কল এবং অনলাইন ক্লাস, ই-লার্নিং ও ডিজিটাল কন্টেন্ট।</li>
+                <li><strong>ব্যবসা ও ই-গভর্ন্যান্স:</strong> ই-কমার্স, অনলাইন ব্যাংকিং এবং জন্মনিবন্ধন, ট্যাক্স ও পাসপোর্ট আবেদন সহজীকরণ।</li>
+                <li><strong>স্বাস্থ্য ও কর্মসংস্থান:</strong> টেলিমেডিসিন, ডিজিটাল হেলথ রেকর্ড, ফ্রিল্যান্সিং ও রিমোট ওয়ার্ক। বাংলাদেশে ইউনিয়ন পর্যায় পর্যন্ত অপটিক্যাল ফাইবার পৌঁছে দিয়েছে <strong>ইনফো সরকার</strong> প্রকল্প।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            তথ্য যাচাই ও সংশোধনী নোট (বিস্তৃতি, গতি ও LAN স্ট্যান্ডার্ড)
+          </div>
+          <p>
+            <strong>১) LAN-এর IEEE স্ট্যান্ডার্ড:</strong> মূল পাঠে LAN/MAN স্ট্যান্ডার্ড পরিবার হলো <strong>IEEE 802</strong>; তারযুক্ত ইথারনেট <strong>IEEE 802.3</strong> ও ওয়াই-ফাই <strong>IEEE 802.11</strong>। লেকচার শিট ১৩-এর ২ নম্বর প্রশ্নে উত্তর হিসেবে "IEEE 802.1" দেওয়া হয়েছে—যা কেবল ব্রিজিং অংশ, পুরো LAN নয়।<br>
+            <strong>২) বিস্তৃতি ও গতির মান:</strong> নোটে WAN-এর বিস্তৃতিতে "১০মাইল/বিশ্বব্যাপী" ও ক্রমিকে "8." ছাপার ত্রুটি রয়েছে এবং একটি পুরোনো তুলনা সারণিতে WAN-এর গতি ১.৫ Mbps দেখানো হয়েছে—বাস্তবে এটি প্রযুক্তিভেদে টেরাবিট পর্যন্ত হয়।
+          </p>
+          <span class="source-tag">সূত্র: Computer Network, Topology &amp; Networking Devices শিট; নোট; ইন্টারনেট </span>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে (৩–৫টি মূল তথ্য)</div>
+          <ul class="clean-list">
+            <li>পার্সোনাল কম্পিউটার যুক্ত করে তৈরি হয় <strong>Network</strong> (৩৫তম বিসিএস)।</li>
+            <li>সবচেয়ে বেশি এলাকা জুড়ে বিস্তৃত থাকে <strong>WAN</strong> (৪৬তম বিসিএস); উদাহরণ: ইন্টারনেট।</li>
+            <li>বিশ্ববিদ্যালয়ের নিজস্ব নেটওয়ার্ক বা ক্যান্টনমেন্ট = <strong>CAN</strong> (১–৫ কিমি; Googleplex, Microsoft ক্যাম্পাস)।</li>
+            <li>ব্লুটুথ হলো <strong>PAN</strong> (৪০তম বিসিএস), যার ছোট নেটওয়ার্ককে বলে <strong>পিকোনেট</strong> (৪৪তম বিসিএস)।</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption-bar">অধ্যায় ১-এর মূল তথ্য সারণি</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ধরন</th>
+                <th>বিস্তৃতি</th>
+                <th>তারবিহীন রূপ / স্ট্যান্ডার্ড</th>
+                <th>উদাহরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="ধরন">PAN</td><td data-label="বিস্তৃতি" class="num">~১০ মিটার (ক্লাস ১-এ ১০০ মি.)</td><td data-label="তারবিহীন">WPAN (Bluetooth, IEEE 802.15)</td><td data-label="উদাহরণ">ফোন-হেডফোন, স্মার্টওয়াচ</td></tr>
+              <tr><td data-label="ধরন">LAN</td><td data-label="বিস্তৃতি" class="num">~১–১০ কিমি</td><td data-label="তারবিহীন">WLAN (Wi-Fi, IEEE 802.11)</td><td data-label="উদাহরণ">অফিস, স্কুল ল্যাব, একটি ভবন</td></tr>
+              <tr><td data-label="ধরন">CAN</td><td data-label="বিস্তৃতি" class="num">১–৫ কিমি</td><td data-label="তারবিহীন">ক্যাম্পাসজুড়ে Wi-Fi</td><td data-label="উদাহরণ">বিশ্ববিদ্যালয় ক্যাম্পাস, সেনানিবাস</td></tr>
+              <tr><td data-label="ধরন">MAN</td><td data-label="বিস্তৃতি" class="num">~১০–১০০ কিমি (একটি শহর)</td><td data-label="তারবিহীন">WMAN (WiMAX, IEEE 802.16)</td><td data-label="উদাহরণ">শহরের কেবল টিভি, ব্যাংকের শাখা</td></tr>
+              <tr><td data-label="ধরন">WAN</td><td data-label="বিস্তৃতি">দেশ, মহাদেশ, পৃথিবী</td><td data-label="তারবিহীন">WWAN (3G/4G/5G, স্যাটেলাইট)</td><td data-label="উদাহরণ">ইন্টারনেট (সবচেয়ে বড় WAN)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mul-kotha">
+          <strong>মূল কথা:</strong> প্যান হাতে, ল্যান ঘরে, ক্যান ক্যাম্পাসে, ম্যান শহরে, ওয়ান বিশ্বে—আর ইন্টারনেট চলে প্যাকেট সুইচিংয়ে।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 2 ==================== -->
+      <section id="panel-sec2" class="section-panel" role="tabpanel" aria-labelledby="tab-sec2">
+        <div class="section-header">
+          <h2>২. নেটওয়ার্ক টপোলজি ও নেটওয়ার্কিং ডিভাইস</h2>
+        </div>
+        <p class="section-intro">
+          নেটওয়ার্কে কম্পিউটার ও ডিভাইসগুলো কীভাবে পরস্পরের সঙ্গে সাজানো বা যুক্ত থাকে, সেই জ্যামিতিক বিন্যাসই টপোলজি। আর এই সংযোগ চালু রাখতে ব্যবহৃত হয় NIC, হাব, সুইচ, রাউটার ও গেটওয়ের মতো যন্ত্র।
+        </p>
+
+        <!-- Interactive Topology Breakdown Simulator -->
+        <div class="viz-box">
+          <h3>ইন্টারঅ্যাক্টিভ টপোলজি ও ভাঙন পরীক্ষা</h3>
+<!-- VISUAL-ICT: topology -->
+<div class="ict-visual" data-visual="topology">
+<h3 class="ict-visual-title">চিত্র: নেটওয়ার্ক টপোলজি নকশা (বাস/স্টার/রিং/মেশ)</h3>
+<svg viewBox="0 0 760 330" width="100%" role="img" aria-label="নেটওয়ার্ক টপোলজি নকশা (বাস/স্টার/রিং/মেশ)" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="170" height="220" rx="9" fill="#f1efe8" stroke="#174957"/><text x="105" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">বাস (Bus)</text><rect x="200" y="20" width="170" height="220" rx="9" fill="#f1efe8" stroke="#174957"/><text x="285" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">স্টার (Star)</text><rect x="380" y="20" width="170" height="220" rx="9" fill="#f1efe8" stroke="#174957"/><text x="465" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">রিং (Ring)</text><rect x="560" y="20" width="170" height="220" rx="9" fill="#f1efe8" stroke="#174957"/><text x="645" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">মেশ (Mesh)</text><line x1="35" y1="150" x2="175" y2="150" stroke="#174957" stroke-width="3"/><circle cx="60" cy="150" r="9" fill="#d99000" stroke="#174957"/><line x1="60" y1="159" x2="60" y2="180" stroke="#174957"/><rect x="51" y="180" width="18" height="14" rx="3" fill="#174957"/><circle cx="105" cy="150" r="9" fill="#d99000" stroke="#174957"/><line x1="105" y1="159" x2="105" y2="180" stroke="#174957"/><rect x="96" y="180" width="18" height="14" rx="3" fill="#174957"/><circle cx="150" cy="150" r="9" fill="#d99000" stroke="#174957"/><line x1="150" y1="159" x2="150" y2="180" stroke="#174957"/><rect x="141" y="180" width="18" height="14" rx="3" fill="#174957"/><circle cx="285" cy="150" r="10" fill="#174957"/><line x1="285" y1="150" x2="235" y2="95" stroke="#174957" stroke-width="1.6"/><circle cx="235" cy="95" r="9" fill="#d99000" stroke="#174957"/><line x1="285" y1="150" x2="335" y2="95" stroke="#174957" stroke-width="1.6"/><circle cx="335" cy="95" r="9" fill="#d99000" stroke="#174957"/><line x1="285" y1="150" x2="235" y2="205" stroke="#174957" stroke-width="1.6"/><circle cx="235" cy="205" r="9" fill="#d99000" stroke="#174957"/><line x1="285" y1="150" x2="335" y2="205" stroke="#174957" stroke-width="1.6"/><circle cx="335" cy="205" r="9" fill="#d99000" stroke="#174957"/><line x1="465" y1="98" x2="514" y2="134" stroke="#174957" stroke-width="1.8"/><circle cx="465" cy="98" r="9" fill="#d99000" stroke="#174957"/><line x1="514" y1="134" x2="496" y2="192" stroke="#174957" stroke-width="1.8"/><circle cx="514" cy="134" r="9" fill="#d99000" stroke="#174957"/><line x1="496" y1="192" x2="434" y2="192" stroke="#174957" stroke-width="1.8"/><circle cx="496" cy="192" r="9" fill="#d99000" stroke="#174957"/><line x1="434" y1="192" x2="416" y2="134" stroke="#174957" stroke-width="1.8"/><circle cx="434" cy="192" r="9" fill="#d99000" stroke="#174957"/><line x1="416" y1="134" x2="465" y2="98" stroke="#174957" stroke-width="1.8"/><circle cx="416" cy="134" r="9" fill="#d99000" stroke="#174957"/><line x1="600" y1="95" x2="690" y2="95" stroke="#174957" stroke-width="1.2"/><line x1="600" y1="95" x2="600" y2="205" stroke="#174957" stroke-width="1.2"/><line x1="600" y1="95" x2="690" y2="205" stroke="#174957" stroke-width="1.2"/><line x1="690" y1="95" x2="600" y2="205" stroke="#174957" stroke-width="1.2"/><line x1="690" y1="95" x2="690" y2="205" stroke="#174957" stroke-width="1.2"/><line x1="600" y1="205" x2="690" y2="205" stroke="#174957" stroke-width="1.2"/><circle cx="600" cy="95" r="9" fill="#d99000" stroke="#174957"/><circle cx="690" cy="95" r="9" fill="#d99000" stroke="#174957"/><circle cx="600" cy="205" r="9" fill="#d99000" stroke="#174957"/><circle cx="690" cy="205" r="9" fill="#d99000" stroke="#174957"/><text x="380" y="280" text-anchor="middle" font-size="13" fill="#4d5156">একটি সংযোগ ভাঙলে: বাসে পুরো নেটওয়ার্ক, স্টারে শুধু ওই নোড, রিংয়ে পুরো রিং, মেশে কিছুই থামে না</text></svg>
+</div>
+
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">টপোলজি নির্বাচন করে "ভাঙন পরীক্ষা" বোতামে চাপ দিন—কোন অংশ নষ্ট হলে নেটওয়ার্কে কী ঘটে তা সরাসরি দেখুন।</p>
+          <div class="viz-controls">
+            <button type="button" class="btn btn-primary" id="topo-btn-star" onclick="selectTopology('star')">স্টার</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-bus" onclick="selectTopology('bus')">বাস</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-ring" onclick="selectTopology('ring')">রিং</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-tree" onclick="selectTopology('tree')">ট্রি</button>
+            <button type="button" class="btn btn-secondary" id="topo-btn-mesh" onclick="selectTopology('mesh')">মেশ</button>
+          </div>
+          <svg id="topology-svg" class="svg-stage" viewBox="0 0 560 240" role="img" aria-label="নেটওয়ার্ক টপোলজি নকশা"></svg>
+          <div class="viz-controls" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            <button type="button" class="btn btn-highlight" id="topo-break-btn" onclick="toggleTopologyFault()">হাব নষ্ট করুন</button>
+          </div>
+          <div class="viz-readout" id="topo-readout">
+            <strong>স্টার টপোলজি:</strong> কেন্দ্রে হাব বা সুইচ থাকে। একটি কম্পিউটার নষ্ট হলে অন্যগুলো সচল থাকে; তবে কেন্দ্রীয় হাব/সুইচ নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয়ে যায়।
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-index">মেশ সূত্র</span>
+            <h3>মেশ টপোলজির লিংক সংখ্যা</h3>
+            <div class="stat-value num">n(n - ১) ÷ ২</div>
+            <p>৫টি কম্পিউটারের ফুল মেশে মোট সংযোগ: <strong class="num">৫ × ৪ ÷ ২ = ১০টি</strong>। সবচেয়ে নির্ভরযোগ্য হলেও খরচ ও তার সবচেয়ে বেশি।</p>
+          </div>
+          <div class="card">
+            <span class="card-index">সতর্কতা</span>
+            <h3>P2P কোনো টপোলজি নয়</h3>
+            <p>বাস, স্টার, রিং, ট্রি, মেশ ও হাইব্রিড—এগুলো টপোলজি। <strong>P2P (পিয়ার-টু-পিয়ার)</strong> একটি নেটওয়ার্ক আর্কিটেকচার, টপোলজি নয়।</p>
+          </div>
+          <div class="card">
+            <span class="card-index">অ্যাক্সেস পদ্ধতি</span>
+            <h3>CSMA/CD বনাম CSMA/CA ও OFDMA</h3>
+            <p>তারযুক্ত ইথারনেটে <strong>CSMA/CD</strong> (সংঘর্ষ ধরে) এবং Wi-Fi-তে <strong>CSMA/CA</strong> (সংঘর্ষ এড়ায়) ব্যবহৃত হয়। Wi-Fi 6 (802.11ax)-এ <strong>OFDMA</strong> প্রযুক্তি ব্যবহৃত হয় (৪৯তম বিশেষ বিসিএস)।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="acc-item">
+            <summary>
+              <span>নেটওয়ার্কিং ডিভাইস: NIC, Modem, Repeater, Hub ও Switch</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>NIC (Network Interface Card):</strong> একে ল্যান কার্ড বলে; এতে ৪৮-বিট (৬ বাইট) অনন্য <strong>MAC ঠিকানা</strong> ও RJ-45 সকেট থাকে (স্তর ২)।</li>
+                <li><strong>মডেম (Modulator + Demodulator):</strong> ডিজিটালকে অ্যানালগ (মডুলেশন) ও অ্যানালগকে ডিজিটাল (ডিমডুলেশন) করে টেলিফোন লাইনে ডেটা পাঠায় (স্তর ১)।</li>
+                <li><strong>রিপিটার:</strong> দুর্বল হয়ে যাওয়া সিগন্যালকে পুনরুৎপাদন (regenerate) করে দূরত্ব বাড়ায়; এটি কোনো MAC বা IP বিশ্লেষণ করে না (স্তর ১)।</li>
+                <li><strong>হাব:</strong> প্রাপ্ত ডেটা সব পোর্টে ব্রডকাস্ট করে—তাই সংঘর্ষ ও ট্র্যাফিক বেশি; একে মাল্টি-পোর্ট রিপিটারও বলে (স্তর ১)।</li>
+                <li><strong>সুইচ:</strong> MAC ঠিকানা দেখে শুধু নির্দিষ্ট পোর্টে ফ্রেম পাঠায়, তাই হাবের চেয়ে দক্ষ (পোর্ট ৮–৪৮টি, স্তর ২)। MAC টেবিলে ঠিকানা না থাকলে আগত পোর্ট বাদে সব পোর্টে <strong>ফ্লাডিং</strong> করে।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>Bridge, Router, Gateway ও Access Point-এর পার্থক্য</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>ব্রিজ (Bridge):</strong> একাধিক ছোট LAN সেগমেন্টকে MAC ঠিকানার ভিত্তিতে যুক্ত করে (স্তর ২); ভিন্ন প্রোটোকল যুক্ত করতে পারে না।</li>
+                <li><strong>রাউটার (Router):</strong> একই প্রোটোকলের একাধিক নেটওয়ার্ক (LAN–WAN) যুক্ত করে এবং রাউটিং টেবিল দেখে প্যাকেটের সেরা পথ বেছে নেয় (স্তর ৩, ৪৫ ও ৪৭তম বিসিএস)।</li>
+                <li><strong>গেটওয়ে (Gateway):</strong> ভিন্ন প্রোটোকলের নেটওয়ার্ক যুক্ত করে ও <strong>প্রোটোকল ট্রান্সলেশন</strong> করে (সব স্তরে কাজ করে)।</li>
+                <li><strong>অ্যাকসেস পয়েন্ট / হটস্পট:</strong> তারবিহীন ডিভাইসকে নেটওয়ার্কে যুক্ত করে (স্তর ২)।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            তথ্য যাচাই ও সংশোধনী নোট (মডেম প্রশ্ন ও রাউটার/গেটওয়ে)
+          </div>
+          <p>
+            <strong>১) মডেমের প্রশ্ন (পাঠোদ্ধার ত্রুটি):</strong> লেকচার শিট ১৩-এর ৫ নম্বর প্রশ্নে "মডেমের মধ্যে যা থাকে না হলো—" লেখা থাকলেও উত্তর দেওয়া হয়েছে "একটি মডুলেটর ও একটি ডিমডুলেটর"। আসলে মডেমে এই দুটিই <strong>থাকে</strong>; প্রশ্নটি ছিল "মডেমের মধ্যে যা থাকে হলো—" ।<br>
+            <strong>২) রাউটার বনাম গেটওয়ে:</strong> "রাউটার বিভিন্ন প্রোটোকলের নেটওয়ার্ক জোড়ে"—এটি ভুল; ভিন্ন প্রোটোকল যুক্ত করা <strong>গেটওয়ের</strong> কাজ। আর স্টারে "একটি কম্পিউটার নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয়" ভুল—কেবল কেন্দ্রীয় হাব/সুইচ নষ্ট হলেই বন্ধ হয়।
+          </p>
+          <span class="source-tag">সূত্র: Computer Network, Topology &amp; Networking Devices (অনুচ্ছেদ ৬); ইন্টারনেট </span>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে (৩–৫টি মূল তথ্য)</div>
+          <ul class="clean-list">
+            <li>স্টার টপোলজিতে কেন্দ্রে <strong>হাব বা সুইচ</strong> থাকে (৪১তম বিসিএস)।</li>
+            <li>প্রথম ও শেষ কম্পিউটার সরাসরি যুক্ত থাকে <strong>রিং</strong> ও <strong>মেশ</strong> টপোলজিতে।</li>
+            <li>নির্দিষ্ট কম্পিউটারে ডেটা পাঠায় <strong>সুইচ</strong>; সব পোর্টে ব্রডকাস্ট করে <strong>হাব</strong>।</li>
+            <li>তারযুক্ত ইথারনেটে ব্যবহৃত হয় <strong>CSMA/CD</strong>; ওয়াই-ফাইয়ে <strong>CSMA/CA</strong> ও <strong>OFDMA</strong>।</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption-bar">অধ্যায় ২-এর মূল তথ্য সারণি (ডিভাইস ও স্তর)</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ডিভাইস</th>
+                <th>মূল কাজ</th>
+                <th>OSI স্তর</th>
+                <th>মনে রাখার ছন্দ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="ডিভাইস">হাব / রিপিটার / মডেম</td><td data-label="কাজ">ব্রডকাস্ট / সিগন্যাল বাড়ানো / ডিজিটাল-অ্যানালগ রূপান্তর</td><td data-label="স্তর" class="num">১ (ফিজিক্যাল)</td><td data-label="ছন্দ">হাব হাঁকে সবাইকে</td></tr>
+              <tr><td data-label="ডিভাইস">সুইচ / ব্রিজ / NIC</td><td data-label="কাজ">MAC ঠিকানা দেখে নির্দিষ্ট পোর্টে / LAN সেগমেন্ট জোড়া</td><td data-label="স্তর" class="num">২ (ডেটা লিংক)</td><td data-label="ছন্দ">সুইচ চেনে ঠিকানা</td></tr>
+              <tr><td data-label="ডিভাইস">রাউটার</td><td data-label="কাজ">একই প্রোটোকলের LAN–WAN জোড়া, সেরা পথ বাছা</td><td data-label="স্তর" class="num">৩ (নেটওয়ার্ক)</td><td data-label="ছন্দ">রাউটার খোঁজে পথ</td></tr>
+              <tr><td data-label="ডিভাইস">গেটওয়ে</td><td data-label="কাজ">ভিন্ন প্রোটোকলের নেটওয়ার্ক জোড়া, প্রোটোকল অনুবাদ</td><td data-label="স্তর">সব স্তর</td><td data-label="ছন্দ">গেটওয়ে বোঝে ভাষা</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mul-kotha">
+          <strong>মূল কথা:</strong> বাসে এক তার, স্টারে এক হাব, রিংয়ে বৃত্ত, ট্রিতে রুট, মেশে সবাই সবার—আর হাব হাঁকে, সুইচ চেনে, রাউটার খোঁজে পথ, গেটওয়ে বোঝে ভাষা।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 3 ==================== -->
+      <section id="panel-sec3" class="section-panel" role="tabpanel" aria-labelledby="tab-sec3">
+        <div class="section-header">
+          <h2>৩. ডেটা কমিউনিকেশন, ব্যান্ডউইথ ও ট্রান্সমিশন মোড</h2>
+        </div>
+        <p class="section-intro">
+          এক স্থান থেকে অন্য স্থানে তথ্য আদান-প্রদানের প্রক্রিয়াই ডেটা কমিউনিকেশন। এর পাঁচটি উপাদান: সোর্স, ট্রান্সমিটার, মাধ্যম, রিসিভার এবং প্রোটোকল।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-index">মৌলিক পার্থক্য</span>
+            <h3>Data, Information ও Signal</h3>
+            <p><strong>Data:</strong> প্রক্রিয়াহীন কাঁচা তথ্য (১০১০)। <strong>Information:</strong> প্রক্রিয়াজাত অর্থপূর্ণ ফল। <strong>Signal:</strong> মাধ্যমে চলার তড়িৎ, আলোক বা বেতার রূপ।</p>
+          </div>
+          <div class="card">
+            <span class="card-index">হিসাব সূত্র</span>
+            <h3>ব্যান্ডউইথ ও ফাইল ট্রান্সফার</h3>
+            <p>প্রতি সেকেন্ডে যত বিট যায় = <strong>বিট রেট (bps)</strong>; সিগন্যাল বদলানোর হার = <strong>বড রেট (Baud)</strong>।<br>সূত্র: <strong>ফাইলের আকার (Byte) = (ট্রান্সফার রেট × সময়) ÷ ৮</strong>।<br>উদাহরণ: ২০ Mbps গতিতে ২ মিনিটে (১২০ সে.) = <span class="num">২০ × ১২০ ÷ ৮ = ৩০০ MB</span>।</p>
+          </div>
+        </div>
+
+        <!-- Interactive Mode Visualizer -->
+        <div class="viz-box">
+          <h3>ইন্টারঅ্যাক্টিভ ট্রান্সমিশন মোড ও প্রাপক ধরন</h3>
+          <div class="viz-controls">
+            <button type="button" class="btn btn-primary" id="mode-btn-simplex" onclick="selectTxMode('simplex')">সিমপ্লেক্স</button>
+            <button type="button" class="btn btn-secondary" id="mode-btn-half" onclick="selectTxMode('half')">হাফ-ডুপ্লেক্স</button>
+            <button type="button" class="btn btn-secondary" id="mode-btn-full" onclick="selectTxMode('full')">ফুল-ডুপ্লেক্স</button>
+          </div>
+          <svg id="mode-svg" class="svg-stage" viewBox="0 0 560 120" role="img" aria-label="ডেটা প্রবাহের দিক চিত্র"></svg>
+          <div class="viz-readout" id="mode-readout">
+            <strong>সিমপ্লেক্স মোড:</strong> ডেটা কেবল এক দিকে যায়; প্রাপক কখনো ফেরত পাঠাতে পারে না। উদাহরণ: কিবোর্ড → CPU (৪৩তম বিসিএস), মাউস, প্রিন্টার, রেডিও ও টিভি সম্প্রচার।
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="acc-item">
+            <summary>
+              <span>ব্যান্ডউইথের তিন শ্রেণি ও প্রাপক-ভিত্তিক প্রবাহ (Unicast/Multicast/Broadcast)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>ন্যারোব্যান্ড (৪৫–৩০০ bps):</strong> কম গতির যোগাযোগ; পেজার, টেলিগ্রাফ, টেলিটাইপ।</li>
+                <li><strong>ভয়েসব্যান্ড (৩০০–৯,৬০০ bps):</strong> টেলিফোন লাইন, ডায়াল-আপ মডেম, ফ্যাক্স ও কম্পিউটার-প্রিন্টার লিংক।</li>
+                <li><strong>ব্রডব্যান্ড (১ Mbps থেকে কয়েক Gbps):</strong> ইন্টারনেট, ভিডিও স্ট্রিমিং, অপটিক্যাল ফাইবার, DSL, 3G/4G/5G ও স্যাটেলাইট।</li>
+                <li><strong>প্রাপকের সংখ্যা অনুযায়ী:</strong> <strong>Unicast</strong> (১:১, ই-মেইল/ওয়েব), <strong>Multicast</strong> (১ থেকে নির্দিষ্ট দল, ভিডিও কনফারেন্স/IGMP), <strong>Broadcast</strong> (১ থেকে সবাই, টিভি-রেডিও)।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>প্যারালাল বনাম সিরিয়াল (Asynchronous, Synchronous, Isochronous)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>প্যারালাল:</strong> একসঙ্গে একাধিক বিট আলাদা তারে যায়; স্বল্প দূরত্বে দ্রুত, তবে দূরে টাইমিং স্কিউ ও ইন্টারফিয়ারেন্স হয়।</li>
+                <li><strong>অ্যাসিনক্রোনাস (সিরিয়াল):</strong> ক্যারেক্টার-বাই-ক্যারেক্টার ডেটা যায়; আগে <strong>Start bit</strong> ও শেষে <strong>Stop bit</strong> থাকে; আগে স্টোরেজ লাগে না। দক্ষতা প্রায় <strong>৭২.৭২%</strong> (কিবোর্ড, প্রিন্টার)।</li>
+                <li><strong>সিনক্রোনাস (সিরিয়াল):</strong> প্রাইমারি স্টোরেজে জমা রেখে ৮০–১৩২টি ক্যারেক্টারের ব্লকে (Header + Data + Trailer) নির্দিষ্ট বিরতিতে পাঠানো হয়। দক্ষতা প্রায় <strong>৯৫.২৩%</strong>; সিনক্রোনাইজেশন নষ্ট হলে ব্লক শনাক্তকরণে সমস্যা হয়।</li>
+                <li><strong>আইসোক্রোনাস (সিরিয়াল):</strong> বিলম্ব বা বিরতি ছাড়া নির্দিষ্ট সময়ে ধারাবাহিকভাবে ডেটা যায়—রিয়েল-টাইম অডিও-ভিডিও কলের জন্য উপযোগী।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            তথ্য যাচাই ও সংশোধনী নোট (ভয়েসব্যান্ডের সীমা)
+          </div>
+          <p>
+            <strong>ভয়েসব্যান্ডের গতি:</strong> ক্লাস-১৫ পিডিএফের বিস্তারিত অংশে ভয়েসব্যান্ডের গতি "১,২০০–৯,৬০০ bps" লেখা থাকলেও একই পিডিএফের তুলনা সারণিতে "প্রায় ৩০০–৯,৬০০ bps" লেখা হয়েছে। টেলিফোনের ৩০০–৩,৪০০ Hz ভয়েস চ্যানেলের প্রেক্ষিতে পরীক্ষায় <strong>৩০০–৯,৬০০ bps</strong> মানটিই বেশি নিরাপদ।
+          </p>
+          <span class="source-tag">সূত্র: Data Communication, Media &amp; Transmission Mode Class-15 (অনুচ্ছেদ ২)</span>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে (৩–৫টি মূল তথ্য)</div>
+          <ul class="clean-list">
+            <li>মোবাইল ফোনের যোগাযোগ মোড <strong>ফুল-ডুপ্লেক্স</strong> (৪০তম বিসিএস); আর কিবোর্ড ও CPU-র মধ্যে <strong>সিমপ্লেক্স</strong> (৪৩তম বিসিএস)।</li>
+            <li>Wi-Fi ও ফ্যাক্স প্রশ্নব্যাংকে <strong>হাফ-ডুপ্লেক্স</strong> হিসেবে চিহ্নিত (একই চ্যানেলে পালাক্রমে)।</li>
+            <li>অ্যাসিনক্রোনাসে দক্ষতা প্রায় <strong>৭২.৭২%</strong> এবং সিনক্রোনাসে প্রায় <strong>৯৫.২৩%</strong>।</li>
+            <li>রিয়েল-টাইম অডিও-ভিডিও কলে <strong>আইসোক্রোনাস</strong> পদ্ধতি ও ট্রান্সপোর্টে <strong>UDP</strong> বেশি উপযোগী।</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption-bar">অধ্যায় ৩-এর মূল তথ্য সারণি</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>পদ্ধতি / মোড</th>
+                <th>বৈশিষ্ট্য</th>
+                <th>গতি / দক্ষতা</th>
+                <th>উদাহরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="পদ্ধতি">সিমপ্লেক্স</td><td data-label="বৈশিষ্ট্য">শুধু এক দিকে প্রবাহ</td><td data-label="দক্ষতা">রিভার্স চ্যানেল নেই</td><td data-label="উদাহরণ">কিবোর্ড, মাউস, প্রিন্টার, টিভি</td></tr>
+              <tr><td data-label="পদ্ধতি">হাফ-ডুপ্লেক্স</td><td data-label="বৈশিষ্ট্য">দুই দিকে, পালাক্রমে</td><td data-label="দক্ষতা">পালা বদলে বিলম্ব হয়</td><td data-label="উদাহরণ">ওয়াকিটকি, ফ্যাক্স, Wi-Fi</td></tr>
+              <tr><td data-label="পদ্ধতি">ফুল-ডুপ্লেক্স</td><td data-label="বৈশিষ্ট্য">দুই দিকে একই সময়ে</td><td data-label="দক্ষতা">কার্যকারিতা সর্বোচ্চ</td><td data-label="উদাহরণ">মোবাইল, টেলিফোন</td></tr>
+              <tr><td data-label="পদ্ধতি">অ্যাসিনক্রোনাস</td><td data-label="বৈশিষ্ট্য">ক্যারেক্টার-বাই-ক্যারেক্টার (Start/Stop বিট)</td><td data-label="দক্ষতা" class="num">প্রায় ৭২.৭২%</td><td data-label="উদাহরণ">কিবোর্ড, প্রিন্টার</td></tr>
+              <tr><td data-label="পদ্ধতি">সিনক্রোনাস</td><td data-label="বৈশিষ্ট্য">ব্লক/ফ্রেম (৮০–১৩২ অক্ষর), Header+Trailer</td><td data-label="দক্ষতা" class="num">প্রায় ৯৫.২৩%</td><td data-label="উদাহরণ">কম্পিউটার নেটওয়ার্ক</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mul-kotha">
+          <strong>মূল কথা:</strong> কিবোর্ড একমুখী (সিমপ্লেক্স ও অ্যাসিনক্রোনাস), ওয়াকিটকি পালাক্রমে (হাফ-ডুপ্লেক্স), মোবাইল একসঙ্গে (ফুল-ডুপ্লেক্স), আর বড় ডেটা দ্রুত যায় সিনক্রোনাসে।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 4 ==================== -->
+      <section id="panel-sec4" class="section-panel" role="tabpanel" aria-labelledby="tab-sec4">
+        <div class="section-header">
+          <h2>৪. যোগাযোগ মাধ্যম, তারহীন প্রযুক্তি ও GPS/GIS</h2>
+        </div>
+        <p class="section-intro">
+          ডেটা চলাচলের পথ দুই রকম: তারযুক্ত (Guided—টুইস্টেড পেয়ার, কো-অ্যাক্সিয়াল, অপটিক্যাল ফাইবার) ও তারবিহীন (Unguided—রেডিও ওয়েভ, মাইক্রোওয়েভ, ইনফ্রারেড)। একটি এন্ড-টু-এন্ড যোগাযোগে দুটিই একসঙ্গে থাকতে পারে।
+        </p>
+
+        <!-- Cable SVG Comparison -->
+        <div class="viz-box">
+          <h3>তারযুক্ত কেবল মাধ্যমের প্রস্থচ্ছেদ তুলনা</h3>
+          <div class="viz-controls">
+            <button type="button" class="btn btn-primary" id="cable-btn-fiber" onclick="selectCable('fiber')">অপটিক্যাল ফাইবার</button>
+            <button type="button" class="btn btn-secondary" id="cable-btn-coax" onclick="selectCable('coax')">কো-অ্যাক্সিয়াল কেবল</button>
+            <button type="button" class="btn btn-secondary" id="cable-btn-twisted" onclick="selectCable('twisted')">টুইস্টেড পেয়ার</button>
+          </div>
+          <svg id="cable-svg" class="svg-stage" viewBox="0 0 560 150" role="img" aria-label="কেবলের অভ্যন্তরীণ স্তর"></svg>
+          <div class="viz-readout" id="cable-readout">
+            <strong>অপটিক্যাল ফাইবার:</strong> এটি তারযুক্ত (Guided) মাধ্যম, তারহীন নয়। কাচ বা প্লাস্টিকের কোর ও ক্ল্যাডিংয়ে লেজার/আলোর পালস <strong>পূর্ণ অভ্যন্তরীণ প্রতিফলনে</strong> যায় (৩২, ৩৮, ৪৩তম বিসিএস)। EMI-এর প্রভাব নেই।
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-index">তারের কানেক্টর</span>
+            <h3>টুইস্টেড পেয়ার ও কো-অ্যাক্সিয়াল</h3>
+            <p><strong>টুইস্টেড পেয়ার:</strong> ৪ জোড়া (৮টি) তামার তার; সবচেয়ে সস্তা; সীমা ~১০০ মি.। UTP ও STP (অ্যালুমিনিয়াম শিল্ড)। কানেক্টর: <strong>RJ-11</strong> (৪ পিন, টেলিফোন) ও <strong>RJ-45</strong> (৮ পিন, ইথারনেট LAN)।<br><strong>কো-অ্যাক্সিয়াল:</strong> মাঝের তামার তার, অন্তরক, ধাতব শিল্ড (EMI আটকায়) ও জ্যাকেট; ক্যাবল টিভিতে ব্যবহৃত। Thinnet (10BASE2, ২০০ মি.) ও Thicknet (10BASE5, ৫০০ মি.)।</p>
+          </div>
+          <div class="card">
+            <span class="card-index">অবস্থান ও মানচিত্র</span>
+            <h3>GPS বনাম GIS</h3>
+<!-- VISUAL-ICT: gpsmap -->
+<div class="ict-visual" data-visual="gpsmap">
+<h3 class="ict-visual-title">চিত্র: GPS বনাম GIS মানচিত্র</h3>
+<div id="ict-map-4" style="height:380px;max-width:760px;margin:0 auto;border:1px solid #174957;border-radius:10px" role="img" aria-label="GPS বনাম GIS মানচিত্র"></div><p class="ict-visual-note">GPS অবস্থান নির্ণয় করে; GIS সেই অবস্থানের সঙ্গে স্তরে স্তরে তথ্য (রাস্তা, ভবন, নদী) জুড়ে মানচিত্র বানায়।</p>
+</div>
+
+            <p><strong>GPS (Global Positioning System):</strong> স্যাটেলাইট সিগন্যাল থেকে অক্ষাংশ, দ্রাঘিমাংশ, উচ্চতা ও সময় (অবস্থান) নির্ণয় করে।<br><strong>GIS (Geographic Information System):</strong> সেই অবস্থানসহ ভৌগোলিক ডেটা সংরক্ষণ, মানচিত্র প্রদর্শন ও কম দূরত্বের রুট বিশ্লেষণ করে।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="acc-item">
+            <summary>
+              <span>সাবমেরিন ক্যাবল ও বাংলাদেশের আন্তর্জাতিক সংযোগ</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>মালিক ও নিয়ন্ত্রক:</strong> মালিক <strong>BSCCL</strong>, নিয়ন্ত্রক <strong>BTRC</strong>; স্থলপথের বিকল্প আন্তর্জাতিক ক্যাবল <strong>ITC</strong>।</li>
+                <li><strong>SEA-ME-WE-4:</strong> প্রথম সাবমেরিন ক্যাবল (চালু ২০০৫/২০০৬); ল্যান্ডিং স্টেশন ঝিলংজা, কক্সবাজার; দৈর্ঘ্য ২০,০০০ কিমি, ১৬ দেশ (পাঠ্য অনুযায়ী গতি ২০০ Gbps)।</li>
+                <li><strong>SEA-ME-WE-5:</strong> দ্বিতীয় ক্যাবল (২১ ফেব্রুয়ারি ২০১৭ চালু; ১০ ডিসেম্বর ২০১৭ বাণিজ্যিক); কুয়াকাটা, পটুয়াখালী; দৈর্ঘ্য ২৫,০০০ কিমি, ১৮ দেশ (পাঠ্য অনুযায়ী গতি ১৩০০ Gbps)।</li>
+                <li><strong>SEA-ME-WE-6 ও স্যাটেলাইট:</strong> তৃতীয় ক্যাবল কক্সবাজারে ২০২৬-এর শেষে চালুর লক্ষ্য। বাংলাদেশ স্যাটেলাইট-১ উৎক্ষেপণ ১২ মে ২০১৮ (কক্ষপথ ১১৯.১° পূর্ব, ৫৭তম দেশ)।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>তারবিহীন তরঙ্গ (Radio, Microwave, Infrared) ও উপগ্রহ (LEO/MEO/GEO)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>রেডিও ওয়েভ (৩ KHz–১ GHz):</strong> সব দিকে ছড়ায়, পাহাড় বা দেয়াল কিছুটা ভেদ করতে পারে (FM রেডিও, Wi-Fi, ব্লুটুথ)।</li>
+                <li><strong>মাইক্রোওয়েভ (৩০০ MHz–৩০০ GHz):</strong> বাঁকা পথে চলে না, লাইন-অব-সাইট লাগে। টেরেস্ট্রিয়াল (টাওয়ার-টু-টাওয়ার) ও স্যাটেলাইট দুই প্রকার।</li>
+                <li><strong>উপগ্রহ কক্ষপথ:</strong> <strong>LEO</strong> (১৬০–২০০০ কিমি; কম লেটেন্সি, Starlink), <strong>MEO</strong> (~২০,০০০ কিমি; GPS), <strong>GEO</strong> (~৩৫,০০০–৩৫,৭৮৬ কিমি; স্থির অ্যান্টেনা, টিভি সম্প্রচার ও VSAT, বেশি দূরত্বের কারণে লেটেন্সি বেশি)।</li>
+                <li><strong>ইনফ্রারেড (৩০০ GHz–৪০০ THz):</strong> স্বল্প দূরত্ব (~১০ মি.), দেয়াল ভেদ করে না; টিভি রিমোট কন্ট্রোলে ব্যবহৃত (৩৬ ও ৪০তম বিসিএস)।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>ব্লুটুথ (Piconet/Scatternet), Wi-Fi, WiMAX ও মাল্টিপ্লেক্সিং</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>ব্লুটুথ (IEEE 802.15.1):</strong> WPAN, ২.৪৫ GHz, দূরত্ব ১০–১০০ মি.। একটি মাস্টারের অধীনে ছোট নেটওয়ার্ক <strong>Piconet</strong> (৪৪তম বিসিএস); একাধিক পিকোনেটের সমন্বয় <strong>Scatternet</strong>।</li>
+                <li><strong>Wi-Fi (IEEE 802.11):</strong> WLAN, ২.৪/৫ GHz, ৫০–২০০ ফুট (৩৬তম বিসিএস)।</li>
+                <li><strong>WiMAX (IEEE 802.16):</strong> WMAN, ২–৬৬ GHz, ৫০ কিমি পর্যন্ত উচ্চগতির ব্রডব্যান্ড। এ ছাড়া <strong>Zigbee</strong> = 802.15.4, <strong>RFID</strong> = Radio Frequency Identification (৪৩তম), <strong>GPRS</strong> = General Packet Radio Service (৪৬তম)।</li>
+                <li><strong>FDM (Frequency Division Multiplexing):</strong> একই মাধ্যমে ভিন্ন ভিন্ন ফ্রিকোয়েন্সি ব্যান্ডে একাধিক সংকেত পাঠিয়ে পারস্পরিক বিঘ্ন কমায়।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            তথ্য যাচাই ও সংশোধনী নোট (অপটিক্যাল ফাইবারে আলোর গতি ও OCR ত্রুটি)
+          </div>
+          <p>
+            <strong>১) ফাইবারে আলোর গতি:</strong> ক্লাস-১৫ পিডিএফে ফাইবারে আলোর গতি "৩ × ১০⁸ m/s" বলা হয়েছে। এটি শূন্যস্থানে আলোর গতি; কাচের ফাইবারে (প্রতিসরাঙ্ক ≈ ১.৫) আলোর গতি প্রায় <strong>২ × ১০⁸ m/s</strong>।<br>
+            <strong>২) ছাপা/OCR ত্রুটি:</strong> ক্লাস-১৫ টেবিলে ইনফ্রারেডের উচ্চসীমা "800 THz" ও RJ-11 পিন "8 pin" ছাপা থাকলেও সঠিক মান যথাক্রমে <strong>৪০০ THz</strong> ও <strong>৪ পিন</strong>। এ ছাড়া SEA-ME-WE-4/5-এর গতি সময়ের সাথে আপগ্রেড হয়।
+          </p>
+          <span class="source-tag">সূত্র: Data Communication, Media &amp; Transmission Mode Class-15 (অনুচ্ছেদ ৫ ও ৬)</span>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে (৩–৫টি মূল তথ্য)</div>
+          <ul class="clean-list">
+            <li>৮০২-এর ক্রম: <strong>Bluetooth = 802.15</strong> (৪৩তম), <strong>Wi-Fi = 802.11</strong> (৩৬তম), <strong>WiMAX = 802.16</strong>, <strong>Ethernet = 802.3</strong>।</li>
+            <li>অপটিক্যাল ফাইবারে <strong>আলোর পালস</strong> ও <strong>পূর্ণ অভ্যন্তরীণ প্রতিফলন</strong> ঘটে (৩২, ৩৮, ৪৩তম বিসিএস)।</li>
+            <li>উচ্চ তড়িৎ গোলমাল (EMI) যুক্ত পরিবেশে ১ কিমি দূরে দ্রুত ডেটা পাঠাতে সেরা মাধ্যম <strong>অপটিক্যাল ফাইবার</strong>।</li>
+            <li>যোগাযোগের দূরত্ব সবচেয়ে কম <strong>ব্লুটুথের</strong> (৪১তম বিসিএস)।</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption-bar">অধ্যায় ৪-এর মূল তথ্য সারণি</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>প্রযুক্তি / কেবল</th>
+                <th>স্ট্যান্ডার্ড / শ্রেণি</th>
+                <th>সীমা / ফ্রিকোয়েন্সি</th>
+                <th>গুরুত্বপূর্ণ ব্যবহার</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="প্রযুক্তি">টুইস্টেড পেয়ার (UTP/STP)</td><td data-label="শ্রেণি">গাইডেড (RJ-45)</td><td data-label="সীমা" class="num">~১০০ মিটার (১০ Mbps–১ Gbps)</td><td data-label="ব্যবহার">সবচেয়ে সস্তা, LAN ইথারনেট</td></tr>
+              <tr><td data-label="প্রযুক্তি">কো-অ্যাক্সিয়াল কেবল</td><td data-label="শ্রেণি">গাইডেড (শিল্ডসহ)</td><td data-label="সীমা" class="num">২০০–৫০০ মিটার</td><td data-label="ব্যবহার">ক্যাবল টিভি, সিসিটিভি</td></tr>
+              <tr><td data-label="প্রযুক্তি">অপটিক্যাল ফাইবার</td><td data-label="শ্রেণি">গাইডেড (আলোর পালস)</td><td data-label="সীমা" class="num">২–১০০ কিমি (Gbps/Tbps)</td><td data-label="ব্যবহার">সাবমেরিন ক্যাবল, ইন্টারনেট ব্যাকবোন</td></tr>
+              <tr><td data-label="প্রযুক্তি">ব্লুটুথ</td><td data-label="শ্রেণি">WPAN (IEEE 802.15.1)</td><td data-label="সীমা" class="num">২.৪৫ GHz (~১০–১০০ মি.)</td><td data-label="ব্যবহার">পিকোনেট, হেডসেট, মাউস</td></tr>
+              <tr><td data-label="প্রযুক্তি">ওয়াই-ফাই (Wi-Fi)</td><td data-label="শ্রেণি">WLAN (IEEE 802.11)</td><td data-label="সীমা" class="num">২.৪/৫ GHz (~৫০–২০০ ফুট)</td><td data-label="ব্যবহার">রাউটার, হটস্পট, অফিস LAN</td></tr>
+              <tr><td data-label="প্রযুক্তি">ওয়াইম্যাক্স (WiMAX)</td><td data-label="শ্রেণি">WMAN (IEEE 802.16)</td><td data-label="সীমা" class="num">২–৬৬ GHz (~৫০ কিমি)</td><td data-label="ব্যবহার">শহরজুড়ে ব্রডব্যান্ড ও ব্যাকহল</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mul-kotha">
+          <strong>মূল কথা:</strong> পাকানো সস্তা (টুইস্টেড), কেন্দ্রে তামা (কো-অ্যাক্স), কাচে আলো (ফাইবার); আর এলাকার ছোট থেকে বড় ক্রমে ব্লু-১৫ (প্যান), ওয়াই-১১ (ল্যান), ম্যাক্স-১৬ (ম্যান)।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 5 ==================== -->
+      <section id="panel-sec5" class="section-panel" role="tabpanel" aria-labelledby="tab-sec5">
+        <div class="section-header">
+          <h2>৫. নেটওয়ার্ক মডেল: OSI (৭ স্তর), TCP/IP (৪ স্তর) ও আধুনিক প্রযুক্তি</h2>
+        </div>
+        <p class="section-intro">
+          নেটওয়ার্ক মডেল হলো কাঠামো (কোন কাজ কোন স্তরে হবে), আর প্রোটোকল হলো নিয়ম (কোন নিয়মে ডেটা যাবে)। প্রধান দুটি মডেল হলো ৪ স্তরের TCP/IP এবং ৭ স্তরের OSI মডেল।
+        </p>
+
+        <!-- Interactive Layer Explorer -->
+        <div class="viz-box">
+          <h3>OSI ৭ স্তর বনাম TCP/IP ৪ স্তর ও ডেটা-একক (PDU)</h3>
+<!-- VISUAL-ICT: osi -->
+<div class="ict-visual" data-visual="osi">
+<h3 class="ict-visual-title">চিত্র: OSI ৭ স্তর বনাম TCP/IP ৪ স্তরের স্তরবিন্যাস চিত্র</h3>
+<svg viewBox="0 0 760 420" width="100%" role="img" aria-label="OSI ৭ স্তর বনাম TCP/IP ৪ স্তরের স্তরবিন্যাস চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="190" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#174957">OSI — ৭ স্তর</text><text x="570" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#2b6e52">TCP/IP — ৪ স্তর</text><rect x="40" y="44" width="300" height="40" rx="8" fill="#174957" fill-opacity="0.13" stroke="#174957" stroke-width="1.5"/><text x="190" y="69" text-anchor="middle" font-size="14" fill="#17181a">৭. Application</text><rect x="40" y="92" width="300" height="40" rx="8" fill="#d99000" fill-opacity="0.13" stroke="#d99000" stroke-width="1.5"/><text x="190" y="117" text-anchor="middle" font-size="14" fill="#17181a">৬. Presentation</text><rect x="40" y="140" width="300" height="40" rx="8" fill="#2b6e52" fill-opacity="0.13" stroke="#2b6e52" stroke-width="1.5"/><text x="190" y="165" text-anchor="middle" font-size="14" fill="#17181a">৫. Session</text><rect x="40" y="188" width="300" height="40" rx="8" fill="#b84a39" fill-opacity="0.13" stroke="#b84a39" stroke-width="1.5"/><text x="190" y="213" text-anchor="middle" font-size="14" fill="#17181a">৪. Transport</text><rect x="40" y="236" width="300" height="40" rx="8" fill="#2f3e75" fill-opacity="0.13" stroke="#2f3e75" stroke-width="1.5"/><text x="190" y="261" text-anchor="middle" font-size="14" fill="#17181a">৩. Network</text><rect x="40" y="284" width="300" height="40" rx="8" fill="#785008" fill-opacity="0.13" stroke="#785008" stroke-width="1.5"/><text x="190" y="309" text-anchor="middle" font-size="14" fill="#17181a">২. Data Link</text><rect x="40" y="332" width="300" height="40" rx="8" fill="#1f6b48" fill-opacity="0.13" stroke="#1f6b48" stroke-width="1.5"/><text x="190" y="357" text-anchor="middle" font-size="14" fill="#17181a">১. Physical</text><rect x="420" y="44" width="300" height="40" rx="8" fill="#174957" fill-opacity="0.13" stroke="#174957" stroke-width="1.5"/><text x="570" y="69" text-anchor="middle" font-size="14" fill="#17181a">Application</text><rect x="420" y="92" width="300" height="40" rx="8" fill="#2b6e52" fill-opacity="0.13" stroke="#2b6e52" stroke-width="1.5"/><text x="570" y="117" text-anchor="middle" font-size="14" fill="#17181a">Transport</text><rect x="420" y="140" width="300" height="40" rx="8" fill="#2f3e75" fill-opacity="0.13" stroke="#2f3e75" stroke-width="1.5"/><text x="570" y="165" text-anchor="middle" font-size="14" fill="#17181a">Internet</text><rect x="420" y="188" width="300" height="40" rx="8" fill="#1f6b48" fill-opacity="0.13" stroke="#1f6b48" stroke-width="1.5"/><text x="570" y="213" text-anchor="middle" font-size="14" fill="#17181a">Network Access</text><text x="380" y="410" text-anchor="middle" font-size="13" fill="#4d5156">ডেটা একক (PDU): স্তর ৪ — Segment · স্তর ৩ — Packet · স্তর ২ — Frame · স্তর ১ — Bit</text></svg>
+</div>
+
+          <p style="margin-top: var(--space-xs); color: var(--on-surface-variant);">যেকোনো স্তরের বোতামে চাপ দিয়ে তার কাজ, ডেটা-একক (PDU), ডিভাইস ও প্রোটোকল দেখুন:</p>
+          <div class="viz-controls">
+            <button type="button" class="btn btn-primary" id="osi-btn-7" onclick="selectOsiLayer(7)">৭. Application</button>
+            <button type="button" class="btn btn-secondary" id="osi-btn-6" onclick="selectOsiLayer(6)">৬. Presentation</button>
+            <button type="button" class="btn btn-secondary" id="osi-btn-5" onclick="selectOsiLayer(5)">৫. Session</button>
+            <button type="button" class="btn btn-secondary" id="osi-btn-4" onclick="selectOsiLayer(4)">৪. Transport</button>
+            <button type="button" class="btn btn-secondary" id="osi-btn-3" onclick="selectOsiLayer(3)">৩. Network</button>
+            <button type="button" class="btn btn-secondary" id="osi-btn-2" onclick="selectOsiLayer(2)">২. Data Link</button>
+            <button type="button" class="btn btn-secondary" id="osi-btn-1" onclick="selectOsiLayer(1)">১. Physical</button>
+          </div>
+          <div class="viz-readout" id="osi-readout">
+            <strong>স্তর ৭ — Application Layer (ব্যবহারকারী সেবা):</strong> TCP/IP-র Application স্তরের অংশ। ডেটা একক (PDU): <strong>Data</strong>। ব্রাউজার ওয়েবসাইট খুললে HTTP/HTTPS, মেইল পাঠালে SMTP এবং নাম থেকে IP বের করতে DNS এখানে কাজ করে।
+          </div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-index">স্তর শ্রেণিবিভাগ</span>
+            <h3>OSI-র ৩ ধরন</h3>
+            <ul class="clean-list">
+              <li><strong>Upper Layer (স্তর ৭, ৬, ৫):</strong> সফটওয়্যার সাইড—ব্যবহারকারীর সেবা, ফরম্যাট ও সেশন নিয়ন্ত্রণ।</li>
+              <li><strong>Independent Layer (স্তর ৪):</strong> Transport—সঠিক অ্যাপে এন্ড-টু-এন্ড ডেটা পৌঁছে দেয় (Segment/Datagram)।</li>
+              <li><strong>Lower Layer (স্তর ৩, ২, ১):</strong> হার্ডওয়্যার/রুট—রাউটার (স্তর ৩, Packet), সুইচ (স্তর ২, Frame), কেবল/হাব (স্তর ১, Bit)।</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-index">বাস্তব উদাহরণ</span>
+            <h3>WhatsApp বার্তার ১০ ধাপ যাত্রা</h3>
+<!-- VISUAL-ICT: whatsapp -->
+<div class="ict-visual" data-visual="whatsapp">
+<h3 class="ict-visual-title">চিত্র: WhatsApp বার্তার ১০ ধাপের যাত্রা চিত্র</h3>
+<svg viewBox="0 0 760 670" width="100%" role="img" aria-label="WhatsApp বার্তার ১০ ধাপের যাত্রা চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">১) প্রেরক মেসেজ লেখে</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">২) ডেটা/বিট প্যাকেটে ভাগ হয়</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">৩) সিগন্যালে রূপান্তর</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">৪) রাউটার/টাওয়ারে যায়</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">৫) ইন্টারনেটের রাউটার পেরোয়</text><text x="380" y="334" text-anchor="middle" font-size="18" fill="#2f3e75">&#9660;</text><rect x="90" y="340" width="580" height="46" rx="10" fill="#785008" fill-opacity="0.12" stroke="#785008" stroke-width="1.6"/><circle cx="118" cy="363" r="15" fill="#785008"/><text x="118" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="142" y="368" font-size="15" fill="#17181a">৬) এনক্রিপ্টেড হয়ে WhatsApp সার্ভারে যায়</text><text x="380" y="398" text-anchor="middle" font-size="18" fill="#785008">&#9660;</text><rect x="90" y="404" width="580" height="46" rx="10" fill="#1f6b48" fill-opacity="0.12" stroke="#1f6b48" stroke-width="1.6"/><circle cx="118" cy="427" r="15" fill="#1f6b48"/><text x="118" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text><text x="142" y="432" font-size="15" fill="#17181a">৭) গ্রাহকের নেটওয়ার্ক</text><text x="380" y="462" text-anchor="middle" font-size="18" fill="#1f6b48">&#9660;</text><rect x="90" y="468" width="580" height="46" rx="10" fill="#8a5600" fill-opacity="0.12" stroke="#8a5600" stroke-width="1.6"/><circle cx="118" cy="491" r="15" fill="#8a5600"/><text x="118" y="496" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">8</text><text x="142" y="496" font-size="15" fill="#17181a">৮) গ্রাহকের ফোন সিগন্যাল পায়</text><text x="380" y="526" text-anchor="middle" font-size="18" fill="#8a5600">&#9660;</text><rect x="90" y="532" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="555" r="15" fill="#174957"/><text x="118" y="560" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">9</text><text x="142" y="560" font-size="15" fill="#17181a">৯) বিট থেকে মেসেজ</text><text x="380" y="590" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="596" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="619" r="15" fill="#d99000"/><text x="118" y="624" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">10</text><text x="142" y="624" font-size="15" fill="#17181a">১০) স্ক্রিনে দেখায়</text></svg>
+</div>
+
+            <p>১) প্রেরক মেসেজ লেখে → ২) ডেটা/বিট প্যাকেটে ভাগ হয় → ৩) সিগন্যালে রূপান্তর → ৪) রাউটার/টাওয়ারে যায় → ৫) ইন্টারনেটের রাউটার পেরোয় → ৬) এনক্রিপ্টেড হয়ে WhatsApp সার্ভারে যায় → ৭) গ্রাহকের নেটওয়ার্ক → ৮) গ্রাহকের ফোন সিগন্যাল পায় → ৯) বিট থেকে মেসেজ → ১০) স্ক্রিনে দেখায়।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="acc-item">
+            <summary>
+              <span>ক্লাউড কম্পিউটিং (SaaS, PaaS, IaaS) ও রোবোটিক্স</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>ক্লাউড কম্পিউটিং:</strong> ইন্টারনেটকে রূপক হিসেবে "Cloud" বলা হয়; চাহিদা অনুযায়ী সার্ভার, স্টোরেজ ও সফটওয়্যার ভাড়ায় ব্যবহার করা যায়।</li>
+                <li><strong>SaaS (Software as a Service):</strong> প্রস্তুত সফটওয়্যার সরাসরি অনলাইনে ব্যবহার।</li>
+                <li><strong>PaaS (Platform as a Service):</strong> অ্যাপ তৈরি ও চালানোর প্ল্যাটফর্ম ভাড়া পাওয়া।</li>
+                <li><strong>IaaS (Infrastructure as a Service):</strong> সার্ভার, স্টোরেজ ও নেটওয়ার্ক অবকাঠামো ভাড়া পাওয়া।</li>
+                <li><strong>রোবোটিক্স:</strong> কম্পিউটার বিজ্ঞান, ইলেকট্রনিক্স, মেকানিক্স, AI ও সেন্সিংয়ের সমন্বয়ে বিপজ্জনক বা সূক্ষ্ম কাজের স্বয়ংক্রিয় যন্ত্র তৈরি।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>স্মার্টফোন ওএস তালিকা ও সাইবার অপরাধ সতর্কতা</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>Closed Source ওএস:</strong> Palm OS (Palm, ১৯৯৬), BlackBerry OS (১৯৯৯), iOS (Apple, ২০০৭), Windows Phone (Microsoft, ২০১০)। Bada (Samsung, ২০১০) ছিল Mixed।</li>
+                <li><strong>Open Source ওএস:</strong> Android (Google, ২০০৮), Tizen (Samsung, ২০১২), HarmonyOS (Huawei, ২০১৯)।</li>
+                <li><strong>সাইবার অপরাধ:</strong> কম্পিউটার বা ইন্টারনেটে সংঘটিত অপরাধ; যেমন ভুয়া সাইট বানিয়ে লগইন তথ্য চুরি।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            তথ্য যাচাই ও সংশোধনী নোট (Symbian ও ভুয়া সাইট পোল)
+          </div>
+          <p>
+            <strong>১) Symbian-এর ধরন:</strong> রিভিউ ক্লাস-২ সারণিতে Symbian-কে "Open Source, ১৯৯৮" লেখা হয়েছে। প্রকৃতপক্ষে ১৯৯৮ সালে এটি মালিকানাধীন (proprietary) হিসেবে শুরু হয়, ২০১০ সালে ওপেন সোর্স হয় এবং ২০১১ সালে আবার মালিকানাধীন হয়।<br>
+            <strong>২) ভুয়া ব্যাংক ওয়েবসাইট পোল:</strong> পোল প্রশ্নে বিকল্পে Spamming, Spoofing, Pharming, None থাকলেও DNS পাল্টানোর কথা বলা হয়নি; তাই ভুয়া সাইট বানিয়ে লগইন চুরি সাধারণত <strong>ফিশিং (Phishing)</strong>।<br>
+            <strong>৩) OCR নোট:</strong> ক্লাস-১৪ পিডিএফে স্তর ৪-কে "8" ও MAC-কে "88 bit" ছাপা হয়েছে—সঠিক মান যথাক্রমে <strong>স্তর ৪</strong> ও <strong>৪৮ বিট</strong>।
+          </p>
+          <span class="source-tag">সূত্র: Computer Network, Data Communication &amp; ICT রিভিউ ক্লাস-২ (অনুচ্ছেদ ৯ ও ১০); Class-14</span>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে (৩–৫টি মূল তথ্য)</div>
+          <ul class="clean-list">
+            <li>OSI মডেলে মোট <strong>৭টি স্তর</strong> (৩৮তম বিসিএস); TCP হলো <strong>ট্রান্সপোর্ট স্তরের</strong> প্রোটোকল (৫০তম বিসিএস)।</li>
+            <li>PDU ক্রম: Physical = <strong>Bit</strong>, Data Link = <strong>Frame</strong>, Network = <strong>Packet</strong>, Transport = <strong>Segment</strong>।</li>
+            <li>TLS/SSL এনক্রিপশন, ডেটা কম্প্রেশন ও JPEG/MPEG ফরম্যাটিং হয় <strong>Presentation (৬ষ্ঠ)</strong> স্তরে।</li>
+            <li>TCP/IP মডেলে স্তর <strong>৪টি</strong>: Network Access/Link, Internet, Transport ও Application।</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption-bar">অধ্যায় ৫-এর মূল তথ্য সারণি (OSI বনাম TCP/IP)</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>OSI স্তর</th>
+                <th>TCP/IP স্তর</th>
+                <th>PDU (ডেটা-একক)</th>
+                <th>প্রধান ডিভাইস / প্রোটোকল</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="OSI স্তর">৭. Application</td><td data-label="TCP/IP স্তর">৪. Application</td><td data-label="PDU">Data</td><td data-label="প্রোটোকল">HTTP, HTTPS, FTP, DNS, SMTP, SSH</td></tr>
+              <tr><td data-label="OSI স্তর">৬. Presentation</td><td data-label="TCP/IP স্তর">৪. Application</td><td data-label="PDU">Data</td><td data-label="প্রোটোকল">JPEG, MPEG, TLS/SSL এনক্রিপশন</td></tr>
+              <tr><td data-label="OSI স্তর">৫. Session</td><td data-label="TCP/IP স্তর">৪. Application</td><td data-label="PDU">Data</td><td data-label="প্রোটোকল">সেশন শুরু/শেষ, ডায়ালগ ও চেকপয়েন্ট</td></tr>
+              <tr><td data-label="OSI স্তর">৪. Transport</td><td data-label="TCP/IP স্তর">৩. Transport</td><td data-label="PDU">Segment</td><td data-label="প্রোটোকল">TCP, UDP, SCTP (Port নম্বর)</td></tr>
+              <tr><td data-label="OSI স্তর">৩. Network</td><td data-label="TCP/IP স্তর">২. Internet</td><td data-label="PDU">Packet</td><td data-label="প্রোটোকল">রাউটার, IP (IPv4/IPv6), ICMP, ARP</td></tr>
+              <tr><td data-label="OSI স্তর">২. Data Link</td><td data-label="TCP/IP স্তর">১. Network Access</td><td data-label="PDU">Frame</td><td data-label="প্রোটোকল">সুইচ, ব্রিজ, NIC (MAC ঠিকানা)</td></tr>
+              <tr><td data-label="OSI স্তর">১. Physical</td><td data-label="TCP/IP স্তর">১. Network Access</td><td data-label="PDU">Bit</td><td data-label="প্রোটোকল">হাব, রিপিটার, মডেম, কেবল/সিগন্যাল</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mul-kotha">
+          <strong>মূল কথা:</strong> OSI-র ৭ স্তরে নিচের দিকে বিট-ফ্রেম-প্যাকেট (হার্ডওয়্যার ও পথ), মাঝে সেগমেন্ট (TCP/UDP ট্রান্সপোর্ট), আর ওপরের ৩ স্তরে সেশন-ফরম্যাট-অ্যাপ সেবা।
+        </div>
+      </section>
+
+      <!-- ==================== SECTION 6 ==================== -->
+      <section id="panel-sec6" class="section-panel" role="tabpanel" aria-labelledby="tab-sec6">
+        <div class="section-header">
+          <h2>৬. গুরুত্বপূর্ণ প্রোটোকল, পোর্ট নম্বর ও ঠিকানা ব্যবস্থা</h2>
+        </div>
+        <p class="section-intro">
+          প্রোটোকল হলো ডেটা আদান-প্রদানের সুনির্দিষ্ট নিয়মাবলি। TCP/IP স্যুটের দুই মূল স্তম্ভ হলো IP (ডেটা কোথায় যাবে—IPv4 ৩২ বিট, IPv6 ১২৮ বিট) এবং TCP (ডেটা নির্ভুল ও ক্রমানুসারে পৌঁছাল কি না)।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-index">ঠিকানার সিঁড়ি</span>
+            <h3>Address Ladder (কোন ঠিকানা কোথায়)</h3>
+            <ul class="clean-list">
+              <li><strong>Domain Name:</strong> মানুষের মনে রাখার সহজ নাম; <strong>DNS</strong> একে IP-তে বদলায়।</li>
+              <li><strong>IP Address:</strong> নেটওয়ার্ক স্তরের পরিচয়; রাউটার গন্তব্য IP দেখে পথ বাছে।</li>
+              <li><strong>MAC Address:</strong> LAN-এর লোকাল ডেলিভারি; সুইচ MAC টেবিল ব্যবহার করে।</li>
+              <li><strong>Port Number:</strong> একই IP-তে কোন অ্যাপ ডেটা পাবে তা চেনায় (যেমন HTTP ৮০)।</li>
+            </ul>
+          </div>
+          <div class="card">
+            <span class="card-index">সাবনেট ও NAT</span>
+            <h3>Same বনাম Different Subnet ও NAT/PAT</h3>
+            <p>একই LAN-এ হলে ARP দিয়ে গন্তব্যের MAC খুঁজে ফ্রেম পাঠানো হয়; <strong>অন্য সাবনেটে হলে প্রথম ফ্রেমের গন্তব্য MAC হয় Default Gateway-এর</strong>। আর <strong>NAT</strong> প্রাইভেট IP-কে পাবলিক IP-তে অনুবাদ করে; <strong>PAT</strong> পোর্ট ম্যাপিংয়ে এক পাবলিক IP অনেক ডিভাইসে শেয়ার করে।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="acc-item">
+            <summary>
+              <span>ওয়েব, ফাইল ও ই-মেইল প্রোটোকল (HTTP/HTTPS, FTP/SFTP, SMTP/POP3/IMAP)</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>HTTP (পোর্ট ৮০) ও HTTPS (পোর্ট ৪৪৩):</strong> রিকোয়েস্ট-রেসপন্স মডেলে কাজ করে (GET: ডেটা আনা, POST: ফর্ম/লগইন সাবমিট)। <strong>HTTPS = HTTP + TLS/SSL</strong> (সাধারণত TCP-র ওপর এনক্রিপ্টেড)।</li>
+                <li><strong>FTP (পোর্ট ২০/২১) ও SFTP:</strong> FTP সাধারণ (plain) ফাইল আপলোড/ডাউনলোড করে; SFTP হলো SSH-ভিত্তিক নিরাপদ ও এনক্রিপ্টেড ফাইল ট্রান্সফার।</li>
+                <li><strong>ই-মেইল প্রবাহ:</strong> Sender → <strong>SMTP (পোর্ট ২৫)</strong> দিয়ে পাঠায় → Mail Server → <strong>POP3 (পোর্ট ১১০)</strong> দিয়ে ডাউনলোড বা <strong>IMAP (পোর্ট ১৪৩)</strong> দিয়ে সার্ভারে রেখে সিঙ্ক করে পড়া।</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="acc-item">
+            <summary>
+              <span>DHCP (DORA), ARP, ICMP (Ping/TTL), TCP Handshake ও VoIP</span>
+              <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="acc-body">
+              <ul class="clean-list">
+                <li><strong>DHCP (UDP ৬৭/৬৮):</strong> নতুন ডিভাইসকে স্বয়ংক্রিয় IP দেয় <strong>DORA</strong> ক্রমে (Discover → Offer → Request → Acknowledge)।</li>
+                <li><strong>ARP ও ICMP:</strong> <strong>ARP</strong> IP থেকে MAC বের করে। <strong>ICMP</strong> ত্রুটি ও Ping (Echo Request/Reply) নিয়ন্ত্রণ করে; রাউটার ফরওয়ার্ড করার সময় <strong>TTL মান ১ কমায়</strong> (০ হলে ড্রপ)।</li>
+                <li><strong>TCP Three-way Handshake ও 4-Tuple:</strong> <strong>SYN → SYN+ACK → ACK</strong> ধাপে সংযোগ তৈরি হয়। একটি TCP সংযোগ শনাক্তের 4-Tuple হলো: Source IP + Source Port + Destination IP + Destination Port।</li>
+                <li><strong>VoIP, Telnet/SSH ও SNMP:</strong> VoIP-তে কল সেটআপে <strong>SIP</strong>, ভয়েস প্যাকেটে <strong>RTP</strong> ও মান যাচাইয়ে <strong>RTCP</strong>। রিমোট লগইনে <strong>Telnet (২৩)</strong> অনিরাপদ ও <strong>SSH (২২)</strong> নিরাপদ। নেটওয়ার্ক পর্যবেক্ষণে <strong>SNMP (UDP ১৬১/১৬২)</strong>।</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            উৎস নোট (পোর্ট নম্বর ও এন্ড-টু-এন্ড বনাম হপ-টু-হপ)
+          </div>
+          <p>
+            <strong>১) মানক পোর্ট নোট:</strong> ক্লাস-১৪ পিডিএফে FTP (২০/২১) ও DNS (৫৩) পোর্ট নম্বর সরাসরি লেখা না থাকলেও সামারি ও মানক রেফারেন্স অনুযায়ী সারণিতে যুক্ত করা হয়েছে।<br>
+            <strong>২) End-to-End বনাম Hop-to-Hop:</strong> পুরো পথে প্রেরক/গন্তব্য IP ও TCP পোর্ট অপরিবর্তিত থাকে (End-to-End), কিন্তু প্রতিটি নেটওয়ার্ক লিংকে প্রেরক/গন্তব্য MAC ঠিকানা বদলায় (Hop-to-Hop)।
+          </p>
+          <span class="source-tag">সূত্র: Computer Network Model &amp; Protocol Class-14 (অনুচ্ছেদ ৫ ও ৬); সামারি</span>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে (৩–৫টি মূল তথ্য)</div>
+          <ul class="clean-list">
+            <li>ডোমেইন নাম থেকে IP বের করে <strong>DNS</strong>; IP থেকে MAC বের করে <strong>ARP</strong>।</li>
+            <li>ই-মেইল পাঠাতে <strong>SMTP (২৫)</strong> এবং নামাতে/পড়তে <strong>POP3 (১১০) / IMAP (১৪৩)</strong>।</li>
+            <li>ভিন্ন সাবনেটে প্রথম ফ্রেমের গন্তব্য MAC হবে <strong>Default Gateway-এর MAC</strong>।</li>
+            <li>রাউটার প্রতিটি হপে প্যাকেটের <strong>TTL মান ১ কমায়</strong>।</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption-bar">অধ্যায় ৬-এর মূল তথ্য সারণি (প্রোটোকল ও পোর্ট নম্বর)</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>প্রোটোকল</th>
+                <th>পোর্ট নম্বর</th>
+                <th>ট্রান্সপোর্ট</th>
+                <th>কাজ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="প্রোটোকল">FTP</td><td data-label="পোর্ট" class="num">২০, ২১</td><td data-label="ট্রান্সপোর্ট">TCP</td><td data-label="কাজ">ফাইল আপলোড ও ডাউনলোড (Plain)</td></tr>
+              <tr><td data-label="প্রোটোকল">SSH / Telnet</td><td data-label="পোর্ট" class="num">২২ / ২৩</td><td data-label="ট্রান্সপোর্ট">TCP</td><td data-label="কাজ">নিরাপদ রিমোট লগইন (SSH) / অনিরাপদ (Telnet)</td></tr>
+              <tr><td data-label="প্রোটোকল">SMTP</td><td data-label="পোর্ট" class="num">২৫</td><td data-label="ট্রান্সপোর্ট">TCP</td><td data-label="কাজ">ই-মেইল পাঠানো ও স্থানান্তর</td></tr>
+              <tr><td data-label="প্রোটোকল">DNS</td><td data-label="পোর্ট" class="num">৫৩</td><td data-label="ট্রান্সপোর্ট">UDP/TCP</td><td data-label="কাজ">ডোমেইন নাম → IP ঠিকানা রূপান্তর</td></tr>
+              <tr><td data-label="প্রোটোকল">DHCP (সার্ভার/ক্লায়েন্ট)</td><td data-label="পোর্ট" class="num">৬৭ / ৬৮</td><td data-label="ট্রান্সপোর্ট">UDP</td><td data-label="কাজ">স্বয়ংক্রিয় IP কনফিগারেশন (DORA)</td></tr>
+              <tr><td data-label="প্রোটোকল">HTTP / HTTPS</td><td data-label="পোর্ট" class="num">৮০ / ৪৪৩</td><td data-label="ট্রান্সপোর্ট">TCP</td><td data-label="কাজ">ওয়েব ব্রাউজিং / TLS এনক্রিপ্টেড নিরাপদ ওয়েব</td></tr>
+              <tr><td data-label="প্রোটোকল">POP3 / IMAP</td><td data-label="পোর্ট" class="num">১১০ / ১৪৩</td><td data-label="ট্রান্সপোর্ট">TCP</td><td data-label="কাজ">মেইল ডাউনলোড (POP3) / সিঙ্ক ও ম্যানেজ (IMAP)</td></tr>
+              <tr><td data-label="প্রোটোকল">SNMP (Query / Trap)</td><td data-label="পোর্ট" class="num">১৬১ / ১৬২</td><td data-label="ট্রান্সপোর্ট">UDP</td><td data-label="কাজ">নেটওয়ার্ক ডিভাইস পর্যবেক্ষণ ও অ্যালার্ট</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mul-kotha">
+          <strong>মূল কথা:</strong> IP ঠিক করে পথ, TCP নিশ্চিত করে শুদ্ধ পৌঁছানো; DNS নামকে IP বানায়, ARP IP-কে MAC বানায়, আর HTTPS = HTTP + TLS (৪৪৩)।
+        </div>
+      </section>
+
+      <!-- ==================== FLASHCARDS ==================== -->
+      <section id="panel-cards" class="section-panel" role="tabpanel" aria-labelledby="tab-cards">
+        <div class="section-header">
+          <h2>ফ্ল্যাশকার্ড অনুশীলনী (প্রতি অধ্যায় থেকে ৩টি করে মোট ১৮টি)</h2>
+        </div>
+        <p class="section-intro">
+          কার্ডের ওপর চাপ দিয়ে উত্তর উল্টে দেখুন। চাইলে নির্দিষ্ট অধ্যায় বেছে নিয়ে শুধু সেই অধ্যায়ের কার্ডগুলো অনুশীলন করতে পারেন।
+        </p>
+
+        <div class="viz-controls" aria-label="অধ্যায় অনুযায়ী ফ্ল্যাশকার্ড ফিল্টার">
+          <button type="button" class="btn btn-primary" id="fc-filter-all" onclick="filterFlashcards('all')">সব অধ্যায় (১৮)</button>
+          <button type="button" class="btn btn-secondary" id="fc-filter-1" onclick="filterFlashcards('1')">১. প্রকারভেদ</button>
+          <button type="button" class="btn btn-secondary" id="fc-filter-2" onclick="filterFlashcards('2')">২. টপোলজি</button>
+          <button type="button" class="btn btn-secondary" id="fc-filter-3" onclick="filterFlashcards('3')">৩. ডেটা ও মোড</button>
+          <button type="button" class="btn btn-secondary" id="fc-filter-4" onclick="filterFlashcards('4')">৪. মাধ্যম</button>
+          <button type="button" class="btn btn-secondary" id="fc-filter-5" onclick="filterFlashcards('5')">৫. মডেল</button>
+          <button type="button" class="btn btn-secondary" id="fc-filter-6" onclick="filterFlashcards('6')">৬. প্রোটোকল</button>
+        </div>
+
+        <div class="flashcard-stage">
+          <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipFlashcard()" aria-live="polite">
+            <div class="flashcard-meta">
+              <span id="fc-section-tag">অধ্যায় ১</span>
+              <span class="num" id="fc-counter">কার্ড ১ / ১৮</span>
+            </div>
+            <div class="flashcard-prompt" id="fc-front">লোড হচ্ছে...</div>
+            <div class="flashcard-answer" id="fc-back" style="display: none;"></div>
+            <div class="flashcard-meta">
+              <span id="fc-hint">উত্তর দেখতে কার্ডে চাপ দিন</span>
+              <span class="num" id="fc-seen-count">দেখা হয়েছে: ০</span>
+            </div>
+          </button>
+
+          <div class="flashcard-controls">
+            <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+            <button type="button" class="btn btn-highlight" onclick="flipFlashcard()">কার্ড উল্টান</button>
+            <button type="button" class="btn btn-primary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== QUIZ ==================== -->
+      <section id="panel-quiz" class="section-panel" role="tabpanel" aria-labelledby="tab-quiz">
+        <div class="section-header">
+          <h2>বিসিএস মানের ২০ প্রশ্নের পূর্ণাঙ্গ কুইজ</h2>
+        </div>
+        <p class="section-intro">
+          ৬টি অধ্যায় থেকে সমানভাবে বাছাই করা ২০টি প্রশ্ন। প্রতিটি প্রশ্নের উত্তর দেওয়ার সাথে সাথেই সঠিক ব্যাখ্যা দেখতে পাবেন এবং শেষে অধ্যায়ভিত্তিক নম্বর বিশ্লেষণ পাবেন।
+        </p>
+
+        <div class="quiz-card" id="quiz-active-box">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); align-items: center;">
+            <span class="card-index" id="quiz-section-badge">অধ্যায় ১</span>
+            <span class="ui-label num" id="quiz-progress-text">প্রশ্ন ১ / ২০ · স্কোর: ০</span>
+          </div>
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+          <h3 id="quiz-question-text" style="color: var(--on-surface); font-size: 1.18rem;">প্রশ্ন লোড হচ্ছে...</h3>
+          <div class="quiz-options" id="quiz-options-list"></div>
+          <div class="quiz-feedback" id="quiz-feedback-box">
+            <strong id="quiz-feedback-title"></strong>
+            <p id="quiz-feedback-desc" style="margin: var(--space-xs) 0 0;"></p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm); margin-top: var(--space-md);">
+            <button type="button" class="btn btn-primary" id="quiz-prev-btn" onclick="prevQuizQuestion()">পূর্ববর্তী প্রশ্ন</button>
+<button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" style="display: none;">পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quiz-summary-box" style="display: none;">
+          <h3>কুইজ ফলাফল ও অধ্যায়ভিত্তিক বিশ্লেষণ</h3>
+          <div class="stat-value num" id="quiz-final-score">০ / ২০</div>
+          <p id="quiz-final-msg"></p>
+          <div class="table-wrap">
+            <div class="table-caption-bar">অধ্যায়ভিত্তিক পারফরম্যান্স</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>অধ্যায়</th>
+                  <th>সঠিক উত্তর</th>
+                  <th>মোট প্রশ্ন</th>
+                </tr>
+              </thead>
+              <tbody id="quiz-breakdown-tbody"></tbody>
+            </table>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>উৎস নির্দেশনা: এই সংকলনটি প্রদত্ত নোটবুকের উৎসসমূহ (ICT Expert ক্লাস ১৩, ১৪, ১৫ ও ১৭; রিভিউ ক্লাস-২; নেটওয়ার্ক পাঠ ও সামারি; নোট) থেকে তৈরি।</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ---------- Data: Global Key Facts for Live Search (all 6 sections) ---------- */
+    const KEY_FACTS_DB = [
+      { sec: `১. প্রকারভেদ`, term: `PAN (Personal Area Network)`, detail: `ব্যক্তির চারপাশ (~১০ মি., ক্লাস ১-এ ১০০ মি.); WPAN: ব্লুটুথ (IEEE 802.15), USB।` },
+      { sec: `১. প্রকারভেদ`, term: `LAN (Local Area Network)`, detail: `ভবন, অফিস বা স্কুল ল্যাব (~১–১০ কিমি); ইথারনেট 802.3, Wi-Fi 802.11।` },
+      { sec: `১. প্রকারভেদ`, term: `CAN (Campus Area Network)`, detail: `১–৫ কিমি; বিশ্ববিদ্যালয় ক্যাম্পাস বা সেনানিবাস (যেমন: Googleplex, Microsoft)।` },
+      { sec: `১. প্রকারভেদ`, term: `MAN (Metropolitan Area Network)`, detail: `একটি শহর (~১০–১০০ কিমি); WMAN: WiMAX (IEEE 802.16), শহরের কেবল টিভি ও ব্যাংক শাখা।` },
+      { sec: `১. প্রকারভেদ`, term: `WAN (Wide Area Network)`, detail: `দেশ, মহাদেশ ও বিশ্বব্যাপী (সবচেয়ে বিস্তৃত — ৪৬তম বিসিএস); উদাহরণ: ইন্টারনেট।` },
+      { sec: `১. প্রকারভেদ`, term: `ইন্ট্রানেট ও এক্সট্রানেট`, detail: `ইন্ট্রানেট প্রতিষ্ঠানের নিজস্ব প্রাইভেট নেটওয়ার্ক; এক্সট্রানেটে বাইরের অংশীদার পাসওয়ার্ডে ঢোকে।` },
+      { sec: `১. প্রকারভেদ`, term: `প্যাকেট ও সার্কিট সুইচিং`, detail: `ইন্টারনেটে প্যাকেট সুইচিং (ক্ষুদ্র প্যাকেট ভিন্ন পথে যায়); টেলিফোনে সার্কিট সুইচিং (ডেডিকেটেড)।` },
+      { sec: `১. প্রকারভেদ`, term: `ইনফো সরকার ও VPN`, detail: `ইউনিয়ন পর্যন্ত সরকারি অপটিক্যাল ফাইবার প্রকল্প; VPN পাবলিক নেটওয়ার্কে প্রাইভেট নিরাপত্তা দেয়।` },
+
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `বাস টপোলজি`, detail: `একটি মূল তার (ব্যাকবোন) ও দুই প্রান্তে টার্মিনেটর; মূল তার ছিঁড়লে সব অচল।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `স্টার টপোলজি`, detail: `কেন্দ্রে হাব বা সুইচ (৪১তম বিসিএস); কেন্দ্র নষ্ট হলে সব অচল, একটি পিসি নষ্টে বাকি চলে।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `রিং টপোলজি`, detail: `বৃত্তাকার পথে একমুখী ডেটা, প্রথম ও শেষ পিসি সরাসরি যুক্ত; একটি নষ্ট হলেই পুরো রিং অচল।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `মেশ টপোলজি`, detail: `সবচেয়ে নির্ভরযোগ্য ও ব্যয়বহুল; n নোডে লিংক n(n-1)÷2 (৫ নোডে ১০টি লিংক)।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `ট্রি ও P2P সতর্কতা`, detail: `ট্রি স্তরভিত্তিক (রুট নোড); P2P কোনো টপোলজি নয়, এটি নেটওয়ার্ক আর্কিটেকচার।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `NIC ও MAC ঠিকানা`, detail: `কম্পিউটারকে নেটওয়ার্কে যুক্ত করে; ৪৮ বিট (৬ বাইট) অনন্য MAC অ্যাড্রেস ও RJ-45 সকেট।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `হাব, সুইচ ও রিপিটার`, detail: `হাব সব পোর্টে ব্রডকাস্ট করে (L1); সুইচ MAC দেখে নির্দিষ্ট পোর্টে পাঠায় (L2); রিপিটার সিগন্যাল বাড়ায়।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `রাউটার, ব্রিজ ও গেটওয়ে`, detail: `রাউটার (L3) LAN–WAN জোড়ে (৪৫, ৪৭তম বিসিএস); ব্রিজ LAN সেগমেন্ট জোড়ে; গেটওয়ে ভিন্ন প্রোটোকল অনুবাদ করে।` },
+      { sec: `২. টপোলজি ও ডিভাইস`, term: `CSMA/CD, CSMA/CA ও OFDMA`, detail: `ইথারনেটে CSMA/CD; Wi-Fi-তে CSMA/CA; Wi-Fi 6 (802.11ax)-এ OFDMA (৪৯তম বিশেষ বিসিএস)।` },
+
+      { sec: `৩. ডেটা ও মোড`, term: `ব্যান্ডউইথ শ্রেণি ও হিসাব`, detail: `ন্যারো (৪৫–৩০০ bps), ভয়েস (৩০০–৯৬০০ bps), ব্রড (>১ Mbps); আকার = (রেট × সময়) ÷ ৮।` },
+      { sec: `৩. ডেটা ও মোড`, term: `সিমপ্লেক্স মোড`, detail: `একমুখী প্রবাহ: কিবোর্ড → CPU (৪৩তম বিসিএস), মাউস, প্রিন্টার, রেডিও, টিভি।` },
+      { sec: `৩. ডেটা ও মোড`, term: `হাফ-ডুপ্লেক্স মোড`, detail: `দুই দিকে, তবে পালাক্রমে: ওয়াকিটকি, ফ্যাক্স, Wi-Fi।` },
+      { sec: `৩. ডেটা ও মোড`, term: `ফুল-ডুপ্লেক্স মোড`, detail: `দুই দিকে একসঙ্গে: মোবাইল ফোন (৪০তম বিসিএস), টেলিফোন, সুইচড ইথারনেট।` },
+      { sec: `৩. ডেটা ও মোড`, term: `অ্যাসিনক্রোনাস ও সিনক্রোনাস`, detail: `অ্যাসিনক্রোনাসে Start/Stop বিট ও দক্ষতা ৭২.৭২%; সিনক্রোনাসে ৮০–১৩২ অক্ষরের ব্লক ও দক্ষতা ৯৫.২৩%।` },
+      { sec: `৩. ডেটা ও মোড`, term: `আইসোক্রোনাস ট্রান্সমিশন`, detail: `বিলম্ব বা ফাঁক ছাড়া নির্দিষ্ট সময়ে প্রবাহ; রিয়েল-টাইম অডিও-ভিডিও ও মাল্টিমিডিয়ায় উপযোগী।` },
+
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `টুইস্টেড পেয়ার কেবল`, detail: `৪ জোড়া (৮টি) তামার তার; সবচেয়ে সস্তা; সীমা ~১০০ মি.; RJ-11 (৪ পিন) ও RJ-45 (৮ পিন)।` },
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `কো-অ্যাক্সিয়াল কেবল`, detail: `তামার তার, অন্তরক, ধাতব শিল্ড (EMI আটকায়) ও জ্যাকেট; Thinnet ২০০ মি., Thicknet ৫০০ মি.।` },
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `অপটিক্যাল ফাইবার`, detail: `আলোর পালস, পূর্ণ অভ্যন্তরীণ প্রতিফলন (৩২, ৩৮, ৪৩তম বিসিএস); কাচে বেগ ~২×১০^৮ m/s; জনক কাপানি।` },
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `বাংলাদেশ সাবমেরিন ক্যাবল`, detail: `SEA-ME-WE-4 (কক্সবাজার, ২০০৫/৬), SEA-ME-WE-5 (কুয়াকাটা, ২০১৭), SEA-ME-WE-6 (২০২৬ লক্ষ্য); BSCCL ও BTRC।` },
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `রেডিও, মাইক্রোওয়েভ, ইনফ্রারেড`, detail: `রেডিও দেয়াল ভেদে যায়; মাইক্রোওয়েভ সোজা পথে (LEO/MEO/GEO); ইনফ্রারেড টিভি রিমোটে (৩০০ GHz–৪০০ THz)।` },
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `ব্লুটুথ, Wi-Fi, WiMAX, জিগবি`, detail: `ব্লুটুথ 802.15 (পিকোনেট), Wi-Fi 802.11, WiMAX 802.16, জিগবি 802.15.4, RFID ও GPRS।` },
+      { sec: `৪. মাধ্যম ও তারহীন`, term: `GPS ও GIS`, detail: `GPS স্যাটেলাইট থেকে অবস্থান/স্থানাঙ্ক নির্ণয় করে; GIS মানচিত্রে ভৌগোলিক তথ্য বিশ্লেষণ করে।` },
+
+      { sec: `৫. মডেল (OSI ও TCP/IP)`, term: `TCP/IP ও OSI ইতিহাস`, detail: `TCP/IP: ১৯৭৩ ধারণা, ১৯৮৩ ARPANET-এ চালু (৪ স্তর)। OSI: ১৯৭৭ শুরু, ১৯৮৪ ISO 7498 (৭ স্তর, ৩৮তম বিসিএস)।` },
+      { sec: `৫. মডেল (OSI ও TCP/IP)`, term: `PDU (ডেটা-একক)`, detail: `Physical: Bit, Data Link: Frame, Network: Packet, Transport: Segment, Application: Data।` },
+      { sec: `৫. মডেল (OSI ও TCP/IP)`, term: `স্তর ম্যাপিং`, detail: `হাব/রিপিটার = L1; সুইচ/ব্রিজ = L2; রাউটার = L3; TCP/UDP = L4 (৫০তম বিসিএস); TLS/SSL = L6।` },
+      { sec: `৫. মডেল (OSI ও TCP/IP)`, term: `ক্লাউড মডেল (SaaS/PaaS/IaaS)`, detail: `SaaS (প্রস্তুত সফটওয়্যার), PaaS (অ্যাপ প্ল্যাটফর্ম), IaaS (সার্ভার ও অবকাঠামো)।` },
+
+      { sec: `৬. প্রোটোকল ও পোর্ট`, term: `TCP বনাম IP`, detail: `IP: পথ ও গন্তব্য ঠিক করে (IPv4 ৩২ বিট, IPv6 ১২৮ বিট); TCP: ত্রুটিমুক্ত ও ক্রমানুসারে পৌঁছায় (SYN/SYN+ACK/ACK)।` },
+      { sec: `৬. প্রোটোকল ও পোর্ট`, term: `DNS ও ARP`, detail: `DNS ডোমেইন নাম থেকে IP বের করে (পোর্ট ৫৩); ARP IPv4 LAN-এ IP থেকে MAC বের করে।` },
+      { sec: `৬. প্রোটোকল ও পোর্ট`, term: `HTTP, HTTPS, FTP, SFTP`, detail: `HTTP ৮০, HTTPS ৪৪৩ (HTTP + TLS/SSL); FTP ২০/২১ (plain), SFTP (SSH-ভিত্তিক নিরাপদ)।` },
+      { sec: `৬. প্রোটোকল ও পোর্ট`, term: `SMTP, POP3, IMAP`, detail: `মেইল পাঠানো: SMTP (২৫); ডাউনলোড: POP3 (১১০); সার্ভারে সিঙ্ক করে পড়া: IMAP (১৪৩)।` },
+      { sec: `৬. প্রোটোকল ও পোর্ট`, term: `DHCP, SNMP, SSH, Telnet`, detail: `DHCP DORA (UDP ৬৭/৬৮); SNMP (১৬১/১৬২); SSH নিরাপদ (২২), Telnet অনিরাপদ (২৩)।` },
+      { sec: `৬. প্রোটোকল ও পোর্ট`, term: `ICMP, TTL, NAT, PAT, 4-Tuple`, detail: `Ping=ICMP; রাউটার TTL ১ কমায়; ভিন্ন সাবনেটে প্রথম গন্তব্য MAC = Default Gateway; 4-Tuple = Src/Dst IP + Port।` }
+    ];
+
+    /* ---------- Data: Interactive Topology States ---------- */
+    const TOPO_INFO = {
+      star: {
+        breakBtn: `হাব নষ্ট করুন`,
+        fixBtn: `হাব ঠিক করুন`,
+        normal: `<strong>স্টার টপোলজি:</strong> কেন্দ্রে হাব বা সুইচ থাকে (৪১তম বিসিএস)। একটি কম্পিউটার নষ্ট হলে অন্যগুলো চলে; অফিস-বাসার LAN-এ সবচেয়ে বেশি ব্যবহৃত।`,
+        fault: `<strong>কেন্দ্রীয় হাব নষ্ট হয়েছে!</strong> পুরো নেটওয়ার্ক বন্ধ হয়ে গেছে। মনে রাখবেন: স্টারে একটি সাধারণ কম্পিউটার নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয় না—কেন্দ্র নষ্ট হলেই কেবল বন্ধ হয়।`
+      },
+      bus: {
+        breakBtn: `মূল তার কাটুন`,
+        fixBtn: `মূল তার জোড়া দিন`,
+        normal: `<strong>বাস টপোলজি:</strong> একটি মূল ব্যাকবোন তারে সব কম্পিউটার যুক্ত এবং দুই প্রান্তে টার্মিনেটর থাকে। তার ও খরচ সবচেয়ে কম।`,
+        fault: `<strong>মূল ব্যাকবোন তার কেটে গেছে!</strong> বাস টপোলজির সবচেয়ে বড় দুর্বলতা—মূল তার কেটে গেলে পুরো নেটওয়ার্ক অচল হয়ে পড়ে।`
+      },
+      ring: {
+        breakBtn: `একটি কম্পিউটার বন্ধ করুন`,
+        fixBtn: `কম্পিউটার চালু করুন`,
+        normal: `<strong>রিং টপোলজি:</strong> প্রতিটি কম্পিউটার দুই পাশের দুটির সঙ্গে যুক্ত একটি বৃত্ত; প্রথম ও শেষটি সরাসরি যুক্ত। ডেটা একদিকে ঘোরে।`,
+        fault: `<strong>একটি কম্পিউটার বিকল হয়েছে!</strong> রিং টপোলজিতে একটি কম্পিউটার বা একটি সংযোগ নষ্ট হলেই পুরো বৃত্ত ভেঙে নেটওয়ার্ক অচল হয়ে যায়।`
+      },
+      tree: {
+        breakBtn: `একটি শাখা নোড নষ্ট করুন`,
+        fixBtn: `শাখা নোড ঠিক করুন`,
+        normal: `<strong>ট্রি টপোলজি:</strong> স্টারের সম্প্রসারিত স্তরভিত্তিক (hierarchical) রূপ; ওপরে থাকে রুট নোড। বড় প্রতিষ্ঠানে উপযোগী।`,
+        fault: `<strong>একটি শাখা নোড নষ্ট হয়েছে!</strong> শুধু সেই শাখার নিচের নোডগুলো বিচ্ছিন্ন হয়েছে; কিন্তু মূল রুট ও গাছের বাকি অংশ সচল আছে।`
+      },
+      mesh: {
+        breakBtn: `একটি লিংক কাটুন`,
+        fixBtn: `লিংক জোড়া দিন`,
+        normal: `<strong>মেশ টপোলজি:</strong> প্রতিটি নোড অন্য সব নোডের সঙ্গে সরাসরি যুক্ত (৫ নোডে ১০টি লিংক)। সবচেয়ে নির্ভরযোগ্য, তবে তার ও খরচ বেশি।`,
+        fault: `<strong>একটি লিংক কেটে গেছে!</strong> তবুও কেউ বিচ্ছিন্ন হয়নি—বিকল্প সরাসরি পথ দিয়ে ডেটা গন্তব্যে পৌঁছে যাচ্ছে।`
+      }
+    };
+
+    /* ---------- Data: Interactive Net Scales, Modes, Cables, OSI ---------- */
+    const SCALE_INFO = {
+      PAN: `<strong>PAN (Personal Area Network):</strong> ব্যক্তির আশপাশের ~১০ মিটারের মধ্যে (ক্লাস ১ ব্লুটুথে ১০০ মি.) মোবাইল, ল্যাপটপ ও হেডসেট সংযোগ; তারবিহীন রূপ WPAN (Bluetooth, IEEE 802.15)।`,
+      LAN: `<strong>LAN (Local Area Network):</strong> একটি ভবন, অফিস বা ল্যাব (~১ কিমি, বা ১০ কিমির কম); তারযুক্ত রূপ Ethernet (IEEE 802.3), তারবিহীন রূপ WLAN (Wi-Fi, IEEE 802.11)।`,
+      CAN: `<strong>CAN (Campus Area Network):</strong> ১–৫ কিমি এলাকায় একাধিক LAN-এর সমন্বয়; বিশ্ববিদ্যালয়ের ভবন, লাইব্রেরি, হল বা সেনানিবাস (যেমন: Googleplex, Microsoft ক্যাম্পাস)।`,
+      MAN: `<strong>MAN (Metropolitan Area Network):</strong> একটি শহর (~১০–১০০ কিমি); শহরের কেবল টিভি ও ব্যাংকের শাখাগুলোর সংযোগ; তারবিহীন রূপ WMAN (WiMAX, IEEE 802.16)।`,
+      WAN: `<strong>WAN (Wide Area Network):</strong> দেশ, মহাদেশ ও সারা পৃথিবী (সবচেয়ে বিস্তৃত—৪৬তম বিসিএস); উদাহরণ: ইন্টারনেট। মাধ্যম: সাবমেরিন ফাইবার, স্যাটেলাইট, মাইক্রোওয়েভ।`
+    };
+
+    const MODE_INFO = {
+      simplex: `<strong>সিমপ্লেক্স মোড:</strong> ডেটা কেবল এক দিকে যায়; প্রাপক কখনো ফেরত পাঠাতে পারে না। উদাহরণ: কিবোর্ড → CPU (৪৩তম বিসিএস), মাউস, প্রিন্টার, রেডিও ও টিভি সম্প্রচার।`,
+      half: `<strong>হাফ-ডুপ্লেক্স মোড:</strong> ডেটা দুই দিকেই যায়, তবে একই সময়ে নয়—পালাক্রমে। উদাহরণ: ওয়াকিটকি, ফ্যাক্স, Wi-Fi (একই চ্যানেলে পালা করে)।`,
+      full: `<strong>ফুল-ডুপ্লেক্স মোড:</strong> প্রেরক ও প্রাপক একই সময়ে ডেটা পাঠাতে ও গ্রহণ করতে পারে। উদাহরণ: মোবাইল ফোন (৪০তম বিসিএস), টেলিফোন, সুইচড ইথারনেট।`
+    };
+
+    const CABLE_INFO = {
+      fiber: `<strong>অপটিক্যাল ফাইবার:</strong> এটি তারযুক্ত (Guided) মাধ্যম। ভেতরে কাচের <strong>Core</strong> (আলো বহন করে), মাঝখানে <strong>Cladding</strong> (আলো প্রতিফলিত করে কোরে ফেরায়) ও বাইরে সুরক্ষার <strong>Jacket</strong>। আলো পূর্ণ অভ্যন্তরীণ প্রতিফলনে এগোয় (কাচে বেগ ~২×১০⁸ m/s)।`,
+      coax: `<strong>কো-অ্যাক্সিয়াল কেবল:</strong> সব স্তরের অক্ষ একই। ভেতর থেকে: <strong>কেন্দ্রীয় তামার তার</strong> → <strong>ডাই-ইলেকট্রিক অন্তরক</strong> → <strong>ধাতব জালের শিল্ড</strong> (EMI কমায়) → <strong>প্লাস্টিক জ্যাকেট</strong>। ক্যাবল টিভিতে ব্যবহৃত।`,
+      twisted: `<strong>টুইস্টেড পেয়ার কেবল:</strong> দুটি করে তামার তার পেঁচানো মোট ৪ জোড়া (৮টি তার)—প্যাঁচের কারণে বাইরের বৈদ্যুতিক গোলমাল বাতিল হয়। সবচেয়ে সস্তা; সীমা ~১০০ মি.; UTP ও STP দুই ধরন।`
+    };
+
+    const OSI_INFO = {
+      7: `<strong>স্তর ৭ — Application Layer:</strong> TCP/IP-র Application স্তরের অংশ। PDU: <strong>Data</strong>। ব্যবহারকারীর অ্যাপকে নেটওয়ার্ক সেবা দেয় (HTTP, HTTPS, FTP, DNS, SMTP, POP3, IMAP, SSH)।`,
+      6: `<strong>স্তর ৬ — Presentation Layer:</strong> TCP/IP-র Application স্তরের অংশ। PDU: <strong>Data</strong>। ডেটার ফরম্যাট অনুবাদ (ASCII/Unicode, JPEG/MPEG), কম্প্রেশন ও TLS/SSL এনক্রিপশন করে।`,
+      5: `<strong>স্তর ৫ — Session Layer:</strong> TCP/IP-র Application স্তরের অংশ। PDU: <strong>Data</strong>। দুই সিস্টেমের মধ্যে সেশন শুরু, চালু রাখা, শেষ করা, ডায়ালগ কন্ট্রোল ও চেকপয়েন্টের মাধ্যমে রিজিউম করে।`,
+      4: `<strong>স্তর ৪ — Transport Layer (Independent):</strong> TCP/IP-র Transport স্তর। PDU: <strong>Segment</strong>। এন্ড-টু-এন্ড ডেলিভারি ও পোর্ট নম্বর দিয়ে সঠিক অ্যাপে ডেটা পৌঁছায় (TCP নির্ভরযোগ্য, UDP দ্রুত; ৫০তম বিসিএস)।`,
+      3: `<strong>স্তর ৩ — Network Layer:</strong> TCP/IP-র Internet স্তর। PDU: <strong>Packet</strong>। IP ঠিকানা (IPv4 ৩২-বিট, IPv6 ১২৮-বিট) ধরে রাউটিং ও পথ নির্ধারণ করে। ডিভাইস: <strong>রাউটার</strong> (ICMP, ARP)।`,
+      2: `<strong>স্তর ২ — Data Link Layer:</strong> TCP/IP-র Network Access স্তরের অংশ। PDU: <strong>Frame</strong>। একই LAN-এ ৪৮-বিট MAC ঠিকানা দেখে ফ্রেম পৌঁছায়। ডিভাইস: <strong>সুইচ, ব্রিজ, NIC</strong>।`,
+      1: `<strong>স্তর ১ — Physical Layer:</strong> TCP/IP-র Network Access স্তরের অংশ। PDU: <strong>Bit</strong>। বিট স্ট্রিমকে তড়িৎ, আলোক বা বেতার সিগন্যালে রূপান্তর করে। ডিভাইস: <strong>হাব, রিপিটার, মডেম, কেবল</strong>।`
+    };
+
+    /* ---------- Data: 18 Flashcards (3 per section) ---------- */
+    const FLASHCARDS = [
+      { sec: `1`, secName: `১. প্রকারভেদ ও সুইচিং`, q: `ভৌগোলিক বিস্তৃতি অনুযায়ী PAN, LAN, CAN, MAN ও WAN-এর সীমা ও তারবিহীন রূপ কী?`, a: `PAN (~১০ মি., Bluetooth 802.15), LAN (~১–১০ কিমি, Wi-Fi 802.11), CAN (১–৫ কিমি, ক্যাম্পাস Wi-Fi), MAN (~১০–১০০ কিমি, WiMAX 802.16), WAN (দেশ-মহাদেশ-পৃথিবী, ইন্টারনেট)।` },
+      { sec: `1`, secName: `১. প্রকারভেদ ও সুইচিং`, q: `ইন্টারনেট, ইন্ট্রানেট ও এক্সট্রানেটের মূল পার্থক্য কী?`, a: `ইন্টারনেট সবার জন্য উন্মুক্ত (পাবলিক); ইন্ট্রানেট প্রতিষ্ঠানের নিজস্ব প্রাইভেট নেটওয়ার্ক; আর এক্সট্রানেট হলো ইন্ট্রানেটের সেই অংশ যেখানে নির্দিষ্ট বাইরের অংশীদার পাসওয়ার্ড দিয়ে প্রবেশ করে।` },
+      { sec: `1`, secName: `১. প্রকারভেদ ও সুইচিং`, q: `সার্কিট সুইচিং বনাম প্যাকেট সুইচিং: ইন্টারনেটে কোনটি ব্যবহৃত হয়?`, a: `সার্কিট সুইচিংয়ে ডেডিকেটেড পথ তৈরি হয় (টেলিফোন); আর ইন্টারনেটে ব্যবহৃত হয় প্যাকেট সুইচিং—যেখানে ডেটা ক্ষুদ্র প্যাকেটে ভাগ হয়ে স্বাধীনভাবে বিভিন্ন পথে গন্তব্যে পৌঁছায়।` },
+
+      { sec: `2`, secName: `২. টপোলজি ও ডিভাইস`, q: `স্টার, বাস, রিং ও মেশ টপোলজির মূল দুর্বলতা ও মেশের সংযোগ সূত্র কী?`, a: `স্টারে কেন্দ্রীয় হাব/সুইচ নষ্টে সব বন্ধ; বাসে মূল তার ছিঁড়লে সব অচল; রিংয়ে একটি পিসি বিকলে সব অচল; মেশে খরচ বেশি তবে লিংক কাটলেও চলে। মেশ লিংক সূত্র: n(n-1)÷2 (৫ নোডে ১০টি)।` },
+      { sec: `2`, secName: `২. টপোলজি ও ডিভাইস`, q: `হাব, সুইচ, রাউটার ও গেটওয়ের কাজের পার্থক্য কী?`, a: `হাব সব পোর্টে ব্রডকাস্ট করে (L1); সুইচ MAC দেখে নির্দিষ্ট পোর্টে পাঠায় (L2); রাউটার একই প্রোটোকলের ভিন্ন নেটওয়ার্ক (LAN–WAN) জোড়ে (L3); গেটওয়ে ভিন্ন প্রোটোকলের নেটওয়ার্ক অনুবাদ করে জোড়ে।` },
+      { sec: `2`, secName: `২. টপোলজি ও ডিভাইস`, q: `NIC ও MAC ঠিকানার দৈর্ঘ্য কত এবং CSMA/CD ও CSMA/CA কোথায় ব্যবহৃত হয়?`, a: `NIC (ল্যান কার্ড)-এ ৪৮ বিট (৬ বাইট) অনন্য MAC ঠিকানা থাকে। তারযুক্ত ইথারনেটে CSMA/CD (সংঘর্ষ ধরে) এবং Wi-Fi-তে CSMA/CA (সংঘর্ষ এড়ায়) ব্যবহৃত হয়।` },
+
+      { sec: `3`, secName: `৩. ডেটা ও ট্রান্সমিশন`, q: `ন্যারোব্যান্ড, ভয়েসব্যান্ড ও ব্রডব্যান্ডের গতির সীমা ও ফাইল সাইজ সূত্র কী?`, a: `ন্যারোব্যান্ড ৪৫–৩০০ bps; ভয়েসব্যান্ড ৩০০–৯,৬০০ bps (প্রচলিত মান); ব্রডব্যান্ড >১ Mbps। ফাইলের আকার (Byte) = (ব্যান্ডউইথ বা রেট × সময়) ÷ ৮।` },
+      { sec: `3`, secName: `৩. ডেটা ও ট্রান্সমিশন`, q: `সিমপ্লেক্স, হাফ-ডুপ্লেক্স ও ফুল-ডুপ্লেক্সের একটি করে বিসিএস উদাহরণ দিন।`, a: `সিমপ্লেক্স (একমুখী): কিবোর্ড → CPU (৪৩তম বিসিএস), টিভি। হাফ-ডুপ্লেক্স (পালাক্রমে): ওয়াকিটকি, ফ্যাক্স, Wi-Fi। ফুল-ডুপ্লেক্স (একসঙ্গে): মোবাইল ফোন (৪০তম বিসিএস), টেলিফোন।` },
+      { sec: `3`, secName: `৩. ডেটা ও ট্রান্সমিশন`, q: `অ্যাসিনক্রোনাস ও সিনক্রোনাস ট্রান্সমিশনের দক্ষতা ও গঠনের পার্থক্য কী?`, a: `অ্যাসিনক্রোনাসে ক্যারেক্টার-বাই-ক্যারেক্টার ডেটা যায় (Start + Stop বিট), দক্ষতা ~৭২.৭২%। সিনক্রোনাসে ৮০–১৩২ অক্ষরের ব্লক (Header + Trailer) যায়, দক্ষতা ~৯৫.২৩%।` },
+
+      { sec: `4`, secName: `৪. মাধ্যম ও তারহীন`, q: `অপটিক্যাল ফাইবারে আলোর কোন ঘটনা ঘটে এবং কাচের ভেতর আলোর বেগ কত?`, a: `পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটে (৩২তম ও ৪৩তম বিসিএস)। শূন্যস্থানে বেগ ৩×১০^৮ m/s হলেও কাচের ফাইবারে আলোর প্রকৃত বেগ প্রায় ২×১০^৮ m/s।` },
+      { sec: `4`, secName: `৪. মাধ্যম ও তারহীন`, q: `ব্লুটুথ, Wi-Fi ও WiMAX-এর IEEE স্ট্যান্ডার্ড সংখ্যাগুলো কী কী?`, a: `ব্লুটুথ = IEEE 802.15 (WPAN, পিকোনেট); Wi-Fi = IEEE 802.11 (WLAN); WiMAX = IEEE 802.16 (WMAN)। তারযুক্ত ইথারনেট = 802.3।` },
+      { sec: `4`, secName: `৪. মাধ্যম ও তারহীন`, q: `বাংলাদেশের সাবমেরিন ক্যাবল ও GPS-GIS-এর ভূমিকা কী?`, a: `SEA-ME-WE-4 (কক্সবাজার, ২০০৫/৬), SEA-ME-WE-5 (কুয়াকাটা, ২০১৭), SEA-ME-WE-6 (২০২৬ লক্ষ্য)। GPS অবস্থান/স্থানাঙ্ক দেয় এবং GIS মানচিত্রে তা বিশ্লেষণ করে।` },
+
+      { sec: `5`, secName: `৫. OSI ও TCP/IP মডেল`, q: `OSI মডেলের ৭টি স্তর ও সেগুলোর ডেটা-একক (PDU) নিচ থেকে ওপরে সাজান।`, a: `১ Physical (Bit), ২ Data Link (Frame), ৩ Network (Packet), ৪ Transport (Segment), ৫ Session, ৬ Presentation, ৭ Application (Data)।` },
+      { sec: `5`, secName: `৫. OSI ও TCP/IP মডেল`, q: `TCP/IP মডেলের ৪টি স্তর কী কী এবং TLS/SSL OSI-র কোন স্তরে কাজ করে?`, a: `TCP/IP-র ৪ স্তর: Network Access/Link, Internet, Transport ও Application। আর TLS/SSL এনক্রিপশন ও ডেটা ফরম্যাটিং হয় OSI-র Presentation (৬ষ্ঠ) স্তরে।` },
+      { sec: `5`, secName: `৫. OSI ও TCP/IP মডেল`, q: `ক্লাউড কম্পিউটিংয়ের SaaS, PaaS ও IaaS মডেলের পার্থক্য কী?`, a: `SaaS-এ প্রস্তুত সফটওয়্যার অনলাইনে ব্যবহার হয়; PaaS-এ অ্যাপ তৈরি ও চালানোর প্ল্যাটফর্ম পাওয়া যায়; IaaS-এ সার্ভার, স্টোরেজ ও নেটওয়ার্ক অবকাঠামো ভাড়া পাওয়া যায়।` },
+
+      { sec: `6`, secName: `৬. প্রোটোকল ও পোর্ট`, q: `HTTP, HTTPS, SSH, Telnet, SMTP, POP3, IMAP ও DNS-এর পোর্ট নম্বর কত?`, a: `HTTP ৮০, HTTPS ৪৪৩, SSH ২২, Telnet ২৩, SMTP ২৫, DNS ৫৩, POP3 ১১০, IMAP ১৪৩।` },
+      { sec: `6`, secName: `৬. প্রোটোকল ও পোর্ট`, q: `DHCP-র DORA ধাপ এবং TCP Three-way Handshake-এর ধাপগুলো কী কী?`, a: `DHCP DORA (UDP ৬৭/৬৮): Discover → Offer → Request → Acknowledge। TCP Handshake: SYN → SYN+ACK → ACK।` },
+      { sec: `6`, secName: `৬. প্রোটোকল ও পোর্ট`, q: `ARP ও DNS-এর কাজ এবং অন্য সাবনেটে ডেটা পাঠালে প্রথম ফ্রেমের গন্তব্য MAC কী হয়?`, a: `DNS ডোমেইন নামকে IP করে; ARP IP থেকে MAC বের করে। গন্তব্য অন্য সাবনেটে থাকলে প্রথম ফ্রেমের গন্তব্য MAC হয় Default Gateway-এর MAC ঠিকানা।` }
+    ];
+
+    /* ---------- Data: 20 MCQs (Evenly across 6 sections: 4+4+3+3+3+3 = 20) ---------- */
+    const QUIZ_QUESTIONS = [
+      {
+        sec: `১. প্রকারভেদ ও সুইচিং`,
+        q: `৪৬তম বিসিএস অনুযায়ী নিচের কোন নেটওয়ার্কটি সবচেয়ে বেশি এলাকা জুড়ে বিস্তৃত থাকে?`,
+        opts: [`LAN (Local Area Network)`, `MAN (Metropolitan Area Network)`, `WAN (Wide Area Network)`, `PAN (Personal Area Network)`],
+        ans: 2,
+        exp: `WAN (Wide Area Network) দেশ, মহাদেশ ও বিশ্বব্যাপী বিস্তৃত থাকে (৪৬তম বিসিএস)। ইন্টারনেট পৃথিবীর বৃহত্তম WAN।`
+      },
+      {
+        sec: `১. প্রকারভেদ ও সুইচিং`,
+        q: `কোনো বিশ্ববিদ্যালয়ের একাধিক ভবন বা ক্যান্টনমেন্টের একাধিক LAN যুক্ত হয়ে কোন নেটওয়ার্ক গঠিত হয়?`,
+        opts: [`PAN`, `CAN`, `MAN`, `VPN`],
+        ans: 1,
+        exp: `CAN (Campus Area Network)-এর বিস্তৃতি ১–৫ কিমি; বিশ্ববিদ্যালয় ক্যাম্পাস বা সেনানিবাসের একাধিক LAN যুক্ত হয়ে এটি গঠিত হয়।`
+      },
+      {
+        sec: `১. প্রকারভেদ ও সুইচিং`,
+        q: `ডেটাকে ছোট ছোট অংশে ভাগ করে স্বাধীনভাবে বিভিন্ন পথে গন্তব্যে পাঠিয়ে পুনরায় একত্রিত করার পদ্ধতি কোনটি?`,
+        opts: [`সার্কিট সুইচিং`, `মেসেজ সুইচিং`, `প্যাকেট সুইচিং`, `লাইন সুইচিং`],
+        ans: 2,
+        exp: `প্যাকেট সুইচিং ইন্টারনেটে ব্যবহৃত প্রধান ও কার্যকর পদ্ধতি। সার্কিট সুইচিংয়ে টেলিফোনের মতো ডেডিকেটেড সংযোগ লাগে।`
+      },
+      {
+        sec: `১. প্রকারভেদ ও সুইচিং`,
+        q: `কোনো প্রতিষ্ঠানের নিজস্ব প্রাইভেট নেটওয়ার্কের একটি অংশে বাইরের নির্দিষ্ট সরবরাহকারী বা ক্রেতা পাসওয়ার্ড দিয়ে প্রবেশ করতে পারলে তাকে কী বলে?`,
+        opts: [`ইন্ট্রানেট`, `এক্সট্রানেট`, `পাবলিক নেটওয়ার্ক`, `পিকোনেট`],
+        ans: 1,
+        exp: `ইন্ট্রানেটে বাইরের কেউ ঢুকতে পারে না; কিন্তু নির্দিষ্ট অংশীদার পাসওয়ার্ডের মাধ্যমে প্রবেশ করতে পারলে সেই অংশটি এক্সট্রানেট।`
+      },
+
+      {
+        sec: `২. টপোলজি ও ডিভাইস`,
+        q: `একটি ফুল মেশ টপোলজিতে ৫টি কম্পিউটার থাকলে মোট কতটি সরাসরি সংযোগ-লিংক প্রয়োজন হবে?`,
+        opts: [`৫টি`, `৮টি`, `১০টি`, `২০টি`],
+        ans: 2,
+        exp: `ফুল মেশে সংযোগের সূত্র হলো n(n-1) ÷ 2। এখানে n = ৫ হলে ৫ × ৪ ÷ ২ = ১০টি লিংক প্রয়োজন।`
+      },
+      {
+        sec: `২. টপোলজি ও ডিভাইস`,
+        q: `নিচের কোনটি নেটওয়ার্ক টপোলজি নয়, বরং একটি নেটওয়ার্ক আর্কিটেকচার?`,
+        opts: [`ট্রি (Tree)`, `মেশ (Mesh)`, `হাইব্রিড (Hybrid)`, `পিয়ার-টু-পিয়ার (P2P)`],
+        ans: 3,
+        exp: `বাস, স্টার, রিং, ট্রি, মেশ ও হাইব্রিড হলো টপোলজি; P2P (পিয়ার-টু-পিয়ার) হলো সেবা/নিয়ন্ত্রণভিত্তিক নেটওয়ার্ক আর্কিটেকচার।`
+      },
+      {
+        sec: `২. টপোলজি ও ডিভাইস`,
+        q: `কোনো নেটওয়ার্ক সুইচের MAC Address Table-এ গন্তব্য কম্পিউটারের MAC ঠিকানা না থাকলে সুইচ কী করবে?`,
+        opts: [`প্যাকেটটি ড্রপ করে দেবে`, `আগত পোর্ট ছাড়া অন্য সব পোর্টে ফ্রেম পাঠাবে (ফ্লাডিং)`, `রাউটারের কাছে অনুবাদ চাইবে`, `IP ঠিকানা পরিবর্তন করবে`],
+        ans: 1,
+        exp: `সুইচের MAC টেবিলে গন্তব্য ঠিকানা অজানা থাকলে এটি আগত পোর্ট বাদে বাকি সব পোর্টে ফ্রেম ফ্লাড করে যাতে গন্তব্য সাড়া দেয়।`
+      },
+      {
+        sec: `২. টপোলজি ও ডিভাইস`,
+        q: `ভিন্ন ভিন্ন প্রোটোকল বিশিষ্ট একাধিক নেটওয়ার্ককে প্রোটোকল ট্রান্সলেশনের মাধ্যমে যুক্ত করে কোন ডিভাইস?`,
+        opts: [`রাউটার`, `ব্রিজ`, `গেটওয়ে`, `রিপিটার`],
+        ans: 2,
+        exp: `রাউটার ও ব্রিজ কেবল একই প্রোটোকলের নেটওয়ার্ক জোড়ে; ভিন্ন প্রোটোকলের নেটওয়ার্ক অনুবাদসহ যুক্ত করা গেটওয়ের কাজ।`
+      },
+
+      {
+        sec: `৩. ডেটা ও ট্রান্সমিশন`,
+        q: `৪০তম বিসিএস প্রিলিমিনারি অনুযায়ী মোবাইল ফোনে কোন ট্রান্সমিশন মোডে যোগাযোগ হয়?`,
+        opts: [`সিমপ্লেক্স`, `হাফ-ডুপ্লেক্স`, `ফুল-ডুপ্লেক্স`, `মাল্টিকাস্ট`],
+        ans: 2,
+        exp: `মোবাইল ফোন ও টেলিফোনে একই সময়ে দুই দিক থেকে কথা বলা ও শোনা যায়, তাই এটি ফুল-ডুপ্লেক্স মোড।`
+      },
+      {
+        sec: `৩. ডেটা ও ট্রান্সমিশন`,
+        q: `একটি ফাইল ২০ Mbps ট্রান্সফার রেটে ২ মিনিটে সম্পূর্ণ স্থানান্তরিত হলে ফাইলটির আকার কত?`,
+        opts: [`২৪০ MB`, `৩০০ MB`, `১২০ MB`, `২,৪০০ MB`],
+        ans: 1,
+        exp: `আকার (Byte) = (২০ Mbps × ১২০ সেকেন্ড) ÷ ৮ = ২,৪০০ ÷ ৮ = ৩০০ MB।`
+      },
+      {
+        sec: `৩. ডেটা ও ট্রান্সমিশন`,
+        q: `কিবোর্ড থেকে সিপিইউ (CPU)-তে ডেটা স্থানান্তর কোন ধরনের প্রবাহ ও ট্রান্সমিশন পদ্ধতি?`,
+        opts: [`সিমপ্লেক্স ও অ্যাসিনক্রোনাস`, `হাফ-ডুপ্লেক্স ও সিনক্রোনাস`, `ফুল-ডুপ্লেক্স ও আইসোক্রোনাস`, `সিমপ্লেক্স ও সিনক্রোনাস`],
+        ans: 0,
+        exp: `কিবোর্ড থেকে ডেটা শুধু একদিকে CPU-তে যায় (সিমপ্লেক্স—৪৩তম বিসিএস) এবং প্রতিটি অক্ষর আলাদাভাবে Start/Stop বিটসহ যায় (অ্যাসিনক্রোনাস)।`
+      },
+
+      {
+        sec: `৪. মাধ্যম ও তারহীন`,
+        q: `অপটিক্যাল ফাইবারের ভেতরে আলোর কোন ভৌত ঘটনার মাধ্যমে ডেটা প্রবাহিত হয়?`,
+        opts: [`প্রতিসরণ`, `বিচ্ছুরণ`, `অপবর্তন`, `পূর্ণ অভ্যন্তরীণ প্রতিফলন`],
+        ans: 3,
+        exp: `কোর ও ক্ল্যাডিংয়ের সীমানায় আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে অপটিক্যাল ফাইবারে ডেটা প্রবাহিত হয় (৩২তম ও ৪৩তম বিসিএস)।`
+      },
+      {
+        sec: `৪. মাধ্যম ও তারহীন`,
+        q: `ব্লুটুথের IEEE স্ট্যান্ডার্ড এবং এর অধীনে গঠিত ছোট নেটওয়ার্কের নাম যথাক্রমে কী?`,
+        opts: [`IEEE 802.11 ও হটস্পট`, `IEEE 802.15 ও পিকোনেট`, `IEEE 802.16 ও ওয়াইম্যাক্স`, `IEEE 802.3 ও ইথারনেট`],
+        ans: 1,
+        exp: `ব্লুটুথের স্ট্যান্ডার্ড IEEE 802.15 (৪৩তম বিসিএস) এবং একটি মাস্টারের অধীনে এর ছোট নেটওয়ার্ককে পিকোনেট বলে (৪৪তম বিসিএস)।`
+      },
+      {
+        sec: `৪. মাধ্যম ও তারহীন`,
+        q: `একটি ডেলিভারি কোম্পানি ভ্যানের অবস্থান শনাক্ত করে এবং মানচিত্রে কম দূরত্বের পথ বিশ্লেষণ করে। এখানে GPS ও GIS-এর ভূমিকা কী?`,
+        opts: [`GPS মানচিত্র বিশ্লেষণ করে, GIS অবস্থান দেয়`, `GPS স্থানাঙ্ক/অবস্থান দেয়, GIS তা সংরক্ষণ ও বিশ্লেষণ করে`, `GPS ইন্টারনেট দেয়, GIS মোবাইল নেটওয়ার্ক দেয়`, `দুটিই সম্পূর্ণ একই প্রযুক্তি`],
+        ans: 1,
+        exp: `GPS স্যাটেলাইট সিগন্যাল থেকে অক্ষাংশ-দ্রাঘিমাংশ (অবস্থান) দেয়; আর GIS সেই অবস্থানসহ ভৌগোলিক তথ্য মানচিত্রে বিশ্লেষণ করে।`
+      },
+
+      {
+        sec: `৫. OSI ও TCP/IP মডেল`,
+        q: `৫০তম বিসিএস অনুযায়ী TCP, OSI মডেলের কোন স্তরের প্রোটোকল?`,
+        opts: [`নেটওয়ার্ক স্তর`, `ডেটা লিংক স্তর`, `ট্রান্সপোর্ট স্তর`, `সেশন স্তর`],
+        ans: 2,
+        exp: `TCP ও UDP হলো OSI মডেলের ৪র্থ স্তর অর্থাৎ ট্রান্সপোর্ট (Transport) স্তরের প্রোটোকল (৫০তম বিসিএস)।`
+      },
+      {
+        sec: `৫. OSI ও TCP/IP মডেল`,
+        q: `OSI মডেলের ২য় (Data Link) এবং ৩য় (Network) স্তরের ডেটা-একক (PDU) যথাক্রমে কী?`,
+        opts: [`Bit ও Frame`, `Frame ও Packet`, `Packet ও Segment`, `Segment ও Data`],
+        ans: 1,
+        exp: `Physical স্তরের PDU হলো Bit, Data Link স্তরের Frame, Network স্তরের Packet এবং Transport স্তরের Segment।`
+      },
+      {
+        sec: `৫. OSI ও TCP/IP মডেল`,
+        q: `আগে থেকে প্রস্তুত সফটওয়্যার সরাসরি অনলাইনে ভাড়া বা ব্যবহার করার ক্লাউড সেবা মডেল কোনটি?`,
+        opts: [`IaaS`, `PaaS`, `SaaS`, `VPN`],
+        ans: 2,
+        exp: `SaaS (Software as a Service)-এ প্রস্তুত সফটওয়্যার অনলাইনে ব্যবহার করা যায়; PaaS-এ প্ল্যাটফর্ম এবং IaaS-এ সার্ভার অবকাঠামো পাওয়া যায়।`
+      },
+
+      {
+        sec: `৬. প্রোটোকল ও পোর্ট`,
+        q: `একটি ওয়েবসাইট ডোমেইন নাম লিখে না খুললেও তার IP ঠিকানা লিখলে ঠিকই খুলে যায়। সবচেয়ে সম্ভাব্য সমস্যা কোথায়?`,
+        opts: [`ARP resolution-এ`, `DNS resolution-এ`, `DHCP lease-এ`, `TCP checksum-এ`],
+        ans: 1,
+        exp: `DNS ডোমেইন নামকে IP ঠিকানায় রূপান্তর করে; IP দিয়ে খুললে বোঝা যায় সংযোগ ঠিক আছে, সমস্যা DNS resolution-এ।`
+      },
+      {
+        sec: `৬. প্রোটোকল ও পোর্ট`,
+        q: `Host A অন্য একটি সাবনেটে থাকা Host B-তে ডেটা পাঠাতে চায়। প্রথম ইথারনেট ফ্রেমের গন্তব্য MAC ঠিকানা কোনটি হবে?`,
+        opts: [`Host B-এর MAC ঠিকানা`, `Default Gateway-এর MAC ঠিকানা`, `DNS সার্ভারের MAC ঠিকানা`, `DHCP সার্ভারের MAC ঠিকানা`],
+        ans: 1,
+        exp: `গন্তব্য ভিন্ন সাবনেটে থাকলে স্থানীয় LAN-এর ফ্রেমটি সরাসরি Host B-তে না গিয়ে Default Gateway (রাউটার)-এর MAC ঠিকানায় যায়।`
+      },
+      {
+        sec: `৬. প্রোটোকল ও পোর্ট`,
+        q: `HTTPS-কে সবচেয়ে সঠিকভাবে কীভাবে প্রকাশ করা যায় এবং এর ডিফল্ট পোর্ট নম্বর কত?`,
+        opts: [`HTTP + ICMP, পোর্ট ৮০`, `HTTP + ARP, পোর্ট ১১০`, `HTTP + TLS/SSL (TCP-র ওপর), পোর্ট ৪৪৩`, `HTTP + DHCP, পোর্ট ২৫`],
+        ans: 2,
+        exp: `HTTPS হলো HTTP + TLS/SSL এনক্রিপশন লেয়ার, যা TCP-র ওপর ৪৪৩ নম্বর পোর্টে চলে।`
+      }
+    ];
+
+    /* ---------- App State ---------- */
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      fcFilter: `all`,
+      fcIndex: 0,
+      fcFlipped: false,
+      fcSeen: [],
+      quizIndex: 0,
+      quizAnswers: {},
+      quizCompleted: false
+    };
+
+    let currentTopo = `star`;
+    let topoFault = false;
+
+    const BENGALI_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    function toBnNum(val) {
+      return String(val).replace(/\d/g, function(d) {
+        return BENGALI_DIGITS[Number(d)];
+      });
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence error gracefully
+      }
+    }
+
+    /* ---------- Theme & Scroll Progress ---------- */
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById(`theme-toggle-btn`);
+      const label = document.getElementById(`theme-toggle-label`);
+      if (htmlEl) htmlEl.setAttribute(`data-theme`, theme);
+      if (btn) btn.setAttribute(`aria-pressed`, theme === `dark` ? `true` : `false`);
+      if (label) label.textContent = theme === `dark` ? `দিন মোড` : `রাত মোড`;
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress`);
+      if (!bar) return;
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const scrollHeight = doc.scrollHeight - doc.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.round((scrollTop / scrollHeight) * 100)) : 0;
+      bar.style.width = pct + `%`;
+    }
+
+    /* ---------- Tab Switching ---------- */
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll(`.section-panel`);
+      const tabs = document.querySelectorAll(`.tab-chip`);
+      panels.forEach(function(p) {
+        p.classList.remove(`active`);
+      });
+      tabs.forEach(function(t) {
+        t.setAttribute(`aria-selected`, `false`);
+      });
+
+      const targetPanel = document.getElementById(`panel-` + tabId);
+      const targetTab = document.getElementById(`tab-` + tabId);
+      if (targetPanel) targetPanel.classList.add(`active`);
+      if (targetTab) targetTab.setAttribute(`aria-selected`, `true`);
+
+      appState.activeTab = tabId;
+      saveState();
+      updateScrollProgress();
+
+      if (window.scrollY > 220) {
+        const navWrap = document.querySelector(`.sticky-nav-wrap`);
+        if (navWrap) navWrap.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    /* ---------- Live Search ---------- */
+    function handleGlobalSearch(rawQuery) {
+      const query = String(rawQuery || ``).trim().toLowerCase();
+      const statusEl = document.getElementById(`global-search-status`);
+      const boxEl = document.getElementById(`global-search-results`);
+      const tbodyEl = document.getElementById(`global-search-tbody`);
+      if (!statusEl || !boxEl || !tbodyEl) return;
+
+      if (!query) {
+        boxEl.classList.remove(`active`);
+        tbodyEl.innerHTML = ``;
+        statusEl.textContent = `সব ৬টি অধ্যায়ের গুরুত্বপূর্ণ তথ্যের সারণি থেকে তাৎক্ষণিক খুঁজুন।`;
+        return;
+      }
+
+      const matches = KEY_FACTS_DB.filter(function(item) {
+        return (
+          item.sec.toLowerCase().indexOf(query) !== -1 ||
+          item.term.toLowerCase().indexOf(query) !== -1 ||
+          item.detail.toLowerCase().indexOf(query) !== -1
+        );
+      });
+
+      tbodyEl.innerHTML = ``;
+      if (matches.length === 0) {
+        boxEl.classList.remove(`active`);
+        statusEl.textContent = `দুঃখিত, "` + rawQuery + `" সংক্রান্ত কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ চেষ্টা করুন।`;
+        return;
+      }
+
+      matches.forEach(function(m) {
+        const tr = document.createElement(`tr`);
+        const td1 = document.createElement(`td`);
+        td1.setAttribute(`data-label`, `অধ্যায়`);
+        td1.textContent = m.sec;
+
+        const td2 = document.createElement(`td`);
+        td2.setAttribute(`data-label`, `বিষয়`);
+        const strong = document.createElement(`strong`);
+        strong.textContent = m.term;
+        td2.appendChild(strong);
+
+        const td3 = document.createElement(`td`);
+        td3.setAttribute(`data-label`, `মূল তথ্য`);
+        td3.textContent = m.detail;
+
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tbodyEl.appendChild(tr);
+      });
+
+      boxEl.classList.add(`active`);
+      statusEl.textContent = `মোট ` + toBnNum(matches.length) + `টি প্রাসঙ্গিক তথ্য পাওয়া গেছে।`;
+    }
+
+    function clearGlobalSearch() {
+      const input = document.getElementById(`global-search-input`);
+      if (input) input.value = ``;
+      handleGlobalSearch(``);
+    }
+
+    /* ---------- Interactive Net Scale (Section 1) ---------- */
+    function selectNetScale(scale) {
+      const keys = [`PAN`, `LAN`, `CAN`, `MAN`, `WAN`];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`scale-btn-` + k);
+        const rect = document.getElementById(`svg-ring-` + k);
+        if (btn) {
+          btn.className = k === scale ? `btn btn-primary` : `btn btn-secondary`;
+        }
+        if (rect) {
+          if (k === scale) {
+            rect.setAttribute(`stroke`, `var(--primary)`);
+            rect.setAttribute(`stroke-width`, `3.5`);
+            if (k === `PAN`) rect.setAttribute(`fill`, `var(--primary)`);
+          } else {
+            rect.setAttribute(`stroke`, `var(--outline-variant)`);
+            rect.setAttribute(`stroke-width`, `2`);
+            if (k === `PAN`) rect.setAttribute(`fill`, `var(--surface-container-low)`);
+          }
+        }
+      });
+      const panText = document.getElementById(`svg-text-PAN`);
+      if (panText) {
+        panText.setAttribute(`fill`, scale === `PAN` ? `var(--on-primary)` : `var(--on-surface)`);
+      }
+      const readout = document.getElementById(`scale-readout`);
+      if (readout && SCALE_INFO[scale]) {
+        readout.innerHTML = SCALE_INFO[scale];
+      }
+    }
+
+    /* ---------- Interactive Topology Simulator (Section 2) ---------- */
+    function renderTopologySvg() {
+      const svg = document.getElementById(`topology-svg`);
+      const breakBtn = document.getElementById(`topo-break-btn`);
+      const readout = document.getElementById(`topo-readout`);
+      if (!svg || !breakBtn || !readout) return;
+
+      const info = TOPO_INFO[currentTopo];
+      breakBtn.textContent = topoFault ? info.fixBtn : info.breakBtn;
+      readout.innerHTML = topoFault ? info.fault : info.normal;
+
+      const cOk = `var(--primary)`;
+      const cDown = `var(--error)`;
+      const cFill = `var(--surface-container-low)`;
+      const cFillDown = `var(--surface-danger-soft)`;
+      const cLine = `var(--secondary)`;
+
+      let html = ``;
+      if (currentTopo === `star`) {
+        const hubStroke = topoFault ? cDown : cOk;
+        const hubFill = topoFault ? cFillDown : `var(--primary-container)`;
+        const linkStroke = topoFault ? cDown : cLine;
+        const nodes = [
+          { x: 280, y: 40, l: `PC-১` },
+          { x: 430, y: 120, l: `PC-২` },
+          { x: 280, y: 200, l: `PC-৩` },
+          { x: 130, y: 120, l: `PC-৪` }
+        ];
+        nodes.forEach(function(n) {
+          html += `<line x1="280" y1="120" x2="${n.x}" y2="${n.y}" stroke="${linkStroke}" stroke-width="3" ${topoFault ? 'stroke-dasharray="6 4"' : ''}/>`;
+        });
+        nodes.forEach(function(n) {
+          html += `<rect x="${n.x - 32}" y="${n.y - 16}" width="64" height="32" rx="6" fill="${topoFault ? cFillDown : cFill}" stroke="${topoFault ? cDown : cOk}" stroke-width="2"/>`;
+          html += `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">${n.l}</text>`;
+        });
+        html += `<circle cx="280" cy="120" r="34" fill="${hubFill}" stroke="${hubStroke}" stroke-width="3"/>`;
+        html += `<text x="280" y="124" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">${topoFault ? 'হাব বিকল' : 'হাব/সুইচ'}</text>`;
+      } else if (currentTopo === `bus`) {
+        const lineColor = topoFault ? cDown : cLine;
+        html += `<rect x="40" y="110" width="24" height="24" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>`;
+        html += `<text x="52" y="152" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">টার্মিনেটর</text>`;
+        html += `<rect x="496" y="110" width="24" height="24" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>`;
+        html += `<text x="508" y="152" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">টার্মিনেটর</text>`;
+        if (topoFault) {
+          html += `<line x1="64" y1="122" x2="265" y2="122" stroke="${cDown}" stroke-width="4"/>`;
+          html += `<line x1="295" y1="122" x2="496" y2="122" stroke="${cDown}" stroke-width="4"/>`;
+          html += `<text x="280" y="126" text-anchor="middle" fill="${cDown}" font-size="16" font-weight="700">X</text>`;
+        } else {
+          html += `<line x1="64" y1="122" x2="496" y2="122" stroke="${lineColor}" stroke-width="4"/>`;
+        }
+        const xs = [130, 230, 330, 430];
+        xs.forEach(function(x, idx) {
+          const y = idx % 2 === 0 ? 52 : 186;
+          html += `<line x1="${x}" y1="122" x2="${x}" y2="${y}" stroke="${lineColor}" stroke-width="2.5"/>`;
+          html += `<rect x="${x - 30}" y="${y - 16}" width="60" height="32" rx="6" fill="${topoFault ? cFillDown : cFill}" stroke="${topoFault ? cDown : cOk}" stroke-width="2"/>`;
+          html += `<text x="${x}" y="${y + 5}" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">PC-${toBnNum(idx + 1)}</text>`;
+        });
+        html += `<text x="280" y="106" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600">মূল তার (ব্যাকবোন)</text>`;
+      } else if (currentTopo === `ring`) {
+        const ringColor = topoFault ? cDown : cLine;
+        html += `<circle cx="280" cy="120" r="78" fill="none" stroke="${ringColor}" stroke-width="3.5" ${topoFault ? 'stroke-dasharray="7 5"' : ''}/>`;
+        const pts = [
+          { x: 280, y: 42, l: `PC-১`, bad: false },
+          { x: 358, y: 120, l: `PC-২`, bad: topoFault },
+          { x: 280, y: 198, l: `PC-৩`, bad: false },
+          { x: 202, y: 120, l: `PC-৪`, bad: false }
+        ];
+        pts.forEach(function(p) {
+          html += `<rect x="${p.x - 32}" y="${p.y - 16}" width="64" height="32" rx="6" fill="${topoFault ? cFillDown : cFill}" stroke="${p.bad || topoFault ? cDown : cOk}" stroke-width="2.5"/>`;
+          html += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">${p.bad ? 'বিকল' : p.l}</text>`;
+        });
+        html += `<text x="280" y="124" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600">${topoFault ? 'সংযোগ বিচ্ছিন্ন' : 'একমুখী প্রবাহ'}</text>`;
+      } else if (currentTopo === `tree`) {
+        html += `<line x1="280" y1="44" x2="170" y2="108" stroke="${cLine}" stroke-width="2.5"/>`;
+        html += `<line x1="280" y1="44" x2="390" y2="108" stroke="${topoFault ? cDown : cLine}" stroke-width="2.5"/>`;
+        html += `<line x1="170" y1="124" x2="115" y2="188" stroke="${cLine}" stroke-width="2.5"/>`;
+        html += `<line x1="170" y1="124" x2="225" y2="188" stroke="${cLine}" stroke-width="2.5"/>`;
+        html += `<line x1="390" y1="124" x2="335" y2="188" stroke="${topoFault ? cDown : cLine}" stroke-width="2.5" ${topoFault ? 'stroke-dasharray="5 4"' : ''}/>`;
+        html += `<line x1="390" y1="124" x2="445" y2="188" stroke="${topoFault ? cDown : cLine}" stroke-width="2.5" ${topoFault ? 'stroke-dasharray="5 4"' : ''}/>`;
+
+        html += `<rect x="235" y="20" width="90" height="30" rx="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>`;
+        html += `<text x="280" y="40" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">রুট নোড</text>`;
+
+        html += `<rect x="125" y="96" width="90" height="30" rx="6" fill="${cFill}" stroke="${cOk}" stroke-width="2"/>`;
+        html += `<text x="170" y="116" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">শাখা-ক</text>`;
+
+        html += `<rect x="345" y="96" width="90" height="30" rx="6" fill="${topoFault ? cFillDown : cFill}" stroke="${topoFault ? cDown : cOk}" stroke-width="2.5"/>`;
+        html += `<text x="390" y="116" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">${topoFault ? 'শাখা-খ বিকল' : 'শাখা-খ'}</text>`;
+
+        const leaves = [
+          { x: 115, l: `পিসি-১`, down: false },
+          { x: 225, l: `পিসি-২`, down: false },
+          { x: 335, l: `পিসি-৩`, down: topoFault },
+          { x: 445, l: `পিসি-৪`, down: topoFault }
+        ];
+        leaves.forEach(function(lf) {
+          html += `<rect x="${lf.x - 30}" y="176" width="60" height="28" rx="6" fill="${lf.down ? cFillDown : cFill}" stroke="${lf.down ? cDown : cOk}" stroke-width="2"/>`;
+          html += `<text x="${lf.x}" y="195" text-anchor="middle" fill="var(--on-surface)" font-size="11" font-weight="700">${lf.down ? 'বিচ্ছিন্ন' : lf.l}</text>`;
+        });
+      } else if (currentTopo === `mesh`) {
+        const mPts = [
+          { x: 280, y: 36, l: `১` },
+          { x: 380, y: 92, l: `২` },
+          { x: 345, y: 196, l: `৩` },
+          { x: 215, y: 196, l: `৪` },
+          { x: 180, y: 92, l: `৫` }
+        ];
+        for (let i = 0; i < mPts.length; i++) {
+          for (let j = i + 1; j < mPts.length; j++) {
+            const isBrokenLink = topoFault && i === 0 && j === 1;
+            html += `<line x1="${mPts[i].x}" y1="${mPts[i].y}" x2="${mPts[j].x}" y2="${mPts[j].y}" stroke="${isBrokenLink ? cDown : cLine}" stroke-width="${isBrokenLink ? 3 : 2}" ${isBrokenLink ? 'stroke-dasharray="5 5"' : ''}/>`;
+          }
+        }
+        mPts.forEach(function(p) {
+          html += `<circle cx="${p.x}" cy="${p.y}" r="20" fill="${cFill}" stroke="${cOk}" stroke-width="2.5"/>`;
+          html += `<text x="${p.x}" y="${p.y + 5}" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">${p.l}</text>`;
+        });
+        html += `<text x="480" y="120" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600">৫ নোড = ১০ লিংক</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function selectTopology(topo) {
+      currentTopo = topo;
+      topoFault = false;
+      [`star`, `bus`, `ring`, `tree`, `mesh`].forEach(function(t) {
+        const b = document.getElementById(`topo-btn-` + t);
+        if (b) b.className = t === topo ? `btn btn-primary` : `btn btn-secondary`;
+      });
+      renderTopologySvg();
+    }
+
+    function toggleTopologyFault() {
+      topoFault = !topoFault;
+      renderTopologySvg();
+    }
+
+    /* ---------- Interactive Transmission Mode SVG (Section 3) ---------- */
+    function selectTxMode(mode) {
+      [`simplex`, `half`, `full`].forEach(function(m) {
+        const b = document.getElementById(`mode-btn-` + m);
+        if (b) b.className = m === mode ? `btn btn-primary` : `btn btn-secondary`;
+      });
+      const svg = document.getElementById(`mode-svg`);
+      const readout = document.getElementById(`mode-readout`);
+      if (readout && MODE_INFO[mode]) readout.innerHTML = MODE_INFO[mode];
+      if (!svg) return;
+
+      let inner = `
+        <rect x="24" y="34" width="110" height="52" rx="8" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+        <text x="79" y="65" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">প্রেরক (A)</text>
+        <rect x="426" y="34" width="110" height="52" rx="8" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2.5"/>
+        <text x="481" y="65" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">গ্রাহক (B)</text>
+      `;
+
+      if (mode === `simplex`) {
+        inner += `
+          <line x1="146" y1="60" x2="404" y2="60" stroke="var(--primary)" stroke-width="4"/>
+          <polygon points="416,60 398,50 398,70" fill="var(--primary)"/>
+          <text x="280" y="45" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">শুধু এক দিকে প্রবাহ</text>
+        `;
+      } else if (mode === `half`) {
+        inner += `
+          <line x1="146" y1="48" x2="404" y2="48" stroke="var(--primary)" stroke-width="3.5"/>
+          <polygon points="416,48 398,39 398,57" fill="var(--primary)"/>
+          <line x1="414" y1="76" x2="156" y2="76" stroke="var(--data-2)" stroke-width="3.5" stroke-dasharray="8 5"/>
+          <polygon points="144,76 162,67 162,85" fill="var(--data-2)"/>
+          <text x="280" y="26" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">দুই দিকে, তবে পালাক্রমে</text>
+        `;
+      } else {
+        inner += `
+          <line x1="146" y1="46" x2="404" y2="46" stroke="var(--primary)" stroke-width="3.5"/>
+          <polygon points="416,46 398,37 398,55" fill="var(--primary)"/>
+          <line x1="414" y1="76" x2="156" y2="76" stroke="var(--positive)" stroke-width="3.5"/>
+          <polygon points="144,76 162,67 162,85" fill="var(--positive)"/>
+          <text x="280" y="25" text-anchor="middle" fill="var(--positive)" font-size="13" font-weight="700">একই সময়ে দুই দিকে প্রবাহ</text>
+        `;
+      }
+      svg.innerHTML = inner;
+    }
+
+    /* ---------- Interactive Cable SVG (Section 4) ---------- */
+    function selectCable(cable) {
+      [`fiber`, `coax`, `twisted`].forEach(function(c) {
+        const b = document.getElementById(`cable-btn-` + c);
+        if (b) b.className = c === cable ? `btn btn-primary` : `btn btn-secondary`;
+      });
+      const svg = document.getElementById(`cable-svg`);
+      const readout = document.getElementById(`cable-readout`);
+      if (readout && CABLE_INFO[cable]) readout.innerHTML = CABLE_INFO[cable];
+      if (!svg) return;
+
+      if (cable === `fiber`) {
+        svg.innerHTML = `
+          <rect x="40" y="24" width="380" height="102" rx="14" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="40" y="42" width="420" height="66" rx="8" fill="var(--surface-teal-soft)" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="40" y="60" width="470" height="30" rx="4" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <polyline points="60,75 130,63 210,87 290,63 370,87 460,65" fill="none" stroke="var(--on-primary-container)" stroke-width="2.5"/>
+          <text x="110" y="18" fill="var(--on-surface)" font-size="12" font-weight="700">আউটার জ্যাকেট ও বাফার কোটিং</text>
+          <text x="250" y="38" fill="var(--secondary)" font-size="12" font-weight="700">ক্ল্যাডিং (আলো ভেতরে ফেরায়)</text>
+          <text x="275" y="104" fill="var(--tertiary)" font-size="12" font-weight="700">কোর (কাচ/প্লাস্টিক — পূর্ণ অভ্যন্তরীণ প্রতিফলন)</text>
+        `;
+      } else if (cable === `coax`) {
+        svg.innerHTML = `
+          <rect x="40" y="20" width="320" height="110" rx="12" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="40" y="34" width="370" height="82" rx="8" fill="var(--surface-container)" stroke="var(--on-surface-variant)" stroke-width="2" stroke-dasharray="5 3"/>
+          <rect x="40" y="48" width="420" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="2"/>
+          <rect x="40" y="67" width="480" height="16" rx="4" fill="var(--data-2)" stroke="var(--tertiary)" stroke-width="2"/>
+          <text x="120" y="15" fill="var(--on-surface)" font-size="12" font-weight="700">আউটার জ্যাকেট</text>
+          <text x="380" y="30" fill="var(--on-surface-variant)" font-size="12" font-weight="700">ধাতব শিল্ড (EMI আটকায়)</text>
+          <text x="415" y="116" fill="var(--secondary)" font-size="12" font-weight="700">ডাই-ইলেকট্রিক অন্তরক</text>
+          <text x="480" y="60" fill="var(--tertiary)" font-size="12" font-weight="700">তামার কোর</text>
+        `;
+      } else {
+        svg.innerHTML = `
+          <rect x="40" y="32" width="270" height="86" rx="12" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+          <path d="M310,50 Q350,35 390,50 T470,50" fill="none" stroke="var(--data-1)" stroke-width="4"/>
+          <path d="M310,50 Q350,65 390,50 T470,50" fill="none" stroke="var(--data-4)" stroke-width="4"/>
+          <path d="M310,95 Q350,80 390,95 T470,95" fill="none" stroke="var(--data-3)" stroke-width="4"/>
+          <path d="M310,95 Q350,110 390,95 T470,95" fill="none" stroke="var(--data-2)" stroke-width="4"/>
+          <text x="175" y="79" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">বাহ্যিক আবরণ (৪ জোড়া / ৮ তার)</text>
+          <text x="400" y="24" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="700">প্যাঁচানো তামার জোড়া (RJ-45 কানেক্টর)</text>
+        `;
+      }
+    }
+
+    /* ---------- Interactive OSI Layer Selector (Section 5) ---------- */
+    function selectOsiLayer(num) {
+      [7, 6, 5, 4, 3, 2, 1].forEach(function(n) {
+        const b = document.getElementById(`osi-btn-` + n);
+        if (b) b.className = n === num ? `btn btn-primary` : `btn btn-secondary`;
+      });
+      const readout = document.getElementById(`osi-readout`);
+      if (readout && OSI_INFO[num]) readout.innerHTML = OSI_INFO[num];
+    }
+
+    /* ---------- Flashcards Logic ---------- */
+    function getFilteredFlashcards() {
+      if (appState.fcFilter === `all`) return FLASHCARDS;
+      return FLASHCARDS.filter(function(c) {
+        return c.sec === appState.fcFilter;
+      });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      if (appState.fcIndex < 0) appState.fcIndex = list.length - 1;
+
+      const card = list[appState.fcIndex];
+      const btn = document.getElementById(`flashcard-btn`);
+      const secTag = document.getElementById(`fc-section-tag`);
+      const counter = document.getElementById(`fc-counter`);
+      const front = document.getElementById(`fc-front`);
+      const back = document.getElementById(`fc-back`);
+      const hint = document.getElementById(`fc-hint`);
+      const seenCount = document.getElementById(`fc-seen-count`);
+
+      if (secTag) secTag.textContent = card.secName;
+      if (counter) counter.textContent = `কার্ড ` + toBnNum(appState.fcIndex + 1) + ` / ` + toBnNum(list.length);
+      if (front) front.textContent = card.q;
+      if (back) {
+        back.textContent = card.a;
+        back.style.display = appState.fcFlipped ? `block` : `none`;
+      }
+      if (btn) {
+        if (appState.fcFlipped) btn.classList.add(`flipped`);
+        else btn.classList.remove(`flipped`);
+      }
+      if (hint) hint.textContent = appState.fcFlipped ? `আবার প্রশ্ন দেখতে চাপ দিন` : `উত্তর দেখতে কার্ডে চাপ দিন`;
+      if (seenCount) seenCount.textContent = `দেখা হয়েছে: ` + toBnNum(appState.fcSeen.length) + ` / ১৮`;
+    }
+
+    function filterFlashcards(filterVal) {
+      appState.fcFilter = filterVal;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      [`all`, `1`, `2`, `3`, `4`, `5`, `6`].forEach(function(k) {
+        const b = document.getElementById(`fc-filter-` + k);
+        if (b) b.className = k === filterVal ? `btn btn-primary` : `btn btn-secondary`;
+      });
+      renderFlashcard();
+      saveState();
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      if (appState.fcFlipped) {
+        const list = getFilteredFlashcards();
+        const card = list[appState.fcIndex];
+        const globalIdx = FLASHCARDS.indexOf(card);
+        if (globalIdx !== -1 && appState.fcSeen.indexOf(globalIdx) === -1) {
+          appState.fcSeen.push(globalIdx);
+        }
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    /* ---------- 20-Question Quiz Logic ---------- */
+    function getQuizScore() {
+      let score = 0;
+      Object.keys(appState.quizAnswers).forEach(function(idx) {
+        const q = QUIZ_QUESTIONS[Number(idx)];
+        if (q && appState.quizAnswers[idx] === q.ans) score++;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const activeBox = document.getElementById(`quiz-active-box`);
+      const summaryBox = document.getElementById(`quiz-summary-box`);
+      if (!activeBox || !summaryBox) return;
+
+      if (appState.quizCompleted) {
+        activeBox.style.display = `none`;
+        summaryBox.style.display = `block`;
+        renderQuizSummary();
+        return;
+      }
+
+      activeBox.style.display = `block`;
+      summaryBox.style.display = `none`;
+
+      const idx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[idx];
+      if (!q) return;
+
+      const secBadge = document.getElementById(`quiz-section-badge`);
+      const progText = document.getElementById(`quiz-progress-text`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsList = document.getElementById(`quiz-options-list`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbDesc = document.getElementById(`quiz-feedback-desc`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (secBadge) secBadge.textContent = q.sec;
+      if (progText) progText.textContent = `প্রশ্ন ` + toBnNum(idx + 1) + ` / ২০ · স্কোর: ` + toBnNum(getQuizScore());
+      if (progFill) progFill.style.width = Math.round(((idx + 1) / QUIZ_QUESTIONS.length) * 100) + `%`;
+      if (qText) qText.textContent = toBnNum(idx + 1) + `. ` + q.q;
+
+      const chosen = appState.quizAnswers.hasOwnProperty(idx) ? appState.quizAnswers[idx] : null;
+      const prefixes = [`ক`, `খ`, `গ`, `ঘ`];
+
+      if (optsList) {
+        optsList.innerHTML = ``;
+        q.opts.forEach(function(opt, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-option-btn`;
+          if (chosen !== null) {
+            btn.disabled = true;
+            if (optIdx === q.ans) btn.classList.add(`correct`);
+            else if (optIdx === chosen) btn.classList.add(`wrong`);
+          }
+          btn.onclick = function() {
+            answerQuizQuestion(optIdx);
+          };
+
+          const pre = document.createElement(`strong`);
+          pre.textContent = prefixes[optIdx] + `)`;
+          const span = document.createElement(`span`);
+          span.textContent = opt;
+
+          btn.appendChild(pre);
+          btn.appendChild(span);
+          optsList.appendChild(btn);
+        });
+      }
+
+      if (fbBox && fbTitle && fbDesc && nextBtn) {
+        if (chosen !== null) {
+          const isOk = chosen === q.ans;
+          fbBox.className = `quiz-feedback show ` + (isOk ? `is-correct` : `is-wrong`);
+          fbTitle.textContent = isOk ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর হলো (${prefixes[q.ans]})`;
+          fbDesc.textContent = q.exp;
+          nextBtn.style.display = `inline-flex`;
+          nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `চূড়ান্ত ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+        } else {
+          fbBox.className = `quiz-feedback`;
+          nextBtn.style.display = `none`;
+        }
+      }
+    
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = idx === 0; }
+}
+
+    function answerQuizQuestion(optIdx) {
+      const idx = appState.quizIndex;
+      if (appState.quizAnswers.hasOwnProperty(idx)) return;
+      appState.quizAnswers[idx] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+      } else {
+        appState.quizCompleted = true;
+      }
+      renderQuiz();
+      saveState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) { appState.quizIndex -= 1; }
+      renderQuiz();
+      saveState()
+    }
+
+
+    function renderQuizSummary() {
+      const score = getQuizScore();
+      const total = QUIZ_QUESTIONS.length;
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const msgEl = document.getElementById(`quiz-final-msg`);
+      const tbody = document.getElementById(`quiz-breakdown-tbody`);
+
+      if (scoreEl) scoreEl.textContent = toBnNum(score) + ` / ` + toBnNum(total);
+      if (msgEl) {
+        if (score >= 17) msgEl.textContent = `চমৎকার প্রস্তুতি! কম্পিউটার নেটওয়ার্কের প্রায় সব অধ্যায়েই আপনার দখল দৃঢ়।`;
+        else if (score >= 12) msgEl.textContent = `ভালো ফলাফল! যে অধ্যায়গুলোতে নম্বর কম এসেছে, সেই অধ্যায়ের ফ্ল্যাশকার্ড আরেকবার দেখে নিন।`;
+        else msgEl.textContent = `আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের "পরীক্ষায় আসে" ও "মূল কথা" অংশগুলো পড়ে আবার চেষ্টা করুন।`;
+      }
+
+      if (tbody) {
+        tbody.innerHTML = ``;
+        const secStats = {};
+        const secOrder = [];
+        QUIZ_QUESTIONS.forEach(function(q, i) {
+          if (!secStats[q.sec]) {
+            secStats[q.sec] = { total: 0, correct: 0 };
+            secOrder.push(q.sec);
+          }
+          secStats[q.sec].total++;
+          if (appState.quizAnswers[i] === q.ans) secStats[q.sec].correct++;
+        });
+
+        secOrder.forEach(function(secName) {
+          const st = secStats[secName];
+          const tr = document.createElement(`tr`);
+
+          const td1 = document.createElement(`td`);
+          td1.setAttribute(`data-label`, `অধ্যায়`);
+          td1.textContent = secName;
+
+          const td2 = document.createElement(`td`);
+          td2.setAttribute(`data-label`, `সঠিক উত্তর`);
+          td2.className = `num`;
+          td2.textContent = toBnNum(st.correct);
+
+          const td3 = document.createElement(`td`);
+          td3.setAttribute(`data-label`, `মোট প্রশ্ন`);
+          td3.className = `num`;
+          td3.textContent = toBnNum(st.total);
+
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tr.appendChild(td3);
+          tbody.appendChild(tr);
+        });
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+      renderQuiz();
+      saveState();
+    }
+
+    /* ---------- Initialization ---------- */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      applyTheme(appState.theme || `light`);
+      switchTab(appState.activeTab || `overview`);
+      selectNetScale(`PAN`);
+      renderTopologySvg();
+      selectTxMode(`simplex`);
+      selectCable(`fiber`);
+      selectOsiLayer(7);
+      filterFlashcards(appState.fcFilter || `all`);
+      renderQuiz();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+try{if(typeof L!=='undefined'){var m=L.map('ict-map-4').setView([23.81,90.41],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap'}).addTo(m);L.marker([23.81,90.41]).addTo(m).bindPopup("ঢাকা — GPS অবস্থান");L.marker([23.86,90.45]).addTo(m).bindPopup("GPS: উপগ্রহ থেকে অবস্থান নির্ণয়");L.marker([23.76,90.38]).addTo(m).bindPopup("GIS: স্তরে স্তরে মানচিত্র তথ্য");}}catch(e){}
+});
+</script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-nav-wrap");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

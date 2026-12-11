@@ -1,0 +1,3324 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>অপারেটিং সিস্টেম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing palette) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5257;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic & Soft Tints */
+      --positive: #1b6b48;
+      --on-positive: #ffffff;
+      --warning: #8a5600;
+      --gold-tint: #fbf1d0;
+      --teal-tint: #e8f1f4;
+      --pine-tint: #e6f3ec;
+      --red-tint: #fdeceb;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.95rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.1vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 10px rgba(23, 24, 26, 0.04);
+      --elevated-shadow: 0 8px 24px rgba(23, 24, 26, 0.08);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 400ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a2f37;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #b2b8c2;
+
+      --outline: #d9d6ce;
+      --outline-variant: #2f3540;
+
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --on-secondary: #121417;
+      --tertiary: #f2c65a;
+      --error: #f87171;
+      --on-error: #121417;
+
+      --positive: #52c991;
+      --on-positive: #121417;
+      --warning: #f2c65a;
+      --gold-tint: #2b2514;
+      --teal-tint: #172830;
+      --pine-tint: #152920;
+      --red-tint: #2e1818;
+      --focus: #7cc4e8;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #52c991;
+      --data-4: #f28472;
+      --data-context: #4a515c;
+
+      --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --elevated-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: var(--font-label);
+      font-size: inherit;
+      color: inherit;
+    }
+    *:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width 80ms linear;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Header / Dossier Masthead */
+    .site-header {
+      padding-top: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    .hero-overview {
+      font-family: var(--font-body);
+      font-size: clamp(1.03rem, 0.98rem + 0.3vw, 1.18rem);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0 0 var(--space-lg) 0;
+    }
+
+    /* Quick Stat Strip */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .stat-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    /* Primary Tab Bar */
+    .primary-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .tab-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Sticky Jump Chips */
+    .jump-nav {
+      position: sticky;
+      top: var(--space-sm);
+      z-index: 40;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--elevated-shadow);
+    }
+    .jump-nav-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .jump-nav-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .accordion-bulk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mini-action-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mini-action-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .jump-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--teal-tint);
+      color: var(--secondary);
+    }
+    .jump-chip.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+      font-weight: 700;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+      animation: panelFadeIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Accordion Sections */
+    .study-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      scroll-margin-top: 7.5rem;
+    }
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: none;
+      border-bottom: 1px solid transparent;
+      text-align: left;
+      cursor: pointer;
+      min-height: 56px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-trigger[aria-expanded="true"] {
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+    }
+    .accordion-heading-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .section-index {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .accordion-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-lg);
+    }
+    .accordion-body.open {
+      display: block;
+    }
+
+    /* Typography inside Sections */
+    .section-intro {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      max-width: 70ch;
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--secondary);
+    }
+    h3.subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-lg) 0 var(--space-sm) 0;
+      line-height: 1.35;
+    }
+    h4.subhead-sm {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; }
+    ul.clean-list, ol.clean-list {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: var(--space-lg);
+    }
+    ul.clean-list li, ol.clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+    .num {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .info-card-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .info-card p:last-child, .info-card ul:last-child {
+      margin-bottom: 0;
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--gold-tint);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+    .tag-pill.teal {
+      background: var(--teal-tint);
+      color: var(--secondary);
+    }
+    .tag-pill.pine {
+      background: var(--pine-tint);
+      color: var(--positive);
+    }
+
+    /* Callout Boxes */
+    .callout-box {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      border-left: 4px solid var(--secondary);
+      background: var(--teal-tint);
+    }
+    .callout-box.exam {
+      border-left-color: var(--primary-container);
+      background: var(--gold-tint);
+    }
+    .callout-box.correction {
+      border-left-color: var(--error);
+      background: var(--red-tint);
+    }
+    .callout-box.summary-line {
+      border-left-color: var(--positive);
+      background: var(--pine-tint);
+      margin-top: var(--space-lg);
+      margin-bottom: 0;
+    }
+    .callout-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .callout-box p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      margin: var(--space-md) 0;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      background: var(--surface-container-low);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.data-table thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      font-size: 0.96rem;
+    }
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tbody tr:hover {
+      background: var(--background);
+    }
+
+    /* Search & Filter Bar */
+    .search-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--secondary);
+      outline: none;
+    }
+
+    /* Interactive OS Layer Diagram */
+    .os-layer-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .os-svg-box svg {
+      width: 100%;
+      height: auto;
+      max-width: 340px;
+      display: block;
+      margin: 0 auto;
+    }
+    .layer-ring {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .layer-ring:hover {
+      opacity: 0.88;
+    }
+    .layer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .layer-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .layer-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .layer-detail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Interactive Timeline */
+    .timeline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-filter-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .timeline-filter-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--secondary);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 7px);
+      top: 1.1rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      border: 2px solid var(--secondary);
+    }
+    .timeline-year {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      background: var(--teal-tint);
+      display: inline-block;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+    .timeline-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Booting Flow */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .flow-step {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .flow-step-num {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .flow-step-name {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      margin: 2px 0 var(--space-xs) 0;
+    }
+
+    /* Interactive CPU Scheduling Simulator */
+    .scheduler-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .algo-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .algo-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .algo-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .gantt-bar {
+      display: flex;
+      width: 100%;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      min-height: 54px;
+      margin-bottom: var(--space-sm);
+    }
+    .gantt-seg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xs);
+      color: var(--on-secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      border-right: 1px solid var(--background);
+    }
+    .gantt-seg:last-child { border-right: none; }
+    .gantt-seg.p1 { background: var(--data-1); color: var(--on-secondary); }
+    .gantt-seg.p2 { background: var(--data-2); color: var(--on-primary-container); }
+    .gantt-seg.p3 { background: var(--data-3); color: var(--on-positive); }
+    .gantt-seg.p4 { background: var(--data-4); color: var(--on-error); }
+    .gantt-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .metric-pill {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Flashcards Section */
+    .flashcard-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .flashcard-toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-lg);
+    }
+    .flashcard-stage {
+      perspective: 1100px;
+      margin-bottom: var(--space-md);
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 250px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 250px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--background);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--elevated-shadow);
+    }
+    .flashcard-face.back {
+      transform: rotateY(180deg);
+      background: var(--teal-tint);
+      border-color: var(--primary-container);
+    }
+    .flashcard-q {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .flashcard-a {
+      font-family: var(--font-body);
+      font-size: clamp(1.05rem, 1rem + 0.25vw, 1.2rem);
+      color: var(--on-surface);
+      max-width: 58ch;
+      margin: var(--space-sm) 0;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+    .btn-success {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--positive);
+      color: var(--on-positive);
+      border: 1px solid var(--positive);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+
+    /* Quiz Section */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .quiz-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .quiz-q-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.08rem;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--teal-tint);
+      border-color: var(--secondary);
+    }
+    .quiz-option-btn.correct {
+      background: var(--pine-tint);
+      border-color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-option-btn.wrong {
+      background: var(--red-tint);
+      border-color: var(--error);
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--pine-tint);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--red-tint);
+      border-left: 4px solid var(--error);
+    }
+    .topic-breakdown {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 1fr) 2fr auto;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-xs);
+    }
+    .breakdown-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .breakdown-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded-pill);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Mobile Responsive (360px+) */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .accordion-trigger, .accordion-body {
+        padding: var(--space-md);
+      }
+      .search-controls,
+      .os-layer-explorer,
+      .flashcard-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .breakdown-row {
+        grid-template-columns: 1fr;
+      }
+      .tab-btn,
+      .btn-primary,
+      .btn-secondary,
+      .btn-success,
+      .theme-toggle-btn {
+        width: 100%;
+      }
+      .flashcard-controls .btn-group {
+        width: 100%;
+      }
+      /* Stacked Table on Mobile */
+      table.data-table thead {
+        display: none;
+      }
+      table.data-table,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table tbody tr {
+        padding: var(--space-sm) var(--space-md);
+        border-bottom: 2px solid var(--outline-variant);
+      }
+      table.data-table tbody td {
+        padding: var(--space-xs) 0;
+        border-bottom: none;
+      }
+      table.data-table tbody td::before {
+        content: attr(data-label) ": ";
+        font-family: var(--font-label);
+        font-weight: 700;
+        color: var(--secondary);
+        display: inline-block;
+        margin-right: var(--space-xs);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস তথ্য ও যোগাযোগ প্রযুক্তি</span>
+          <span class="dossier-meta">অধ্যায়ভিত্তিক পূর্ণাঙ্গ নোট • ৩৫তম–৪৬তম বিসিএস বিশ্লেষণ</span>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none;">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">ডার্ক মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">অপারেটিং সিস্টেম</h1>
+      <p class="hero-overview">
+        কম্পিউটারের হার্ডওয়্যার ও ব্যবহারকারীর মাঝের সেতুবন্ধন হলো অপারেটিং সিস্টেম। বিসিএস প্রিলিমিনারি পরীক্ষার সিলেবাস ও বিগত প্রশ্নের আলোকে অপারেটিং সিস্টেমের স্তর, বুটিং, প্রকারভেদ, CPU শিডিউলিং, ফাইল সিস্টেম, ওপেন সোর্স, নিরাপত্তা, ব্লকচেইন ও SDLC-এর যাচাইকৃত পূর্ণাঙ্গ স্টাডি গাইড।
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">বিসিএস পরীক্ষায় গুরুত্ব</span>
+          <span class="stat-value">১১+ বার (৩৫তম–৪৬তম)</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">মোট অধ্যায় ও সারসংক্ষেপ</span>
+          <span class="stat-value">১১টি সুবিন্যস্ত অংশ</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">ফ্ল্যাশকার্ড অগ্রগতি</span>
+          <span class="stat-value" id="hero-flashcard-stat">০ / ১৮ আয়ত্ত</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">মডেল টেস্ট স্কোর</span>
+          <span class="stat-value" id="hero-quiz-stat">০ / ২০ সঠিক</span>
+        </div>
+      </div>
+
+      <nav class="primary-tabs" aria-label="প্রধান ন্যাভিগেশন ট্যাব">
+        <button type="button" class="tab-btn active" id="tab-btn-guide" onclick="switchTab('guide')">পূর্ণাঙ্গ পাঠ ও অধ্যায়</button>
+        <button type="button" class="tab-btn" id="tab-btn-flashcards" onclick="switchTab('flashcards')">ফ্ল্যাশকার্ড অনুশীলন</button>
+        <button type="button" class="tab-btn" id="tab-btn-quiz" onclick="switchTab('quiz')">মডেল টেস্ট (২০ প্রশ্ন)</button>
+        <button type="button" class="tab-btn" id="tab-btn-revision" onclick="switchTab('revision')">এক পাতার রিভিশন</button>
+      </nav>
+    </header>
+
+    <!-- Sticky Jump Chips -->
+    <nav class="jump-nav" id="jump-nav" aria-label="অধ্যায় দ্রুত জাম্প মেনু">
+      <div class="jump-nav-header">
+        <span class="jump-nav-title">দ্রুত অধ্যায় নির্বাচন করুন</span>
+        <div class="accordion-bulk-actions" id="accordion-bulk-actions">
+          <button type="button" class="mini-action-btn" onclick="toggleAllAccordions(true)">সব অধ্যায় খুলুন</button>
+          <button type="button" class="mini-action-btn" onclick="toggleAllAccordions(false)">সব বন্ধ করুন</button>
+        </div>
+      </div>
+      <div class="jump-chips-wrap" id="jump-chips-wrap">
+        <button type="button" class="jump-chip active" data-target="sec-1" onclick="jumpToSection('sec-1', this)">১. মৌলিক ধারণা ও স্তর</button>
+        <button type="button" class="jump-chip" data-target="sec-2" onclick="jumpToSection('sec-2', this)">২. ইতিহাস ও সময়রেখা</button>
+        <button type="button" class="jump-chip" data-target="sec-3" onclick="jumpToSection('sec-3', this)">৩. জনপ্রিয় OS ও UI</button>
+        <button type="button" class="jump-chip" data-target="sec-4" onclick="jumpToSection('sec-4', this)">৪. OS-এর প্রকারভেদ</button>
+        <button type="button" class="jump-chip" data-target="sec-5" onclick="jumpToSection('sec-5', this)">৫. বুটিং, BIOS ও রক্ষণাবেক্ষণ</button>
+        <button type="button" class="jump-chip" data-target="sec-6" onclick="jumpToSection('sec-6', this)">৬. CPU শিডিউলিং</button>
+        <button type="button" class="jump-chip" data-target="sec-7" onclick="jumpToSection('sec-7', this)">৭. মেমোরি ও ফাইল সিস্টেম</button>
+        <button type="button" class="jump-chip" data-target="sec-8" onclick="jumpToSection('sec-8', this)">৮. ওপেন বনাম ক্লোজড সোর্স</button>
+        <button type="button" class="jump-chip" data-target="sec-9" onclick="jumpToSection('sec-9', this)">৯. ভাইরাস ও ফায়ারওয়াল</button>
+        <button type="button" class="jump-chip" data-target="sec-10" onclick="jumpToSection('sec-10', this)">১০. ব্লকচেইন ও SDLC</button>
+        <button type="button" class="jump-chip" data-target="sec-11" onclick="jumpToSection('sec-11', this)">১১. তথ্যভান্ডার ও সারসংক্ষেপ</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: FULL STUDY GUIDE -->
+    <main>
+      <section class="tab-panel active" id="panel-guide" aria-label="পূর্ণাঙ্গ পাঠ ও অধ্যায়">
+
+        <!-- SECTION 1 -->
+        <article class="study-section" id="sec-1">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-1" aria-expanded="true" aria-controls="acc-body-sec-1" onclick="toggleAccordion('sec-1')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০১</span>
+              <h2 class="section-title">সফটওয়্যার, অপারেটিং সিস্টেম ও এর স্তরসমূহ</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body open" id="acc-body-sec-1">
+            <p class="section-intro">
+              হার্ডওয়্যার ও সফটওয়্যার একে অপরের পরিপূরক। কম্পিউটারের প্রাণশক্তি হলো সফটওয়্যার, আর সকল কার্যক্রম পরিচালনাকারী প্রধান সিস্টেম সফটওয়্যার হলো অপারেটিং সিস্টেম (OS) — একে কম্পিউটারের "প্রাণ" বা "আত্মা" (Soul of the Computer System) বলা হয়।
+            </p>
+
+            <h3 class="subhead">সফটওয়্যারের প্রধান তিন ভাগ</h3>
+            <div class="card-grid">
+              <div class="info-card">
+                <span class="tag-pill teal">ভাগ ১</span>
+                <h4 class="info-card-title">সিস্টেম সফটওয়্যার</h4>
+                <p>কম্পিউটারের হার্ডওয়্যার এবং অ্যাপ্লিকেশন সফটওয়্যার পরিচালনা ও নিয়ন্ত্রণ করে। এর ৪টি অংশ:</p>
+                <ul class="clean-list">
+                  <li>অপারেটিং সিস্টেম (OS)</li>
+                  <li>ডিভাইস ড্রাইভার (Device Driver)</li>
+                  <li>ইউটিলিটি সফটওয়্যার (যেমন: Antivirus, Disk Defragmenter, টেরাকপি, Scan Disk)</li>
+                  <li>ভাষা অনুবাদক (Compiler, Interpreter, Assembler)</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <span class="tag-pill">ভাগ ২</span>
+                <h4 class="info-card-title">অ্যাপ্লিকেশন সফটওয়্যার</h4>
+                <p>ব্যবহারকারীর নির্দিষ্ট কাজ সম্পাদনের জন্য তৈরি; OS-এর পরিবেশে চলে। এটি প্রধানত ২ প্রকার:</p>
+                <ul class="clean-list">
+                  <li><strong>কাস্টমাইজড সফটওয়্যার:</strong> নির্দিষ্ট প্রতিষ্ঠানের চাহিদায় তৈরি ও পরিবর্তনযোগ্য।</li>
+                  <li><strong>প্যাকেজ সফটওয়্যার:</strong> বাজারে তৈরি অবস্থায় পাওয়া যায় (যেমন: MS Word, Mozilla Firefox)।</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <span class="tag-pill pine">ভাগ ৩</span>
+                <h4 class="info-card-title">ফার্মওয়্যার (Firmware)</h4>
+                <p>হার্ডওয়্যারের ROM-এ স্থায়ীভাবে সংরক্ষিত সফটওয়্যার, যা কম্পিউটার চালুর সময় প্রাথমিক নির্দেশনা দেয় (যেমন: BIOS)।</p>
+              </div>
+            </div>
+
+            <h3 class="subhead">অপারেটিং সিস্টেমের সংজ্ঞা ও গুরুত্ব</h3>
+            <ul class="clean-list">
+              <li><strong>Operate + System:</strong> Operate অর্থ পরিচালনা করা, System অর্থ পদ্ধতি। এটি Physical Computer হতে Virtual Computer তৈরি করে এবং অ্যাপ্লিকেশন সফটওয়্যারের সঙ্গে I/O ডিভাইসসমূহের সংযোগ ও নিয়ন্ত্রণ সাধন করে।</li>
+              <li><strong>ANSI-এর সংজ্ঞা:</strong> যে সফটওয়্যার কম্পিউটার প্রোগ্রামের এক্সিকিউশন নিয়ন্ত্রণ করে এবং শিডিউলিং, ডিবাগিং, ইনপুট/আউটপুট নিয়ন্ত্রণ, অ্যাকাউন্টিং, কম্পাইলেশন, মেমোরি ও ডেটা ব্যবস্থাপনা ও সংরক্ষণ করে, তাকে অপারেটিং সিস্টেম বলে।</li>
+              <li><strong>সিস্টেম মোড:</strong> OS-এর একটি অংশ যা CPU-এর প্রোগ্রাম নির্বাহ (Execute) করে।</li>
+              <li><strong>স্টার্ট-আপ ডিস্ক:</strong> কম্পিউটার চালু করতে OS-এর লোডিং ফাইল (সিস্টেম সফটওয়্যার) যে ডিস্কে সংরক্ষিত থাকে (যেমন: উইন্ডোজের জন্য C ড্রাইভ/হার্ডডিস্ক, DOS-এর জন্য ফ্লপি ডিস্ক)।</li>
+            </ul>
+
+            <h3 class="subhead">OS-এর স্তরসমূহ (সমকেন্দ্রিক স্থাপত্য — স্তরে ক্লিক করুন)</h3>
+            <div class="os-layer-explorer">
+              <div class="os-svg-box">
+                <svg viewBox="0 0 320 320" role="img" aria-label="অপারেটিং সিস্টেমের পাঁচটি সমকেন্দ্রিক স্তর">
+                  <circle class="layer-ring" cx="160" cy="160" r="150" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2" onclick="selectOsLayer('user')"></circle>
+                  <text x="160" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">ব্যবহারকারী</text>
+
+                  <circle class="layer-ring" cx="160" cy="160" r="120" fill="var(--gold-tint)" stroke="var(--primary-container)" stroke-width="2" onclick="selectOsLayer('app')"></circle>
+                  <text x="160" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">অ্যাপ্লিকেশন সফটওয়্যার</text>
+
+                  <circle class="layer-ring" cx="160" cy="160" r="90" fill="var(--teal-tint)" stroke="var(--secondary)" stroke-width="2" onclick="selectOsLayer('shell')"></circle>
+                  <text x="160" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">শেল (CLI / GUI)</text>
+
+                  <circle class="layer-ring" cx="160" cy="160" r="60" fill="var(--pine-tint)" stroke="var(--positive)" stroke-width="2" onclick="selectOsLayer('kernel')"></circle>
+                  <text x="160" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">কার্নেল</text>
+
+                  <circle class="layer-ring" cx="160" cy="160" r="32" fill="var(--secondary)" onclick="selectOsLayer('hardware')"></circle>
+                  <text x="160" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-secondary)">হার্ডওয়্যার</text>
+                </svg>
+              </div>
+              <div>
+                <div class="layer-buttons">
+                  <button type="button" class="layer-btn active" id="layer-btn-user" onclick="selectOsLayer('user')">ব্যবহারকারী</button>
+                  <button type="button" class="layer-btn" id="layer-btn-app" onclick="selectOsLayer('app')">অ্যাপ্লিকেশন</button>
+                  <button type="button" class="layer-btn" id="layer-btn-shell" onclick="selectOsLayer('shell')">শেল</button>
+                  <button type="button" class="layer-btn" id="layer-btn-kernel" onclick="selectOsLayer('kernel')">কার্নেল</button>
+                  <button type="button" class="layer-btn" id="layer-btn-hardware" onclick="selectOsLayer('hardware')">হার্ডওয়্যার</button>
+                </div>
+                <div class="layer-detail-card" id="layer-detail-card">
+                  <h4 class="info-card-title" id="layer-detail-title">ব্যবহারকারী (User)</h4>
+                  <p id="layer-detail-desc">আপনি — মাউস, কিবোর্ড, স্পর্শ বা কণ্ঠের মাধ্যমে কম্পিউটারকে নির্দেশ দেন।</p>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="subhead">OS-এর ছয়টি প্রধান কাজ ও কার্নেলের রকমভেদ</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>কাজ</th>
+                    <th>বিবরণ</th>
+                    <th>উদাহরণ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="কাজ"><strong>প্রসেস ব্যবস্থাপনা</strong></td>
+                    <td data-label="বিবরণ">কোন প্রোগ্রাম কখন CPU পাবে (শিডিউলিং), একসঙ্গে একাধিক প্রোগ্রাম চালানো।</td>
+                    <td data-label="উদাহরণ">Task Manager-এ চলমান প্রসেস</td>
+                  </tr>
+                  <tr>
+                    <td data-label="কাজ"><strong>মেমোরি ব্যবস্থাপনা</strong></td>
+                    <td data-label="বিবরণ">প্রাইমারি মেমোরি (RAM) ট্র্যাক ও বণ্টন, ভার্চুয়াল মেমোরি পরিচালনা।</td>
+                    <td data-label="উদাহরণ">RAM কম হলে ডিস্কের অংশ ব্যবহার</td>
+                  </tr>
+                  <tr>
+                    <td data-label="কাজ"><strong>ফাইল ব্যবস্থাপনা</strong></td>
+                    <td data-label="বিবরণ">ফাইল তৈরি, সংরক্ষণ, ফোল্ডার সাজানো, কপি ও মোছা।</td>
+                    <td data-label="উদাহরণ">NTFS, FAT32, ext4, APFS</td>
+                  </tr>
+                  <tr>
+                    <td data-label="কাজ"><strong>যন্ত্র (I/O) ব্যবস্থাপনা</strong></td>
+                    <td data-label="বিবরণ">ডিভাইস ড্রাইভারের মাধ্যমে প্রিন্টার, কিবোর্ড, মাউস, পর্দা পরিচালনা।</td>
+                    <td data-label="উদাহরণ">নতুন প্রিন্টারের ড্রাইভার</td>
+                  </tr>
+                  <tr>
+                    <td data-label="কাজ"><strong>নিরাপত্তা</strong></td>
+                    <td data-label="বিবরণ">পাসওয়ার্ড, ব্যবহারকারীর অনুমতি, ভাইরাস-ম্যালওয়্যার ও হ্যাকার থেকে সুরক্ষা।</td>
+                    <td data-label="উদাহরণ">লগইন, অ্যাডমিন অনুমতি</td>
+                  </tr>
+                  <tr>
+                    <td data-label="কাজ"><strong>ব্যবহারকারী ইন্টারফেস</strong></td>
+                    <td data-label="বিবরণ">CLI বা GUI দিয়ে মানুষের সঙ্গে কম্পিউটারের যোগাযোগ।</td>
+                    <td data-label="উদাহরণ">ডেস্কটপ, স্টার্ট মেনু, টার্মিনাল</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p><strong>কার্নেলের ৩ প্রকার:</strong> (১) <strong>মনোলিথিক:</strong> সব সেবা কার্নেলের ভেতরে, দ্রুত (Linux); (২) <strong>মাইক্রোকার্নেল:</strong> কার্নেল ছোট, বাকি সেবা বাইরে, নিরাপদ (QNX, Minix); (৩) <strong>হাইব্রিড:</strong> দুটির মিশ্রণ (Windows NT, macOS)।</p>
+
+            <div class="callout-box exam">
+              <div class="callout-title">পরীক্ষায় আসে (বিসিএস ফোকাস)</div>
+              <p>
+                ১) একটি কম্পিউটার বুট করতে পারে না যদি তাতে <strong>Operating System</strong> না থাকে (৪১তম বিসিএস)।<br>
+                ২) সোর্স কোড কম্পাইল করা (কম্পাইলারের কাজ), ছবি সম্পাদনা বা ডেটাবেজ ছাপানো OS-এর কাজ নয়।<br>
+                ৩) Mozilla Firefox একটি অ্যাপ্লিকেশন সফটওয়্যার (ওয়েব ব্রাউজার), সিস্টেম সফটওয়্যার নয় (৪৪তম বিসিএস)। C একটি প্রোগ্রামিং ভাষা, OS নয় (৩৭তম বিসিএস)। Oracle হলো DBMS (তবে Oracle Solaris একটি OS)।
+              </p>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">তথ্য যাচাই ও বানান সতর্কতা</div>
+              <p>মূল নোটে ANSI-এর সংজ্ঞায় "এক্রিকিউশন" ও "অ্যাকাউন্টং" ছাপা থাকলেও সঠিক বানান হলো <strong>এক্সিকিউশন (Execution)</strong> ও <strong>অ্যাকাউন্টিং (Accounting)</strong>।</p>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>OS হলো কম্পিউটারের নিয়ন্ত্রক সিস্টেম সফটওয়্যার; এর হৃৎপিণ্ড কার্নেল, বাইরের খোলস শেল, এবং এটি ছাড়া কম্পিউটার বুটই হয় না।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 2 -->
+        <article class="study-section" id="sec-2">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-2" aria-expanded="false" aria-controls="acc-body-sec-2" onclick="toggleAccordion('sec-2')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০২</span>
+              <h2 class="section-title">অপারেটিং সিস্টেমের ইতিহাস ও মাইলফলক (সময়রেখা)</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-2">
+            <p class="section-intro">
+              ১৯৫৬ সালের মেইনফ্রেম ব্যাচ প্রসেসিং OS থেকে শুরু করে UNIX, CP/M, MS-DOS, GUI বিপ্লব, Linux, মোবাইল OS এবং ২০২৫–২০২৬ সালের AI-যুগের অপারেটিং সিস্টেম পর্যন্ত কালানুক্রমিক বিকাশ।
+            </p>
+
+            <div class="timeline-controls" role="group" aria-label="সময়রেখা ফিল্টার">
+              <button type="button" class="timeline-filter-btn active" onclick="filterTimeline('all', this)">সব মাইলফলক</button>
+              <button type="button" class="timeline-filter-btn" onclick="filterTimeline('early', this)">১৯৫৬–১৯৮০ (মেইনফ্রেম ও পিসি)</button>
+              <button type="button" class="timeline-filter-btn" onclick="filterTimeline('gui', this)">১৯৮১–২০০১ (DOS, GUI ও Linux)</button>
+              <button type="button" class="timeline-filter-btn" onclick="filterTimeline('modern', this)">২০০৭–২০২৬ (মোবাইল ও AI যুগ)</button>
+            </div>
+
+            <div class="timeline-list" id="timeline-list">
+              <div class="timeline-item" data-era="early">
+                <span class="timeline-year">১৯৫৬</span>
+                <h4 class="timeline-title">GM-NAA I/O — প্রথম মেইনফ্রেম অপারেটিং সিস্টেম</h4>
+                <p>General Motors Research ও North American Aviation যৌথভাবে IBM 704 কম্পিউটারের জন্য তৈরি করে। এতে ব্যাচ প্রসেসিং ছিল (একটি প্রোগ্রাম শেষ হলে স্বয়ংক্রিয়ভাবে পরের প্রোগ্রাম চালু হতো)।</p>
+              </div>
+              <div class="timeline-item" data-era="early">
+                <span class="timeline-year">১৯৬৪</span>
+                <h4 class="timeline-title">IBM OS/360</h4>
+                <p>একটি পুরো কম্পিউটার-পরিবারের জন্য একই অপারেটিং সিস্টেম চালু হয়।</p>
+              </div>
+              <div class="timeline-item" data-era="early">
+                <span class="timeline-year">১৯৬৯</span>
+                <h4 class="timeline-title">UNIX — বেল ল্যাবস</h4>
+                <p>কেন থম্পসন ও ডেনিস রিচি তৈরি করেন (১৯৮৩ সালে টুরিং পুরস্কার পান)। ১৯৭৩ সালে C ভাষায় নতুন করে লেখা হয়; মাল্টি-ইউজার, মাল্টিটাস্কিং ও টাইম-শেয়ারিং ধারণার পথিকৃৎ।</p>
+              </div>
+              <div class="timeline-item" data-era="early">
+                <span class="timeline-year">১৯৭৪</span>
+                <h4 class="timeline-title">CP/M (Control Program for Microcomputers)</h4>
+                <p>পার্সোনাল কম্পিউটারের জন্য প্রথম জনপ্রিয় OS। তৈরি করেন গ্যারি কিল্ডাল (Digital Research Co.)। Intel 8080/85 (৮-বিট প্রসেসর) ও ৬৪ KB মেমোরি ধারণক্ষমতা; প্রথম পিসি: Altair (MITS, USA; ১৯৭৫-এ বাজারে আসে)।</p>
+              </div>
+              <div class="timeline-item" data-era="gui">
+                <span class="timeline-year">১৯৮১</span>
+                <h4 class="timeline-title">MS-DOS / PC-DOS</h4>
+                <p>মাইক্রোসফটের ১৬-বিট, সিঙ্গেল ইউজার ও কমান্ডভিত্তিক (CLI) OS। টিম প্যাটারসনের Seattle Computer Products-এর 86-DOS (QDOS) কিনে IBM PC-র জন্য বাজারে আনা হয়।</p>
+              </div>
+              <div class="timeline-item" data-era="gui">
+                <span class="timeline-year">১৯৮৪</span>
+                <h4 class="timeline-title">অ্যাপল ম্যাকিনটশ System 1</h4>
+                <p>জেরক্স পার্কের ধারণায় গড়া আইকন, মেনু, উইন্ডো ও মাউসভিত্তিক GUI সাধারণ মানুষের কাছে জনপ্রিয় হয়।</p>
+              </div>
+              <div class="timeline-item" data-era="gui">
+                <span class="timeline-year">২০ নভেম্বর, ১৯৮৫</span>
+                <h4 class="timeline-title">Windows 1.0</h4>
+                <p>মাইক্রোসফটের প্রথম চিত্রভিত্তিক (গ্রাফিক্যাল) ইন্টারফেস সংস্করণ, যা MS-DOS-এর ওপর চলা গ্রাফিক্যাল খোলস ছিল।</p>
+              </div>
+              <div class="timeline-item" data-era="gui">
+                <span class="timeline-year">১৭ সেপ্টেম্বর, ১৯৯১</span>
+                <h4 class="timeline-title">Linux কার্নেল</h4>
+                <p>ফিনল্যান্ডের হেলসিংকি বিশ্ববিদ্যালয়ের ছাত্র লিনাস টরভাল্ডস (Linus Torvalds) বিনা মূল্যে উন্মুক্ত উৎসের কার্নেল (0.01) প্রকাশ করেন। মাসকট পেঙ্গুইন "টাক্স" (ল্যারি ইউইং, ১৯৯৬)। ২০০৫ সালে তিনি Git তৈরি করেন।</p>
+              </div>
+              <div class="timeline-item" data-era="gui">
+                <span class="timeline-year">১৯৯৫ ও ২০০১</span>
+                <h4 class="timeline-title">Windows 95, Windows XP ও Mac OS X</h4>
+                <p>১৯৯৫-এ Windows 95 (স্টার্ট বাটন ও টাস্কবার); ২০০১-এ Windows XP (eXPerience) এবং UNIX-ভিত্তিক Mac OS X। (১৯৯৮-এ Symbian Ltd. গঠিত ও ২০০০-এ প্রথম সিমবিয়ান ফোন)।</p>
+              </div>
+              <div class="timeline-item" data-era="modern">
+                <span class="timeline-year">২০০৭–২০০৮</span>
+                <h4 class="timeline-title">Apple iOS ও Google Android</h4>
+                <p>২০০৭ সালে ক্লোজড সোর্স iOS (আইফোন) এবং ২০০৮ সালের অক্টোবরে গুগলের লিনাক্স-ভিত্তিক ওপেন সোর্স Android চালু হয়।</p>
+              </div>
+              <div class="timeline-item" data-era="modern">
+                <span class="timeline-year">২০১৯ ও ২০২১</span>
+                <h4 class="timeline-title">HarmonyOS ও Windows 11</h4>
+                <p>২০১৯ সালে হুয়াওয়ের HarmonyOS (২০২৪-এর NEXT থেকে Android অ্যাপ ছাড়াই)। ৫ অক্টোবর ২০২১-এ Windows 11 আসে (TPM 2.0 নিরাপত্তা-চিপ বাধ্যতামূলক)।</p>
+              </div>
+              <div class="timeline-item" data-era="modern">
+                <span class="timeline-year">২০২৪–২০২৬</span>
+                <h4 class="timeline-title">Windows 10 সমাপ্তি ও AI-যুগের OS</h4>
+                <p>১৪ অক্টোবর ২০২৫-এ Windows 10-এর নিরাপত্তা হালনাগাদ সমর্থন শেষ। Windows 11-এ Copilot+ PC ও NPU; macOS/iOS-এ Apple Intelligence এবং সাল-ভিত্তিক নাম (iOS 26, macOS 26); Android-এ Gemini Nano।</p>
+              </div>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">ঐতিহাসিক ও তথ্যগত সংশোধন (বিসিএস ও কোচিং নোটের অমিল)</div>
+              <ul class="clean-list">
+                <li><strong>প্রথম OS-এর সাল ও নাম:</strong> কিছু নোটে ১৯৫১ সাল (UNIVAC-1) বা UNIX-কে প্রথম OS বলা হয়েছে — এটি ভুল। UNIVAC-1-এর কোনো OS ছিল না এবং UNIX আসে ১৯৬৯ সালে। বাস্তবে ব্যবহৃত প্রথম OS হলো <strong>GM-NAA I/O (১৯৫৬)</strong>।</li>
+                <li><strong>MS-DOS-এর উৎস ও ৩৮তম বিসিএস:</strong> মাইক্রোসফট 86-DOS কিনে MS-DOS বানায়। ইতিহাসে মাইক্রোসফটের প্রথম পণ্য Altair BASIC (১৯৭৫), তবে ৩৮তম বিসিএস-এ অপশন অনুযায়ী কমিশনের উত্তর <strong>MS-DOS</strong>।</li>
+                <li><strong>লিনাক্সের সাল ও নাম:</strong> একটি পিডিএফে ১৯৯০ ও "Linux Torvalds" লেখা থাকলেও সঠিক সাল <strong>১৯৯১</strong> এবং নাম <strong>লিনাস টরভাল্ডস (Linus Torvalds)</strong>।</li>
+                <li><strong>সিমবিয়ানের সাল:</strong> একটি পিডিএফে ১৯৭৭ বলা হয়েছে, যা ভুল; সিমবিয়ান লিমিটেড গঠিত হয় <strong>১৯৯৮</strong> সালে এবং প্রথম ফোন আসে <strong>২০০০</strong> সালে।</li>
+                <li><strong>সময়-সংবেদনশীল উত্তর:</strong> পুরোনো পিডিএফে Windows 95-কে সবচেয়ে জনপ্রিয় বা Windows 10-কে সর্বশেষ সংস্করণ বলা হলেও বর্তমানে (২০২৬) ডেস্কটপে Windows 10/11 (প্রায় ৭০%) এবং সব ডিভাইসে Android সর্বাধিক ব্যবহৃত।</li>
+              </ul>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>প্রথম OS GM-NAA I/O (১৯৫৬), প্রথম পিসি OS CP/M (১৯৭৪), বেল ল্যাবসের UNIX (১৯৬৯), MS-DOS (১৯৮১), Windows (১৯৮৫), Linux (১৯৯১) ও Android (২০০৮) হলো OS ইতিহাসের মূল স্তম্ভ।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 3 -->
+        <article class="study-section" id="sec-3">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-3" aria-expanded="false" aria-controls="acc-body-sec-3" onclick="toggleAccordion('sec-3')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৩</span>
+              <h2 class="section-title">জনপ্রিয় অপারেটিং সিস্টেম ও ইউজার ইন্টারফেস (CLI বনাম GUI)</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-3">
+            <p class="section-intro">
+              ব্যবহারকারীর সঙ্গে কম্পিউটারের সংযোগের ধরন অনুযায়ী OS প্রধানত কমান্ডভিত্তিক (CLI) ও চিত্রভিত্তিক (GUI)—এ দুই ধারায় বিভক্ত; এছাড়া আধুনিক স্পর্শ, কণ্ঠ ও AI সংলাপভিত্তিক ইন্টারফেস রয়েছে।
+            </p>
+
+            <h3 class="subhead">CLI/CUI বনাম GUI তুলনা</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>তুলনার ক্ষেত্র</th>
+                    <th>টেক্সট / কমান্ডভিত্তিক (CLI / CUI)</th>
+                    <th>গ্রাফিক্সভিত্তিক (GUI — Graphical User Interface)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="তুলনার ক্ষেত্র"><strong>নির্দেশ দেওয়ার পদ্ধতি</strong></td>
+                    <td data-label="CLI / CUI">কিবোর্ডে বর্ণ/কমান্ড টাইপ করে নির্দেশ দিতে হয় (যেমন: dir, cd, copy)।</td>
+                    <td data-label="GUI">মাউস ও কিবোর্ড দিয়ে আইকন (Icon), উইন্ডো, মেনু সিলেক্ট করে নির্দেশ দেওয়া হয় (৪৬তম বিসিএস)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="তুলনার ক্ষেত্র"><strong>কমান্ড মুখস্থ</strong></td>
+                    <td data-label="CLI / CUI">সকল কমান্ড মুখস্থ রাখতে হয়, শেখা তুলনামূলক কঠিন।</td>
+                    <td data-label="GUI">কোনো কমান্ড মুখস্থ রাখতে হয় না; দেখে সহজেই বোঝা যায়।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="তুলনার ক্ষেত্র"><strong>সুবিধা ও ব্যবহার</strong></td>
+                    <td data-label="CLI / CUI">কম মেমোরি লাগে, দ্রুত ও স্বয়ংক্রিয় স্ক্রিপ্টে সুবিধা (bash, cmd, PowerShell)।</td>
+                    <td data-label="GUI">সাধারণ ব্যবহারকারীর জন্য সহজ; আইকনে ডাবল ক্লিক করে কাজ চলে।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="তুলনার ক্ষেত্র"><strong>উদাহরণ</strong></td>
+                    <td data-label="CLI / CUI">MS-DOS, PC-DOS, CP/M, UNIX শেল।</td>
+                    <td data-label="GUI">Windows, macOS, Ubuntu, Android, iOS।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box">
+              <div class="callout-title">আইকন (ICON) ও আধুনিক ইন্টারফেস</div>
+              <p><strong>আইকন:</strong> কোনো প্রোগ্রাম, ফাইল বা ফোল্ডারের ছোট গ্রাফিক্যাল প্রতীক (৪৬তম বিসিএস: symbols, icon বা visual metaphor দিয়ে সংযোগ)। আধুনিক আরও ইন্টারফেস: স্পর্শ (টাচ), কণ্ঠ (Siri, Google Assistant, Alexa) এবং সাধারণ ভাষায় AI সংলাপভিত্তিক ইন্টারফেস।</p>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">সংশোধন নোট — DOS চিত্রভিত্তিক নয়</div>
+              <p>একটি কোচিং পিডিএফে ভুলক্রমে DOS-কে "চিত্রভিত্তিক অপারেটিং সিস্টেম" বলা হয়েছে। প্রকৃতপক্ষে <strong>MS-DOS</strong> হলো টেক্সট বা কমান্ডভিত্তিক (CLI) অপারেটিং সিস্টেম।</p>
+            </div>
+
+            <h3 class="subhead">জনপ্রিয় ডেস্কটপ ও মোবাইল OS পরিবার</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>প্রতিষ্ঠান / নির্মাতা</th>
+                    <th>অপারেটিং সিস্টেম</th>
+                    <th>মূল বৈশিষ্ট্য ও পরীক্ষামূলক তথ্য</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">Microsoft</td>
+                    <td data-label="OS">MS-DOS, MS Windows, Windows NT/Server, Xenix</td>
+                    <td data-label="বৈশিষ্ট্য">Windows ডেস্কটপে সবচেয়ে প্রচলিত (~৭০%), বন্ধ উৎস, GUI ও মাল্টিটাস্কিং (৪৬তম)। Xenix মাইক্রোসফটের UNIX সংস্করণ।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">Apple</td>
+                    <td data-label="OS">macOS (Mac OS X), iOS, iPadOS</td>
+                    <td data-label="বৈশিষ্ট্য">macOS UNIX-ভিত্তিক। iOS কেবল অ্যাপল ডিভাইসে চলে (ক্লোজড সোর্স, ২০০৭)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">বেল ল্যাবস ও অন্যান্য</td>
+                    <td data-label="OS">UNIX, Sun Solaris (Oracle), AIX (IBM), HP-UX, BSD</td>
+                    <td data-label="বৈশিষ্ট্য">UNIX (১৯৬৯) প্রথম দিকের মাল্টি-ইউজার ও টাইম-শেয়ারিং OS।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">লিনাস টরভাল্ডস ও সম্প্রদায়</td>
+                    <td data-label="OS">Linux (Ubuntu, Mint, Debian, Red Hat, Fedora, CentOS, Kali, Arch)</td>
+                    <td data-label="বৈশিষ্ট্য">Ubuntu তৈরি করে Canonical Ltd.। সার্ভার ও সুপারকম্পিউটারে ব্যাপক ব্যবহৃত। চীনের উন্মুক্ত ডেস্কটপ OS: <strong>openKylin</strong>।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">IBM</td>
+                    <td data-label="OS">OS/2, OS/2 Warp, AIX</td>
+                    <td data-label="বৈশিষ্ট্য">IBM কর্তৃক তৈরি OS হিসেবে পরীক্ষায় OS/2 বারবার আসে।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">Google</td>
+                    <td data-label="OS">Android, ChromeOS</td>
+                    <td data-label="বৈশিষ্ট্য">Android (২০০৮) লিনাক্স কার্নেলনির্ভর ওপেন সোর্স (৩৫, ৩৭তম বিসিএস), অ্যাপ ফাইল <code>.apk</code> (Android Package Kit), জাভা/কটলিনে তৈরি, পুরোনো মিষ্টি-নাম (Lollipop, Oreo, Pie)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রতিষ্ঠান">অন্যান্য / মোবাইল</td>
+                    <td data-label="OS">Symbian (Nokia), BlackBerry OS, HarmonyOS (Huawei), Firefox OS (Mozilla - B2G), Windows Phone</td>
+                    <td data-label="বৈশিষ্ট্য">Symbian C++ ভাষায় লেখা, ২০১০ পর্যন্ত সর্বাধিক প্রচলিত ছিল। HarmonyOS ফোন, ঘড়ি ও গাড়িতে ব্যবহৃত হয়।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>CLI-তে কমান্ড লিখে কাজ হয় (MS-DOS), আর GUI-তে আইকন-মাউসে কাজ হয় (Windows, macOS); OS/2 বানায় IBM এবং Android লিনাক্স কার্নেলনির্ভর।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 4 -->
+        <article class="study-section" id="sec-4">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-4" aria-expanded="false" aria-controls="acc-body-sec-4" onclick="toggleAccordion('sec-4')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৪</span>
+              <h2 class="section-title">অপারেটিং সিস্টেমের প্রকারভেদ ও তিন জোড়া সূত্র</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-4">
+            <p class="section-intro">
+              কতজন ব্যবহারকারী, একসঙ্গে কয়টি কাজ এবং কত দ্রুত সাড়া দেওয়ার বাধ্যবাধকতা আছে—এই তিন ভিত্তির ওপর অপারেটিং সিস্টেমকে বিভিন্ন শ্রেণিতে ভাগ করা হয়।
+            </p>
+
+            <h3 class="subhead">প্রসেসর ও ব্যবহারকারীর সংখ্যা অনুসারে</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>প্রকারভেদ</th>
+                    <th>বৈশিষ্ট্য</th>
+                    <th>উদাহরণ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="প্রকারভেদ"><strong>Single Processing</strong></td>
+                    <td data-label="বৈশিষ্ট্য">একই সময়ে একটি মাত্র সাধারণ প্রসেস নির্বাহ হয়।</td>
+                    <td data-label="উদাহরণ">MS-DOS, CP/M</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রকারভেদ"><strong>Multi Processing</strong></td>
+                    <td data-label="বৈশিষ্ট্য">একই সময়ে একাধিক প্রসেস একাধিক CPU দিয়ে নির্বাহ হয়।</td>
+                    <td data-label="উদাহরণ">Windows NT/XP, Unix, Linux</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রকারভেদ"><strong>Single User (একক কাজ)</strong></td>
+                    <td data-label="বৈশিষ্ট্য">একসময়ে মাত্র একজন ব্যবহারকারী এবং একটিই প্রোগ্রাম চলে।</td>
+                    <td data-label="উদাহরণ">MS-DOS (৪৩তম বিসিএস: মাল্টিটাস্কিং নয়), PC-DOS, CP/M</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রকারভেদ"><strong>Single User (বহু কাজ / Multitasking)</strong></td>
+                    <td data-label="বৈশিষ্ট্য">একজন ব্যবহারকারী, কিন্তু একসঙ্গে অনেক প্রোগ্রাম চালাতে পারেন।</td>
+                    <td data-label="উদাহরণ">Windows (৪৬তম বিসিএস), Windows 95/98, macOS, Android, iOS</td>
+                  </tr>
+                  <tr>
+                    <td data-label="প্রকারভেদ"><strong>Multi User</strong></td>
+                    <td data-label="বৈশিষ্ট্য">একই সময়ে একাধিক ব্যক্তি আলাদা অ্যাকাউন্টে একটি কম্পিউটার/সার্ভার ব্যবহার করেন।</td>
+                    <td data-label="উদাহরণ">UNIX, Linux সার্ভার, Windows Server / Vista</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">সতর্কতা নোট — Android-এর শ্রেণি</div>
+              <p>একটি প্রচলিত নোটে Android-কে Single Processing ও Single User হিসেবে দেখানো হলেও আধুনিক Android মাল্টি-প্রসেস, মাল্টি-কোর এবং মাল্টি-ইউজার (প্রোফাইল) সক্ষম।</p>
+            </div>
+
+            <h3 class="subhead">প্রসেসিং মোড ও বিশেষায়িত অপারেটিং সিস্টেম</h3>
+            <div class="card-grid">
+              <div class="info-card">
+                <h4 class="info-card-title">Batch / Off-Line OS</h4>
+                <p>একই ধরনের কাজ জমিয়ে মানুষের হস্তক্ষেপ ছাড়া একের পর এক প্রসেস করে (যেমন: পুরোনো মেইনফ্রেম, বেতন-হিসাব, ব্যাংকের রাতের হিসাব, CP/M, MS-DOS)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">Multitasking / Multiprogramming</h4>
+                <p>একই সময়ে একাধিক প্রোগ্রাম মেমোরিতে রেখে ইন্টারলিভড উপায়ে রান করে (যেমন: Windows, UNIX, Linux)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">Time-Sharing OS</h4>
+                <p>মূল কম্পিউটারের CPU সময় খুব ছোট ভাগে একাধিক টার্মিনাল/ইউজারের মধ্যে ভাগ করে দেয় (UNIX, Linux)। সেরা শিডিউলিং: <strong>Round-Robin (৪০তম বিসিএস)</strong>।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">Real-Time OS (RTOS)</h4>
+                <p>ডেটার গুরুত্বের ভিত্তিতে নির্দিষ্ট সময়ের মধ্যে তাৎক্ষণিক সাড়া দেয়। <strong>হার্ড:</strong> দেরি চলে না (উড়োজাহাজ নিয়ন্ত্রণ, এয়ারব্যাগ, পেসমেকার); <strong>সফট:</strong> সামান্য দেরি সহনীয় (ভিডিও স্ট্রিমিং, টিকিটিং সিস্টেম)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">Distributed ও Network OS</h4>
+                <p><strong>Distributed:</strong> নেটওয়ার্কে যুক্ত অনেক কম্পিউটারকে একটি অভিন্ন পরিবেশ হিসেবে চালায় (ক্লাউড/ক্লাস্টার)। <strong>Network OS:</strong> সার্ভারে ফাইল, প্রিন্টার ও ব্যবহারকারী সামলায় (Windows Server, Novell NetWare)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">Embedded ও Mobile OS</h4>
+                <p><strong>Embedded:</strong> যন্ত্রের ভেতরে লুকানো নির্দিষ্ট কাজের ছোট OS (ওয়াশিং মেশিন, ATM, রাউটার, স্মার্ট টিভি Tizen, গাড়ি)। <strong>Mobile:</strong> টাচ, ব্যাটারি-সাশ্রয় (Android, iOS, KaiOS)।</p>
+              </div>
+            </div>
+
+            <div class="callout-box exam">
+              <div class="callout-title">মনে রাখার "তিন জোড়া" কৌশল</div>
+              <p><strong>একজন-এক কাজ:</strong> MS-DOS (৪৩তম বিসিএস: মাল্টিটাস্কিং নয়) | <strong>একজন-অনেক কাজ:</strong> Windows (৪৬তম বিসিএস: মাল্টিটাস্কিং, তবে ওপেন সোর্স নয়) | <strong>অনেকজন-অনেক কাজ:</strong> UNIX ও Linux সার্ভার।</p>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>MS-DOS একক কাজের OS, Windows একক-ব্যবহারকারী মাল্টিটাস্কিং OS, UNIX বহু-ব্যবহারকারী টাইম-শেয়ারিং OS, আর পেসমেকার-উড়োজাহাজে হার্ড রিয়েল-টাইম OS চলে।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 5 -->
+        <article class="study-section" id="sec-5">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-5" aria-expanded="false" aria-controls="acc-body-sec-5" onclick="toggleAccordion('sec-5')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৫</span>
+              <h2 class="section-title">কম্পিউটার বুটিং, ফার্মওয়্যার, BIOS/UEFI, POST ও ট্রাবলশুটিং</h2>
+<!-- VISUAL-ICT: ict65-boot-flow -->
+<div class="ict-visual" data-visual="ict65-boot-flow">
+<h3 class="ict-visual-title">চিত্র: কম্পিউটার বুটিংয়ের ধাপ</h3>
+<svg viewBox="0 0 760 414" width="100%" role="img" aria-label="কম্পিউটার বুটিংয়ের ধাপ" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">০১ পাওয়ার অন — কোল্ড বুট / ওয়ার্ম বুট</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">০২ BIOS/UEFI — ফার্মওয়্যার চালু</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">০৩ POST — Power-On Self-Test</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">০৪ বুটলোডার — OS খুঁজে লোড করে</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">০৫ কার্নেল সক্রিয় হয়</text><text x="380" y="334" text-anchor="middle" font-size="18" fill="#2f3e75">&#9660;</text><rect x="90" y="340" width="580" height="46" rx="10" fill="#785008" fill-opacity="0.12" stroke="#785008" stroke-width="1.6"/><circle cx="118" cy="363" r="15" fill="#785008"/><text x="118" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="142" y="368" font-size="15" fill="#17181a">০৬ OS ও ডেস্কটপ প্রস্তুত</text></svg>
+</div>
+
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-5">
+            <p class="section-intro">
+              কম্পিউটার বুটিং হলো এমন একটি প্রক্রিয়া, যার মাধ্যমে কম্পিউটার চালু হওয়ার পর হার্ডওয়্যার পরীক্ষা করে অপারেটিং সিস্টেমকে প্রধান মেমোরিতে (RAM) লোড করা হয় এবং ব্যবহারের জন্য প্রস্তুত করা হয়।
+            </p>
+
+            <h3 class="subhead">বুটিংয়ের ৬টি ধাপ</h3>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <span class="flow-step-num">ধাপ ০১</span>
+                <div class="flow-step-name">পাওয়ার অন</div>
+                <p>বন্ধ কম্পিউটার চালু করা <strong>কোল্ড বুট</strong>; চালু অবস্থায় রিস্টার্ট করা <strong>ওয়ার্ম বুট</strong>।</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step-num">ধাপ ০২</span>
+                <div class="flow-step-name">BIOS / UEFI</div>
+                <p>মাদারবোর্ডের ROM (ফ্ল্যাশ)-এ থাকা ফার্মওয়্যার জেগে ওঠে।</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step-num">ধাপ ০৩</span>
+                <div class="flow-step-name">POST পরীক্ষা</div>
+                <p>Power-On Self-Test: RAM, কিবোর্ড, ডিস্ক ঠিক আছে কিনা যাচাই করে; ত্রুটি হলে বিপ শব্দ দেয়।</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step-num">ধাপ ০৪</span>
+                <div class="flow-step-name">বুটলোডার</div>
+                <p>বুটস্ট্র্যাপ প্রোগ্রাম ডিস্ক থেকে OS-এর কার্নেল খুঁজে RAM-এ তোলে।</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step-num">ধাপ ০৫</span>
+                <div class="flow-step-name">কার্নেল সক্রিয়</div>
+                <p>ড্রাইভার চালু করে যন্ত্রাংশ চেনে ও প্রথম সিস্টেম প্রসেস শুরু করে।</p>
+              </div>
+              <div class="flow-step">
+                <span class="flow-step-num">ধাপ ০৬</span>
+                <div class="flow-step-name">OS ও ডেস্কটপ</div>
+                <p>শেল বা GUI আসে এবং ব্যবহারকারীর অ্যাপ চালানোর জন্য কম্পিউটার প্রস্তুত হয়।</p>
+              </div>
+            </div>
+
+            <div class="card-grid">
+              <div class="info-card">
+                <h4 class="info-card-title">BIOS, ফার্মওয়্যার ও মাদারবোর্ড</h4>
+                <p><strong>BIOS:</strong> Basic Input Output System — মাদারবোর্ডের চিপে (ROM) সংরক্ষিত ফার্মওয়্যার, যা হার্ডওয়্যার ও সফটওয়্যারের মধ্যে যোগাযোগ ঘটায়। <strong>ROM-ভিত্তিক প্রোগ্রাম মানেই ফার্মওয়্যার (৩৮তম বিসিএস)।</strong></p>
+                <p><strong>মাদারবোর্ড:</strong> প্রধান মুদ্রিত সার্কিট বোর্ড; CPU, RAM, হার্ড ড্রাইভের মধ্যে যোগাযোগ, পাওয়ার ও BIOS নিরাপদে রাখে।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">প্রসেসরের কাজের ধাপ</h4>
+                <p><strong>ইনপুট ডিভাইস</strong> (মাউস/কিবোর্ড) → <strong>বাইনারি নির্দেশনা (RAM)</strong> → <strong>CPU (প্রসেসিং)</strong> → <strong>আউটপুট ডিভাইস</strong> (মনিটর)। প্রসেসর হলো ক্ষুদ্র ইলেকট্রনিক সার্কিট (CPU)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">ট্রাবলশুটিং ও রক্ষণাবেক্ষণ</h4>
+                <p><strong>ধাপ:</strong> সমস্যা শনাক্ত করা → সম্ভাব্য কারণ খোঁজা → একে একে সমাধান চেষ্টা → যাচাই → ভবিষ্যতের প্রতিরোধ ব্যবস্থা।<br>
+                <strong>রক্ষণাবেক্ষণ ২ প্রকার:</strong> হার্ডওয়্যার ও সফটওয়্যার।<br>
+                <strong>ক্ষতিকর দিক:</strong> ময়লা ও ধুলাবালি, অত্যধিক তাপমাত্রা, অত্যধিক ঠাণ্ডা, তরল পদার্থ ও আর্দ্রতা।</p>
+              </div>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">সংশোধন নোট — ফার্মওয়্যার আপডেট</div>
+              <p>পুরোনো পিডিএফে বলা হয়েছে ফার্মওয়্যার "কোনো রকম পরিবর্তন করা যায় না"। এটি পুরোনো ROM-এর ক্ষেত্রে সত্য হলেও আধুনিক ফ্ল্যাশ-ভিত্তিক <strong>UEFI / BIOS ফার্মওয়্যার আপডেট ও পরিবর্তন করা যায়</strong>।</p>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>পাওয়ার অন → BIOS/UEFI → POST (যন্ত্র পরীক্ষা) → বুটলোডার → কার্নেল/OS লোডিং; আর ROM-ভিত্তিক প্রোগ্রামই ফার্মওয়্যার।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 6 -->
+        <article class="study-section" id="sec-6">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-6" aria-expanded="false" aria-controls="acc-body-sec-6" onclick="toggleAccordion('sec-6')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৬</span>
+              <h2 class="section-title">সিপিইউ শিডিউলিং (CPU Scheduling) ও ডেডলক</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-6">
+            <p class="section-intro">
+              Ready Queue-তে থাকা কোন প্রসেস কখন CPU পাবে তা নির্ধারণ করে OS, যাতে CPU-এর সর্বোচ্চ ব্যবহার হয়, গড় অপেক্ষা কমে এবং কোনো প্রসেস বঞ্চিত না হয়। প্রসেস প্রবাহ: <strong>Job Queue → (Job Scheduling) → Ready Queue → (CPU Scheduling) → CPU → End</strong>।
+            </p>
+
+            <h3 class="subhead">প্রয়োজনীয় পরিভাষা ও নির্ভুল সূত্র</h3>
+            <div class="card-grid">
+              <div class="info-card">
+                <ul class="clean-list">
+                  <li><strong>Arrival Time:</strong> প্রসেস Ready Queue-তে প্রবেশের সময়।</li>
+                  <li><strong>Burst Time:</strong> প্রসেসটির CPU-তে চলার জন্য প্রয়োজনীয় সময়।</li>
+                  <li><strong>Completion Time:</strong> Execution শেষ হওয়ার সময়।</li>
+                  <li><strong>Response Time:</strong> জমা দেওয়ার পর প্রথম উত্তর/আউটপুট আসার সময়।</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <ul class="clean-list">
+                  <li><strong>Turn Around Time:</strong> <span class="num">Completion Time − Arrival Time</span> (জমা থেকে শেষ পর্যন্ত মোট সময়)।</li>
+                  <li><strong>Waiting Time:</strong> <span class="num">Turn Around Time − Burst Time</span> (CPU পাওয়ার অপেক্ষাকাল)।</li>
+                  <li><strong>Throughput:</strong> একক সময়ে সম্পন্ন হওয়া প্রসেসের সংখ্যা।</li>
+                  <li><strong>PCB স্টেট:</strong> New, Ready, Running, Waiting, Terminated (Old কোনো PCB স্টেট নয়)।</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">সূত্রের চিহ্ন সংশোধন</div>
+              <p>একটি হ্যান্ডনোটে Turn Around Time ও Waiting Time-এর সূত্রে ডাবল মাইনাস ("--") ছাপা ছিল; সঠিক সূত্রে একটিমাত্র বিয়োগ চিহ্ন বসবে।</p>
+            </div>
+
+            <h3 class="subhead">হাতে-কলমে গ্যান্ট চার্ট সিমুলেটর (প্রসেস: P1=৬, P2=৩, P3=১, P4=৪)</h3>
+<!-- VISUAL-ICT: gantt -->
+<div class="ict-visual" data-visual="gantt">
+<h3 class="ict-visual-title">চিত্র: CPU শিডিউলিংয়ের গ্যান্ট চার্ট</h3>
+<svg viewBox="0 0 760 240" width="100%" role="img" aria-label="CPU শিডিউলিংয়ের গ্যান্ট চার্ট" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><text x="20" y="100" font-size="14" font-weight="700" fill="#17181a">FCFS</text><rect x="90" y="70" width="264" height="52" rx="6" fill="#174957"/><text x="222" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">P1</text><text x="90" y="140" text-anchor="middle" font-size="12.5" fill="#17181a">0</text><rect x="354" y="70" width="132" height="52" rx="6" fill="#d99000"/><text x="420" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">P2</text><text x="354" y="140" text-anchor="middle" font-size="12.5" fill="#17181a">6</text><rect x="486" y="70" width="44" height="52" rx="6" fill="#2b6e52"/><text x="508" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">P3</text><text x="486" y="140" text-anchor="middle" font-size="12.5" fill="#17181a">9</text><rect x="530" y="70" width="176" height="52" rx="6" fill="#b84a39"/><text x="618" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">P4</text><text x="530" y="140" text-anchor="middle" font-size="12.5" fill="#17181a">10</text><text x="706" y="140" text-anchor="middle" font-size="12.5" fill="#17181a">14</text><text x="380" y="190" text-anchor="middle" font-size="13.5" fill="#17181a">প্রসেস: P1=৬, P2=৩, P3=১, P4=৪ — আগে এলে আগে (FCFS) ক্রমে মোট সময় ১৪</text></svg>
+</div>
+
+            <div class="scheduler-box">
+              <div class="algo-btns" role="group" aria-label="শিডিউলিং অ্যালগরিদম নির্বাচন">
+                <button type="button" class="algo-btn active" id="algo-btn-fcfs" onclick="selectScheduler('fcfs')">FCFS (আগে এলে আগে)</button>
+                <button type="button" class="algo-btn" id="algo-btn-sjf" onclick="selectScheduler('sjf')">SJF (ছোট কাজ আগে)</button>
+                <button type="button" class="algo-btn" id="algo-btn-rr" onclick="selectScheduler('rr')">Round-Robin (Quantum = ২)</button>
+              </div>
+              <div class="gantt-bar" id="gantt-bar"></div>
+              <p id="gantt-desc"></p>
+              <div class="gantt-metrics" id="gantt-metrics"></div>
+            </div>
+
+            <h3 class="subhead">Preemptive বনাম Non-Preemptive ও অ্যালগরিদম তুলনা</h3>
+            <p><strong>Preemptive (SRTF, Round Robin, Preemptive Priority, MLFQ):</strong> চলমান প্রসেসকে থামিয়ে উচ্চ অগ্রাধিকার বা কম সময়ের নতুন প্রসেসকে CPU দেওয়া যায়। <strong>Non-Preemptive (FCFS, SJF, Non-Preemptive Priority):</strong> কাজ শেষ বা Waiting-এ না যাওয়া পর্যন্ত CPU ছাড়ে না।</p>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>অ্যালগরিদম</th>
+                    <th>কাজের নীতি</th>
+                    <th>বিশেষ বৈশিষ্ট্য ও প্রভাব</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="অ্যালগরিদম"><strong>FCFS (First Come First Serve)</strong></td>
+                    <td data-label="নীতি">যে প্রসেস আগে আসে সে আগে CPU পায় (Non-preemptive)।</td>
+                    <td data-label="বৈশিষ্ট্য"><strong>Convoy Effect</strong> দেখা যায় (বড় প্রসেস ছোটগুলোকে আটকে রাখে)। Starvation-free।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="অ্যালগরিদম"><strong>SJF (Shortest Job First)</strong></td>
+                    <td data-label="নীতি">যার Burst Time কম সে আগে CPU পায়।</td>
+                    <td data-label="বৈশিষ্ট্য">সর্বনিম্ন Average Waiting Time দেয়; তবে Burst Time আগে জানা কঠিন। বড় কাজে Starvation হতে পারে।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="অ্যালগরিদম"><strong>SRTF (Shortest Remaining Time First)</strong></td>
+                    <td data-label="নীতি">SJF-এর Preemptive রূপ; অবশিষ্ট সময় কম হলে রান করে।</td>
+                    <td data-label="বৈশিষ্ট্য">ছোট প্রসেস দ্রুত শেষ হয়। Starvation হতে পারে।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="অ্যালগরিদম"><strong>Round Robin (RR)</strong></td>
+                    <td data-label="নীতি">নির্দিষ্ট Time Quantum/Slice অনুযায়ী পালাক্রমে CPU পায়।</td>
+                    <td data-label="বৈশিষ্ট্য"><strong>Time-Shared OS-এর জন্য সেরা (৪০তম বিসিএস)।</strong> Fair ও Starvation নেই। Context Switching বেশি হলে Overhead বাড়ে।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="অ্যালগরিদম"><strong>Priority Scheduling</strong></td>
+                    <td data-label="নীতি">সর্বোচ্চ Priority সম্পন্ন প্রসেস আগে রান করে।</td>
+                    <td data-label="বৈশিষ্ট্য">রিয়েল-টাইম ব্যবস্থায় ভালো। কম অগ্রাধিকার প্রসেসে Starvation হয় — সমাধান: <strong>Aging</strong>।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="অ্যালগরিদম"><strong>MLFQ (Multilevel Feedback Queue)</strong></td>
+                    <td data-label="নীতি">কাজের প্রকৃতি অনুযায়ী প্রসেস একাধিক কিউতে মুভ করতে পারে।</td>
+                    <td data-label="বৈশিষ্ট্য">খুবই ডাইনামিক; Aging ব্যবহার করে Starvation দূর করে (Starvation-free)।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box exam">
+              <div class="callout-title">Starvation, Aging ও Deadlock</div>
+              <p><strong>Starvation:</strong> দীর্ঘ সময় CPU না পাওয়ার অবস্থা (FCFS, Round Robin ও MLFQ হলো Starvation-free)। <strong>Aging:</strong> অপেক্ষমাণ Low Priority প্রসেসের অগ্রাধিকার ধীরে ধীরে বাড়িয়ে Starvation দূর করার কৌশল। <strong>Deadlock:</strong> দুটি প্রসেস একে অপরের ধরে রাখা সম্পদের জন্য অপেক্ষা করলে কেউই এগোয় না (যেমন সরু সেতুর দুই দিক থেকে আসা দুটি গাড়ি)।</p>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>ন্যূনতম গড় অপেক্ষা দেয় SJF, টাইম-শেয়ারিংয়ে সেরা Round-Robin (৪০তম বিসিএস), আর Starvation সমাধানের কৌশল হলো Aging।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 7 -->
+        <article class="study-section" id="sec-7">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-7" aria-expanded="false" aria-controls="acc-body-sec-7" onclick="toggleAccordion('sec-7')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৭</span>
+              <h2 class="section-title">মেমোরি কৌশল, ফাইল সিস্টেম ও ডিস্ক ম্যানেজমেন্ট</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-7">
+            <p class="section-intro">
+              RAM সীমিত হলে অপারেটিং সিস্টেম ভার্চুয়াল মেমোরি ও পেজিং ব্যবহার করে, আর হার্ডডিস্ক বা পেনড্রাইভে ডেটা সংরক্ষণে ফাইল সিস্টেম, পার্টিশন এবং ডিফ্র্যাগমেন্টেশন ব্যবহৃত হয়।
+            </p>
+
+            <h3 class="subhead">মেমোরি ব্যবস্থাপনার ৪ কৌশল</h3>
+            <div class="card-grid">
+              <div class="info-card">
+                <h4 class="info-card-title">ভার্চুয়াল মেমোরি (Virtual Storage)</h4>
+                <p>RAM কম পড়লে সেকেন্ডারি মেমোরির (Hard Disk/SSD) একটি অংশকে RAM-এর মতো ব্যবহার করে (Windows-এ পেজফাইল, Linux-এ swap)। বেশি প্রোগ্রাম চলে তবে গতি কিছুটা ধীর।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">পেজিং (Paging) ও সোয়্যাপিং (Swapping)</h4>
+                <p><strong>পেজিং:</strong> মেমোরিকে সমান মাপের টুকরো (পেজ) করে RAM ও ডিস্কে আনা-নেওয়া। <strong>সোয়্যাপিং:</strong> প্রোগ্রাম সেগমেন্টকে রিয়েল স্টোরেজ থেকে ভার্চুয়াল স্টোরেজে আনা-নেওয়া।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">ক্যাশ ও মেমোরি সুরক্ষা</h4>
+                <p><strong>ক্যাশ:</strong> বারবার লাগে এমন ডেটা দ্রুততর মেমোরিতে রাখা। <strong>সুরক্ষা:</strong> এক প্রোগ্রাম আরেকটির মেমোরিতে হাত দিতে পারে না।</p>
+              </div>
+            </div>
+
+            <h3 class="subhead">প্রধান ফাইল সিস্টেমসমূহ</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ফাইল সিস্টেম</th>
+                    <th>পূর্ণরূপ</th>
+                    <th>বৈশিষ্ট্য ও সীমা</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="ফাইল সিস্টেম"><strong>FAT / FAT32</strong></td>
+                    <td data-label="পূর্ণরূপ">File Allocation Table</td>
+                    <td data-label="বৈশিষ্ট্য">MS-DOS যুগ থেকে পেনড্রাইভে ব্যবহৃত; একটি ফাইল সর্বোচ্চ <strong>৪ GB</strong> পর্যন্ত রাখা যায়।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ফাইল সিস্টেম"><strong>NTFS</strong></td>
+                    <td data-label="পূর্ণরূপ">New Technology File System</td>
+                    <td data-label="বৈশিষ্ট্য">Windows NT (১৯৯৩) থেকে প্রাইমারি সিস্টেম; সর্বোচ্চ <strong>২৫৬ TB</strong> ড্রাইভ সাপোর্ট, রিকভারযোগ্য (transaction ট্র্যাক করে), ফাইল এনক্রিপশন ও অনুমতি সুবিধা।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ফাইল সিস্টেম"><strong>exFAT</strong></td>
+                    <td data-label="পূর্ণরূপ">Extended File Allocation Table</td>
+                    <td data-label="বৈশিষ্ট্য">বড় পেনড্রাইভ ও মেমোরি কার্ডের জন্য (৪ GB-এর বড় ফাইলের জন্য উপযোগী)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ফাইল সিস্টেম"><strong>HPFS / ext4 / APFS</strong></td>
+                    <td data-label="পূর্ণরূপ">High Performance FS / ext4 / Apple FS</td>
+                    <td data-label="বৈশিষ্ট্য">HPFS হলো OS/2-এর; ext4 লিনাক্সের প্রচলিত ফাইল সিস্টেম; APFS (২০১৭) ম্যাক ও আইফোনের।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3 class="subhead">ডিস্ক ডিফ্র্যাগমেন্টেশন, পার্টিশন ও ফরম্যাটিং</h3>
+            <ul class="clean-list">
+              <li><strong>ডিস্ক ডিফ্র্যাগমেন্টেশন (৩৮তম বিসিএস):</strong> হার্ডডিস্কে ছড়িয়ে-ছিটিয়ে থাকা টুকরো (Fragmented) ডেটা ফাইলগুলোকে পুনর্বিন্যস্ত ও একত্রিত করা। এতে ডিস্কের গতি বাড়ে, ফাইল দ্রুত ওপেন হয় ও বুটিং টাইম কমে (Windows 8, 8.1 ও 10-এ স্বয়ংক্রিয়ভাবে ঘটে)।</li>
+              <li><strong>ডিস্ক পার্টিশন:</strong> হার্ডডিস্কের লজিক্যাল বিভাজন (C:\, D:\, E:\)। রুট ড্রাইভ হলো <strong>C Drive</strong> (OS ও সাধারণত My Documents এখানে থাকে); ফ্লপি ড্রাইভ A/B; USB ড্রাইভ F/G।</li>
+              <li><strong>ফরম্যাটিং:</strong> ডিস্কের সমস্ত ডেটা মুছে নতুন করে Track ও Sector তৈরি করার প্রক্রিয়া (যেমন: <code>FORMAT C:</code>)।</li>
+              <li><strong>ডেটা পরিমাপ ও বাস (হোমওয়ার্ক নোট):</strong> Byte &lt; KB &lt; MB &lt; GB &lt; TB &lt; Petabyte। সিস্টেম বাস ৩টি: Address, Data (উপাত্ত গ্রহণ ও নির্গমন) ও Control bus (input-reader bus বলে কিছু নেই)। 8086 একটি ১৬-বিট মাইক্রোপ্রসেসর; CD/DVD সহায়ক বা সেকেন্ডারি স্মৃতি।</li>
+            </ul>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>RAM পূর্ণ হলে ভার্চুয়াল মেমোরি ডিস্ক ব্যবহার করে, FAT32-তে সর্বোচ্চ ৪ GB ফাইল রাখা যায় (বড় ফাইলে NTFS/exFAT), আর ডিফ্র্যাগমেন্টেশন ডিস্কের ফাইল পুনর্বিন্যস্ত করে।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 8 -->
+        <article class="study-section" id="sec-8">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-8" aria-expanded="false" aria-controls="acc-body-sec-8" onclick="toggleAccordion('sec-8')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৮</span>
+              <h2 class="section-title">ওপেন সোর্স বনাম প্রোপ্রাইটরি (ক্লোজড সোর্স) সফটওয়্যার</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-8">
+            <p class="section-intro">
+              ৪১তম বিসিএস-এর লিখিত/গুরুত্বপূর্ণ প্রশ্ন: Open Source ও Proprietary Software-এর মূল পার্থক্য সোর্স কোডের উন্মুক্ততা, লাইসেন্স ও পরিবর্তনযোগ্যতায়। প্রতিটি সফটওয়্যারের সোর্স কোড থাকে।
+            </p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ক্ষেত্র</th>
+                    <th>ওপেন সোর্স সফটওয়্যার (Open Source)</th>
+                    <th>প্রোপ্রাইটরি / ক্লোজড সোর্স (Closed Source)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="ক্ষেত্র"><strong>সোর্স কোড</strong></td>
+                    <td data-label="Open Source">সবার জন্য উন্মুক্ত; দেখা, পরিবর্তন, পরিবর্ধন ও পুনর্বণ্টন করা যায়।</td>
+                    <td data-label="Closed Source">গোপন থাকে; কেবল মালিক প্রতিষ্ঠানের অ্যাক্সেস থাকে।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ক্ষেত্র"><strong>লাইসেন্স ও খরচ</strong></td>
+                    <td data-label="Open Source">সাধারণত বিনামূল্যে সংগ্রহ, ব্যবহার ও পরিবর্তনযোগ্য।</td>
+                    <td data-label="Closed Source">লাইসেন্স ক্রয়ের বিনিময়ে (বা মালিকানাধীন শর্তে) ব্যবহার করতে হয়।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ক্ষেত্র"><strong>নিরাপত্তা</strong></td>
+                    <td data-label="Open Source">দুর্বলতা দ্রুত শনাক্ত ও ঠিক হয়, তবে হ্যাকাররাও কোড দেখতে পায়।</td>
+                    <td data-label="Closed Source">কোড গোপন থাকায় বাইরের কারো দুর্বলতা খোঁজা কঠিন।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ক্ষেত্র"><strong>OS উদাহরণ</strong></td>
+                    <td data-label="Open Source">Linux (Ubuntu, Debian, Fedora, Red Hat, SUSE), FreeBSD, NetBSD, OpenBSD, Open Solaris, ReactOS, Haiku, GNU/HURD, Android (AOSP), ChromiumOS।</td>
+                    <td data-label="Closed Source">MS Windows, macOS, iOS, MS-DOS, OS/2, ChromeOS, Oracle Solaris, Windows Phone।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ক্ষেত্র"><strong>অন্যান্য সফটওয়্যার</strong></td>
+                    <td data-label="Open Source">LibreOffice, Mozilla Firefox, VLC, Python, MySQL, Apache, Chromium।</td>
+                    <td data-label="Closed Source">MS Office, Adobe Photoshop, Zoom, Google Chrome।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box">
+              <div class="callout-title">মুক্ত সফটওয়্যার ফাউন্ডেশন (FSF)</div>
+              <p><strong>রিচার্ড ম্যাথিউ স্টলম্যান (Richard Matthew Stallman)</strong> ১৯৮৩ সালের সেপ্টেম্বরে GNU প্রকল্প শুরু করেন এবং <strong>৪ অক্টোবর, ১৯৮৫</strong> সালে যুক্তরাষ্ট্রে Free Software Foundation (FSF) প্রতিষ্ঠা করেন।</p>
+            </div>
+
+            <div class="callout-box correction">
+              <div class="callout-title">গুরুত্বপূর্ণ সংশোধন: Google Chrome, ChromeOS ও Red Hat Linux</div>
+              <ul class="clean-list">
+                <li><strong>Google Chrome বনাম Chromium:</strong> ৪৪তম বিসিএস-এর কোচিং উত্তরে Google Chrome-কে Open Source বলা হলেও প্রকৃতপক্ষে Chrome একটি প্রোপ্রাইটারি ফ্রিওয়্যার (Widevine DRM ও গুগল ব্র্যান্ডিং যুক্ত)। এর ওপেন সোর্স ভিত্তি হলো <strong>Chromium</strong>, আর ওপেন সোর্স ব্রাউজার হলো <strong>Mozilla Firefox</strong> ও Chromium।</li>
+                <li><strong>ChromeOS বনাম ChromiumOS:</strong> ChromiumOS ওপেন সোর্স প্রকল্প; আর তার ওপর তৈরি গুগলের বাণিজ্যিক পণ্য ChromeOS ক্লোজড সোর্স।</li>
+                <li><strong>Red Hat Linux:</strong> একটি নোটে ভুলক্রমে বলা হয়েছে "RedHat Linux Open Source কিন্তু Free Software নয়"। প্রকৃতপক্ষে Red Hat-এর ডিস্ট্রিবিউশন GPL-সহ মুক্ত লাইসেন্সে থাকায় তা ওপেন সোর্স ও ফ্রি সফটওয়্যার উভয়ই।</li>
+                <li><strong>Android:</strong> মূল অংশ AOSP ওপেন সোর্স (৩৫তম বিসিএস), তবে ফোনের গুগল সেবাগুলো প্রোপ্রাইটারি।</li>
+              </ul>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>সোর্স কোড খোলা ও পরিবর্তনযোগ্য মানে ওপেন সোর্স (Linux, Android AOSP, Firefox); কোড গোপন মানে ক্লোজড সোর্স (Windows, macOS, iOS)।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 9 -->
+        <article class="study-section" id="sec-9">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-9" aria-expanded="false" aria-controls="acc-body-sec-9" onclick="toggleAccordion('sec-9')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ০৯</span>
+              <h2 class="section-title">কম্পিউটার নিরাপত্তা: ভাইরাস, ম্যালওয়্যার, অ্যান্টিভাইরাস ও ফায়ারওয়াল</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-9">
+            <p class="section-intro">
+              অপারেটিং সিস্টেম কম্পিউটারের ডেটা ও রিসোর্সকে ভাইরাস, ওয়ার্ম, স্পাইওয়্যার ও অননুমোদিত প্রবেশ (Unauthorized access) থেকে সুরক্ষা দেয়।
+            </p>
+
+            <div class="card-grid">
+              <div class="info-card">
+                <h4 class="info-card-title">কম্পিউটার ভাইরাস (VIRUS)</h4>
+                <p><strong>পূর্ণরূপ:</strong> Vital Information Resource Under Seize — নামকরণ করেন অধ্যাপক <strong>ফ্রেড কোহেন</strong>। এটি এক ধরনের ক্ষতিকারক কম্পিউটার প্রোগ্রাম (৩২তম/২১তম বিসিএস), যা স্বয়ংক্রিয়ভাবে নির্বাহ, সংক্রমণ ও সংখ্যাবৃদ্ধি (Self-replicated) করে।</p>
+                <p><strong>পরিচিত ভাইরাস ও ম্যালওয়্যার:</strong> ব্রেইন (১৯৮৬), মেলিসা (১৯৯৯), আই লাভ ইউ (২০০০), কোড রেড (২০০১), নিমডা, মাইডুম (২০০৪), স্টর্ম (২০০৭), কনফ্লিকার (২০০৯), WannaCry Ransomware, CIH, জেরুজালেম, ঢাকা ভাইরাস, ভিয়েনা।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">Worms, Spyware ও Phishing</h4>
+                <ul class="clean-list">
+                  <li><strong>Worms (৪৪তম বিসিএস):</strong> যে কম্পিউটার প্রোগ্রাম নিজে নিজেই ইন্টারনেটের মাধ্যমে অন্য কম্পিউটারে কপি হয়।</li>
+                  <li><strong>Spyware (৪৫তম বিসিএস):</strong> গোপনে তথ্য নজরদারিকারী প্রোগ্রাম; উদাহরণ: <strong>Key loggers</strong>।</li>
+                  <li><strong>Phishing (৪৫তম বিসিএস):</strong> প্রতারণামূলকভাবে পাসওয়ার্ড ও ক্রেডিট কার্ড নম্বরের মতো সংবেদনশীল তথ্য হাতিয়ে নেওয়ার ইন্টারনেট কৌশল।</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">অ্যান্টিভাইরাস ও ফায়ারওয়াল</h4>
+                <p><strong>অ্যান্টিভাইরাস:</strong> এক ধরনের ইউটিলিটি সফটওয়্যার (উদাহরণ: Avast, Norton, Kaspersky, McAfee, AVG, Bitdefender, Panda, ESET, Quick Heal)। <em>Oracle কোনো অ্যান্টিভাইরাস নয় (৪১তম বিসিএস)।</em></p>
+                <p><strong>ফায়ারওয়াল (৪০তম বিসিএস):</strong> <strong>Unauthorized access</strong> প্রতিরোধে ব্যবহৃত হয়। এটি ২ প্রকার: (১) <strong>হার্ডওয়্যার-নির্ভর</strong> (রাউটার বা ডেডিকেটেড ডিভাইস — নেটওয়ার্ক প্যাকেট পরীক্ষা করে); (২) <strong>সফটওয়্যার-নির্ভর</strong> (Windows ডিফল্ট বা অ্যান্টিভাইরাসের অংশ — নতুন অ্যাপের ইন্টারনেট অনুমতি ও ট্র্যাফিক মনিটর করে)।</p>
+              </div>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>ভাইরাস এক ধরনের প্রোগ্রাম (ফ্রেড কোহেন), ওয়ার্ম নিজেই নেটওয়ার্কে ছড়ায় (৪৪তম), Key logger স্পাইওয়্যার (৪৫তম) এবং ফায়ারওয়াল Unauthorized access ঠেকায় (৪০তম)।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 10 -->
+        <article class="study-section" id="sec-10">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-10" aria-expanded="false" aria-controls="acc-body-sec-10" onclick="toggleAccordion('sec-10')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ১০</span>
+              <h2 class="section-title">প্রোগ্রামিং অনুবাদক, ব্লকচেইন ও সফটওয়্যার ইঞ্জিনিয়ারিং (SDLC)</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-10">
+            <p class="section-intro">
+              উচ্চস্তরের প্রোগ্রামিং ভাষা রূপান্তর, আধুনিক ডিস্ট্রিবিউটেড লেজার (ব্লকচেইন) এবং সফটওয়্যার ডেভেলপমেন্ট লাইফ সাইকেল (SDLC) ও ডিজাইন প্যাটার্নের মূল কাঠামো।
+            </p>
+
+            <h3 class="subhead">প্রোগ্রামিং অনুবাদক ও মৌলিক পরিভাষা</h3>
+            <ul class="clean-list">
+              <li><strong>অনুবাদক প্রোগ্রাম:</strong> <strong>Compiler (৪০তম বিসিএস)</strong> সম্পূর্ণ প্রোগ্রামকে একবারে মেশিন ভাষায় অনুবাদ করে; <strong>Interpreter</strong> লাইন বাই লাইন অনুবাদ করে; <strong>Assembler</strong> অ্যাসেম্বলি ভাষাকে যন্ত্রভাষায় রূপান্তর করে।</li>
+              <li><strong>বাগ (Bug / Glitch) ও ডিবাগিং:</strong> সফটওয়্যারের অন্তর্নিহিত ভুলকে বাগ (বিকল্প পরিভাষা Glitch) এবং ত্রুটি সংশোধনকে ডিবাগিং বলে। অনুবাদক দ্বারা ধরা পড়া ভুল হলো Syntax error।</li>
+              <li><strong>ফ্লোচার্ট ও অ্যালগরিদম:</strong> কাজের ধারাবাহিক ধাপ হলো অ্যালগরিদম, তার চিত্ররূপ ফ্লোচার্ট; ফ্লোচার্টে <strong>Diamond</strong> প্রতীক Decision নির্দেশ করে। Object Code হলো মেশিনের বোধগম্য রূপ। Y2K হলো ২০০০ সালের সহস্রাব্দ-সংক্রান্ত (K = Thousand) সমস্যা।</li>
+            </ul>
+
+            <h3 class="subhead">ব্লকচেইন (Blockchain) প্রযুক্তির ৪ স্তম্ভ</h3>
+            <div class="card-grid">
+              <div class="info-card">
+                <h4 class="info-card-title">অপরিবর্তনীয়তা (Immutability)</h4>
+                <p>এটি একটি ডিস্ট্রিবিউটেড ও ডিসেন্ট্রালাইজড লেজার; এতে ডেটা একবার লেখা হলে আর পরিবর্তন বা মুছে ফেলা যায় না।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">ব্লকের গঠন (৩টি উপাদান)</h4>
+                <p>প্রতিটি ব্লকে থাকে: (১) Data, (২) Hash (ইউনিক আইডি), এবং (৩) Previous Block Hash।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">উদ্ভাবক ও ব্যবহার</h4>
+                <p><strong>উদ্ভাবক:</strong> Satoshi Nakamoto (২০০৮) / W. Scott Stornetta ও Stuart Haber (১৯৯১)। <strong>ব্যবহার:</strong> বিটকয়েন, ক্রিপ্টোকারেন্সি, স্মার্ট কন্ট্রাক্ট ও ব্যাংকিং ডাটা সংরক্ষণ।</p>
+              </div>
+            </div>
+
+            <h3 class="subhead">SDLC-এর ৭ ধাপ, টেস্টিং ও ডিজাইন প্যাটার্ন</h3>
+<!-- VISUAL-ICT: sdlc -->
+<div class="ict-visual" data-visual="sdlc">
+<h3 class="ict-visual-title">চিত্র: SDLC-এর ৭ ধাপের চক্র চিত্র</h3>
+<svg viewBox="0 0 760 430" width="100%" role="img" aria-label="SDLC-এর ৭ ধাপের চক্র চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><circle cx="380" cy="210" r="118" fill="none" stroke="#174957" stroke-width="2" stroke-dasharray="6 6"/><circle cx="380" cy="60" r="17" fill="#174957"/><text x="380" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="380" y="-2" text-anchor="middle" font-size="13.5" fill="#17181a">Planning</text><circle cx="497" cy="116" r="17" fill="#d99000"/><text x="497" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="546" y="78" text-anchor="middle" font-size="13.5" fill="#17181a">Requirements Analysis (SRS)</text><circle cx="526" cy="243" r="17" fill="#2b6e52"/><text x="526" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="587" y="257" text-anchor="middle" font-size="13.5" fill="#17181a">Design</text><circle cx="445" cy="345" r="17" fill="#b84a39"/><text x="445" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="472" y="401" text-anchor="middle" font-size="13.5" fill="#17181a">Coding</text><circle cx="315" cy="345" r="17" fill="#2f3e75"/><text x="315" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="288" y="401" text-anchor="middle" font-size="13.5" fill="#17181a">Testing</text><circle cx="234" cy="243" r="17" fill="#785008"/><text x="234" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="173" y="257" text-anchor="middle" font-size="13.5" fill="#17181a">Deployment</text><circle cx="263" cy="116" r="17" fill="#1f6b48"/><text x="263" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text><text x="214" y="78" text-anchor="middle" font-size="13.5" fill="#17181a">Maintenance</text><text x="380" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#174957">SDLC-এর ৭ ধাপের চক্র চিত</text></svg>
+</div>
+
+            <p><strong>SDLC ধাপসমূহ:</strong> ১. Planning (লক্ষ্য, বাজেট ও প্রজেক্ট শিডিউলিংয়ের জন্য <strong>Gantt Chart</strong>) → ২. Requirements Analysis (সফটওয়্যারের ব্লুপ্রিন্ট <strong>SRS — Software Requirement Specification</strong> তৈরি) → ৩. Design → ৪. Coding → ৫. Testing → ৬. Deployment → ৭. Maintenance।</p>
+            <div class="card-grid">
+              <div class="info-card">
+                <span class="tag-pill teal">টেস্টিং</span>
+                <h4 class="info-card-title">Testing-এর ৩ ধরন</h4>
+                <ul class="clean-list">
+                  <li><strong>Unit Testing:</strong> কোডের সবচেয়ে ছোট অংশ (ফাংশন/মডিউল) আলাদাভাবে পরীক্ষা।</li>
+                  <li><strong>Integration Testing:</strong> একাধিক মডিউল যুক্ত করে যোগাযোগ পরীক্ষা।</li>
+                  <li><strong>Beta Testing:</strong> অফিসিয়ালি রিলিজের আগে আসল ব্যবহারকারীদের মাধ্যমে পরীক্ষা।</li>
+                </ul>
+              </div>
+              <div class="info-card">
+                <span class="tag-pill">ডিজাইন প্যাটার্ন</span>
+                <h4 class="info-card-title">৩ ধরনের Design Patterns</h4>
+                <ul class="clean-list">
+                  <li><strong>Creational (অবজেক্ট তৈরি):</strong> Singleton, Factory, Abstract Factory, Builder।</li>
+                  <li><strong>Structural (ক্লাস-অবজেক্ট কাঠামো):</strong> Adapter, Decorator, Facade, Composite।</li>
+                  <li><strong>Behavioral (অবজেক্টের যোগাযোগ):</strong> Observer, Strategy, Command, Mediator।</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">মূল কথা</div>
+              <p>Compiler পুরো প্রোগ্রাম একবারে অনুবাদ করে, ব্লকচেইনের প্রতিটি ব্লকে Data-Hash-Previous Hash থাকে এবং SDLC-তে Planning-এ Gantt Chart ও Analysis-এ SRS তৈরি হয়।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 11 -->
+        <article class="study-section" id="sec-11">
+          <button type="button" class="accordion-trigger" id="acc-btn-sec-11" aria-expanded="false" aria-controls="acc-body-sec-11" onclick="toggleAccordion('sec-11')">
+            <div class="accordion-heading-group">
+              <span class="section-index">অধ্যায় ১১</span>
+              <h2 class="section-title">অচেনা প্রশ্ন সমাধান কৌশল, তথ্যভান্ডার (সার্চযোগ্য) ও সারসংক্ষেপ</h2>
+            </div>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="accordion-body" id="acc-body-sec-11">
+            <p class="section-intro">
+              পরীক্ষায় অপরিচিত নাম বা পরিস্থিতি এলে সঠিক উত্তর বের করার ৩টি পরীক্ষিত যুক্তি এবং সকল গুরুত্বপূর্ণ তথ্য ও পূর্ণরূপের লাইভ সার্চযোগ্য সারণি।
+            </p>
+
+            <h3 class="subhead">অচেনা প্রশ্ন সমাধানের ৩ কৌশল</h3>
+            <div class="card-grid">
+              <div class="info-card">
+                <h4 class="info-card-title">১. কোনটি OS নয়?</h4>
+                <p>নামটির শ্রেণি ঠিক করুন: ভাষা (C, Python, Kotlin, Scala), অ্যাপ (Firefox, Word, PowerPoint), ডেটাবেজ (Oracle — তবে Oracle Solaris একটি OS), হার্ডওয়্যার (Router)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">২. কোন ধরনের OS?</h4>
+                <p>৩টি প্রশ্ন করুন: কতজন ব্যবহারকারী? কয়টি কাজ একসঙ্গে? সময়ের কঠোর বাধ্যবাধকতা আছে কি? (যেমন: ২০০ কর্মী = মাল্টি-ইউজার; ATM = এমবেডেড; পেসমেকার = হার্ড রিয়েল-টাইম; বড় কোয়ান্টামে RR = FCFS-এর মতো)।</p>
+              </div>
+              <div class="info-card">
+                <h4 class="info-card-title">৩. ওপেন সোর্স কিনা?</h4>
+                <p>লিনাক্সভিত্তিক বা উন্মুক্ত প্রকল্প (Ubuntu, Debian, Android AOSP) → হ্যাঁ; মাইক্রোসফট-অ্যাপলের ডেস্কটপ বা ফোন OS (Windows, macOS, iOS) → না।</p>
+              </div>
+            </div>
+
+            <h3 class="subhead">গুরুত্বপূর্ণ তথ্য, পূর্ণরূপ ও বিসিএস প্রশ্নভান্ডার (লাইভ সার্চ)</h3>
+            <div class="search-controls">
+              <div class="field-group">
+                <label class="field-label" for="facts-search-input">তথ্য, পূর্ণরূপ বা বিসিএস প্রশ্ন খুঁজুন</label>
+                <input type="text" id="facts-search-input" class="text-input" placeholder="যেমন: NTFS, ৩৮তম, লিনাক্স, ভাইরাস, Round-robin..." oninput="filterFactsTable()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="facts-category-select">বিভাগ অনুযায়ী ফিল্টার</label>
+                <select id="facts-category-select" class="select-input" onchange="filterFactsTable()">
+                  <option value="all">সকল বিভাগ</option>
+                  <option value="পূর্ণরূপ">পূর্ণরূপ</option>
+                  <option value="বিসিএস প্রশ্ন">বিসিএস বিগত প্রশ্ন</option>
+                  <option value="মৌলিক তথ্য">মৌলিক তথ্য ও ইতিহাস</option>
+                  <option value="নিরাপত্তা ও ডিস্ক">নিরাপত্তা ও ডিস্ক</option>
+                </select>
+              </div>
+            </div>
+            <p class="dossier-meta" id="facts-count-label">মোট ২৮টি তথ্য প্রদর্শিত হচ্ছে</p>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>বিভাগ</th>
+                    <th>বিষয় / প্রশ্ন / সংক্ষেপ</th>
+                    <th>সঠিক তথ্য / উত্তর</th>
+                  </tr>
+                </thead>
+                <tbody id="facts-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="callout-box summary-line">
+              <div class="callout-title">সমগ্র অধ্যায়ের মূল সারসংক্ষেপ</div>
+              <p>অপারেটিং সিস্টেম হলো হার্ডওয়্যার ও ব্যবহারকারীর মধ্যকার নিয়ন্ত্রক সেতু (কার্নেল যার হৃৎপিণ্ড); বুটিং, প্রসেস শিডিউলিং, মেমোরি ও ফাইল ব্যবস্থাপনা এবং নিরাপত্তা বিধানের মাধ্যমে এটি কম্পিউটারকে কর্মক্ষম রাখে।</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: FLASHCARDS -->
+      <section class="tab-panel" id="panel-flashcards" aria-label="ফ্ল্যাশকার্ড অনুশীলন">
+        <div class="flashcard-panel">
+          <div class="flashcard-toolbar">
+            <div class="field-group">
+              <label class="field-label" for="flashcard-topic-select">অধ্যায় অনুযায়ী ফ্ল্যাশকার্ড বাছাই করুন</label>
+              <select id="flashcard-topic-select" class="select-input" onchange="filterFlashcards()">
+                <option value="all">সব অধ্যায়ের ফ্ল্যাশকার্ড (১৮টি)</option>
+                <option value="মৌলিক ও বুটিং">মৌলিক ধারণা ও বুটিং</option>
+                <option value="ইতিহাস ও প্রকারভেদ">ইতিহাস ও প্রকারভেদ</option>
+                <option value="শিডিউলিং ও ফাইল">CPU শিডিউলিং ও ফাইল সিস্টেম</option>
+                <option value="সোর্স, নিরাপত্তা ও SDLC">ওপেন সোর্স, নিরাপত্তা ও SDLC</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <span class="field-label">আয়ত্তকৃত কার্ড</span>
+              <span class="stat-value" id="flashcard-mastered-count">০ / ১৮</span>
+            </div>
+          </div>
+
+          <div class="flashcard-stage">
+            <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipFlashcard()" aria-label="উত্তর দেখতে কার্ডে ক্লিক করুন">
+              <div class="flashcard-inner" id="flashcard-inner">
+                <div class="flashcard-face front">
+                  <span class="tag-pill teal" id="fc-front-topic">মৌলিক ও বুটিং</span>
+                  <div class="flashcard-q" id="fc-front-text">লোড হচ্ছে...</div>
+                  <span class="flashcard-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+                </div>
+                <div class="flashcard-face back">
+                  <span class="tag-pill" id="fc-back-status">উত্তর ও ব্যাখ্যা</span>
+                  <div class="flashcard-a" id="fc-back-text">লোড হচ্ছে...</div>
+                  <span class="flashcard-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="flashcard-controls">
+            <div class="btn-group">
+              <button type="button" class="btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+              <button type="button" class="btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+              <button type="button" class="btn-secondary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn-success" id="fc-master-btn" onclick="toggleMasteredCard()">আয়ত্ত হিসেবে চিহ্নিত করুন</button>
+              <button type="button" class="btn-secondary" onclick="shuffleFlashcards()">এলোমেলো সাজান</button>
+            </div>
+          </div>
+          <p class="dossier-meta" id="fc-progress-text" style="margin-top: var(--space-md); margin-bottom: 0;">কার্ড ১ / ১৮</p>
+        </div>
+      </section>
+
+      <!-- TAB 3: 20-QUESTION QUIZ -->
+      <section class="tab-panel" id="panel-quiz" aria-label="বিসিএস মডেল টেস্ট">
+        <div class="quiz-shell">
+          <div class="quiz-summary-bar">
+            <div class="stat-card">
+              <span class="stat-label">উত্তর দিয়েছেন</span>
+              <span class="stat-value" id="quiz-answered-count">০ / ২০</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">সঠিক উত্তর</span>
+              <span class="stat-value" id="quiz-correct-count">০</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">সফলতার হার</span>
+              <span class="stat-value" id="quiz-accuracy-pct">০%</span>
+            </div>
+          </div>
+
+          <div class="quiz-actions-row">
+            <div>
+              <h2 class="section-title">বিসিএস পূর্ণাঙ্গ মডেল টেস্ট (২০টি প্রশ্ন)</h2>
+              <p class="dossier-meta" id="quiz-status-msg" style="margin-bottom:0;">প্রতিটি প্রশ্নে ক্লিক করলেই তাৎক্ষণিক সঠিক উত্তর ও বিস্তারিত বাংলা ব্যাখ্যা দেখা যাবে।</p>
+            </div>
+            <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz()">নতুন করে পরীক্ষা দিন</button>
+          </div>
+
+          <div class="topic-breakdown" id="topic-breakdown">
+            <h3 class="subhead" style="margin-top:0;">বিষয়ভিত্তিক দক্ষতা বিশ্লেষণ</h3>
+            <div id="breakdown-rows"></div>
+          </div>
+
+          <div id="quiz-questions-container"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: ONE-PAGE RAPID REVISION -->
+      <section class="tab-panel" id="panel-revision" aria-label="এক পাতার দ্রুত রিভিশন">
+        <div class="study-section">
+          <div class="accordion-body open">
+            <h2 class="section-title">পরীক্ষার আগের রাতের এক পাতার দ্রুত রিভিশন</h2>
+            <p class="section-intro">বিসিএস প্রিলিমিনারি পরীক্ষার আগে এক নজরে মনে রাখার মতো সবচেয়ে গুরুত্বপূর্ণ সংযোগ, সূত্র ও সংশোধিত তথ্যসমূহ।</p>
+
+            <h3 class="subhead">দেখলে → মনে করুন (কুইক ম্যাপিং)</h3>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>প্রশ্নে দেখলে</th>
+                    <th>সাথে সাথে মনে করুন</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="দেখলে"><strong>OS</strong></td><td data-label="মনে করুন">সিস্টেম সফটওয়্যার, কম্পিউটারের প্রাণ/নিয়ন্ত্রক; এটি ছাড়া বুট হয় না (৪১তম বিসিএস)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>কার্নেল / শেল</strong></td><td data-label="মনে করুন">কার্নেল = হৃৎপিণ্ড (CPU শিডিউলিং, মেমোরি ও I/O নিয়ন্ত্রণ); শেল = বাইরের খোলস (CLI/GUI)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>BIOS ও POST</strong></td><td data-label="মনে করুন">BIOS = ROM-এ থাকা ফার্মওয়্যার (৩৮তম); POST = চালুর সময় হার্ডওয়্যার পরীক্ষা।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>GUI বনাম CLI</strong></td><td data-label="মনে করুন">GUI = আইকন ও প্রতীক (৪৬তম); CLI = লিখে নির্দেশ (MS-DOS)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>DOS বনাম Windows</strong></td><td data-label="মনে করুন">DOS = একক কাজ, মাল্টিটাস্কিং নয় (৪৩তম), মাইক্রোসফটের প্রথম প্রোগ্রাম (৩৮তম); Windows = মাল্টিটাস্কিং, বন্ধ উৎস (৪৬তম)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>GM-NAA I/O (১৯৫৬)</strong></td><td data-label="মনে করুন">বাস্তবে ব্যবহৃত প্রথম মেইনফ্রেম OS (IBM 704); ১৯৫১ বা UNIX নয়।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>UNIX (১৯৬৯)</strong></td><td data-label="মনে করুন">বেল ল্যাবস (থম্পসন ও রিচি), C ভাষায় পুনর্লিখিত, বহু ব্যবহারকারী ও টাইম-শেয়ারিং।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>Linux (১৯৯১)</strong></td><td data-label="মনে করুন">লিনাস টরভাল্ডস, উন্মুক্ত উৎস কার্নেল; বিতরণ: Ubuntu, Mint, Fedora, Debian, Red Hat; মাসকট টাক্স।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>Android (২০০৮)</strong></td><td data-label="মনে করুন">গুগল, লিনাক্স কার্নেল, ওপেন সোর্স প্ল্যাটফর্ম (৩৫তম, ৩৭তম বিসিএস), <code>.apk</code>।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>Round-Robin ও SJF</strong></td><td data-label="মনে করুন">Round-Robin = টাইম-শেয়ারিংয়ে সেরা (৪০তম); SJF = সর্বনিম্ন গড় অপেক্ষা; Aging = Starvation সমাধান।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>ভার্চুয়াল মেমোরি</strong></td><td data-label="মনে করুন">RAM কম পড়লে ডিস্ককে RAM-এর মতো ব্যবহার (Windows পেজফাইল, Linux swap)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>NTFS / FAT32</strong></td><td data-label="মনে করুন">NTFS = New Technology File System (২৫৬ TB, এনক্রিপশন); FAT32 = পেনড্রাইভে সর্বোচ্চ ৪ GB।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>ডিফ্র্যাগমেন্টেশন</strong></td><td data-label="মনে করুন">ডিস্কের ছড়িয়ে থাকা ফাইল পুনর্বিন্যস্ত করা (৩৮তম বিসিএস)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>ভাইরাস / ওয়ার্ম / ফায়ারওয়াল</strong></td><td data-label="মনে করুন">ভাইরাস = প্রোগ্রাম (ফ্রেড কোহেন); ওয়ার্ম = নিজেই ইন্টারনেটে কপি হয় (৪৪তম); স্পাইওয়্যার = Key logger (৪৫তম); ফায়ারওয়াল = Unauthorized access ঠেকায় (৪০তম)।</td></tr>
+                  <tr><td data-label="দেখলে"><strong>Windows 10 ও 11</strong></td><td data-label="মনে করুন">Windows 11 আসে ২০২১-এ (TPM 2.0); Windows 10-এর সমর্থন শেষ ১৪ অক্টোবর ২০২৫।</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="callout-box exam">
+              <div class="callout-title">তিন-নম্বর ওপেন সোর্স ও ক্লাসিফিকেশন চেকলিস্ট</div>
+              <p><strong>অপারেটিং সিস্টেম নয় কোনগুলো?</strong> C, Python, Scala, Kotlin (প্রোগ্রামিং ভাষা); Mozilla Firefox, MS Word, MS PowerPoint (অ্যাপ্লিকেশন সফটওয়্যার); Oracle (DBMS); Router (নেটওয়ার্ক ডিভাইস); BIOS (ফার্মওয়্যার)।</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <strong>উৎস ও তথ্যসূত্র:</strong> এই স্টাডি গাইডটি বিসিএস তথ্য ও যোগাযোগ প্রযুক্তি নোটসমূহ (অপারেটিং সিস্টেম ও সফটওয়্যার কনসেপ্ট, কম্পিউটার অপারেটিং সিস্টেম, ICT Expert লেকচার, কম্পিউটার বুটিং ও ট্রাবলশুটিং, এবং ৩৫তম–৪৬তম বিসিএস প্রশ্নব্যাংক)-এর ভিত্তিতে সংকলিত ও যাচাইকৃত।
+      </p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Helper: Convert Western digits to Bengali digits
+    function toBnDigits(input) {
+      const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+      return String(input).replace(/[0-9]/g, function(d) { return map[d]; });
+    }
+
+    // Data: OS Concentric Layers
+    const OS_LAYERS = {
+      user: {
+        title: `ব্যবহারকারী (User)`,
+        desc: `আপনি — মাউস, কিবোর্ড, স্পর্শ বা কণ্ঠের মাধ্যমে কম্পিউটারকে নির্দেশ দেন।`
+      },
+      app: {
+        title: `অ্যাপ্লিকেশন সফটওয়্যার (Application)`,
+        desc: `ওয়েব ব্রাউজার, MS Word, গেম ইত্যাদি নির্দিষ্ট কাজের সফটওয়্যার; এগুলো সরাসরি হার্ডওয়্যার ছোঁয় না, সিস্টেম কলের মাধ্যমে OS-এর সাহায্য নেয়।`
+      },
+      shell: {
+        title: `শেল (Shell — CLI / GUI)`,
+        desc: `OS-এর বাইরের খোলস; ব্যবহারকারীর নির্দেশ বুঝে কার্নেলকে জানায়। লিখে নির্দেশ দিলে CLI (bash, cmd, PowerShell), আর আইকন-মাউসে হলে GUI।`
+      },
+      kernel: {
+        title: `কার্নেল (Kernel — OS-এর হৃৎপিণ্ড)`,
+        desc: `সবসময় প্রধান মেমোরিতে থাকে; CPU শিডিউলিং, মেমোরি, ফাইল ও I/O ডিভাইস সামলায় এবং হার্ডওয়্যার-সফটওয়্যারের মধ্যে সেতু গড়ে। Linux মূলত একটি কার্নেল।`
+      },
+      hardware: {
+        title: `হার্ডওয়্যার (Hardware)`,
+        desc: `CPU, RAM, ডিস্ক, পর্দা, মাদারবোর্ড ও নেটওয়ার্ক কার্ড; ডিভাইস ড্রাইভারের মাধ্যমে কার্নেল এদের সঙ্গে যোগাযোগ করে।`
+      }
+    };
+
+    // Data: CPU Scheduling Gantt Simulator (P1=6, P2=3, P3=1, P4=4)
+    const SCHEDULER_DATA = {
+      fcfs: {
+        segments: [
+          { proc: `P1`, cls: `p1`, start: 0, end: 6, dur: 6 },
+          { proc: `P2`, cls: `p2`, start: 6, end: 9, dur: 3 },
+          { proc: `P3`, cls: `p3`, start: 9, end: 10, dur: 1 },
+          { proc: `P4`, cls: `p4`, start: 10, end: 14, dur: 4 }
+        ],
+        desc: `FCFS (আগে এলে আগে): প্রথমে P1 (৬ একক) চলায় ছোট কাজ P2, P3, P4-কে অপেক্ষা করতে হচ্ছে — একে Convoy Effect বলে।`,
+        metrics: [
+          { label: `প্রসেস অনুযায়ী অপেক্ষা`, val: `P1: ০, P2: ৬, P3: ৯, P4: ১০` },
+          { label: `গড় অপেক্ষা (Avg Waiting)`, val: `৬.২৫ একক` },
+          { label: `গড়ে প্রথম সাড়া (Response)`, val: `৬.২৫ একক` }
+        ]
+      },
+      sjf: {
+        segments: [
+          { proc: `P3`, cls: `p3`, start: 0, end: 1, dur: 1 },
+          { proc: `P2`, cls: `p2`, start: 1, end: 4, dur: 3 },
+          { proc: `P4`, cls: `p4`, start: 4, end: 8, dur: 4 },
+          { proc: `P1`, cls: `p1`, start: 8, end: 14, dur: 6 }
+        ],
+        desc: `SJF (ছোট কাজ আগে): সবচেয়ে কম সময়ের P3 (১) ও P2 (৩) আগে চালানোয় গড় অপেক্ষার সময় সর্বনিম্নে নেমে এসেছে।`,
+        metrics: [
+          { label: `প্রসেস অনুযায়ী অপেক্ষা`, val: `P1: ৮, P2: ১, P3: ০, P4: ৪` },
+          { label: `গড় অপেক্ষা (Avg Waiting)`, val: `৩.২৫ একক (সর্বনিম্ন)` },
+          { label: `গড়ে প্রথম সাড়া (Response)`, val: `৩.২৫ একক` }
+        ]
+      },
+      rr: {
+        segments: [
+          { proc: `P1`, cls: `p1`, start: 0, end: 2, dur: 2 },
+          { proc: `P2`, cls: `p2`, start: 2, end: 4, dur: 2 },
+          { proc: `P3`, cls: `p3`, start: 4, end: 5, dur: 1 },
+          { proc: `P4`, cls: `p4`, start: 5, end: 7, dur: 2 },
+          { proc: `P1`, cls: `p1`, start: 7, end: 9, dur: 2 },
+          { proc: `P2`, cls: `p2`, start: 9, end: 10, dur: 1 },
+          { proc: `P4`, cls: `p4`, start: 10, end: 12, dur: 2 },
+          { proc: `P1`, cls: `p1`, start: 12, end: 14, dur: 2 }
+        ],
+        desc: `Round-Robin (Time Quantum = ২): সবাই পালা করে সর্বোচ্চ ২ একক সময় পাচ্ছে। কেউ দীর্ঘ সময় বঞ্চিত হয় না এবং গড়ে প্রথম সাড়া সবচেয়ে দ্রুত আসে — তাই টাইম-শেয়ারিংয়ে সেরা (৪০তম বিসিএস)।`,
+        metrics: [
+          { label: `প্রসেস অনুযায়ী অপেক্ষা`, val: `P1: ৮, P2: ৭, P3: ৪, P4: ৮` },
+          { label: `গড় অপেক্ষা (Avg Waiting)`, val: `৬.৭৫ একক` },
+          { label: `গড়ে প্রথম সাড়া (Response)`, val: `২.৭৫ একক (দ্রুততম)` }
+        ]
+      }
+    };
+
+    // Data: Searchable Key Facts & BCS Bank (28 items)
+    const KEY_FACTS = [
+      { cat: `পূর্ণরূপ`, key: `BIOS`, val: `Basic Input Output System (মাদারবোর্ডের ROM-এ থাকা ফার্মওয়্যার)` },
+      { cat: `পূর্ণরূপ`, key: `POST`, val: `Power-On Self-Test (চালু হওয়ার পর হার্ডওয়্যার পরীক্ষা)` },
+      { cat: `পূর্ণরূপ`, key: `FAT / FAT32`, val: `File Allocation Table (একক ফাইল সর্বোচ্চ ৪ GB)` },
+      { cat: `পূর্ণরূপ`, key: `NTFS`, val: `New Technology File System (২৫৬ TB, এনক্রিপশন ও রিকভারযোগ্য)` },
+      { cat: `পূর্ণরূপ`, key: `HPFS`, val: `High Performance File System (IBM OS/2-এর ফাইল সিস্টেম)` },
+      { cat: `পূর্ণরূপ`, key: `CP/M`, val: `Control Program for Microcomputers (গ্যারি কিল্ডাল, ১৯৭৪)` },
+      { cat: `পূর্ণরূপ`, key: `MS-DOS`, val: `Microsoft Disk Operating System (১৯৮১, ১৬-বিট CLI)` },
+      { cat: `পূর্ণরূপ`, key: `GUI / CLI`, val: `Graphical User Interface / Command-Line Interface` },
+      { cat: `পূর্ণরূপ`, key: `APK`, val: `Android Package Kit (অ্যান্ড্রয়েড অ্যাপ ফাইল ফরম্যাট)` },
+      { cat: `পূর্ণরূপ`, key: `SRS / SDLC`, val: `Software Requirement Specification / Software Development Life Cycle` },
+      { cat: `পূর্ণরূপ`, key: `VIRUS`, val: `Vital Information Resource Under Seize (নামকরণ: ফ্রেড কোহেন)` },
+      { cat: `পূর্ণরূপ`, key: `PDF / CAD / CAM`, val: `Portable Document Format / Computer Aided Design / Computer Aided Manufacturing` },
+      { cat: `পূর্ণরূপ`, key: `GPU / NPU / SCSI`, val: `Graphics Processing Unit (৪৫তম) / Neural Processing Unit / Small Computer System Interface (৪৪তম)` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৪৬তম বিসিএস`, val: `Windows হলো মাল্টিটাস্কিং OS (ক্লোজড সোর্স); symbols/icon/visual metaphor দিয়ে সংযোগ হলো GUI।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৪৫তম বিসিএস`, val: `Spyware-এর উদাহরণ Key loggers; সংবেদনশীল তথ্য হাতিয়ে নেওয়ার অনুশীলন Phishing; GPU = Graphics Processing Unit।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৪৪তম বিসিএস`, val: `Mozilla Firefox সিস্টেম সফটওয়্যার নয় (ব্রাউজার); নিজে নিজে নেটওয়ার্কে কপি হয় Worms; Google Chrome (কোচিং উত্তরে ওপেন সোর্স, প্রকৃতপক্ষে ভিত্তি Chromium ওপেন সোর্স)।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৪৩তম বিসিএস`, val: `DOS multi-tasking operating system নয়; ডিজিটালকে অ্যানালগ সিগন্যালে রূপান্তর করে Modem।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৪১তম বিসিএস`, val: `Operating System ছাড়া কম্পিউটার বুট করতে পারে না; Oracle anti-virus সফটওয়্যার নয়; Open Source ও Proprietary পার্থক্য প্রশ্ন।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৪০তম বিসিএস`, val: `Time-shared OS-এর জন্য সেরা শিডিউলিং Round-robin; Firewall প্রতিরোধ করে Unauthorized access; সম্পূর্ণ প্রোগ্রাম একবারে অনুবাদ করে Compiler।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৩৮তম বিসিএস`, val: `মাইক্রোসফটের প্রথম প্রোগ্রাম MS DOS (কমিশন উত্তর); ডিস্ক ডিফ্র্যাগমেন্টেশন ব্যবহৃত হয় ফাইল পুনর্বিন্যস্ত করতে; ROM-ভিত্তিক প্রোগ্রাম Firmware।` },
+      { cat: `বিসিএস প্রশ্ন`, key: `৩৭তম ও ৩৫তম বিসিএস`, val: `C অপারেটিং সিস্টেম নয়; Android ওপেন সোর্স স্মার্টফোন প্ল্যাটফর্ম (গুগল, লিনাক্স কার্নেল, টাচস্ক্রিন)।` },
+      { cat: `মৌলিক তথ্য`, key: `প্রথম মেইনফ্রেম OS`, val: `GM-NAA I/O (১৯৫৬, IBM 704-এর জন্য; ব্যাচ প্রসেসিং)` },
+      { cat: `মৌলিক তথ্য`, key: `UNIX ও Linux`, val: `UNIX: ১৯৬৯ বেল ল্যাবস (থম্পসন ও রিচি); Linux: ১৭ সেপ্টেম্বর ১৯৯১ (লিনাস টরভাল্ডস), মাসকট টাক্স।` },
+      { cat: `মৌলিক তথ্য`, key: `Windows 10 ও 11`, val: `Windows 11 আসে ৫ অক্টোবর ২০২১ (TPM 2.0); Windows 10-এর সমর্থন শেষ ১৪ অক্টোবর ২০২৫।` },
+      { cat: `মৌলিক তথ্য`, key: `OS-এর রুট ড্রাইভ`, val: `C ড্রাইভ (OS ও সাধারণত My Documents C ড্রাইভে থাকে; ফ্লপি A/B, USB F/G)।` },
+      { cat: `নিরাপত্তা ও ডিস্ক`, key: `Turn Around ও Waiting সূত্র`, val: `Turn Around = Completion − Arrival; Waiting = Turn Around − Burst Time` },
+      { cat: `নিরাপত্তা ও ডিস্ক`, key: `ব্লকচেইনের ৩ উপাদান`, val: `প্রতিটি ব্লকে থাকে Data, Hash এবং Previous Block Hash; উদ্ভাবক Satoshi Nakamoto (২০০৮)।` },
+      { cat: `নিরাপত্তা ও ডিস্ক`, key: `ফ্রি সফটওয়্যার ফাউন্ডেশন`, val: `রিচার্ড ম্যাথিউ স্টলম্যান ৪ অক্টোবর, ১৯৮৫ সালে যুক্তরাষ্ট্রে FSF প্রতিষ্ঠা করেন।` }
+    ];
+
+    // Data: 18 Flashcards
+    const FLASHCARDS = [
+      { topic: `মৌলিক ও বুটিং`, q: `কোন সফটওয়্যার ছাড়া কম্পিউটার বুটই করতে পারে না?`, a: `অপারেটিং সিস্টেম (Operating System) — ৪১তম বিসিএস। এটি হার্ডওয়্যার ও ব্যবহারকারীর মধ্যে সেতু হিসেবে কাজ করে।` },
+      { topic: `মৌলিক ও বুটিং`, q: `অপারেটিং সিস্টেমের "হৃৎপিণ্ড" ও "বাইরের খোলস" কাকে বলে?`, a: `হৃৎপিণ্ড হলো কার্নেল (Kernel) এবং বাইরের খোলস হলো শেল (Shell — CLI বা GUI)।` },
+      { topic: `মৌলিক ও বুটিং`, q: `POST-এর পূর্ণরূপ ও কাজ কী?`, a: `Power-On Self-Test। কম্পিউটার চালু হওয়ার পর BIOS এটি চালিয়ে RAM, কিবোর্ড ও ডিস্ক ঠিক আছে কিনা পরীক্ষা করে।` },
+      { topic: `মৌলিক ও বুটিং`, q: `ROM-ভিত্তিক প্রোগ্রামকে কী বলা হয়?`, a: `ফার্মওয়্যার (Firmware) — ৩৮তম বিসিএস। যেমন BIOS (আধুনিক UEFI/BIOS আপডেটযোগ্য)।` },
+      { topic: `মৌলিক ও বুটিং`, q: `কোল্ড বুট ও ওয়ার্ম বুটের পার্থক্য কী?`, a: `বন্ধ কম্পিউটার পাওয়ার বাটনে চাপ দিয়ে চালু করা কোল্ড বুট; চালু অবস্থায় রিস্টার্ট করা ওয়ার্ম বুট।` },
+      { topic: `ইতিহাস ও প্রকারভেদ`, q: `বাস্তবে ব্যবহৃত প্রথম মেইনফ্রেম অপারেটিং সিস্টেম কোনটি ও কত সালের?`, a: `GM-NAA I/O (১৯৫৬ সাল), জেনারেল মোটরস ও নর্থ আমেরিকান অ্যাভিয়েশন IBM 704-এর জন্য তৈরি করে।` },
+      { topic: `ইতিহাস ও প্রকারভেদ`, q: `পার্সোনাল কম্পিউটারের (পিসি) প্রথম অপারেটিং সিস্টেম কোনটি?`, a: `CP/M (Control Program for Microcomputers) — ১৯৭৪ সালে গ্যারি কিল্ডাল তৈরি করেন।` },
+      { topic: `ইতিহাস ও প্রকারভেদ`, q: `UNIX কে, কবে ও কোথায় তৈরি করেন?`, a: `১৯৬৯ সালে বেল ল্যাবরেটরিতে কেন থম্পসন ও ডেনিস রিচি (১৯৭৩-এ C ভাষায় পুনর্লিখিত)।` },
+      { topic: `ইতিহাস ও প্রকারভেদ`, q: `মাল্টি-টাস্কিং OS নয় কোনটি এবং কোনটি মাল্টি-টাস্কিং OS?`, a: `DOS মাল্টি-টাস্কিং নয় (৪৩তম বিসিএস); Windows, Linux, macOS মাল্টি-টাস্কিং OS (৪৬তম বিসিএস)।` },
+      { topic: `ইতিহাস ও প্রকারভেদ`, q: `উড়োজাহাজের নিয়ন্ত্রণ, এয়ারব্যাগ ও পেসমেকারে কোন ধরনের OS ব্যবহৃত হয়?`, a: `হার্ড রিয়েল-টাইম (Hard Real-Time) অপারেটিং সিস্টেম — যেখানে এক মুহূর্ত দেরিও চলে না।` },
+      { topic: `শিডিউলিং ও ফাইল`, q: `Time-shared OS-এর জন্য কোন শিডিউলিং পলিসি সবচেয়ে ভালো?`, a: `Round-Robin (রাউন্ড-রবিন) — ৪০তম বিসিএস। প্রতিটি প্রসেস নির্দিষ্ট Time Quantum অনুযায়ী পালা করে CPU পায়।` },
+      { topic: `শিডিউলিং ও ফাইল`, q: `কোন শিডিউলিং অ্যালগরিদম সর্বনিম্ন গড় অপেক্ষার সময় দেয়, আর Convoy Effect কোথায় দেখা যায়?`, a: `SJF (Shortest Job First) সর্বনিম্ন গড় অপেক্ষা দেয়; FCFS-এ Convoy Effect দেখা যায়।` },
+      { topic: `শিডিউলিং ও ফাইল`, q: `Starvation কী এবং এটি দূর করার কৌশল কী?`, a: `দীর্ঘ সময় কোনো প্রসেস CPU না পাওয়ার অবস্থা হলো Starvation; কম অগ্রাধিকার প্রসেসের গুরুত্ব ধীরে ধীরে বাড়িয়ে সমাধান করার কৌশল হলো Aging।` },
+      { topic: `শিডিউলিং ও ফাইল`, q: `FAT32 ও NTFS-এর প্রধান সীমা ও পার্থক্য কী?`, a: `FAT32-তে একটি ফাইল সর্বোচ্চ ৪ GB হতে পারে; NTFS (New Technology File System) ২৫৬ TB পর্যন্ত ড্রাইভ, এনক্রিপশন ও রিকভারি সমর্থন করে।` },
+      { topic: `শিডিউলিং ও ফাইল`, q: `ডিস্ক ডিফ্র্যাগমেন্টেশন কেন করা হয়?`, a: `হার্ডডিস্কে ছড়িয়ে-ছিটিয়ে থাকা ফাইলগুলোকে পুনর্বিন্যস্ত ও একত্রিত করতে (৩৮তম বিসিএস) — এতে গতি বাড়ে ও বুটিং টাইম কমে।` },
+      { topic: `সোর্স, নিরাপত্তা ও SDLC`, q: `Google Chrome ও Chromium-এর মধ্যে ওপেন সোর্স কোনটি?`, a: `Chromium ওপেন সোর্স প্রকল্প; আর Google Chrome হলো তার ওপর নির্মিত প্রোপ্রাইটারি (ক্লোজড) ফ্রিওয়্যার।` },
+      { topic: `সোর্স, নিরাপত্তা ও SDLC`, q: `ফায়ারওয়াল কী প্রতিরোধে ব্যবহৃত হয় এবং অ্যান্টিভাইরাস কোন ধরনের সফটওয়্যার?`, a: `ফায়ারওয়াল Unauthorized access ঠেকায় (৪০তম বিসিএস); অ্যান্টিভাইরাস একটি ইউটিলিটি সফটওয়্যার।` },
+      { topic: `সোর্স, নিরাপত্তা ও SDLC`, q: `SDLC-তে Gantt Chart এবং SRS কখন তৈরি হয়?`, a: `Planning ধাপে প্রজেক্ট শিডিউলিংয়ে Gantt Chart ব্যবহৃত হয়; Requirements Analysis ধাপে সফটওয়্যারের ব্লুপ্রিন্ট SRS তৈরি হয়।` }
+    ];
+
+    // Data: 20 Exam-Focused MCQs
+    const QUIZ_QUESTIONS = [
+      {
+        topic: `মৌলিক ও বুটিং`,
+        badge: `৪১তম বিসিএস`,
+        q: `একটি কম্পিউটার boot করতে পারে না যদি তাতে না থাকে—`,
+        opts: [`ক. Compiler`, `খ. Loader`, `গ. Operating System`, `ঘ. Word Processor`],
+        ans: 2,
+        exp: `বুটিং প্রক্রিয়ার মূল কাজই হলো হার্ডওয়্যার পরীক্ষার পর ডিস্ক থেকে অপারেটিং সিস্টেমকে RAM-এ লোড করা। তাই Operating System না থাকলে কম্পিউটার বুট করতে পারে না।`
+      },
+      {
+        topic: `মৌলিক ও বুটিং`,
+        badge: `৩৮তম বিসিএস`,
+        q: `ROM-ভিত্তিক প্রোগ্রাম কম্পিউটার পরিভাষায় কী নামে পরিচিত?`,
+        opts: [`ক. Malware`, `খ. Firmware`, `গ. Shareware`, `ঘ. Application`],
+        ans: 1,
+        exp: `হার্ডওয়্যারের ROM-এ সংরক্ষিত স্থায়ী নির্দেশনাবলিকে ফার্মওয়্যার (Firmware) বলে, যেমন BIOS।`
+      },
+      {
+        topic: `মৌলিক ও বুটিং`,
+        badge: `নতুন মডেল`,
+        q: `কম্পিউটার চালু হওয়ার পর হার্ডওয়্যার (RAM, কিবোর্ড, ডিস্ক) ঠিক আছে কিনা তা স্বয়ংক্রিয়ভাবে পরীক্ষা করার প্রক্রিয়াকে কী বলে?`,
+        opts: [`ক. Defragmentation`, `খ. Swapping`, `গ. POST`, `ঘ. Compiling`],
+        ans: 2,
+        exp: `BIOS চালু হয়েই POST (Power-On Self-Test) চালায়; এতে যন্ত্রাংশ ঠিক থাকলে বুটলোডার OS-কে লোড করে।`
+      },
+      {
+        topic: `মৌলিক ও বুটিং`,
+        badge: `৪৪তম বিসিএস`,
+        q: `নিচের কোনটি System Software নয়?`,
+        opts: [`ক. Linux`, `খ. Android`, `গ. Mozilla Firefox`, `ঘ. Apple iOS`],
+        ans: 2,
+        exp: `Linux, Android ও Apple iOS হলো অপারেটিং সিস্টেম (সিস্টেম সফটওয়্যার); কিন্তু Mozilla Firefox একটি ওয়েব ব্রাউজার অর্থাৎ অ্যাপ্লিকেশন সফটওয়্যার।`
+      },
+      {
+        topic: `ইতিহাস ও প্রকারভেদ`,
+        badge: `যাচাইকৃত ইতিহাস`,
+        q: `বাস্তব কাজে ব্যবহৃত প্রথম মেইনফ্রেম অপারেটিং সিস্টেম কোনটি?`,
+        opts: [`ক. MS-DOS`, `খ. GM-NAA I/O`, `গ. CP/M`, `ঘ. Windows 1.0`],
+        ans: 1,
+        exp: `১৯৫৬ সালে জেনারেল মোটরস ও নর্থ আমেরিকান অ্যাভিয়েশন IBM 704-এর জন্য GM-NAA I/O তৈরি করে। (পিসির জন্য প্রথম OS হলো CP/M, ১৯৭৪)।`
+      },
+      {
+        topic: `ইতিহাস ও প্রকারভেদ`,
+        badge: `৪৬তম বিসিএস`,
+        q: `Windows অপারেটিং সিস্টেম সম্পর্কে নিচের কোন তথ্যটি সঠিক?`,
+        opts: [`ক. এটি মাল্টি-টাস্কিং অপারেটিং সিস্টেম`, `খ. এটি Open Source অপারেটিং সিস্টেম`, `গ. ক ও খ উভয়ই সত্য`, `ঘ. কোনোটিই সত্য নয়`],
+        ans: 0,
+        exp: `Windows একটি মাল্টি-টাস্কিং ও GUI-ভিত্তিক অপারেটিং সিস্টেম, তবে এটি ক্লোজড সোর্স (Open Source নয়)।`
+      },
+      {
+        topic: `ইতিহাস ও প্রকারভেদ`,
+        badge: `৪৩তম বিসিএস`,
+        q: `নিচের কোনটি multi-tasking operating system নয়?`,
+        opts: [`ক. Windows`, `খ. Linux`, `গ. Windows NT`, `ঘ. DOS`],
+        ans: 3,
+        exp: `MS-DOS একটি একক-ব্যবহারকারী ও একক-কাজ (Single-tasking) ভিত্তিক CLI অপারেটিং সিস্টেম।`
+      },
+      {
+        topic: `ইতিহাস ও প্রকারভেদ`,
+        badge: `৪৬তম বিসিএস`,
+        q: `Symbols, icon বা visual metaphor দিয়ে কম্পিউটারের সঙ্গে সংযোগ স্থাপনের মাধ্যম কোনটি?`,
+        opts: [`ক. Command-Line Interface`, `খ. Graphical User Interface`, `গ. Batch Interface`, `ঘ. Machine Code`],
+        ans: 1,
+        exp: `আইকন, উইন্ডো, মেনু ও প্রতীকের মাধ্যমে মাউস ব্যবহার করে কাজ করাই Graphical User Interface (GUI)।`
+      },
+      {
+        topic: `ইতিহাস ও প্রকারভেদ`,
+        badge: `নতুন মডেল`,
+        q: `UNIX অপারেটিং সিস্টেমের উদ্ভাবক প্রতিষ্ঠান কোনটি এবং এটি কোন ভাষায় পুনর্লিখিত হয়েছিল?`,
+        opts: [`ক. মাইক্রোসফট, Java`, `খ. বেল ল্যাবস, C`, `গ. আইবিএম, Python`, `ঘ. অ্যাপল, Swift`],
+        ans: 1,
+        exp: `১৯৬৯ সালে বেল ল্যাবসে কেন থম্পসন ও ডেনিস রিচি UNIX তৈরি করেন এবং ১৯৭৩ সালে এটি C ভাষায় পুনর্লিখিত হয়।`
+      },
+      {
+        topic: `ইতিহাস ও প্রকারভেদ`,
+        badge: `নতুন মডেল`,
+        q: `উড়োজাহাজের স্বয়ংক্রিয় নিয়ন্ত্রণ বা পেসমেকারে কোন ধরনের অপারেটিং সিস্টেম ব্যবহৃত হয়?`,
+        opts: [`ক. ব্যাচ OS`, `খ. টাইম-শেয়ারিং OS`, `গ. হার্ড রিয়েল-টাইম OS`, `ঘ. নেটওয়ার্ক OS`],
+        ans: 2,
+        exp: `হার্ড রিয়েল-টাইম OS-এ নির্ধারিত সময়ের মধ্যে সাড়া দেওয়া বাধ্যতামূলক; এক মুহূর্ত দেরিও গ্রহণযোগ্য নয়।`
+      },
+      {
+        topic: `শিডিউলিং ও ফাইল`,
+        badge: `৪০তম বিসিএস`,
+        q: `Time-shared OS-এর জন্য নিচের কোন scheduling policy সবচেয়ে ভালো?`,
+        opts: [`ক. First come first serve`, `খ. Round-robin`, `গ. Shortest job first`, `ঘ. Last come first serve`],
+        ans: 1,
+        exp: `Round-Robin পদ্ধতিতে প্রতিটি প্রসেস নির্দিষ্ট Time Quantum অনুযায়ী পালাক্রমে CPU পায়, ফলে সবার প্রথম সাড়া দ্রুত আসে এবং Starvation হয় না।`
+      },
+      {
+        topic: `শিডিউলিং ও ফাইল`,
+        badge: `নতুন মডেল`,
+        q: `P1=৬, P2=৩, P3=১, P4=৪ একক সময় চাইলে কোন শিডিউলিংয়ে গড় অপেক্ষা সর্বনিম্ন (৩.২৫ একক) হবে?`,
+        opts: [`ক. FCFS`, `খ. SJF`, `গ. Round-Robin`, `ঘ. সবগুলোতে সমান`],
+        ans: 1,
+        exp: `SJF (Shortest Job First)-এ ছোট কাজ আগে শেষ হয় (P3→P2→P4→P1), তাই গড় অপেক্ষা সবচেয়ে কম (৩.২৫ একক) হয়; FCFS-এ তা ৬.২৫ একক।`
+      },
+      {
+        topic: `শিডিউলিং ও ফাইল`,
+        badge: `নতুন মডেল`,
+        q: `Priority Scheduling-এ কম অগ্রাধিকারের প্রসেসের Starvation সমস্যা দূর করার কৌশল কোনটি?`,
+        opts: [`ক. Paging`, `খ. Aging`, `গ. Swapping`, `ঘ. Formatting`],
+        ans: 1,
+        exp: `অপেক্ষমাণ Low Priority প্রসেসের অগ্রাধিকার সময়ের সাথে ধীরে ধীরে বাড়িয়ে Starvation দূর করার কৌশলকে Aging বলে।`
+      },
+      {
+        topic: `শিডিউলিং ও ফাইল`,
+        badge: `নতুন মডেল`,
+        q: `RAM ভরে গেলে OS হার্ডডিস্ক/SSD-র একটি অংশকে RAM-এর মতো ব্যবহার করে—একে কী বলে?`,
+        opts: [`ক. ক্যাশ মেমোরি`, `খ. ভার্চুয়াল মেমোরি`, `গ. রেজিস্টার`, `ঘ. বায়োস`],
+        ans: 1,
+        exp: `এটি ভার্চুয়াল মেমোরি (Windows-এ পেজফাইল, Linux-এ swap)। এর মাধ্যমে RAM-এর চেয়ে বেশি প্রোগ্রাম চালানো যায়।`
+      },
+      {
+        topic: `শিডিউলিং ও ফাইল`,
+        badge: `৩৮তম বিসিএস`,
+        q: `ডিস্ক ডিফ্র্যাগমেন্টেশন (Disk Defragmentation) কী কাজে ব্যবহৃত হয়?`,
+        opts: [`ক. ভাইরাস ধ্বংস করতে`, `খ. ডিস্কের ফাইলগুলোকে পুনর্বিন্যস্ত করতে`, `গ. খারাপ সেক্টর মুছে ফেলতে`, `ঘ. ডিস্ক ফরম্যাট করতে`],
+        ans: 1,
+        exp: `ডিস্কের ছড়িয়ে-ছিটিয়ে থাকা ডেটা ফাইলগুলোকে সারিবদ্ধ ও পুনর্বিন্যস্ত করে ডিস্কের গতি বাড়াতে ডিফ্র্যাগমেন্টেশন ব্যবহৃত হয়।`
+      },
+      {
+        topic: `শিডিউলিং ও ফাইল`,
+        badge: `নতুন মডেল`,
+        q: `৪ GB-এর চেয়ে বড় একটি ভিডিও ফাইল পেনড্রাইভে কপি না হওয়ার সম্ভাব্য কারণ কী?`,
+        opts: [`ক. পেনড্রাইভটি NTFS ফরম্যাটে আছে`, `খ. পেনড্রাইভটি FAT32 ফরম্যাটে আছে`, `গ. পেনড্রাইভটি exFAT ফরম্যাটে আছে`, `ঘ. অপারেটিং সিস্টেমে কার্নেল নেই`],
+        ans: 1,
+        exp: `FAT32 ফাইল সিস্টেমে একটি একক ফাইলের সর্বোচ্চ আকার সীমা ৪ GB। বড় ফাইল রাখতে exFAT বা NTFS ব্যবহার করতে হয়।`
+      },
+      {
+        topic: `সোর্স, নিরাপত্তা ও SDLC`,
+        badge: `৩৫তম বিসিএস`,
+        q: `নিচের কোন স্মার্টফোন অপারেটিং সিস্টেমটি ওপেন সোর্স প্ল্যাটফর্ম?`,
+        opts: [`ক. Apple iOS`, `খ. Windows Phone`, `গ. Android`, `ঘ. BlackBerry OS`],
+        ans: 2,
+        exp: `Google-এর Android লিনাক্স কার্নেলনির্ভর ও ওপেন সোর্স (AOSP) প্ল্যাটফর্ম; iOS ও Windows Phone ক্লোজড সোর্স।`
+      },
+      {
+        topic: `সোর্স, নিরাপত্তা ও SDLC`,
+        badge: `৪০তম বিসিএস`,
+        q: `Firewall কী protection দেওয়ার জন্য ব্যবহৃত হয়?`,
+        opts: [`ক. Fire attacks`, `খ. Unauthorized access`, `গ. Power surge`, `ঘ. Hardware dust`],
+        ans: 1,
+        exp: `হার্ডওয়্যার ও সফটওয়্যার ফায়ারওয়াল নেটওয়ার্ক প্যাকেট ও ট্র্যাফিক মনিটর করে অননুমোদিত প্রবেশ (Unauthorized access) প্রতিরোধ করে।`
+      },
+      {
+        topic: `সোর্স, নিরাপত্তা ও SDLC`,
+        badge: `৪৪তম ও ৪৫তম বিসিএস`,
+        q: `যে ক্ষতিকর প্রোগ্রাম নিজে নিজেই ইন্টারনেটের মাধ্যমে অন্য কম্পিউটারে কপি হয়, তাকে কী বলে?`,
+        opts: [`ক. Worms`, `খ. Key loggers`, `গ. Firewall`, `ঘ. Compiler`],
+        ans: 0,
+        exp: `Worms মানুষের হস্তক্ষেপ ছাড়াই নেটওয়ার্কে নিজের প্রতিলিপি ছড়ায়; আর Key loggers হলো Spyware।`
+      },
+      {
+        topic: `সোর্স, নিরাপত্তা ও SDLC`,
+        badge: `নতুন মডেল`,
+        q: `ব্লকচেইনের প্রতিটি ব্লকে কোন ৩টি উপাদান থাকে এবং SDLC-তে প্রজেক্ট শিডিউলিংয়ে কোন চার্ট ব্যবহৃত হয়?`,
+        opts: [`ক. Data, Hash, Previous Hash এবং Gantt Chart`, `খ. RAM, ROM, BIOS এবং Flow Chart`, `গ. FAT, NTFS, ext4 এবং Pie Chart`, `ঘ. Kernel, Shell, Driver এবং Bar Chart`],
+        ans: 0,
+        exp: `প্রতিটি ব্লকচেইন ব্লকে Data, নিজস্ব Hash ও Previous Block Hash থাকে; এবং SDLC-র Planning ধাপে Gantt Chart ব্যবহৃত হয়।`
+      }
+    ];
+
+    // Persistent App State
+    let appState = {
+      theme: `light`,
+      activeTab: `guide`,
+      openSections: [`sec-1`],
+      masteredCards: [],
+      quizAnswers: {}
+    };
+
+    let filteredFlashcards = FLASHCARDS.slice();
+    let currentCardIdx = 0;
+    let isCardFlipped = false;
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in non-hosted preview
+      }
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      root.setAttribute(`data-theme`, theme);
+      const sun = document.getElementById(`theme-icon-sun`);
+      const moon = document.getElementById(`theme-icon-moon`);
+      const label = document.getElementById(`theme-label`);
+      if (theme === `dark`) {
+        if (sun) sun.style.display = `none`;
+        if (moon) moon.style.display = `inline`;
+        if (label) label.textContent = `লাইট মোড`;
+      } else {
+        if (sun) sun.style.display = `inline`;
+        if (moon) moon.style.display = `none`;
+        if (label) label.textContent = `ডার্ক মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const tabs = [`guide`, `flashcards`, `quiz`, `revision`];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById(`tab-btn-` + t);
+        const panel = document.getElementById(`panel-` + t);
+        if (btn) btn.classList.toggle(`active`, t === tabId);
+        if (panel) panel.classList.toggle(`active`, t === tabId);
+      });
+      const bulkActions = document.getElementById(`accordion-bulk-actions`);
+      if (bulkActions) {
+        bulkActions.style.display = tabId === `guide` ? `flex` : `none`;
+      }
+      saveState();
+    }
+
+    function syncAccordionsUI() {
+      for (let i = 1; i <= 11; i++) {
+        const id = `sec-` + i;
+        const isOpen = appState.openSections.indexOf(id) !== -1;
+        const btn = document.getElementById(`acc-btn-` + id);
+        const body = document.getElementById(`acc-body-` + id);
+        if (btn) btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+        if (body) body.classList.toggle(`open`, isOpen);
+      }
+    }
+
+    function toggleAccordion(secId) {
+      const idx = appState.openSections.indexOf(secId);
+      if (idx === -1) {
+        appState.openSections.push(secId);
+      } else {
+        appState.openSections.splice(idx, 1);
+      }
+      syncAccordionsUI();
+      saveState();
+    }
+
+    function toggleAllAccordions(expand) {
+      if (expand) {
+        appState.openSections = [`sec-1`, `sec-2`, `sec-3`, `sec-4`, `sec-5`, `sec-6`, `sec-7`, `sec-8`, `sec-9`, `sec-10`, `sec-11`];
+      } else {
+        appState.openSections = [];
+      }
+      syncAccordionsUI();
+      saveState();
+    }
+
+    function jumpToSection(secId, chipBtn) {
+      if (appState.activeTab !== `guide`) {
+        switchTab(`guide`);
+      }
+      if (appState.openSections.indexOf(secId) === -1) {
+        appState.openSections.push(secId);
+        syncAccordionsUI();
+        saveState();
+      }
+      const chips = document.querySelectorAll(`.jump-chip`);
+      chips.forEach(function(c) { c.classList.remove(`active`); });
+      if (chipBtn) chipBtn.classList.add(`active`);
+
+      const target = document.getElementById(secId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function selectOsLayer(layerKey) {
+      const data = OS_LAYERS[layerKey];
+      if (!data) return;
+      const keys = [`user`, `app`, `shell`, `kernel`, `hardware`];
+      keys.forEach(function(k) {
+        const b = document.getElementById(`layer-btn-` + k);
+        if (b) b.classList.toggle(`active`, k === layerKey);
+      });
+      const titleEl = document.getElementById(`layer-detail-title`);
+      const descEl = document.getElementById(`layer-detail-desc`);
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+    }
+
+    function filterTimeline(era, btn) {
+      const btns = document.querySelectorAll(`.timeline-filter-btn`);
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+
+      const items = document.querySelectorAll(`#timeline-list .timeline-item`);
+      items.forEach(function(item) {
+        const itemEra = item.getAttribute(`data-era`);
+        item.style.display = (era === `all` || itemEra === era) ? `block` : `none`;
+      });
+    }
+
+    function selectScheduler(algo) {
+      const info = SCHEDULER_DATA[algo];
+      if (!info) return;
+      [`fcfs`, `sjf`, `rr`].forEach(function(a) {
+        const b = document.getElementById(`algo-btn-` + a);
+        if (b) b.classList.toggle(`active`, a === algo);
+      });
+      const bar = document.getElementById(`gantt-bar`);
+      const desc = document.getElementById(`gantt-desc`);
+      const metrics = document.getElementById(`gantt-metrics`);
+
+      if (bar) {
+        bar.innerHTML = info.segments.map(function(s) {
+          const pct = ((s.dur / 14) * 100).toFixed(2);
+          return `<div class="gantt-seg ${s.cls}" style="width:${pct}%"><span>${s.proc}</span><span class="num">${toBnDigits(s.start)}–${toBnDigits(s.end)}</span></div>`;
+        }).join(``);
+      }
+      if (desc) desc.textContent = info.desc;
+      if (metrics) {
+        metrics.innerHTML = info.metrics.map(function(m) {
+          return `<div class="metric-pill"><span class="stat-label">${m.label}</span><strong class="num">${m.val}</strong></div>`;
+        }).join(``);
+      }
+    }
+
+    function filterFactsTable() {
+      const inputEl = document.getElementById(`facts-search-input`);
+      const selectEl = document.getElementById(`facts-category-select`);
+      const tbody = document.getElementById(`facts-table-body`);
+      const countEl = document.getElementById(`facts-count-label`);
+      if (!tbody) return;
+
+      const query = inputEl ? inputEl.value.trim().toLowerCase() : ``;
+      const cat = selectEl ? selectEl.value : `all`;
+
+      const rows = KEY_FACTS.filter(function(item) {
+        const matchCat = cat === `all` || item.cat === cat;
+        const hay = (item.cat + ` ` + item.key + ` ` + item.val).toLowerCase();
+        const matchQuery = !query || hay.indexOf(query) !== -1;
+        return matchCat && matchQuery;
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" data-label="ফলাফল">কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখুন।</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map(function(r) {
+          return `<tr>
+            <td data-label="বিভাগ"><span class="tag-pill teal">${r.cat}</span></td>
+            <td data-label="বিষয়"><strong>${r.key}</strong></td>
+            <td data-label="সঠিক তথ্য">${r.val}</td>
+          </tr>`;
+        }).join(``);
+      }
+      if (countEl) {
+        countEl.textContent = `মোট ${toBnDigits(rows.length)}টি তথ্য প্রদর্শিত হচ্ছে`;
+      }
+    }
+
+    // Flashcards Logic
+    function updateFlashcardStats() {
+      const count = appState.masteredCards.length;
+      const total = FLASHCARDS.length;
+      const txt = `${toBnDigits(count)} / ${toBnDigits(total)}`;
+      const mEl = document.getElementById(`flashcard-mastered-count`);
+      const hEl = document.getElementById(`hero-flashcard-stat`);
+      if (mEl) mEl.textContent = txt;
+      if (hEl) hEl.textContent = `${txt} আয়ত্ত`;
+    }
+
+    function renderFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      if (currentCardIdx >= filteredFlashcards.length) currentCardIdx = 0;
+      const card = filteredFlashcards[currentCardIdx];
+      const globalIdx = FLASHCARDS.indexOf(card);
+      const isMastered = appState.masteredCards.indexOf(globalIdx) !== -1;
+
+      const topicEl = document.getElementById(`fc-front-topic`);
+      const qEl = document.getElementById(`fc-front-text`);
+      const aEl = document.getElementById(`fc-back-text`);
+      const progEl = document.getElementById(`fc-progress-text`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+      const inner = document.getElementById(`flashcard-inner`);
+
+      if (topicEl) topicEl.textContent = card.topic + (isMastered ? ` • আয়ত্তকৃত` : ``);
+      if (qEl) qEl.textContent = card.q;
+      if (aEl) aEl.textContent = card.a;
+      if (progEl) progEl.textContent = `কার্ড ${toBnDigits(currentCardIdx + 1)} / ${toBnDigits(filteredFlashcards.length)}`;
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `আয়ত্ত তালিকা থেকে সরান` : `আয়ত্ত হিসেবে চিহ্নিত করুন`;
+      }
+      if (inner) inner.classList.toggle(`flipped`, isCardFlipped);
+      updateFlashcardStats();
+    }
+
+    function filterFlashcards() {
+      const sel = document.getElementById(`flashcard-topic-select`);
+      const topic = sel ? sel.value : `all`;
+      filteredFlashcards = topic === `all` ? FLASHCARDS.slice() : FLASHCARDS.filter(function(c) { return c.topic === topic; });
+      currentCardIdx = 0;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    function flipFlashcard() {
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById(`flashcard-inner`);
+      if (inner) inner.classList.toggle(`flipped`, isCardFlipped);
+    }
+
+    function nextFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      currentCardIdx = (currentCardIdx + 1) % filteredFlashcards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      currentCardIdx = (currentCardIdx - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = filteredFlashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = filteredFlashcards[i];
+        filteredFlashcards[i] = filteredFlashcards[j];
+        filteredFlashcards[j] = tmp;
+      }
+      currentCardIdx = 0;
+      isCardFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleMasteredCard() {
+      const card = filteredFlashcards[currentCardIdx];
+      if (!card) return;
+      const globalIdx = FLASHCARDS.indexOf(card);
+      const pos = appState.masteredCards.indexOf(globalIdx);
+      if (pos === -1) {
+        appState.masteredCards.push(globalIdx);
+      } else {
+        appState.masteredCards.splice(pos, 1);
+      }
+      renderFlashcard();
+      saveState();
+    }
+
+    // Quiz Logic
+    function updateQuizStats() {
+      const total = QUIZ_QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      const topicMap = {};
+
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        if (!topicMap[q.topic]) {
+          topicMap[q.topic] = { total: 0, correct: 0, answered: 0 };
+        }
+        topicMap[q.topic].total += 1;
+        const chosen = appState.quizAnswers[idx];
+        if (chosen !== undefined && chosen !== null) {
+          answered += 1;
+          topicMap[q.topic].answered += 1;
+          if (chosen === q.ans) {
+            correct += 1;
+            topicMap[q.topic].correct += 1;
+          }
+        }
+      });
+
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      const ansEl = document.getElementById(`quiz-answered-count`);
+      const corEl = document.getElementById(`quiz-correct-count`);
+      const pctEl = document.getElementById(`quiz-accuracy-pct`);
+      const heroQuizEl = document.getElementById(`hero-quiz-stat`);
+
+      if (ansEl) ansEl.textContent = `${toBnDigits(answered)} / ${toBnDigits(total)}`;
+      if (corEl) corEl.textContent = toBnDigits(correct);
+      if (pctEl) pctEl.textContent = `${toBnDigits(pct)}%`;
+      if (heroQuizEl) heroQuizEl.textContent = `${toBnDigits(correct)} / ${toBnDigits(total)} সঠিক`;
+
+      const breakdownEl = document.getElementById(`breakdown-rows`);
+      if (breakdownEl) {
+        breakdownEl.innerHTML = Object.keys(topicMap).map(function(topic) {
+          const st = topicMap[topic];
+          const tPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+          return `<div class="breakdown-row">
+            <span class="field-label">${topic}</span>
+            <div class="breakdown-track"><div class="breakdown-fill" style="width:${tPct}%"></div></div>
+            <span class="num">${toBnDigits(st.correct)} / ${toBnDigits(st.total)}</span>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    var quizPageIdx = 0;
+var quizVisibleTotal = 0;
+function quizPagerHtml() {
+  var total = quizVisibleTotal || 1;
+  var prevDis = quizPageIdx === 0 ? `disabled` : ``;
+  var isLast = quizPageIdx >= total - 1;
+  return `<div class="quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);"><button type="button" class="btn" id="quiz-prev-btn" ${prevDis} onclick="quizPrevPage()">পূর্ববর্তী প্রশ্ন</button><span class="dossier-meta">প্রশ্ন ${toBnDigits(quizPageIdx + 1)} / ${toBnDigits(total)}</span><button type="button" class="btn" id="quiz-next-btn" onclick="quizNextPage()">${isLast ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button></div>`;
+}
+function quizPrevPage() {
+  if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); }
+}
+function quizNextPage() {
+  if (quizPageIdx < quizVisibleTotal - 1) { quizPageIdx++; renderQuiz(); }
+  else {
+    var sum = document.querySelector(`[id*="quiz-summary"], [id*="quiz-stats"], [id*="quiz-scoreboard"], [id*="quiz-result"], [id*="quiz-final"]`);
+    if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      if (!container) return;
+
+            quizVisibleTotal = QUIZ_QUESTIONS.length;
+      if (quizPageIdx >= quizVisibleTotal) quizPageIdx = Math.max(0, quizVisibleTotal - 1);
+      container.innerHTML = QUIZ_QUESTIONS.slice(quizPageIdx, quizPageIdx + 1).map(function(q, qIdx) {
+        qIdx = quizPageIdx;
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = chosen !== undefined && chosen !== null;
+        const isCorrect = isAnswered && chosen === q.ans;
+
+        const optionsHtml = q.opts.map(function(opt, oIdx) {
+          let cls = `quiz-option-btn`;
+          if (isAnswered) {
+            if (oIdx === q.ans) cls += ` correct`;
+            else if (oIdx === chosen) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join(``);
+
+        const fbCls = isAnswered ? (isCorrect ? `quiz-feedback show ok` : `quiz-feedback show bad`) : `quiz-feedback`;
+        const fbHead = isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${q.opts[q.ans]}`;
+
+        return `<div class="quiz-card">
+          <div class="quiz-q-meta">
+            <span class="tag-pill teal">${q.topic}</span>
+            <span class="tag-pill">${q.badge}</span>
+          </div>
+          <p class="quiz-q-text"><span class="num">${toBnDigits(qIdx + 1)}.</span> ${q.q}</p>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="${fbCls}"><strong>${fbHead}</strong> ${q.exp}</div>
+        </div>`;
+      }).join(``) + quizPagerHtml();
+
+      updateQuizStats();
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (appState.quizAnswers[qIdx] !== undefined) return;
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function resetQuiz() {
+      quizPageIdx = 0;
+      appState.quizAnswers = {};
+      const statusMsg = document.getElementById(`quiz-status-msg`);
+      if (statusMsg) {
+        statusMsg.textContent = `মডেল টেস্ট রিসেট করা হয়েছে — নতুন করে সকল প্রশ্নের উত্তর দিন।`;
+      }
+      renderQuiz();
+      saveState();
+    }
+
+    // Scroll Progress & Active Jump Chip Observer
+    function handleScrollProgress() {
+      const fill = document.getElementById(`scroll-progress-fill`);
+      if (!fill) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      fill.style.width = pct + `%`;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.openSections)) appState.openSections = saved.openSections;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab);
+      syncAccordionsUI();
+      selectOsLayer(`user`);
+      selectScheduler(`fcfs`);
+      filterFactsTable();
+      renderFlashcard();
+      renderQuiz();
+
+      window.addEventListener(`scroll`, handleScrollProgress, { passive: true });
+      handleScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("#jump-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

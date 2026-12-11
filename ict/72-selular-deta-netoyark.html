@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>সেলুলার ডেটা নেটওয়ার্ক</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* উষ্ণ কাগজের মতো হালকা পটভূমি ও গভীর টিল অ্যাকসেন্ট */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe7;
+      --surface-container-high: #e6e2d5;
+
+      /* লেখা ও কালির রং */
+      --on-surface: #172026;
+      --on-surface-variant: #4f5c65;
+
+      /* সীমারেখা */
+      --outline: #172026;
+      --outline-variant: #dcd7ca;
+
+      /* মূল ও সহায়ক অ্যাকসেন্ট */
+      --primary: #115e67;
+      --on-primary: #faf9f5;
+      --primary-container: #e0f1f3;
+      --on-primary-container: #0a3f46;
+      --secondary: #1f4e5f;
+      --tertiary: #875800;
+
+      /* নরম হাইলাইট ও স্ট্যাটাস রং */
+      --highlight-bg: #fdf1cc;
+      --highlight-border: #d99b00;
+      --highlight-ink: #4a3100;
+      --positive: #1f6e4a;
+      --positive-bg: #e4f4ec;
+      --warning: #945600;
+      --warning-bg: #fef2d6;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+      --focus: #115e67;
+
+      /* ডেটা সিরিজ */
+      --data-1: #115e67;
+      --data-2: #c98600;
+      --data-3: #1f6e4a;
+      --data-4: #b42318;
+      --data-context: #c4bfb2;
+
+      /* ফন্ট পরিবার */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-body: 'Kalpurush', 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-num: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* টাইপ স্কেল */
+      --display-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.75rem);
+      --headline-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+      --subhead-size: clamp(1.08rem, 1rem + 0.4vw, 1.28rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.8rem, 0.76rem + 0.15vw, 0.875rem);
+
+      /* স্পেসিং স্কেল */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      /* আকার ও ইফেক্ট */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      --section-rule: 2px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 10px rgba(23, 32, 38, 0.05);
+      --sticky-bg: rgba(250, 249, 245, 0.94);
+
+      /* মোশন */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #11171a;
+      --surface-container-low: #182125;
+      --surface-container: #1f2b30;
+      --surface-container-high: #28373d;
+      --on-surface: #eef2f0;
+      --on-surface-variant: #aab8be;
+      --outline: #d5e0e2;
+      --outline-variant: #2d3d43;
+      --primary: #4fb8c4;
+      --on-primary: #0c1417;
+      --primary-container: #163b42;
+      --on-primary-container: #bfeaf0;
+      --secondary: #7bc7d1;
+      --tertiary: #f2c057;
+      --highlight-bg: #2a2212;
+      --highlight-border: #d99b00;
+      --highlight-ink: #f7da88;
+      --positive: #5ec28f;
+      --positive-bg: #132c20;
+      --warning: #f2c057;
+      --warning-bg: #2a2110;
+      --error: #f2847b;
+      --error-bg: #361918;
+      --on-error: #11171a;
+      --focus: #4fb8c4;
+      --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+      --sticky-bg: rgba(17, 23, 26, 0.94);
+    }
+
+    /* বেস রিসেট */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .bn-num {
+      font-family: var(--font-num);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* স্ক্রল প্রগ্রেস বার */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container-high);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* মূল কন্টেইনার */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* হেডার */
+    .site-header {
+      background-color: var(--surface-container-low);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) var(--space-md) var(--space-lg);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .stat-tile {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-tile-val {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      line-height: 1.25;
+    }
+    .stat-tile-lbl {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* স্টিকি নেভিগেশন চিপস */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background-color: var(--sticky-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .sticky-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 2px;
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .nav-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* সেকশন শিরোনাম */
+    .section-block {
+      scroll-margin-top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    /* সেকশন ট্যাবস */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: flex;
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* কার্ড গ্রিড ও কার্ড */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .study-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      height: 100%;
+    }
+    .study-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .study-card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .index-badge {
+      flex: 0 0 auto;
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .study-card p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .compact-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .compact-list li {
+      color: var(--on-surface);
+    }
+
+    /* কলআউট বক্স: পরীক্ষায় আসে, সংশোধন, মূল কথা */
+    .callout {
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .callout-exam {
+      background-color: var(--highlight-bg);
+      border-left: 5px solid var(--highlight-border);
+      color: var(--highlight-ink);
+    }
+    .callout-correction {
+      background-color: var(--warning-bg);
+      border-left: 5px solid var(--error);
+      color: var(--on-surface);
+    }
+    .callout-summary {
+      background-color: var(--primary-container);
+      border-left: 5px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+    .callout-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .callout p {
+      margin: 0;
+    }
+
+    /* তুলনামূলক মিনি-টেবিল কার্ডের ভেতর */
+    .mini-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .data-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* আর্কিটেকচার SVG কার্ড */
+    .diagram-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      margin: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* সার্চ ও ফিল্টার বার (তথ্যসারণি) */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      width: 100%;
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .filter-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .table-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* টাইমলাইন */
+    .timeline-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-left: var(--space-lg);
+      border-left: 3px solid var(--primary);
+      margin-left: var(--space-sm);
+    }
+    .timeline-item {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 9px);
+      top: 1.25rem;
+      width: 14px;
+      height: 14px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      border: 3px solid var(--background);
+    }
+    .timeline-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .timeline-year {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .timeline-tag {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .timeline-item h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      color: var(--on-surface);
+    }
+    .timeline-item p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* অ্যাকর্ডিয়ন */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: transparent;
+      border: none;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-chevron {
+      flex: 0 0 auto;
+      transition: transform var(--dur-short) var(--ease-out);
+      color: var(--primary);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--card-border);
+      background-color: var(--surface-container-low);
+    }
+    .accordion-panel.is-open {
+      display: block;
+    }
+    .accordion-body {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-body p {
+      margin: 0;
+    }
+
+    /* ফ্ল্যাশকার্ড */
+    .flashcard-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .flashcard-controls-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .flashcard-stage {
+      perspective: 1100px;
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 230px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-btn.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .flashcard-side-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .flashcard-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+      font-weight: 600;
+      margin: 0;
+      max-width: 52ch;
+      line-height: 1.5;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .flashcard-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* বাটন */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-positive {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* কুইজ সেকশন */
+    .quiz-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-stat-box {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.98rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-btn.is-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.96rem;
+      display: none;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-visible {
+      display: flex;
+    }
+    .quiz-feedback.is-right {
+      background-color: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .quiz-summary-panel {
+      background-color: var(--surface-container);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .breakdown-tile {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* ফুটার */
+    .site-footer {
+      border-top: var(--card-border);
+      background-color: var(--surface-container);
+      padding: var(--space-lg) var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* কন্টেইনার কোয়েরি */
+    @container (min-width: 420px) {
+      .card-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 419px) {
+      .card-two-col {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* মোবাইল রেসপনসিভ (৩৬০ পিক্সেল পর্যন্ত) */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .site-header {
+        padding: var(--space-md) var(--space-sm);
+      }
+      .sticky-nav {
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .study-card, .quiz-card, .flashcard-shell {
+        padding: var(--space-md);
+      }
+      .filter-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .flashcard-btn {
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+      /* subheadings: SolaimanLipi semibold (prompt font roles) */
+      h2, h3, .section-title {
+        font-family: 'SolaimanLipi', 'Hind Siliguri', sans-serif;
+        font-weight: 600;
+      }
+      /* sticky nav chips wrap into rows, never a sideways strip */
+      .sticky-nav-inner {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+      @media (max-width: 640px) {
+        .btn, .quiz-opt-btn, .tab-btn {
+          width: 100%;
+        }
+        .mini-table-wrap {
+          overflow-x: visible;
+        }
+        .data-table thead {
+          display: none;
+        }
+        .data-table, .data-table tbody, .data-table tr, .data-table td {
+          display: block;
+          width: 100%;
+        }
+        .data-table tr {
+          margin-bottom: 12px;
+          border: 1px solid var(--outline-variant);
+          border-radius: var(--rounded);
+        }
+        .data-table td {
+          text-align: left;
+          padding: 8px 12px;
+        }
+        .data-table td::before {
+          content: attr(data-label);
+          display: block;
+          font-weight: 700;
+          font-size: 0.85rem;
+          color: var(--on-surface-variant);
+        }
+      }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/><path d="M2 8.82a15 15 0 0 1 20 0"/></svg>
+            বিসিএস ও চাকরি প্রস্তুতি
+          </span>
+          <span class="dossier-meta">তথ্য ও যোগাযোগ প্রযুক্তি · পূর্ণাঙ্গ ইন্টারেক্টিভ পাঠ</span>
+        </div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="রাতের মোড পরিবর্তন করুন">
+          <svg id="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="theme-toggle-label">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">সেলুলার ডেটা নেটওয়ার্ক</h1>
+      <p class="hero-lede">তারবিহীন মোবাইল যোগাযোগের শুরু থেকে 5G ও 6G গবেষণা, GSM ও CDMA তুলনা, সংখ্যা পদ্ধতির রূপান্তর এবং বাংলাদেশের সর্বশেষ টেলিকম তথ্য—সবকিছু সাজানো আছে নির্ভুল উৎস ও সংশোধনসহ।</p>
+
+      <div class="hero-stats-strip">
+        <div class="stat-tile">
+          <div class="stat-tile-val bn-num">১জি – ৬জি</div>
+          <div class="stat-tile-lbl">প্রজন্মের পূর্ণ বিবর্তন</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-val bn-num">১৯.১১ কোটি</div>
+          <div class="stat-tile-lbl">দেশে মোবাইল সংযোগ (আগস্ট ২০২৬)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-val bn-num">১ সেপ্টে ২০২৫</div>
+          <div class="stat-tile-lbl">বাংলাদেশে বাণিজ্যিক 5G শুরু</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-val bn-num">২০টি প্রশ্ন</div>
+          <div class="stat-tile-lbl">তাৎক্ষণিক ব্যাখ্যাসহ কুইজ</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="অধ্যায় নেভিগেশন">
+    <div class="sticky-nav-inner" id="sticky-nav-chips">
+      <a href="#sec-study" class="nav-chip is-active" data-nav="sec-study" onclick="activateNavChip('sec-study')">পাঠ্য অংশ</a>
+      <a href="#sec-reference" class="nav-chip" data-nav="sec-reference" onclick="activateNavChip('sec-reference')">গুরুত্বপূর্ণ তথ্যসারণি</a>
+      <a href="#sec-timeline" class="nav-chip" data-nav="sec-timeline" onclick="activateNavChip('sec-timeline')">সময়রেখা</a>
+      <a href="#sec-accordion" class="nav-chip" data-nav="sec-accordion" onclick="activateNavChip('sec-accordion')">গভীর ধারণা</a>
+      <a href="#sec-flashcards" class="nav-chip" data-nav="sec-flashcards" onclick="activateNavChip('sec-flashcards')">ফ্ল্যাশকার্ড</a>
+      <a href="#sec-quiz" class="nav-chip" data-nav="sec-quiz" onclick="activateNavChip('sec-quiz')">২০ প্রশ্নের কুইজ</a>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- ১. ট্যাবভিত্তিক পাঠ্য অংশ -->
+    <section id="sec-study" class="section-block" aria-labelledby="heading-study">
+      <div class="section-head">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          অধ্যায়ভিত্তিক পাঠ
+        </span>
+        <h2 id="heading-study" class="section-title">টপিক ধরে মূল পাঠ ও সংশোধন</h2>
+        <p class="section-subtitle">নিচের ট্যাবগুলোতে ক্লিক করে সারসংক্ষেপ এবং উৎসগুলোর প্রতিটি অংশ সংক্ষিপ্ত অনুচ্ছেদ, পরীক্ষার টিপস ও মূল কথাসহ পড়ুন।</p>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="পাঠের বিভাগসমূহ">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" onclick="selectStudyTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-basics" aria-selected="false" aria-controls="panel-basics" onclick="selectStudyTab('basics')">১. সংখ্যা ও ইতিহাস</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-gsm-cdma" aria-selected="false" aria-controls="panel-gsm-cdma" onclick="selectStudyTab('gsm-cdma')">২. GSM ও CDMA</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-generations" aria-selected="false" aria-controls="panel-generations" onclick="selectStudyTab('generations')">৩. প্রজন্ম (1G–6G)</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-wireless" aria-selected="false" aria-controls="panel-wireless" onclick="selectStudyTab('wireless')">৪. স্পেকট্রাম ও ওয়্যারলেস</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-bd-sat" aria-selected="false" aria-controls="panel-bd-sat" onclick="selectStudyTab('bd-sat')">৫. উপগ্রহ ও বাংলাদেশ</button>
+      </div>
+
+      <!-- ট্যাব ০: সারসংক্ষেপ -->
+      <div id="panel-overview" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="card-grid">
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">এক লাইনে পাঁচ প্রজন্ম</h3>
+<!-- VISUAL-ICT: genchart -->
+<div class="ict-visual" data-visual="genchart">
+<h3 class="ict-visual-title">চিত্র: পাঁচ প্রজন্মের গতি ও কম্পাঙ্ক তুলনা চার্ট</h3>
+<div style="max-width:760px;margin:0 auto"><canvas id="ict-chart-3" height="300" aria-label="পাঁচ প্রজন্মের গতি ও কম্পাঙ্ক তুলনা চার্ট"></canvas></div><p class="ict-visual-note">1G: কথা (অ্যানালগ) — জাপান ১৯৭৯ · 2G: লেখা ও SMS (GSM) — ফিনল্যান্ড ১৯৯১ · 3G: ভিডিও কল (WCDMA) — জাপান ২০০১ · 4G: চলন্ত ব্রডব্যান্ড (LTE) — সুইডেন-নরওয়ে ২০০৯ · 5G: যন্ত্রের নেটওয়ার্ক (NR) — দক্ষিণ কোরিয়া ২০১৯</p>
+</div>
+
+              <span class="index-badge">০১</span>
+            </div>
+            <p>ওয়্যারলেস যোগাযোগ মানে তার ছাড়াই বিদ্যুৎচুম্বকীয় তরঙ্গে তথ্য পাঠানো। প্রায় প্রতি দশকে মোবাইল প্রযুক্তি এক প্রজন্ম করে এগিয়েছে।</p>
+            <ul class="compact-list">
+              <li><strong>1G:</strong> কথা (অ্যানালগ, FDMA) — জাপান ১৯৭৯</li>
+              <li><strong>2G:</strong> লেখা ও SMS (ডিজিটাল, GSM) — ফিনল্যান্ড ১৯৯১</li>
+              <li><strong>3G:</strong> দেখা ও ভিডিও কল (WCDMA, IMT-2000) — জাপান ২০০১</li>
+              <li><strong>4G:</strong> চলন্ত ব্রডব্যান্ড (LTE, All-IP) — সুইডেন-নরওয়ে ২০০৯</li>
+              <li><strong>5G:</strong> যন্ত্রের নেটওয়ার্ক (NR, Massive MIMO) — দক্ষিণ কোরিয়া ২০১৯</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">কম্পাঙ্কের সহজ নিয়ম</h3>
+              <span class="index-badge">০২</span>
+            </div>
+            <p>কম্পাঙ্ক বাড়লে তরঙ্গদৈর্ঘ্য ছোট হয়। নিচের ব্যান্ড (যেমন 700 MHz) দূরে যায় ও দেয়াল ভেদ করে, তাই গ্রামাঞ্চলের জন্য উপযোগী।</p>
+            <p>উচ্চ ব্যান্ডের (২৪ GHz+) পাল্লা কম হলেও ব্যান্ডউইথ বিপুল। তাই শহর ও স্টেডিয়ামের দ্রুত গতির জন্য উচ্চ ব্যান্ড ব্যবহৃত হয়।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">বাংলাদেশের তারিখ স্মারক</h3>
+              <span class="index-badge">০৩</span>
+            </div>
+            <p>সহজ সূত্র: <strong>“তিনে বারো, চারে আঠারো, পাঁচে পঁচিশ”</strong>।</p>
+            <ul class="compact-list">
+              <li><strong>3G:</strong> ১৪ অক্টোবর ২০১২ (টেলিটক)</li>
+              <li><strong>4G:</strong> ১৯ ফেব্রুয়ারি ২০১৮ (গ্রামীণফোন, রবি, বাংলালিংক)</li>
+              <li><strong>5G পরীক্ষামূলক:</strong> ১২ ডিসেম্বর ২০২১ (টেলিটক)</li>
+              <li><strong>5G বাণিজ্যিক:</strong> ১ সেপ্টেম্বর ২০২৫ (রবি ও গ্রামীণফোন)</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout callout-exam">
+          <span class="callout-title">পরীক্ষায় আসে</span>
+          <p><strong>ITU-র মানের নাম:</strong> IMT-2000 = 3G, IMT-Advanced = 4G, IMT-2020 = 5G এবং IMT-2030 = 6G। বিসিএস পরীক্ষায় 4G মান প্রস্তুতকারী হিসেবে ITU, Bluetooth-এর IEEE মান 802.15 ও Wi-Fi-র মান IEEE 802.11 বহুবার এসেছে।</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <span class="callout-title">মূল কথা</span>
+          <p>সেলুলার নেটওয়ার্কে এলাকাকে সেলে ভাগ করে সীমিত স্পেকট্রাম পুনর্ব্যবহার করা হয়। বর্তমানে দেশে বাণিজ্যিক 5G (১ সেপ্টেম্বর ২০২৫) ও Starlink (২০ মে ২০২৫) চালু আছে এবং বিশ্বে 6G (IMT-2030) এখনো গবেষণাধীন।</p>
+        </div>
+      </div>
+
+      <!-- ট্যাব ১: সংখ্যা পদ্ধতি ও ইতিহাস -->
+      <div id="panel-basics" class="tab-panel" role="tabpanel" aria-labelledby="tab-basics">
+        <div class="card-grid">
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">সংখ্যা পদ্ধতির রূপান্তর</h3>
+              <span class="index-badge">০১</span>
+            </div>
+            <p>অক্টালের প্রতিটি অঙ্ককে <strong>৩ বিটের বাইনারি</strong> এবং হেক্সাডেসিমেলের প্রতিটি অঙ্ককে <strong>৪ বিটের বাইনারি</strong> (৮-৪-২-১ ওজন) দিয়ে প্রকাশ করা হয়।</p>
+            <p>বাইনারি থেকে অক্টাল বা হেক্সাডেসিমেল করতে পূর্ণাংশে ডান থেকে বামে ও ভগ্নাংশে বাম থেকে ডানে ৩ বা ৪ বিট গ্রুপ করতে হয়। অক্টাল ↔ হেক্সাডেসিমেল সরাসরি না করে মাঝে বাইনারি বা ডেসিমেল ব্যবহার করা হয়।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">সেলুলার ফোনের ইতিহাস</h3>
+              <span class="index-badge">০২</span>
+            </div>
+            <p>সেলুলার ফোনের ইতিহাস শুরু হয় ১৯২০ সালে মোবাইল রেডিও আবিষ্কারের পর। ১৯৫০ সালে ইউরোপে এবং ২য় বিশ্বযুদ্ধে যুক্তরাষ্ট্রের সেনাবাহিনী প্রথম মোবাইল ফোন ব্যবহার করে।</p>
+            <p>১৮৯৪–৯৬ সালে কলকাতায় জগদীশচন্দ্র বসু মিলিমিটার তরঙ্গ নিয়ে পরীক্ষা করেন, যা আজকের 5G-র উচ্চ ব্যান্ডের ইতিহাসের অংশ।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">সেল, হ্যান্ডওভার ও শ্যাননের সূত্র</h3>
+<!-- VISUAL-ICT: hex -->
+<div class="ict-visual" data-visual="hex">
+<h3 class="ict-visual-title">চিত্র: ষড়ভুজ সেল ও হ্যান্ডওভার চিত্র</h3>
+<svg viewBox="0 0 760 300" width="100%" role="img" aria-label="ষড়ভুজ সেল ও হ্যান্ডওভার চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><polygon points="252,90 226,135 174,135 148,90 174,45 226,45" fill="#174957" stroke="#174957" stroke-width="1.6"/><circle cx="200" cy="90" r="7" fill="#f2b705"/><text x="200" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">সেল ১</text><polygon points="362,90 336,135 284,135 258,90 284,45 336,45" fill="#174957" stroke="#174957" stroke-width="1.6"/><circle cx="310" cy="90" r="7" fill="#f2b705"/><text x="310" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">সেল ২</text><polygon points="472,90 446,135 394,135 368,90 394,45 446,45" fill="#174957" stroke="#174957" stroke-width="1.6"/><circle cx="420" cy="90" r="7" fill="#f2b705"/><text x="420" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">সেল ৩</text><polygon points="307,185 281,230 229,230 203,185 229,140 281,140" fill="#174957" stroke="#174957" stroke-width="1.6"/><circle cx="255" cy="185" r="7" fill="#f2b705"/><text x="255" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">সেল ৪</text><polygon points="417,185 391,230 339,230 313,185 339,140 391,140" fill="#174957" stroke="#174957" stroke-width="1.6"/><circle cx="365" cy="185" r="7" fill="#f2b705"/><text x="365" y="217" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">সেল ৫</text><text x="560" y="90" font-size="13.5" fill="#17181a">প্রতিটি সেলে একটি</text><text x="560" y="110" font-size="13.5" fill="#17181a">বেস স্টেশন (টাওয়ার)</text><text x="560" y="150" font-size="13.5" fill="#17181a">ফোন সেল বদলালে কল চালু</text><text x="560" y="170" font-size="13.5" fill="#17181a">থাকে — একে হ্যান্ডওভার বলে</text><text x="380" y="270" text-anchor="middle" font-size="13" fill="#4d5156">ষড়ভুজ সেল: পাশের সেল ভিন্ন কম্পাঙ্ক ব্যবহার করে, দূরের সেল একই কম্পাঙ্ক পুনর্ব্যবহার করে</text></svg>
+</div>
+
+              <span class="index-badge">০৩</span>
+            </div>
+            <p>মোবাইল নেটওয়ার্কে এলাকা সেলে বিভক্ত থাকে এবং প্রতিটিতে একটি বেস স্টেশন থাকে। এক সেল থেকে অন্য সেলে যাওয়ার সময় কল চালু রাখাকে <strong>হ্যান্ডওভার</strong> বলে।</p>
+            <p>ক্লদ শ্যাননের সূত্র অনুযায়ী চ্যানেলের ধারণক্ষমতা <span class="bn-num">C = B log₂(1 + S/N)</span>; অর্থাৎ ব্যান্ডউইথ (B) বাড়লে ডেটা গতি বাড়ে।</p>
+          </article>
+        </div>
+
+        <div class="callout callout-correction">
+          <span class="callout-title">সংশোধন — নোটের দুটি গুরুত্বপূর্ণ ভুল</span>
+          <p><strong>১. বাইনারি রূপান্তর:</strong> (375.24)₈-এর সঠিক বাইনারি মান <strong>(011111101.010100)₂</strong>; মূল পিডিএফে ভগ্নাংশে ৪-এর মান ভুলভাবে ১১০ (.010110) ছাপা হয়েছিল।</p>
+          <p><strong>২. মার্টিন কুপার ও মটোরোলা:</strong> মটোরোলা প্রতিষ্ঠিত হয় <strong>১৯২৮ সালে</strong> (প্রতিষ্ঠাতা পল গ্যালভিন)। মটোরোলার প্রকৌশলী মার্টিন কুপার প্রথম হাতে-ধরা মোবাইল কল করেন <strong>১৯৭৩ সালের ৩ এপ্রিল</strong> (১৯৪০ সালে নয়)।</p>
+        </div>
+
+        <div class="callout callout-exam">
+          <span class="callout-title">পরীক্ষায় আসে</span>
+          <p><strong>উদাহরণ যাচাই:</strong> (10101011.1011011)₂-কে অক্টালে রূপান্তর করলে পূর্ণাংশে বামে ও ভগ্নাংশে ডানে শূন্য বসিয়ে (010 101 011 . 101 101 100) থেকে পাওয়া যায় <strong>(253.554)₈</strong>।</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <span class="callout-title">মূল কথা</span>
+          <p>অক্টাল ৩-বিট ও হেক্সাডেসিমেল ৪-বিট নিয়মে রূপান্তর হয়। মোবাইল ফোনের জনক মার্টিন কুপার ১৯৭৩ সালে প্রথম হ্যান্ডহেল্ড কল করেন এবং ১৯৪৭ সালে বেল ল্যাবস সেল ধারণা দেয়।</p>
+        </div>
+      </div>
+
+      <!-- ট্যাব ২: GSM ও CDMA -->
+      <div id="panel-gsm-cdma" class="tab-panel" role="tabpanel" aria-labelledby="tab-gsm-cdma">
+        <div class="card-grid">
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">GSM (Global System for Mobile Communications)</h3>
+              <span class="index-badge">০১</span>
+            </div>
+            <p>এটি <strong>TDMA</strong> ও <strong>FDMA</strong>-এর সমন্বয়ে গঠিত ২য় প্রজন্মের টেলিকম মানদণ্ড। ১৯৯১ সালের ১ জুলাই ফিনল্যান্ডে (Radiolinja) প্রথম GSM নেটওয়ার্ক চালু হয়।</p>
+            <p>নিরাপত্তায় ক্রিপ্টোগ্রাফি, কাভারেজ ৩৫ কিমি (পরবর্তীতে ১২০ কিমি পর্যন্ত), সেবায় SMS/MMS/রোমিং ও সহজলভ্য SIM কার্ড। ডেটা গতিতে <strong>GPRS (১১৫ kbps)</strong> ও <strong>EDGE</strong> ব্যবহৃত হয়।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">CDMA (Code Division Multiple Access)</h3>
+              <span class="index-badge">০২</span>
+            </div>
+            <p>১৯৯৩ সালে আমেরিকান প্রতিষ্ঠান কোয়ালকম (Qualcomm) এটি উদ্ভাবন করে (cdmaOne / IS-95)। বাংলাদেশে সিটিসেল এই প্রযুক্তি ব্যবহার করত।</p>
+            <p>এটি স্প্রেড স্পেকট্রাম ও ইউনিক কোডিং ব্যবহার করে, Soft Switching ও Packet Data Switching চালায় এবং এতে RUIM কার্ড লাগে। কম বিদ্যুৎ খরচ ও কম রেডিয়েশনের কারণে এর অপর নাম <strong>Green Phone</strong>।</p>
+          </article>
+        </div>
+
+        <div class="diagram-card">
+          <h3 class="study-card-title">GSM নেটওয়ার্কের মূল কাঠামো</h3>
+          <svg class="diagram-svg" viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GSM ব্যবস্থার কাঠামো: মোবাইল স্টেশন থেকে বেস স্টেশন হয়ে MSC, HLR এবং PSTN">
+            <rect x="10" y="38" width="145" height="72" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="82" y="68" text-anchor="middle" fill="var(--on-primary-container)" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700">Mobile Station</text>
+            <text x="82" y="90" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Bengali, sans-serif" font-size="12">ফোন ও SIM কার্ড</text>
+
+            <line x1="155" y1="74" x2="205" y2="74" stroke="var(--primary)" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <polygon points="205,74 196,68 196,80" fill="var(--primary)"/>
+
+            <rect x="208" y="38" width="145" height="72" rx="10" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="280" y="68" text-anchor="middle" fill="var(--on-surface)" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700">Base Station</text>
+            <text x="280" y="90" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Bengali, sans-serif" font-size="12">সেল টাওয়ার</text>
+
+            <line x1="353" y1="74" x2="403" y2="74" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="403,74 394,68 394,80" fill="var(--primary)"/>
+
+            <rect x="406" y="20" width="150" height="58" rx="10" fill="var(--primary)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="481" y="45" text-anchor="middle" fill="var(--on-primary)" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700">MSC</text>
+            <text x="481" y="64" text-anchor="middle" fill="var(--on-primary)" font-family="Noto Sans Bengali, sans-serif" font-size="11">সুইচিং সেন্টার</text>
+
+            <line x1="481" y1="78" x2="481" y2="102" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="406" y="102" width="150" height="40" rx="8" fill="var(--highlight-bg)" stroke="var(--highlight-border)" stroke-width="1.5"/>
+            <text x="481" y="126" text-anchor="middle" fill="var(--highlight-ink)" font-family="Hind Siliguri, sans-serif" font-size="12" font-weight="700">HLR (গ্রাহক নিবন্ধন)</text>
+
+            <line x1="556" y1="49" x2="602" y2="49" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="602,49 593,43 593,55" fill="var(--primary)"/>
+
+            <rect x="605" y="20" width="145" height="58" rx="10" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="2"/>
+            <text x="677" y="45" text-anchor="middle" fill="var(--on-surface)" font-family="Hind Siliguri, sans-serif" font-size="14" font-weight="700">PSTN</text>
+            <text x="677" y="64" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Noto Sans Bengali, sans-serif" font-size="11">টেলিফোন নেটওয়ার্ক</text>
+          </svg>
+          <p class="diagram-caption">উৎসচিত্র অনুসারে: Mobile Station → Base Station → MSC (HLR-সহ) → PSTN। কিছু নোটে HLR-এর স্থলে HRL ছাপা থাকলেও সঠিক পূর্ণরূপ Home Location Register (HLR)।</p>
+        </div>
+
+        <div class="mini-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>তুলনার ক্ষেত্র</th>
+                <th>জিএসএম (GSM)</th>
+                <th>সিডিএমএ (CDMA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="তুলনার ক্ষেত্র"><strong>ব্যান্ডউইথ</strong></td>
+                <td data-label="জিএসএম (GSM)">টাইম স্লটে ভাগ করায় বেশি লাগে</td>
+                <td data-label="সিডিএমএ (CDMA)">কোডে ভাগ করায় কম ব্যান্ডউইথ লাগে</td>
+              </tr>
+              <tr>
+                <td data-label="তুলনার ক্ষেত্র"><strong>বিদ্যুৎ খরচ</strong></td>
+                <td data-label="জিএসএম (GSM)">বেশি (সর্বোচ্চ ২ ওয়াট, ৯০০ MHz-এ)</td>
+                <td data-label="সিডিএমএ (CDMA)">কম (নোটে সরলীকৃত ২০০ মাইক্রোওয়াট)</td>
+              </tr>
+              <tr>
+                <td data-label="তুলনার ক্ষেত্র"><strong>ডেটা ট্রান্সফার</strong></td>
+                <td data-label="জিএসএম (GSM)">সর্বোচ্চ ৫৬ kbps (সাধারণ)</td>
+                <td data-label="সিডিএমএ (CDMA)">১৫৪ – ৬১৪ kbps</td>
+              </tr>
+              <tr>
+                <td data-label="তুলনার ক্ষেত্র"><strong>সীমানা (কাভারেজ)</strong></td>
+                <td data-label="জিএসএম (GSM)">৩৫ কিমি (পরবর্তীতে ১২০ কিমি পর্যন্ত)</td>
+                <td data-label="সিডিএমএ (CDMA)">১১০ কিমি / GSM-এর চেয়ে অনেক বেশি</td>
+              </tr>
+              <tr>
+                <td data-label="তুলনার ক্ষেত্র"><strong>রোমিং ও কার্ড</strong></td>
+                <td data-label="জিএসএম (GSM)">আন্তর্জাতিক রোমিং আছে; SIM কার্ড</td>
+                <td data-label="সিডিএমএ (CDMA)">আন্তর্জাতিক রোমিং নেই; RUIM কার্ড</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-correction">
+          <span class="callout-title">সংশোধন ও সতর্কতা (নোটের ত্রুটি যাচাই)</span>
+          <p><strong>নামকরণ:</strong> ১৯৮২ সালে <strong>CEPT</strong> (ECPT নয়) এর নাম রেখেছিল ফরাসি <strong>'Groupe Spécial Mobile'</strong> ('Global Speciable Mobile' নয়)।</p>
+          <p><strong>GPRS গতি:</strong> নোটে ১১৫ kbps (ক্লাস-১০ ব্যবহারিক হার) দেওয়া হয়েছে, যা পরীক্ষার জন্য নিরাপদ; তাত্ত্বিক সর্বোচ্চ ১৭১.২ kbps। এ ছাড়া CDMA-র "২০০ মাইক্রোওয়াট" মানক নির্দিষ্ট সংখ্যা নয়—মূল ধারণা হলো CDMA গড়ে কম বিদ্যুৎ খরচ করে।</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <span class="callout-title">মূল কথা</span>
+          <p>GSM ব্যবহার করে TDMA+FDMA, SIM কার্ড ও আন্তর্জাতিক রোমিং; আর CDMA ব্যবহার করে স্প্রেড স্পেকট্রাম, RUIM কার্ড ও কম বিদ্যুৎ খরচ (Green Phone)।</p>
+        </div>
+      </div>
+
+      <!-- ট্যাব ৩: প্রজন্ম (1G–6G) -->
+      <div id="panel-generations" class="tab-panel" role="tabpanel" aria-labelledby="tab-generations">
+        <div class="card-grid">
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">1G (১৯৭৯) ও 2G (১৯৯১)</h3>
+              <span class="index-badge">১–২জি</span>
+            </div>
+            <p><strong>1G:</strong> জাপানে (NTT, ১৯৭৯; পিডিএফে ১৯৫০–৮৯) শুরু। অ্যানালগ সংকেত, FDMA (AMPS, NMT, TACS), শুধু কণ্ঠ, আড়ি পাতা সহজ ও অবস্থান বদলে কল কাটত।</p>
+            <p><strong>2G:</strong> ফিনল্যান্ডে (১৯৯১) শুরু। ডিজিটাল সংকেত, TDMA/CDMA, সিম কার্ড, SMS (প্রথম ১৯৯২) ও MMS। GPRS (2.5G) দিয়ে মোবাইল ডেটার শুরু।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">3G (২০০১) ও 4G (২০০৯)</h3>
+              <span class="index-badge">৩–৪জি</span>
+            </div>
+            <p><strong>3G:</strong> জাপানে (NTT DoCoMo, ২০০১)। WCDMA/CDMA2000, ITU মান IMT-2000, গতি ৩৮৪ kbps–২ Mbps+; ভিডিও কল, ই-কমার্স ও স্মার্টফোনের সূচনা।</p>
+            <p><strong>4G:</strong> সুইডেন-নরওয়েতে (২০০৯)। সম্পূর্ণ IP (All-IP), OFDMA (ডাউনলিংক) ও SC-FDMA (আপলিংক), IMT-Advanced (LTE)। গতি লক্ষ্য চলন্ত ১০০ Mbps, স্থির ১ Gbps।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">5G-র তিন ব্যবহার ক্ষেত্র (স্লাইস)</h3>
+              <span class="index-badge">৫জি</span>
+            </div>
+            <ul class="compact-list">
+              <li><strong>eMBB:</strong> দ্রুত গতি (4K ভিডিও, VR, FWA)</li>
+              <li><strong>URLLC:</strong> কম দেরি (~১ ms) ও নির্ভরযোগ্যতা (রিমোট সার্জারি, স্বয়ংক্রিয় গাড়ি)</li>
+              <li><strong>mMTC:</strong> প্রতি বর্গকিলোমিটারে ১০ লাখ যন্ত্র (স্মার্ট মিটার, কৃষি সেন্সর)</li>
+            </ul>
+            <p>লক্ষ্যমাত্রা: সর্বোচ্চ ২০ Gbps, ১ ms ল্যাটেন্সি; কৌশল: Massive MIMO, বিমফর্মিং, স্লাইসিং, MEC ও Open RAN।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">6G (প্রায় ২০৩০, গবেষণাধীন)</h3>
+              <span class="index-badge">৬জি</span>
+            </div>
+            <p>কোনো দেশে বাণিজ্যিক 6G নেই। ITU নভেম্বর ২০২৩-এ <strong>ITU-R M.2160</strong> সুপারিশে <strong>IMT-2030</strong> কাঠামো দিয়েছে (৬ ব্যবহার ক্ষেত্র ও ১৫ সক্ষমতা)।</p>
+            <p>3GPP Release 21-এ ২০২৯-এর শুরুতে প্রথম স্পেসিফিকেশন ও ২০৩০-এর দিকে বাণিজ্যিক ব্যবস্থা প্রত্যাশিত। গবেষণা লক্ষ্য ৫০–২০০ Gbps।</p>
+          </article>
+        </div>
+
+        <div class="callout callout-exam">
+          <span class="callout-title">পরীক্ষায় আসে — 4G ও 5G ফাঁদ</span>
+          <p><strong>৩৫তম BCS:</strong> 3G থেকে 4G-র বাড়তি সুবিধা — ব্রডব্যান্ড ইন্টারনেট। <strong>৪৪তম BCS:</strong> 4G মান প্রস্তুতকারী — ITU (শর্ত ও নাম IMT-Advanced দেয় ITU, LTE-Advanced লেখে 3GPP; পরীক্ষায় উত্তর ITU)। <strong>VoLTE:</strong> 4G নেটওয়ার্কেই ভয়েস কল। <strong>NSA vs SA:</strong> NSA-তে 4G কোরের ওপর 5G রেডিও; SA-তে নিজস্ব 5G কোর।</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <span class="callout-title">মূল কথা</span>
+          <p>প্রজন্মের চাবিশব্দ: 1G অ্যানালগ FDMA; 2G ডিজিটাল GSM/SMS; 3G WCDMA/ভিডিও কল; 4G LTE/All-IP; 5G NR/Massive MIMO/তিন স্লাইস; 6G IMT-2030 গবেষণাধীন।</p>
+        </div>
+      </div>
+
+      <!-- ট্যাব ৪: স্পেকট্রাম ও ওয়্যারলেস -->
+      <div id="panel-wireless" class="tab-panel" role="tabpanel" aria-labelledby="tab-wireless">
+        <div class="card-grid">
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">স্পেকট্রাম স্তর ও ডুপ্লেক্সিং</h3>
+              <span class="index-badge">০১</span>
+            </div>
+            <p><strong>নিম্ন ব্যান্ড (&lt;১ GHz):</strong> দূরে যায় ও দেয়াল ভেদ করে (700, 900 MHz — গ্রাম ও IoT)। <strong>মধ্যম (১–৭ GHz):</strong> শহরের 5G (2.6, 3.5 GHz)। <strong>উচ্চ (&gt;২৪ GHz):</strong> বিপুল গতি, কম পাল্লা (স্টেডিয়াম)।</p>
+            <p><strong>FDD:</strong> পাঠানো-নেওয়ায় আলাদা কম্পাঙ্ক (700–2100 MHz)। <strong>TDD:</strong> এক কম্পাঙ্কে পালা করে (2.3, 2.6, 3.5 GHz)।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">Wi-Fi (IEEE 802.11) ও নিরাপত্তা</h3>
+              <span class="index-badge">০২</span>
+            </div>
+            <p>এটি WLAN প্রযুক্তি; নেটওয়ার্কের নাম SSID। মনে রাখার সূত্র: <strong>“এন চার, এসি পাঁচ, এএক্স ছয়, বিই সাত”</strong> (4=n, 5=ac, 6=ax, 7=be, 8=bn)।</p>
+            <p>নিরাপত্তা: WEP (১৯৯৯, ভাঙা) → WPA (২০০৩) → WPA2 (২০০৪, AES) → <strong>WPA3 (২০১৮, বর্তমান মান)</strong>। পরীক্ষায় পূর্ণরূপ এলে Wireless Fidelity।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">Bluetooth (IEEE 802.15)</h3>
+              <span class="index-badge">০৩</span>
+            </div>
+            <p>১৯৯৪ সালে এরিকসনে কাজ শুরু; নাম ডেনিশ রাজা হ্যারাল্ড ব্লুটুথের নামে (৪০তম BCS: PAN; ৪১তম: পাল্লা ১০–১০০ মি.; ৪৩তম: IEEE 802.15)।</p>
+            <p>2.4 GHz ব্যান্ডে সেকেন্ডে ১,৬০০ বার ফ্রিকোয়েন্সি হপিং করে। পিকোনেট = <strong>১ নিয়ন্ত্রক + সর্বোচ্চ ৭ সক্রিয় যন্ত্র</strong> (১ রাজা, ৭ প্রজা); সংস্করণ ৬.৩ (২০২৬)।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">NFC, Li-Fi, WiMAX ও Ethernet</h3>
+              <span class="index-badge">০৪</span>
+            </div>
+            <ul class="compact-list">
+              <li><strong>NFC:</strong> 13.56 MHz, ৪–১০ সেমি (মেট্রো Rapid Pass, Google Wallet)</li>
+              <li><strong>Li-Fi:</strong> দৃশ্যমান LED আলো (IEEE 802.11bb, হ্যারল্ড হাস ২০১১; দেয়াল ভেদ করে না)</li>
+              <li><strong>WiMAX:</strong> IEEE 802.16 (MAN, ~৫০ কিমি)</li>
+              <li><strong>Ethernet:</strong> IEEE 802.3 — তারের মান, ওয়্যারলেস নয়</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout callout-exam">
+          <span class="callout-title">পরীক্ষায় আসে — IEEE ও নিয়ন্ত্রক সংস্থা</span>
+          <p><strong>IEEE কোড:</strong> 802.3 = Ethernet, 802.11 = Wi-Fi, 802.15 = Bluetooth, 802.15.4 = Zigbee, 802.16 = WiMAX। <strong>ITU:</strong> ১৮৬৫ সালে প্রতিষ্ঠা (১৭ মে বিশ্ব টেলিযোগাযোগ দিবস, সদর দপ্তর জেনেভা; বাংলাদেশ Region 3)। <strong>BTRC:</strong> ৩১ জানুয়ারি ২০০২ থেকে।</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <span class="callout-title">মূল কথা</span>
+          <p>হাওরে বেশি পাল্লার জন্য 700 MHz, স্টেডিয়ামে গতির জন্য মিলিমিটার তরঙ্গ এবং অফিসের গোপন কক্ষের জন্য দেয়াল ভেদ না করা Li-Fi সেরা।</p>
+        </div>
+      </div>
+
+      <!-- ট্যাব ৫: উপগ্রহ ও বাংলাদেশ -->
+      <div id="panel-bd-sat" class="tab-panel" role="tabpanel" aria-labelledby="tab-bd-sat">
+        <div class="card-grid">
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">উপগ্রহের তিন কক্ষপথ (LEO, MEO, GEO)</h3>
+<!-- VISUAL-ICT: orbits -->
+<div class="ict-visual" data-visual="orbits">
+<h3 class="ict-visual-title">চিত্র: উপগ্রহের তিন কক্ষপথ (LEO/MEO/GEO) চিত্র</h3>
+<svg viewBox="0 0 760 340" width="100%" role="img" aria-label="উপগ্রহের তিন কক্ষপথ (LEO/MEO/GEO) চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><circle cx="380" cy="170" r="46" fill="#2b6e52"/><text x="380" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">পৃথিবী</text><circle cx="380" cy="170" r="80" fill="none" stroke="#174957" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="460" cy="170" r="6" fill="#174957"/><text x="580" y="150" font-size="13.5" font-weight="700" fill="#174957">LEO (১৬০–২,০০০ কিমি)</text><circle cx="380" cy="170" r="120" fill="none" stroke="#d99000" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="500" cy="170" r="6" fill="#d99000"/><text x="580" y="170" font-size="13.5" font-weight="700" fill="#d99000">MEO (২,০০০–৩৫,৭৮৬ কিমি)</text><circle cx="380" cy="170" r="155" fill="none" stroke="#b84a39" stroke-width="1.8" stroke-dasharray="5 4"/><circle cx="535" cy="170" r="6" fill="#b84a39"/><text x="580" y="187" font-size="13.5" font-weight="700" fill="#b84a39">GEO (৩৫,৭৮৬ কিমি)</text><text x="380" y="330" text-anchor="middle" font-size="13" fill="#4d5156">GEO-তে ৩টি উপগ্রহে প্রায় পুরো পৃথিবী ঢাকা যায় (বাংলাদেশ স্যাটেলাইট-১ GEO উপগ্রহ)</text></svg>
+</div>
+
+              <span class="index-badge">০১</span>
+            </div>
+            <ul class="compact-list">
+              <li><strong>LEO (১৬০–২,০০০ কিমি):</strong> ~৭ ms দেরি; হাজার হাজার উপগ্রহ (Starlink ~৫৫০ কিমি, Amazon Leo, OneWeb)।</li>
+              <li><strong>MEO (২,০০০–৩৫,৭৮৬ কিমি):</strong> ~১০৭ ms দেরি; নেভিগেশনের প্রধান পথ (GPS, O3b)।</li>
+              <li><strong>GEO (৩৫,৭৮৬ কিমি):</strong> ~৪৭৭ ms দেরি; ৩টি উপগ্রহে প্রায় পুরো পৃথিবী (বাংলাদেশ স্যাটেলাইট-১)।</li>
+            </ul>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">বাংলাদেশ স্যাটেলাইট-১ ও Starlink</h3>
+              <span class="index-badge">০২</span>
+            </div>
+            <p><strong>বাংলাদেশ স্যাটেলাইট-১:</strong> BSCL পরিচালিত GEO উপগ্রহ (১১৯.১° পূর্ব, ৪০ ট্রান্সপন্ডার), উৎক্ষেপণ ১২ মে ২০১৮। মার্চ ২০২৫-এ 'বঙ্গবন্ধু স্যাটেলাইট-১' থেকে নাম বদলায়।</p>
+            <p><strong>Starlink:</strong> বাংলাদেশে লাইসেন্স ২৯ এপ্রিল ২০২৫, চালু ২০ মে ২০২৫ (মে ২০২৬-এ গ্রাহক ৫,৩৮৯); দেশে গেটওয়ে বাধ্যতামূলক।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">বাংলাদেশের 5G ও স্পেকট্রাম (২০২৬)</h3>
+              <span class="index-badge">০৩</span>
+            </div>
+            <p>রবি ও গ্রামীণফোন ১ সেপ্টেম্বর ২০২৫ বাণিজ্যিক 5G শুরু করে (জুন ২০২৬ পর্যন্ত ৪৪০+ স্থানে)। রবি ২০২৪ সালে 3G বন্ধ করে।</p>
+            <p>জানুয়ারি ২০২৬-এ 700 MHz নিলামে একমাত্র ক্রেতা গ্রামীণফোন (১০ MHz, ২৩৭ কোটি টাকা/MHz) ১৪ জুন ২০২৬ চালু করে; আগস্ট ২০২৬-এ টেলিটক পায় ১০ MHz।</p>
+          </article>
+
+          <article class="study-card">
+            <div class="study-card-head">
+              <h3 class="study-card-title">BTRC পরিসংখ্যান (আগস্ট ২০২৬)</h3>
+              <span class="index-badge">০৪</span>
+            </div>
+            <ul class="compact-list">
+              <li>মোট মোবাইল সংযোগ: <strong>১৯.১১ কোটি</strong></li>
+              <li>মোট ইন্টারনেট: <strong>১৩.৭৭ কোটি</strong> (মোবাইল ১২.২৩ কোটি, ব্রডব্যান্ড ১.৫৪ কোটি)</li>
+              <li>5G-সক্ষম হ্যান্ডসেট (জুলাই ২০২৬): <strong>১.৪৭ কোটি (৮.২৯%)</strong></li>
+              <li>অপারেটর (জুলাই ২০২৬): জিপি ৮.৭ কোটি, রবি ৫.৮৮ কোটি, বাংলালিংক ৩.৭৮ কোটি, টেলিটক ০.৬৮ কোটি</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout callout-exam">
+          <span class="callout-title">পরীক্ষায় আসে — পরীক্ষামূলক বনাম বাণিজ্যিক</span>
+          <p>“বাংলাদেশে প্রথম 5G” প্রশ্নে <strong>পরীক্ষামূলক</strong> চাইলে উত্তর <strong>টেলিটক (১২ ডিসেম্বর ২০২১)</strong>; আর <strong>বাণিজ্যিক</strong> চাইলে উত্তর <strong>রবি ও গ্রামীণফোন (১ সেপ্টেম্বর ২০২৫)</strong>। ঠিক তেমনি প্রথম মোবাইল সিটিসেল (১৯৯৩), প্রথম GSM গ্রামীণফোন (২৬ মার্চ ১৯৯৭) এবং প্রথম 3G টেলিটক (১৪ অক্টোবর ২০১২)।</p>
+        </div>
+
+        <div class="callout callout-summary">
+          <span class="callout-title">মূল কথা</span>
+          <p>“লিও কাছে, জিও দূরে” — LEO কম দেরির জন্য, আর GEO ৩৫,৭৮৬ কিমি দূরে স্থির থাকে। বাংলাদেশে বর্তমানে 5G বাণিজ্যিকভাবে চালু এবং 700 MHz ব্যান্ড স্থাপন শুরু হয়েছে।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ২. সার্চযোগ্য মূল তথ্যসারণি -->
+    <section id="sec-reference" class="section-block" aria-labelledby="heading-reference">
+      <div class="section-head">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          কুইক রেফারেন্স টেবিল
+        </span>
+        <h2 id="heading-reference" class="section-title">পরীক্ষার জন্য অপরিহার্য তথ্যসারণি</h2>
+<!-- VISUAL-ICT: ict72-keyfacts-table -->
+<div class="ict-visual" data-visual="ict72-keyfacts-table">
+<h3 class="ict-visual-title">চিত্র: সেলুলার নেটওয়ার্ক: পরীক্ষার মূল তথ্য-সারণি</h3>
+<table class="ict-table"><thead><tr><th>বিষয়</th><th>তথ্য</th></tr></thead><tbody><tr><td>1G সংকেত ও পদ্ধতি</td><td>অ্যানালগ রেডিও, FDMA; AMPS, NMT, TACS</td></tr><tr><td>5G-র তিন ব্যবহার ক্ষেত্র</td><td>eMBB (গতি), URLLC (কম দেরি), mMTC (১০ লাখ যন্ত্র/বর্গকিমি)</td></tr><tr><td>GSM-এর নাম ও সূচনা</td><td>১৯৮২ সালে CEPT রাখে &#x27;Groupe Spécial Mobile&#x27;</td></tr><tr><td>CDMA ও Green Phone</td><td>১৯৯৩ (কোয়ালকম); স্প্রেড স্পেকট্রাম; RUIM কার্ড</td></tr><tr><td>Wi-Fi (IEEE মানসমূহ)</td><td>IEEE 802.11; 4=n, 5=ac, 6=ax, 7=be, 8=bn</td></tr><tr><td>Bluetooth তথ্য</td><td>ডেনিশ রাজা হ্যারাল্ড; IEEE 802.15; PAN; ১০–১০০ মি.</td></tr><tr><td>বাংলাদেশ স্যাটেলাইট-১</td><td>GEO (১১৯.১° পূর্ব), ৪০ ট্রান্সপন্ডার, BSCL; উৎক্ষেপণ ১২ মে ২০১৮</td></tr><tr><td>Starlink বাংলাদেশে</td><td>লাইসেন্স ২৯ এপ্রিল ২০২৫; বাণিজ্যিক চালু ২০ মে ২০২৫</td></tr></tbody></table>
+</div>
+
+        <p class="section-subtitle">শব্দ লিখে বা বিষয় বেছে নিয়ে তাৎক্ষণিকভাবে যেকোনো তথ্য, মানদণ্ড বা তারিখ খুঁজে বের করুন।</p>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="input-group">
+          <label for="ref-search-input" class="input-label">তথ্য খুঁজুন (যেমন: 802.11, টেলিটক, GSM, ৭০০ MHz, ১৯৭৩)</label>
+          <input id="ref-search-input" type="search" class="text-input" placeholder="এখানে টাইপ করুন…" oninput="filterReferenceTable()">
+        </div>
+        <div class="input-group">
+          <span class="input-label">বিষয়ভিত্তিক ছাঁকনি</span>
+          <div class="filter-chips" id="ref-cat-chips">
+            <button type="button" class="filter-chip is-active" data-cat="সব" onclick="setRefCategory('সব', this)">সব</button>
+            <button type="button" class="filter-chip" data-cat="প্রজন্ম ও ৫জি" onclick="setRefCategory('প্রজন্ম ও ৫জি', this)">প্রজন্ম ও ৫জি</button>
+            <button type="button" class="filter-chip" data-cat="GSM ও CDMA" onclick="setRefCategory('GSM ও CDMA', this)">GSM ও CDMA</button>
+            <button type="button" class="filter-chip" data-cat="ওয়্যারলেস ও মান" onclick="setRefCategory('ওয়্যারলেস ও মান', this)">ওয়্যারলেস ও মান</button>
+            <button type="button" class="filter-chip" data-cat="বাংলাদেশ ও উপগ্রহ" onclick="setRefCategory('বাংলাদেশ ও উপগ্রহ', this)">বাংলাদেশ ও উপগ্রহ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-meta-bar">
+        <span id="ref-count-label" class="bn-num">মোট ২৮টি তথ্যের মধ্যে ২৮টি দেখানো হচ্ছে</span>
+        <button type="button" class="btn btn-secondary" onclick="resetReferenceFilters()">ফিল্টার মুছুন</button>
+      </div>
+
+      <div id="ref-table-wrap" class="mini-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>বিষয়</th>
+              <th>সঠিক তথ্য / মান</th>
+              <th>বিভাগ</th>
+              <th>পরীক্ষার বিশেষ নোট</th>
+            </tr>
+          </thead>
+          <tbody id="ref-table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="ref-empty-state" class="empty-state" style="display: none;">
+        <p><strong>কোনো তথ্য পাওয়া যায়নি।</strong> আপনার খোঁজা শব্দ বা নির্বাচিত বিভাগের সঙ্গে মিলছে না।</p>
+        <button type="button" class="btn btn-primary" onclick="resetReferenceFilters()">সব তথ্য দেখুন</button>
+      </div>
+    </section>
+
+    <!-- ৩. বিবর্তনের সময়রেখা -->
+    <section id="sec-timeline" class="section-block" aria-labelledby="heading-timeline">
+      <div class="section-head">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          কালানুক্রমিক মাইলফলক
+        </span>
+        <h2 id="heading-timeline" class="section-title">বেতার ও সেলুলার প্রযুক্তির সময়রেখা (১৮৯৪–২০৩০)</h2>
+        <p class="section-subtitle">বিশ্ব ও বাংলাদেশের গুরুত্বপূর্ণ উদ্ভাবন, প্রজন্ম পরিবর্তন ও নীতিগত মাইলফলক এক নজরে।</p>
+      </div>
+
+      <div id="timeline-filter-chips" class="filter-chips" role="group" aria-label="সময়রেখা ছাঁকনি">
+        <button type="button" class="filter-chip is-active" data-tcat="সব" onclick="filterTimeline('সব', this)">সব মাইলফলক</button>
+        <button type="button" class="filter-chip" data-tcat="বিশ্ব" onclick="filterTimeline('বিশ্ব', this)">বিশ্ব ইতিহাস</button>
+        <button type="button" class="filter-chip" data-tcat="প্রজন্ম" onclick="filterTimeline('প্রজন্ম', this)">১জি–৬জি ধাপ</button>
+        <button type="button" class="filter-chip" data-tcat="বাংলাদেশ" onclick="filterTimeline('বাংলাদেশ', this)">বাংলাদেশ</button>
+      </div>
+
+      <div id="timeline-container" class="timeline-list"></div>
+    </section>
+
+    <!-- ৪. অ্যাকর্ডিয়ন: বিস্তারিত কারিগরি ধারণা -->
+    <section id="sec-accordion" class="section-block" aria-labelledby="heading-accordion">
+      <div class="section-head">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          গভীর বিশ্লেষণ
+        </span>
+        <h2 id="heading-accordion" class="section-title">বিস্তারিত কারিগরি ধারণা ও পরীক্ষার জটিলতা</h2>
+        <p class="section-subtitle">যেকোনো শিরোনামে ক্লিক করে ধাপে ধাপে কারিগরি ব্যাখ্যা ও নোটের সংশোধনসমূহ বিস্তারিত দেখুন।</p>
+      </div>
+
+      <div class="accordion-stack" id="accordion-stack"></div>
+    </section>
+
+    <!-- ৫. ইন্টারেক্টিভ ফ্ল্যাশকার্ড -->
+    <section id="sec-flashcards" class="section-block" aria-labelledby="heading-flashcards">
+      <div class="section-head">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          স্মৃতি যাচাই
+        </span>
+        <h2 id="heading-flashcards" class="section-title">ইন্টারেক্টিভ ফ্ল্যাশকার্ড (ক্লিক করে উল্টান)</h2>
+        <p class="section-subtitle">সবগুলো অধ্যায় থেকে বাছাই করা ১৬টি গুরুত্বপূর্ণ প্রশ্নে নিজেকে ঝালিয়ে নিন এবং আয়ত্ত করা কার্ড চিহ্নিত করুন।</p>
+      </div>
+
+      <div class="flashcard-shell">
+        <div class="flashcard-controls-top">
+          <div class="input-group">
+            <label for="fc-topic-select" class="input-label">অধ্যায় বাছাই</label>
+            <select id="fc-topic-select" class="text-input" onchange="filterFlashcards(this.value)">
+              <option value="সব">সব অধ্যায় (১৬টি কার্ড)</option>
+              <option value="সংখ্যা ও ইতিহাস">সংখ্যা ও ইতিহাস</option>
+              <option value="GSM ও CDMA">GSM ও CDMA</option>
+              <option value="প্রজন্ম (1G–6G)">প্রজন্ম (1G–6G)</option>
+              <option value="স্পেকট্রাম ও ওয়্যারলেস">স্পেকট্রাম ও ওয়্যারলেস</option>
+              <option value="উপগ্রহ ও বাংলাদেশ">উপগ্রহ ও বাংলাদেশ</option>
+            </select>
+          </div>
+          <div class="table-meta-bar">
+            <span id="fc-progress-text" class="bn-num">কার্ড ১ / ১৬ · জানা হয়েছে: ০টি</span>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <button type="button" id="flashcard-btn" class="flashcard-btn" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন">
+            <div class="flashcard-face">
+              <span id="fc-front-cat" class="flashcard-side-label">প্রশ্ন</span>
+              <p id="fc-front-text" class="flashcard-text"></p>
+              <span class="flashcard-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="flashcard-side-label">সঠিক উত্তর ও ব্যাখ্যা</span>
+              <p id="fc-back-text" class="flashcard-text"></p>
+              <span class="flashcard-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="flashcard-nav-row">
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী</button>
+            <button type="button" class="btn btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+            <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">পরবর্তী</button>
+          </div>
+          <button type="button" id="fc-master-btn" class="btn btn-secondary" onclick="toggleFlashcardMastered()">জানা হয়েছে হিসেবে চিহ্নিত করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ৬. ২০ প্রশ্নের ইন্টারেক্টিভ এমসিকিউ কুইজ -->
+    <section id="sec-quiz" class="section-block" aria-labelledby="heading-quiz">
+      <div class="section-head">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          পূর্ণাঙ্গ মূল্যায়ন
+        </span>
+        <h2 id="heading-quiz" class="section-title">২০ প্রশ্নের মডেল টেস্ট (তাৎক্ষণিক ব্যাখ্যাসহ)</h2>
+        <p class="section-subtitle">পাঁচটি অধ্যায়ের প্রতিটি থেকে ৪টি করে মোট ২০টি প্রশ্ন। উত্তরে ট্যাপ করলেই সঠিকতা ও উৎসভিত্তিক ব্যাখ্যা দেখাবে।</p>
+      </div>
+
+      <div class="quiz-dashboard">
+        <div class="quiz-stat-box">
+          <div class="stat-tile-lbl">উত্তর দেওয়া হয়েছে</div>
+          <div id="quiz-answered-count" class="stat-tile-val bn-num">০ / ২০</div>
+        </div>
+        <div class="quiz-stat-box">
+          <div class="stat-tile-lbl">সঠিক উত্তর</div>
+          <div id="quiz-correct-count" class="stat-tile-val bn-num" style="color: var(--positive);">০টি</div>
+        </div>
+        <div class="quiz-stat-box">
+          <div class="stat-tile-lbl">সাফল্যের হার</div>
+          <div id="quiz-percent-count" class="stat-tile-val bn-num">০%</div>
+        </div>
+        <div class="quiz-stat-box" style="display: flex; align-items: center;">
+          <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="retryQuiz()">কুইজ পুনরায় শুরু করুন</button>
+        </div>
+      </div>
+
+      <div class="quiz-progress-track" aria-hidden="true">
+        <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+      </div>
+
+      <div id="quiz-list" class="quiz-list"></div>
+
+      <div id="quiz-summary-panel" class="quiz-summary-panel" style="display: none;">
+        <h3 class="study-card-title" style="margin: 0;">চূড়ান্ত ফলাফল ও অধ্যায়ভিত্তিক বিশ্লেষণ</h3>
+        <p id="quiz-final-verdict" style="margin: 0;"></p>
+        <div id="quiz-breakdown-grid" class="breakdown-grid"></div>
+        <div>
+          <button type="button" class="btn btn-primary" onclick="retryQuiz()">আবার চেষ্টা করুন</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>উৎস ও নির্ভরযোগ্যতা:</strong> এই পাঠটি নোটবুকে সংযুক্ত “মোবাইল ফোন ও সেলুলার প্রযুক্তি (নোট)”, “সেলুলার ডেটা নেটওয়ার্ক (ICT Expert - Lecture: 16 সারাংশ-শিট)” এবং “৫জি ও ওয়্যারলেস যোগাযোগ প্রযুক্তি (পূর্ণ পাঠ ও কুইক রিভিশন সামারি)” থেকে সংকলিত ও সংশোধনসহ যাচাইকৃত।
+      <span>সর্বশেষ হালনাগাদ তথ্য: নভেম্বর ২০২৬ (BTRC ও প্রকাশিত তথ্য)।</span>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(val) {
+      return String(val).replace(/[0-9]/g, function(d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    const REF_DATA = [
+      { topic: `1G সংকেত ও পদ্ধতি`, fact: `অ্যানালগ রেডিও, FDMA; AMPS, NMT, TACS`, cat: `প্রজন্ম ও ৫জি`, note: `জাপান NTT (১৯৭৯); বাংলাদেশে সিটিসেল (১৯৯৩)` },
+      { topic: `2G সংকেত ও পদ্ধতি`, fact: `ডিজিটাল, TDMA (GSM) ও CDMA (IS-95)`, cat: `প্রজন্ম ও ৫জি`, note: `ফিনল্যান্ড (১৯৯১); প্রথম SMS ১৯৯২; জিপি ২৬ মার্চ ১৯৯৭` },
+      { topic: `3G মান ও গতি`, fact: `IMT-2000; WCDMA/CDMA2000; ৩৮৪ kbps–২ Mbps+`, cat: `প্রজন্ম ও ৫জি`, note: `জাপান ২০০১; বাংলাদেশে টেলিটক ১৪ অক্টোবর ২০১২` },
+      { topic: `4G মান ও BCS প্রশ্ন`, fact: `IMT-Advanced (ITU); LTE, All-IP, OFDMA`, cat: `প্রজন্ম ও ৫জি`, note: `৪৪তম BCS: ITU; ৩৫তম BCS: ব্রডব্যান্ড ইন্টারনেট; দেশে ১৯ ফেব্রু ২০১৮` },
+      { topic: `5G মান ও নাম`, fact: `IMT-2020 (ITU); 5G NR (New Radio, 3GPP Rel-15)`, cat: `প্রজন্ম ও ৫জি`, note: `দক্ষিণ কোরিয়া ৩ এপ্রিল ২০১৯; লক্ষ্য ২০ Gbps, ১ ms ল্যাটেন্সি` },
+      { topic: `5G-র তিন ব্যবহার ক্ষেত্র`, fact: `eMBB (গতি), URLLC (কম দেরি), mMTC (১০ লাখ যন্ত্র/বর্গকিমি)`, cat: `প্রজন্ম ও ৫জি`, note: `রিমোট সার্জারি = URLLC; স্মার্ট মিটার = mMTC` },
+      { topic: `5G কোর: NSA বনাম SA`, fact: `NSA = 4G কোরে 5G রেডিও; SA = নিজস্ব 5G কোর`, cat: `প্রজন্ম ও ৫জি`, note: `স্লাইসিং ও URLLC-র পূর্ণ সুবিধা কেবল SA-তে পাওয়া যায়` },
+      { topic: `6G গবেষণা কাঠামো`, fact: `IMT-2030 (ITU-R M.2160, নভে ২০২৩); 3GPP Rel-21`, cat: `প্রজন্ম ও ৫জি`, note: `প্রথম স্পেসিফিকেশন ২০২৯; বাণিজ্যিক প্রত্যাশিত ~২০৩০` },
+      { topic: `GSM-এর নাম ও সূচনা`, fact: `১৯৮২ সালে CEPT রাখে 'Groupe Spécial Mobile'`, cat: `GSM ও CDMA`, note: `নোটে ECPT ও 'Global Speciable Mobile' ভুল ছাপা ছিল` },
+      { topic: `GSM-এর প্রযুক্তি ও কার্ড`, fact: `TDMA + FDMA; ক্রিপ্টোগ্রাফি; SIM কার্ড; রোমিং আছে`, cat: `GSM ও CDMA`, note: `GPRS গতি ১১৫ kbps (তাত্ত্বিক ১৭১.২ kbps), EDGE` },
+      { topic: `CDMA ও Green Phone`, fact: `১৯৯৩ (কোয়ালকম); স্প্রেড স্পেকট্রাম; RUIM কার্ড`, cat: `GSM ও CDMA`, note: `কম বিদ্যুৎ খরচ, রোমিং নেই, ডেটা ১৫৪–৬১৪ kbps; সিটিসেল ব্যবহার করত` },
+      { topic: `মার্টিন কুপার ও মটোরোলা`, fact: `মটোরোলা ১৯২৮ (পল গ্যালভিন); প্রথম কল ১৯৭৩ সালের ৩ এপ্রিল`, cat: `GSM ও CDMA`, note: `পিডিএফের ১৯৪০ সাল তথ্যটি ভুল ছিল; কুপার প্রকৌশলী ছিলেন` },
+      { topic: `কম্পাঙ্ক ও পাল্লার নিয়ম`, fact: `কম্পাঙ্ক কম = পাল্লা ও ভেদক্ষমতা বেশি (700 MHz)`, cat: `ওয়্যারলেস ও মান`, note: `বেশি ব্যান্ডউইথ = বেশি গতি; মিলিমিটার তরঙ্গ >২৪ GHz` },
+      { topic: `FDD বনাম TDD`, fact: `FDD: আলাদা কম্পাঙ্ক (৭০০–২১০০ MHz); TDD: এক কম্পাঙ্কে পালা করে`, cat: `ওয়্যারলেস ও মান`, note: `TDD-তে ২.৩, ২.৬ ও ৩.৫ GHz ব্যান্ড ব্যবহৃত হয়` },
+      { topic: `Wi-Fi (IEEE মানসমূহ)`, fact: `IEEE 802.11; 4=n, 5=ac, 6=ax, 7=be, 8=bn`, cat: `ওয়্যারলেস ও মান`, note: `৩৬তম ও ৩৭তম BCS; নিরাপত্তা মান বর্তমানে WPA3 (২০১৮)` },
+      { topic: `Bluetooth তথ্য`, fact: `ডেনিশ রাজা হ্যারাল্ড; IEEE 802.15; PAN; ১০–১০০ মি.`, cat: `ওয়্যারলেস ও মান`, note: `২.৪ GHz; ১,৬০০ হপ/সে.; পিকোনেট = ১ নিয়ন্ত্রক + ৭ সক্রিয় যন্ত্র` },
+      { topic: `NFC তথ্য`, fact: `১৩.৫৬ MHz; ৪–১০ সেমি; গতি ৪২৪ kbps`, cat: `ওয়্যারলেস ও মান`, note: `ঢাকা মেট্রোর Rapid Pass / MRT Pass ও Google Wallet` },
+      { topic: `Li-Fi, WiMAX ও Ethernet`, fact: `Li-Fi = দৃশ্যমান আলো (802.11bb); WiMAX = 802.16; Ethernet = 802.3`, cat: `ওয়্যারলেস ও মান`, note: `ইথারনেট তারের মান, ওয়্যারলেস নয়; Li-Fi দেয়াল ভেদ করে না` },
+      { topic: `ITU ও BTRC`, fact: `ITU: ১৭ মে ১৮৬৫ (জেনেভা, Region 3); BTRC: ৩১ জানু ২০০২`, cat: `ওয়্যারলেস ও মান`, note: `১৭ মে বিশ্ব টেলিযোগাযোগ দিবস; 3GPP গঠিত ডিসে ১৯৯৮` },
+      { topic: `মিলিমিটার তরঙ্গের পথিকৃৎ`, fact: `জগদীশচন্দ্র বসু (১৮৯৪–৯৬, কলকাতা প্রেসিডেন্সি কলেজ)`, cat: `ওয়্যারলেস ও মান`, note: `IEEE মাইলফলক স্বীকৃতি; পৈতৃক বাড়ি মুন্সিগঞ্জের রাঢ়িখাল` },
+      { topic: `অক্টাল-বাইনারি সংশোধন`, fact: `(375.24)₈ = (011111101.010100)₂`, cat: `ওয়্যারলেস ও মান`, note: `পিডিএফের .010110 ভুল; (10101011.1011011)₂ = (253.554)₈` },
+      { topic: `উপগ্রহ: LEO বনাম GEO`, fact: `LEO: ১৬০–২০০০ কিমি (~৭ ms); GEO: ৩৫,৭৮৬ কিমি (~৪৭৭ ms)`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `MEO (২০০০–৩৫,৭৮৬ কিমি, ~১০৭ ms): GPS; Starlink = LEO` },
+      { topic: `বাংলাদেশ স্যাটেলাইট-১`, fact: `GEO (১১৯.১° পূর্ব), ৪০ ট্রান্সপন্ডার, BSCL; উৎক্ষেপণ ১২ মে ২০১৮`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `মার্চ ২০২৫-এ 'বঙ্গবন্ধু স্যাটেলাইট-১' থেকে নাম বদল হয়` },
+      { topic: `Starlink বাংলাদেশে`, fact: `লাইসেন্স ২৯ এপ্রিল ২০২৫; বাণিজ্যিক চালু ২০ মে ২০২৫`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `মে ২০২৬-এ গ্রাহক ৫,৩৮৯; দেশে গেটওয়ে বাধ্যতামূলক` },
+      { topic: `দেশে পরীক্ষামূলক বনাম বাণিজ্যিক 5G`, fact: `পরীক্ষামূলক: টেলিটক (১২ ডিসে ২০২১); বাণিজ্যিক: রবি ও জিপি (১ সেপ্টে ২০২৫)`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `জুন ২০২৬ পর্যন্ত ৪৪০+ স্থানে; রবি ২০২৪-এ 3G বন্ধ করে` },
+      { topic: `700 MHz স্পেকট্রাম (২০২৬)`, fact: `জানু ২০২৬: জিপি ১০ MHz (২৩৭ কোটি/MHz); আগ ২০২৬: টেলিটক ১০ MHz`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `জিপি ১৪ জুন ২০২৬ থেকে দেশজুড়ে 700 MHz স্থাপন শুরু করে` },
+      { topic: `BTRC পরিসংখ্যান (আগস্ট ২০২৬)`, fact: `মোবাইল সংযোগ ১৯.১১ কোটি; ইন্টারনেট ১৩.৭৭ কোটি`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `মোবাইল ইন্টারনেট ১২.২৩ কোটি; ব্রডব্যান্ড ১.৫৪ কোটি` },
+      { topic: `5G হ্যান্ডসেট ও অপারেটর (জুলাই ২০২৬)`, fact: `5G হ্যান্ডসেট ১.৪৭ কোটি (৮.২৯%); জিপি ৮.৭, রবি ৫.৮৮ কোটি`, cat: `বাংলাদেশ ও উপগ্রহ`, note: `বাংলালিংক ৩.৭৮ কোটি, টেলিটক ০.৬৮ কোটি; 3G গ্রাহক ১০.৫ লাখ` }
+    ];
+
+    const TIMELINE_DATA = [
+      { year: `১৮৯৪–৯৬`, title: `জগদীশচন্দ্র বসু: মিলিমিটার তরঙ্গ`, desc: `কলকাতার প্রেসিডেন্সি কলেজে মিলিমিটার তরঙ্গ নিয়ে যোগাযোগ পরীক্ষা করেন; IEEE-র মাইলফলক স্বীকৃতিপ্রাপ্ত।`, cat: `বিশ্ব` },
+      { year: `১৯২৮ / ১৯৪২`, title: `মটোরোলা প্রতিষ্ঠা ও ফ্রিকোয়েন্সি হপিং`, desc: `১৯২৮ সালে পল গ্যালভিন মটোরোলা প্রতিষ্ঠা করেন। ১৯৪২ সালে হেডি লামার ও জর্জ অ্যান্থিল ফ্রিকোয়েন্সি হপিং পেটেন্ট পান।`, cat: `বিশ্ব` },
+      { year: `১৯৪৭`, title: `বেল ল্যাবস: সেল ধারণা`, desc: `ডগলাস রিং ও রে ইয়াং ছোট ছোট সেলে কম্পাঙ্ক পুনর্ব্যবহারের প্রস্তাব দেন।`, cat: `বিশ্ব` },
+      { year: `১৯৭৩`, title: `প্রথম হাতে-ধরা মোবাইল কল`, desc: `৩ এপ্রিল মটোরোলার প্রকৌশলী মার্টিন কুপার নিউইয়র্কের রাস্তা থেকে প্রথম হ্যান্ডহেল্ড কল করেন।`, cat: `বিশ্ব` },
+      { year: `১৯৭৯`, title: `বিশ্বের প্রথম 1G (জাপান)`, desc: `টোকিওতে NTT অ্যানালগ সেলুলার নেটওয়ার্ক চালু করে (FDMA পদ্ধতি)।`, cat: `প্রজন্ম` },
+      { year: `১৯৯১`, title: `বিশ্বের প্রথম 2G GSM (ফিনল্যান্ড)`, desc: `১ জুলাই রেডিওলিনজা প্রথম ডিজিটাল GSM নেটওয়ার্ক চালু করে; ১৯৯২-এ প্রথম SMS।`, cat: `প্রজন্ম` },
+      { year: `১৯৯৩`, title: `CDMA উদ্ভাবন ও বাংলাদেশে সিটিসেল`, desc: `যুক্তরাষ্ট্রে কোয়ালকম CDMA উদ্ভাবন করে; বাংলাদেশে সিটিসেল প্রথম মোবাইল সেবা চালু করে।`, cat: `বাংলাদেশ` },
+      { year: `১৯৯৭`, title: `বাংলাদেশে গ্রামীণফোন ও IEEE 802.11`, desc: `২৬ মার্চ গ্রামীণফোন ডিজিটাল GSM সেবা শুরু করে; একই বছর প্রথম Wi-Fi মান (২ Mbps) আসে।`, cat: `বাংলাদেশ` },
+      { year: `২০০১–২০০২`, title: `3G জাপান ও বাংলাদেশে BTRC`, desc: `২০০১ সালে জাপানে NTT DoCoMo প্রথম 3G চালু করে; ৩১ জানুয়ারি ২০০২ বাংলাদেশে BTRC গঠিত হয়।`, cat: `প্রজন্ম` },
+      { year: `২০০৯`, title: `বিশ্বের প্রথম 4G (সুইডেন ও নরওয়ে)`, desc: `ডিসেম্বর ২০০৯-এ স্টকহোম ও অসলোতে টেলিয়াসোনেরা প্রথম বাণিজ্যিক LTE (4G) চালু করে।`, cat: `প্রজন্ম` },
+      { year: `২০১২`, title: `বাংলাদেশে প্রথম 3G (টেলিটক)`, desc: `১৪ অক্টোবর টেলিটক দেশে প্রথম 3G চালু করে; বেসরকারি অপারেটররা ২০১৩ সালে আসে।`, cat: `বাংলাদেশ` },
+      { year: `২০১৮`, title: `বাংলাদেশে 4G ও প্রথম উপগ্রহ`, desc: `১৯ ফেব্রুয়ারি গ্রামীণফোন, রবি ও বাংলালিংক 4G শুরু করে; ১২ মে বাংলাদেশ স্যাটেলাইট-১ উৎক্ষেপিত হয়।`, cat: `বাংলাদেশ` },
+      { year: `২০১৯`, title: `বিশ্বের প্রথম বাণিজ্যিক 5G (দক্ষিণ কোরিয়া)`, desc: `৩ এপ্রিল SK Telecom, KT ও LG U+ একসঙ্গে দেশজোড়া বাণিজ্যিক 5G সেবা চালু করে।`, cat: `প্রজন্ম` },
+      { year: `২০২১`, title: `বাংলাদেশে পরীক্ষামূলক 5G (টেলিটক)`, desc: `১২ ডিসেম্বর ৬টি স্থানে টেলিটক 3.5 GHz ব্যান্ডে পরীক্ষামূলক 5G চালায়।`, cat: `বাংলাদেশ` },
+      { year: `২০২৩–২০২৪`, title: `IMT-2030 (6G) ও Wi-Fi 7`, desc: `নভেম্বর ২০২৩-এ ITU-র 6G রূপরেখা (ITU-R M.2160); জানুয়ারি ২০২৪-এ Wi-Fi 7 সনদ ও রবি কর্তৃক 3G বন্ধ।`, cat: `বিশ্ব` },
+      { year: `২০২৫`, title: `বাংলাদেশে Starlink ও বাণিজ্যিক 5G`, desc: `২০ মে Starlink চালু হয় এবং ১ সেপ্টেম্বর রবি ও গ্রামীণফোন বাণিজ্যিক 5G সেবা শুরু করে।`, cat: `বাংলাদেশ` },
+      { year: `২০২৬`, title: `700 MHz নিলাম ও 6G সময়সূচি`, desc: `জানুয়ারিতে জিপি ও আগস্টে টেলিটক 700 MHz পায়; জুনে 3GPP 6G Release 21-এর সময়সূচি ঠিক করে।`, cat: `বাংলাদেশ` },
+      { year: `২০৩০ (প্রত্যাশিত)`, title: `প্রথম বাণিজ্যিক 6G`, desc: `২০২৯-এর শুরুতে প্রথম 6G স্পেসিফিকেশন ও ২০৩০-এর দিকে বাণিজ্যিক 6G প্রত্যাশিত।`, cat: `প্রজন্ম` }
+    ];
+
+    const ACCORDION_DATA = [
+      {
+        title: `১. সংখ্যা পদ্ধতির রূপান্তর ও লেকচার-১৬ পিডিএফের সংশোধন`,
+        body: [
+          `অক্টালের প্রতিটি অঙ্ক ৩ বিটের বাইনারি এবং হেক্সাডেসিমেলের প্রতিটি অঙ্ক ৪ বিটের বাইনারি (৮-৪-২-১ ওজন) দিয়ে লেখা হয়। বাইনারি থেকে অক্টাল করতে পূর্ণাংশে ডান থেকে বামে ৩ বিট (কম পড়লে বামে শূন্য) এবং ভগ্নাংশে বাম থেকে ডানে ৩ বিট (কম পড়লে ডানে শূন্য) নিতে হয়।`,
+          `উদাহরণ: (10101011.1011011)₂ → 010 101 011 . 101 101 100 → (253.554)₈।`,
+          `সংশোধন: মূল পিডিএফে (375.24)₈-এর বাইনারি উত্তর ভুলভাবে (011111101.010110)₂ ছাপা হয়েছিল। অক্টাল ৪-এর বাইনারি মান ১০০ (১১০ নয়), তাই সঠিক উত্তর (011111101.010100)₂।`
+        ]
+      },
+      {
+        title: `২. GSM ও CDMA নোটের তিনটি জরুরি সতর্কতা`,
+        body: [
+          `১) নামকরণ: ১৯৮২ সালে প্রতিষ্ঠানের নাম ছিল CEPT (ECPT নয়) এবং ফরাসি মূল নাম ছিল 'Groupe Spécial Mobile' ('Global Speciable Mobile' নয়)।`,
+          `২) GPRS গতি: নোটে দেওয়া ১১৫ kbps হলো ক্লাস-১০ ব্যবহারিক হার; তাত্ত্বিক সর্বোচ্চ ১৭১.২ kbps। পরীক্ষায় ১১৫ kbps মনে রাখা নিরাপদ।`,
+          `৩) বিদ্যুৎ খরচ: GSM হ্যান্ডসেটের সর্বোচ্চ ট্রান্সমিট পাওয়ার ৯০০ MHz ব্যান্ডে ২ ওয়াট ও ১৮০০ MHz-এ ১ ওয়াট। কিন্তু CDMA-র "২০০ মাইক্রোওয়াট" কোনো মানক নির্দিষ্ট সংখ্যা নয়—মূল ধারণা হলো CDMA তুলনামূলক কম বিদ্যুৎ খরচ করে ও ব্যাটারি বেশি চলে।`
+        ]
+      },
+      {
+        title: `৩. মাল্টিপল অ্যাক্সেস (ঘর, পালা, ভাষা, খোপ) ও স্পেকট্রাম কৌশল`,
+        body: [
+          `এক চ্যানেলে বহু গ্রাহক রাখার কৌশলগুলো: FDMA (1G) = প্রত্যেকে আলাদা ঘরে (কম্পাঙ্ক); TDMA (2G GSM) = এক ঘরে পালা করে কথা (সময়); CDMA (2G/3G) = এক ঘরে এক সময়ে ভিন্ন ভাষায় কথা (কোড); OFDMA (4G/5G) = সময় ও কম্পাঙ্কের ছোট খোপ।`,
+          `Carrier Aggregation দিয়ে কয়েকটি ব্যান্ড জুড়ে গতি বাড়ানো হয়। Dynamic Spectrum Sharing (DSS) একই ব্যান্ডে 4G ও 5G ভাগ করে চালায়। আর টাওয়ার থেকে কোর নেটওয়ার্কের সংযোগকে বলে ব্যাকহল—5G-র পূর্ণ গতির জন্য ব্যাকহল ফাইবার হওয়া দরকার।`
+        ]
+      },
+      {
+        title: `৪. 5G-র ভেতরের চারটি কারিগরি কৌশল (MIMO, স্লাইসিং, MEC, NSA/SA)`,
+        body: [
+          `Massive MIMO ও বিমফর্মিং: টাওয়ারে ৩২, ৬৪ বা তার বেশি অ্যান্টেনা একসঙ্গে সংকেত ফোনের দিকে সরু বিম আকারে পাঠায় (৬৪টি অ্যান্টেনায় বিমের প্রস্থ ~১.৬° ও লাভ ~১৮ dB)।`,
+          `নেটওয়ার্ক স্লাইসিং: সফটওয়্যারে একই বাস্তব নেটওয়ার্ককে হাসপাতাল, গেমার বা কারখানার জন্য আলাদা ভার্চুয়াল লেনে ভাগ করা।`,
+          `MEC (Multi-access Edge Computing): টাওয়ারের কাছেই সার্ভার রাখায় ল্যাটেন্সি কমে।`,
+          `NSA বনাম SA: NSA দ্রুত শুরু করতে 4G কোরের সঙ্গে 5G রেডিও চালায়; আর SA নিজস্ব 5G কোরে চলে ও পূর্ণ স্লাইসিং দেয়।`
+        ]
+      },
+      {
+        title: `৫. 6G গবেষণা কাঠামো (IMT-2030) ও ২০২৭–২০৩০ সময়সূচি`,
+        body: [
+          `ITU-R M.2160 (নভেম্বর ২০২৩)-এ IMT-2030 কাঠামোর ৬টি ব্যবহার ক্ষেত্র: 5G-র তিন ক্ষেত্রের উন্নত রূপ (Immersive, Hyper Reliable, Massive) ও তিনটি নতুন ক্ষেত্র (Ubiquitous Connectivity, AI and Communication, Integrated Sensing and Communication)।`,
+          `লক্ষ্যমাত্রা তুলনা (5G বনাম 6G): সর্বোচ্চ ডাউনলোড ২০ Gbps বনাম ৫০–২০০ Gbps; ল্যাটেন্সি ১ ms বনাম ০.১–১ ms; যন্ত্রের ঘনত্ব ১০ লাখ বনাম ১০ লাখ–১০ কোটি প্রতি বর্গকিমি।`,
+          `সময়সূচি: ২০২৭-এ WRC-27 (4.4–4.8, 7.125–8.4 ও 14.8–15.35 GHz যাচাই) ও 3GPP Rel-21 শুরু; ডিসেম্বর ২০২৮ Stage-3 ফ্রিজ; ২০২৯-এ প্রথম 6G স্পেসিফিকেশন; ২০৩০-এর দিকে বাণিজ্যিক ব্যবস্থা।`
+        ]
+      },
+      {
+        title: `৬. বাংলাদেশে ২০২৫–২০২৬ নীতি সংস্কার ও অপারেটর অবস্থান`,
+        body: [
+          `সেপ্টেম্বর ২০২৫-এর লাইসেন্স সংস্কার নীতিতে পুরোনো IGW/IIG/ICX/NIX-এর পরিবর্তে ANSP, NICSP, ICSP ও NTNSP কাঠামোর পরিকল্পনা নেওয়া হয়। ডিসেম্বর ২০২৫-এ টেলিযোগাযোগ (সংশোধন) অধ্যাদেশে কোনো অবস্থায় ইন্টারনেট বন্ধ না করার বিধান অনুমোদিত হয়।`,
+          `অপারেটর অবস্থান (আগস্ট ২০২৬): রবি ও গ্রামীণফোন বাণিজ্যিক 5G চালু করেছে (Opensignal গতি যথাক্রমে ১৬৯ ও ১৪০.৭ Mbps)। টেলিটকের ৪টি 5G সাইট (জুন ২০২৬) ও আরও ১,৬০০ সাইটের পরিকল্পনা রয়েছে; বাংলালিংকে আগস্ট ২০২৬ পর্যন্ত বাণিজ্যিক 5G নেই।`
+        ]
+      }
+    ];
+
+    const FLASHCARD_DATA = [
+      { cat: `সংখ্যা ও ইতিহাস`, q: `মার্টিন কুপার প্রথম হাতে-ধরা মোবাইল ফোন থেকে কল করেন কত সালে?`, a: `১৯৭৩ সালের ৩ এপ্রিল (মটোরোলার প্রকৌশলী হিসেবে; ১৯৪০ নয়)।` },
+      { cat: `সংখ্যা ও ইতিহাস`, q: `(375.24)₈ সংখ্যাটির সঠিক বাইনারি মান কত?`, a: `(011111101.010100)₂ — অক্টাল ৪ = ১০০ (পিডিএফের ১১০ ভুল)।` },
+      { cat: `সংখ্যা ও ইতিহাস`, q: `সমান শক্তিতে 700 MHz না 3.5 GHz—কোন ব্যান্ড বেশি দূরে যায় ও দেয়াল ভেদ করে?`, a: `700 MHz (কম্পাঙ্ক কম হলে তরঙ্গদৈর্ঘ্য বড় হয়, পাল্লা ও ভেদক্ষমতা বাড়ে)।` },
+      { cat: `GSM ও CDMA`, q: `১৯৮২ সালে GSM-এর প্রথম নাম ও নামকরণকারী সংস্থা কী ছিল?`, a: `সংস্থা CEPT (ECPT নয়) এবং নাম 'Groupe Spécial Mobile'।` },
+      { cat: `GSM ও CDMA`, q: `GSM ও CDMA-তে যথাক্রমে কোন অ্যাক্সেস পদ্ধতি ও কোন কার্ড ব্যবহৃত হয়?`, a: `GSM: TDMA + FDMA ও SIM কার্ড; CDMA: স্প্রেড স্পেকট্রাম ও RUIM কার্ড।` },
+      { cat: `GSM ও CDMA`, q: `কোন প্রযুক্তিকে 'Green Phone' বলা হয় এবং কেন?`, a: `CDMA-কে; কারণ এটি কম বিদ্যুৎ খরচ ও কম ইলেকট্রোম্যাগনেটিক রেডিয়েশন সৃষ্টি করে।` },
+      { cat: `প্রজন্ম (1G–6G)`, q: `IMT-2000, IMT-Advanced, IMT-2020 ও IMT-2030 কোন কোন প্রজন্মের ITU মান?`, a: `যথাক্রমে 3G, 4G, 5G এবং 6G।` },
+      { cat: `প্রজন্ম (1G–6G)`, q: `5G-র তিনটি ব্যবহার ক্ষেত্র কী কী এবং রিমোট সার্জারি কোনটিতে পড়ে?`, a: `eMBB, URLLC ও mMTC; রিমোট সার্জারি পড়ে URLLC-তে (~১ ms ল্যাটেন্সি)।` },
+      { cat: `প্রজন্ম (1G–6G)`, q: `1G থেকে 5G বিশ্বে প্রথম কোন কোন দেশে চালু হয়?`, a: `1G জাপান (১৯৭৯), 2G ফিনল্যান্ড (১৯৯১), 3G জাপান (২০০১), 4G সুইডেন-নরওয়ে (২০০৯), 5G দক্ষিণ কোরিয়া (২০১৯)।` },
+      { cat: `প্রজন্ম (1G–6G)`, q: `Non-Standalone (NSA) এবং Standalone (SA) 5G-র মূল পার্থক্য কী?`, a: `NSA চলে 4G কোর নেটওয়ার্কের ওপর 5G রেডিও নিয়ে; SA চলে নিজস্ব 5G কোরে।` },
+      { cat: `স্পেকট্রাম ও ওয়্যারলেস`, q: `Wi-Fi 4, 5, 6, 7 ও 8-এর IEEE 802.11 অক্ষর কোডগুলো কী?`, a: `4 = n, 5 = ac, 6 = ax, 7 = be, 8 = bn।` },
+      { cat: `স্পেকট্রাম ও ওয়্যারলেস`, q: `ব্লুটুথের IEEE মান, পাল্লা, পিকোনেটের গঠন ও নামের উৎস কী?`, a: `IEEE 802.15, পাল্লা ১০–১০০ মি., ১ নিয়ন্ত্রক + ৭ সক্রিয় যন্ত্র, ডেনিশ রাজা হ্যারাল্ড ব্লুটুথ।` },
+      { cat: `স্পেকট্রাম ও ওয়্যারলেস`, q: `NFC ও Li-Fi-র মাধ্যম ও প্রধান বৈশিষ্ট্য কী?`, a: `NFC: ১৩.৫৬ MHz (৪–১০ সেমি); Li-Fi: দৃশ্যমান LED আলো (IEEE 802.11bb, দেয়াল ভেদ করে না)।` },
+      { cat: `উপগ্রহ ও বাংলাদেশ`, q: `GEO উপগ্রহের উচ্চতা ও আলোর বেগে ন্যূনতম দেরি কত?`, a: `উচ্চতা ৩৫,৭৮৬ কিমি (প্রায় ৩৬ হাজার কিমি) এবং দেরি প্রায় ৪৭৭ মিলিসেকেন্ড।` },
+      { cat: `উপগ্রহ ও বাংলাদেশ`, q: `বাংলাদেশে 3G, 4G, পরীক্ষামূলক 5G ও বাণিজ্যিক 5G শুরুর তারিখ কী?`, a: `3G: ১৪ অক্টো ২০১২ (টেলিটক); 4G: ১৯ ফেব্রু ২০১৮; পরীক্ষামূলক 5G: ১২ ডিসে ২০২১; বাণিজ্যিক 5G: ১ সেপ্টে ২০২৫ (রবি ও জিপি)।` },
+      { cat: `উপগ্রহ ও বাংলাদেশ`, q: `বাংলাদেশ স্যাটেলাইট-১ ও Starlink-এর কক্ষপথ ও বাংলাদেশে চালুর তারিখ কী?`, a: `বাংলাদেশ স্যাটেলাইট-১: GEO (উৎক্ষেপণ ১২ মে ২০১৮); Starlink: LEO (বাংলাদেশে চালু ২০ মে ২০২৫)।` }
+    ];
+
+    const QUIZ_DATA = [
+      // অংশ ১: সংখ্যা পদ্ধতি, ইতিহাস ও তরঙ্গ (১–৪)
+      {
+        sec: `সংখ্যা ও ইতিহাস`,
+        q: `অক্টাল সংখ্যা (375.24)₈-কে বাইনারিতে রূপান্তর করলে সঠিক মান কোনটি হবে?`,
+        opts: [`(011111101.010110)₂`, `(011111101.010100)₂`, `(011110101.010100)₂`, `(11111101.010110)₂`],
+        ans: 1,
+        exp: `অক্টালের প্রতিটি অঙ্ক ৩ বিটের বাইনারিতে লেখা হয়: ৩=০১১, ৭=১১১, ৫=১০১, ২=০১০ এবং ৪=১০০। মূল পিডিএফের ভগ্নাংশে .০১০১১০ ভুল ছাপা ছিল।`
+      },
+      {
+        sec: `সংখ্যা ও ইতিহাস`,
+        q: `বাইনারি সংখ্যা (10101011.1011011)₂-এর সমতুল্য অক্টাল মান কত?`,
+        opts: [`(253.553)₈`, `(253.554)₈`, `(254.554)₈`, `(523.554)₈`],
+        ans: 1,
+        exp: `পূর্ণাংশে ডান থেকে বামে ৩ বিট (০১০ ১০১ ০১১ → ২৫৩) এবং ভগ্নাংশে বাম থেকে ডানে ৩ বিট (১০১ ১০১ ১০০ → ৫৫৪) গ্রুপ করে (253.554)₈ পাওয়া যায়।`
+      },
+      {
+        sec: `সংখ্যা ও ইতিহাস`,
+        q: `আধুনিক হাতে-ধরা মোবাইল ফোনের জনক মার্টিন কুপার প্রথম মোবাইল কল করেন কত সালে?`,
+        opts: [`১৯৪০ সালে`, `১৯৫০ সালে`, `১৯৭৩ সালের ৩ এপ্রিল`, `১৯৭৯ সালে`],
+        ans: 2,
+        exp: `মটোরোলা ১৯২৮ সালে পল গ্যালভিনের হাতে প্রতিষ্ঠিত হয়; মটোরোলার প্রকৌশলী মার্টিন কুপার ১৯৭৩ সালের ৩ এপ্রিল প্রথম হাতে-ধরা মোবাইল কল করেন (১৯৪০ সালে নয়)।`
+      },
+      {
+        sec: `সংখ্যা ও ইতিহাস`,
+        q: `সমান শক্তিতে কোন ব্যান্ডের বেতার তরঙ্গ সবচেয়ে দূরে যায় এবং দালান বেশি ভেদ করতে পারে?`,
+        opts: [`700 MHz`, `2.6 GHz`, `3.5 GHz`, `28 GHz`],
+        ans: 0,
+        exp: `তরঙ্গের নিয়ম (λ = c/f) অনুযায়ী কম্পাঙ্ক যত কম হয়, তরঙ্গদৈর্ঘ্য তত বড় হয় এবং পাল্লা ও দেয়াল ভেদ করার ক্ষমতা তত বেশি হয়।`
+      },
+
+      // অংশ ২: GSM ও CDMA (৫–৮)
+      {
+        sec: `GSM ও CDMA`,
+        q: `১৯৮২ সালে কোন ইউরোপীয় সংস্থা GSM-এর প্রাথমিক নাম রাখে 'Groupe Spécial Mobile'?`,
+        opts: [`ECPT`, `CEPT`, `ITU`, `3GPP`],
+        ans: 1,
+        exp: `নোটের 'ECPT' ও 'Global Speciable Mobile' ভুল; সঠিক সংস্থা CEPT এবং মূল ফরাসি নাম ছিল 'Groupe Spécial Mobile'।`
+      },
+      {
+        sec: `GSM ও CDMA`,
+        q: `GSM প্রযুক্তিতে কোন দুটি মাল্টিপল অ্যাক্সেস পদ্ধতির সমন্বয় ব্যবহার করা হয়?`,
+        opts: [`FDMA ও CDMA`, `TDMA ও CDMA`, `TDMA ও FDMA`, `OFDMA ও TDMA`],
+        ans: 2,
+        exp: `GSM হলো ২য় প্রজন্মের টেলিকম মানদণ্ড, যা Time Division Multiple Access (TDMA) এবং Frequency Division Multiple Access (FDMA)-এর সমন্বয়ে কাজ করে।`
+      },
+      {
+        sec: `GSM ও CDMA`,
+        q: `কম বিদ্যুৎ খরচ ও কম ইলেকট্রোম্যাগনেটিক রেডিয়েশনের কারণে কোন প্রযুক্তিকে 'Green Phone' বলা হয়?`,
+        opts: [`GSM`, `CDMA`, `AMPS`, `WiMAX`],
+        ans: 1,
+        exp: `১৯৯৩ সালে কোয়ালকম উদ্ভাবিত CDMA স্প্রেড স্পেকট্রাম পদ্ধতিতে চলে ও তুলনামূলক কম বিদ্যুৎ খরচ করে বলে একে Green Phone বলা হয়।`
+      },
+      {
+        sec: `GSM ও CDMA`,
+        q: `GSM এবং CDMA-এর তুলনায় নিচের কোন তথ্যটি সঠিক নয়?`,
+        opts: [
+          `GSM-এ আন্তর্জাতিক রোমিং সুবিধা রয়েছে`,
+          `CDMA-তে ডেটা ট্রান্সফার রেট ১৫৪–৬১৪ kbps`,
+          `GSM-এ SIM কার্ড ও CDMA-তে RUIM কার্ড ব্যবহৃত হয়`,
+          `CDMA-তে আন্তর্জাতিক রোমিং সুবিধা পাওয়া যায়`
+        ],
+        ans: 3,
+        exp: `উৎসের তুলনামূলক ছক অনুযায়ী GSM-এ আন্তর্জাতিক রোমিং সুবিধা রয়েছে, কিন্তু CDMA-তে আন্তর্জাতিক রোমিং সুবিধা পাওয়া যায় না।`
+      },
+
+      // অংশ ৩: প্রজন্ম 1G–6G ও 5G কৌশল (৯–১২)
+      {
+        sec: `প্রজন্ম (1G–6G)`,
+        q: `৪৪তম বিসিএস-এ '4G Standard প্রস্তুতকরণে সম্পৃক্ত' প্রশ্নের পরীক্ষায় গৃহীত সঠিক উত্তর কোন সংস্থা?`,
+        opts: [`ISO`, `ITU`, `ETSI`, `IEEE`],
+        ans: 1,
+        exp: `ITU শর্ত ঠিক করে ও নাম দেয় (IMT-Advanced), আর 3GPP প্রযুক্তি লেখে (LTE-Advanced); ৪৪তম BCS-এ পরীক্ষায় গৃহীত উত্তর ITU।`
+      },
+      {
+        sec: `প্রজন্ম (1G–6G)`,
+        q: `রিমোট সার্জারি বা স্বয়ংক্রিয় গাড়ির মতো প্রায় ১ মিলিসেকেন্ড কম দেরির কাজে 5G-র কোন ব্যবহার ক্ষেত্র প্রযোজ্য?`,
+        opts: [`eMBB`, `URLLC`, `mMTC`, `VoLTE`],
+        ans: 1,
+        exp: `URLLC (Ultra-Reliable Low-Latency Communications)-এর প্রধান চাহিদা প্রায় ১ ms ল্যাটেন্সি ও অত্যন্ত উচ্চ নির্ভরযোগ্যতা।`
+      },
+      {
+        sec: `প্রজন্ম (1G–6G)`,
+        q: `Non-Standalone (NSA) 5G নেটওয়ার্কের ক্ষেত্রে কোন বক্তব্যটি সত্য?`,
+        opts: [
+          `এতে 5G রেডিও ও নিজস্ব 5G কোর নেটওয়ার্ক লাগে`,
+          `এতে 5G রেডিও 4G কোর নেটওয়ার্কের সঙ্গে চলে`,
+          `এটি কেবল উপগ্রহের মাধ্যমে চলে`,
+          `এর জন্য 4G পুরোপুরি বন্ধ করতে হয়`
+        ],
+        ans: 1,
+        exp: `দ্রুত ও কম খরচে সেবা চালু করতে অপারেটররা NSA বেছে নেয়, যেখানে 4G কোরের ওপর 5G রেডিও চলে।`
+      },
+      {
+        sec: `প্রজন্ম (1G–6G)`,
+        q: `৬জি (6G)-এর জন্য ITU প্রদত্ত কাঠামো 'IMT-2030' কোন সুপারিশ দলিলে প্রকাশিত হয়েছে?`,
+        opts: [`ITU-R M.2160`, `3GPP Release 15`, `IEEE 802.11bn`, `IMT-2020`],
+        ans: 0,
+        exp: `নভেম্বর ২০২৩-এ ITU-R M.2160 সুপারিশে IMT-2030 (৬ ব্যবহার ক্ষেত্র ও ১৫ সক্ষমতা) প্রকাশিত হয়; বাণিজ্যিক 6G প্রায় ২০৩০ সালে প্রত্যাশিত।`
+      },
+
+      // অংশ ৪: স্পেকট্রাম ও ওয়্যারলেস (১৩–১৬)
+      {
+        sec: `স্পেকট্রাম ও ওয়্যারলেস`,
+        q: `Wi-Fi 6 এবং Wi-Fi 7 যথাক্রমে কোন দুটি IEEE 802.11 মানের বাণিজ্যিক নাম?`,
+        opts: [`802.11ac ও 802.11ax`, `802.11n ও 802.11ac`, `802.11ax ও 802.11be`, `802.11be ও 802.11bn`],
+        ans: 2,
+        exp: `“এন চার, এসি পাঁচ, এএক্স ছয়, বিই সাত” — অর্থাৎ Wi-Fi 6 = 802.11ax এবং Wi-Fi 7 = 802.11be (Wi-Fi 8 হবে 802.11bn)।`
+      },
+      {
+        sec: `স্পেকট্রাম ও ওয়্যারলেস`,
+        q: `৪০তম, ৪১তম ও ৪৩তম বিসিএস-এর তথ্যের আলোকে ব্লুটুথ সম্পর্কে কোন বিবরণটি সঠিক?`,
+        opts: [
+          `ডেনিশ রাজা, IEEE 802.15, PAN ও ১+৭ পিকোনেট`,
+          `সুইডিশ বিজ্ঞানী, IEEE 802.11, LAN ও ১+৮ পিকোনেট`,
+          `ডেনিশ রাজা, IEEE 802.16, MAN ও ১+৭ পিকোনেট`,
+          `জার্মান প্রকৌশলী, IEEE 802.3, PAN ও ১+৫ পিকোনেট`
+        ],
+        ans: 0,
+        exp: `ব্লুটুথ নাম ডেনিশ রাজা হ্যারাল্ড ব্লুটুথের নামে; এটি PAN (৪০তম), পাল্লা ১০–১০০ মি. (৪১তম), IEEE 802.15 (৪৩তম) এবং পিকোনেটে ১ নিয়ন্ত্রক + ৭ সক্রিয় যন্ত্র।`
+      },
+      {
+        sec: `স্পেকট্রাম ও ওয়্যারলেস`,
+        q: `ঢাকা মেট্রোর Rapid Pass বা ফোন ট্যাপ পেমেন্টে ব্যবহৃত NFC কোন কম্পাঙ্কে ও কত দূরত্বে কাজ করে?`,
+        opts: [`2.4 GHz; ১০–১০০ মিটার`, `13.56 MHz; ৪–১০ সেন্টিমিটার`, `5 GHz; ৩০–৫০ মিটার`, `700 MHz; ৩৫ কিলোমিটার`],
+        ans: 1,
+        exp: `NFC (Near Field Communication) 13.56 MHz কম্পাঙ্কে ৪–১০ সেন্টিমিটারের মধ্যে কাজ করে; অল্প দূরত্ব এর নিরাপত্তার সুবিধা।`
+      },
+      {
+        sec: `স্পেকট্রাম ও ওয়্যারলেস`,
+        q: `অফিসের গোপন কক্ষে দেয়াল ভেদ না করা দৃশ্যমান আলোর নেটওয়ার্ক (Li-Fi) ও তারযুক্ত ইথারনেটের IEEE মান কোন দুটি?`,
+        opts: [
+          `Li-Fi (802.11bb) ও Ethernet (802.3)`,
+          `WiMAX (802.16) ও Zigbee (802.15.4)`,
+          `Li-Fi (802.16) ও Ethernet (802.11)`,
+          `Infrared ও Wi-Fi (802.3)`
+        ],
+        ans: 0,
+        exp: `Li-Fi দৃশ্যমান LED আলো ব্যবহার করে (IEEE 802.11bb, দেয়াল ভেদ করে না), আর ইথারনেট হলো তারের মান IEEE 802.3 (ওয়্যারলেস নয়)।`
+      },
+
+      // অংশ ৫: স্যাটেলাইট ও বাংলাদেশ (১৭–২০)
+      {
+        sec: `উপগ্রহ ও বাংলাদেশ`,
+        q: `জিওস্টেশনারি (GEO) উপগ্রহের ইন্টারনেটে দেরি (প্রায় ৪৭৭ ms) বেশি হওয়ার প্রধান কারণ কী?`,
+        opts: [
+          `উপগ্রহটি পুরোনো প্রযুক্তির`,
+          `উপগ্রহটি প্রায় ৩৫,৭৮৬ কিমি দূরে অবস্থিত`,
+          `এতে কেবল শব্দতরঙ্গ ব্যবহৃত হয়`,
+          `এটি কেবল রাতে কাজ করে`
+        ],
+        ans: 1,
+        exp: `GEO উপগ্রহ পৃথিবী থেকে ৩৫,৭৮৬ কিমি (প্রায় ৩৬ হাজার কিমি) উচ্চতায় স্থির থাকে; আলোর বেগেও সংকেত যাওয়া-আসায় প্রায় অর্ধেক সেকেন্ড লাগে।`
+      },
+      {
+        sec: `উপগ্রহ ও বাংলাদেশ`,
+        q: `'বাংলাদেশ স্যাটেলাইট-১' সম্পর্কে নিচের কোন তথ্যটি নির্ভুল?`,
+        opts: [
+          `এটি একটি LEO উপগ্রহ এবং Starlink পরিচালনা করে`,
+          `এটি BSCL পরিচালিত GEO উপগ্রহ (১১৯.১° পূর্ব) ও মার্চ ২০২৫-এ নাম বদলেছে`,
+          `এটি ২০২৫ সালের ২০ মে উৎক্ষেপণ করা হয়`,
+          `এর ট্রান্সপন্ডার সংখ্যা ১০০টি`
+        ],
+        ans: 1,
+        exp: `১২ মে ২০১৮ উৎক্ষেপিত ৪০ ট্রান্সপন্ডারের এই GEO উপগ্রহটি BSCL চালায়; মার্চ ২০২৫-এ 'বঙ্গবন্ধু স্যাটেলাইট-১' থেকে এর নাম পরিবর্তন হয়।`
+      },
+      {
+        sec: `উপগ্রহ ও বাংলাদেশ`,
+        q: `বাংলাদেশে যথাক্রমে প্রথম বাণিজ্যিক 5G এবং প্রথম পরীক্ষামূলক 5G সেবা কারা ও কবে চালু করে?`,
+        opts: [
+          `টেলিটক (২০২১) ও বাংলালিংক (২০২৫)`,
+          `রবি ও গ্রামীণফোন (১ সেপ্টেম্বর ২০২৫) ও টেলিটক (১২ ডিসেম্বর ২০২১)`,
+          `গ্রামীণফোন (২০১৮) ও রবি (২০২১)`,
+          `টেলিটক (১ সেপ্টেম্বর ২০২৫) ও গ্রামীণফোন (১২ ডিসেম্বর ২০২১)`
+        ],
+        ans: 1,
+        exp: `দেশে পরীক্ষামূলক 5G চালু করে টেলিটক (১২ ডিসেম্বর ২০২১), আর বাণিজ্যিক 5G শুরু করে রবি ও গ্রামীণফোন (১ সেপ্টেম্বর ২০২৫)।`
+      },
+      {
+        sec: `উপগ্রহ ও বাংলাদেশ`,
+        q: `২০২৬ সালের জানুয়ারিতে বাংলাদেশের প্রথম 700 MHz ব্যান্ড নিলামে একমাত্র ক্রেতা হিসেবে ১০ MHz নেয় কোন অপারেটর?`,
+        opts: [`রবি`, `বাংলালিংক`, `গ্রামীণফোন`, `টেলিটক`],
+        ans: 2,
+        exp: `জানুয়ারি ২০২৬-এ 700 MHz নিলামে একমাত্র ক্রেতা ছিল গ্রামীণফোন (১০ MHz, প্রতি MHz ২৩৭ কোটি টাকা); পরে আগস্ট ২০২৬-এ টেলিটক ১০ MHz পায়।`
+      }
+    ];
+
+    let appState = {
+      theme: 'light',
+      activeTab: 'overview',
+      refCategory: 'সব',
+      refQuery: '',
+      timelineFilter: 'সব',
+      fcFilter: 'সব',
+      fcIndex: 0,
+      fcFlipped: false,
+      fcMastered: [],
+      quizAnswers: {}
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === 'dark' ? 'dark' : 'light';
+      if (appState.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      const lbl = document.getElementById('theme-toggle-label');
+      const icon = document.getElementById('theme-icon-svg');
+      if (lbl) lbl.textContent = appState.theme === 'dark' ? 'দিনের মোড' : 'রাতের মোড';
+      if (icon) {
+        icon.innerHTML = appState.theme === 'dark'
+          ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      persistState();
+    }
+
+    function activateNavChip(secId) {
+      const chips = document.querySelectorAll('#sticky-nav-chips .nav-chip');
+      chips.forEach(function(ch) {
+        if (ch.dataset.nav === secId) {
+          ch.classList.add('is-active');
+        } else {
+          ch.classList.remove('is-active');
+        }
+      });
+    }
+
+    function selectStudyTab(tabId) {
+      appState.activeTab = tabId;
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach(function(btn) {
+        const isMatch = btn.id === `tab-${tabId}`;
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      panels.forEach(function(panel) {
+        if (panel.id === `panel-${tabId}`) {
+          panel.classList.add('is-active');
+        } else {
+          panel.classList.remove('is-active');
+        }
+      });
+      persistState();
+    }
+
+    function renderReferenceTable() {
+      const tbody = document.getElementById('ref-table-body');
+      const countEl = document.getElementById('ref-count-label');
+      const tableWrap = document.getElementById('ref-table-wrap');
+      const emptyEl = document.getElementById('ref-empty-state');
+      if (!tbody || !countEl || !tableWrap || !emptyEl) return;
+
+      const q = (appState.refQuery || '').trim().toLowerCase();
+      const cat = appState.refCategory || 'সব';
+
+      const filtered = REF_DATA.filter(function(row) {
+        const matchCat = cat === 'সব' || row.cat === cat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = `${row.topic} ${row.fact} ${row.cat} ${row.note}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      countEl.textContent = `মোট ${toBn(REF_DATA.length)}টি তথ্যের মধ্যে ${toBn(filtered.length)}টি দেখানো হচ্ছে`;
+
+      if (filtered.length === 0) {
+        tableWrap.style.display = 'none';
+        emptyEl.style.display = 'flex';
+        tbody.innerHTML = '';
+        return;
+      }
+
+      tableWrap.style.display = 'block';
+      emptyEl.style.display = 'none';
+
+      tbody.innerHTML = filtered.map(function(row) {
+        return `<tr>
+          <td data-label="বিষয়"><strong>${row.topic}</strong></td>
+          <td data-label="সঠিক তথ্য / মান">${row.fact}</td>
+          <td data-label="বিভাগ"><span class="index-badge">${row.cat}</span></td>
+          <td data-label="পরীক্ষার বিশেষ নোট">${row.note}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function filterReferenceTable() {
+      const inp = document.getElementById('ref-search-input');
+      appState.refQuery = inp ? inp.value : '';
+      renderReferenceTable();
+      persistState();
+    }
+
+    function setRefCategory(cat, btnEl) {
+      appState.refCategory = cat;
+      const btns = document.querySelectorAll('#ref-cat-chips .filter-chip');
+      btns.forEach(function(b) { b.classList.remove('is-active'); });
+      if (btnEl) btnEl.classList.add('is-active');
+      renderReferenceTable();
+      persistState();
+    }
+
+    function resetReferenceFilters() {
+      appState.refCategory = 'সব';
+      appState.refQuery = '';
+      const inp = document.getElementById('ref-search-input');
+      if (inp) inp.value = '';
+      const btns = document.querySelectorAll('#ref-cat-chips .filter-chip');
+      btns.forEach(function(b) {
+        if (b.dataset.cat === 'সব') b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+      renderReferenceTable();
+      persistState();
+    }
+
+    function renderTimeline() {
+      const wrap = document.getElementById('timeline-container');
+      if (!wrap) return;
+      const filter = appState.timelineFilter || 'সব';
+      const items = TIMELINE_DATA.filter(function(item) {
+        return filter === 'সব' || item.cat === filter;
+      });
+      wrap.innerHTML = items.map(function(item) {
+        return `<article class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-top">
+            <span class="timeline-year">${item.year}</span>
+            <span class="timeline-tag">${item.cat}</span>
+          </div>
+          <h3>${item.title}</h3>
+          <p>${item.desc}</p>
+        </article>`;
+      }).join('');
+    }
+
+    function filterTimeline(cat, btnEl) {
+      appState.timelineFilter = cat;
+      if (btnEl && btnEl.parentElement) {
+        const siblings = btnEl.parentElement.querySelectorAll('.filter-chip');
+        siblings.forEach(function(b) { b.classList.remove('is-active'); });
+        btnEl.classList.add('is-active');
+      }
+      renderTimeline();
+      persistState();
+    }
+
+    function renderAccordions() {
+      const stack = document.getElementById('accordion-stack');
+      if (!stack) return;
+      stack.innerHTML = ACCORDION_DATA.map(function(acc, idx) {
+        const isFirst = idx === 0;
+        const bodyHtml = acc.body.map(function(p) { return `<p>${p}</p>`; }).join('');
+        return `<div class="accordion-item">
+          <button type="button" class="accordion-trigger" id="acc-btn-${idx}" aria-expanded="${isFirst ? 'true' : 'false'}" aria-controls="acc-panel-${idx}" onclick="toggleAccordion(${idx})">
+            <span>${acc.title}</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="acc-panel-${idx}" class="accordion-panel ${isFirst ? 'is-open' : ''}" role="region" aria-labelledby="acc-btn-${idx}">
+            <div class="accordion-body">${bodyHtml}</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleAccordion(idx) {
+      const btn = document.getElementById(`acc-btn-${idx}`);
+      const panel = document.getElementById(`acc-panel-${idx}`);
+      if (!btn || !panel) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) panel.classList.remove('is-open');
+      else panel.classList.add('is-open');
+    }
+
+    function getFilteredFlashcards() {
+      const f = appState.fcFilter || 'সব';
+      if (f === 'সব') return FLASHCARD_DATA.map(function(c, i) { return { item: c, origIdx: i }; });
+      return FLASHCARD_DATA.map(function(c, i) { return { item: c, origIdx: i }; })
+        .filter(function(entry) { return entry.item.cat === f; });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      if (appState.fcIndex < 0) appState.fcIndex = list.length - 1;
+
+      const current = list[appState.fcIndex];
+      const frontCat = document.getElementById('fc-front-cat');
+      const frontTxt = document.getElementById('fc-front-text');
+      const backTxt = document.getElementById('fc-back-text');
+      const progTxt = document.getElementById('fc-progress-text');
+      const cardBtn = document.getElementById('flashcard-btn');
+      const masterBtn = document.getElementById('fc-master-btn');
+
+      if (frontCat) frontCat.textContent = `প্রশ্ন · ${current.item.cat}`;
+      if (frontTxt) frontTxt.textContent = current.item.q;
+      if (backTxt) backTxt.textContent = current.item.a;
+      if (progTxt) {
+        progTxt.textContent = `কার্ড ${toBn(appState.fcIndex + 1)} / ${toBn(list.length)} · জানা হয়েছে: ${toBn(appState.fcMastered.length)}টি`;
+      }
+      if (cardBtn) {
+        if (appState.fcFlipped) cardBtn.classList.add('is-flipped');
+        else cardBtn.classList.remove('is-flipped');
+      }
+      if (masterBtn) {
+        const isMastered = appState.fcMastered.indexOf(current.origIdx) !== -1;
+        masterBtn.textContent = isMastered ? 'জানা হয়েছে (বাতিল করুন)' : 'জানা হয়েছে হিসেবে চিহ্নিত করুন';
+        if (isMastered) {
+          masterBtn.classList.remove('btn-secondary');
+          masterBtn.classList.add('btn-positive');
+        } else {
+          masterBtn.classList.remove('btn-positive');
+          masterBtn.classList.add('btn-secondary');
+        }
+      }
+    }
+
+    function filterFlashcards(cat) {
+      appState.fcFilter = cat;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function toggleFlashcardMastered() {
+      const list = getFilteredFlashcards();
+      const current = list[appState.fcIndex];
+      if (!current) return;
+      const pos = appState.fcMastered.indexOf(current.origIdx);
+      if (pos === -1) appState.fcMastered.push(current.origIdx);
+      else appState.fcMastered.splice(pos, 1);
+      renderFlashcard();
+      persistState();
+    }
+
+    const OPT_LETTERS = ['ক', 'খ', 'গ', 'ঘ'];
+
+    var quizPageIdx = 0;
+var quizVisibleTotal = 0;
+function quizPagerHtml() {
+  var total = quizVisibleTotal || 1;
+  var prevDis = quizPageIdx === 0 ? `disabled` : ``;
+  var isLast = quizPageIdx >= total - 1;
+  return `<div class="quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);"><button type="button" class="btn" id="quiz-prev-btn" ${prevDis} onclick="quizPrevPage()">পূর্ববর্তী প্রশ্ন</button><span class="dossier-meta">প্রশ্ন ${toBn(quizPageIdx + 1)} / ${toBn(total)}</span><button type="button" class="btn" id="quiz-next-btn" onclick="quizNextPage()">${isLast ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button></div>`;
+}
+function quizPrevPage() {
+  if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); }
+}
+function quizNextPage() {
+  if (quizPageIdx < quizVisibleTotal - 1) { quizPageIdx++; renderQuiz(); }
+  else {
+    var sum = document.querySelector(`[id*="quiz-summary"], [id*="quiz-stats"], [id*="quiz-scoreboard"], [id*="quiz-result"], [id*="quiz-final"]`);
+    if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+function renderQuiz() {
+      const listEl = document.getElementById('quiz-list');
+      if (!listEl) return;
+
+            quizVisibleTotal = QUIZ_DATA.length;
+      if (quizPageIdx >= quizVisibleTotal) quizPageIdx = Math.max(0, quizVisibleTotal - 1);
+      listEl.innerHTML = QUIZ_DATA.slice(quizPageIdx, quizPageIdx + 1).map(function(item, qIdx) {
+        qIdx = quizPageIdx;
+        const chosen = appState.quizAnswers[qIdx];
+        const isAnswered = typeof chosen === 'number';
+        const isCorrect = isAnswered && chosen === item.ans;
+
+        const optsHtml = item.opts.map(function(opt, oIdx) {
+          let cls = 'quiz-opt-btn';
+          if (isAnswered) {
+            if (oIdx === item.ans) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})">
+            <span class="bn-num"><strong>${OPT_LETTERS[oIdx]})</strong></span>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+
+        let fbClass = 'quiz-feedback';
+        let fbTitle = '';
+        if (isAnswered) {
+          fbClass += isCorrect ? ' is-visible is-right' : ' is-visible is-wrong';
+          fbTitle = isCorrect ? 'সঠিক উত্তর!' : `ভুল উত্তর — সঠিক উত্তর: ${OPT_LETTERS[item.ans]}) ${item.opts[item.ans]}`;
+        }
+
+        return `<article class="quiz-card" id="quiz-card-${qIdx}">
+          <div class="quiz-q-header">
+            <span class="index-badge bn-num">প্রশ্ন ${toBn(qIdx + 1)} / ${toBn(QUIZ_DATA.length)}</span>
+            <span class="timeline-tag">${item.sec}</span>
+          </div>
+          <h3 class="quiz-q-title">${item.q}</h3>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="${fbClass}">
+            <strong>${fbTitle}</strong>
+            <span><strong>ব্যাখ্যা:</strong> ${item.exp}</span>
+          </div>
+        </article>`;
+      }).join('') + quizPagerHtml();
+
+      updateQuizScoreboard();
+    }
+
+    function updateQuizScoreboard() {
+      const answeredEl = document.getElementById('quiz-answered-count');
+      const correctEl = document.getElementById('quiz-correct-count');
+      const percentEl = document.getElementById('quiz-percent-count');
+      const fillEl = document.getElementById('quiz-progress-fill');
+      const summaryPanel = document.getElementById('quiz-summary-panel');
+      const verdictEl = document.getElementById('quiz-final-verdict');
+      const breakdownEl = document.getElementById('quiz-breakdown-grid');
+
+      const total = QUIZ_DATA.length;
+      let answered = 0;
+      let correct = 0;
+      const secStats = {};
+
+      QUIZ_DATA.forEach(function(item, idx) {
+        if (!secStats[item.sec]) secStats[item.sec] = { total: 0, right: 0 };
+        secStats[item.sec].total += 1;
+        const chosen = appState.quizAnswers[idx];
+        if (typeof chosen === 'number') {
+          answered += 1;
+          if (chosen === item.ans) {
+            correct += 1;
+            secStats[item.sec].right += 1;
+          }
+        }
+      });
+
+      const pct = answered > 0 ? Math.round((correct / total) * 100) : 0;
+      const progressPct = Math.round((answered / total) * 100);
+
+      if (answeredEl) answeredEl.textContent = `${toBn(answered)} / ${toBn(total)}`;
+      if (correctEl) correctEl.textContent = `${toBn(correct)}টি`;
+      if (percentEl) percentEl.textContent = `${toBn(pct)}%`;
+      if (fillEl) fillEl.style.width = `${progressPct}%`;
+
+      if (summaryPanel && verdictEl && breakdownEl) {
+        if (answered === total) {
+          summaryPanel.style.display = 'flex';
+          let comment = 'চমৎকার প্রস্তুতি! অধ্যায়টি আপনার খুব ভালোভাবে আয়ত্ত হয়েছে।';
+          if (pct < 50) comment = 'আরও একবার মূল পাঠ ও সংশোধনগুলো পড়ে চেষ্টা করুন।';
+          else if (pct < 80) comment = 'ভালো হয়েছে! ভুল হওয়া প্রশ্নগুলোর ব্যাখ্যা দেখে আরেকবার চর্চা করুন।';
+
+          verdictEl.textContent = `আপনি মোট ${toBn(total)}টি প্রশ্নের মধ্যে ${toBn(correct)}টি সঠিক উত্তর দিয়েছেন (${toBn(pct)}%)। ${comment}`;
+
+          breakdownEl.innerHTML = Object.keys(secStats).map(function(secName) {
+            const st = secStats[secName];
+            return `<div class="breakdown-tile">
+              <div class="stat-tile-lbl">${secName}</div>
+              <div class="stat-tile-val bn-num">${toBn(st.right)} / ${toBn(st.total)}</div>
+            </div>`;
+          }).join('');
+        } else {
+          summaryPanel.style.display = 'none';
+        }
+      }
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (typeof appState.quizAnswers[qIdx] === 'number') return;
+      appState.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function retryQuiz() {
+      quizPageIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+      const quizSec = document.getElementById('sec-quiz');
+      if (quizSec) quizSec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scroll-progress-bar');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    function setupSectionObserver() {
+      const sections = document.querySelectorAll('main .section-block');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            activateNavChip(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(function(sec) { obs.observe(sec); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.refCategory) appState.refCategory = saved.refCategory;
+            if (typeof saved.refQuery === 'string') appState.refQuery = saved.refQuery;
+            if (saved.timelineFilter) appState.timelineFilter = saved.timelineFilter;
+            if (saved.fcFilter) appState.fcFilter = saved.fcFilter;
+            if (typeof saved.fcIndex === 'number') appState.fcIndex = saved.fcIndex;
+            if (typeof saved.fcFlipped === 'boolean') appState.fcFlipped = saved.fcFlipped;
+            if (Array.isArray(saved.fcMastered)) appState.fcMastered = saved.fcMastered;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {}
+      }
+
+      applyTheme(appState.theme);
+      selectStudyTab(appState.activeTab);
+
+      const refInput = document.getElementById('ref-search-input');
+      if (refInput) refInput.value = appState.refQuery;
+      const refBtns = document.querySelectorAll('#ref-cat-chips .filter-chip');
+      refBtns.forEach(function(b) {
+        if (b.dataset.cat === appState.refCategory) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+      renderReferenceTable();
+
+      const tlBtns = document.querySelectorAll('#timeline-filter-chips .filter-chip');
+      tlBtns.forEach(function(b) {
+        if (b.dataset.tcat === appState.timelineFilter) b.classList.add('is-active');
+        else b.classList.remove('is-active');
+      });
+      renderTimeline();
+      renderAccordions();
+
+      const fcSelect = document.getElementById('fc-topic-select');
+      if (fcSelect) fcSelect.value = appState.fcFilter;
+      renderFlashcard();
+
+      renderQuiz();
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+      setupSectionObserver();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+try{if(typeof Chart!=='undefined'){var c=document.getElementById('ict-chart-3');if(c){new Chart(c,{type:'bar',data:{labels:["1G", "2G", "3G", "4G", "5G"],datasets:[{label:'সংখ্যা',data:[1979, 1991, 2001, 2009, 2019],backgroundColor:['#174957','#d99000','#2b6e52','#b84a39','#2f3e75','#785008']}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,title:{display:true,text:'চালুর সাল'}},x:{title:{display:true,text:'প্রজন্ম'}}}}});}}}catch(e){}
+});
+</script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

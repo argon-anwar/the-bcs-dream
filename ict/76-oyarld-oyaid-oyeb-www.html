@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm paper-like light surfaces (Briefing foundation) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #52555a;
+
+      /* Rules & borders */
+      --outline: #17181a;
+      --outline-variant: #dcd7cb;
+
+      /* Deep teal & indigo accents with soft highlight */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #2b3a67;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --soft-highlight: #fef6db;
+      --soft-teal: #e6f1f4;
+      --soft-indigo: #eaedf7;
+
+      /* Semantic states */
+      --positive: #1b6b45;
+      --positive-bg: #e7f4ed;
+      --warning: #8f5300;
+      --warning-bg: #fef3dc;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b3a67;
+      --data-4: #2b6e52;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale (dashboard/explorer) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.15vw, 1.03125rem);
+      --label-size: 0.8125rem;
+
+      /* Radii & effects */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      --badge-radius: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 10px rgba(23, 24, 26, 0.04);
+      --card-shadow-hover: 0 6px 18px rgba(31, 78, 95, 0.09);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a3038;
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a6acb5;
+      --outline: #e2dfd7;
+      --outline-variant: #2e343e;
+      --primary: #57b4cf;
+      --on-primary: #0b1417;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #8ea6ec;
+      --on-secondary: #0f1526;
+      --tertiary: #f2b705;
+      --soft-highlight: #282214;
+      --soft-teal: #172b33;
+      --soft-indigo: #1c2235;
+      --positive: #4cc38a;
+      --positive-bg: #142a20;
+      --warning: #f5b841;
+      --warning-bg: #292112;
+      --error: #f97066;
+      --error-bg: #321817;
+      --on-error: #17181a;
+      --data-1: #57b4cf;
+      --data-2: #f2b705;
+      --data-3: #8ea6ec;
+      --data-4: #4cc38a;
+      --data-context: #4a515d;
+      --focus: #57b4cf;
+      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+    h2, h3 { font-family: var(--font-subhead); }
+    p { margin: 0 0 var(--space-sm) 0; }
+    ul, ol { margin: 0 0 var(--space-sm) 0; padding-left: 1.25rem; }
+    li { margin-bottom: var(--space-xs); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--surface-container);
+      color: var(--primary);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      word-break: break-word;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top scroll progress */
+    .scroll-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: transparent;
+      z-index: 60;
+      pointer-events: none;
+    }
+    .scroll-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width 80ms linear;
+    }
+
+    /* Layout shell */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Header & Dossier bar */
+    .site-header {
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover {
+      background: var(--surface-container);
+      box-shadow: var(--card-shadow);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--soft-teal);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: var(--space-xs);
+    }
+    .hero-subtitle {
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      max-width: 72ch;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .kpi-card--indigo { border-top-color: var(--secondary); }
+    .kpi-card--gold { border-top-color: var(--primary-container); }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Primary Tab Bar */
+    .tab-nav-wrap {
+      margin-bottom: var(--space-sm);
+    }
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-badge {
+      font-size: 0.75rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded-full);
+      background: rgba(255, 255, 255, 0.22);
+      color: inherit;
+    }
+    .tab-btn:not([aria-selected="true"]) .tab-badge {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sticky Section Chips */
+    .sticky-chips-bar {
+      position: sticky;
+      top: 3px;
+      z-index: 30;
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .chips-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .section-chip {
+      min-height: 36px;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .section-chip:hover, .section-chip.is-active {
+      background: var(--soft-teal);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .scroll-pct-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.is-active {
+      display: block;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section blocks */
+    .content-section {
+      margin-bottom: var(--space-xl);
+      scroll-margin-top: 76px;
+    }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1.5px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--soft-teal);
+      color: var(--primary);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .section-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Summary Card ("মূল কথা") */
+    .mul-kotha-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .mul-kotha-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .mul-kotha-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .mul-kotha-list {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+    .mul-kotha-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Exam Callout ("পরীক্ষায় আসে") */
+    .exam-callout {
+      background: var(--soft-highlight);
+      border: 1px solid var(--primary-container);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .exam-callout-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Conflict Resolution Card */
+    .conflict-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .conflict-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .conflict-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .info-card h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .tag-pill {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.12rem 0.5rem;
+      border-radius: var(--badge-radius);
+      background: var(--soft-indigo);
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Interactive Figure / Simulator Panels */
+    .interactive-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      margin-bottom: var(--space-lg);
+    }
+    .panel-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .ctrl-btn {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .ctrl-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .ctrl-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Timeline Buttons */
+    .timeline-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .year-btn {
+      min-height: 44px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .year-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-detail {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* URL Anatomy Interactive */
+    .url-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      margin-bottom: var(--space-md);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.95rem;
+      word-break: break-all;
+    }
+    .url-part-btn {
+      min-height: 44px;
+      padding: 0.25rem 0.45rem;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .url-part-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Box model & Live Sandbox */
+    .split-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .box-model-stage {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+    }
+    .bm-margin {
+      border: 2px dashed var(--secondary);
+      background: var(--soft-indigo);
+      transition: padding var(--dur-short) var(--ease-out);
+      text-align: center;
+    }
+    .bm-border {
+      background: var(--primary-container);
+      transition: padding var(--dur-short) var(--ease-out);
+    }
+    .bm-padding {
+      background: var(--soft-teal);
+      transition: padding var(--dur-short) var(--ease-out);
+    }
+    .bm-content {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      border: 1px solid var(--outline-variant);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .code-editor, .select-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .code-editor {
+      min-height: 165px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    .preview-box {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 165px;
+    }
+
+    /* Searchable Tables */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .search-group {
+      flex: 1 1 240px;
+      max-width: 420px;
+    }
+    .count-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding-bottom: 0.45rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.75rem var(--space-md);
+      border-bottom: 1.5px solid var(--outline);
+    }
+    .data-table td {
+      padding: 0.7rem var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.9375rem;
+    }
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    .empty-row {
+      text-align: center;
+      color: var(--on-surface-variant);
+      padding: var(--space-lg);
+    }
+
+    /* Accordions (<details>) */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    details.acc-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+    details.acc-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 48px;
+      background: var(--surface-container-low);
+    }
+    details.acc-item summary::-webkit-details-marker { display: none; }
+    details.acc-item[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+    .acc-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    details.acc-item[open] .acc-chevron {
+      transform: rotate(180deg);
+    }
+    .acc-body {
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Flashcards */
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .flashcard-stage {
+      perspective: 1100px;
+      margin-bottom: var(--space-md);
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 270px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+    }
+    .flashcard.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .fc-face--back {
+      transform: rotateY(180deg);
+      background: var(--soft-teal);
+      border-color: var(--primary);
+    }
+    .fc-q {
+      font-family: var(--font-headline);
+      font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .fc-a {
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .fc-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .btn-positive {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--positive);
+      background: var(--positive-bg);
+      color: var(--positive);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .btn-warning {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--warning);
+      background: var(--warning-bg);
+      color: var(--warning);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    /* Quiz */
+    .quiz-summary-bar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+    }
+    .stat-ok { color: var(--positive); }
+    .stat-err { color: var(--error); }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .quiz-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-q-text {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      padding: 0.65rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .quiz-opt:disabled {
+      cursor: default;
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-exp {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--soft-highlight);
+      border-left: 4px solid var(--primary-container);
+      font-size: 0.9375rem;
+    }
+    .final-score-card {
+      background: var(--soft-teal);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      text-align: center;
+    }
+
+    /* SVG Diagram boxes */
+    .svg-box {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--card-border);
+    }
+    .svg-box svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xl);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile adjustments (<= 640px, 360px safe) */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .interactive-panel, .mul-kotha-card, .exam-callout, .conflict-box, .quiz-card {
+        padding: var(--space-md);
+      }
+      .fc-face {
+        padding: var(--space-md);
+      }
+      .tab-btn {
+        font-size: 0.875rem;
+        padding: 0.45rem 0.7rem;
+      }
+      .data-table th, .data-table td {
+        padding: 0.55rem 0.6rem;
+        font-size: 0.875rem;
+      }
+
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+      .data-table tr { margin-bottom: var(--space-sm); border: var(--card-border); border-radius: var(--rounded); padding: var(--space-xs) var(--space-sm); }
+      .data-table td { border: none; padding: 0.35rem 0; text-align: left; }
+      .data-table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.75rem; color: var(--on-surface-variant); }
+      .table-wrap { overflow: visible; }
+      .btn-primary, .btn-secondary, .btn-positive, .btn-warning, .quiz-opt { width: 100%; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+      .breakdown-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.4rem 0.7rem; background: var(--surface-container); border-radius: var(--rounded); }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+<style>.tab-nav-wrap{position:sticky;top:4px;z-index:40;background:var(--background,#fff)}</style>
+
+<style>
+.nav-chip.is-active,.nav-tab.is-active,.jump-chip.is-active,.tab-chip.is-active,.tab-btn.is-active,.chip-btn.is-active,.main-tab-btn.is-active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}
+</style>
+
+</head>
+<body>
+  <div class="scroll-track" aria-hidden="true">
+    <div class="scroll-fill" id="scroll-progress-bar"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস ডসিয়ার · ICT</span>
+          <span class="dossier-meta">প্রিলিমিনারি ও লিখিত প্রস্তুতি · ২৪+ বিসিএস প্রশ্নভিত্তিক</span>
+        </div>
+        <div class="header-actions">
+          <div class="progress-pill" id="header-progress-pill" aria-live="polite">
+            অগ্রগতি: কুইজ ০/২০ · কার্ড ০/২৪
+          </div>
+          <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span id="theme-btn-text">রাতের মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)</h1>
+      <p class="hero-subtitle">
+        ১৯৬৯-এর ARPANET থেকে ১৯৮৯-এর CERN ও আধুনিক HTML5, প্রোটোকল, DNS, সার্ভার-ব্রাউজার এবং বাংলাদেশের ইন্টারনেট মাইলফলকের পূর্ণাঙ্গ ইন্টারেক্টিভ পাঠ।
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">বিসিএস পরীক্ষায় গুরুত্ব</div>
+          <div class="kpi-value">২৪+ প্রশ্ন</div>
+          <p class="kpi-note">বেশিরভাগ প্রোটোকল (৯), ঠিকানা (৫) ও ওয়েব (৫) অংশ থেকে</p>
+        </div>
+        <div class="kpi-card kpi-card--indigo">
+          <div class="kpi-label">WWW-এর জন্ম ও জনক</div>
+          <div class="kpi-value">১৯৮৯ · CERN</div>
+          <p class="kpi-note">টিম বার্নার্স-লি (১২ মার্চ প্রস্তাব, ১৯৯০-এ প্রথম ব্রাউজার)</p>
+        </div>
+        <div class="kpi-card kpi-card--gold">
+          <div class="kpi-label">মূল প্রোটোকল ও পোর্ট</div>
+          <div class="kpi-value">৮০ / ৪৪৩</div>
+          <p class="kpi-note">HTTP (পোর্ট ৮০) ও HTTPS (SSL/TLS সহ পোর্ট ৪৪৩)</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">ঠিকানা ও বাংলাদেশ</div>
+          <div class="kpi-value">৩২ / ১২৮ বিট</div>
+          <p class="kpi-note">IPv4 (৩২) ও IPv6 (১২৮); দেশে অনলাইন ইন্টারনেট জুন ১৯৯৬</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Tab Navigation -->
+    <nav class="tab-nav-wrap" aria-label="মূল বিষয় ট্যাব">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn" id="tab-btn-overview" role="tab" aria-selected="true" aria-controls="panel-overview" onclick="switchTab('overview')">
+          সারসংক্ষেপ ও ইতিহাস
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-web" role="tab" aria-selected="false" aria-controls="panel-web" onclick="switchTab('web')">
+          ওয়েব, সার্ভার ও ব্রাউজার
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-protocol" role="tab" aria-selected="false" aria-controls="panel-protocol" onclick="switchTab('protocol')">
+          প্রোটোকল, DNS ও URL
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-html" role="tab" aria-selected="false" aria-controls="panel-html" onclick="switchTab('html')">
+          HTML, CSS ও JS
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-flashcards" role="tab" aria-selected="false" aria-controls="panel-flashcards" onclick="switchTab('flashcards')">
+          ফ্ল্যাশকার্ড <span class="tab-badge">২৪</span>
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-quiz" role="tab" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+          MCQ অনুশীলন <span class="tab-badge">২০</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Sticky Section Chips -->
+    <div class="sticky-chips-bar" id="sticky-chips-bar">
+      <div class="chips-scroll" id="chips-container"></div>
+      <div class="scroll-pct-label" id="scroll-pct-text">পঠন: ০%</div>
+    </div>
+
+    <main>
+      <!-- ==================== TAB 1: সারসংক্ষেপ ও ইতিহাস ==================== -->
+      <section class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div class="content-section" id="sec-ov-summary">
+          <div class="mul-kotha-card">
+            <div class="mul-kotha-head">
+              <span class="mul-kotha-badge">মূল কথা</span>
+              <h2>এক নজরে ইন্টারনেট থেকে ওয়ার্ল্ড ওয়াইড ওয়েব (WWW)</h2>
+            </div>
+            <ul class="mul-kotha-list">
+              <li><strong>ইন্টারনেট বনাম WWW:</strong> ইন্টারনেট হলো বিশ্বজুড়ে বিস্তৃত বৃহত্তম কম্পিউটার নেটওয়ার্ক (একটি WAN), আর <strong>WWW (World Wide Web)</strong> সেই নেটওয়ার্কের ওপর চলা হাইপারলিংকযুক্ত ডকুমেন্টের (ওয়েবপেইজ) সংগ্রহ বা তথ্যব্যবস্থা (অপর নাম: ইন্টারনেট মাল্টিমিডিয়া)।</li>
+              <li><strong>চারটি যুগান্তকারী বছর:</strong> <strong>১৯৬৯</strong>-এ ARPANET (নেটওয়ার্কের জন্ম), <strong>১৯৮৩</strong>-তে TCP/IP চালু (ইন্টারনেটের ভাষা), <strong>১৯৮৯</strong>-এ CERN-এ WWW প্রস্তাব (টিম বার্নার্স-লি), আর <strong>১৯৯০</strong>-এ প্রথম ব্রাউজার <em>WorldWideWeb</em> (পরে <em>Nexus</em>) ও প্রথম ওয়েব সার্ভার।</li>
+              <li><strong>দুই জনকের পার্থক্য:</strong> <strong>ভিনটন গ্রে কার্ফ</strong> (বব কানের সঙ্গে TCP/IP-এর নকশাকার) হলেন <em>ইন্টারনেটের জনক</em>; আর <strong>টিম বার্নার্স-লি</strong> (১৯৮৯, CERN) হলেন <em>WWW ও HTML-এর জনক</em>।</li>
+              <li><strong>বাংলাদেশ মাইলফলক:</strong> <strong>৪ জুন ১৯৯৬</strong>-এ ISN (৬৪ kbps VSAT) দিয়ে অনলাইন ইন্টারনেট শুরু, <strong>২০ মে ১৯৯৯</strong>-এ <code>.bd</code> ডোমেইন চালু এবং ২০১৩ সালে প্রথম বাংলা সার্চ ইঞ্জিন <em>পিপীলিকা</em>।</li>
+            </ul>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-title">পরীক্ষায় আসে · শীর্ষ ফাঁদ ও শর্টকাট</div>
+            <ul>
+              <li><strong>নামের জোড়া সূত্র:</strong> <em>কার্ফ নেটের, লি ওয়েবের, টমলিনসন মেইলের।</em> অর্থাৎ ভিনটন কার্ফ = ইন্টারনেট/TCP-IP; টিম বার্নার্স-লি = WWW (১৯৮৯); রে টমলিনসন = প্রথম নেটওয়ার্ক ই-মেইল ও <code>@</code> চিহ্ন (১৯৭১) — তিনি ইন্টারনেটের জনক নন।</li>
+              <li><strong>প্রথম ব্রাউজার কোনটি?</strong> ৪০তম BCS-এ উত্তর <strong>World Wide Web (WorldWideWeb)</strong> (১৯৯০, পরে নাম Nexus)। <strong>Mosaic (১৯৯৩)</strong> হলো প্রথম জনপ্রিয় <em>গ্রাফিক্যাল</em> ব্রাউজার, প্রথম ব্রাউজার নয়।</li>
+              <li><strong>ইন্টারনেটের ব্যাপক কার্যক্রম:</strong> ১৯৯০ সালে ARPANET আনুষ্ঠানিকভাবে বন্ধ হয় এবং বাণিজ্যিক বিস্তার শুরু হয়—তাই "ব্যাপক কার্যক্রম কবে" প্রশ্নের উত্তর <strong>১৯৯০</strong>। আর প্রথম কম্পিউটার নেটওয়ার্ক <strong>১৯৬৯ (ARPANET)</strong>।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-ov-bcs-chart">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০১</span> ২৪টি বিসিএস প্রশ্নের বিষয়ভিত্তিক বণ্টন</h2>
+            <span class="section-sub">কোন অংশে কত সময় দেবেন</span>
+          </div>
+          <div class="interactive-panel">
+            <p>বিসিএস প্রিলিমিনারি পরীক্ষায় এই অধ্যায় থেকে আসা ২৪টি প্রশ্নের বিশ্লেষণে দেখা যায়, প্রোটোকল, ঠিকানা এবং ওয়েব অংশেই সবচেয়ে বেশি প্রশ্ন এসেছে:</p>
+            <div class="svg-box">
+              <svg viewBox="0 0 680 230" width="680" height="230" role="img" aria-label="২৪টি বিসিএস প্রশ্নের বিষয়ভিত্তিক বণ্টন বার চার্ট">
+                <text x="16" y="34" fill="var(--on-surface)" font-size="14" font-weight="600">প্রোটোকল (TCP/IP, HTTPS, SMTP, H.323)</text>
+                <rect x="330" y="18" width="270" height="22" rx="4" fill="var(--data-1)"></rect>
+                <text x="610" y="34" fill="var(--on-surface)" font-size="14" font-weight="700">৯টি (৩৭.৫%)</text>
+
+                <text x="16" y="76" fill="var(--on-surface)" font-size="14" font-weight="600">ঠিকানা: DNS, IP ও URL</text>
+                <rect x="330" y="60" width="150" height="22" rx="4" fill="var(--data-2)"></rect>
+                <text x="490" y="76" fill="var(--on-surface)" font-size="14" font-weight="700">৫টি (২০.৮%)</text>
+
+                <text x="16" y="118" fill="var(--on-surface)" font-size="14" font-weight="600">ওয়েব: সার্ভার, ব্রাউজার ও WWW</text>
+                <rect x="330" y="102" width="150" height="22" rx="4" fill="var(--data-3)"></rect>
+                <text x="490" y="118" fill="var(--on-surface)" font-size="14" font-weight="700">৫টি (২০.৮%)</text>
+
+                <text x="16" y="160" fill="var(--on-surface)" font-size="14" font-weight="600">নেটওয়ার্ক ও মূল ধারণা</text>
+                <rect x="330" y="144" width="90" height="22" rx="4" fill="var(--data-4)"></rect>
+                <text x="430" y="160" fill="var(--on-surface)" font-size="14" font-weight="700">৩টি (১২.৫%)</text>
+
+                <text x="16" y="202" fill="var(--on-surface)" font-size="14" font-weight="600">নিরাপত্তা (ফায়ারওয়াল, ওয়ার্ম)</text>
+                <rect x="330" y="186" width="60" height="22" rx="4" fill="var(--on-surface-variant)"></rect>
+                <text x="400" y="202" fill="var(--on-surface)" font-size="14" font-weight="700">২টি (৮.৩%)</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-ov-timeline">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০২</span> ARPANET থেকে আধুনিক ওয়েব: ইন্টারেক্টিভ টাইমলাইন</h2>
+            <span class="section-sub">যেকোনো সাল/ঘটনায় ক্লিক করুন</span>
+          </div>
+          <div class="interactive-panel">
+            <div class="timeline-rail" id="timeline-rail">
+              <button type="button" class="year-btn is-active" onclick="selectTimeline(0, this)">১৯৬৯</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(1, this)">১৯৭১</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(2, this)">১৯৭৪</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(3, this)">১৯৮৩</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(4, this)">১৯৮৯</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(5, this)">১৯৯০</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(6, this)">১৯৯১</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(7, this)">১৯৯৩</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(8, this)">১৯৯৪</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(9, this)">১৯৯৫</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(10, this)">১৯৯৬ (BD)</button>
+              <button type="button" class="year-btn" onclick="selectTimeline(11, this)">২০১৪–২০২৩</button>
+            </div>
+            <div class="timeline-detail" id="timeline-detail-box" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-ov-pioneers">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০৩</span> স্রষ্টা, জনক ও মাইলফলক (খুঁজে পড়ুন)</h2>
+            <span class="section-sub">সার্চযোগ্য মূল তথ্য ছক</span>
+          </div>
+          <div class="table-toolbar">
+            <div class="form-field search-group">
+              <label for="search-overview" class="form-label">ব্যক্তি, সাল বা বিষয় দিয়ে খুঁজুন</label>
+              <input type="search" id="search-overview" class="text-input" placeholder="যেমন: কার্ফ, CERN, ১৯৮৯, পিপীলিকা..." oninput="filterTable('search-overview', 'table-overview', 'count-overview')">
+            </div>
+            <div class="count-badge" id="count-overview">মোট ১০টি তথ্য</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-overview">
+              <thead>
+                <tr>
+                  <th>অবদান / বিষয়</th>
+                  <th>ব্যক্তি / সংস্থা</th>
+                  <th>সাল / স্থান ও পরীক্ষার তথ্য</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>ইন্টারনেটের জনক (TCP/IP)</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">ভিনটন গ্রে কার্ফ ও বব কান</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">মে ১৯৭৪-এ TCP নকশা; ১ জানু ১৯৮৩ ARPANET-এ TCP/IP চালু</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>WWW ও HTML-এর জনক</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">টিম বার্নার্স-লি</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">১২ মার্চ ১৯৮৯ CERN (জেনেভা, সুইজারল্যান্ড)-এ প্রস্তাব; ১৯৯০-এ প্রথম ব্রাউজার</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>প্রথম নেটওয়ার্ক ই-মেইল ও @</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">রে টমলিনসন</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">১৯৭১ সালে BBN-এ ARPANET-এ প্রথম ই-মেইল পাঠান ও @ ব্যবহার শুরু</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>প্রথম জনপ্রিয় গ্রাফিক্যাল ব্রাউজার</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">মার্ক অ্যান্ড্রিসেন (NCSA দল)</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">Mosaic ১.০ (২২ এপ্রি ১৯৯৩); পরে Netscape Navigator (১৯৯৪)</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>CSS-এর প্রস্তাবক</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">হাকন ভিউম লি</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">১০ অক্টো ১৯৯৪ CSS প্রস্তাব; ১৯৯৬-এ বার্ট বসের সঙ্গে CSS 1</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>JavaScript-এর স্রষ্টা</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">ব্রেন্ডান আইক</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">১৯৯৫ সালে Netscape-এ তৈরি (আগের নাম ছিল LiveScript)</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>DNS-এর স্রষ্টা</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">পল মকাপেট্রিস</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">১৯৮৩ সালে Domain Name System তৈরি করেন</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>প্রথম সার্চ ইঞ্জিন (Archie) ও Google</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">Alan Emtage (Archie) / ল্যারি পেজ ও সার্জেই ব্রিন</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">Archie (১৯৯০); Google (১৯৯৮, প্রথম নাম ছিল BackRub)</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>বাংলাদেশে অনলাইন ইন্টারনেট ও .bd</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">ISN (VSAT) ও BTTB/BTCL</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">৪ জুন ১৯৯৬ (ISN, ৬৪ kbps VSAT); ২০ মে ১৯৯৯ .bd ডোমেইন চালু</td>
+                </tr>
+                <tr>
+                  <td data-label="অবদান / বিষয়"><strong>বাংলাদেশের ব্রাউজার ও সার্চ ইঞ্জিন</strong></td>
+                  <td data-label="ব্যক্তি / সংস্থা">SUST (পিপীলিকা) ও দেশীয় ব্রাউজার</td>
+                  <td data-label="সাল / স্থান ও পরীক্ষার তথ্য">পিপীলিকা (২০১৩), চরকি (২০১৫); দুরন্ত (শিশুতোষ, ২০২১), তর্জনী (২০২৩)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-ov-conflicts">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০৪</span> তথ্যের ভিন্নতা ও সংশোধনী নোট</h2>
+            <span class="section-sub">উৎসভেদে প্রচলিত ভুল ও প্রশ্নব্যাংকের ব্যাখ্যা</span>
+          </div>
+          <div class="conflict-box">
+            <p>সোর্স নোট ও প্রচলিত প্রশ্নব্যাংকের মধ্যে ৫টি গুরুত্বপূর্ণ তথ্যে ভিন্নতা বা সংশোধন রয়েছে—পরীক্ষায় সঠিক উত্তর বাছাইয়ে এগুলো অত্যন্ত জরুরি:</p>
+            <div class="conflict-item">
+              <strong>১. Error 404 কি CERN-এর ৪০৪ নম্বর রুম থেকে এসেছে?</strong>
+              <p><em>সংশোধিত তথ্য:</em> না। 404 হলো HTTP-র <code>4xx</code> শ্রেণির ক্লায়েন্ট এরর কোড ("Not Found")। ওয়েবের অন্যতম স্রষ্টা রবার্ট কাইয়ো ২০১৭ সালে স্পষ্ট জানিয়েছেন যে CERN-এর কোনো রুমের সঙ্গে এর সম্পর্ক নেই—রুম ৪০৪ গল্পটি একটি সম্পূর্ণ মিথ।</p>
+              <div class="conflict-source">উৎস: ইন্টারনেট ও ওয়েব টেকনোলজি (নোট).pdf বনাম সংশোধিত সারাংশ-শিট: ইন্টারনেট ও ওয়েব টেকনোলজি.pdf</div>
+            </div>
+            <div class="conflict-item">
+              <strong>২. ব্লগের প্রতিষ্ঠাতা: রিচার্ড স্টলম্যান নাকি জাস্টিন হল ও জর্ন বার্জার?</strong>
+              <p><em>সংশোধিত তথ্য:</em> নোটে ভুলবশত "রিচার্ড ম্যাথিউ স্টলম্যান" লেখা থাকলেও তিনি ফ্রি সফটওয়্যার আন্দোলনের জনক, ব্লগের নন। প্রথম ব্লগ (Links.net) শুরু করেন <strong>জাস্টিন হল</strong> (জানুয়ারি ১৯৯৪), "Weblog" শব্দটি প্রথম ব্যবহার করেন <strong>জর্ন বার্জার</strong> (১৯৯৭), এবং সংক্ষিপ্ত "Blog" রূপ দেন <strong>পিটার মেরহোলজ</strong> (১৯৯৯)।</p>
+              <div class="conflict-source">উৎস: ইন্টারনেট ও ওয়েব টেকনোলজি (নোট).pdf বনাম সংশোধিত সারাংশ-শিট: ইন্টারনেট ও ওয়েব টেকনোলজি.pdf</div>
+            </div>
+            <div class="conflict-item">
+              <strong>৩. কুকি (Cookie) কোথায় জমা হয়: Cookie Storage নাকি Cache?</strong>
+              <p><em>পরীক্ষার কৌশল:</em> বাস্তবে কুকি ব্রাউজারের আলাদা কুকি-ভান্ডারে (টেক্সট ফাইল হিসেবে) জমা থাকে। তবে পুরোনো প্রশ্নব্যাংকের প্রশ্নে "কুকি কোথায় জমা হয়" এলে এবং অপশনে আলাদা কুকি-ভান্ডার না থাকলে উত্তর হিসেবে <strong>Cache</strong> গ্রহণ করা হয় (এবং কুকি = "Internet Information File")।</p>
+              <div class="conflict-source">উৎস: ইন্টারনেট .pdf — কুকি ও ক্যাশ অংশ</div>
+            </div>
+            <div class="conflict-item">
+              <strong>৪. .বাংলা ডোমেইন চালুর তারিখ ও ARPANET-এর প্রথম প্রোটোকল</strong>
+              <p><em>প্রসঙ্গভিত্তিক উত্তর:</em> <code>.বাংলা</code> ডোমেইন সবার জন্য নিবন্ধন উন্মুক্ত হয় <strong>১৬ ডিসেম্বর ২০১৬</strong>, আর আনুষ্ঠানিক উদ্বোধনের পর BTCL নাম বরাদ্দ শুরু করে <strong>১ জানুয়ারি ২০১৭</strong>—প্রশ্নের ভাষা দেখে উত্তর দিতে হবে। অন্যদিকে ARPANET-এ ১৯৮৩-র আগে <strong>NCP</strong> ব্যবহৃত হতো; কিন্তু চাকরির প্রশ্নে NCP অপশনে থাকে না বলে "কোন প্রোটোকল ব্যবহার করে আরপানেটের জন্ম" প্রশ্নের উত্তর <strong>Internet Protocol (IP)</strong> গৃহীত হয়।</p>
+              <div class="conflict-source">উৎস: ওয়েব ডিজাইন ও HTML.pdf ও ইন্টারনেট .pdf</div>
+            </div>
+            <div class="conflict-item">
+              <strong>৫. HTML-এর সর্বশেষ সংস্করণ ও Wayback Machine</strong>
+              <p><em>বই বনাম আধুনিক মান:</em> HTML 1.0 আনুষ্ঠানিক মান ছিল না (প্রথম মান HTML 2.0, ১৯৯৫)। W3C-র শেষ সংস্করণ HTML 5.2 (২০১৭) এবং ২০১৯-এর পর একক মান <strong>WHATWG-র HTML Living Standard</strong>; তবে পরীক্ষায় সর্বশেষ সংস্করণ হিসেবে উত্তর <strong>HTML5</strong>। আবার <strong>Wayback Machine</strong> মূলত ওয়েব আর্কাইভ হলেও Chrome/Firefox/IE-র পাশে অপশনে এলে প্রশ্নব্যাংক একে "সার্চ ইঞ্জিন" ধরে।</p>
+              <div class="conflict-source">উৎস: ওয়েব ডিজাইন ও HTML.pdf ও ইন্টারনেট .pdf</div>
+            </div>
+          </div>
+
+          <div class="accordion-group">
+            <details class="acc-item" open>
+              <summary>
+                <span>সংযুক্ত টপিক: কোন কোন অধ্যায়ে এই প্রশ্নগুলো ভাগ হয়</span>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="acc-body">
+                <ul>
+                  <li><strong>নেটওয়ার্ক ও ডেটা কমিউনিকেশন (২৫ বার):</strong> LAN/MAN/WAN, টপোলজি (স্টার, বাস, রিং), ডোমেইন ও URL।</li>
+                  <li><strong>দৈনন্দিন জীবনে তথ্যপ্রযুক্তি (১২ বার):</strong> ই-মেইল, স্টার টপোলজি ও দৈনন্দিন ইন্টারনেট।</li>
+                  <li><strong>কম্পিউটারের গঠন ও পেরিফেরাল (২৯ বার):</strong> মডেম (ডিজিটাল ↔ অ্যানালগ) ও হাব-সুইচ।</li>
+                  <li><strong>ক্লায়েন্ট-সার্ভার ও ক্লাউড (৯ বার):</strong> WWW-এর ক্লায়েন্ট-সার্ভার আর্কিটেকচার, Google Drive ক্লাউড সেবা।</li>
+                  <li><strong>সোশ্যাল মিডিয়া ও সাইবার অপরাধ (১১ ও ৪ বার):</strong> আরপানেটের উদ্বোধন, ফায়ারওয়াল, ওয়ার্ম, স্পুফিং।</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ওয়েব, সার্ভার ও ব্রাউজার ==================== -->
+      <section class="tab-panel" id="panel-web" role="tabpanel" aria-labelledby="tab-btn-web">
+        <div class="content-section" id="sec-web-summary">
+          <div class="mul-kotha-card">
+            <div class="mul-kotha-head">
+              <span class="mul-kotha-badge">মূল কথা</span>
+              <h2>কে রাখে, কে দেখায়, কে খোঁজে — ওয়েবের তিন স্তম্ভ</h2>
+            </div>
+            <ul class="mul-kotha-list">
+              <li><strong>ওয়েবের ৩ মূল প্রযুক্তি:</strong> (১) <strong>HTML</strong> (ওয়েবপেজ তৈরি করে), (২) <strong>HTTP</strong> (যোগাযোগের প্রোটোকল), (৩) <strong>ওয়েব ব্রাউজার</strong> (সার্ভার থেকে ডেটা এনে প্রদর্শন করে)।</li>
+              <li><strong>তিনটি আলাদা কাজ:</strong> <strong>ওয়েব সার্ভার</strong> (Apache, Microsoft IIS, Nginx) ফাইল রাখে ও পাঠায়; <strong>ওয়েব ব্রাউজার</strong> (Chrome, Firefox, Edge, Safari, Opera, Lynx) তা এনে দেখায়; আর <strong>সার্চ ইঞ্জিন</strong> (Google, Bing, DuckDuckGo, Baidu, Yahoo) ক্রলার দিয়ে সূচি বানিয়ে কীওয়ার্ড ধরে খুঁজে দেয়।</li>
+              <li><strong>ওয়েবসাইটের প্রকারভেদ:</strong> ডেটা বদলানোর ভিত্তিতে ২ ধরনের—<em>স্ট্যাটিক</em> (HTML+CSS, সবার জন্য এক পাতা) ও <em>ডায়নামিক</em> (PHP/JS + ডেটাবেজ, ব্যবহারকারীভেদে বদলায়)। কাঠামো ৪ ধরনের: <em>হায়ারার্কিক্যাল, লিনিয়ার, নেটওয়ার্ক, হাইব্রিড</em>।</li>
+            </ul>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-title">পরীক্ষায় আসে · Chrome, Apache ও Error Code</div>
+            <ul>
+              <li><strong>Chrome সার্চ ইঞ্জিন নয়, ব্রাউজার:</strong> Google-এর তৈরি হলেও Chrome একটি ওয়েব ব্রাউজার; Google-এর সার্চ ইঞ্জিনের প্রথম নাম ছিল <strong>BackRub</strong>। Bing হলো Microsoft-এর সার্চ ইঞ্জিন, আর Edge হলো Microsoft-এর ব্রাউজার।</li>
+              <li><strong>Apache ও Microsoft IIS (৪১তম BCS):</strong> দুটোই <strong>ওয়েব সার্ভার</strong>—ব্রাউজার বা ডেটাবেস নয়।</li>
+              <li><strong>ব্রাউজার ছাড়া ইন্টারনেটে প্রবেশ সহজ নয় (৩৫তম BCS):</strong> সার্চ ইঞ্জিন ব্রাউজার ছাড়া সরাসরি চলে না, কিন্তু ব্রাউজার সার্চ ইঞ্জিন ছাড়াই URL বা স্থানীয় HTML ফাইল খুলতে পারে।</li>
+              <li><strong>HTTP এরর কোড মনে রাখার ছন্দ:</strong> <em>"দুইয়ে ঠিক (2xx), তিনে সরো (3xx), চারে তোমার ভুল (4xx), পাঁচে সার্ভারের (5xx)।"</em></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-web-structure">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০১</span> ওয়েবসাইটের ৪ কাঠামো ("হালি নেহা")</h2>
+            <span class="section-sub">কাঠামো নির্বাচন করে নকশা দেখুন</span>
+          </div>
+          <div class="interactive-panel">
+            <div class="panel-controls">
+              <button type="button" class="ctrl-btn is-active" onclick="selectStructure('hierarchical', this)">হায়ারার্কিক্যাল (গাছের মতো)</button>
+              <button type="button" class="ctrl-btn" onclick="selectStructure('linear', this)">লিনিয়ার (ক্রমিক)</button>
+              <button type="button" class="ctrl-btn" onclick="selectStructure('network', this)">নেটওয়ার্ক / Webbed</button>
+              <button type="button" class="ctrl-btn" onclick="selectStructure('hybrid', this)">হাইব্রিড (মিশ্র)</button>
+            </div>
+            <div class="split-two">
+              <div class="svg-box" id="structure-svg-wrap"></div>
+              <div class="info-card" id="structure-info-box" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-web-status">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০২</span> ওয়েবপেজ, ওয়েবসাইট, পোর্টাল ও স্ট্যাটাস কোড</h2>
+            <span class="section-sub">গুরুত্বপূর্ণ HTTP এরর ও পরিভাষা</span>
+          </div>
+          <div class="card-grid">
+            <div class="info-card">
+              <span class="tag-pill">মৌলিক ধারণা</span>
+              <h3>ওয়েবপেজ, ওয়েবসাইট ও পোর্টাল</h3>
+              <p><strong>ওয়েবপেজ:</strong> HTML-এ লেখা একটি ইলেকট্রনিক ডকুমেন্ট।</p>
+              <p><strong>ওয়েবসাইট:</strong> এক ডোমেইনের অধীনে যুক্ত পাতার সমষ্টি (প্রথম পাতা = <strong>হোমপেজ / index.html</strong>)।</p>
+              <p><strong>ওয়েব পোর্টাল:</strong> বিভিন্ন গুরুত্বপূর্ণ সেবা ও লিংকের প্রবেশদ্বার, যেমন—<code>bangladesh.gov.bd</code>।</p>
+            </div>
+            <div class="info-card">
+              <span class="tag-pill">স্ট্যাটিক বনাম ডায়নামিক</span>
+              <h3>দুই ধরনের ওয়েবসাইট</h3>
+              <p><strong>স্ট্যাটিক:</strong> আগে থেকে তৈরি HTML/CSS ফাইল; দ্রুত ও সস্তা; সবাই একই কনটেন্ট দেখে।</p>
+              <p><strong>ডায়নামিক:</strong> PHP/Python/Node.js ও ডেটাবেজ দিয়ে অনুরোধের সময় তৈরি হয়; লগইন, ফর্ম ও ই-কমার্সে ব্যবহৃত।</p>
+            </div>
+            <div class="info-card">
+              <span class="tag-pill">HTTP স্ট্যাটাস কোড</span>
+              <h3>200, 301, 403, 404, 502, 503</h3>
+              <p><strong>200 OK:</strong> সফল উত্তর। <strong>301:</strong> স্থায়ীভাবে অন্য ঠিকানায় স্থানান্তর।</p>
+              <p><strong>403 Forbidden:</strong> প্রবেশের অনুমতি নেই। <strong>404 Not Found:</strong> পাতা পাওয়া যায়নি।</p>
+              <p><strong>502 Bad Gateway / 503 Service Unavailable:</strong> সার্ভার বা প্রক্সি সমস্যা / অতিরিক্ত ট্রাফিক।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-web-table">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০৩</span> ব্রাউজার, সার্চ ইঞ্জিন ও ওয়েব সার্ভারের শ্রেণিবিভাগ</h2>
+            <span class="section-sub">পরীক্ষায় "কোনটি নয়?" প্রশ্ন সমাধানের ছক</span>
+          </div>
+          <div class="table-toolbar">
+            <div class="form-field search-group">
+              <label for="search-web" class="form-label">নাম বা শ্রেণি দিয়ে খুঁজুন (যেমন: Lynx, Nginx, Baidu)</label>
+              <input type="search" id="search-web" class="text-input" placeholder="নাম লিখুন..." oninput="filterTable('search-web', 'table-web', 'count-web')">
+            </div>
+            <div class="count-badge" id="count-web">মোট ১২টি সারি</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-web">
+              <thead>
+                <tr>
+                  <th>নাম / টুল</th>
+                  <th>সঠিক শ্রেণি</th>
+                  <th>পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>WorldWideWeb (Nexus)</strong></td>
+                  <td data-label="সঠিক শ্রেণি">ওয়েব ব্রাউজার</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">বিশ্বের প্রথম ওয়েব ব্রাউজার (১৯৯০, টিম বার্নার্স-লি); একই সঙ্গে ব্রাউজার ও এডিটর।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Mosaic (১৯৯৩)</strong></td>
+                  <td data-label="সঠিক শ্রেণি">গ্রাফিক্যাল ব্রাউজার</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">প্রথম জনপ্রিয় গ্রাফিক্যাল ব্রাউজার (মার্ক অ্যান্ড্রিসেন, NCSA)।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Lynx (১৯৯২)</strong></td>
+                  <td data-label="সঠিক শ্রেণি">টেক্সটভিত্তিক ব্রাউজার</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">ছবি ছাড়া শুধু লেখা দেখায়—প্রথম টেক্সটভিত্তিক ব্রাউজার।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Chrome, Firefox, Edge, Safari, Opera, Brave, Maxthon, Torch</strong></td>
+                  <td data-label="সঠিক শ্রেণি">ওয়েব ব্রাউজার</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">ওয়েবপেজ রেন্ডার/প্রদর্শন করে; "কোনটি সার্চ ইঞ্জিন নয়" প্রশ্নের উত্তর।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>দুরন্ত (Duronto) ও তর্জনী (Torjoni)</strong></td>
+                  <td data-label="সঠিক শ্রেণি">দেশীয় ব্রাউজার</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">দুরন্ত: দেশের প্রথম শিশুতোষ ব্রাউজার (২৬ ফেব্রু ২০২১); তর্জনী: বাংলা জাতীয় মোবাইল ব্রাউজার (৭ মার্চ ২০২৩)।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Archie (১৯৯০)</strong></td>
+                  <td data-label="সঠিক শ্রেণি">সার্চ টুল / ইঞ্জিন</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">বিশ্বের প্রথম সার্চ ইঞ্জিন (প্রতিষ্ঠাতা: Alan Emtage)। ব্রাউজার নয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Google, Bing, Yahoo, DuckDuckGo, Baidu, Yandex, AltaVista, Ask, Chacha, Dogpile</strong></td>
+                  <td data-label="সঠিক শ্রেণি">সার্চ ইঞ্জিন</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">ওয়েব ক্রলার/স্পাইডার → ইনডেক্সার → কোয়েরি প্রসেসর দিয়ে তথ্য খোঁজে। DuckDuckGo ব্যবহারকারীকে ট্র্যাক করে না।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>পিপীলিকা ও চরকি</strong></td>
+                  <td data-label="সঠিক শ্রেণি">বাংলাদেশি সার্চ ইঞ্জিন</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">পিপীলিকা (২০১৩, SUST, প্রথম পূর্ণাঙ্গ বাংলা সার্চ ইঞ্জিন); চরকি (২০১৫)।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Apache, Microsoft IIS, Nginx, Cloudflare, LiteSpeed, GWS, Node.js</strong></td>
+                  <td data-label="সঠিক শ্রেণি">ওয়েব সার্ভার</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">ওয়েবসাইটের ফাইল রাখে ও HTTP/HTTPS অনুরোধে পাঠায় (Apache ও IIS ৪১তম BCS-এ এসেছে)।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Daraz, Amazon, eBay, OLX, Alibaba</strong></td>
+                  <td data-label="সঠিক শ্রেণি">ই-কমার্স সাইট</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">অনলাইন মার্কেটপ্লেস (B2B, B2C, C2C, C2B)। Gmail ই-মেইল সেবা, ই-কমার্স নয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Wikipedia, WordPress, GoDaddy, Instagram</strong></td>
+                  <td data-label="সঠিক শ্রেণি">ব্রাউজার/সার্চ ইঞ্জিন নয়</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">Wikipedia = অনলাইন বিশ্বকোষ (২০০১); WordPress = CMS; GoDaddy = ডোমেইন ও হোস্টিং; Instagram = সোশ্যাল মিডিয়া।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম / টুল"><strong>Gopher, Linux, Oracle, Google Buzz</strong></td>
+                  <td data-label="সঠিক শ্রেণি">ব্রাউজার নয়</td>
+                  <td data-label="পরীক্ষার জন্য গুরুত্বপূর্ণ তথ্য">Gopher = পুরোনো প্রোটোকল; Linux = OS; Oracle = DBMS; Google Buzz/Google Plus = বন্ধ সেবা।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-web-deep">
+          <div class="accordion-group">
+            <details class="acc-item" open>
+              <summary>
+                <span>ব্রাউজিং পরিভাষা, কুকি বনাম ক্যাশ, প্রক্সি সার্ভার ও CAPTCHA</span>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="acc-body">
+                <ul>
+                  <li><strong>ব্রাউজারের ৩ উপাদান:</strong> User Interface, Browser Engine, Rendering Engine।</li>
+                  <li><strong>বুকমার্ক (Bookmark):</strong> দ্রুত প্রবেশের জন্য পছন্দের ঠিকানা সংরক্ষণ। <strong>রিলোড/রিফ্রেশ:</strong> নতুন তথ্য লোড।</li>
+                  <li><strong>প্রক্সি সার্ভার (Proxy Server):</strong> ক্লায়েন্ট ও মূল সার্ভারের মাঝে মধ্যস্থতাকারী; ব্যবহারকারীর IP Address গোপন রাখতে ব্যবহৃত হয়।</li>
+                  <li><strong>ক্যাশ (Cache) বনাম কুকি (Cookie):</strong> ক্যাশ আগে লোড হওয়া পেজ ও ছবি ডিভাইসে জমিয়ে রেখে পরের বার দ্রুত খোলে। কুকি ব্রাউজারে রাখা ছোট টেক্সট ফাইল—লগইন, পছন্দ ও সেশন মনে রাখে (প্রশ্নব্যাংকে: <em>Internet Information File</em>)।</li>
+                  <li><strong>CAPTCHA:</strong> <em>Completely Automated Public Turing test to tell Computers and Humans Apart</em> — রোবট বা স্প্যাম ঠেকাতে যাচাইকরণ পরীক্ষা।</li>
+                  <li><strong>ব্লগ ও উইকিপিডিয়া:</strong> জাস্টিন হল প্রথম ব্লগার (১৯৯৪), জর্ন বার্জার প্রথম "Weblog" শব্দ ব্যবহার করেন (১৯৯৭)। উইকিপিডিয়া প্রতিষ্ঠা ১৫ জানু ২০০১ (জিমি ওয়েলস ও ল্যারি স্যান্ডার); বাংলাপিডিয়া পরিচালনা করে এশিয়াটিক সোসাইটি বাংলাদেশ।</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="acc-item">
+              <summary>
+                <span>আধুনিক AI সার্চ (RAG) ও AI ব্রাউজার (২০২৪–২০২৬)</span>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="acc-body">
+                <ul>
+                  <li><strong>AI সার্চ (উত্তর-ইঞ্জিন):</strong> প্রচলিত সার্চ শুধু লিংক দেয়; কিন্তু AI সার্চ প্রথমে ওয়েব খোঁজে এবং তারপর LLM দিয়ে উৎসের লিংকসহ গুছিয়ে উত্তর লেখে—এই কৌশলের নাম <strong>RAG (Retrieval-Augmented Generation)</strong>। উদাহরণ: Google AI Overviews (মে ২০২৪), AI Mode (২০২৫), Perplexity, ChatGPT Search (অক্টো ২০২৪)। ঝুঁকি: <em>হ্যালুসিনেশন</em>।</li>
+                  <li><strong>AI ব্রাউজার:</strong> ব্রাউজারের ভেতরে AI সহকারী বা এজেন্ট, যা পেজ পড়ে সারাংশ দেয় বা নিজে ফর্ম পূরণ/কেনাকাটা করতে পারে—যেমন Perplexity-র <strong>Comet</strong> (জুলাই ২০২৫), OpenAI-এর <strong>ChatGPT Atlas</strong> (অক্টো ২০২৫), Microsoft Edge Copilot Mode। ঝুঁকি: <em>প্রম্পট ইনজেকশন</em>।</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: প্রোটোকল, DNS ও URL ==================== -->
+      <section class="tab-panel" id="panel-protocol" role="tabpanel" aria-labelledby="tab-btn-protocol">
+        <div class="content-section" id="sec-pr-summary">
+          <div class="mul-kotha-card">
+            <div class="mul-kotha-head">
+              <span class="mul-kotha-badge">মূল কথা</span>
+              <h2>প্রোটোকল, IP ঠিকানা, DNS ও URL কীভাবে একসঙ্গে কাজ করে</h2>
+            </div>
+            <ul class="mul-kotha-list">
+              <li><strong>ওয়েবের পথ:</strong> URL লেখা → DNS-এ ডোমেইন থেকে IP বের করা → TCP/TLS সংযোগ → HTTP অনুরোধ → HTML উত্তর → CSS/JS/ছবি আনা → DOM ও রেন্ডার।</li>
+              <li><strong>মূল প্রোটোকল স্যুট:</strong> <strong>TCP/IP</strong> (ইন্টারনেটের তথ্য আদান-প্রদানে সর্বাধিক ব্যবহৃত; TCP ট্রান্সপোর্ট স্তরে ডেটা টুকরো/জোড়া করে, IP নেটওয়ার্ক স্তরে পথ দেখায়)।</li>
+              <li><strong>নিরাপত্তা ও ই-মেইল:</strong> <strong>HTTPS</strong> (HTTP + SSL/TLS এনক্রিপশন, পোর্ট ৪৪৩); মেইল পাঠানো = <strong>SMTP</strong> (পোর্ট ২৫), মেইল আনা = <strong>POP3</strong> (১১০) বা <strong>IMAP</strong> (১৪৩); VoIP কলের মান = <strong>H.323</strong>।</li>
+              <li><strong>ঠিকানার নিয়ম:</strong> <strong>DNS</strong> ডোমেইন নামকে IP ঠিকানায় অনুবাদ করে (Google DNS: <code>8.8.8.8</code> ও <code>8.8.4.4</code>); <strong>DHCP</strong> স্বয়ংক্রিয়ভাবে IP বরাদ্দ দেয়। IPv4 = <strong>৩২ বিট</strong>, IPv6 = <strong>১২৮ বিট</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-title">পরীক্ষায় আসে · সর্বোচ্চ প্রশ্ন-কেন্দ্রিত তথ্য</div>
+            <ul>
+              <li><strong>প্যাকেট সুইচিং:</strong> ইন্টারনেট একটি <em>প্যাকেট সুইচিং</em> নেটওয়ার্ক (ডেটা ছোট প্যাকেটে আলাদা পথে যায়); পুরোনো টেলিফোন ও ISDN ছিল <em>সার্কিট সুইচিং</em>।</li>
+              <li><strong>HTTP/HTTPS তালা চিহ্ন:</strong> HTTPS-এ "S" মানে Secure (Security/এনক্রিপশন — ৫০তম, ৪৭তম, ৪৪তম BCS)। ব্রাউজারে তালা চিহ্নের অর্থ সংযোগ এনক্রিপ্টেড, সাইটটি নৈতিকভাবে বিশ্বাসযোগ্য তা নয়।</li>
+              <li><strong>বৈধ IPv4 ঠিকানা চেনার উপায়:</strong> ৪টি অকটেট (প্রতিটি ৮ বিট) ডট দিয়ে আলাদা; প্রতিটি সংখ্যা হতে হবে <strong>০ থেকে ২৫৫</strong>-এর মধ্যে (যেমন <code>192.300.1.5</code> অবৈধ)।</li>
+              <li><strong>URL-এর #fragment সার্ভারে যায় না:</strong> <code>#contact</code> অংশটি কেবল ব্রাউজারই ব্যবহার করে পাতার নির্দিষ্ট অংশে স্ক্রল করতে।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-pr-flow">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০১</span> ব্রাউজারে পাতা লোড হওয়ার ৭ ধাপ</h2>
+<!-- VISUAL-ICT: pageload -->
+<div class="ict-visual" data-visual="pageload">
+<h3 class="ict-visual-title">চিত্র: ব্রাউজারে পাতা লোড হওয়ার ৭ ধাপের প্রবাহ চিত্র</h3>
+<svg viewBox="0 0 760 478" width="100%" role="img" aria-label="ব্রাউজারে পাতা লোড হওয়ার ৭ ধাপের প্রবাহ চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">১. ঠিকানা লেখা</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">২. DNS লুকআপ</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">৩. TCP/TLS সংযোগ</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">৪. HTTP Request</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">৫. সার্ভার উত্তর</text><text x="380" y="334" text-anchor="middle" font-size="18" fill="#2f3e75">&#9660;</text><rect x="90" y="340" width="580" height="46" rx="10" fill="#785008" fill-opacity="0.12" stroke="#785008" stroke-width="1.6"/><circle cx="118" cy="363" r="15" fill="#785008"/><text x="118" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="142" y="368" font-size="15" fill="#17181a">৬. বাকি ফাইল</text><text x="380" y="398" text-anchor="middle" font-size="18" fill="#785008">&#9660;</text><rect x="90" y="404" width="580" height="46" rx="10" fill="#1f6b48" fill-opacity="0.12" stroke="#1f6b48" stroke-width="1.6"/><circle cx="118" cy="427" r="15" fill="#1f6b48"/><text x="118" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text><text x="142" y="432" font-size="15" fill="#17181a">৭. DOM ও রেন্ডার</text></svg>
+</div>
+
+            <span class="section-sub">প্রতিটি ধাপে ক্লিক করে অনুরোধের পথ দেখুন</span>
+          </div>
+          <div class="interactive-panel">
+            <div class="panel-controls">
+              <button type="button" class="ctrl-btn is-active" onclick="selectFlowStep(0, this)">১. ঠিকানা লেখা</button>
+              <button type="button" class="ctrl-btn" onclick="selectFlowStep(1, this)">২. DNS লুকআপ</button>
+              <button type="button" class="ctrl-btn" onclick="selectFlowStep(2, this)">৩. TCP/TLS সংযোগ</button>
+              <button type="button" class="ctrl-btn" onclick="selectFlowStep(3, this)">৪. HTTP Request</button>
+              <button type="button" class="ctrl-btn" onclick="selectFlowStep(4, this)">৫. সার্ভার উত্তর</button>
+              <button type="button" class="ctrl-btn" onclick="selectFlowStep(5, this)">৬. বাকি ফাইল</button>
+              <button type="button" class="ctrl-btn" onclick="selectFlowStep(6, this)">৭. DOM ও রেন্ডার</button>
+            </div>
+            <div class="split-two">
+              <div class="svg-box" id="flow-svg-box"></div>
+              <div class="info-card" id="flow-step-info" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-pr-url">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০২</span> URL (Uniform Resource Locator) ব্যবচ্ছেদ</h2>
+<!-- VISUAL-ICT: url -->
+<div class="ict-visual" data-visual="url">
+<h3 class="ict-visual-title">চিত্র: URL ব্যবচ্ছেদ চিত্র</h3>
+<svg viewBox="0 0 760 260" width="100%" role="img" aria-label="URL ব্যবচ্ছেদ চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="90" width="88" height="46" rx="8" fill="#174957" fill-opacity="0.14" stroke="#174957" stroke-width="1.5"/><text x="64" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">https://</text><text x="64" y="160" text-anchor="middle" font-size="12" fill="#174957">প্রোটোকল</text><rect x="114" y="90" width="56" height="46" rx="8" fill="#d99000" fill-opacity="0.14" stroke="#d99000" stroke-width="1.5"/><text x="142" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">www.</text><text x="142" y="160" text-anchor="middle" font-size="12" fill="#d99000">সাবডোমেইন</text><rect x="176" y="90" width="104" height="46" rx="8" fill="#2b6e52" fill-opacity="0.14" stroke="#2b6e52" stroke-width="1.5"/><text x="228" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">bangladesh</text><text x="228" y="160" text-anchor="middle" font-size="12" fill="#2b6e52">ডোমেইন</text><rect x="286" y="90" width="80" height="46" rx="8" fill="#b84a39" fill-opacity="0.14" stroke="#b84a39" stroke-width="1.5"/><text x="326" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">.gov.bd</text><text x="326" y="160" text-anchor="middle" font-size="12" fill="#b84a39">TLD</text><rect x="372" y="90" width="56" height="46" rx="8" fill="#2f3e75" fill-opacity="0.14" stroke="#2f3e75" stroke-width="1.5"/><text x="400" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">:443</text><text x="400" y="160" text-anchor="middle" font-size="12" fill="#2f3e75">পোর্ট</text><rect x="434" y="90" width="104" height="46" rx="8" fill="#785008" fill-opacity="0.14" stroke="#785008" stroke-width="1.5"/><text x="486" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">/site/page</text><text x="486" y="160" text-anchor="middle" font-size="12" fill="#785008">পথ</text><rect x="544" y="90" width="88" height="46" rx="8" fill="#1f6b48" fill-opacity="0.14" stroke="#1f6b48" stroke-width="1.5"/><text x="588" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">?lang=bn</text><text x="588" y="160" text-anchor="middle" font-size="12" fill="#1f6b48">কোয়েরি</text><rect x="638" y="90" width="88" height="46" rx="8" fill="#8a5600" fill-opacity="0.14" stroke="#8a5600" stroke-width="1.5"/><text x="682" y="118" text-anchor="middle" font-size="14" font-weight="700" fill="#17181a">#contact</text><text x="682" y="160" text-anchor="middle" font-size="12" fill="#8a5600">ফ্র্যাগমেন্ট</text><text x="380" y="220" text-anchor="middle" font-size="13" fill="#4d5156">উদাহরণ URL: https://www.bangladesh.gov.bd:443/site/page?lang=bn#contact</text></svg>
+</div>
+
+            <span class="section-sub">ছন্দ: "প্রধান ডাক পাঠায় কুরিয়ারে ফিরতি"</span>
+          </div>
+          <div class="interactive-panel">
+            <p>নিচের URL-এর যেকোনো অংশে ক্লিক করে তার কাজ ও পরীক্ষার তথ্য দেখুন:</p>
+            <div class="url-bar" role="group" aria-label="URL-এর অংশসমূহ">
+              <button type="button" class="url-part-btn is-active" onclick="selectUrlPart('scheme', this)">https://</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('sub', this)">www.</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('domain', this)">bangladesh</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('tld', this)">.gov.bd</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('port', this)">:443</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('path', this)">/site/page</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('query', this)">?lang=bn</button>
+              <button type="button" class="url-part-btn" onclick="selectUrlPart('frag', this)">#contact</button>
+            </div>
+            <div class="timeline-detail" id="url-part-detail" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-pr-table">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০৩</span> প্রোটোকল, পোর্ট ও সংস্থা (সার্চযোগ্য ছক)</h2>
+            <span class="section-sub">HTTP সংস্করণ ও নেটওয়ার্ক প্রোটোকল</span>
+          </div>
+          <div class="table-toolbar">
+            <div class="form-field search-group">
+              <label for="search-protocol" class="form-label">প্রোটোকল, পোর্ট বা সংস্থা খুঁজুন</label>
+              <input type="search" id="search-protocol" class="text-input" placeholder="যেমন: SMTP, ৪৪৩, ICANN, TCP..." oninput="filterTable('search-protocol', 'table-protocol', 'count-protocol')">
+            </div>
+            <div class="count-badge" id="count-protocol">মোট ১২টি তথ্য</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-protocol">
+              <thead>
+                <tr>
+                  <th>প্রোটোকল / সংস্থা</th>
+                  <th>পোর্ট / স্তর</th>
+                  <th>পূর্ণরূপ ও মূল কাজ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>TCP/IP</strong></td>
+                  <td data-label="পোর্ট / স্তর">ট্রান্সপোর্ট (৪র্থ) / নেটওয়ার্ক (৩য়)</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">Transmission Control Protocol / Internet Protocol — ইন্টারনেটের মূল প্রোটোকল স্যুট।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>HTTP</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ৮০ (অ্যাপ্লিকেশন স্তর)</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">HyperText Transfer Protocol — ব্রাউজার ও সার্ভারের মধ্যে খোলা ওয়েবপেজ আদান-প্রদান।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>HTTPS</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ৪৪৩</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">HyperText Transfer Protocol Secure — HTTP + SSL/TLS এনক্রিপশন (ই-কমার্স ও লগইন)।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>DNS</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ৫৩</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">Domain Name System — ডোমেইন নাম/হোস্টনেমকে IP ঠিকানায় রূপান্তর (Google DNS: 8.8.8.8)।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>DHCP</strong></td>
+                  <td data-label="পোর্ট / স্তর">অ্যাপ্লিকেশন স্তর</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">Dynamic Host Configuration Protocol — নেটওয়ার্কে যুক্ত ডিভাইসকে স্বয়ংক্রিয়ভাবে IP বরাদ্দ।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>FTP</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ২০ / ২১</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">File Transfer Protocol — সার্ভারে ফাইল আপলোড ও ডাউনলোড করা।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>SMTP</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ২৫</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">Simple Mail Transfer Protocol — এক মেশিন থেকে অন্য মেশিনে আউটগোয়িং ই-মেইল পাঠানো।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>POP3 / IMAP</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ১১০ / ১৪৩</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">সার্ভার থেকে ব্যবহারকারীর ডিভাইসে ইনকামিং ই-মেইল আনা।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>SSH / Telnet</strong></td>
+                  <td data-label="পোর্ট / স্তর">পোর্ট ২২ / ২৩</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">দূরের কম্পিউটারে রিমোট লগইন (SSH এনক্রিপ্টেড ও নিরাপদ; Telnet নিরাপদ নয়)।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>H.323 (ও RTP)</strong></td>
+                  <td data-label="পোর্ট / স্তর">VoIP মান</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">ইন্টারনেটে ভয়েস ও ভিডিও কলের (VoIP) আন্তর্জাতিক মান (৪০তম BCS); কথা বহন করে RTP।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>W3C ও WHATWG</strong></td>
+                  <td data-label="পোর্ট / স্তর">প্রতিষ্ঠা: ১৯৯৪ (W3C)</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">W3C CSS, SVG ও অ্যাকসেসিবিলিটির মান দেখে; WHATWG দেখে HTML Living Standard ও DOM।</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রোটোকল / সংস্থা"><strong>ICANN, IANA, BTCL</strong></td>
+                  <td data-label="পোর্ট / স্তর">ICANN (১৯৯৮)</td>
+                  <td data-label="পূর্ণরূপ ও মূল কাজ">ICANN বিশ্বজুড়ে ডোমেইন ও IP-র সমন্বয়ক; BTCL বাংলাদেশের <code>.bd</code> ও <code>.বাংলা</code> রেজিস্ট্রি (BTRC হলো নিয়ন্ত্রক)।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-pr-deep">
+          <div class="accordion-group">
+            <details class="acc-item" open>
+              <summary>
+                <span>ডোমেইন শ্রেণিবিন্যাস, .bd-এর স্তর, BTCL ফি ও হোস্টিং ধরন</span>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="acc-body">
+                <ul>
+                  <li><strong>ডোমেইন পড়ার ক্রম:</strong> ডান থেকে বাঁয়ে (সবচেয়ে ডানে সবচেয়ে ওপরের স্তর, যেমন <code>.bd</code> → <code>.gov.bd</code> → <code>bangladesh.gov.bd</code>)।</li>
+                  <li><strong>TLD-র ধরন:</strong> জেনেরিক (gTLD: <code>.com, .org, .net, .info</code>), সীমিত (Restricted: <code>.edu, .gov, .mil</code>), দেশভিত্তিক (ccTLD: <code>.bd, .in, .uk, .jp</code>), আন্তর্জাতিকায়িত IDN (<code>.বাংলা</code> — ২০১৬ সালে BTCL-কে অর্পণ), নতুন gTLD (<code>.app, .shop, .online</code>)।</li>
+                  <li><strong>.bd-এর স্তর:</strong> <code>.gov.bd</code> (সরকারি), <code>.com.bd</code> (বাণিজ্যিক), <code>.org.bd</code> (অলাভজনক), <code>.edu.bd</code> (কলেজ ও বিশ্ববিদ্যালয়), <code>.ac.bd</code> (শিক্ষাপ্রতিষ্ঠান, যেমন buet.ac.bd), <code>.net.bd</code> (ISP), <code>.mil.bd</code> (সামরিক)।</li>
+                  <li><strong>BTCL ফি (১১ জানু ২০২৬ থেকে, ভ্যাট আলাদা):</strong> <code>.com.bd</code> ধরনের নিবন্ধন ৭০০ টাকা (নবায়ন ১,০২০ টাকা); সরাসরি <code>.bd</code> নিবন্ধন ১,২৮০ টাকা (নবায়ন ১,৬০০ টাকা)।</li>
+                  <li><strong>ওয়েব হোস্টিং ৫ ধরন:</strong> Shared (কম খরচ, এক সার্ভারে অনেক সাইট), VPS (ভার্চুয়াল আলাদা অংশ), Dedicated (পুরো সার্ভার), Cloud (অনেক সার্ভারের সমষ্টি, প্রয়োজনমতো বাড়ে-কমে), Static (শুধু HTML/CSS/JS/ছবি CDN থেকে)।</li>
+                  <li><strong>HTTP-র ৫ সংস্করণ:</strong> HTTP/0.9 (১৯৯১), HTTP/1.0 (১৯৯৬), HTTP/1.1 (১৯৯৭), HTTP/2 (২০১৫, এক সংযোগে অনেক ফাইল), HTTP/3 (২০২২, QUIC-এর ওপর)।</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: HTML, CSS ও JS ==================== -->
+      <section class="tab-panel" id="panel-html" role="tabpanel" aria-labelledby="tab-btn-html">
+        <div class="content-section" id="sec-html-summary">
+          <div class="mul-kotha-card">
+            <div class="mul-kotha-head">
+              <span class="mul-kotha-badge">মূল কথা</span>
+              <h2>ওয়েবপেইজের তিন ভাষা — হাড়, সাজ ও কাজ</h2>
+            </div>
+            <ul class="mul-kotha-list">
+              <li><strong>HTML (HyperText Markup Language):</strong> পাতার কঙ্কাল বা কাঠামো—এটি মার্কআপ ভাষা, প্রোগ্রামিং ভাষা নয়। ফাইল সেভ হয় <code>.html</code> বা <code>.htm</code> নামে।</li>
+              <li><strong>CSS (Cascading Style Sheets):</strong> পাতার পোশাক বা সাজসজ্জা (রং, ফন্ট, লেআউট)। যুক্ত করার ৩ পথ: <em>Inline</em>, <em>Internal (&lt;style&gt;)</em> ও <em>External (.css ফাইল — সবচেয়ে ভালো)</em>।</li>
+              <li><strong>JavaScript:</strong> পাতার চলাফেরা বা আচরণ—ব্রাউজারে চলা প্রোগ্রামিং ভাষা (১৯৯৫, ব্রেন্ডান আইক)। Java ও JavaScript সম্পূর্ণ আলাদা দুটি ভাষা।</li>
+              <li><strong>ছয় খালি ট্যাগ (Empty/Void Tag):</strong> যাদের ক্লোজিং ট্যাগ নেই—<em>"ভাঙে, টানে, দেখায়, নেয়, জানায়, যোগায়"</em> অর্থাৎ <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>।</li>
+            </ul>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-title">পরীক্ষায় আসে · ট্যাগ, অ্যাট্রিবিউট ও সিলেক্টর</div>
+            <ul>
+              <li><strong>অ্যাট্রিবিউট কোথায় বসে?</strong> সব সময় <strong>শুরুর ট্যাগে (Opening tag)</strong>, শেষের ট্যাগে নয়। যেমন: <code>&lt;a href="..."&gt;</code> ও <code>&lt;img src="..." alt="..."&gt;</code>। <code>&lt;href&gt;</code> বা <code>&lt;url&gt;</code> বা <code>&lt;heading&gt;</code> বা <code>&lt;row&gt;</code> নামে কোনো HTML ট্যাগ নেই!</li>
+              <li><strong>ব্রাউজারের ট্যাবে শিরোনাম:</strong> দেখায় <code>&lt;title&gt;</code> ট্যাগ (থাকে <code>&lt;head&gt;</code>-এর ভেতরে); আর পাতার ভেতরের সবচেয়ে বড় শিরোনাম <code>&lt;h1&gt;</code> (<code>&lt;h6&gt;</code> সবচেয়ে ছোট)।</li>
+              <li><strong>টেবিল ও মার্জ:</strong> সারি = <code>&lt;tr&gt;</code>, শিরোনাম ঘর = <code>&lt;th&gt;</code>, সাধারণ ঘর = <code>&lt;td&gt;</code>। পাশের কলাম একত্র করতে <code>colspan</code>, নিচের সারি একত্র করতে <code>rowspan</code> (<em>"col পাশে ছড়ায়, row নিচে নামে"</em>)।</li>
+              <li><strong>CSS সিলেক্টরের শক্তি:</strong> <code>!important</code> &gt; ইনলাইন <code>style</code> &gt; <code>#id</code> &gt; <code>.class</code> &gt; ট্যাগ (যেমন <code>p</code>)। অর্থাৎ <code>.</code> মানে class, <code>#</code> মানে id।</li>
+              <li><strong>মন্তব্যের চিহ্ন:</strong> HTML: <code>&lt;!-- ... --&gt;</code> · CSS: <code>/* ... */</code> · JS: <code>//</code> ও <code>/* */</code> · Python: <code>#</code>।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-html-boxmodel">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০১</span> CSS বক্স মডেল ("কাপড়-বাঁধা মাল") ও লাইভ HTML প্রিভিউ</h2>
+            <span class="section-sub">ইন্টারঅ্যাক্টিভ ল্যাব</span>
+          </div>
+
+          <div class="split-two">
+            <div class="interactive-panel">
+              <h3>CSS বক্স মডেল ভিজ্যুয়ালাইজার</h3>
+<!-- VISUAL-ICT: boxmodel -->
+<div class="ict-visual" data-visual="boxmodel">
+<h3 class="ict-visual-title">চিত্র: CSS বক্স মডেল ভিজ্যুয়ালাইজার</h3>
+<svg viewBox="0 0 760 300" width="100%" role="img" aria-label="CSS বক্স মডেল ভিজ্যুয়ালাইজার" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="40" width="580" height="220" rx="8" fill="#174957" fill-opacity="0.14" stroke="#174957" stroke-width="1.8"/><text x="102" y="62" font-size="13.5" font-weight="700" fill="#174957">Margin</text><rect x="120" y="65" width="520" height="170" rx="8" fill="#d99000" fill-opacity="0.14" stroke="#d99000" stroke-width="1.8"/><text x="132" y="87" font-size="13.5" font-weight="700" fill="#d99000">Border</text><rect x="150" y="90" width="460" height="120" rx="8" fill="#2b6e52" fill-opacity="0.14" stroke="#2b6e52" stroke-width="1.8"/><text x="162" y="112" font-size="13.5" font-weight="700" fill="#2b6e52">Padding</text><rect x="190" y="115" width="380" height="70" rx="8" fill="#b84a39" fill-opacity="0.14" stroke="#b84a39" stroke-width="1.8"/><text x="202" y="137" font-size="13.5" font-weight="700" fill="#b84a39">Content</text><text x="380" y="288" text-anchor="middle" font-size="13" fill="#4d5156">বাইরে থেকে ভেতরে: Margin → Border → Padding → Content</text></svg>
+</div>
+
+              <p>ভেতর থেকে বাইরে: <strong>Content → Padding → Border → Margin</strong></p>
+              <div class="box-model-stage">
+                <div class="bm-margin" id="bm-margin-el" style="padding: 12px;">
+                  <div class="bm-border" id="bm-border-el" style="padding: 4px;">
+                    <div class="bm-padding" id="bm-padding-el" style="padding: 16px;">
+                      <div class="bm-content">Content (120px)</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-field" style="margin-top: var(--space-md);">
+                <label for="bm-border-range" class="form-label">Border পুরুত্ব পরিবর্তন করুন: <span id="bm-border-val">4</span>px</label>
+                <input type="range" id="bm-border-range" min="1" max="12" value="4" oninput="updateBoxModel(this.value)">
+              </div>
+              <div class="timeline-detail" id="bm-formula-out">
+                <code>width: 120px; padding: 16px; border: 4px solid; margin: 12px;</code><br>
+                মোট দখলকৃত প্রস্থ: ১২০ + ২ × (১৬ + ৪ + ১২) = <strong>১৮৪px</strong>
+              </div>
+            </div>
+
+            <div class="interactive-panel">
+              <h3>লাইভ HTML প্রিভিউ এডিটর</h3>
+              <div class="panel-controls">
+                <button type="button" class="ctrl-btn is-active" onclick="loadHtmlPreset('basic', this)">কাঠামো</button>
+                <button type="button" class="ctrl-btn" onclick="loadHtmlPreset('table', this)">টেবিল (colspan/rowspan)</button>
+                <button type="button" class="ctrl-btn" onclick="loadHtmlPreset('list', this)">তালিকা</button>
+                <button type="button" class="ctrl-btn" onclick="loadHtmlPreset('text', this)">লেখা ও সূত্র</button>
+              </div>
+              <div class="form-field">
+                <label for="html-live-input" class="form-label">HTML কোড লিখুন বা বদলান (নিরাপদ প্রিভিউ)</label>
+                <textarea id="html-live-input" class="code-editor" oninput="renderHtmlPreview()"></textarea>
+              </div>
+              <div class="form-label" style="margin-bottom: var(--space-xs);">তাৎক্ষণিক ফলাফল:</div>
+              <div class="preview-box" id="html-live-output"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-html-table">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০২</span> HTML ট্যাগ ও ওয়েবের ভাষার পূর্ণ ছক</h2>
+            <span class="section-sub">সার্চযোগ্য রেফারেন্স</span>
+          </div>
+          <div class="table-toolbar">
+            <div class="form-field search-group">
+              <label for="search-html" class="form-label">ট্যাগ, ভাষা বা কাজ লিখে খুঁজুন</label>
+              <input type="search" id="search-html" class="text-input" placeholder="যেমন: colspan, PHP, empty, ol..." oninput="filterTable('search-html', 'table-html', 'count-html')">
+            </div>
+            <div class="count-badge" id="count-html">মোট ১৩টি সারি</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-html">
+              <thead>
+                <tr>
+                  <th>ট্যাগ / ভাষা</th>
+                  <th>শ্রেণি / ধরন</th>
+                  <th>কাজ ও পরীক্ষার নোট</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;html&gt;, &lt;head&gt;, &lt;title&gt;, &lt;body&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">মূল কাঠামো</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">&lt;!DOCTYPE html&gt; HTML5 ঘোষণা; &lt;title&gt; ব্রাউজার ট্যাবে দেখায়; &lt;body&gt; দৃশ্যমান অংশ।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;h1&gt; ... &lt;h6&gt;, &lt;p&gt;, &lt;pre&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">শিরোনাম ও অনুচ্ছেদ</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">h1 সবচেয়ে বড়, h6 সবচেয়ে ছোট; pre ট্যাগ স্পেস ও লাইন অবিকল রাখে।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;b&gt;, &lt;strong&gt;, &lt;i&gt;, &lt;em&gt;, &lt;u&gt;, &lt;mark&gt;, &lt;del&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">টেক্সট ফরম্যাটিং</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">মোটা, গুরুত্ব, বাঁকা, জোর, নিচে দাগ, হাইলাইট ও কাটা দাগ।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;sub&gt;, &lt;sup&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">রসায়ন ও গণিত</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">নিচে (H<sub>2</sub>O) এবং ওপরে (x<sup>2</sup>)।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;br&gt;, &lt;hr&gt;, &lt;img&gt;, &lt;input&gt;, &lt;meta&gt;, &lt;link&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">খালি ট্যাগ (Empty/Void)</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">কোনো ক্লোজিং ট্যাগ নেই; লাইন ভাঙা, রেখা, ছবি, ইনপুট, মেটা ও CSS লিংক।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;ol&gt;, &lt;ul&gt;, &lt;li&gt;, &lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">তালিকা ট্যাগ</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">ol ক্রমিক (১, A, a, I, i), ul বুলেট/বিন্দু, dl-dt-dd সংজ্ঞা তালিকা।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;a href="..."&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">হাইপারলিংক</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">গন্তব্য থাকে href-এ; নতুন ট্যাবে খুলতে target="_blank"; ই-মেইলে mailto:।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, &lt;td&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">টেবিল ট্যাগ</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">colspan = কলাম একত্র; rowspan = সারি একত্র; cellpadding = ঘরের ভেতরের ফাঁক।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, &lt;footer&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">HTML5 সিমান্টিক</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">অর্থবহ কাঠামো ট্যাগ; সার্চ ইঞ্জিন ও স্ক্রিন রিডার সহজে বোঝে; সাথে &lt;audio&gt;, &lt;video&gt;, &lt;canvas&gt;।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><code>&lt;font&gt;, &lt;center&gt;, &lt;marquee&gt;, &lt;frame&gt;</code></td>
+                  <td data-label="শ্রেণি / ধরন">HTML5-এ বাতিল (Obsolete)</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">আধুনিক মানে এগুলোর বদলে CSS ব্যবহৃত হয়; তবে পুরোনো বইয়ের প্রশ্নে উত্তর হিসেবে আসতে পারে।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><strong>HTML, CSS, JavaScript</strong></td>
+                  <td data-label="শ্রেণি / ধরন">ক্লায়েন্ট-সাইড (ব্রাউজার)</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">ব্যবহারকারীর ব্রাউজারে চলে; HTML কাঠামো, CSS সাজ, JS আচরণ (DOM বদল, ইভেন্ট, ফর্ম যাচাই)।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><strong>PHP, Python, Java, Node.js</strong></td>
+                  <td data-label="শ্রেণি / ধরন">সার্ভার-সাইড প্রোগ্রামিং</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">সার্ভারে চলে, কোড ব্যবহারকারী দেখেন না; PHP (রাসমুস লারডর্ফ, ১৯৯৫) ডেটাবেজ ও লগইনে বহুল ব্যবহৃত।</td>
+                </tr>
+                <tr>
+                  <td data-label="ট্যাগ / ভাষা"><strong>SQL ও XML</strong></td>
+                  <td data-label="শ্রেণি / ধরন">ডেটাবেজ ও ডেটা মার্কআপ</td>
+                  <td data-label="কাজ ও পরীক্ষার নোট">SQL (Structured Query Language) ডেটাবেজে তথ্য খোঁজে; XML নিজের ট্যাগে ডেটা বহন করে।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="content-section" id="sec-html-deep">
+          <div class="accordion-group">
+            <details class="acc-item" open>
+              <summary>
+                <span>লিখিত পরীক্ষার প্রশ্নোত্তর: HTML কীভাবে কাজ করে ও ফর্ম (GET বনাম POST)</span>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="acc-body">
+                <p><strong>HTML কাজ করার ৪ ধাপ:</strong> (১) টেক্সট এডিটরে (Notepad/VS Code) কোড লিখে <code>.html</code> নামে সেভ → (২) ওয়েব সার্ভারে আপলোড (FTP বা প্যানেল দিয়ে) → (৩) ব্যবহারকারী URL দিলে ব্রাউজার HTTP/HTTPS অনুরোধ পাঠায় → (৪) সার্ভার থেকে HTML পেলে ব্রাউজার DOM গাছ বানিয়ে রেন্ডার করে।</p>
+                <p><strong>ফর্মের GET বনাম POST:</strong> <code>method="get"</code> তথ্য URL-এ পাঠায় (সার্চের জন্য ভালো); <code>method="post"</code> তথ্য অনুরোধের বডিতে পাঠায় (পাসওয়ার্ড ও বড় ডেটার জন্য)। HTTPS ছাড়া কোনোটিই এনক্রিপ্টেড নয়।</p>
+                <p><strong>বিশেষ চিহ্ন (HTML Entities):</strong> <code>&amp;lt;</code> = &lt;, <code>&amp;gt;</code> = &gt;, <code>&amp;amp;</code> = &amp;, <code>&amp;nbsp;</code> = ফাঁকা স্থান, <code>&amp;copy;</code> = ©।</p>
+              </div>
+            </details>
+
+            <details class="acc-item">
+              <summary>
+                <span>অচেনা প্রশ্ন সমাধানের ৭ কৌশল ও ওয়েবসাইট ডিজাইনের ৭ ধাপ</span>
+                <svg class="acc-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+              </summary>
+              <div class="acc-body">
+                <ul>
+                  <li><strong>অচেনা প্রশ্নের কৌশল:</strong> ১. ট্যাগের নাম ভাঙুন (ul = unordered list); ২. স্তর চিনুন (কাঠামো=HTML, রং=CSS, ক্লিক=JS); ৩. ব্রাউজার বনাম সার্ভার; ৪. চিহ্ন চিনুন (# id, . class); ৫. ভেতরে কনটেন্ট না থাকলে খালি ট্যাগ (যেমন <code>&lt;wbr&gt;</code>); ৬. মান দেখে W3C/WHATWG, ডোমেইন ICANN, .bd BTCL; ৭. পূর্ণরূপের শেষ শব্দ ধরুন (Protocol, Language, Locator)।</li>
+                  <li><strong>ওয়েবসাইট নকশার ৭ ধাপ:</strong> ১. উদ্দেশ্য → ২. পরিকল্পনা (Wireframe) → ৩. তৈরি → ৪. পরীক্ষা → ৫. ডোমেইন ও হোস্টিং → ৬. প্রকাশ (FTP) → ৭. রক্ষণাবেক্ষণ।</li>
+                </ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ফ্ল্যাশকার্ড ==================== -->
+      <section class="tab-panel" id="panel-flashcards" role="tabpanel" aria-labelledby="tab-btn-flashcards">
+        <div class="content-section" id="sec-fc-main">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০১</span> ইন্টারেক্টিভ ফ্ল্যাশকার্ড (২৪টি গুরুত্বপূর্ণ কার্ড)</h2>
+            <span class="section-sub">কার্ডে ক্লিক করে উল্টান ও আয়ত্ত করুন</span>
+          </div>
+
+          <div class="flashcard-controls">
+            <div class="panel-controls" style="margin-bottom: 0;">
+              <button type="button" class="ctrl-btn is-active" onclick="filterFlashcards('all', this)">সব কার্ড (২৪)</button>
+              <button type="button" class="ctrl-btn" onclick="filterFlashcards('history', this)">ইতিহাস ও জনক</button>
+              <button type="button" class="ctrl-btn" onclick="filterFlashcards('web', this)">ওয়েব ও ব্রাউজার</button>
+              <button type="button" class="ctrl-btn" onclick="filterFlashcards('protocol', this)">প্রোটোকল ও DNS</button>
+              <button type="button" class="ctrl-btn" onclick="filterFlashcards('html', this)">HTML ও CSS</button>
+            </div>
+            <div style="display: flex; gap: var(--space-xs); align-items: center;">
+              <span class="count-badge" id="fc-counter" style="padding: 0;">১ / ২৪</span>
+              <button type="button" class="btn-secondary" onclick="shuffleFlashcards()">এলোমেলো</button>
+            </div>
+          </div>
+
+          <div class="flashcard-stage">
+            <button type="button" class="flashcard" id="flashcard-el" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন">
+              <div class="fc-face fc-face--front">
+                <div>
+                  <span class="tag-pill" id="fc-cat-badge">ইতিহাস</span>
+                  <div class="fc-q" id="fc-front-text">প্রশ্ন লোড হচ্ছে...</div>
+                </div>
+                <div class="fc-hint">উত্তর দেখতে কার্ডে ক্লিক করুন (অথবা Space চাপুন)</div>
+              </div>
+              <div class="fc-face fc-face--back">
+                <div>
+                  <span class="mul-kotha-badge" id="fc-status-badge">উত্তর</span>
+                  <div class="fc-a" id="fc-back-text">উত্তর লোড হচ্ছে...</div>
+                </div>
+                <div class="fc-hint" id="fc-note-text"></div>
+              </div>
+            </button>
+          </div>
+
+          <div class="fc-action-bar">
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী</button>
+              <button type="button" class="btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+              <button type="button" class="btn-secondary" onclick="nextFlashcard()">পরবর্তী</button>
+            </div>
+            <div style="display: flex; gap: var(--space-xs);">
+              <button type="button" class="btn-positive" onclick="markFlashcard(true)">আয়ত্ত হয়েছে</button>
+              <button type="button" class="btn-warning" onclick="markFlashcard(false)">আবার পড়ব</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: MCQ অনুশীলন ==================== -->
+      <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <div class="content-section" id="sec-quiz-main">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০১</span> নিজেকে যাচাই: ২০টি প্রামাণিক MCQ</h2>
+            <span class="section-sub">বিসিএস ও চাকরির পরীক্ষার প্রশ্নসহ তাৎক্ষণিক ব্যাখ্যা</span>
+          </div>
+
+          <div class="panel-controls">
+            <button type="button" class="ctrl-btn is-active" onclick="filterQuiz('all', this)">সব প্রশ্ন (২০টি)</button>
+            <button type="button" class="ctrl-btn" onclick="filterQuiz('bcs', this)">বিসিএস প্রিলিমিনারি (৯টি)</button>
+            <button type="button" class="ctrl-btn" onclick="filterQuiz('job', this)">অন্যান্য চাকরির প্রশ্ন (২টি)</button>
+            <button type="button" class="ctrl-btn" onclick="filterQuiz('html', this)">ওয়েব ডিজাইন ও HTML (৯টি)</button>
+          </div>
+
+          <div class="quiz-summary-bar">
+            <div class="quiz-stats" aria-live="polite">
+              <span>উত্তর দেওয়া: <strong id="q-stat-answered">০</strong> / <strong id="q-stat-total">২০</strong></span>
+              <span class="stat-ok">সঠিক: <strong id="q-stat-correct">০</strong></span>
+              <span class="stat-err">ভুল: <strong id="q-stat-wrong">০</strong></span>
+              <span>নির্ভুলতা: <strong id="q-stat-acc">০%</strong></span>
+            </div>
+            <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">নতুন করে শুরু করুন</button>
+          </div>
+
+          <div class="final-score-card" id="quiz-final-card" style="display: none;" aria-live="polite">
+            <h3 id="final-score-title">অভিনন্দন! আপনার কুইজ সম্পন্ন হয়েছে</h3>
+            <p id="final-score-desc" style="font-size: 1.125rem; margin: var(--space-sm) 0;"></p>
+            <div id="final-breakdown" style="margin: var(--space-sm) 0; display: grid; gap: 0.25rem;"></div>
+            <button type="button" class="btn-primary" onclick="restartFilteredQuiz()">পুনরায় চেষ্টা করুন</button>
+          </div>
+
+          <div id="quiz-list-container"></div>
+        </div>
+
+        <div class="content-section" id="sec-quiz-archive">
+          <div class="section-header">
+            <h2 class="section-title"><span class="index-num">০২</span> বিগত বিসিএস প্রশ্নব্যাংক আর্কাইভ (৫০তম–৩০তম BCS)</h2>
+            <span class="section-sub">২৫টি বাস্তব প্রশ্ন এক নজরে</span>
+          </div>
+          <div class="table-toolbar">
+            <div class="form-field search-group">
+              <label for="search-bcs" class="form-label">বিসিএস সংখ্যা বা বিষয় লিখে খুঁজুন (যেমন: ৫০তম, DNS, SMTP)</label>
+              <input type="search" id="search-bcs" class="text-input" placeholder="খুঁজুন..." oninput="filterTable('search-bcs', 'table-bcs', 'count-bcs')">
+            </div>
+            <div class="count-badge" id="count-bcs">মোট ২৫টি প্রশ্ন</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="table-bcs">
+              <thead>
+                <tr>
+                  <th>বিসিএস</th>
+                  <th>প্রশ্ন</th>
+                  <th>সঠিক উত্তর</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="বিসিএস"><strong>৫০তম</strong></td><td data-label="প্রশ্ন">HTTPS কোন বৈশিষ্ট্য HTTP-এর সঙ্গে যোগ করে?</td><td data-label="সঠিক উত্তর">Security (এনক্রিপশন)</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৫০তম</strong></td><td data-label="প্রশ্ন">TCP, OSI মডেলের কোন লেয়ারের প্রোটোকল?</td><td data-label="সঠিক উত্তর">ট্রান্সপোর্ট লেয়ার</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৭তম</strong></td><td data-label="প্রশ্ন">ই-কমার্সে সুরক্ষিত অনলাইন লেনদেনে প্রধান প্রোটোকল</td><td data-label="সঠিক উত্তর">HTTPS</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৭তম</strong></td><td data-label="প্রশ্ন">বিভিন্ন নেটওয়ার্কের মধ্যে যোগাযোগের ডিভাইস</td><td data-label="সঠিক উত্তর">রাউটার</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৬তম</strong></td><td data-label="প্রশ্ন">hyper-linked document-গুলোর কালেকশন</td><td data-label="সঠিক উত্তর">WWW</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৬তম</strong></td><td data-label="প্রশ্ন">সবচেয়ে বেশি জায়গা জুড়ে থাকে কোন নেটওয়ার্ক</td><td data-label="সঠিক উত্তর">WAN</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৫তম</strong></td><td data-label="প্রশ্ন">IPv4-এ Google DNS Server-এর IP</td><td data-label="সঠিক উত্তর">8.8.8.8</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৫তম</strong></td><td data-label="প্রশ্ন">ইন্টারনেটে তথ্য আদান-প্রদানে সর্বাধিক ব্যবহৃত প্রোটোকল</td><td data-label="সঠিক উত্তর">TCP/IP</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৪তম</strong></td><td data-label="প্রশ্ন">Hostname-কে IP Address-এ অনুবাদ করে</td><td data-label="সঠিক উত্তর">DNS Server</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৪তম</strong></td><td data-label="প্রশ্ন">এক মেশিন থেকে অন্য মেশিনে ই-মেইল পাঠানোর প্রোটোকল</td><td data-label="সঠিক উত্তর">SMTP</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৪তম</strong></td><td data-label="প্রশ্ন">নিজে নিজে ইন্টারনেটে অন্য কম্পিউটারে কপি হওয়া প্রোগ্রাম</td><td data-label="সঠিক উত্তর">Worms</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৪তম</strong></td><td data-label="প্রশ্ন">ইন্টারনেটে তথ্য আদান-প্রদানের নিরাপত্তা নিশ্চিত করে</td><td data-label="সঠিক উত্তর">HTTPS</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৩তম</strong></td><td data-label="প্রশ্ন">DNS সার্ভার কীকে কীসে পরিবর্তন করে</td><td data-label="সঠিক উত্তর">Domain name → IP</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪৩তম</strong></td><td data-label="প্রশ্ন">প্রতিষ্ঠানের ওয়েব ঠিকানা নির্দেশ করে</td><td data-label="সঠিক উত্তর">URL</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪১তম</strong></td><td data-label="প্রশ্ন">Apache এক ধরনের</td><td data-label="সঠিক উত্তর">ওয়েব সার্ভার</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪১তম</strong></td><td data-label="প্রশ্ন">কোন টপোলজিতে হাব ব্যবহার হয়</td><td data-label="সঠিক উত্তর">স্টার টপোলজি</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪১তম</strong></td><td data-label="প্রশ্ন">Microsoft IIS হচ্ছে</td><td data-label="সঠিক উত্তর">ওয়েব সার্ভার</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪০তম</strong></td><td data-label="প্রশ্ন">H.323 প্রোটোকল সাধারণত কী কাজে ব্যবহৃত হয়</td><td data-label="সঠিক উত্তর">VoIP</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪০তম</strong></td><td data-label="প্রশ্ন">Firewall কী থেকে সুরক্ষা দেয়</td><td data-label="সঠিক উত্তর">Unauthorized access</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৪০তম</strong></td><td data-label="প্রশ্ন">প্রথম Web browser</td><td data-label="সঠিক উত্তর">World Wide Web (WorldWideWeb)</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৩৭তম</strong></td><td data-label="প্রশ্ন">IPv6 ঠিকানা কত বিটের</td><td data-label="সঠিক উত্তর">১২৮ বিট</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৩৭তম</strong></td><td data-label="প্রশ্ন">SMTP-এর পূর্ণরূপ</td><td data-label="সঠিক উত্তর">Simple Mail Transfer Protocol</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৩৭তম</strong></td><td data-label="প্রশ্ন">TCP দিয়ে কী বোঝায়</td><td data-label="সঠিক উত্তর">প্রোটোকল</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৩৫তম</strong></td><td data-label="প্রশ্ন">কোনটি ছাড়া Internet-এ প্রবেশ সহজ নয়</td><td data-label="সঠিক উত্তর">Web browser</td></tr>
+                <tr><td data-label="বিসিএস"><strong>৩১তম / ৩০তম</strong></td><td data-label="প্রশ্ন">কম্পিউটার-টু-কম্পিউটার তথ্য আদান-প্রদানের প্রযুক্তি</td><td data-label="সঠিক উত্তর">ইন্টারনেট</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <strong>তথ্যসূত্র:</strong> (ইন্টারনেট ও ওয়েব ডিজাইন/HTML শিট ও কুইক রিভিশন সামারি), নোট ও সংশোধিত সারাংশ-শিট (ব্যাচ ৮৬, নোট ২০) এবং ৫০তম–৩০তম বিসিএস প্রশ্নব্যাংক।
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== DATA ==================== */
+    const TIMELINE_DATA = [
+      {
+        year: `২৯ অক্টোবর ১৯৬৯`,
+        title: `ARPANET-এর প্রথম বার্তা ও জন্ম`,
+        desc: `যুক্তরাষ্ট্রের প্রতিরক্ষা বিভাগের অর্থায়নে UCLA থেকে SRI-তে প্রথম বার্তা "LOGIN" পাঠাতে গিয়ে "LO" পৌঁছানোর পর সিস্টেম থেমে যায়। ডিসেম্বরের মধ্যে UCLA, SRI, UCSB ও ইউটা—চারটি নোড IMP (Interface Message Processor) যন্ত্র দিয়ে যুক্ত হয়।`
+      },
+      {
+        year: `১৯৭১`,
+        title: `প্রথম নেটওয়ার্ক ই-মেইল ও @ চিহ্ন`,
+        desc: `BBN-এ রে টমলিনসন ARPANET-এ প্রথম ই-মেইল পাঠান এবং ঠিকানায় @ চিহ্ন ব্যবহার শুরু করেন।`
+      },
+      {
+        year: `মে ১৯৭৪`,
+        title: `TCP-এর নকশা প্রকাশ`,
+        desc: `ভিনটন কার্ফ ও বব কান "A Protocol for Packet Network Intercommunication" প্রবন্ধে TCP-এর নকশা প্রকাশ করেন—এক নেটওয়ার্কের সঙ্গে আরেক নেটওয়ার্ক জোড়ার নিয়ম।`
+      },
+      {
+        year: `১ জানুয়ারি ১৯৮৩`,
+        title: `ARPANET-এ TCP/IP চালু ("Flag Day") ও DNS`,
+        desc: `ARPANET পুরোনো NCP ছেড়ে TCP/IP-তে যায়। এই দিন থেকেই আজকের ইন্টারনেটের মূল ভাষা TCP/IP। একই বছর পল মকাপেট্রিস DNS তৈরি করেন।`
+      },
+      {
+        year: `১২ মার্চ ১৯৮৯`,
+        title: `CERN-এ WWW-এর প্রস্তাব`,
+        desc: `সুইজারল্যান্ডের জেনেভায় CERN গবেষণাগারে টিম বার্নার্স-লি "Information Management: A Proposal" জমা দেন। এখান থেকেই ওয়ার্ল্ড ওয়াইড ওয়েবের জন্ম।`
+      },
+      {
+        year: `ডিসেম্বর ১৯৯০`,
+        title: `প্রথম ব্রাউজার, প্রথম ওয়েব সার্ভার ও Archie`,
+        desc: `NeXTcube কম্পিউটারে প্রথম ব্রাউজার WorldWideWeb (পরে নাম Nexus) এবং ২০ ডিসে প্রথম ওয়েবসাইট ও ওয়েব সার্ভার চালু হয়। একই বছর প্রথম সার্চ ইঞ্জিন Archie তৈরি হয় এবং ARPANET আনুষ্ঠানিকভাবে বন্ধ হয়ে ইন্টারনেটের বাণিজ্যিক বিস্তার শুরু হয়।`
+      },
+      {
+        year: `৬ আগস্ট ১৯৯১`,
+        title: `ওয়েব সবার জন্য প্রকাশ`,
+        desc: `টিম বার্নার্স-লি প্রকল্পটি সবার জন্য প্রকাশ করেন এবং প্রথম ওয়েবপেইজ পাবলিকলি লাইভ হয়। অক্টোবরে "HTML Tags" নথিতে ১৮টি ট্যাগের উল্লেখ করা হয়।`
+      },
+      {
+        year: `২২ ও ৩০ এপ্রিল ১৯৯৩`,
+        title: `ওয়েব পাবলিক ডোমেইনে ও Mosaic ১.০`,
+        desc: `২২ এপ্রিল NCSA-র Mosaic প্রথম জনপ্রিয় গ্রাফিক্যাল ব্রাউজার হিসেবে আসে (মার্ক অ্যান্ড্রিসেন); আর ৩০ এপ্রিল CERN ওয়েব সফটওয়্যার পাবলিক ডোমেইনে সবার জন্য উন্মুক্ত করে।`
+      },
+      {
+        year: `অক্টোবর ১৯৯৪`,
+        title: `W3C প্রতিষ্ঠা ও CSS প্রস্তাব`,
+        desc: `১০ অক্টোবর হাকন ভিউম লি CSS প্রস্তাব করেন এবং একই মাসে টিম বার্নার্স-লি MIT-তে W3C (World Wide Web Consortium) প্রতিষ্ঠা করেন।`
+      },
+      {
+        year: `১৯৯৫`,
+        title: `HTML 2.0, JavaScript, IE ও PHP`,
+        desc: `প্রথম আনুষ্ঠানিক HTML মান (HTML 2.0, RFC 1866), Netscape-এ ব্রেন্ডান আইকের JavaScript, রাসমুস লারডর্ফের PHP এবং Microsoft-এর Internet Explorer আসে।`
+      },
+      {
+        year: `৪ জুন ১৯৯৬`,
+        title: `বাংলাদেশে অনলাইন ইন্টারনেট চালু`,
+        desc: `ISN (Information Services Network) ৬৪ kbps VSAT-এর মাধ্যমে বাংলাদেশে প্রথম অনলাইন ইন্টারনেট চালু করে। (এরপর ২০ মে ১৯৯৯ সালে .bd ডোমেইন চালু হয়।)`
+      },
+      {
+        year: `২০১৪–২০২৩`,
+        title: `HTML5, Living Standard ও দেশীয় ব্রাউজার`,
+        desc: `২০১৪-তে HTML5 W3C Recommendation হয়; ২০১৯-এ HTML-এর একক মান হয় WHATWG Living Standard; ২০২১-এ শিশুতোষ ব্রাউজার দুরন্ত ও ২০২৩-এ বাংলা জাতীয় মোবাইল ব্রাউজার তর্জনী চালু হয়।`
+      }
+    ];
+
+    const STRUCTURES_DATA = {
+      hierarchical: {
+        title: `হায়ারার্কিক্যাল কাঠামো (Hierarchical / Tree)`,
+        desc: `হোম পেজ ওপরে থাকে, নিচে গাছের শাখা-উপশাখার মতো অন্যান্য পাতা সাজানো থাকে। প্রতিষ্ঠান ও বিশ্ববিদ্যালয়ের ওয়েবসাইটে এটি সবচেয়ে প্রচলিত।`,
+        example: `বিশ্ববিদ্যালয় সাইট: হোম → অনুষদ → বিভাগ`,
+        svg: `<svg viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="হায়ারার্কিক্যাল কাঠামোর নকশা">
+          <line x1="180" y1="44" x2="95" y2="85" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="180" y1="44" x2="265" y2="85" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="95" y1="115" x2="50" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="95" y1="115" x2="140" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="265" y1="115" x2="220" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="265" y1="115" x2="310" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="135" y="14" width="90" height="30" rx="6" fill="var(--primary)"/>
+          <text x="180" y="34" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">হোম</text>
+          <rect x="55" y="85" width="80" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="95" y="105" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ১</text>
+          <rect x="225" y="85" width="80" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="265" y="105" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ২</text>
+          <rect x="18" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="50" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">উপপাতা</text>
+          <rect x="108" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="140" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">উপপাতা</text>
+          <rect x="188" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="220" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">উপপাতা</text>
+          <rect x="278" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <text x="310" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">উপপাতা</text>
+        </svg>`
+      },
+      linear: {
+        title: `লিনিয়ার কাঠামো (Linear / Sequence)`,
+        desc: `পাতাগুলো একের পর এক নির্দিষ্ট ক্রমে সাজানো থাকে; সাধারণত কেবল আগের ও পরের পাতায় যাওয়া যায়। ধাপে ধাপে পড়ার জন্য উপযোগী।`,
+        example: `অনলাইন কোর্স, ফর্ম পূরণের ধাপ, ই-বুক`,
+        svg: `<svg viewBox="0 0 360 130" width="360" height="130" role="img" aria-label="লিনিয়ার কাঠামোর নকশা">
+          <line x1="65" y1="65" x2="310" y2="65" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="14" y="47" width="62" height="36" rx="6" fill="var(--primary)"/>
+          <text x="45" y="70" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">হোম</text>
+          <rect x="96" y="47" width="58" height="36" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="125" y="70" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ১</text>
+          <rect x="174" y="47" width="58" height="36" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="203" y="70" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ২</text>
+          <rect x="252" y="47" width="58" height="36" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="281" y="70" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ৩</text>
+        </svg>`
+      },
+      network: {
+        title: `নেটওয়ার্ক কাঠামো (Network / Webbed)`,
+        desc: `যেকোনো পাতা থেকে যেকোনো পাতায় সরাসরি লিংক থাকে, কোনো নির্দিষ্ট ক্রম নেই। পাঠকের স্বাধীনতা বেশি, তবে বড় সাইটে পথ হারানোর ঝুঁকি থাকে।`,
+        example: `উইকিপিডিয়া (এক নিবন্ধ থেকে আরেক নিবন্ধে সরাসরি লিংক)`,
+        svg: `<svg viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="নেটওয়ার্ক কাঠামোর নকশা">
+          <line x1="180" y1="35" x2="70" y2="100" stroke="var(--outline)" stroke-width="1.6"/>
+          <line x1="180" y1="35" x2="290" y2="100" stroke="var(--outline)" stroke-width="1.6"/>
+          <line x1="180" y1="35" x2="100" y2="160" stroke="var(--outline)" stroke-width="1.6"/>
+          <line x1="180" y1="35" x2="260" y2="160" stroke="var(--outline)" stroke-width="1.6"/>
+          <line x1="70" y1="100" x2="290" y2="100" stroke="var(--secondary)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="70" y1="100" x2="260" y2="160" stroke="var(--secondary)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="290" y1="100" x2="100" y2="160" stroke="var(--secondary)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <line x1="100" y1="160" x2="260" y2="160" stroke="var(--outline)" stroke-width="1.6"/>
+          <rect x="140" y="16" width="80" height="32" rx="6" fill="var(--primary)"/>
+          <text x="180" y="37" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700">হোম</text>
+          <rect x="35" y="84" width="70" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)"/>
+          <text x="70" y="103" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ১</text>
+          <rect x="255" y="84" width="70" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)"/>
+          <text x="290" y="103" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ২</text>
+          <rect x="65" y="145" width="70" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)"/>
+          <text x="100" y="164" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ৩</text>
+          <rect x="225" y="145" width="70" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)"/>
+          <text x="260" y="164" text-anchor="middle" fill="var(--on-surface)" font-size="12">পাতা ৪</text>
+        </svg>`
+      },
+      hybrid: {
+        title: `হাইব্রিড কাঠামো (Hybrid / Combination)`,
+        desc: `হায়ারার্কিক্যাল, লিনিয়ার ও নেটওয়ার্ক কাঠামোর সম্মিলিত রূপ। বাস্তবের বড় ও আধুনিক বেশিরভাগ ওয়েবসাইট হাইব্রিড কাঠামোতে তৈরি হয়।`,
+        example: `সংবাদপত্রের ওয়েবসাইট (বিভাগ গাছের মতো, প্রতিবেদন ক্রমে, ভেতরে পরস্পর লিংক)`,
+        svg: `<svg viewBox="0 0 360 190" width="360" height="190" role="img" aria-label="হাইব্রিড কাঠামোর নকশা">
+          <line x1="180" y1="44" x2="95" y2="85" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="180" y1="44" x2="265" y2="85" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="95" y1="115" x2="50" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="95" y1="115" x2="140" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="265" y1="115" x2="220" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="265" y1="115" x2="310" y2="150" stroke="var(--outline)" stroke-width="2"/>
+          <line x1="50" y1="164" x2="310" y2="164" stroke="var(--secondary)" stroke-width="2"/>
+          <rect x="135" y="14" width="90" height="30" rx="6" fill="var(--primary)"/>
+          <text x="180" y="34" text-anchor="middle" fill="var(--on-primary)" font-size="13" font-weight="700">হোম</text>
+          <rect x="55" y="85" width="80" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="95" y="105" text-anchor="middle" fill="var(--on-surface)" font-size="12">বিভাগ ১</text>
+          <rect x="225" y="85" width="80" height="30" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="265" y="105" text-anchor="middle" fill="var(--on-surface)" font-size="12">বিভাগ ২</text>
+          <rect x="18" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+          <text x="50" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">পাতা ক</text>
+          <rect x="108" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+          <text x="140" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">পাতা খ</text>
+          <rect x="188" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+          <text x="220" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">পাতা গ</text>
+          <rect x="278" y="150" width="64" height="28" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)"/>
+          <text x="310" y="169" text-anchor="middle" fill="var(--on-surface)" font-size="11">পাতা ঘ</text>
+        </svg>`
+      }
+    };
+
+    const FLOW_STEPS = [
+      {
+        title: `১. ঠিকানা লেখা (URL পার্সিং)`,
+        caption: `ব্রাউজারের ভেতরের কাজ`,
+        desc: `ব্যবহারকারী ব্রাউজারে URL লেখেন বা লিংকে ক্লিক করেন। ব্রাউজার URL ভেঙে দেখে কোন প্রোটোকল, কোন সার্ভার এবং কোন পাতা চাওয়া হয়েছে।`,
+        activeNode: `browser`
+      },
+      {
+        title: `২. DNS লুকআপ (নাম → IP)`,
+        caption: `নাম থেকে IP ঠিকানা খোঁজা`,
+        desc: `ডোমেইন নাম মানুষের মনে রাখার জন্য, কিন্তু নেটওয়ার্ক চেনে IP ঠিকানা। DNS সার্ভার ফোনবুকের মতো ডোমেইন নাম থেকে সার্ভারের IP বের করে দেয়।`,
+        activeNode: `dns`
+      },
+      {
+        title: `৩. TCP ও TLS সংযোগ`,
+        caption: `অনুরোধ যাচ্ছে → নিরাপদ চ্যানেল`,
+        desc: `ব্রাউজার সার্ভারের সঙ্গে TCP সংযোগ স্থাপন করে। ঠিকানা HTTPS হলে SSL/TLS দিয়ে ডেটা এনক্রিপশনের নিয়ম ঠিক হয়।`,
+        activeNode: `toServer`
+      },
+      {
+        title: `৪. HTTP অনুরোধ (Request)`,
+        caption: `অনুরোধ যাচ্ছে → GET বা POST`,
+        desc: `ব্রাউজার সার্ভারকে HTTP Request পাঠায় (যেমন পাতা দেখতে GET /site/page, আর ফর্ম জমা দিতে সাধারণত POST)।`,
+        activeNode: `toServer`
+      },
+      {
+        title: `৫. সার্ভারের উত্তর (HTML + স্ট্যাটাস কোড)`,
+        caption: `← উত্তর আসছে (যেমন 200 OK)`,
+        desc: `ওয়েব সার্ভার স্ট্যাটাস কোডসহ HTML ফাইল ফেরত পাঠায়। ডায়নামিক সাইটে সার্ভার তখনই ডেটাবেজ থেকে পাতা তৈরি করে পাঠায়।`,
+        activeNode: `toBrowser`
+      },
+      {
+        title: `৬. বাকি ফাইল সংগ্রহ (CSS, JS, ছবি)`,
+        caption: `← উত্তর আসছে (সহায়ক রিসোর্স)`,
+        desc: `HTML পড়তে পড়তে ব্রাউজার পাতার CSS স্টাইল, JavaScript ও ছবির জন্য আলাদা আলাদা অনুরোধ পাঠিয়ে সেগুলো নিয়ে আসে।`,
+        activeNode: `toBrowser`
+      },
+      {
+        title: `৭. DOM তৈরি ও পাতা রেন্ডারিং`,
+        caption: `ব্রাউজারের ভেতরের কাজ`,
+        desc: `ব্রাউজার HTML থেকে DOM গাছ তৈরি করে, CSS মিলিয়ে সাজায় এবং স্ক্রিনে পাতা আঁকে। এরপর JavaScript পাতাটিকে সক্রিয় রাখে।`,
+        activeNode: `browser`
+      }
+    ];
+
+    const URL_PARTS = {
+      scheme: { title: `Scheme / Protocol: https://`, desc: `ব্রাউজার ও সার্ভার কোন নিয়মে কথা বলবে তা বোঝায়। https মানে HTTP-র সঙ্গে TLS/SSL এনক্রিপশন যুক্ত।` },
+      sub: { title: `সাবডোমেইন: www.`, desc: `মূল ডোমেইনের ভেতরের অংশ। www বাধ্যতামূলক নয়; অনেক ওয়েবসাইট এটি ছাড়াই চলে।` },
+      domain: { title: `ডোমেইনের নিজস্ব নাম: bangladesh`, desc: `ডোমেইন নিবন্ধনের সময় প্রতিষ্ঠান বা ব্যক্তির বেছে নেওয়া অর্থবোধক নাম।` },
+      tld: { title: `স্তরভিত্তিক টপ-লেভেল ডোমেইন: .gov.bd`, desc: `.bd দেশের টপ-লেভেল ডোমেইন (ccTLD), আর .gov.bd হলো তার নিচের সরকারি স্তর। ডোমেইন ডান থেকে বাঁয়ে পড়তে হয়।` },
+      port: { title: `পোর্ট নম্বর: :443`, desc: `সার্ভারের কোন দরজায় সংযোগ যাবে। HTTP-র নির্ধারিত পোর্ট ৮০, HTTPS-এর ৪৪৩ (ডিফল্ট পোর্ট হলে লিখতে হয় না)।` },
+      path: { title: `পথ (Path): /site/page`, desc: `ওয়েব সার্ভারের ভেতরে ঠিক কোন ফোল্ডার বা ফাইলের অবস্থান চাওয়া হচ্ছে তা নির্দেশ করে।` },
+      query: { title: `কুয়েরি (Query Parameter): ?lang=bn`, desc: `? চিহ্নের পর নাম=মান জোড়ায় বাড়তি নির্দেশ পাঠানো হয় (যেমন সার্চের শব্দ বা ভাষা নির্বাচন)।` },
+      frag: { title: `ফ্র্যাগমেন্ট (Fragment): #contact`, desc: `পাতার ভেতরের নির্দিষ্ট অংশে নিয়ে যায়। গুরুত্বপূর্ণ: # অংশটি সার্ভারে পাঠানো হয় না, ব্রাউজার নিজেই ব্যবহার করে।` }
+    };
+
+    const HTML_PRESETS = {
+      basic: `<h1>স্বাগতম</h1>\n<p>এটি একটি <b>HTML5</b> ওয়েবপেজ।</p>\n<hr>\n<p>বাম পাশে কোড পরিবর্তন করে <mark>তাৎক্ষণিক</mark> ফল দেখুন।</p>`,
+      table: `<table border="1" cellpadding="6" style="border-collapse: collapse; width: 100%;">\n  <tr><th colspan="2">বিসিএস প্রস্তুতি (colspan)</th></tr>\n  <tr><td rowspan="2">তথ্যপ্রযুক্তি (rowspan)</td><td>প্রিলিমিনারি</td></tr>\n  <tr><td>লিখিত পরীক্ষা</td></tr>\n</table>`,
+      list: `<h3>ক্রমিক তালিকা (&lt;ol&gt;)</h3>\n<ol type="A">\n  <li>HTML (কাঠামো)</li>\n  <li>CSS (সাজসজ্জা)</li>\n</ol>\n<h3>বিন্দু তালিকা (&lt;ul&gt;)</h3>\n<ul>\n  <li>Apache সার্ভার</li>\n  <li>Chrome ব্রাউজার</li>\n</ul>`,
+      text: `<h2>লেখা ও গাণিতিক সূত্র</h2>\n<p><b>মোটা</b>, <i>বাঁকা</i>, <u>নিচে দাগ</u>, <del>কাটা</del></p>\n<p>পানির সংকেত: H<sub>2</sub>O এবং বীজগণিত: (a + b)<sup>2</sup></p>`
+    };
+
+    const FLASHCARDS_DATA = [
+      { cat: `history`, catLabel: `ইতিহাস ও জনক`, q: `ইন্টারনেটের জনক কে এবং কোন প্রযুক্তির জন্য বিখ্যাত?`, a: `ভিনটন গ্রে কার্ফ (বব কানের সঙ্গে ১৯৭৪ সালে TCP/IP-এর নকশাকার)`, note: `BCS প্রিয়: রে টমলিনসন ই-মেইলের জনক, টিম বার্নার্স-লি WWW-এর জনক।` },
+      { cat: `history`, catLabel: `ইতিহাস ও জনক`, q: `WWW-এর প্রস্তাব কবে, কোথায় এবং কে করেন?`, a: `১২ মার্চ ১৯৮৯ সালে সুইজারল্যান্ডের জেনেভায় CERN গবেষণাগারে টিম বার্নার্স-লি`, note: `প্রথম ওয়েবসাইট পাবলিকলি লাইভ হয় ৬ আগস্ট ১৯৯১।` },
+      { cat: `history`, catLabel: `ইতিহাস ও জনক`, q: `বিশ্বের প্রথম ওয়েব ব্রাউজার কোনটি?`, a: `WorldWideWeb (১৯৯০, টিম বার্নার্স-লি); পরবর্তীতে নাম হয় Nexus`, note: `৪০তম BCS প্রশ্ন! Mosaic (১৯৯৩) প্রথম জনপ্রিয় গ্রাফিক্যাল ব্রাউজার।` },
+      { cat: `history`, catLabel: `ইতিহাস ও জনক`, q: `ARPANET-এর প্রথম বার্তা ও ব্যবহৃত যন্ত্রের নাম কী?`, a: `২৯ অক্টো ১৯৬৯ UCLA থেকে SRI-তে "LO" পৌঁছায়; যন্ত্রের নাম IMP (Interface Message Processor)`, note: `প্রথম চার নোড: UCLA, SRI, UCSB ও ইউটা।` },
+      { cat: `history`, catLabel: `ইতিহাস ও জনক`, q: `বাংলাদেশে অনলাইন ইন্টারনেট ও .bd ডোমেইন কবে চালু হয়?`, a: `অনলাইন ইন্টারনেট: ৪ জুন ১৯৯৬ (ISN, ৬৪ kbps VSAT); .bd ডোমেইন: ২০ মে ১৯৯৯ (BTCL)`, note: `সাবমেরিন কেবল ১ (কক্সবাজার ২০০৬), ২ (কুয়াকাটা ২০১৭)।` },
+      { cat: `history`, catLabel: `ইতিহাস ও জনক`, q: `প্রথম নেটওয়ার্ক ই-মেইল ও @ চিহ্ন কে চালু করেন?`, a: `রে টমলিনসন (১৯৭১ সালে BBN-এ ARPANET-এর মাধ্যমে)`, note: `তিনি ইন্টারনেটের জনক নন—সতর্ক থাকুন।` },
+      { cat: `web`, catLabel: `ওয়েব ও ব্রাউজার`, q: `Apache এবং Microsoft IIS কী ধরনের সফটওয়্যার?`, a: `ওয়েব সার্ভার (Web Server) — এ ছাড়া Nginx, LiteSpeed, GWS-ও ওয়েব সার্ভার`, note: `৪১তম BCS-এ দুটোই এসেছে। এগুলো ব্রাউজার বা DBMS নয়।` },
+      { cat: `web`, catLabel: `ওয়েব ও ব্রাউজার`, q: `প্রথম টেক্সটভিত্তিক ব্রাউজার ও বাংলাদেশের প্রথম বাংলা জাতীয় মোবাইল ব্রাউজার কোনটি?`, a: `প্রথম টেক্সট ব্রাউজার: Lynx (১৯৯২); বাংলাদেশের জাতীয় মোবাইল ব্রাউজার: তর্জনী (৭ মার্চ ২০২৩)`, note: `দেশের প্রথম শিশুতোষ ব্রাউজার: দুরন্ত (২৬ ফেব্রু ২০২১)।` },
+      { cat: `web`, catLabel: `ওয়েব ও ব্রাউজার`, q: `বিশ্বের প্রথম সার্চ ইঞ্জিন ও Google-এর প্রথম নাম কী ছিল?`, a: `প্রথম সার্চ ইঞ্জিন: Archie (১৯৯০, Alan Emtage); Google-এর প্রথম নাম: BackRub`, note: `বাংলাদেশের প্রথম পূর্ণাঙ্গ বাংলা সার্চ ইঞ্জিন: পিপীলিকা (২০১৩, SUST)।` },
+      { cat: `web`, catLabel: `ওয়েব ও ব্রাউজার`, q: `HTTP 403, 404, 502 ও 503 এরর কোড কী বোঝায়?`, a: `403: প্রবেশ নিষেধ; 404: পাতা পাওয়া যায়নি; 502: Bad Gateway; 503: সার্ভিস অনুপলব্ধ`, note: `২xx সফল (200), ৩xx স্থানান্তর (301), ৪xx ক্লায়েন্ট ভুল, ৫xx সার্ভার ভুল।` },
+      { cat: `web`, catLabel: `ওয়েব ও ব্রাউজার`, q: `ওয়েব ক্রলার / স্পাইডার কী কাজ করে?`, a: `সার্চ ইঞ্জিনের হয়ে বিভিন্ন ওয়েবসাইট ঘুরে পেজ ও তথ্য সংগ্রহ করে সূচি বানায়`, note: `চাকরির পরীক্ষায় সরাসরি এসেছে।` },
+      { cat: `web`, catLabel: `ওয়েব ও ব্রাউজার`, q: `কুকি (Cookie) ও প্রক্সি সার্ভারের মূল কাজ কী?`, a: `কুকি: ব্রাউজারে লগইন ও পছন্দ ধরে রাখা ছোট ফাইল; প্রক্সি: ব্যবহারকারীর IP গোপন রাখে`, note: `প্রশ্নব্যাংকে কুকি = Internet Information File।` },
+      { cat: `protocol`, catLabel: `প্রোটোকল ও DNS`, q: `HTTPS কীভাবে HTTP থেকে আলাদা এবং এর পোর্ট কত?`, a: `HTTPS-এ SSL/TLS এনক্রিপশন (Security) যুক্ত থাকে; HTTP পোর্ট ৮০, HTTPS পোর্ট ৪৪৩`, note: `৫০তম, ৪৭তম ও ৪৪তম BCS-এ এসেছে।` },
+      { cat: `protocol`, catLabel: `প্রোটোকল ও DNS`, q: `DNS ও DHCP-এর মধ্যে পার্থক্য কী?`, a: `DNS ডোমেইন নামকে IP-তে অনুবাদ করে (পোর্ট ৫৩); DHCP নেটওয়ার্কে স্বয়ংক্রিয়ভাবে IP বরাদ্দ দেয়`, note: `Google Public DNS: 8.8.8.8 এবং 8.8.4.4 (৪৫তম BCS)।` },
+      { cat: `protocol`, catLabel: `প্রোটোকল ও DNS`, q: `IPv4 ও IPv6 ঠিকানা কত বিটের?`, a: `IPv4 = ৩২ বিট (৪ অকটেট, ডটেড ডেসিমেল ০–২৫৫); IPv6 = ১২৮ বিট (হেক্সাডেসিমেল, কোলন)`, note: `৩৭তম BCS! ১৯২.৩০০.১.৫ বৈধ IPv4 নয় কারণ ৩০০ > ২৫৫।` },
+      { cat: `protocol`, catLabel: `প্রোটোকল ও DNS`, q: `ই-মেইল পাঠানো ও আনার প্রোটোকল কোনগুলো?`, a: `পাঠানো: SMTP (পোর্ট ২৫); আনা: POP3 (পোর্ট ১১০) বা IMAP (পোর্ট ১৪৩)`, note: `৪৪তম ও ৩৭তম BCS-এ SMTP এসেছে।` },
+      { cat: `protocol`, catLabel: `প্রোটোকল ও DNS`, q: `TCP OSI মডেলের কোন স্তরে কাজ করে এবং H.323 কী কাজে লাগে?`, a: `TCP = ট্রান্সপোর্ট লেয়ার (৪র্থ স্তর); H.323 = VoIP (ইন্টারনেটে ভয়েস/ভিডিও কল)`, note: `৫০তম ও ৪০তম BCS! ফাইল ট্রান্সফারে FTP (২০/২১)।` },
+      { cat: `protocol`, catLabel: `প্রোটোকল ও DNS`, q: `URL-এর কোন অংশ সার্ভারে পাঠানো হয় না?`, a: `ফ্র্যাগমেন্ট (#section) — এটি কেবল ব্রাউজারই ব্যবহার করে`, note: `URL-এর ক্রম: প্রধান (প্রোটোকল) ডাক (ডোমেইন) পাঠায় (পাথ) কুরিয়ারে (কুয়েরি) ফিরতি (ফ্র্যাগমেন্ট)।` },
+      { cat: `html`, catLabel: `HTML ও CSS`, q: `HTML-এর ৬টি খালি ট্যাগ (Empty/Void Tag) কী কী?`, a: `<br>, <hr>, <img>, <input>, <meta>, <link> — এদের ক্লোজিং ট্যাগ নেই`, note: `মনে রাখার ছন্দ: "ভাঙে, টানে, দেখায়, নেয়, জানায়, যোগায়"।` },
+      { cat: `html`, catLabel: `HTML ও CSS`, q: `ছবির ঠিকানা ও লিংকের গন্তব্য কোন অ্যাট্রিবিউটে লেখা হয়?`, a: `ছবির ঠিকানা: src (<img src="...">); লিংকের গন্তব্য: href (<a href="...">)`, note: `অ্যাট্রিবিউট সব সময় শুরুর ট্যাগে বসে।` },
+      { cat: `html`, catLabel: `HTML ও CSS`, q: `টেবিলে একাধিক কলাম ও একাধিক সারি একত্র করার অ্যাট্রিবিউট কী?`, a: `কলাম একত্র: colspan; সারি একত্র: rowspan ("col পাশে ছড়ায়, row নিচে নামে")`, note: `টেবিলের একটি সারি = <tr>, ঘর = <td> বা <th>।` },
+      { cat: `html`, catLabel: `HTML ও CSS`, q: `ব্রাউজারের ট্যাবে লেখা দেখায় কোন ট্যাগ এবং HTML মন্তব্য কীভাবে লেখে?`, a: `ট্যাবের লেখা: <title> (head-এর ভেতরে); মন্তব্য: <!-- মন্তব্য -->`, note: `// বা /* */ বা # HTML-এর মন্তব্য নয়।` },
+      { cat: `html`, catLabel: `HTML ও CSS`, q: `CSS বক্স মডেলের স্তরগুলো ভেতর থেকে বাইরে সাজান`, a: `Content → Padding → Border → Margin ("কাপড়-বাঁধা মাল")`, note: `CSS-এর প্রস্তাবক হাকন ভিউম লি (১৯৯৪); # মানে id, . মানে class।` },
+      { cat: `html`, catLabel: `HTML ও CSS`, q: `ওয়েবের মান W3C, HTML-এর মান WHATWG এবং JavaScript-এর মান কে দেখে?`, a: `W3C (CSS, SVG); WHATWG (HTML Living Standard ও DOM); Ecma International (ECMAScript/JS)`, note: `ডোমেইন ও IP-র বৈশ্বিক সমন্বয়ক ICANN (১৯৯৮)।` }
+    ];
+
+    const QUIZ_DATA = [
+      { id: 1, group: `bcs`, tag: `৫০তম BCS`, q: `HTTPS কোন বৈশিষ্ট্য HTTP-এর সঙ্গে যোগ করে?`, opts: [`Security`, `Standardization`, `Software`, `Sense`], ans: 0, exp: `HTTPS-এ SSL/TLS এনক্রিপশন (Security) যোগ হয়; তাই লগইন ও অনলাইন পেমেন্ট নিরাপদ থাকে।` },
+      { id: 2, group: `bcs`, tag: `৫০তম BCS`, q: `Transmission Control Protocol (TCP) OSI রেফারেন্স মডেলের কোন লেয়ারের প্রোটোকল?`, opts: [`অ্যাপ্লিকেশন লেয়ার`, `নেটওয়ার্ক লেয়ার`, `ট্রান্সপোর্ট লেয়ার`, `ডেটালিঙ্ক লেয়ার`], ans: 2, exp: `TCP ও UDP ট্রান্সপোর্ট (৪র্থ) স্তরে কাজ করে; IP নেটওয়ার্ক স্তরে এবং HTTP অ্যাপ্লিকেশন স্তরে।` },
+      { id: 3, group: `bcs`, tag: `৪৬তম BCS`, q: `ইন্টারনেট জগতে hyper-linked document-গুলোর কালেকশনকে কী বলে?`, opts: [`HTML`, `Email`, `WWW`, `DWS`], ans: 2, exp: `WWW (World Wide Web) হলো হাইপারলিংকযুক্ত ডকুমেন্টের বিশ্বব্যাপী সংগ্রহ; HTML তা লেখার ভাষা।` },
+      { id: 4, group: `bcs`, tag: `৪৬তম BCS`, q: `নিচের কোন নেটওয়ার্কটি সবচেয়ে বেশি জায়গা জুড়ে বিস্তৃত?`, opts: [`LAN`, `WAN`, `MAN`, `PAN`], ans: 1, exp: `বিস্তৃতির ক্রম: PAN < LAN < MAN < WAN; ইন্টারনেট পৃথিবীর সবচেয়ে বড় WAN।` },
+      { id: 5, group: `bcs`, tag: `৪৫তম BCS`, q: `IPv4-এ নিচের কোনটি Google DNS Server-এর IP Address?`, opts: [`8.8.7.6`, `8.7.8.6`, `8.8.8.6`, `8.8.8.8`], ans: 3, exp: `Google Public DNS হলো 8.8.8.8 এবং দ্বিতীয়টি 8.8.4.4।` },
+      { id: 6, group: `bcs`, tag: `৪৪তম BCS`, q: `ইন্টারনেট যোগাযোগ ব্যবস্থায় Hostname-কে IP Address-এ অনুবাদ করে—`, opts: [`FTP Server`, `Firewall`, `DNS Server`, `Gateway`], ans: 2, exp: `DNS সার্ভার ডোমেইন নাম/হোস্টনেমকে IP ঠিকানায় অনুবাদ করে; DHCP শুধু IP বরাদ্দ করে।` },
+      { id: 7, group: `bcs`, tag: `৪৪তম BCS`, q: `এক মেশিন থেকে অন্য মেশিনে ই-মেইল মেসেজ স্থানান্তর করতে কোন TCP/IP প্রোটোকল ব্যবহার হয়?`, opts: [`FTP`, `RPC`, `SNMP`, `SMTP`], ans: 3, exp: `SMTP (পোর্ট ২৫) আউটগোয়িং ই-মেইল পাঠায়; POP3/IMAP ইনকামিং মেইল আনে।` },
+      { id: 8, group: `bcs`, tag: `৪৪তম BCS`, q: `যে কম্পিউটার প্রোগ্রাম নিজে নিজেই অন্য কম্পিউটারে ইন্টারনেটের মাধ্যমে কপি হয় তাকে কী বলে?`, opts: [`Program Virus`, `Worms`, `Trojan Horse`, `Boot Virus`], ans: 1, exp: `ওয়ার্ম নিজেই নিজের কপি বানিয়ে নেটওয়ার্কে ছড়ায়; এর জন্য হোস্ট প্রোগ্রাম বা ব্যবহারকারীর সাহায্য লাগে না।` },
+      { id: 9, group: `bcs`, tag: `৪১তম BCS`, q: `Apache এক ধরনের—`, opts: [`Database Management System (DBMS)`, `Web Server`, `Web Browser`, `Protocol`], ans: 1, exp: `Apache, Microsoft IIS ও Nginx হলো জনপ্রিয় ওয়েব সার্ভার।` },
+      { id: 14, group: `job`, tag: `চাকরির পরীক্ষা`, q: `কয়েকটি শহরের মাঝে নেটওয়ার্কিং করা হয় কোনটির মাধ্যমে?`, opts: [`LAN`, `MAN`, `WAN`, `PAN`], ans: 1, exp: `MAN (Metropolitan Area Network) একটি শহর বা পাশাপাশি শহরের নেটওয়ার্ক; এর তারবিহীন রূপ WiMAX।` },
+      { id: 15, group: `job`, tag: `চাকরির পরীক্ষা`, q: `নিম্নের কোনটি বৈধ IPv4 ঠিকানা নয়?`, opts: [`10.0.0.1`, `172.16.254.3`, `192.300.1.5`, `8.8.8.8`], ans: 2, exp: `IPv4-এর প্রতিটি অকটেট ৮ বিট, তাই মান ০ থেকে ২৫৫ হতে হবে; ৩০০ কখনোই হতে পারে না।` },
+      { id: 16, group: `html`, tag: `ওয়েব ও HTML`, q: `নিচের কোনটি সার্ভার-সাইড স্ক্রিপ্টিং ভাষা?`, opts: [`HTML`, `CSS`, `PHP`, `XML`], ans: 2, exp: `PHP সার্ভারে চলে এবং ব্রাউজার পায় তার তৈরি HTML। বাকিগুলো ক্লায়েন্ট বা ডেটার ভাষা।` },
+      { id: 17, group: `html`, tag: `ওয়েব ও HTML`, q: `HTML-এ মন্তব্য লেখার সঠিক নিয়ম কোনটি?`, opts: [`// মন্তব্য`, `/* মন্তব্য */`, `# মন্তব্য`, `<!-- মন্তব্য -->`], ans: 3, exp: `HTML-এ <!-- মন্তব্য -->, JavaScript-এ //, CSS ও JS-এ /* */ এবং Python-এ # ব্যবহৃত হয়।` },
+      { id: 18, group: `html`, tag: `ওয়েব ও HTML`, q: `ব্রাউজারের ট্যাবে দেখানো লেখা কোন ট্যাগে থাকে?`, opts: [`<head>`, `<title>`, `<h1>`, `<meta>`], ans: 1, exp: `<title> থাকে <head>-এর ভেতরে এবং ব্রাউজারের ট্যাবে দেখানো হয়।` },
+      { id: 19, group: `html`, tag: `ওয়েব ও HTML`, q: `HTML টেবিলে একাধিক কলাম একত্র করে একটি ঘর বানায় কোন অ্যাট্রিবিউট?`, opts: [`colspan`, `rowspan`, `cellpadding`, `border`], ans: 0, exp: `col = column (পাশের কলাম একত্র), আর rowspan নিচের সারি জুড়ে ঘর বড় করে।` },
+      { id: 20, group: `html`, tag: `ওয়েব ও HTML`, q: `নিচের কোনটি খালি ট্যাগ (Empty tag)?`, opts: [`<p>`, `<br>`, `<table>`, `<ul>`], ans: 1, exp: `<br>-এর ভেতরে কোনো বিষয়বস্তু থাকে না, তাই এর শেষের ট্যাগও নেই।` },
+      { id: 21, group: `html`, tag: `ওয়েব ও HTML`, q: `HTML-এর উদ্ভাবক কে?`, opts: [`চার্লস ব্যাবেজ`, `ব্রেন্ডান আইক`, `ভিন্টন সার্ফ`, `টিম বার্নার্স-লি`], ans: 3, exp: `টিম বার্নার্স-লি (১৯৯০) HTML-এর উদ্ভাবক; ব্রেন্ডান আইক JavaScript-এর এবং ভিন্টন কার্ফ TCP/IP-এর।` },
+      { id: 22, group: `html`, tag: `ওয়েব ও HTML`, q: `DNS-এর মূল কাজ কী?`, opts: [`পাতা সাজানো`, `ডোমেইন নাম থেকে IP ঠিকানা বের করা`, `ফাইল আপলোড করা`, `ডেটা এনক্রিপ্ট করা`], ans: 1, exp: `Domain Name System ইন্টারনেটের ফোনবুকের মতো নাম থেকে IP বের করে দেয়।` },
+      { id: 23, group: `html`, tag: `ওয়েব ও HTML`, q: `URL-এর কোন অংশ সার্ভারে পাঠানো হয় না?`, opts: [`পাথ`, `কুয়েরি`, `ফ্র্যাগমেন্ট (#)`, `ডোমেইন`], ans: 2, exp: `# (ফ্র্যাগমেন্ট) অংশটি কেবল ব্রাউজারই ব্যবহার করে, পাতার নির্দিষ্ট স্থানে স্ক্রল করতে।` },
+      { id: 24, group: `html`, tag: `ওয়েব ও HTML`, q: `উইকিপিডিয়ার মতো যেকোনো পাতা থেকে যেকোনো পাতায় যাওয়া যায়, এমন সাইটের কাঠামো—`, opts: [`লিনিয়ার`, `হায়ারার্কিক্যাল`, `নেটওয়ার্ক`, `স্ট্যাটিক`], ans: 2, exp: `নির্দিষ্ট ক্রম না থাকলে ও সব পাতা পরস্পর যুক্ত থাকলে তাকে নেটওয়ার্ক (Webbed) কাঠামো বলে।` }
+    ];
+
+    const TAB_CHIPS = {
+      overview: [
+        { id: `sec-ov-summary`, label: `মূল কথা` },
+        { id: `sec-ov-bcs-chart`, label: `BCS প্রশ্ন-বণ্টন` },
+        { id: `sec-ov-timeline`, label: `টাইমলাইন` },
+        { id: `sec-ov-pioneers`, label: `জনক ও মাইলফলক` },
+        { id: `sec-ov-conflicts`, label: `সংশোধনী নোট` }
+      ],
+      web: [
+        { id: `sec-web-summary`, label: `মূল কথা` },
+        { id: `sec-web-structure`, label: `ওয়েবসাইট কাঠামো` },
+        { id: `sec-web-status`, label: `স্ট্যাটাস কোড` },
+        { id: `sec-web-table`, label: `সার্ভার-ব্রাউজার ছক` },
+        { id: `sec-web-deep`, label: `কুকি, ক্যাশ ও AI` }
+      ],
+      protocol: [
+        { id: `sec-pr-summary`, label: `মূল কথা` },
+        { id: `sec-pr-flow`, label: `৭ ধাপের প্রবাহ` },
+        { id: `sec-pr-url`, label: `URL ব্যবচ্ছেদ` },
+        { id: `sec-pr-table`, label: `প্রোটোকল ও পোর্ট ছক` },
+        { id: `sec-pr-deep`, label: `ডোমেইন ও হোস্টিং` }
+      ],
+      html: [
+        { id: `sec-html-summary`, label: `মূল কথা` },
+        { id: `sec-html-boxmodel`, label: `বক্স মডেল ও প্রিভিউ` },
+        { id: `sec-html-table`, label: `ট্যাগ ও ভাষার ছক` },
+        { id: `sec-html-deep`, label: `লিখিত প্রশ্ন ও কৌশল` }
+      ],
+      flashcards: [
+        { id: `sec-fc-main`, label: `ফ্ল্যাশকার্ড ডেক` }
+      ],
+      quiz: [
+        { id: `sec-quiz-main`, label: `২০টি MCQ অনুশীলন` },
+        { id: `sec-quiz-archive`, label: `BCS প্রশ্নব্যাংক (২৫টি)` }
+      ]
+    };
+
+    /* ==================== STATE ==================== */
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      quizAnswers: {},
+      quizFilter: `all`,
+      fcFilter: `all`,
+      fcIndex: 0,
+      fcMastered: {}
+    };
+
+    let filteredFlashcards = FLASHCARDS_DATA.slice();
+
+    /* ==================== PERSISTENCE ==================== */
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in standalone browser
+        }
+      }
+      updateHeaderProgress();
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          // Ignore if outside host
+        }
+      }
+    }
+
+    /* ==================== THEME & PROGRESS ==================== */
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const btnText = document.getElementById(`theme-btn-text`);
+      if (theme === `dark`) {
+        htmlEl.setAttribute(`data-theme`, `dark`);
+        if (btnText) btnText.textContent = `দিনের মোড`;
+      } else {
+        htmlEl.removeAttribute(`data-theme`);
+        if (btnText) btnText.textContent = `রাতের মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(appState.theme);
+      saveState();
+    }
+
+    function toBanglaDigits(val) {
+      const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(val).replace(/[0-9]/g, function(d) { return map[Number(d)]; });
+    }
+
+    function updateHeaderProgress() {
+      const pill = document.getElementById(`header-progress-pill`);
+      if (!pill) return;
+      const answeredCount = Object.keys(appState.quizAnswers || {}).length;
+      let masteredCount = 0;
+      const fcObj = appState.fcMastered || {};
+      Object.keys(fcObj).forEach(function(k) {
+        if (fcObj[k] === true) masteredCount += 1;
+      });
+      pill.textContent = `অগ্রগতি: কুইজ ${toBanglaDigits(answeredCount)}/${toBanglaDigits(QUIZ_DATA.length)} · কার্ড ${toBanglaDigits(masteredCount)}/${toBanglaDigits(FLASHCARDS_DATA.length)}`;
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress-bar`);
+      const txt = document.getElementById(`scroll-pct-text`);
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.textContent = `পঠন: ${toBanglaDigits(pct)}%`;
+    }
+
+    /* ==================== TABS & CHIPS ==================== */
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const tabIds = [`overview`, `web`, `protocol`, `html`, `flashcards`, `quiz`];
+      tabIds.forEach(function(id) {
+        const btn = document.getElementById(`tab-btn-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isTarget = id === tabId;
+        if (btn) btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+        if (panel) {
+          if (isTarget) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+      renderStickyChips(tabId);
+      saveState();
+      setTimeout(updateScrollProgress, 60);
+    }
+
+    function renderStickyChips(tabId) {
+      const container = document.getElementById(`chips-container`);
+      if (!container) return;
+      const list = TAB_CHIPS[tabId] || [];
+      container.innerHTML = ``;
+      list.forEach(function(item, idx) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = idx === 0 ? `section-chip is-active` : `section-chip`;
+        btn.textContent = item.label;
+        btn.onclick = function() {
+          const allChips = container.querySelectorAll(`.section-chip`);
+          allChips.forEach(function(c) { c.classList.remove(`is-active`); });
+          btn.classList.add(`is-active`);
+          const target = document.getElementById(item.id);
+          if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    /* ==================== INTERACTIVE MODULES ==================== */
+    function selectTimeline(index, btn) {
+      const rail = document.getElementById(`timeline-rail`);
+      if (rail && btn) {
+        rail.querySelectorAll(`.year-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      const box = document.getElementById(`timeline-detail-box`);
+      const item = TIMELINE_DATA[index];
+      if (!box || !item) return;
+      box.innerHTML = `<strong>${item.year} — ${item.title}</strong><p style="margin-top: var(--space-xs); margin-bottom: 0;">${item.desc}</p>`;
+    }
+
+    function selectStructure(key, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.ctrl-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      const data = STRUCTURES_DATA[key];
+      const svgWrap = document.getElementById(`structure-svg-wrap`);
+      const infoBox = document.getElementById(`structure-info-box`);
+      if (!data) return;
+      if (svgWrap) svgWrap.innerHTML = data.svg;
+      if (infoBox) {
+        infoBox.innerHTML = `<span class="tag-pill">কাঠামো বিশ্লেষণ</span><h3>${data.title}</h3><p>${data.desc}</p><p style="margin-bottom:0;"><strong>উদাহরণ:</strong> ${data.example}</p>`;
+      }
+    }
+
+    function selectFlowStep(idx, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.ctrl-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      const step = FLOW_STEPS[idx];
+      const svgBox = document.getElementById(`flow-svg-box`);
+      const infoBox = document.getElementById(`flow-step-info`);
+      if (!step) return;
+
+      const bFill = step.activeNode === `browser` ? `var(--primary)` : `var(--surface-container-low)`;
+      const bText = step.activeNode === `browser` ? `var(--on-primary)` : `var(--on-surface)`;
+      const dFill = step.activeNode === `dns` ? `var(--primary)` : `var(--surface-container-low)`;
+      const dText = step.activeNode === `dns` ? `var(--on-primary)` : `var(--on-surface)`;
+      const sFill = (step.activeNode === `toServer` || step.activeNode === `toBrowser`) ? `var(--secondary)` : `var(--surface-container-low)`;
+      const sText = (step.activeNode === `toServer` || step.activeNode === `toBrowser`) ? `var(--on-secondary)` : `var(--on-surface)`;
+
+      const dnsStroke = step.activeNode === `dns` ? `var(--primary)` : `var(--outline-variant)`;
+      const srvStroke = (step.activeNode === `toServer` || step.activeNode === `toBrowser`) ? `var(--secondary)` : `var(--outline-variant)`;
+
+      if (svgBox) {
+        svgBox.innerHTML = `<svg viewBox="0 0 380 200" width="380" height="200" role="img" aria-label="ব্রাউজার, DNS সার্ভার ও ওয়েব সার্ভারের মধ্যে অনুরোধের পথ">
+          <line x1="85" y1="120" x2="190" y2="55" stroke="${dnsStroke}" stroke-width="2.5" stroke-dasharray="5 3"/>
+          <line x1="190" y1="55" x2="295" y2="120" stroke="${dnsStroke}" stroke-width="2"/>
+          <line x1="125" y1="145" x2="255" y2="145" stroke="${srvStroke}" stroke-width="3"/>
+          <rect x="135" y="18" width="110" height="38" rx="8" fill="${dFill}" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="190" y="42" text-anchor="middle" fill="${dText}" font-size="13" font-weight="700">DNS সার্ভার</text>
+          <rect x="18" y="122" width="108" height="44" rx="8" fill="${bFill}" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="72" y="149" text-anchor="middle" fill="${bText}" font-size="13" font-weight="700">ব্রাউজার</text>
+          <rect x="254" y="122" width="108" height="44" rx="8" fill="${sFill}" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="308" y="149" text-anchor="middle" fill="${sText}" font-size="13" font-weight="700">ওয়েব সার্ভার</text>
+          <text x="190" y="186" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12" font-weight="600">${step.caption}</text>
+        </svg>`;
+      }
+      if (infoBox) {
+        infoBox.innerHTML = `<span class="tag-pill">${step.caption}</span><h3>${step.title}</h3><p style="margin-bottom:0;">${step.desc}</p>`;
+      }
+    }
+
+    function selectUrlPart(key, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.url-part-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      const part = URL_PARTS[key];
+      const box = document.getElementById(`url-part-detail`);
+      if (box && part) {
+        box.innerHTML = `<strong>${part.title}</strong><p style="margin-top: var(--space-xs); margin-bottom: 0;">${part.desc}</p>`;
+      }
+    }
+
+    function updateBoxModel(borderPx) {
+      const b = Number(borderPx) || 4;
+      const valSpan = document.getElementById(`bm-border-val`);
+      const borderEl = document.getElementById(`bm-border-el`);
+      const formulaOut = document.getElementById(`bm-formula-out`);
+      if (valSpan) valSpan.textContent = toBanglaDigits(b);
+      if (borderEl) borderEl.style.padding = `${b}px`;
+      const total = 120 + 2 * (16 + b + 12);
+      if (formulaOut) {
+        formulaOut.innerHTML = `<code>width: 120px; padding: 16px; border: ${b}px solid; margin: 12px;</code><br>মোট দখলকৃত প্রস্থ: ১২০ + ২ × (১৬ + ${toBanglaDigits(b)} + ১২) = <strong>${toBanglaDigits(total)}px</strong>`;
+      }
+    }
+
+    function sanitizeHtmlPreview(raw) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(String(raw || ``), `text/html`);
+      doc.querySelectorAll(`script, iframe, object, embed`).forEach(function(el) {
+        const note = doc.createElement(`p`);
+        note.style.color = `var(--error)`;
+        note.style.fontWeight = `700`;
+        note.textContent = `নিরাপত্তার জন্য এই প্রিভিউতে script বা বাইরের এমবেড চালানো হয় না।`;
+        el.replaceWith(note);
+      });
+      doc.querySelectorAll(`*`).forEach(function(el) {
+        Array.from(el.attributes).forEach(function(attr) {
+          if (attr.name.toLowerCase().startsWith(`on`)) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return doc.body ? doc.body.innerHTML : ``;
+    }
+
+    function loadHtmlPreset(key, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.ctrl-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      const editor = document.getElementById(`html-live-input`);
+      if (editor && HTML_PRESETS[key]) {
+        editor.value = HTML_PRESETS[key];
+        renderHtmlPreview();
+      }
+    }
+
+    function renderHtmlPreview() {
+      const editor = document.getElementById(`html-live-input`);
+      const out = document.getElementById(`html-live-output`);
+      if (!editor || !out) return;
+      out.innerHTML = sanitizeHtmlPreview(editor.value);
+    }
+
+    /* ==================== SEARCHABLE TABLES ==================== */
+    function filterTable(inputId, tableId, countId) {
+      const input = document.getElementById(inputId);
+      const table = document.getElementById(tableId);
+      const countEl = document.getElementById(countId);
+      if (!input || !table) return;
+
+      const query = input.value.trim().toLowerCase();
+      const tbody = table.querySelector(`tbody`);
+      if (!tbody) return;
+
+      const existingEmpty = tbody.querySelector(`.dynamic-empty-row`);
+      if (existingEmpty) existingEmpty.remove();
+
+      const rows = Array.from(tbody.querySelectorAll(`tr`));
+      let visible = 0;
+      rows.forEach(function(row) {
+        const text = row.textContent.toLowerCase();
+        const show = !query || text.indexOf(query) !== -1;
+        row.style.display = show ? `` : `none`;
+        if (show) visible += 1;
+      });
+
+      if (visible === 0) {
+        const tr = document.createElement(`tr`);
+        tr.className = `dynamic-empty-row`;
+        tr.innerHTML = `<td colspan="3" class="empty-row">দুঃখিত, "${input.value.trim()}"-এর সঙ্গে কোনো তথ্য মেলেনি। অন্য শব্দ লিখে খুঁজুন।</td>`;
+        tbody.appendChild(tr);
+        const emptyTd = tr.querySelector(`td`);
+        const firstTh = table.querySelector(`th`);
+        if (emptyTd && firstTh) emptyTd.setAttribute(`data-label`, firstTh.textContent.trim());
+      }
+      if (countEl) {
+        countEl.textContent = `মোট ${toBanglaDigits(visible)}টি তথ্য পাওয়া গেছে`;
+      }
+    }
+
+    /* ==================== FLASHCARDS ==================== */
+    function filterFlashcards(cat, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.ctrl-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      appState.fcFilter = cat;
+      filteredFlashcards = cat === `all`
+        ? FLASHCARDS_DATA.slice()
+        : FLASHCARDS_DATA.filter(function(c) { return c.cat === cat; });
+      appState.fcIndex = 0;
+      renderFlashcard();
+      saveState();
+    }
+
+    function renderFlashcard() {
+      const cardEl = document.getElementById(`flashcard-el`);
+      const catEl = document.getElementById(`fc-cat-badge`);
+      const frontEl = document.getElementById(`fc-front-text`);
+      const backEl = document.getElementById(`fc-back-text`);
+      const noteEl = document.getElementById(`fc-note-text`);
+      const counterEl = document.getElementById(`fc-counter`);
+      const statusEl = document.getElementById(`fc-status-badge`);
+
+      if (!filteredFlashcards.length) return;
+      if (appState.fcIndex >= filteredFlashcards.length) appState.fcIndex = 0;
+      const item = filteredFlashcards[appState.fcIndex];
+      const globalIdx = FLASHCARDS_DATA.indexOf(item);
+      const mastery = (appState.fcMastered || {})[globalIdx];
+
+      if (cardEl) cardEl.classList.remove(`is-flipped`);
+      if (catEl) catEl.textContent = item.catLabel;
+      if (frontEl) frontEl.textContent = item.q;
+      if (backEl) backEl.textContent = item.a;
+      if (noteEl) noteEl.textContent = item.note;
+      if (counterEl) counterEl.textContent = `${toBanglaDigits(appState.fcIndex + 1)} / ${toBanglaDigits(filteredFlashcards.length)}`;
+      if (statusEl) {
+        statusEl.textContent = mastery === true ? `উত্তর (আয়ত্ত হয়েছে)` : mastery === false ? `উত্তর (পুনরায় পড়ুন)` : `সঠিক উত্তর`;
+      }
+    }
+
+    function flipFlashcard() {
+      const cardEl = document.getElementById(`flashcard-el`);
+      if (cardEl) cardEl.classList.toggle(`is-flipped`);
+    }
+
+    function nextFlashcard() {
+      if (!filteredFlashcards.length) return;
+      appState.fcIndex = (appState.fcIndex + 1) % filteredFlashcards.length;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      if (!filteredFlashcards.length) return;
+      appState.fcIndex = (appState.fcIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      renderFlashcard();
+      saveState();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = filteredFlashcards.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = filteredFlashcards[i];
+        filteredFlashcards[i] = filteredFlashcards[j];
+        filteredFlashcards[j] = temp;
+      }
+      appState.fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function markFlashcard(isMastered) {
+      const item = filteredFlashcards[appState.fcIndex];
+      if (!item) return;
+      const globalIdx = FLASHCARDS_DATA.indexOf(item);
+      if (!appState.fcMastered) appState.fcMastered = {};
+      appState.fcMastered[globalIdx] = isMastered;
+      saveState();
+      nextFlashcard();
+    }
+
+    /* ==================== QUIZ ==================== */
+    const OPTION_LABELS = [`ক`, `খ`, `গ`, `ঘ`];
+
+    function getFilteredQuestions() {
+      if (appState.quizFilter === `all`) return QUIZ_DATA;
+      return QUIZ_DATA.filter(function(q) { return q.group === appState.quizFilter; });
+    }
+
+    function filterQuiz(group, btn) {
+      if (btn && btn.parentElement) {
+        btn.parentElement.querySelectorAll(`.ctrl-btn`).forEach(function(b) { b.classList.remove(`is-active`); });
+        btn.classList.add(`is-active`);
+      }
+      quizPageIdx = 0;
+      appState.quizFilter = group;
+      renderQuiz();
+      saveState();
+    }
+
+    var quizPageIdx = 0;
+var quizVisibleTotal = 0;
+function quizPagerHtml() {
+  var total = quizVisibleTotal || 1;
+  var prevDis = quizPageIdx === 0 ? `disabled` : ``;
+  var isLast = quizPageIdx >= total - 1;
+  return `<div class="quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);"><button type="button" class="btn" id="quiz-prev-btn" ${prevDis} onclick="quizPrevPage()">পূর্ববর্তী প্রশ্ন</button><span class="dossier-meta">প্রশ্ন ${toBanglaDigits(quizPageIdx + 1)} / ${toBanglaDigits(total)}</span><button type="button" class="btn" id="quiz-next-btn" onclick="quizNextPage()">${isLast ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button></div>`;
+}
+function quizPrevPage() {
+  if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); }
+}
+function quizNextPage() {
+  if (quizPageIdx < quizVisibleTotal - 1) { quizPageIdx++; renderQuiz(); }
+  else {
+    var sum = document.querySelector(`[id*="quiz-summary"], [id*="quiz-stats"], [id*="quiz-scoreboard"], [id*="quiz-result"], [id*="quiz-final"]`);
+    if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+function renderQuiz() {
+      const container = document.getElementById(`quiz-list-container`);
+      if (!container) return;
+      const questions = getFilteredQuestions();
+      quizVisibleTotal = questions.length;
+      if (quizPageIdx >= quizVisibleTotal) quizPageIdx = Math.max(0, quizVisibleTotal - 1);
+      if (questions.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>এই বিভাগে কোনো প্রশ্ন নেই</strong><span>সব প্রশ্নের উত্তর সম্পন্ন বা কোনো ভুল উত্তর পাওয়া যায়নি।</span></div>`;
+        updateQuizStats();
+        return;
+      }
+      container.innerHTML = ``;
+
+      questions.slice(quizPageIdx, quizPageIdx + 1).forEach(function(qObj, idx) {
+        idx = quizPageIdx;
+        const card = document.createElement(`div`);
+        card.className = `quiz-card`;
+        const userChoice = (appState.quizAnswers || {})[qObj.id];
+        const isAnswered = userChoice !== undefined;
+
+        const head = document.createElement(`div`);
+        head.className = `quiz-q-head`;
+        head.innerHTML = `<span class="index-num">প্রশ্ন ${toBanglaDigits(idx + 1)}</span><span class="tag-pill">${qObj.tag}</span>`;
+        card.appendChild(head);
+
+        const qTitle = document.createElement(`div`);
+        qTitle.className = `quiz-q-text`;
+        qTitle.textContent = qObj.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement(`div`);
+        optsWrap.className = `quiz-options`;
+
+        qObj.opts.forEach(function(optText, optIdx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt`;
+          if (isAnswered) {
+            btn.disabled = true;
+            if (optIdx === qObj.ans) btn.classList.add(`is-correct`);
+            else if (optIdx === userChoice) btn.classList.add(`is-wrong`);
+          }
+          btn.innerHTML = `<strong>${OPTION_LABELS[optIdx]}.</strong> <span></span>`;
+          const spanEl = btn.querySelector(`span`);
+          if (spanEl) spanEl.textContent = optText;
+          btn.onclick = function() {
+            answerQuiz(qObj.id, optIdx);
+          };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        if (isAnswered) {
+          const exp = document.createElement(`div`);
+          exp.className = `quiz-exp`;
+          const verdict = userChoice === qObj.ans ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${OPTION_LABELS[qObj.ans]}. ${qObj.opts[qObj.ans]}`;
+          exp.innerHTML = `<strong>${verdict}</strong><p style="margin-top: var(--space-xs); margin-bottom: 0;"></p>`;
+          const pEl = exp.querySelector(`p`);
+          if (pEl) pEl.textContent = `ব্যাখ্যা: ${qObj.exp}`;
+          card.appendChild(exp);
+        }
+
+        container.appendChild(card);
+      });
+
+      var pg = document.createElement(`div`);
+      pg.innerHTML = quizPagerHtml();
+      if (pg.firstChild) container.appendChild(pg.firstChild);
+
+      updateQuizStats();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (!appState.quizAnswers) appState.quizAnswers = {};
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function updateQuizStats() {
+      const questions = getFilteredQuestions();
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+
+      questions.forEach(function(qObj) {
+        const c = (appState.quizAnswers || {})[qObj.id];
+        if (c !== undefined) {
+          answered += 1;
+          if (c === qObj.ans) correct += 1;
+          else wrong += 1;
+        }
+      });
+
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      const elAns = document.getElementById(`q-stat-answered`);
+      const elTot = document.getElementById(`q-stat-total`);
+      const elCor = document.getElementById(`q-stat-correct`);
+      const elWrg = document.getElementById(`q-stat-wrong`);
+      const elAcc = document.getElementById(`q-stat-acc`);
+      const finalCard = document.getElementById(`quiz-final-card`);
+      const finalTitle = document.getElementById(`final-score-title`);
+      const finalDesc = document.getElementById(`final-score-desc`);
+
+      if (elAns) elAns.textContent = toBanglaDigits(answered);
+      if (elTot) elTot.textContent = toBanglaDigits(questions.length);
+      if (elCor) elCor.textContent = toBanglaDigits(correct);
+      if (elWrg) elWrg.textContent = toBanglaDigits(wrong);
+      if (elAcc) elAcc.textContent = `${toBanglaDigits(acc)}%`;
+
+      if (finalCard) {
+        if (questions.length > 0 && answered === questions.length) {
+          finalCard.style.display = `block`;
+          if (finalTitle) {
+            finalTitle.textContent = acc >= 80
+              ? `চমৎকার প্রস্তুতি! স্কোর: ${toBanglaDigits(correct)}/${toBanglaDigits(questions.length)}`
+              : `অনুশীলন সম্পন্ন! স্কোর: ${toBanglaDigits(correct)}/${toBanglaDigits(questions.length)}`;
+          }
+          if (finalDesc) {
+            finalDesc.textContent = `আপনি মোট ${toBanglaDigits(questions.length)}টি প্রশ্নের মধ্যে ${toBanglaDigits(correct)}টি সঠিক এবং ${toBanglaDigits(wrong)}টি ভুল করেছেন (নির্ভুলতা ${toBanglaDigits(acc)}%)।`;
+          }
+
+          const bdEl = document.getElementById(`final-breakdown`);
+          if (bdEl) {
+            const groupLabels = {};
+            document.querySelectorAll(`button[onclick*="filterQuiz"]`).forEach(function(b) {
+              const mm = (b.getAttribute(`onclick`) || ``).match(/filterQuiz\('(\w+)'/);
+              if (mm && mm[1] !== `all`) groupLabels[mm[1]] = b.textContent.replace(/\s*\([^)]*\)\s*$/, ``);
+            });
+            const seenGroups = [];
+            questions.forEach(function(qObj) { if (seenGroups.indexOf(qObj.group) === -1) seenGroups.push(qObj.group); });
+            bdEl.innerHTML = seenGroups.map(function(g) {
+              const qs = questions.filter(function(q) { return q.group === g; });
+              let cc = 0;
+              qs.forEach(function(q) { if ((appState.quizAnswers || {})[q.id] === q.ans) cc += 1; });
+              return `<div class="breakdown-row"><span>${groupLabels[g] || g}</span><strong>${toBanglaDigits(cc)}/${toBanglaDigits(qs.length)}</strong></div>`;
+            }).join(``);
+          }
+        } else {
+          finalCard.style.display = `none`;
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `নতুন করে শুরু করুন`;
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `নতুন করে শুরু করুন`;
+      }
+      restartFilteredQuiz();
+    }
+
+    function restartFilteredQuiz() {
+      quizPageIdx = 0;
+      const questions = getFilteredQuestions();
+      if (!appState.quizAnswers) appState.quizAnswers = {};
+      questions.forEach(function(qObj) {
+        delete appState.quizAnswers[qObj.id];
+      });
+      renderQuiz();
+      saveState();
+    }
+
+    /* ==================== INIT ==================== */
+    async function initApp() {
+      await loadState();
+      applyTheme(appState.theme || `light`);
+
+      selectTimeline(0, document.querySelector(`#timeline-rail .year-btn`));
+      selectStructure(`hierarchical`, null);
+      selectFlowStep(0, null);
+      selectUrlPart(`scheme`, null);
+      updateBoxModel(4);
+
+      const editor = document.getElementById(`html-live-input`);
+      if (editor) {
+        editor.value = HTML_PRESETS.basic;
+        renderHtmlPreview();
+      }
+
+      filterFlashcards(appState.fcFilter || `all`, null);
+      renderQuiz();
+      switchTab(appState.activeTab || `overview`);
+      updateHeaderProgress();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.tab-nav-wrap");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,3718 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>কম্পিউটার নম্বর সিস্টেম</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* ১. Briefing স্টাইলের উষ্ণ কাগজ ও গভীর টিল প্যালেট */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-highlight-soft: #fdf6dc;
+
+      /* কালি ও টেক্সট */
+      --on-surface: #17181a;
+      --on-surface-variant: #4d5156;
+
+      /* বর্ডার ও বিভাজক */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* গভীর টিল / ইন্ডিগো অ্যাকসেন্ট ও হাইলাইট */
+      --primary: #174957;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f3;
+      --tertiary: #785008;
+      --indigo-accent: #2f3e75;
+      --indigo-soft: #ebeef8;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* সিমান্টিক ও ফোকাস */
+      --positive: #1f6b48;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5600;
+      --warning-soft: #fef4dd;
+      --focus: #174957;
+
+      /* ডেটা সিরিজ */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* ফন্ট স্ট্যাক (Google Fonts + স্থানীয় SolaimanLipi ও Kalpurush ফলব্যাক) */
+      --font-headline: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+      --font-body: 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Hind Siliguri', 'Geist Mono', sans-serif;
+      --font-mono: 'Geist Mono', 'Noto Sans Bengali', monospace;
+
+      /* টাইপ স্কেল (Narrative) */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.125rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.3vw, 2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* স্পেসিং স্কেল (৪ পিক্সেল বেস) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.75rem;
+
+      /* শেপ ও ইফেক্ট */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --badge-radius: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 6px rgba(23, 24, 26, 0.05);
+      --card-shadow-hover: 0 6px 18px rgba(23, 73, 87, 0.09);
+
+      /* মোশন */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121519;
+      --surface-container-low: #181c22;
+      --surface-container: #20262e;
+      --surface-container-high: #2a313c;
+      --surface-highlight-soft: #2b2514;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #b4bac4;
+
+      --outline: #d7d4cb;
+      --outline-variant: #313844;
+
+      --primary: #57b8ce;
+      --on-primary: #0d161a;
+      --primary-container: #f2b705;
+      --on-primary-container: #141619;
+      --secondary: #7cc4e8;
+      --secondary-soft: #1a2d36;
+      --tertiary: #f2c75c;
+      --indigo-accent: #9bb1ff;
+      --indigo-soft: #1d243b;
+      --error: #f2867c;
+      --error-soft: #361c1c;
+      --on-error: #1a0b0a;
+
+      --positive: #63cf96;
+      --positive-soft: #142b20;
+      --warning: #f2b705;
+      --warning-soft: #2e250f;
+      --focus: #7cc4e8;
+
+      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --card-shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* বেস রিসেট */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-label);
+      font-size: inherit;
+    }
+
+    /* স্ক্রল প্রগ্রেস ইন্ডিকেটর */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* মূল কনটেইনার */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* হেডার */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-shadow);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .theme-btn, .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-btn:hover, .mode-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .theme-btn:focus-visible, .mode-btn:focus-visible,
+    .nav-tab:focus-visible, .accordion-trigger:focus-visible,
+    .flashcard-btn:focus-visible, .quiz-option:focus-visible,
+    .action-btn:focus-visible, .bit-toggle:focus-visible,
+    .gate-btn:focus-visible, .gate-input-btn:focus-visible,
+    .filter-chip:focus-visible, input:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+
+    .hero-intro {
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .stat-num {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* সেকশন নেভিগেশন / ট্যাব */
+    .nav-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+
+    .nav-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .nav-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-tab:hover {
+      background: var(--secondary-soft);
+      border-color: var(--primary);
+    }
+
+    .nav-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .nav-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0.85;
+    }
+
+    /* সেকশন কার্ড */
+    .study-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .study-section.is-hidden {
+      display: none;
+    }
+
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+    }
+
+    .section-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .section-index-badge {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .section-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-family: var(--font-subhead);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--secondary);
+      font-weight: 600;
+      max-width: 65ch;
+    }
+
+    /* সংক্ষিপ্ত ও পাঠযোগ্য অনুচ্ছেদ */
+    .prose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .concept-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .concept-card h3 {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--primary);
+    }
+
+    .concept-card p {
+      margin: 0 0 var(--space-sm);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .concept-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-inline {
+      font-family: var(--font-mono);
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-size: 0.92em;
+      font-weight: 600;
+    }
+
+    /* পরীক্ষায় আসে কলআউট */
+    .exam-callout {
+      background: var(--surface-highlight-soft);
+      border: 1px solid var(--primary-container);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .callout-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+
+    .exam-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .exam-list li {
+      color: var(--on-surface);
+    }
+
+    .exam-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--indigo-soft);
+      color: var(--indigo-accent);
+      padding: 0.08rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin-left: var(--space-xs);
+    }
+
+    /* সতর্কতা ও উৎস নোট (বিভ্রান্তিকর প্রশ্ন) */
+    .tricky-box {
+      background: var(--warning-soft);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .tricky-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .tricky-box ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* মূল তথ্য সারণি ও লাইভ ফিল্টার */
+    .table-block {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .search-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    .table-count {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      padding-bottom: 0.6rem;
+    }
+
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    .facts-table thead th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+
+    .facts-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .facts-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .facts-table tbody tr.is-hidden-row {
+      display: none;
+    }
+
+    .empty-table-msg {
+      display: none;
+      padding: var(--space-md);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .empty-table-msg.is-visible {
+      display: block;
+    }
+
+    /* অ্যাকর্ডিয়ন */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: none;
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .accordion-panel.is-open {
+      display: block;
+    }
+
+    .accordion-panel p {
+      margin: 0 0 var(--space-sm);
+      max-width: 65ch;
+    }
+
+    .accordion-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ইন্টারেক্টিভ ফ্লিপ ফ্ল্যাশকার্ড */
+    .flashcards-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .flashcards-title {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flashcard-btn {
+      perspective: 900px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      min-height: 185px;
+      width: 100%;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 185px;
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    .flashcard-btn.is-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+
+    .flashcard-front {
+      background: var(--surface-container-low);
+      border-top: 3px solid var(--primary);
+    }
+
+    .flashcard-back {
+      background: var(--secondary-soft);
+      border-top: 3px solid var(--primary-container);
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .flashcard-q {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .flashcard-a {
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .flashcard-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* মূল কথা সারাংশ */
+    .summary-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .summary-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .summary-box p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 70ch;
+    }
+
+    /* ইন্টারেক্টিভ ল্যাব (অধ্যায় ২: রূপান্তর ও পরিপূরক; অধ্যায় ৫: লজিক গেট সিমুলেটর) */
+    .lab-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .lab-title {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+
+    .lab-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .lab-out-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .lab-out-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .lab-out-val {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-top: 0.15rem;
+      word-break: break-all;
+    }
+
+    .lab-error {
+      color: var(--error);
+      font-weight: 600;
+      font-size: var(--label-size);
+      margin: 0;
+      min-height: 1.2em;
+    }
+
+    .bit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .bit-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .bit-toggle[data-bit="1"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .bit-weight {
+      font-size: 0.68rem;
+      opacity: 0.8;
+    }
+
+    /* লজিক গেট সিমুলেটর */
+    .gate-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .gate-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gate-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .gate-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .gate-visual-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .gate-inputs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .gate-input-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gate-input-btn[data-val="1"] {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .gate-svg-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: 1px dashed var(--outline-variant);
+      min-height: 120px;
+    }
+
+    .gate-output-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .gate-output-pill[data-out="1"] {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .gate-output-pill[data-out="0"] {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .mini-tt {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+    }
+
+    .mini-tt th, .mini-tt td {
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid var(--outline-variant);
+      text-align: center;
+    }
+
+    .mini-tt tr.is-active-row {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* কুইজ সেকশন */
+    .quiz-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .quiz-progress-text {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .quiz-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .quiz-card.is-hidden-q {
+      display: none;
+    }
+
+    .quiz-q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .quiz-q-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+
+    .quiz-q-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .quiz-q-text {
+      font-weight: 700;
+      font-size: 1.06rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--secondary-soft);
+      border-color: var(--primary);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-option.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-option.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.96rem;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-ok {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-feedback.is-bad {
+      background: var(--error-soft);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-summary-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .breakdown-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .action-btn:hover {
+      opacity: 0.92;
+    }
+
+    .action-btn.is-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+
+    /* ফুটার */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .source-footer p {
+      margin: 0 0 var(--space-xs);
+    }
+
+    /* মোবাইল রেসপন্সিভ (৩৬০ পিক্সেল থেকে ৬৪০ পিক্সেল) */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+
+      .hero-header,
+      .study-section {
+        padding: var(--space-md);
+      }
+
+      /* মোবাইল কার্ড-রূপান্তরিত সারণি */
+      .facts-table thead {
+        display: none;
+      }
+
+      .facts-table,
+      .facts-table tbody,
+      .facts-table tr,
+      .facts-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .facts-table tbody tr {
+        background: var(--surface-container-low);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs) 0;
+      }
+
+      .facts-table tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: var(--space-xs) var(--space-md);
+        border-bottom: 1px solid var(--outline-variant);
+      }
+
+      .facts-table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      .facts-table tbody td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--secondary);
+      }
+
+      .mini-tt thead {
+        display: none;
+      }
+
+      .mini-tt,
+      .mini-tt tbody,
+      .mini-tt tr,
+      .mini-tt td {
+        display: block;
+        width: 100%;
+      }
+
+      .mini-tt tbody tr {
+        background: var(--surface-container-low);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs) 0;
+      }
+
+      .mini-tt tbody td {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+        padding: var(--space-xs) var(--space-md);
+        border-bottom: 1px solid var(--outline-variant);
+        text-align: left;
+      }
+
+      .mini-tt tbody td:last-child {
+        border-bottom: none;
+      }
+
+      .mini-tt tbody td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--secondary);
+      }
+
+      .action-btn,
+      .mode-btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+<style>.nav-shell{position:sticky;top:4px;z-index:40;background:var(--background,#fff)}</style>
+</head>
+<body>
+  <!-- স্ক্রল প্রগ্রেস ইন্ডিকেটর -->
+  <div class="progress-track" role="progressbar" aria-label="পড়ার অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scroll-progress-wrap">
+    <div class="progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <main class="page-grid">
+    <!-- হেডার -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+              <path d="M9 9h6v6H9z"></path>
+              <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+            </svg>
+            বিসিএস ও আইসিটি প্রস্তুতি
+          </span>
+          <span class="dossier-meta">সংখ্যা পদ্ধতি · কোডিং · লজিক গেট · ডিজিটাল সার্কিট</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="mode-btn" id="focus-mode-btn" onclick="toggleFocusMode()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+            </svg>
+            <span id="focus-mode-label">ভিউ: সব অধ্যায়</span>
+          </button>
+          <button type="button" class="theme-btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন">
+            <svg id="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="theme-label">ডার্ক মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <h1 class="hero-title">কম্পিউটার নম্বর সিস্টেম</h1>
+      <p class="hero-standfirst">বাইনারি-হেক্সা রূপান্তর, পরিপূরক, কোডিং, বুলিয়ান যুক্তি ও ফ্লিপ-ফ্লপ পর্যন্ত পূর্ণাঙ্গ বিসিএস এবং চাকরি পরীক্ষার ইন্টারেক্টিভ নোটবুক।</p>
+      <p class="hero-intro">প্রতিটি অধ্যায়ে সংক্ষিপ্ত ব্যাখ্যা, বিগত পরীক্ষার প্রশ্ন চিহ্নিত বক্স, বিভ্রান্তিকর তথ্যের স্পষ্ট সংশোধন, সার্চযোগ্য তথ্য সারণি, ফ্লিপ ফ্ল্যাশকার্ড এবং লাইভ অনুশীলন যন্ত্র রয়েছে।</p>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <div class="stat-num">৬টি অধ্যায়</div>
+          <div class="stat-label">মূল পাঠ্যসূচি ও সংশোধিত নোট</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">১৮টি কার্ড</div>
+          <div class="stat-label">অধ্যায়ভিত্তিক ইন্টারেক্টিভ ফ্ল্যাশকার্ড</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">২০টি প্রশ্ন</div>
+          <div class="stat-label">তাৎক্ষণিক ব্যাখ্যাসহ এমসিকিউ পরীক্ষা</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num">২টি ল্যাব</div>
+          <div class="stat-label">লাইভ রূপান্তর ও লজিক গেট সিমুলেটর</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- সেকশন নেভিগেশন / ট্যাব -->
+    <nav class="nav-shell" aria-label="অধ্যায় নেভিগেশন" id="section-nav">
+      <div class="nav-top-row">
+        <p class="nav-heading">অধ্যায় নির্বাচন করুন (ক্লিক করে সরাসরি যান বা ফোকাস মোডে একটি অধ্যায় দেখুন)</p>
+      </div>
+      <div class="nav-tabs" id="nav-tabs-list">
+        <button type="button" class="nav-tab is-active" data-target="sec-1" onclick="selectSection('sec-1')"><span class="nav-index">০১</span> সংখ্যা পদ্ধতির পরিচয়</button>
+        <button type="button" class="nav-tab" data-target="sec-2" onclick="selectSection('sec-2')"><span class="nav-index">০২</span> রূপান্তর ও পরিপূরক</button>
+        <button type="button" class="nav-tab" data-target="sec-3" onclick="selectSection('sec-3')"><span class="nav-index">০৩</span> কম্পিউটার কোডিং</button>
+        <button type="button" class="nav-tab" data-target="sec-4" onclick="selectSection('sec-4')"><span class="nav-index">০৪</span> বুলিয়ান অ্যালজেবরা</button>
+        <button type="button" class="nav-tab" data-target="sec-5" onclick="selectSection('sec-5')"><span class="nav-index">০৫</span> গেট, এনকোডার ও ডিকোডার</button>
+        <button type="button" class="nav-tab" data-target="sec-6" onclick="selectSection('sec-6')"><span class="nav-index">০৬</span> অ্যাডার, ফ্লিপ-ফ্লপ ও কাউন্টার</button>
+        <button type="button" class="nav-tab" data-target="sec-quiz" onclick="selectSection('sec-quiz')"><span class="nav-index">০৭</span> ২০ প্রশ্নের কুইজ</button>
+      </div>
+    </nav>
+
+    <!-- অধ্যায় ০১ -->
+    <section class="study-section" id="sec-1" aria-labelledby="sec-1-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০১</span>
+          <span class="section-tag">ভিত্তি, প্রকারভেদ ও চার পদ্ধতি</span>
+        </div>
+        <h2 class="section-title" id="sec-1-title">সংখ্যা পদ্ধতির পরিচিতি ও প্রকারভেদ</h2>
+        <p class="section-lead">অঙ্কের অবস্থান মান নির্ধারণ করে কি না—তার ওপর ভিত্তি করে সংখ্যা পদ্ধতি নন-পজিশনাল ও পজিশনাল এই দুই ভাগে বিভক্ত।</p>
+      </div>
+
+      <div class="prose-grid">
+        <article class="concept-card">
+          <h3>সংখ্যা ও অঙ্ক</h3>
+          <p>কোনো সংখ্যা লেখা ও গণনার সুনির্দিষ্ট নিয়মকে সংখ্যা পদ্ধতি বলে। অঙ্ক হলো সংখ্যা গঠনের মৌলিক প্রতীক।</p>
+          <p>একটি পদ্ধতিতে ব্যবহৃত মোট মৌলিক অঙ্কের সংখ্যাই তার বেজ (Base) বা ভিত্তি। ভিত্তি <span class="code-inline">b</span> হলে অঙ্ক হয় <span class="code-inline">0</span> থেকে <span class="code-inline">b-1</span> পর্যন্ত।</p>
+        </article>
+        <article class="concept-card">
+          <h3>নন-পজিশনাল বনাম পজিশনাল</h3>
+          <p>নন-পজিশনাল পদ্ধতিতে অঙ্কের স্থানীয় মান থাকে না, কেবল নিজস্ব মান থাকে। উদাহরণ: প্রাচীন হায়ারোগ্লিফিক্স, ট্যালি এবং রোমান সংখ্যা।</p>
+          <p>পজিশনাল পদ্ধতিতে নিজস্ব মান, বেজ ও স্থানীয় মান—এই তিনটি লাগে। র্যাডিক্স পয়েন্ট (<span class="code-inline">.</span>) দিয়ে পূর্ণাংশ ও ভগ্নাংশ আলাদা হয়।</p>
+        </article>
+        <article class="concept-card">
+          <h3>কম্পিউটার কেন বাইনারি ব্যবহার করে</h3>
+          <p>কম্পিউটারের ভেতরে লাখ লাখ ট্রানজিস্টর কেবল দুটি অবস্থা বোঝে—বিদ্যুৎ চালু (<span class="code-inline">1</span> / ON / HIGH / TRUE) বা বন্ধ (<span class="code-inline">0</span> / OFF / LOW / FALSE)।</p>
+          <p>দশটি ভোল্টেজ-স্তর আলাদা করার তুলনায় দুটি অবস্থা শনাক্ত করা অনেক সরল, নির্ভরযোগ্য ও ত্রুটিমুক্ত।</p>
+        </article>
+      </div>
+
+      <div class="exam-callout">
+        <div class="callout-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul class="exam-list">
+          <li>শূন্য (<span class="code-inline">০</span>)-এর ধারণা প্রথম উদ্ভাবন করেন <strong>ভারতীয়রা</strong> এবং আরবরা তা বিশ্বে ছড়িয়ে দেন। <span class="exam-badge">মহাহিসাব নিয়ন্ত্রকের কার্যালয়</span></li>
+          <li>অক্টালে অঙ্ক <span class="code-inline">0–7</span>; তাই অপশনে <span class="code-inline">8</span> বা <span class="code-inline">9</span> থাকলে (যেমন <span class="code-inline">19</span>, <span class="code-inline">368</span>) তা অক্টাল নয়। <span class="exam-badge">৪০তম বিসিএস</span></li>
+          <li>হেক্সাডেসিমেলে <span class="code-inline">A=10</span> থেকে <span class="code-inline">F=15</span> একক ডিজিট; মেমোরি ঠিকানা ও রঙের কোডে (<span class="code-inline">#FF0000</span>) লাগে। <span class="exam-badge">BREB</span></li>
+          <li>শুধু <span class="code-inline">0</span> ও <span class="code-inline">1</span>-যুক্ত সংখ্যা (যেমন <span class="code-inline">111</span>) বাইনারি, অক্টাল, দশমিক ও হেক্সা—সব পদ্ধতিতেই বৈধ।</li>
+        </ul>
+      </div>
+
+      <div class="tricky-box">
+        <div class="tricky-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তিকর তথ্য ও উৎস সংশোধন
+        </div>
+        <ul>
+          <li><strong>দশমিকের উদ্ভব:</strong> কিছু লেকচার স্লাইডে আরব গণিতবিদদের উদ্ভাবক বলা হলেও সঠিক ইতিহাস হলো—শূন্য ও দশমিক পদ্ধতি ভারতে উদ্ভূত এবং আরবদের মাধ্যমে ইউরোপে বিস্তৃত।</li>
+          <li><strong>রোমান, মায়া ও ব্যাবিলনীয়:</strong> রোমান সংখ্যার কোনো বেজ না থাকায় এটি নন-পজিশনাল, তবে অক্ষরের ক্রম অর্থ বদলায় (<span class="code-inline">IV=4, VI=6</span>)। মায়া (বেজ ২০) ও ব্যাবিলনীয় (বেজ ৬০) আসলে পজিশনাল ছিল—তাই পরীক্ষায় নন-পজিশনালের নিরাপদ উদাহরণ ট্যালি ও রোমান।</li>
+        </ul>
+      </div>
+
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="search-sec-1">অধ্যায় ০১-এর মূল তথ্য খুঁজুন</label>
+            <input type="search" id="search-sec-1" class="search-input" placeholder="যেমন: হেক্সা, রোমান, বিট, অক্টাল…" oninput="filterTable('table-sec-1', this.value, 'count-sec-1', 'empty-sec-1')">
+          </div>
+          <span class="table-count" id="count-sec-1">মোট ৬টি তথ্য</span>
+        </div>
+        <table class="facts-table" id="table-sec-1">
+          <thead>
+            <tr>
+              <th>পদ্ধতি / প্রতীক</th>
+              <th>বেজ (ভিত্তি)</th>
+              <th>ব্যবহৃত অঙ্ক</th>
+              <th>মূল ব্যবহার ও বৈশিষ্ট্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="পদ্ধতি / প্রতীক"><strong>বাইনারি (দ্বিমিক)</strong></td>
+              <td data-label="বেজ (ভিত্তি)">২</td>
+              <td data-label="ব্যবহৃত অঙ্ক">০, ১</td>
+              <td data-label="মূল ব্যবহার ও বৈশিষ্ট্য">কম্পিউটারের মেশিন ভাষা; ট্রানজিস্টরের চালু (১) ও বন্ধ (০) অবস্থা; ১ অঙ্ক = ১ বিট।</td>
+            </tr>
+            <tr>
+              <td data-label="পদ্ধতি / প্রতীক"><strong>অক্টাল (অষ্টমিক)</strong></td>
+              <td data-label="বেজ (ভিত্তি)">৮</td>
+              <td data-label="ব্যবহৃত অঙ্ক">০ থেকে ৭</td>
+              <td data-label="মূল ব্যবহার ও বৈশিষ্ট্য">৩ বিট সংখ্যা পদ্ধতি; বাইনারি সংক্ষেপে লেখা ও ইউনিক্স ফাইল-অনুমতি (<span class="code-inline">chmod 755</span>)।</td>
+            </tr>
+            <tr>
+              <td data-label="পদ্ধতি / প্রতীক"><strong>দশমিক (ডেসিমেল)</strong></td>
+              <td data-label="বেজ (ভিত্তি)">১০</td>
+              <td data-label="ব্যবহৃত অঙ্ক">০ থেকে ৯</td>
+              <td data-label="মূল ব্যবহার ও বৈশিষ্ট্য">মানুষের দৈনন্দিন গণনা; ভারতে শূন্যের উদ্ভব ও আরবদের মাধ্যমে বিস্তার।</td>
+            </tr>
+            <tr>
+              <td data-label="পদ্ধতি / প্রতীক"><strong>হেক্সাডেসিমেল</strong></td>
+              <td data-label="বেজ (ভিত্তি)">১৬</td>
+              <td data-label="ব্যবহৃত অঙ্ক">০–৯ এবং A–F</td>
+              <td data-label="মূল ব্যবহার ও বৈশিষ্ট্য">৪ বিট সংখ্যা পদ্ধতি; মেমোরি ঠিকানা, MAC ঠিকানা ও রঙের কোড।</td>
+            </tr>
+            <tr>
+              <td data-label="পদ্ধতি / প্রতীক"><strong>নন-পজিশনাল</strong></td>
+              <td data-label="বেজ (ভিত্তি)">নির্দিষ্ট বেজ নেই</td>
+              <td data-label="ব্যবহৃত অঙ্ক">ট্যালি, I, V, X, L, C, D, M</td>
+              <td data-label="মূল ব্যবহার ও বৈশিষ্ট্য">স্থানীয় মান নেই; রোমান মান: <span class="code-inline">L=50, C=100, D=500, M=1000</span>।</td>
+            </tr>
+            <tr>
+              <td data-label="পদ্ধতি / প্রতীক"><strong>MSD ও LSD</strong></td>
+              <td data-label="বেজ (ভিত্তি)">সব পজিশনাল</td>
+              <td data-label="ব্যবহৃত অঙ্ক">বাঁয়ের ও ডানের অঙ্ক</td>
+              <td data-label="মূল ব্যবহার ও বৈশিষ্ট্য">সবচেয়ে বাঁয়ের অঙ্ক MSD/MSB (সর্বোচ্চ ওজন), ডানের অঙ্ক LSD/LSB।</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-sec-1">কোনো মিল পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন।</div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>০ থেকে ১৫ পর্যন্ত চার পদ্ধতির সমতুল্য মান ও পজিশনাল অংশ</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel is-open">
+            <p><strong>পজিশনাল সংখ্যার উদাহরণ:</strong> <span class="code-inline">৭৬৮.৬৫৩</span> সংখ্যায় <span class="code-inline">৭৬৮</span> পূর্ণাংশ, <span class="code-inline">.</span> র্যাডিক্স পয়েন্ট এবং <span class="code-inline">৬৫৩</span> ভগ্নাংশ। পূর্ণাংশে ডান থেকে বামে ঘাত <span class="code-inline">0, 1, 2…</span> এবং ভগ্নাংশে বাম থেকে ডানে <span class="code-inline">-1, -2…</span> হয়।</p>
+            <p><strong>গুরুত্বপূর্ণ মান:</strong> দশমিক <span class="code-inline">৮</span> = বাইনারি <span class="code-inline">১০০০</span> = অক্টাল <span class="code-inline">১০</span>; দশমিক <span class="code-inline">১০</span> = <span class="code-inline">১০১০</span> = অক্টাল <span class="code-inline">১২</span> = হেক্সা <span class="code-inline">A</span>; দশমিক <span class="code-inline">১৫</span> = <span class="code-inline">১১১১</span> = অক্টাল <span class="code-inline">১৭</span> = হেক্সা <span class="code-inline">F</span>।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>প্রোগ্রামিংয়ে সংখ্যা পদ্ধতির উপসর্গ ও ঐতিহাসিক মাইলফলক</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel">
+            <p>প্রোগ্রামিংয়ে <span class="code-inline">0b1010</span> বাইনারি, <span class="code-inline">0o12</span> অক্টাল এবং <span class="code-inline">0x1234</span> হেক্সাডেসিমেল বোঝায় (৫০তম বিসিএস)। অ্যাসেম্বলিতে শেষে <span class="code-inline">H</span> হেক্সা ও <span class="code-inline">B</span> বাইনারি, তবে চাকরির প্রশ্নে <span class="code-inline">101B</span>-এর প্রত্যাশিত উত্তর হেক্সাডেসিমেল।</p>
+            <p>১৭০৩ সালে লাইবনিৎস বাইনারি গণিতের পূর্ণাঙ্গ ব্যাখ্যা দেন এবং ১৯৪৫ সালে ফন নয়ম্যানের EDVAC প্রতিবেদনে কম্পিউটার বাইনারিতে চলার সিদ্ধান্ত প্রতিষ্ঠিত হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flashcards-header">
+          <h3 class="flashcards-title">ফ্ল্যাশকার্ড অনুশীলন (কার্ডে ক্লিক করে উত্তর দেখুন)</h3>
+        </div>
+        <div class="flashcards-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-1-1')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০১ · ৪০তম বিসিএস</span>
+                <p class="flashcard-q"><span class="code-inline">19, 77, 15, 101</span> — এদের মধ্যে কোনটি অক্টাল সংখ্যা নয়?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><span class="code-inline">19</span> — কারণ অক্টাল পদ্ধতিতে <span class="code-inline">0</span> থেকে <span class="code-inline">7</span> পর্যন্ত অঙ্ক থাকে; <span class="code-inline">9</span> অঙ্কটি অক্টালে অবৈধ।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-1-2')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০২ · মৌলিক ধারণা</span>
+                <p class="flashcard-q">পজিশনাল সংখ্যায় একটি অঙ্কের প্রকৃত মান নির্ণয়ে কোন ৩টি উপাদান লাগে?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">১. অঙ্কের নিজস্ব মান, ২. সংখ্যা পদ্ধতির বেজ (ভিত্তি) এবং ৩. অঙ্কের অবস্থান বা স্থানীয় মান।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-1-3')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০৩ · বিসিএস ও চাকরি</span>
+                <p class="flashcard-q">বাইনারিতে তথ্য প্রকাশের ক্ষুদ্রতম একক কী এবং <span class="code-inline">53D</span> কোন ধরনের সংখ্যা?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">ক্ষুদ্রতম একক হলো <strong>বিট (Bit)</strong> (৮ বিটে ১ বাইট)। <span class="code-inline">53D</span> হলো <strong>হেক্সাডেসিমেল</strong> সংখ্যা (<span class="code-inline">D=13</span>)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-label">মূল কথা</div>
+        <p>কম্পিউটার অভ্যন্তরীণভাবে বাইনারি (বেজ ২) ব্যবহার করে, আর মানুষ দীর্ঘ বাইনারি সংক্ষেপে লিখতে অক্টাল (৩ বিট) ও হেক্সাডেসিমেল (৪ বিট) ব্যবহার করে; ভিত্তির সমান বা বড় অঙ্ক কোনো পদ্ধতিতে থাকতে পারে না।</p>
+      </div>
+    </section>
+
+    <!-- অধ্যায় ০২ -->
+    <section class="study-section" id="sec-2" aria-labelledby="sec-2-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০২</span>
+          <span class="section-tag">ভাগ, গুণ, দল বাঁধা ও পরিপূরক</span>
+        </div>
+        <h2 class="section-title" id="sec-2-title">সংখ্যা পদ্ধতির রূপান্তর, বাইনারি গণিত ও পরিপূরক</h2>
+        <p class="section-lead">বিসিএস পরীক্ষায় সবচেয়ে বেশি প্রশ্ন আসে রূপান্তর ও ২-এর পরিপূরক থেকে; তিনটি মৌলিক নিয়মেই সব রূপান্তর সম্পন্ন হয়।</p>
+      </div>
+
+      <div class="prose-grid">
+        <article class="concept-card">
+          <h3>দশমিক ↔ অন্য পদ্ধতি</h3>
+          <p><strong>দশমিক → অন্য ভিত্তি:</strong> পূর্ণাংশকে নতুন ভিত্তি দিয়ে বারবার ভাগ করে ভাগশেষ নিচ থেকে ওপরে লিখুন। ভগ্নাংশকে ভিত্তি দিয়ে গুণ করে পূর্ণাংশ ওপর থেকে নিচে নিন।</p>
+          <p><strong>অন্য ভিত্তি → দশমিক:</strong> প্রতিটি অঙ্ককে তার স্থানীয় মান (ভিত্তির ঘাত) দিয়ে গুণ করে যোগ করুন।</p>
+        </article>
+        <article class="concept-card">
+          <h3>২, ৮ ও ১৬-এর সেতু</h3>
+<!-- VISUAL-ICT: bridge -->
+<div class="ict-visual" data-visual="bridge">
+<h3 class="ict-visual-title">চিত্র: সংখ্যা পদ্ধতি রূপান্তরের সেতু চিত্র</h3>
+<svg viewBox="0 0 760 286" width="100%" role="img" aria-label="সংখ্যা পদ্ধতি রূপান্তরের সেতু চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">বাইনারি: ৩ বিটের দল করলে অক্টাল পাওয়া যায়</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">বাইনারি: ৪ বিটের দল (নিবল) করলে হেক্সাডেসিমেল পাওয়া যায়</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">অক্টাল থেকে হেক্সা বা উল্টোটা সরাসরি হয় না</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">মাঝখানে বাইনারিকে সেতু হিসেবে ব্যবহার করতে হয়</text></svg>
+</div>
+
+          <p>বিন্দু থেকে দুই দিকে ৩ বিটের দল করলে অক্টাল এবং ৪ বিটের দল (নিবল) করলে হেক্সাডেসিমেল পাওয়া যায়।</p>
+          <p>অক্টাল থেকে হেক্সা বা উল্টোটা সরাসরি না করে মাঝখানে বাইনারিকে সেতু হিসেবে ব্যবহার করতে হয়।</p>
+        </article>
+        <article class="concept-card">
+          <h3>১-এর ও ২-এর পরিপূরক</h3>
+          <p><strong>১-এর পরিপূরক:</strong> সব বিট উল্টে দেওয়া (<span class="code-inline">0→1, 1→0</span>)। <strong>২-এর পরিপূরক:</strong> ১-এর পরিপূরকের সাথে <span class="code-inline">1</span> যোগ।</p>
+          <p>আধুনিক কম্পিউটারে ঋণাত্মক সংখ্যা রাখা ও যোগের মাধ্যমে বিয়োগ করতে ২-এর পরিপূরক ব্যবহৃত হয়; এতে শূন্য মাত্র একটিই থাকে।</p>
+        </article>
+      </div>
+
+      <!-- ইন্টারেক্টিভ রূপান্তর ও পরিপূরক ল্যাব -->
+      <div class="lab-panel" aria-label="লাইভ সংখ্যা রূপান্তর ও ৮-বিট পরিপূরক ক্যালকুলেটর">
+        <div class="lab-header">
+          <h3 class="lab-title">লাইভ ল্যাব: সংখ্যা রূপান্তর ও ৮-বিট পরিপূরক পরীক্ষক</h3>
+          <span class="section-tag">যেকোনো পূর্ণসংখ্যা (-১২৮ থেকে ২৫৫) লিখুন বা বিট পাল্টান</span>
+        </div>
+        <div class="lab-controls">
+          <div class="field-group" style="max-width: 260px;">
+            <label class="field-label" for="conv-dec-input">দশমিক সংখ্যা লিখুন (-128 থেকে 255)</label>
+            <input type="number" id="conv-dec-input" class="search-input" value="25" min="-128" max="255" oninput="updateConverterFromDec(this.value)">
+          </div>
+          <div class="field-group">
+            <span class="field-label">৮-বিট রেজিস্টার সুইচ (ক্লিক করে বিট বদলান)</span>
+            <div class="bit-row" id="bit-switches">
+              <button type="button" class="bit-toggle" data-idx="0" data-bit="0" onclick="toggleRegisterBit(0)"><span>0</span><span class="bit-weight">MSB</span></button>
+              <button type="button" class="bit-toggle" data-idx="1" data-bit="0" onclick="toggleRegisterBit(1)"><span>0</span><span class="bit-weight">64</span></button>
+              <button type="button" class="bit-toggle" data-idx="2" data-bit="0" onclick="toggleRegisterBit(2)"><span>0</span><span class="bit-weight">32</span></button>
+              <button type="button" class="bit-toggle" data-idx="3" data-bit="1" onclick="toggleRegisterBit(3)"><span>1</span><span class="bit-weight">16</span></button>
+              <button type="button" class="bit-toggle" data-idx="4" data-bit="1" onclick="toggleRegisterBit(4)"><span>1</span><span class="bit-weight">8</span></button>
+              <button type="button" class="bit-toggle" data-idx="5" data-bit="0" onclick="toggleRegisterBit(5)"><span>0</span><span class="bit-weight">4</span></button>
+              <button type="button" class="bit-toggle" data-idx="6" data-bit="0" onclick="toggleRegisterBit(6)"><span>0</span><span class="bit-weight">2</span></button>
+              <button type="button" class="bit-toggle" data-idx="7" data-bit="1" onclick="toggleRegisterBit(7)"><span>1</span><span class="bit-weight">LSB</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="lab-error" id="conv-error" role="status"></p>
+        <div class="lab-outputs">
+          <div class="lab-out-card">
+            <div class="lab-out-label">৮-বিট বাইনারি</div>
+            <div class="lab-out-val" id="out-bin">00011001</div>
+          </div>
+          <div class="lab-out-card">
+            <div class="lab-out-label">অক্টাল (বেজ ৮)</div>
+            <div class="lab-out-val" id="out-oct">31</div>
+          </div>
+          <div class="lab-out-card">
+            <div class="lab-out-label">হেক্সাডেসিমেল (বেজ ১৬)</div>
+            <div class="lab-out-val" id="out-hex">19</div>
+          </div>
+          <div class="lab-out-card">
+            <div class="lab-out-label">১-এর পরিপূরক</div>
+            <div class="lab-out-val" id="out-1s">11100110</div>
+          </div>
+          <div class="lab-out-card">
+            <div class="lab-out-label">২-এর পরিপূরক (বিপরীত চিহ্ন)</div>
+            <div class="lab-out-val" id="out-2s">11100111</div>
+          </div>
+          <div class="lab-out-card">
+            <div class="lab-out-label">চিহ্নযুক্ত (২-এর পরিপূরক) মান</div>
+            <div class="lab-out-val" id="out-signed">+25</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout">
+        <div class="callout-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul class="exam-list">
+          <li><span class="code-inline">(52)<sub>16</sub></span>-এর বাইনারি রূপ হলো <span class="code-inline">01010010</span> (<span class="code-inline">5=0101, 2=0010</span>)। <span class="exam-badge">৪০তম বিসিএস</span></li>
+          <li><span class="code-inline">100</span>-এর ১-এর পরিপূরক <span class="code-inline">011</span> এবং <span class="code-inline">10101111</span>-এর ১-এর পরিপূরক <span class="code-inline">01010000</span>। <span class="exam-badge">৩৮ ও ৪১তম বিসিএস</span></li>
+          <li>৮-বিট ২-এর পরিপূরক পদ্ধতিতে সংখ্যার পরিসর <strong>-১২৮ থেকে +১২৭</strong> (<span class="code-inline">-2<sup>7</sup></span> থেকে <span class="code-inline">2<sup>7</sup>-1</span>)।</li>
+          <li>বাইনারি যোগ <span class="code-inline">(1011)<sub>2</sub> + (0101)<sub>2</sub> = (10000)<sub>2</sub></span> (অপশনে না থাকলে “কোনোটিই নয়”)। <span class="exam-badge">৩৬তম বিসিএস</span></li>
+          <li>বাইনারি <span class="code-inline">0.375</span> = <span class="code-inline">(0.011)<sub>2</sub></span> এবং <span class="code-inline">(101.1001)<sub>2</sub> = (5.5625)<sub>10</sub></span>।</li>
+        </ul>
+      </div>
+
+      <div class="tricky-box">
+        <div class="tricky-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তিকর তথ্য ও উৎস সংশোধন
+        </div>
+        <ul>
+          <li><strong>৪৩তম বিসিএস ছাপার ভুল:</strong> পিডিএফে প্রশ্নটি “১০১১০” ছাপা হয়েছে (মান ২২), কিন্তু মূল বিসিএস প্রশ্নটি ছিল ছয় অঙ্কের <span class="code-inline">(101110)<sub>2</sub></span> যার সঠিক দশমিক মান <strong>৪৬</strong>।</li>
+          <li><strong>১২-এর বাইনারি ছাপার ভুল:</strong> এক লেকচার শিটে ১২-এর বাইনারি <span class="code-inline">110</span> ছাপা হয়েছে; সঠিক হলো <span class="code-inline">1100</span> (৮ বিটে <span class="code-inline">00001100</span>, ১-এর পরিপূরক <span class="code-inline">11110011</span>)।</li>
+          <li><strong>৪৭তম বিসিএস ও এক বিন্যাসের চার অর্থ:</strong> <span class="code-inline">(11001011)<sub>2</sub></span> চিহ্নহীন হলে ২০৩, সাইন-ম্যাগনিচিউডে -৭৫, ১-এর পরিপূরকে -৫২ এবং ২-এর পরিপূরকে -৫৩—কোন রীতি বলা না থাকলে “সবকটি হতে পারে”।</li>
+          <li><strong>৫০তম বিসিএস ও ৪ বিটে শূন্যের পরিপূরক:</strong> <span class="code-inline">0000</span>-এর ২-এর পরিপূরক <span class="code-inline">1111 + 1 = 10000</span>; ৪ বিটে পঞ্চম ক্যারি বিট ফেলে দিতে হয় বলে ফল <strong>0000</strong> (১৬ নয়)।</li>
+        </ul>
+      </div>
+
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="search-sec-2">অধ্যায় ০২-এর রূপান্তর ও পরিপূরক খুঁজুন</label>
+            <input type="search" id="search-sec-2" class="search-input" placeholder="যেমন: ৩৬তম, পরিপূরক, অক্টাল, বিয়োগ…" oninput="filterTable('table-sec-2', this.value, 'count-sec-2', 'empty-sec-2')">
+          </div>
+          <span class="table-count" id="count-sec-2">মোট ৭টি তথ্য</span>
+        </div>
+        <table class="facts-table" id="table-sec-2">
+          <thead>
+            <tr>
+              <th>বিষয় / উদাহরণ</th>
+              <th>নিয়ম বা পরিসর</th>
+              <th>সঠিক ফলাফল / মান</th>
+              <th>পরীক্ষা নোট</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>বাইনারি যোগ (<span class="code-inline">1+1</span> ও <span class="code-inline">1+1+1</span>)</strong></td>
+              <td data-label="নিয়ম বা পরিসর">গাণিতিক যোগে হাতে ক্যারি থাকে</td>
+              <td data-label="সঠিক ফলাফল / মান"><span class="code-inline">1+1 = 0</span> (ক্যারি ১); <span class="code-inline">1+1+1 = 1</span> (ক্যারি ১)</td>
+              <td data-label="পরীক্ষা নোট">বুলিয়ান যোগের সাথে গুলিয়ে ফেলবেন না</td>
+            </tr>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>বাইনারি বিয়োগ (<span class="code-inline">0-1</span>)</strong></td>
+              <td data-label="নিয়ম বা পরিসর">পাশের ঘর থেকে ধার নেওয়া</td>
+              <td data-label="সঠিক ফলাফল / মান">ফল <span class="code-inline">1</span> (২ ধার নিতে হয়, ফেরত ১)</td>
+              <td data-label="পরীক্ষা নোট"><span class="code-inline">10000 - 1 = 1111</span> (১৬-১=১৫)</td>
+            </tr>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>অক্টাল <span class="code-inline">(177)<sub>8</sub></span>-এর পরের সংখ্যা</strong></td>
+              <td data-label="নিয়ম বা পরিসর">অক্টালে ৭-এর পর ৮ নেই</td>
+              <td data-label="সঠিক ফলাফল / মান"><span class="code-inline">(200)<sub>8</sub></span></td>
+              <td data-label="পরীক্ষা নোট">প্রায়ই পরীক্ষায় আসে</td>
+            </tr>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>সাইন-ম্যাগনিচিউড (৮ বিট)</strong></td>
+              <td data-label="নিয়ম বা পরিসর">বাঁয়ের বিট চিহ্ন (<span class="code-inline">0=+, 1=-</span>)</td>
+              <td data-label="সঠিক ফলাফল / মান">-১২৭ থেকে +১২৭ (শূন্য ২টি: +০, -০)</td>
+              <td data-label="পরীক্ষা নোট">১-এর পরিপূরকেও শূন্য ২টি</td>
+            </tr>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>২-এর পরিপূরক (৮ বিট)</strong></td>
+              <td data-label="নিয়ম বা পরিসর">১-এর পরিপূরক + ১</td>
+              <td data-label="সঠিক ফলাফল / মান">-১২৮ থেকে +১২৭ (শূন্য ১টি)</td>
+              <td data-label="পরীক্ষা নোট">পার্থক্য: <span class="code-inline">2's - 1's = 1</span></td>
+            </tr>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>ভগ্নাংশ রূপান্তর</strong></td>
+              <td data-label="নিয়ম বা পরিসর">ভিত্তি দিয়ে গুণ / ঋণাত্মক ঘাত</td>
+              <td data-label="সঠিক ফলাফল / মান"><span class="code-inline">(37.125)<sub>10</sub> = (100101.001)<sub>2</sub></span>; <span class="code-inline">(3B.C)<sub>16</sub> = (59.75)<sub>10</sub></span></td>
+              <td data-label="পরীক্ষা নোট">বিন্দুর ডানে ঘাত <span class="code-inline">-1, -2</span></td>
+            </tr>
+            <tr>
+              <td data-label="বিষয় / উদাহরণ"><strong>জনপ্রিয় পূর্ণসংখ্যা রূপান্তর</strong></td>
+              <td data-label="নিয়ম বা পরিসর">স্থানীয় মানের যোগফল</td>
+              <td data-label="সঠিক ফলাফল / মান"><span class="code-inline">(10101)<sub>2</sub>=21</span>; <span class="code-inline">(10111)<sub>2</sub>=23</span>; <span class="code-inline">(101001)<sub>2</sub>=41</span></td>
+              <td data-label="পরীক্ষা নোট">৩৮তম বিসিএস, BREB ও মন্ত্রণালয়</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-sec-2">কোনো মিল পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন।</div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>ধাপে ধাপে উদাহরণ: ২-এর পরিপূরক দিয়ে বিয়োগ (২৫ − ৩৭) এবং শর্টকাট নিয়ম</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel is-open">
+            <p><strong>শর্টকাট:</strong> ডান দিক থেকে প্রথম <span class="code-inline">1</span> পর্যন্ত অপরিবর্তিত রেখে বামের সব বিট উল্টে দিন। যেমন <span class="code-inline">01101000</span> → ডানের <span class="code-inline">1000</span> ঠিক রেখে বামে উল্টে <span class="code-inline">10011000</span>।</p>
+            <p><strong>২৫ − ৩৭:</strong> <span class="code-inline">25 = 00011001</span>; <span class="code-inline">37 = 00100101</span> → এর ২-এর পরিপূরক (<span class="code-inline">-37</span>) = <span class="code-inline">11011011</span>। যোগফল = <span class="code-inline">11110100</span>। বাঁয়ের বিট <span class="code-inline">1</span> বলে ফল ঋণাত্মক; এর আবার ২-এর পরিপূরক নিলে <span class="code-inline">00001100 = 12</span>, অর্থাৎ উত্তর <strong>-১২</strong>।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>ধাপে ধাপে উদাহরণ: (423)<sub>10</sub> থেকে অক্টাল ও হেক্সা এবং ওভারফ্লো</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel">
+            <p><span class="code-inline">(423)<sub>10</sub></span>-কে ৮ দিয়ে ভাগ করলে <span class="code-inline">(647)<sub>8</sub></span> (যাচাই: <span class="code-inline">6×64 + 4×8 + 7 = 423</span>) এবং ১৬ দিয়ে ভাগ করলে <span class="code-inline">(1A7)<sub>16</sub></span> (যাচাই: <span class="code-inline">1×256 + 10×16 + 7 = 423</span>) পাওয়া যায়।</p>
+            <p><strong>ওভারফ্লো:</strong> দুটি ধনাত্মক সংখ্যা যোগ করে ফল পরিসর ছাড়িয়ে ঋণাত্মক দেখালে (যেমন ৮ বিটে <span class="code-inline">100 + 100 = 200</span>, যা +১২৭-এর বেশি বলে <span class="code-inline">11001000</span> বা <span class="code-inline">-56</span> দেখায়) তাকে ওভারফ্লো বলে।</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flashcards-header">
+          <h3 class="flashcards-title">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        </div>
+        <div class="flashcards-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-2-1')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০১ · ৪৩তম বিসিএস</span>
+                <p class="flashcard-q"><span class="code-inline">(101110)<sub>2</sub></span> বাইনারি সংখ্যার সমতুল্য দশমিক মান কত?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><strong>৪৬</strong> (<span class="code-inline">32 + 0 + 8 + 4 + 2 + 0 = 46</span>)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-2-2')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০২ · পরিপূরক</span>
+                <p class="flashcard-q"><span class="code-inline">01010</span>-এর ২-এর পরিপূরক কত এবং ৮-বিট ২-এর পরিপূরকে সবচেয়ে ছোট সংখ্যা কত?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><span class="code-inline">01010</span> → ১-এর পরিপূরক <span class="code-inline">10101</span> + ১ = <span class="code-inline">10110</span>। সবচেয়ে ছোট সংখ্যা <strong>-১২৮</strong> (<span class="code-inline">10000000</span>)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-2-3')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০৩ · ৪০তম বিসিএস</span>
+                <p class="flashcard-q"><span class="code-inline">(52)<sub>16</sub></span>-এর বাইনারি রূপ কত?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><span class="code-inline">01010010</span> (<span class="code-inline">5 = 0101</span> এবং <span class="code-inline">2 = 0010</span> চার বিট করে বসিয়ে)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-label">মূল কথা</div>
+        <p>দশমিক থেকে যেতে ভাগ (ভগ্নাংশে গুণ) এবং দশমিকে ফিরতে স্থানীয় মান দিয়ে গুণ করতে হয়; অক্টাল ৩ বিট ও হেক্সা ৪ বিটের দল, আর কম্পিউটারে ঋণাত্মক সংখ্যা ও বিয়োগের মূল ভিত্তি ২-এর পরিপূরক।</p>
+      </div>
+    </section>
+
+    <!-- অধ্যায় ০৩ -->
+    <section class="study-section" id="sec-3" aria-labelledby="sec-3-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০৩</span>
+          <span class="section-tag">BCD, ASCII, EBCDIC ও Unicode</span>
+        </div>
+        <h2 class="section-title" id="sec-3-title">কম্পিউটার কোডিং সিস্টেম ও ডেটার একক</h2>
+        <p class="section-lead">বর্ণ, অঙ্ক ও বিশেষ চিহ্নকে সিপিইউ-এর বোধগম্য ০ ও ১-এর অদ্বিতীয় সংকেতে রূপান্তরের নিয়মই কোড।</p>
+      </div>
+
+      <div class="prose-grid">
+        <article class="concept-card">
+          <h3>নিউমেরিক কোড: BCD, Excess-3, গ্রে</h3>
+          <p><strong>BCD (Binary Coded Decimal):</strong> দশমিকের প্রতিটি অঙ্ককে আলাদা ৪ বিটে প্রকাশ করে (সবচেয়ে প্রচলিত ৮৪২১ বা NBCD কোড)।</p>
+          <p><strong>Excess-3</strong> = BCD + ৩ (স্ব-পরিপূরক) এবং <strong>গ্রে কোড</strong>-এ পাশাপাশি দুটি সংখ্যায় মাত্র ১ বিট বদলায় (কার্নো ম্যাপ ও সেন্সরে ব্যবহৃত)।</p>
+        </article>
+        <article class="concept-card">
+          <h3>ASCII ও EBCDIC</h3>
+          <p><strong>ASCII</strong> (১৯৬৩, ANSI) দুই প্রকার: ৭-বিট (<span class="code-inline">2<sup>7</sup> = 128</span> চিহ্ন; ৩ জোন + ৪ সংখ্যাসূচক বিট) ও ৮-বিট (<span class="code-inline">256</span> চিহ্ন)।</p>
+          <p><strong>প্যারিটি বিট:</strong> ডেটা পাঠাতে ভুল ধরার অতিরিক্ত ১টি বিট (৭ ডেটা + ১ প্যারিটি = ৮ বিট)। <strong>EBCDIC</strong> IBM-এর ৮-বিট মেইনফ্রেম কোড।</p>
+        </article>
+        <article class="concept-card">
+          <h3>ইউনিকোড (Unicode)</h3>
+          <p>১৯৯১ সালে Apple ও Xerox প্রকৌশলীরা বিশ্বের সব ভাষা কোডভুক্ত করতে Unicode (Universal Code) উদ্ভাবন করেন (Unicode Consortium)।</p>
+          <p>মূল ১৬-বিট (২ বাইট) নকশায় <span class="code-inline">2<sup>16</sup> = 65,536</span>টি অদ্বিতীয় চিহ্ন লেখা যায়; বাংলা ভাষা ইউনিকোডে ব্যবহৃত হয়।</p>
+        </article>
+      </div>
+
+      <div class="exam-callout">
+        <div class="callout-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul class="exam-list">
+          <li>ইউনিকোড মূলত <strong>১৬ বিটের</strong> (২ বাইট) এবং এর মাধ্যমে <span class="code-inline">৬৫,৫৩৬</span>টি অদ্বিতীয় অক্ষর লেখা যায়। <span class="exam-badge">৩৭তম বিসিএস</span></li>
+          <li>ASCII মান মুখস্থ রাখুন: <span class="code-inline">'0' = 48</span>, <span class="code-inline">'A' = 65</span>, <span class="code-inline">'a' = 97</span>, <span class="code-inline">Space = 32</span> (বড় ও ছোট হাতের অক্ষরের পার্থক্য ৩২)।</li>
+          <li>BCD কোডের বিটসংখ্যা <strong>৪টি</strong>; যেমন <span class="code-inline">(395)<sub>10</sub> = (0011 1001 0101)<sub>BCD</sub></span>।</li>
+          <li>কিবোর্ডে চাপ দেওয়া সংকেত বিটে রূপান্তরের মানক হিসেবে <strong>ANSI</strong> (ASCII) ব্যবহৃত হয়।</li>
+        </ul>
+      </div>
+
+      <div class="tricky-box">
+        <div class="tricky-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তিকর তথ্য ও উৎস সংশোধন
+        </div>
+        <ul>
+          <li><strong>BCD বনাম প্রকৃত বাইনারি:</strong> <span class="code-inline">(62)<sub>10</sub></span>-এর BCD হলো <span class="code-inline">0110 0010</span> (৮ বিট), কিন্তু বাইনারিতে <span class="code-inline">111110</span> (৬ বিট)—BCD-তে জায়গা বেশি লাগে এবং <span class="code-inline">1010</span> থেকে <span class="code-inline">1111</span> অবৈধ।</li>
+          <li><strong>ইউনিকোড ৬৫,৫৩৬ বনাম আধুনিক কোড-জায়গা:</strong> পরীক্ষার প্রচলিত উত্তর ১৬ বিট ও ৬৫,৫৩৬টি চিহ্ন; তবে আধুনিক ইউনিকোডের কোড-জায়গা <span class="code-inline">U+0000–U+10FFFF</span> (১১,১৪,১১২টি) এবং বাংলা বর্ণমালা <span class="code-inline">U+0980–U+09FF</span> ব্লকে (UTF-8-এ ৩ বাইট)।</li>
+          <li><strong>EBCDIC পূর্ণরূপ:</strong> কিছু সোর্সে <em>Extended Binary Coded Decimal Information Code</em> ও মানক IBM সংজ্ঞায় <em>Interchange Code</em> রয়েছে—দুটোই একই ৮-বিট কোড নির্দেশ করে।</li>
+        </ul>
+      </div>
+
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="search-sec-3">অধ্যায় ০৩-এর কোড ও ASCII মান খুঁজুন</label>
+            <input type="search" id="search-sec-3" class="search-input" placeholder="যেমন: Unicode, ASCII, 65, BCD, প্যারিটি…" oninput="filterTable('table-sec-3', this.value, 'count-sec-3', 'empty-sec-3')">
+          </div>
+          <span class="table-count" id="count-sec-3">মোট ৬টি তথ্য</span>
+        </div>
+        <table class="facts-table" id="table-sec-3">
+          <thead>
+            <tr>
+              <th>কোড / চিহ্ন</th>
+              <th>পূর্ণরূপ / উৎস</th>
+              <th>বিট ও ধারণক্ষমতা</th>
+              <th>গুরুত্বপূর্ণ উদাহরণ ও নোট</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="কোড / চিহ্ন"><strong>BCD (8421)</strong></td>
+              <td data-label="পূর্ণরূপ / উৎস">Binary Coded Decimal</td>
+              <td data-label="বিট ও ধারণক্ষমতা">প্রতি অঙ্কে ৪ বিট (১০টি বৈধ)</td>
+              <td data-label="গুরুত্বপূর্ণ উদাহরণ ও নোট"><span class="code-inline">(592)<sub>10</sub> = 0101 1001 0010</span>; ক্যালকুলেটর ও ৭-সেগমেন্ট ডিসপ্লে।</td>
+            </tr>
+            <tr>
+              <td data-label="কোড / চিহ্ন"><strong>ASCII-7 ও ASCII-8</strong></td>
+              <td data-label="পূর্ণরূপ / উৎস">American Standard Code for Information Interchange (১৯৬৩)</td>
+              <td data-label="বিট ও ধারণক্ষমতা">৭ বিট (১২৮টি) ও ৮ বিট (২৫৬টি)</td>
+              <td data-label="গুরুত্বপূর্ণ উদাহরণ ও নোট">প্যারিটি বিটসহ ৮ বিট; ৭-বিটে ৩ জোন + ৪ সংখ্যাসূচক বিট।</td>
+            </tr>
+            <tr>
+              <td data-label="কোড / চিহ্ন"><strong>প্রধান ASCII মান</strong></td>
+              <td data-label="পূর্ণরূপ / উৎস">ইংরেজি বর্ণ ও অঙ্ক</td>
+              <td data-label="বিট ও ধারণক্ষমতা">দশমিক মান</td>
+              <td data-label="গুরুত্বপূর্ণ উদাহরণ ও নোট"><span class="code-inline">'A'=65, 'B'=66, 'a'=97, 'b'=98, '0'=48, '5'=53, '9'=57</span>।</td>
+            </tr>
+            <tr>
+              <td data-label="কোড / চিহ্ন"><strong>EBCDIC</strong></td>
+              <td data-label="পূর্ণরূপ / উৎস">Extended Binary Coded Decimal Information/Interchange Code</td>
+              <td data-label="বিট ও ধারণক্ষমতা">৮ বিট (২৫৬টি চিহ্ন)</td>
+              <td data-label="গুরুত্বপূর্ণ উদাহরণ ও নোট">IBM System/360 (১৯৬৪) মেইনফ্রেমে ব্যবহৃত; ASCII-র সাথে মেলে না।</td>
+            </tr>
+            <tr>
+              <td data-label="কোড / চিহ্ন"><strong>Unicode</strong></td>
+              <td data-label="পূর্ণরূপ / উৎস">Universal Code (১৯৯১, Apple ও Xerox)</td>
+              <td data-label="বিট ও ধারণক্ষমতা">মূলত ১৬ বিট (৬৫,৫৩৬টি)</td>
+              <td data-label="গুরুত্বপূর্ণ উদাহরণ ও নোট">প্রথম ১২৮ ঘর ASCII-র সমান; বাংলাসহ বিশ্বভাষা সমর্থন করে।</td>
+            </tr>
+            <tr>
+              <td data-label="কোড / চিহ্ন"><strong>গ্রে কোড ও Excess-3</strong></td>
+              <td data-label="পূর্ণরূপ / উৎস">নিউমেরিক বিশেষ কোড</td>
+              <td data-label="বিট ও ধারণক্ষমতা">৪ বিট (০–৯)</td>
+              <td data-label="গুরুত্বপূর্ণ উদাহরণ ও নোট">গ্রে কোডে পাশাপাশি ১ বিট বদলায় (১৯৫৩); Excess-3 স্ব-পরিপূরক।</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-sec-3">কোনো মিল পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন।</div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>একই শব্দ ভিন্ন কোডে: "BCS 50" ও বাংলা "আমি"-র UTF-8 এবং BCD পার্থক্য</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel is-open">
+            <p><span class="code-inline">B=66, C=67, S=83, Space=32, 5=53, 0=48</span> — এদের ASCII মান ও ইউনিকোড মান একই। কিন্তু বাংলা বর্ণ ASCII-র ১২৮ ঘরে নেই; ইউনিকোডে ‘আ’ = <span class="code-inline">U+0986</span> (UTF-8: <span class="code-inline">E0 A6 86</span>, ৩ বাইট)।</p>
+            <p>সংখ্যা <span class="code-inline">50</span>-এর BCD কোড হলো <span class="code-inline">0101 0000</span> (৮ বিট), অথচ পুরো সংখ্যাটির সরাসরি বাইনারি হলো <span class="code-inline">110010</span> (৬ বিট)।</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flashcards-header">
+          <h3 class="flashcards-title">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        </div>
+        <div class="flashcards-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-3-1')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০১ · ৩৭তম বিসিএস</span>
+                <p class="flashcard-q">ইউনিকোড কত বিটের এবং মূল নকশায় কতটি অদ্বিতীয় অক্ষর লেখা সম্ভব?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><strong>১৬ বিটের</strong> (২ বাইট); <span class="code-inline">2<sup>16</sup> = ৬৫,৫৩৬টি</span> অদ্বিতীয় অক্ষর বা চিহ্ন।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-3-2')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০২ · ASCII মান</span>
+                <p class="flashcard-q"><span class="code-inline">'A'</span>, <span class="code-inline">'a'</span>, <span class="code-inline">'0'</span> ও <span class="code-inline">'5'</span>-এর দশমিক ASCII মান কত?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><span class="code-inline">'A' = 65</span>, <span class="code-inline">'a' = 97</span>, <span class="code-inline">'0' = 48</span> এবং <span class="code-inline">'5' = 53</span>।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-3-3')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০৩ · প্যারিটি ও BCD</span>
+                <p class="flashcard-q">প্যারিটি বিট কী এবং এটি যুক্ত হলে কোড কত বিটের হয়?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">ডেটা প্রেরণে ত্রুটি শনাক্ত করতে যোগ করা অতিরিক্ত বিট; ৭টি ডেটা বিট + ১টি প্যারিটি বিট = <strong>৮ বিট</strong>।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-label">মূল কথা</div>
+        <p>অঙ্কভিত্তিক কাজের জন্য ৪-বিট BCD, ইংরেজি বর্ণমালার মানক হিসেবে ৭/৮-বিট ASCII (A=65, a=97, 0=48) এবং বাংলাসহ বিশ্বের সব ভাষার জন্য ১৬-বিট (৬৫,৫৩৬ চিহ্ন) ইউনিকোড ব্যবহৃত হয়।</p>
+      </div>
+    </section>
+
+    <!-- অধ্যায় ০৪ -->
+    <section class="study-section" id="sec-4" aria-labelledby="sec-4-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০৪</span>
+          <span class="section-tag">জর্জ বুল, স্বতঃসিদ্ধ ও ডি মরগ্যান</span>
+        </div>
+        <h2 class="section-title" id="sec-4-title">বুলিয়ান অ্যালজেবরা ও ডি মরগ্যানের উপপাদ্য</h2>
+        <p class="section-lead">মাত্র দুটি যুক্তি মান (০ ও ১) এবং তিনটি মৌলিক অপারেশনের ওপর দাঁড়িয়ে আছে প্রতিটি ডিজিটাল সার্কিটের বীজগণিত।</p>
+      </div>
+
+      <div class="prose-grid">
+        <article class="concept-card">
+          <h3>উদ্ভাবন ও বৈশিষ্ট্য</h3>
+          <p>ইংরেজ গণিতবিদ জর্জ বুল ১৮৫৪ সালে <em>An Investigation of the Laws of Thought</em> গ্রন্থে বুলিয়ান অ্যালজেবরা প্রবর্তন করেন; ১৯৩৭ সালে ক্লড শ্যানন এটি সুইচ সার্কিটে প্রয়োগ করেন।</p>
+          <p>এতে কোনো ভগ্নাংশ, ঋণাত্মক সংখ্যা, বর্গ, লগারিদম বা ত্রিকোণমিতিক সূত্র ব্যবহার করা যায় না।</p>
+        </article>
+        <article class="concept-card">
+          <h3>তিনটি মৌলিক অপারেশন</h3>
+          <p><strong>OR (<span class="code-inline">+</span>):</strong> যৌক্তিক যোগ (<span class="code-inline">1+1=1</span>)। <strong>AND (<span class="code-inline">·</span>):</strong> যৌক্তিক গুণ (<span class="code-inline">1·0=0</span>)। <strong>NOT (<span class="code-inline">'</span>):</strong> যৌক্তিক পূরক (<span class="code-inline">0'=1, 1'=0</span>)।</p>
+          <p>সত্যক সারণির (Truth Table) কাজ মান নির্ণয় করা নয়—যুক্তির সত্যতা যাচাই করা।</p>
+        </article>
+        <article class="concept-card">
+          <h3>ডি মরগ্যানের উপপাদ্য</h3>
+          <p><strong>১ম সূত্র:</strong> <span class="code-inline">(A·B)' = A' + B'</span> (গুণের বিপরীত = বিপরীতগুলোর যোগ)।</p>
+          <p><strong>২য় সূত্র:</strong> <span class="code-inline">(A+B)' = A'·B'</span> (যোগের বিপরীত = বিপরীতগুলোর গুণ)।</p>
+        </article>
+      </div>
+
+      <div class="exam-callout">
+        <div class="callout-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul class="exam-list">
+          <li>বুলিয়ান <span class="code-inline">A + A' = 1</span> সঠিক, আর <span class="code-inline">A · A' = 1</span> ভুল (সঠিক মান <span class="code-inline">0</span>)। <span class="exam-badge">৩৬ ও ৩৮তম বিসিএস</span></li>
+          <li>সত্যক সারণির মূল কাজ কী? উত্তর: <strong>সত্যতা যাচাই করা</strong> (মান নির্ণয় নয়)।</li>
+          <li>বুলিয়ান <span class="code-inline">1</span> সাধারণত কত ভোল্টেজ প্রকাশ করে? প্রচলিত উত্তর <strong>5V</strong> (এবং <span class="code-inline">0 = 0V</span>)।</li>
+          <li>মৌলিক বিভাজন: <span class="code-inline">A + A = A</span>, <span class="code-inline">A · A = A</span> (কখনোই <span class="code-inline">2A</span> বা <span class="code-inline">A<sup>2</sup></span> নয়)।</li>
+        </ul>
+      </div>
+
+      <div class="tricky-box">
+        <div class="tricky-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তিকর তথ্য ও উৎস সংশোধন
+        </div>
+        <ul>
+          <li><strong>বুলিয়ান ১+১ বনাম বাইনারি ১+১:</strong> এক পিডিএফে লেখা ছিল “বাইনারিতে ১+১=০ হয়”—সঠিক কথা হলো বাইনারিতে <span class="code-inline">1+1 = 10</span> (যোগফল ০, ক্যারি ১), আর বুলিয়ান OR যোগে <span class="code-inline">1+1 = 1</span>।</li>
+          <li><strong>বুলিয়ান ১ = 5V স্পষ্টীকরণ:</strong> এটি TTL লজিকের প্রচলিত ধরা (HIGH ~২–৫ ভোল্ট); আধুনিক CMOS সার্কিটে ৩.৩V বা ১.৮V হতে পারে, তবে পরীক্ষায় প্রচলিত উত্তর <strong>5V</strong>।</li>
+        </ul>
+      </div>
+
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="search-sec-4">অধ্যায় ০৪-এর বুলিয়ান সূত্র খুঁজুন</label>
+            <input type="search" id="search-sec-4" class="search-input" placeholder="যেমন: ডি মরগান, অভেদ, শোষণ, পূরক…" oninput="filterTable('table-sec-4', this.value, 'count-sec-4', 'empty-sec-4')">
+          </div>
+          <span class="table-count" id="count-sec-4">মোট ৭টি তথ্য</span>
+        </div>
+        <table class="facts-table" id="table-sec-4">
+          <thead>
+            <tr>
+              <th>উপপাদ্যের নাম</th>
+              <th>OR রূপ (যোগ)</th>
+              <th>AND রূপ (গুণ / দ্বৈত)</th>
+              <th>পরীক্ষায় প্রয়োগ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>অভেদ সূত্র</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">A + 0 = A</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">A · 1 = A</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ">চলকের মান অপরিবর্তিত থাকে</td>
+            </tr>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>নাল (প্রভাব) সূত্র</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">A + 1 = 1</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">A · 0 = 0</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ">আউটপুট ধ্রুব হয়ে যায়</td>
+            </tr>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>সমশক্তি সূত্র</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">A + A = A</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">A · A = A</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ"><span class="code-inline">2A</span> বা <span class="code-inline">A²</span> ভুল বিকল্প</td>
+            </tr>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>পূরক ও দ্বি-পূরক</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">A + A' = 1</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">A · A' = 0</span>; <span class="code-inline">(A')' = A</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ">৩৬ ও ৩৮তম বিসিএসে এসেছে</td>
+            </tr>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>বণ্টন সূত্র</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">A + BC = (A+B)(A+C)</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">A(B+C) = AB + AC</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ"><span class="code-inline">A + A'B = A + B</span> সরলীকরণ</td>
+            </tr>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>শোষণ সূত্র</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">A + AB = A</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">A(A + B) = A</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ">সমীকরণ সংক্ষিপ্ত করে</td>
+            </tr>
+            <tr>
+              <td data-label="উপপাদ্যের নাম"><strong>ডি মরগ্যানের উপপাদ্য</strong></td>
+              <td data-label="OR রূপ (যোগ)"><span class="code-inline">(A + B)' = A' · B'</span></td>
+              <td data-label="AND রূপ (গুণ / দ্বৈত)"><span class="code-inline">(A · B)' = A' + B'</span></td>
+              <td data-label="পরীক্ষায় প্রয়োগ">NAND/NOR রূপান্তরের ভিত্তি</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-sec-4">কোনো মিল পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন।</div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>সরলীকরণ কৌশল: কীভাবে A + A'B = A + B প্রমাণ করবেন?</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel is-open">
+            <p>বণ্টন সূত্র ব্যবহার করে: <span class="code-inline">A + A'B = (A + A')(A + B)</span>। যেহেতু পূরক সূত্র অনুযায়ী <span class="code-inline">A + A' = 1</span>, তাই <span class="code-inline">1 · (A + B) = A + B</span>।</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flashcards-header">
+          <h3 class="flashcards-title">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        </div>
+        <div class="flashcards-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-4-1')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০১ · ৩৮তম বিসিএস</span>
+                <p class="flashcard-q">বুলিয়ান অ্যালজেবরায় নিচের কোনটি ভুল: <span class="code-inline">A+0=A</span>, <span class="code-inline">A·1=A</span>, <span class="code-inline">A+A'=1</span>, <span class="code-inline">A·A'=1</span>?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><span class="code-inline">A · A' = 1</span> ভুল। সঠিক মান <span class="code-inline">A · A' = 0</span>, কারণ একটি চলক ও তার বিপরীত একসাথে ১ হতে পারে না।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-4-2')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০২ · ডি মরগ্যান</span>
+                <p class="flashcard-q">ডি মরগ্যানের দুটি উপপাদ্য কী কী?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">১. <span class="code-inline">(A + B)' = A' · B'</span> এবং ২. <span class="code-inline">(A · B)' = A' + B'</span>।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-4-3')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০৩ · মৌলিক প্রশ্ন</span>
+                <p class="flashcard-q">বুলিয়ান <span class="code-inline">1</span> কত ভোল্টেজ প্রকাশ করে এবং সত্যক সারণির কাজ কী?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">বুলিয়ান ১ = <strong>5V</strong> (TTL প্রচলিত), আর সত্যক সারণির কাজ হলো <strong>সত্যতা যাচাই করা</strong>।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-label">মূল কথা</div>
+        <p>বুলিয়ান অ্যালজেবরায় <span class="code-inline">1+1=1</span> (যৌক্তিক OR), <span class="code-inline">A+A'=1</span>, <span class="code-inline">A·A'=0</span>, এবং ডি মরগ্যানের সূত্র ব্যবহার করে যেকোনো যৌগিক লজিক ফাংশন সরল ও বাস্তবায়ন করা যায়।</p>
+      </div>
+    </section>
+
+    <!-- অধ্যায় ০৫ -->
+    <section class="study-section" id="sec-5" aria-labelledby="sec-5-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০৫</span>
+          <span class="section-tag">মৌলিক, সার্বজনীন, বিশেষ গেট ও এনকোডার-ডিকোডার</span>
+        </div>
+        <h2 class="section-title" id="sec-5-title">লজিক গেট, এনকোডার ও ডিকোডার</h2>
+        <p class="section-lead">সকল ডিজিটাল সার্কিট ও আইসি (IC)-এর মৌলিক ভিত্তি হলো লজিক গেট; এনকোডার কোড তৈরি করে আর ডিকোডার তা ফিরিয়ে আনে।</p>
+      </div>
+
+      <div class="prose-grid">
+        <article class="concept-card">
+          <h3>মৌলিক গেট (৩টি) ও বাফার</h3>
+<!-- VISUAL-ICT: gates -->
+<div class="ict-visual" data-visual="gates">
+<h3 class="ict-visual-title">চিত্র: লজিক গেটের প্রতীক ও সত্যক সারণি চিত্র</h3>
+<svg viewBox="0 0 760 430" width="100%" role="img" aria-label="লজিক গেটের প্রতীক ও সত্যক সারণি চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><g transform="translate(30,16)"><path d="M0 8 H18 A14 14 0 0 1 18 32 A14 14 0 0 1 18 8 Z" fill="#174957" fill-opacity="0.15" stroke="#174957" stroke-width="1.8"/></g><text x="90" y="34" font-size="15" font-weight="700" fill="#17181a">AND</text><text x="150" y="34" font-size="13" fill="#4d5156">সব ইনপুট ১ হলেই আউটপুট ১</text><text x="90" y="56" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0 0→0, 0 1→0, 1 0→0, 1 1→1</text><g transform="translate(30,74)"><path d="M0 8 Q10 20 0 32 Q22 20 34 8 Q22 20 34 32 Q22 20 0 32 Z" fill="#d99000" fill-opacity="0.15" stroke="#d99000" stroke-width="1.8"/></g><text x="90" y="92" font-size="15" font-weight="700" fill="#17181a">OR</text><text x="150" y="92" font-size="13" fill="#4d5156">যেকোনো একটি ইনপুট ১ হলেই ১</text><text x="90" y="114" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0 0→0, 0 1→1, 1 0→1, 1 1→1</text><g transform="translate(30,132)"><path d="M0 8 L30 20 L0 32 Z" fill="#2b6e52" fill-opacity="0.15" stroke="#2b6e52" stroke-width="1.8"/></g><text x="90" y="150" font-size="15" font-weight="700" fill="#17181a">NOT</text><text x="150" y="150" font-size="13" fill="#4d5156">মান উল্টে দেয় (ইনভার্টার)</text><text x="90" y="172" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0→1, 1→0</text><g transform="translate(30,190)"><path d="M0 8 H16 A14 14 0 0 1 16 32 A14 14 0 0 1 16 8 Z" fill="#b84a39" fill-opacity="0.15" stroke="#b84a39" stroke-width="1.8"/></g><text x="90" y="208" font-size="15" font-weight="700" fill="#17181a">NAND</text><text x="150" y="208" font-size="13" fill="#4d5156">AND + NOT — সার্বজনীন</text><text x="90" y="230" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0 0→1, 0 1→1, 1 0→1, 1 1→0</text><g transform="translate(30,248)"><path d="M0 8 Q10 20 0 32 Q22 20 34 8 Q22 20 34 32 Q22 20 0 32 Z" fill="#2f3e75" fill-opacity="0.15" stroke="#2f3e75" stroke-width="1.8"/></g><text x="90" y="266" font-size="15" font-weight="700" fill="#17181a">NOR</text><text x="150" y="266" font-size="13" fill="#4d5156">OR + NOT — সার্বজনীন</text><text x="90" y="288" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0 0→1, 0 1→0, 1 0→0, 1 1→0</text><g transform="translate(30,306)"><path d="M6 8 Q16 20 6 32 Q28 20 40 8 Q28 20 40 32 Q28 20 6 32 Z" fill="#785008" fill-opacity="0.15" stroke="#785008" stroke-width="1.8"/></g><text x="90" y="324" font-size="15" font-weight="700" fill="#17181a">XOR</text><text x="150" y="324" font-size="13" fill="#4d5156">ইনপুট ভিন্ন হলে ১</text><text x="90" y="346" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0 0→0, 0 1→1, 1 0→1, 1 1→0</text><g transform="translate(30,364)"><path d="M6 8 Q16 20 6 32 Q28 20 40 8 Q28 20 40 32 Q28 20 6 32 Z" fill="#1f6b48" fill-opacity="0.15" stroke="#1f6b48" stroke-width="1.8"/></g><text x="90" y="382" font-size="15" font-weight="700" fill="#17181a">XNOR</text><text x="150" y="382" font-size="13" fill="#4d5156">ইনপুট সমান হলে ১</text><text x="90" y="404" font-size="12.5" fill="#17181a">সত্যক সারণি (A B → আউটপুট): 0 0→1, 0 1→0, 1 0→0, 1 1→1</text></svg>
+</div>
+
+          <p><strong>AND:</strong> সব ইনপুট ১ হলেই আউটপুট ১। <strong>OR:</strong> যেকোনো একটি ইনপুট ১ হলেই ১। <strong>NOT:</strong> ইনভার্টার (১ ইনপুট, ১ আউটপুট—মান উল্টে দেয়)।</p>
+          <p><strong>বাফার গেট:</strong> ইনপুটের মান অপরিবর্তিত রেখে সিগন্যাল শক্তিশালী করে।</p>
+        </article>
+        <article class="concept-card">
+          <h3>সার্বজনীন ও বিশেষ গেট (৪টি)</h3>
+          <p><strong>সার্বজনীন (Universal):</strong> <span class="code-inline">NAND (AND+NOT)</span> ও <span class="code-inline">NOR (OR+NOT)</span> — শুধু একটি ধরন দিয়েই যেকোনো মৌলিক গেট বানানো যায়।</p>
+          <p><strong>বিশেষ (Special):</strong> <span class="code-inline">XOR</span> (ইনপুট ভিন্ন হলে ১, সমান হলে ০) ও <span class="code-inline">XNOR</span> (ইনপুট সমান হলে ১, ভিন্ন হলে ০)।</p>
+        </article>
+        <article class="concept-card">
+          <h3>এনকোডার ও ডিকোডার</h3>
+          <p><strong>এনকোডার:</strong> <span class="code-inline">2<sup>n</sup></span> ডিজিটাল ইনপুট → <span class="code-inline">n</span> বাইনারি আউটপুট (যেমন 8-to-3, কিবোর্ড ও দশমিক-থেকে-BCD 10-to-4)।</p>
+          <p><strong>ডিকোডার:</strong> এনকোডারের বিপরীত; <span class="code-inline">n</span> ইনপুট → <span class="code-inline">2<sup>n</sup></span> আউটপুট (যেমন 2-to-4, 3-to-8)।</p>
+        </article>
+      </div>
+
+      <!-- ইন্টারেক্টিভ লজিক গেট সিমুলেটর -->
+      <div class="lab-panel" aria-label="ইন্টারেক্টিভ লজিক গেট সিমুলেটর">
+        <div class="lab-header">
+          <h3 class="lab-title">লাইভ সিমুলেটর: লজিক গেট ও সত্যক সারণি পরীক্ষক</h3>
+          <span class="section-tag">গেট বেছে নিয়ে A ও B ইনপুট টগল করুন</span>
+        </div>
+        <div class="gate-tabs" id="gate-tabs">
+          <button type="button" class="gate-btn is-active" data-gate="AND" onclick="selectGate('AND')">AND</button>
+          <button type="button" class="gate-btn" data-gate="OR" onclick="selectGate('OR')">OR</button>
+          <button type="button" class="gate-btn" data-gate="NOT" onclick="selectGate('NOT')">NOT</button>
+          <button type="button" class="gate-btn" data-gate="NAND" onclick="selectGate('NAND')">NAND</button>
+          <button type="button" class="gate-btn" data-gate="NOR" onclick="selectGate('NOR')">NOR</button>
+          <button type="button" class="gate-btn" data-gate="XOR" onclick="selectGate('XOR')">XOR</button>
+          <button type="button" class="gate-btn" data-gate="XNOR" onclick="selectGate('XNOR')">XNOR</button>
+        </div>
+        <div class="gate-stage">
+          <div class="gate-visual-card">
+            <div class="gate-inputs-bar">
+              <button type="button" class="gate-input-btn" id="gate-btn-a" data-val="0" onclick="toggleGateInput('A')">ইনপুট A = 0</button>
+              <button type="button" class="gate-input-btn" id="gate-btn-b" data-val="0" onclick="toggleGateInput('B')">ইনপুট B = 0</button>
+              <span class="gate-output-pill" id="gate-out-pill" data-out="0">আউটপুট Y = 0</span>
+            </div>
+            <div class="gate-svg-wrap" id="gate-svg-container">
+              <!-- JS দিয়ে পরিচ্ছন্ন ইনলাইন SVG আঁকা হবে -->
+            </div>
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-xs);">
+              <strong id="gate-eq-label" class="code-inline">Y = A · B</strong>
+              <span id="gate-desc-label" class="section-tag">সব ইনপুট 1 হলেই আউটপুট 1 হয়</span>
+            </div>
+          </div>
+          <div class="gate-visual-card">
+            <div class="lab-out-label" style="margin-bottom: var(--space-xs);">লাইভ সত্যক সারণি (সক্রিয় সারি হলুদ চিহ্নিত)</div>
+            <table class="mini-tt" id="gate-truth-table">
+              <thead>
+                <tr><th>A</th><th>B</th><th>Y</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout">
+        <div class="callout-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul class="exam-list">
+          <li>ডিজিটাল সার্কিটের মৌলিক বিল্ডিং ব্লক হলো <strong>Logic Gate</strong>; মৌলিক গেট ৩টি (AND, OR, NOT)—XOR মৌলিক গেট নয়। <span class="exam-badge">৩৭তম বিসিএস</span></li>
+          <li>২-ইনপুট গেটের আউটপুট ০ হবে যদি ইনপুটগুলো সমান হয়—এটি <strong>XOR (Ex-OR)</strong> গেট। <span class="exam-badge">৩৭তম বিসিএস</span></li>
+          <li>সার্বজনীন গেট হলো <strong>NAND ও NOR</strong>। <span class="exam-badge">ব্যাংক পরীক্ষা</span></li>
+          <li>ডিকোডার <strong>এনকোডারের বিপরীত</strong>; ডিকোডারে <span class="code-inline">n</span> ইনপুট দিলে <span class="code-inline">2<sup>n</sup></span> আউটপুট (যেমন ২ ইনপুটে ৪টি) পাওয়া যায়।</li>
+        </ul>
+      </div>
+
+      <div class="tricky-box">
+        <div class="tricky-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তিকর তথ্য ও উৎস সংশোধন
+        </div>
+        <ul>
+          <li><strong>এনকোডার বনাম ADC:</strong> একটি লেকচার স্লাইডে এনকোডারকে “অ্যানালগ থেকে ডিজিটাল কনভার্টার” লেখা হয়েছিল—এটি ভুল! অ্যানালগকে ডিজিটাল করে <strong>ADC</strong>; লজিক এনকোডার সম্পূর্ণ ডিজিটাল সিগন্যাল নিয়ে বাইনারি কোড তৈরি করে।</li>
+          <li><strong>NOT গেটের সত্যক সারণি ভুল সংশোধন:</strong> এক পিডিএফে NOT সারণিতে ভুল মান ছাপা হয়েছিল; সঠিক হলো <span class="code-inline">0 → 1</span> এবং <span class="code-inline">1 → 0</span>।</li>
+          <li><strong>“সব ইনপুট ০ হলে আউটপুট ১” প্রশ্ন:</strong> এটি <strong>NAND, NOR ও XNOR</strong> তিন ক্ষেত্রেই সত্য! ৩৮তম বিসিএস-এ অপশনে NOR না থাকায় উত্তর ছিল <strong>NAND</strong>, আবার অন্য ব্যাংক প্রশ্নে উত্তর চাবি <strong>NOR</strong> ধরা হয়েছে—অপশন দেখে উত্তর দিন।</li>
+        </ul>
+      </div>
+
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="search-sec-5">অধ্যায় ০৫-এর গেট, এনকোডার ও ডিকোডার খুঁজুন</label>
+            <input type="search" id="search-sec-5" class="search-input" placeholder="যেমন: NAND, XOR, সার্বজনীন, ডিকোডার…" oninput="filterTable('table-sec-5', this.value, 'count-sec-5', 'empty-sec-5')">
+          </div>
+          <span class="table-count" id="count-sec-5">মোট ৮টি তথ্য</span>
+        </div>
+        <table class="facts-table" id="table-sec-5">
+          <thead>
+            <tr>
+              <th>গেট / সার্কিট</th>
+              <th>শ্রেণি</th>
+              <th>সমীকরণ / অনুপাত</th>
+              <th>আউটপুট আচরণ (00, 01, 10, 11)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>AND</strong></td>
+              <td data-label="শ্রেণি">মৌলিক গেট</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">Y = A · B</span></td>
+              <td data-label="আউটপুট আচরণ"><span class="code-inline">0, 0, 0, 1</span> (সব ১ হলে ১)</td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>OR</strong></td>
+              <td data-label="শ্রেণি">মৌলিক গেট</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">Y = A + B</span></td>
+              <td data-label="আউটপুট আচরণ"><span class="code-inline">0, 1, 1, 1</span> (যেকোনো ১ হলে ১)</td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>NOT</strong></td>
+              <td data-label="শ্রেণি">মৌলিক (ইনভার্টার)</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">Y = A'</span></td>
+              <td data-label="আউটপুট আচরণ"><span class="code-inline">0 → 1, 1 → 0</span> (১ ইনপুট ও ১ আউটপুট)</td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>NAND</strong></td>
+              <td data-label="শ্রেণি">সার্বজনীন (Universal)</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">Y = (A · B)'</span></td>
+              <td data-label="আউটপুট আচরণ"><span class="code-inline">1, 1, 1, 0</span> (সব ১ হলে ০)</td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>NOR</strong></td>
+              <td data-label="শ্রেণি">সার্বজনীন (Universal)</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">Y = (A + B)'</span></td>
+              <td data-label="আউটপুট আচরণ"><span class="code-inline">1, 0, 0, 0</span> (সব ০ হলে ১)</td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>XOR ও XNOR</strong></td>
+              <td data-label="শ্রেণি">বিশেষ (Special) যৌগিক</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">A'B + AB'</span> ও <span class="code-inline">(A ⊕ B)'</span></td>
+              <td data-label="আউটপুট আচরণ">XOR: <span class="code-inline">0, 1, 1, 0</span> | XNOR: <span class="code-inline">1, 0, 0, 1</span></td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>এনকোডার (Encoder)</strong></td>
+              <td data-label="শ্রেণি">কম্বিনেশনাল সার্কিট</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">2<sup>n</sup> ইনপুট → n আউটপুট</span></td>
+              <td data-label="আউটপুট আচরণ">8-to-3 বা 10-to-4; ডিজিটাল ইনপুট → বাইনারি কোড</td>
+            </tr>
+            <tr>
+              <td data-label="গেট / সার্কিট"><strong>ডিকোডার (Decoder)</strong></td>
+              <td data-label="শ্রেণি">কম্বিনেশনাল সার্কিট</td>
+              <td data-label="সমীকরণ / অনুপাত"><span class="code-inline">n ইনপুট → 2<sup>n</sup> আউটপুট</span></td>
+              <td data-label="আউটপুট আচরণ">3-to-8 বা 2-to-4; বাইনারি কোড → নির্দিষ্ট লাইন</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-sec-5">কোনো মিল পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন।</div>
+      </div>
+
+      <div>
+        <div class="flashcards-header">
+          <h3 class="flashcards-title">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        </div>
+        <div class="flashcards-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-5-1')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০১ · ৩৭তম বিসিএস</span>
+                <p class="flashcard-q">কোন গেটগুলো মৌলিক গেট এবং XOR কোন শ্রেণির গেট?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">মৌলিক গেট ৩টি: <strong>AND, OR, NOT</strong>। XOR মৌলিক নয়—এটি একটি <strong>বিশেষ যৌগিক গেট</strong> (OR, AND ও NOT দিয়ে তৈরি)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-5-2')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০২ · এনকোডার-ডিকোডার</span>
+                <p class="flashcard-q">৮টি ইনপুট থেকে এনকোডারের আউটপুট কয়টি এবং ২ ইনপুটে ডিকোডারের আউটপুট কয়টি?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">৮ ইনপুটে এনকোডারের আউটপুট <strong>৩টি</strong> (<span class="code-inline">8=2<sup>3</sup></span>); ২ ইনপুটে ডিকোডারের আউটপুট <strong>৪টি</strong> (<span class="code-inline">2<sup>2</sup>=4</span>)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-5-3')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০৩ · সার্বজনীন গেট</span>
+                <p class="flashcard-q">NAND ও NOR গেটকে সার্বজনীন (Universal) গেট বলা হয় কেন?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">কারণ শুধু NAND অথবা শুধু NOR গেট ব্যবহার করেই সকল মৌলিক গেট ও যেকোনো লজিক ফাংশন তৈরি করা যায়।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-label">মূল কথা</div>
+        <p>৩টি মৌলিক (AND, OR, NOT), ২টি সার্বজনীন (NAND, NOR) ও ২টি বিশেষ গেট (XOR, XNOR) দিয়ে ডিজিটাল লজিক গঠিত; এনকোডার <span class="code-inline">2<sup>n</sup>→n</span> এবং ডিকোডার <span class="code-inline">n→2<sup>n</sup></span> লাইনে কাজ করে।</p>
+      </div>
+    </section>
+
+    <!-- অধ্যায় ০৬ -->
+    <section class="study-section" id="sec-6" aria-labelledby="sec-6-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০৬</span>
+          <span class="section-tag">অ্যাডার, ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার</span>
+        </div>
+        <h2 class="section-title" id="sec-6-title">কম্বিনেশনাল বনাম সিকোয়েনশিয়াল: অ্যাডার, ফ্লিপ-ফ্লপ ও কাউন্টার</h2>
+        <p class="section-lead">অ্যাডার তাৎক্ষণিক বাইনারি যোগ করে (স্মৃতিহীন), আর ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার ক্লক পালস ও স্মৃতির ওপর ভিত্তি করে চলে।</p>
+      </div>
+
+      <div class="prose-grid">
+        <article class="concept-card">
+          <h3>অ্যাডার (Half &amp; Full Adder)</h3>
+<!-- VISUAL-ICT: adder -->
+<div class="ict-visual" data-visual="adder">
+<h3 class="ict-visual-title">চিত্র: হাফ ও ফুল অ্যাডার বর্তনী চিত্র</h3>
+<svg viewBox="0 0 760 350" width="100%" role="img" aria-label="হাফ ও ফুল অ্যাডার বর্তনী চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">হাফ অ্যাডার: A ও B যোগ করে Sum (A⊕B) দেয়</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">হাফ অ্যাডার: Carry (A·B) দেয় — XOR ও AND গেট থাকে</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">ফুল অ্যাডার: আগের ক্যারি-সহ ৩টি বিট যোগ করে</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">ফুল অ্যাডার: ২টি হাফ অ্যাডার ও ১টি OR গেট দিয়ে তৈরি</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">ফুল অ্যাডার ALU-র মূল অংশ</text></svg>
+</div>
+
+          <p><strong>হাফ অ্যাডার:</strong> দুটি বাইনারি বিট যোগ করে ১টি Sum (<span class="code-inline">A⊕B</span>) ও ১টি Carry (<span class="code-inline">A·B</span>) দেয়; এতে <strong>XOR ও AND</strong> গেট থাকে।</p>
+          <p><strong>ফুল অ্যাডার:</strong> আগের ধাপের ক্যারি-সহ ৩টি বিট যোগ করে; এটি ২টি হাফ অ্যাডার ও ১টি OR গেট দিয়ে তৈরি এবং ALU-র মূল অংশ।</p>
+        </article>
+        <article class="concept-card">
+          <h3>ফ্লিপ-ফ্লপ (১ বিট স্মৃতি)</h3>
+<!-- VISUAL-ICT: ff -->
+<div class="ict-visual" data-visual="ff">
+<h3 class="ict-visual-title">চিত্র: ফ্লিপ-ফ্লপ ও রেজিস্টার বর্তনী চিত্র</h3>
+<svg viewBox="0 0 760 350" width="100%" role="img" aria-label="ফ্লিপ-ফ্লপ ও রেজিস্টার বর্তনী চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">ফ্লিপ-ফ্লপ: ১ বিট স্মৃতি (০ বা ১) ধরে রাখে</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">দুটি স্থিতিশীল অবস্থা: Q ও Q′</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">n-বিট রেজিস্টার = nটি ফ্লিপ-ফ্লপ</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">অ্যাকিউমুলেটর ALU-র ফল রাখে</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">কাউন্টার: ক্লক পালস গোনে, ডিজিটাল ঘড়িতে ব্যবহৃত হয়</text></svg>
+</div>
+
+          <p>ফ্লিপ-ফ্লপ হলো ডিজিটাল সিস্টেমের <strong>ক্ষুদ্রতম মৌলিক স্টোরেজ উপাদান</strong>, যা <strong>১ বিট</strong> ডেটা (০ বা ১) ধরে রাখতে পারে।</p>
+          <p>এর দুটি স্থিতিশীল অবস্থা (<span class="code-inline">Q</span> ও <span class="code-inline">Q'</span>) থাকে; ১৯১৮ সালে একলস ও জর্ডানের ট্রিগার সার্কিট থেকে এর সূচনা।</p>
+        </article>
+        <article class="concept-card">
+          <h3>রেজিস্টার ও কাউন্টার</h3>
+          <p><strong>রেজিস্টার:</strong> একগুচ্ছ ফ্লিপ-ফ্লপ (<span class="code-inline">n</span>-বিট রেজিস্টারে <span class="code-inline">n</span>টি ফ্লিপ-ফ্লপ) নিয়ে গঠিত; অ্যাকিউমুলেটর ALU-র ফল রাখে ও শিফট রেজিস্টার বিট ডানে/বামে সরায়।</p>
+          <p><strong>কাউন্টার:</strong> ইনপুট ক্লক পালস গণনা করে; ডিজিটাল ঘড়িতে ব্যবহৃত হয় (Synchronous ও Asynchronous)।</p>
+        </article>
+      </div>
+
+      <div class="exam-callout">
+        <div class="callout-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul class="exam-list">
+          <li>একটি ফ্লিপ-ফ্লপ কতটুকু ডেটা সংরক্ষণ করতে পারে? উত্তর: <strong>১ বিট (1 bit)</strong> এবং এটি বেসিক স্টোরেজ উপাদান।</li>
+          <li>নিচের কোনটি ALU-এর আউটপুট রাখার জন্য ব্যবহৃত হয়? উত্তর: <strong>রেজিস্টার</strong> (অ্যাকিউমুলেটর)। <span class="exam-badge">৪৫তম বিসিএস</span></li>
+          <li>রেজিস্টার <strong>কম্বিনেশনাল সার্কিট নয়</strong>—এটি সিকোয়েনশিয়াল সার্কিট। <span class="exam-badge">৫০তম বিসিএস</span></li>
+          <li>কোন অ্যাডার সার্কিটে XOR গেট ব্যবহৃত হয়? উত্তর: <strong>হাফ অ্যাডার</strong>; আর Register Circuit ব্যবহৃত হয় না <strong>Amplifier</strong>-এ।</li>
+          <li>ইনপুট ক্লক পালস গণনা করে ও ডিজিটাল ঘড়িতে ব্যবহৃত সার্কিট কোনটি? উত্তর: <strong>কাউন্টার</strong>।</li>
+        </ul>
+      </div>
+
+      <div class="tricky-box">
+        <div class="tricky-header">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তিকর তথ্য ও উৎস নোট
+        </div>
+        <ul>
+          <li><strong>কম্বিনেশনাল বনাম সিকোয়েনশিয়াল বিভাজন:</strong> অ্যাডার, এনকোডার ও ডিকোডার কম্বিনেশনাল (স্মৃতি নেই); অপরদিকে ফ্লিপ-ফ্লপ, ল্যাচ, রেজিস্টার, শিফট রেজিস্টার, কাউন্টার ও SRAM সিকোয়েনশিয়াল (স্মৃতি ও ক্লক পালস আছে)।</li>
+          <li><strong>কাউন্টারের এক ব্যবহার:</strong> লেকচার নোটে কাউন্টারকে ডিজিটাল ঘড়ি ও টাইমিং সিগন্যাল ছাড়াও (ADC-র অংশ হিসেবে) অ্যানালগ থেকে ডিজিটাল রূপান্তরের কথাও উল্লেখ করা হয়েছে।</li>
+        </ul>
+      </div>
+
+      <div class="table-block">
+        <div class="table-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="search-sec-6">অধ্যায় ০৬-এর সার্কিট তথ্য খুঁজুন</label>
+            <input type="search" id="search-sec-6" class="search-input" placeholder="যেমন: ফ্লিপ-ফ্লপ, রেজিস্টার, অ্যাডার, কাউন্টার…" oninput="filterTable('table-sec-6', this.value, 'count-sec-6', 'empty-sec-6')">
+          </div>
+          <span class="table-count" id="count-sec-6">মোট ৬টি তথ্য</span>
+        </div>
+        <table class="facts-table" id="table-sec-6">
+          <thead>
+            <tr>
+              <th>সার্কিট / উপাদান</th>
+              <th>ধরন</th>
+              <th>গঠন / গেট</th>
+              <th>মূল কাজ ও পরীক্ষার তথ্য</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="সার্কিট / উপাদান"><strong>হাফ অ্যাডার</strong></td>
+              <td data-label="ধরন">কম্বিনেশনাল</td>
+              <td data-label="গঠন / গেট">১টি XOR + ১টি AND</td>
+              <td data-label="মূল কাজ ও পরীক্ষার তথ্য">২টি বিট যোগ করে <span class="code-inline">S = A⊕B</span> ও <span class="code-inline">C = AB</span> দেয়।</td>
+            </tr>
+            <tr>
+              <td data-label="সার্কিট / উপাদান"><strong>ফুল অ্যাডার</strong></td>
+              <td data-label="ধরন">কম্বিনেশনাল</td>
+              <td data-label="গঠন / গেট">২টি হাফ অ্যাডার + ১টি OR</td>
+              <td data-label="মূল কাজ ও পরীক্ষার তথ্য">আগের ক্যারি-সহ ৩ বিট যোগ করে (<span class="code-inline">A, B, C_in</span>)।</td>
+            </tr>
+            <tr>
+              <td data-label="সার্কিট / উপাদান"><strong>ফ্লিপ-ফ্লপ (SR ল্যাচ)</strong></td>
+              <td data-label="ধরন">সিকোয়েনশিয়াল</td>
+              <td data-label="গঠন / গেট">NAND বা NOR আড়াআড়ি</td>
+              <td data-label="মূল কাজ ও পরীক্ষার তথ্য">১ বিট ডেটা ধরে রাখে; ২টি আউটপুট <span class="code-inline">Q</span> ও <span class="code-inline">Q'</span>।</td>
+            </tr>
+            <tr>
+              <td data-label="সার্কিট / উপাদান"><strong>রেজিস্টার</strong></td>
+              <td data-label="ধরন">সিকোয়েনশিয়াল</td>
+              <td data-label="গঠন / গেট"><span class="code-inline">n</span>-বিটে <span class="code-inline">n</span>টি ফ্লিপ-ফ্লপ</td>
+              <td data-label="মূল কাজ ও পরীক্ষার তথ্য">ALU আউটপুট রাখে (৪৫তম বিসিএস); Amplifier-এ ব্যবহৃত হয় না।</td>
+            </tr>
+            <tr>
+              <td data-label="সার্কিট / উপাদান"><strong>অ্যাকিউমুলেটর ও শিফট রেজিস্টার</strong></td>
+              <td data-label="ধরন">রেজিস্টারের প্রকার</td>
+              <td data-label="গঠন / গেট">বিশেষ ও গঠনগত রেজিস্টার</td>
+              <td data-label="মূল কাজ ও পরীক্ষার তথ্য">অ্যাকিউমুলেটর ALU-র ফল রাখে; শিফট রেজিস্টার বিট ডানে/বামে সরায়।</td>
+            </tr>
+            <tr>
+              <td data-label="সার্কিট / উপাদান"><strong>কাউন্টার</strong></td>
+              <td data-label="ধরন">সিকোয়েনশিয়াল</td>
+              <td data-label="গঠন / গেট">Synchronous / Asynchronous</td>
+              <td data-label="মূল কাজ ও পরীক্ষার তথ্য">ক্লক পালস গণনা করে; ডিজিটাল ঘড়ি ও Mod-10/রিং কাউন্টার।</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-table-msg" id="empty-sec-6">কোনো মিল পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন।</div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>ফুল অ্যাডারের সত্যক সারণি ও সমীকরণ বিশ্লেষণ</span>
+            <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel is-open">
+            <p><strong>সমীকরণ:</strong> <span class="code-inline">Sum (S) = A ⊕ B ⊕ C_in</span> এবং <span class="code-inline">C_out = AB + C_in(A ⊕ B)</span>।</p>
+            <p>তিনটি ইনপুট <span class="code-inline">1</span> হলে (<span class="code-inline">1+1+1 = 11<sub>2</sub></span>) Sum <span class="code-inline">1</span> ও Carry <span class="code-inline">1</span> হয়; দুটি ইনপুট <span class="code-inline">1</span> হলে Sum <span class="code-inline">0</span> ও Carry <span class="code-inline">1</span> হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flashcards-header">
+          <h3 class="flashcards-title">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        </div>
+        <div class="flashcards-grid" style="margin-top: var(--space-sm);">
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-6-1')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০১ · ৪৫তম বিসিএস</span>
+                <p class="flashcard-q">ALU-এর গাণিতিক অপারেশনের আউটপুট সাময়িকভাবে কোনটি ধারণ করে?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a"><strong>রেজিস্টার</strong> (বিশেষ করে অ্যাকিউমুলেটর রেজিস্টার)।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-6-2')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০২ · ৫০তম বিসিএস</span>
+                <p class="flashcard-q">একটি ফ্লিপ-ফ্লপ কত বিট তথ্য রাখে এবং রেজিস্টার কম্বিনেশনাল না সিকোয়েনশিয়াল?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">ফ্লিপ-ফ্লপ <strong>১ বিট</strong> তথ্য রাখে। রেজিস্টার কম্বিনেশনাল নয়—এটি <strong>সিকোয়েনশিয়াল</strong> সার্কিট।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+          <button type="button" class="flashcard-btn" onclick="flipCard(this, 'fc-6-3')" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">কার্ড ০৩ · কাউন্টার ও অ্যাডার</span>
+                <p class="flashcard-q">ডিজিটাল ঘড়িতে ব্যবহৃত সার্কিট কোনটি এবং হাফ অ্যাডারে কোন কোন গেট থাকে?</p>
+                <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর</span>
+                <p class="flashcard-a">ডিজিটাল ঘড়িতে <strong>কাউন্টার</strong> ব্যবহৃত হয়; হাফ অ্যাডারে <strong>XOR ও AND</strong> গেট থাকে।</p>
+                <span class="flashcard-hint">আবার ক্লিক করে উল্টান</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-label">মূল কথা</div>
+        <p>অ্যাডার বাইনারি যোগের কম্বিনেশনাল সার্কিট, ফ্লিপ-ফ্লপ ১ বিটের মৌলিক মেমোরি, <span class="code-inline">n</span>টি ফ্লিপ-ফ্লপে <span class="code-inline">n</span>-বিট রেজিস্টার (ALU-র ফল ধরে) এবং কাউন্টার ক্লক পালস গণনা করে।</p>
+      </div>
+    </section>
+
+    <!-- অধ্যায় ০৭: ২০ প্রশ্নের ইন্টারেক্টিভ কুইজ -->
+    <section class="study-section" id="sec-quiz" aria-labelledby="sec-quiz-title">
+      <div class="section-header">
+        <div class="section-kicker-row">
+          <span class="section-index-badge">অধ্যায় ০৭</span>
+          <span class="section-tag">তাৎক্ষণিক মূল্যায়ন ও বিগত প্রশ্নাবলী</span>
+        </div>
+        <h2 class="section-title" id="sec-quiz-title">২০ প্রশ্নের পূর্ণাঙ্গ এমসিকিউ পরীক্ষা</h2>
+        <p class="section-lead">সকল অধ্যায় থেকে বাছাইকৃত ২০টি বিসিএস ও চাকরি পরীক্ষার প্রশ্ন—উত্তর দেওয়ার সাথে সাথেই ব্যাখ্যা ও স্কোর বিশ্লেষণ দেখুন।</p>
+      </div>
+
+      <div class="quiz-controls-bar">
+        <div class="quiz-progress-text" id="quiz-progress-status">উত্তর দেওয়া হয়েছে: ০ / ২০ · সঠিক: ০</div>
+        <div class="quiz-filter-row" id="quiz-filter-row">
+          <button type="button" class="filter-chip is-active" data-qfilter="all" onclick="filterQuiz('all')">সব (২০)</button>
+          <button type="button" class="filter-chip" data-qfilter="unanswered" onclick="filterQuiz('unanswered')">বাকি আছে</button>
+          <button type="button" class="filter-chip" data-qfilter="wrong" onclick="filterQuiz('wrong')">ভুল উত্তর</button>
+        </div>
+        <button type="button" class="action-btn is-secondary" id="quiz-retry-btn" onclick="retryQuiz(this)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>পুনরায় পরীক্ষা দিন</span>
+        </button>
+      </div>
+
+      <div class="quiz-list" id="quiz-container">
+        <!-- JS দিয়ে ২০টি প্রশ্ন রেন্ডার হবে -->
+      </div>
+
+      <div class="quiz-summary-panel" id="quiz-summary-panel">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <h3 style="font-family:var(--font-headline); margin:0;" id="quiz-final-headline">চূড়ান্ত ফলাফল ও অধ্যায়ভিত্তিক বিশ্লেষণ</h3>
+          <span class="dossier-pill" id="quiz-score-badge">স্কোর: ০ / ২০ (০%)</span>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);" id="quiz-final-message">প্রশ্নগুলোর উত্তর দিন—প্রতিটি উত্তরের সাথে সাথে অধ্যায়ভিত্তিক দক্ষতার হিসাব এখানে হালনাগাদ হবে।</p>
+        <div class="breakdown-grid" id="quiz-breakdown-grid"></div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <p><strong>উৎস পরিচিতি:</strong> এই ইন্টারেক্টিভ নোটবুকটি প্রদত্ত লেকচার শিট ও নোটসমূহ (ICT Expert লেকচার ১–৪ ও ক্লাস ৭–১০ সারাংশ-শিট, লেকচার ০৫, আইসিটি নোট এবং সংখ্যা পদ্ধতি ও লজিক গেট সামারি) থেকে সম্পূর্ণভাবে সংকলিত ও যাচাইকৃত।</p>
+      <p>কোনো বাহ্যিক ওয়েব লিংক বা অননুমোদিত রিসোর্স ছাড়াই অফলাইন ও মোবাইল-বান্ধব পড়ার উপযোগী করে নির্মিত।</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // ডেটা: ২০টি এমসিকিউ প্রশ্ন (প্রতিটি অধ্যায় থেকে, সম্পূর্ণ উৎস-ভিত্তিক)
+    // =========================================================================
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        secId: `sec-1`,
+        secName: `সংখ্যা পদ্ধতির পরিচয়`,
+        q: `নিচের কোনটি Octal Number নয়? [৪০তম বিসিএস]`,
+        options: [`19`, `77`, `15`, `101`],
+        correct: 0,
+        exp: `অক্টাল সংখ্যা পদ্ধতিতে কেবল ০ থেকে ৭ পর্যন্ত অঙ্ক ব্যবহৃত হয়। '19' সংখ্যাটিতে ৯ থাকায় এটি অক্টাল নয়; ৭৭, ১৫ ও ১০১ তিনটিই বৈধ অক্টাল।`
+      },
+      {
+        id: 2,
+        secId: `sec-1`,
+        secName: `সংখ্যা পদ্ধতির পরিচয়`,
+        q: `শূন্য (০) সংখ্যা সম্পর্কে প্রথম ধারণা দেন কারা? [মহাহিসাব নিয়ন্ত্রকের কার্যালয়]`,
+        options: [`আরবরা`, `ভারতীয়রা`, `গ্রিকরা`, `মিশরীয়রা`],
+        correct: 1,
+        exp: `শূন্যের ধারণা ও দশমিক স্থানীয় পদ্ধতির উদ্ভব প্রাচীন ভারতে। আরব গণিতবিদরা পরবর্তীতে এই পদ্ধতি গ্রহণ করে বিশ্বে ছড়িয়ে দেন।`
+      },
+      {
+        id: 3,
+        secId: `sec-1`,
+        secName: `সংখ্যা পদ্ধতির পরিচয়`,
+        q: `নিচের কোনটি নন-পজিশনাল সংখ্যা পদ্ধতির উদাহরণ?`,
+        options: [`বাইনারি`, `অক্টাল`, `প্রাচীন হায়ারোগ্লিফিক্স`, `হেক্সাডেসিমেল`],
+        correct: 2,
+        exp: `প্রাচীন হায়ারোগ্লিফিক্স, ট্যালি ও রোমান সংখ্যা পদ্ধতি নন-পজিশনাল—এগুলোতে অঙ্কের স্থানীয় মান থাকে না।`
+      },
+      {
+        id: 4,
+        secId: `sec-2`,
+        secName: `রূপান্তর ও পরিপূরক`,
+        q: `(52)₁₆ এর বাইনারি রূপ কোনটি? [৪০তম বিসিএস]`,
+        options: [`01010010`, `01010100`, `00100101`, `10100010`],
+        correct: 0,
+        exp: `হেক্সাডেসিমেলের প্রতিটি অঙ্ক ৪ বিটের বাইনারির সমান: 5 = 0101 এবং 2 = 0010। তাই (52)₁₆ = (01010010)₂।`
+      },
+      {
+        id: 5,
+        secId: `sec-2`,
+        secName: `রূপান্তর ও পরিপূরক`,
+        q: `১০১১১০ বাইনারি নাম্বারের সমতুল্য ডেসিমেল নাম্বার কোনটি? [৪৩তম বিসিএস]`,
+        options: [`২২`, `৪৬`, `৫৪`, `৩৮`],
+        correct: 1,
+        exp: `(101110)₂ = 1×2⁵ + 0×2⁴ + 1×2³ + 1×2² + 1×2¹ + 0×2⁰ = 32 + 0 + 8 + 4 + 2 + 0 = 46।`
+      },
+      {
+        id: 6,
+        secId: `sec-2`,
+        secName: `রূপান্তর ও পরিপূরক`,
+        q: `১০০-এর ১-এর পরিপূরক (1's Complement) কোনটি? [৪১তম বিসিএস]`,
+        options: [`১১১`, `১০১`, `০১১`, `০০১`],
+        correct: 2,
+        exp: `প্রতিটি বিট উল্টে দিলে (১-এর জায়গায় ০ এবং ০-এর জায়গায় ১ বসালে) ১০০ → ০১১ পাওয়া যায়।`
+      },
+      {
+        id: 7,
+        secId: `sec-2`,
+        secName: `রূপান্তর ও পরিপূরক`,
+        q: `(1011)₂ + (0101)₂ = ? [৩৬তম বিসিএস]`,
+        options: [`(1100)₂`, `(11000)₂`, `(01100)₂`, `কোনোটিই নয়`],
+        correct: 3,
+        exp: `1011 (১১) + 0101 (৫) = 10000 (১৬)। অপশনগুলোর কোনোটিতেই (10000)₂ না থাকায় সঠিক উত্তর 'কোনোটিই নয়'।`
+      },
+      {
+        id: 8,
+        secId: `sec-2`,
+        secName: `রূপান্তর ও পরিপূরক`,
+        q: `৮-বিট ২-এর পরিপূরক পদ্ধতিতে কত থেকে কত পর্যন্ত সংখ্যা রাখা যায়?`,
+        options: [`-১২৭ থেকে +১২৭`, `-১২৮ থেকে +১২৭`, `০ থেকে ২৫৫`, `-১২৮ থেকে +১২৮`],
+        correct: 1,
+        exp: `n-বিট ২-এর পরিপূরকে পরিসর -2^(n-1) থেকে 2^(n-1)-1। শূন্য একটিই (00000000) বলে ৮ বিটে পরিসর -১২৮ থেকে +১২৭।`
+      },
+      {
+        id: 9,
+        secId: `sec-3`,
+        secName: `কম্পিউটার কোডিং`,
+        q: `ইউনিকোড ব্যবহার করে মূল নকশায় কতগুলো অদ্বিতীয় অক্ষর লেখা সম্ভব? [৩৭তম বিসিএস]`,
+        options: [`২৫৬টি`, `১২৮টি`, `৬৫,৫৩৬টি`, `৩২,৭৬৮টি`],
+        correct: 2,
+        exp: `মূল ১৬-বিট ইউনিকোড নকশায় 2¹⁶ = ৬৫,৫৩৬টি অদ্বিতীয় চিহ্ন বা অক্ষর কোডভুক্ত করা যায়।`
+      },
+      {
+        id: 10,
+        secId: `sec-3`,
+        secName: `কম্পিউটার কোডিং`,
+        q: `ASCII-তে 'A', 'a' এবং '0'-এর দশমিক মান যথাক্রমে কত?`,
+        options: [`65, 97, 48`, `64, 96, 48`, `65, 90, 49`, `48, 65, 97`],
+        correct: 0,
+        exp: `ASCII মান অনুযায়ী '0' = 48, বড় হাতের 'A' = 65 এবং ছোট হাতের 'a' = 97 (বড় ও ছোট বর্ণের পার্থক্য ৩২)।`
+      },
+      {
+        id: 11,
+        secId: `sec-3`,
+        secName: `কম্পিউটার কোডিং`,
+        q: `(395)₁₀-এর সমতুল্য BCD কোড কোনটি?`,
+        options: [`0011 1001 0101`, `110001011`, `0011 1000 0101`, `0101 1001 0011`],
+        correct: 0,
+        exp: `BCD কোডে প্রতিটি দশমিক অঙ্ক আলাদা ৪ বিটে লেখা হয়: 3 = 0011, 9 = 1001 এবং 5 = 0101।`
+      },
+      {
+        id: 12,
+        secId: `sec-4`,
+        secName: `বুলিয়ান অ্যালজেবরা`,
+        q: `Boolean Algebra-এর নিচের কোনটি সঠিক নয়? [৩৮তম বিসিএস]`,
+        options: [`A + 0 = A`, `A · 1 = A`, `A + A' = 1`, `A · A' = 1`],
+        correct: 3,
+        exp: `একটি চলক (A) এবং তার পূরক (A') কখনো একসাথে ১ হতে পারে না; তাই A · A' = 0 হবে, 1 নয়।`
+      },
+      {
+        id: 13,
+        secId: `sec-4`,
+        secName: `বুলিয়ান অ্যালজেবরা`,
+        q: `সত্যক সারণির (Truth Table) মূল কাজ কী?`,
+        options: [`গাণিতিক মান নির্ণয়`, `যুক্তির সত্যতা যাচাই`, `বাইনারি ভাগ করা`, `ভোল্টেজ বাড়ানো`],
+        correct: 1,
+        exp: `সত্যক সারণি মান নির্ণয়ের জন্য নয়, বরং লজিক গেট ও বুলিয়ান সমীকরণের সত্যতা যাচাই করতে ব্যবহৃত হয়।`
+      },
+      {
+        id: 14,
+        secId: `sec-4`,
+        secName: `বুলিয়ান অ্যালজেবরা`,
+        q: `ডিজিটাল সার্কিটে প্রচলিতভাবে বুলিয়ান '১' কত ভোল্টেজ প্রকাশ করে?`,
+        options: [`0V`, `1V`, `3.3V`, `5V`],
+        correct: 3,
+        exp: `TTL লজিকের প্রচলিত ধরা অনুযায়ী বুলিয়ান ১ = 5V (HIGH) এবং বুলিয়ান ০ = 0V (LOW)।`
+      },
+      {
+        id: 15,
+        secId: `sec-5`,
+        secName: `গেট, এনকোডার ও ডিকোডার`,
+        q: `নিচের কোন গেটটি মৌলিক গেট নয়? [৩৭তম বিসিএস]`,
+        options: [`AND`, `OR`, `XOR`, `NOT`],
+        correct: 2,
+        exp: `মৌলিক লজিক গেট মাত্র ৩টি: AND, OR ও NOT। XOR (Exclusive-OR) একটি বিশেষ যৌগিক গেট।`
+      },
+      {
+        id: 16,
+        secId: `sec-5`,
+        secName: `গেট, এনকোডার ও ডিকোডার`,
+        q: `একটি ২-ইনপুট লজিক গেটের আউটপুট ০ হবে যদি এর ইনপুটগুলো সমান হয়—এটি কোন গেটের ক্ষেত্রে সত্য? [৩৭তম বিসিএস]`,
+        options: [`AND`, `NOR`, `Ex-OR (XOR)`, `OR`],
+        correct: 2,
+        exp: `XOR গেটে দুটি ইনপুট একই (0,0 বা 1,1) হলে আউটপুট ০ হয় এবং ইনপুট ভিন্ন হলে আউটপুট ১ হয়।`
+      },
+      {
+        id: 17,
+        secId: `sec-5`,
+        secName: `গেট, এনকোডার ও ডিকোডার`,
+        q: `ডিকোডারের ইনপুট লাইন n-টি হলে আউটপুট লাইন কয়টি পাওয়া যায়?`,
+        options: [`n টি`, `2n টি`, `2ⁿ টি`, `n² টি`],
+        correct: 2,
+        exp: `ডিকোডার এনকোডারের বিপরীত কাজ করে; n-টি ইনপুট লাইনের বিপরীতে 2ⁿ টি আউটপুট লাইন পাওয়া যায় (যেমন 3-to-8)।`
+      },
+      {
+        id: 18,
+        secId: `sec-6`,
+        secName: `অ্যাডার, ফ্লিপ-ফ্লপ ও কাউন্টার`,
+        q: `নিচের কোনটি ALU-এর আউটপুট রাখার জন্য ব্যবহৃত হয়? [৪৫তম বিসিএস]`,
+        options: [`রেজিস্টার`, `কাউন্টার`, `ডিকোডার`, `এনকোডার`],
+        correct: 0,
+        exp: `ALU-এর গাণিতিক ও যৌক্তিক অপারেশনের আউটপুট সাময়িকভাবে ধরে রাখার জন্য রেজিস্টার (অ্যাকিউমুলেটর) ব্যবহৃত হয়।`
+      },
+      {
+        id: 19,
+        secId: `sec-6`,
+        secName: `অ্যাডার, ফ্লিপ-ফ্লপ ও কাউন্টার`,
+        q: `একটি ডিজিটাল সিস্টেমে বেসিক স্টোরেজ উপাদান (১ বিট ডেটা) কোনটি?`,
+        options: [`এনকোডার`, `ফ্লিপ-ফ্লপ (Flip-Flop)`, `মাল্টিপ্লেক্সার`, `হাফ অ্যাডার`],
+        correct: 1,
+        exp: `ফ্লিপ-ফ্লপ হলো ডিজিটাল মেমোরির ক্ষুদ্রতম একক, যা ১ বিট ডেটা (০ বা ১) সংরক্ষণ করতে পারে।`
+      },
+      {
+        id: 20,
+        secId: `sec-6`,
+        secName: `অ্যাডার, ফ্লিপ-ফ্লপ ও কাউন্টার`,
+        q: `ডিজিটাল ঘড়িতে ক্লক পালস গণনার জন্য ব্যবহৃত সার্কিটটির নাম কী?`,
+        options: [`হাফ অ্যাডার`, `বাফার`, `কাউন্টার`, `এনকোডার`],
+        correct: 2,
+        exp: `কাউন্টার ইনপুট ক্লক পালস গণনা করে বাইনারিতে প্রকাশ করে এবং ডিজিটাল ঘড়ি ও টাইমিং সিগন্যালে ব্যবহৃত হয়।`
+      }
+    ];
+
+    // =========================================================================
+    // লজিক গেট সিমুলেটর কনফিগ
+    // =========================================================================
+    const GATES_INFO = {
+      AND: {
+        eq: `Y = A · B`,
+        desc: `সব ইনপুট 1 হলেই আউটপুট 1 হয়`,
+        unary: false,
+        fn: function(a, b) { return a & b; }
+      },
+      OR: {
+        eq: `Y = A + B`,
+        desc: `যেকোনো একটি ইনপুট 1 হলেই আউটপুট 1 হয়`,
+        unary: false,
+        fn: function(a, b) { return a | b; }
+      },
+      NOT: {
+        eq: `Y = A'`,
+        desc: `ইনপুটের বিপরীত মান দেয় (ইনভার্টার)`,
+        unary: true,
+        fn: function(a) { return a === 1 ? 0 : 1; }
+      },
+      NAND: {
+        eq: `Y = (A · B)'`,
+        desc: `সার্বজনীন গেট: কেবল সব ইনপুট 1 হলেই আউটপুট 0 হয়`,
+        unary: false,
+        fn: function(a, b) { return (a & b) ? 0 : 1; }
+      },
+      NOR: {
+        eq: `Y = (A + B)'`,
+        desc: `সার্বজনীন গেট: কেবল সব ইনপুট 0 হলেই আউটপুট 1 হয়`,
+        unary: false,
+        fn: function(a, b) { return (a | b) ? 0 : 1; }
+      },
+      XOR: {
+        eq: `Y = A ⊕ B`,
+        desc: `বিশেষ গেট: ইনপুট দুটি ভিন্ন হলে 1, সমান হলে 0 হয়`,
+        unary: false,
+        fn: function(a, b) { return a ^ b; }
+      },
+      XNOR: {
+        eq: `Y = (A ⊕ B)'`,
+        desc: `বিশেষ গেট: ইনপুট দুটি সমান হলে 1, ভিন্ন হলে 0 হয়`,
+        unary: false,
+        fn: function(a, b) { return (a ^ b) ? 0 : 1; }
+      }
+    };
+
+    // =========================================================================
+    // অ্যাপ্লিকেশন স্টেট
+    // =========================================================================
+    const appState = {
+      theme: `light`,
+      focusMode: false,
+      activeSection: `sec-1`,
+      flippedCards: [],
+      quizAnswers: {},
+      quizFilter: `all`,
+      currentGate: `AND`,
+      gateA: 0,
+      gateB: 0,
+      convValue: 25
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    // =========================================================================
+    // থিম টগল
+    // =========================================================================
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = document.getElementById(`theme-label`);
+      const icon = document.getElementById(`theme-icon`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+      }
+      if (icon) {
+        if (appState.theme === `dark`) {
+          icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+        } else {
+          icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        }
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      persistState();
+    }
+
+    // =========================================================================
+    // সেকশন নেভিগেশন ও ফোকাস মোড
+    // =========================================================================
+    function applySectionVisibility() {
+      const sections = document.querySelectorAll(`.study-section`);
+      sections.forEach(function(sec) {
+        if (appState.focusMode && sec.id !== appState.activeSection) {
+          sec.classList.add(`is-hidden`);
+        } else {
+          sec.classList.remove(`is-hidden`);
+        }
+      });
+
+      const tabs = document.querySelectorAll(`.nav-tab`);
+      tabs.forEach(function(tab) {
+        if (tab.dataset.target === appState.activeSection) {
+          tab.classList.add(`is-active`);
+        } else {
+          tab.classList.remove(`is-active`);
+        }
+      });
+
+      const modeLabel = document.getElementById(`focus-mode-label`);
+      if (modeLabel) {
+        modeLabel.textContent = appState.focusMode ? `ভিউ: শুধু নির্বাচিত অধ্যায়` : `ভিউ: সব অধ্যায়`;
+      }
+      updateScrollProgress();
+    }
+
+    function selectSection(sectionId) {
+      appState.activeSection = sectionId;
+      applySectionVisibility();
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+      persistState();
+    }
+
+    function toggleFocusMode() {
+      appState.focusMode = !appState.focusMode;
+      applySectionVisibility();
+      persistState();
+    }
+
+    // =========================================================================
+    // স্ক্রল প্রগ্রেস ইন্ডিকেটর ও অবজার্ভার
+    // =========================================================================
+    function updateScrollProgress() {
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / scrollHeight) * 100))) : 100;
+      const fill = document.getElementById(`scroll-progress-fill`);
+      const wrap = document.getElementById(`scroll-progress-wrap`);
+      if (fill) fill.style.width = pct + `%`;
+      if (wrap) wrap.setAttribute(`aria-valuenow`, String(pct));
+    }
+
+    // =========================================================================
+    // অ্যাকর্ডিয়ন, ফ্লিপ ফ্ল্যাশকার্ড ও টেবিল সার্চ
+    // =========================================================================
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        if (expanded) {
+          panel.classList.remove(`is-open`);
+        } else {
+          panel.classList.add(`is-open`);
+        }
+      }
+    }
+
+    function flipCard(btn, cardId) {
+      if (!btn) return;
+      const isNowFlipped = btn.classList.toggle(`is-flipped`);
+      btn.setAttribute(`aria-pressed`, isNowFlipped ? `true` : `false`);
+      if (cardId) {
+        const idx = appState.flippedCards.indexOf(cardId);
+        if (isNowFlipped && idx === -1) {
+          appState.flippedCards.push(cardId);
+        } else if (!isNowFlipped && idx !== -1) {
+          appState.flippedCards.splice(idx, 1);
+        }
+        persistState();
+      }
+    }
+
+    function restoreFlippedCards() {
+      const buttons = document.querySelectorAll(`.flashcard-btn`);
+      buttons.forEach(function(btn) {
+        const onclickAttr = btn.getAttribute(`onclick`) || ``;
+        const match = onclickAttr.match(/'([^']+)'/);
+        if (match && appState.flippedCards.indexOf(match[1]) !== -1) {
+          btn.classList.add(`is-flipped`);
+          btn.setAttribute(`aria-pressed`, `true`);
+        }
+      });
+    }
+
+    function filterTable(tableId, query, countId, emptyId) {
+      const table = document.getElementById(tableId);
+      const countEl = document.getElementById(countId);
+      const emptyEl = document.getElementById(emptyId);
+      if (!table) return;
+
+      const q = (query || ``).trim().toLowerCase();
+      const rows = table.querySelectorAll(`tbody tr`);
+      let visible = 0;
+
+      rows.forEach(function(row) {
+        const text = (row.textContent || ``).toLowerCase();
+        if (!q || text.indexOf(q) !== -1) {
+          row.classList.remove(`is-hidden-row`);
+          visible++;
+        } else {
+          row.classList.add(`is-hidden-row`);
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = `দেখানো হচ্ছে ${toBanglaDigits(visible)} / ${toBanglaDigits(rows.length)}টি তথ্য`;
+      }
+      if (emptyEl) {
+        if (visible === 0) {
+          emptyEl.classList.add(`is-visible`);
+        } else {
+          emptyEl.classList.remove(`is-visible`);
+        }
+      }
+    }
+
+    function toBanglaDigits(num) {
+      const map = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(num).replace(/[0-9]/g, function(d) {
+        return map[Number(d)];
+      });
+    }
+
+    // =========================================================================
+    // অধ্যায় ০২: লাইভ রূপান্তর ও ৮-বিট পরিপূরক ক্যালকুলেটর
+    // =========================================================================
+    function renderConverterOutputs(bitsArray) {
+      const binStr = bitsArray.join(``);
+      const unsignedVal = parseInt(binStr, 2);
+      const octStr = unsignedVal.toString(8);
+      const hexStr = unsignedVal.toString(16).toUpperCase();
+      const onesStr = bitsArray.map(function(b) { return b === 1 ? `0` : `1`; }).join(``);
+      const twosNum = (parseInt(onesStr, 2) + 1) & 0xff;
+      const twosStr = twosNum.toString(2).padStart(8, `0`);
+      const signedVal = bitsArray[0] === 1 ? unsignedVal - 256 : unsignedVal;
+
+      const outBin = document.getElementById(`out-bin`);
+      const outOct = document.getElementById(`out-oct`);
+      const outHex = document.getElementById(`out-hex`);
+      const out1s = document.getElementById(`out-1s`);
+      const out2s = document.getElementById(`out-2s`);
+      const outSigned = document.getElementById(`out-signed`);
+
+      if (outBin) outBin.textContent = binStr;
+      if (outOct) outOct.textContent = octStr;
+      if (outHex) outHex.textContent = hexStr;
+      if (out1s) out1s.textContent = onesStr;
+      if (out2s) out2s.textContent = twosStr;
+      if (outSigned) outSigned.textContent = (signedVal >= 0 ? `+` : ``) + signedVal;
+
+      const switches = document.querySelectorAll(`#bit-switches .bit-toggle`);
+      switches.forEach(function(sw, idx) {
+        const bitVal = bitsArray[idx];
+        sw.setAttribute(`data-bit`, String(bitVal));
+        const span = sw.querySelector(`span`);
+        if (span) span.textContent = String(bitVal);
+      });
+    }
+
+    function updateConverterFromDec(rawVal) {
+      const errEl = document.getElementById(`conv-error`);
+      if (rawVal === `` || rawVal === `-`) {
+        if (errEl) errEl.textContent = `অনুগ্রহ করে -১২৮ থেকে ২৫৫-এর মধ্যে একটি পূর্ণসংখ্যা লিখুন।`;
+        return;
+      }
+      const num = parseInt(rawVal, 10);
+      if (isNaN(num) || num < -128 || num > 255) {
+        if (errEl) errEl.textContent = `সীমা লঙ্ঘন: ৮-বিটে কেবল -১২৮ থেকে +২৫৫ পর্যন্ত সংখ্যা দেখানো যায়।`;
+        return;
+      }
+      if (errEl) errEl.textContent = ``;
+      appState.convValue = num;
+      const byteVal = num < 0 ? 256 + num : num;
+      const binStr = byteVal.toString(2).padStart(8, `0`);
+      const bitsArray = binStr.split(``).map(Number);
+      renderConverterOutputs(bitsArray);
+    }
+
+    function toggleRegisterBit(idx) {
+      const errEl = document.getElementById(`conv-error`);
+      if (errEl) errEl.textContent = ``;
+      const switches = document.querySelectorAll(`#bit-switches .bit-toggle`);
+      const bitsArray = [];
+      switches.forEach(function(sw, i) {
+        let b = Number(sw.getAttribute(`data-bit`) || `0`);
+        if (i === idx) b = b === 1 ? 0 : 1;
+        bitsArray.push(b);
+      });
+      const unsignedVal = parseInt(bitsArray.join(``), 2);
+      const decInput = document.getElementById(`conv-dec-input`);
+      if (decInput) decInput.value = String(unsignedVal);
+      appState.convValue = unsignedVal;
+      renderConverterOutputs(bitsArray);
+    }
+
+    // =========================================================================
+    // অধ্যায় ০৫: লজিক গেট সিমুলেটর
+    // =========================================================================
+    function buildGateSvg(gate, a, b, out) {
+      const wireA = a === 1 ? `var(--positive)` : `var(--on-surface-variant)`;
+      const wireB = b === 1 ? `var(--positive)` : `var(--on-surface-variant)`;
+      const wireOut = out === 1 ? `var(--positive)` : `var(--error)`;
+
+      let bodyShape = ``;
+      if (gate === `AND`) {
+        bodyShape = `<path d="M85 25 H125 A35 35 0 0 1 125 95 H85 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/>`;
+      } else if (gate === `NAND`) {
+        bodyShape = `<path d="M85 25 H120 A35 35 0 0 1 120 95 H85 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/><circle cx="163" cy="60" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="3"/>`;
+      } else if (gate === `OR`) {
+        bodyShape = `<path d="M80 25 Q102 60 80 95 Q132 95 160 60 Q132 25 80 25 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/>`;
+      } else if (gate === `NOR`) {
+        bodyShape = `<path d="M80 25 Q102 60 80 95 Q128 95 154 60 Q128 25 80 25 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/><circle cx="162" cy="60" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="3"/>`;
+      } else if (gate === `XOR`) {
+        bodyShape = `<path d="M72 25 Q94 60 72 95" fill="none" stroke="var(--primary)" stroke-width="3"/><path d="M84 25 Q106 60 84 95 Q134 95 162 60 Q134 25 84 25 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/>`;
+      } else if (gate === `XNOR`) {
+        bodyShape = `<path d="M72 25 Q94 60 72 95" fill="none" stroke="var(--primary)" stroke-width="3"/><path d="M84 25 Q106 60 84 95 Q130 95 155 60 Q130 25 84 25 Z" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/><circle cx="163" cy="60" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="3"/>`;
+      } else if (gate === `NOT`) {
+        bodyShape = `<polygon points="88,28 88,92 148,60" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="3"/><circle cx="156" cy="60" r="6" fill="var(--background)" stroke="var(--primary)" stroke-width="3"/>`;
+      }
+
+      const inputWires = gate === `NOT`
+        ? `<line x1="28" y1="60" x2="88" y2="60" stroke="${wireA}" stroke-width="3.5"/><text x="12" y="65" fill="var(--on-surface)" font-size="14" font-weight="700">A=${a}</text>`
+        : `<line x1="28" y1="42" x2="90" y2="42" stroke="${wireA}" stroke-width="3.5"/><line x1="28" y1="78" x2="90" y2="78" stroke="${wireB}" stroke-width="3.5"/><text x="12" y="47" fill="var(--on-surface)" font-size="13" font-weight="700">A=${a}</text><text x="12" y="83" fill="var(--on-surface)" font-size="13" font-weight="700">B=${b}</text>`;
+
+      const outX1 = (gate === `NAND` || gate === `NOR` || gate === `XNOR` || gate === `NOT`) ? 169 : 160;
+      const outWire = `<line x1="${outX1}" y1="60" x2="225" y2="60" stroke="${wireOut}" stroke-width="3.5"/><circle cx="235" cy="60" r="10" fill="${wireOut}"/><text x="231" y="65" fill="var(--on-primary)" font-size="13" font-weight="700">${out}</text>`;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" width="260" height="120" aria-hidden="true">${inputWires}${bodyShape}${outWire}</svg>`;
+    }
+
+    function renderGateSimulator() {
+      const gate = appState.currentGate;
+      const info = GATES_INFO[gate] || GATES_INFO.AND;
+      const a = appState.gateA;
+      const b = appState.gateB;
+      const out = info.fn(a, b);
+
+      const tabs = document.querySelectorAll(`#gate-tabs .gate-btn`);
+      tabs.forEach(function(t) {
+        if (t.dataset.gate === gate) t.classList.add(`is-active`);
+        else t.classList.remove(`is-active`);
+      });
+
+      const btnA = document.getElementById(`gate-btn-a`);
+      const btnB = document.getElementById(`gate-btn-b`);
+      const outPill = document.getElementById(`gate-out-pill`);
+      const eqLabel = document.getElementById(`gate-eq-label`);
+      const descLabel = document.getElementById(`gate-desc-label`);
+      const svgContainer = document.getElementById(`gate-svg-container`);
+      const ttTable = document.getElementById(`gate-truth-table`);
+
+      if (btnA) {
+        btnA.setAttribute(`data-val`, String(a));
+        btnA.textContent = `ইনপুট A = ${a}`;
+      }
+      if (btnB) {
+        btnB.setAttribute(`data-val`, String(b));
+        btnB.textContent = `ইনপুট B = ${b}`;
+        btnB.style.display = info.unary ? `none` : `inline-flex`;
+      }
+      if (outPill) {
+        outPill.setAttribute(`data-out`, String(out));
+        outPill.textContent = `আউটপুট Y = ${out}`;
+      }
+      if (eqLabel) eqLabel.textContent = info.eq;
+      if (descLabel) descLabel.textContent = info.desc;
+      if (svgContainer) svgContainer.innerHTML = buildGateSvg(gate, a, b, out);
+
+      if (ttTable) {
+        const thead = ttTable.querySelector(`thead`);
+        const tbody = ttTable.querySelector(`tbody`);
+        if (thead && tbody) {
+          if (info.unary) {
+            thead.innerHTML = `<tr><th>A</th><th>Y = A'</th></tr>`;
+            tbody.innerHTML = [0, 1].map(function(va) {
+              const y = info.fn(va);
+              const activeCls = va === a ? `is-active-row` : ``;
+              return `<tr class="${activeCls}"><td data-label="A">${va}</td><td data-label="Y = A'">${y}</td></tr>`;
+            }).join(``);
+          } else {
+            thead.innerHTML = `<tr><th>A</th><th>B</th><th>Y</th></tr>`;
+            const combos = [[0, 0], [0, 1], [1, 0], [1, 1]];
+            tbody.innerHTML = combos.map(function(pair) {
+              const y = info.fn(pair[0], pair[1]);
+              const activeCls = (pair[0] === a && pair[1] === b) ? `is-active-row` : ``;
+              return `<tr class="${activeCls}"><td data-label="A">${pair[0]}</td><td data-label="B">${pair[1]}</td><td data-label="Y">${y}</td></tr>`;
+            }).join(``);
+          }
+        }
+      }
+    }
+
+    function selectGate(gate) {
+      appState.currentGate = gate;
+      renderGateSimulator();
+    }
+
+    function toggleGateInput(which) {
+      if (which === `A`) appState.gateA = appState.gateA === 1 ? 0 : 1;
+      else appState.gateB = appState.gateB === 1 ? 0 : 1;
+      renderGateSimulator();
+    }
+
+    // =========================================================================
+    // অধ্যায় ০৭: ২০ প্রশ্নের এমসিকিউ কুইজ ইঞ্জিন
+    // =========================================================================
+    var quizPageIdx = 0;
+var quizVisibleTotal = 0;
+function quizPagerHtml() {
+  var total = quizVisibleTotal || 1;
+  var prevDis = quizPageIdx === 0 ? `disabled` : ``;
+  var isLast = quizPageIdx >= total - 1;
+  return `<div class="quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-top:var(--space-md);"><button type="button" class="btn" id="quiz-prev-btn" ${prevDis} onclick="quizPrevPage()">পূর্ববর্তী প্রশ্ন</button><span class="dossier-meta">প্রশ্ন ${toBanglaDigits(quizPageIdx + 1)} / ${toBanglaDigits(total)}</span><button type="button" class="btn" id="quiz-next-btn" onclick="quizNextPage()">${isLast ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button></div>`;
+}
+function quizPrevPage() {
+  if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); }
+}
+function quizNextPage() {
+  if (quizPageIdx < quizVisibleTotal - 1) { quizPageIdx++; renderQuiz(); }
+  else {
+    var sum = document.querySelector(`[id*="quiz-summary"], [id*="quiz-stats"], [id*="quiz-scoreboard"], [id*="quiz-result"], [id*="quiz-final"]`);
+    if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+
+      const bengaliOptLabels = [`ক`, `খ`, `গ`, `ঘ`];
+      const quizVisibleList = QUIZ_DATA.filter(function(item) {
+        const ch = appState.quizAnswers[item.id];
+        const an = ch !== undefined;
+        const ok = ch === item.correct;
+        if (appState.quizFilter === `unanswered` && an) return false;
+        if (appState.quizFilter === `wrong` && (!an || ok)) return false;
+        return true;
+      });
+      quizVisibleTotal = quizVisibleList.length;
+      if (quizPageIdx >= quizVisibleTotal) quizPageIdx = Math.max(0, quizVisibleTotal - 1);
+      if (quizVisibleList.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>এই বিভাগে কোনো প্রশ্ন নেই</strong><span>সব প্রশ্নের উত্তর সম্পন্ন বা কোনো ভুল উত্তর পাওয়া যায়নি।</span><button type="button" class="btn" onclick="filterQuiz('all')">সকল ২০টি প্রশ্ন দেখুন</button></div>`;
+        updateQuizStats();
+        return;
+      }
+            container.innerHTML = quizVisibleList.slice(quizPageIdx, quizPageIdx + 1).map(function(item, idx) {
+        idx = quizPageIdx;
+        const chosen = appState.quizAnswers[item.id];
+        const isAnswered = chosen !== undefined;
+        const isCorrect = chosen === item.correct;
+
+        let hiddenClass = ``;
+        if (appState.quizFilter === `unanswered` && isAnswered) hiddenClass = `is-hidden-q`;
+        if (appState.quizFilter === `wrong` && (!isAnswered || isCorrect)) hiddenClass = `is-hidden-q`;
+
+        const optionsHtml = item.options.map(function(optText, oIdx) {
+          let optClass = `quiz-option`;
+          if (isAnswered) {
+            if (oIdx === item.correct) optClass += ` is-correct`;
+            else if (oIdx === chosen) optClass += ` is-wrong`;
+          }
+          const disabledAttr = isAnswered ? `disabled` : ``;
+          return `<button type="button" class="${optClass}" ${disabledAttr} onclick="answerQuiz(${item.id}, ${oIdx})"><span>${bengaliOptLabels[oIdx]}.</span><span>${optText}</span></button>`;
+        }).join(``);
+
+        const feedbackClass = isAnswered
+          ? (isCorrect ? `quiz-feedback is-visible is-ok` : `quiz-feedback is-visible is-bad`)
+          : `quiz-feedback`;
+        const feedbackPrefix = isCorrect ? `সঠিক উত্তর! ` : `ভুল উত্তর — সঠিক উত্তর: ${bengaliOptLabels[item.correct]}। `;
+
+        return `<article class="quiz-card ${hiddenClass}" id="quiz-q-${item.id}">
+          <div class="quiz-q-meta">
+            <span class="quiz-q-num">প্রশ্ন ${toBanglaDigits(idx + 1)} / ২০</span>
+            <span class="quiz-q-tag">${item.secName}</span>
+          </div>
+          <p class="quiz-q-text">${item.q}</p>
+          <div class="quiz-options">${optionsHtml}</div>
+          <div class="${feedbackClass}">${isAnswered ? feedbackPrefix + item.exp : ``}</div>
+        </article>`;
+      }).join(``) + quizPagerHtml();
+
+      updateQuizStats();
+    }
+
+    function updateQuizStats() {
+      let answeredCount = 0;
+      let correctCount = 0;
+      const bySec = {};
+
+      QUIZ_DATA.forEach(function(item) {
+        if (!bySec[item.secId]) {
+          bySec[item.secId] = { name: item.secName, total: 0, correct: 0, answered: 0 };
+        }
+        bySec[item.secId].total++;
+        const chosen = appState.quizAnswers[item.id];
+        if (chosen !== undefined) {
+          answeredCount++;
+          bySec[item.secId].answered++;
+          if (chosen === item.correct) {
+            correctCount++;
+            bySec[item.secId].correct++;
+          }
+        }
+      });
+
+      const statusEl = document.getElementById(`quiz-progress-status`);
+      if (statusEl) {
+        statusEl.textContent = `উত্তর দেওয়া হয়েছে: ${toBanglaDigits(answeredCount)} / ২০ · সঠিক: ${toBanglaDigits(correctCount)}`;
+      }
+
+      const badgeEl = document.getElementById(`quiz-score-badge`);
+      const msgEl = document.getElementById(`quiz-final-message`);
+      const pct = Math.round((correctCount / QUIZ_DATA.length) * 100);
+      if (badgeEl) {
+        badgeEl.textContent = `স্কোর: ${toBanglaDigits(correctCount)} / ২০ (${toBanglaDigits(pct)}%)`;
+      }
+      if (msgEl) {
+        if (answeredCount === 0) {
+          msgEl.textContent = `প্রশ্নগুলোর উত্তর দিন—প্রতিটি উত্তরের সাথে সাথে অধ্যায়ভিত্তিক দক্ষতার হিসাব এখানে হালনাগাদ হবে।`;
+        } else if (answeredCount < QUIZ_DATA.length) {
+          msgEl.textContent = `আপনি এখন পর্যন্ত ${toBanglaDigits(answeredCount)}টি প্রশ্নের উত্তর দিয়েছেন। বাকি ${toBanglaDigits(20 - answeredCount)}টি শেষ করলে পূর্ণাঙ্গ মূল্যায়ন পাবেন।`;
+        } else if (pct >= 80) {
+          msgEl.textContent = `চমৎকার প্রস্তুতি! আপনি ${toBanglaDigits(pct)}% নম্বর পেয়েছেন—বিসিএস ও আইসিটি পরীক্ষার মৌলিক অধ্যায়গুলো ভালোভাবে আয়ত্ত হয়েছে।`;
+        } else if (pct >= 50) {
+          msgEl.textContent = `ভালো চেষ্টা (${toBanglaDigits(pct)}%)! যে অধ্যায়ে নম্বর কম এসেছে, তার “বিভ্রান্তিকর তথ্য” ও ফ্ল্যাশকার্ড অংশ পুনরায় ঝালিয়ে নিন।`;
+        } else {
+          msgEl.textContent = `আরও অনুশীলন প্রয়োজন (${toBanglaDigits(pct)}%)। উপরের “ভুল উত্তর” ফিল্টারে ক্লিক করে প্রতিটি প্রশ্নের ব্যাখ্যা পড়ে পুনরায় পরীক্ষা দিন।`;
+        }
+      }
+
+      const breakdownEl = document.getElementById(`quiz-breakdown-grid`);
+      if (breakdownEl) {
+        breakdownEl.innerHTML = Object.keys(bySec).map(function(key) {
+          const s = bySec[key];
+          return `<div class="breakdown-item">
+            <div class="lab-out-label">${s.name}</div>
+            <div class="lab-out-val">${toBanglaDigits(s.correct)} / ${toBanglaDigits(s.total)} সঠিক</div>
+          </div>`;
+        }).join(``);
+      }
+
+      const filterBtns = document.querySelectorAll(`#quiz-filter-row .filter-chip`);
+      filterBtns.forEach(function(btn) {
+        if (btn.dataset.qfilter === appState.quizFilter) btn.classList.add(`is-active`);
+        else btn.classList.remove(`is-active`);
+      });
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (appState.quizAnswers[qId] !== undefined) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function filterQuiz(mode) {
+      quizPageIdx = 0;
+      appState.quizFilter = mode;
+      renderQuiz();
+    }
+
+    function retryQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `পুনরায় পরীক্ষা দিন`;
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `পুনরায় পরীক্ষা দিন`;
+      }
+      quizPageIdx = 0;
+      appState.quizAnswers = {};
+      appState.quizFilter = `all`;
+      renderQuiz();
+      persistState();
+    }
+
+    // =========================================================================
+    // আরম্ভ (Initialization)
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (typeof saved.focusMode === `boolean`) appState.focusMode = saved.focusMode;
+            if (saved.activeSection) appState.activeSection = saved.activeSection;
+            if (Array.isArray(saved.flippedCards)) appState.flippedCards = saved.flippedCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {}
+      }
+
+      applyTheme(appState.theme);
+      applySectionVisibility();
+      restoreFlippedCards();
+      updateConverterFromDec(appState.convValue);
+      renderGateSimulator();
+      renderQuiz();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (`IntersectionObserver` in window) {
+        const observer = new IntersectionObserver(function(entries) {
+          if (appState.focusMode) return;
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              appState.activeSection = id;
+              document.querySelectorAll(`.nav-tab`).forEach(function(tab) {
+                if (tab.dataset.target === id) tab.classList.add(`is-active`);
+                else tab.classList.remove(`is-active`);
+              });
+            }
+          });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll(`.study-section`).forEach(function(sec) {
+          observer.observe(sec);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("#section-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

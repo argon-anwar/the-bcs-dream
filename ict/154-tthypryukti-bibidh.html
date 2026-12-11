@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>তথ্যপ্রযুক্তি: বিবিধ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Warm paper palette + Deep petrol teal + Soft highlight */
+      --background: #faf8f3;
+      --surface-container-low: #ffffff;
+      --surface-container: #f2eee4;
+      --surface-container-high: #e7e1d3;
+      --on-surface: #17191c;
+      --on-surface-variant: #4f545c;
+      --outline: #17191c;
+      --outline-variant: #dcd6c8;
+
+      --primary: #145364;
+      --on-primary: #ffffff;
+      --primary-container: #e3f0f3;
+      --on-primary-container: #0d3c49;
+      --secondary: #785008;
+      --primary-highlight: #f4d57b;
+      --on-highlight: #17191c;
+
+      --positive: #1d6b47;
+      --positive-bg: #e6f4ec;
+      --warning: #8a5300;
+      --warning-bg: #fdf3dc;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --focus: #145364;
+
+      --data-1: #145364;
+      --data-2: #d99000;
+      --data-3: #1d6b47;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Radii & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 2px rgba(23, 25, 28, 0.04);
+      --nav-shadow: 0 2px 6px rgba(23, 25, 28, 0.05);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #13161a;
+      --surface-container-low: #1a1e24;
+      --surface-container: #22272f;
+      --surface-container-high: #2b313b;
+      --on-surface: #f1efe9;
+      --on-surface-variant: #b3b9c2;
+      --outline: #e0ddd3;
+      --outline-variant: #323842;
+
+      --primary: #5ec2d6;
+      --on-primary: #0d1b20;
+      --primary-container: #183640;
+      --on-primary-container: #b8e8f2;
+      --secondary: #f2c96d;
+      --primary-highlight: #4f3d11;
+      --on-highlight: #fae6a8;
+
+      --positive: #6ad09d;
+      --positive-bg: #143324;
+      --warning: #f2c96d;
+      --warning-bg: #36290e;
+      --error: #f28b82;
+      --error-bg: #3b1918;
+      --focus: #5ec2d6;
+      --card-shadow: none;
+      --nav-shadow: none;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; letter-spacing: 0; }
+    img, svg { max-width: 100%; height: auto; }
+    .num { font-family: var(--font-digits); font-variant-numeric: tabular-nums; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    /* Header */
+    .site-header {
+      background: var(--surface-container-low);
+      border-bottom: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-md);
+    }
+    .header-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-badge-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-highlight);
+      color: var(--on-highlight);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .meta-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .theme-toggle-btn:hover { background: var(--surface-container-high); }
+
+    .site-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .site-intro {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-md);
+      font-size: var(--body-size);
+    }
+    .header-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Sticky wrapping section chips */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 60;
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      box-shadow: var(--nav-shadow);
+    }
+    .nav-mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .nav-active-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .nav-collapse-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .nav-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover { background: var(--surface-container); }
+    .nav-chip[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-chip.tool-chip {
+      background: var(--surface-container);
+      color: var(--secondary);
+      border-color: var(--outline-variant);
+    }
+    .nav-chip.tool-chip:hover { background: var(--primary-highlight); color: var(--on-highlight); }
+
+    /* Main grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Live search box */
+    .search-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .search-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .search-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .search-input {
+      flex: 1;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .search-results-box {
+      margin-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+    .search-results-box[hidden] { display: none; }
+    .search-result-item {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .search-result-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .search-section-btn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: none;
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+
+    /* Section article card */
+    .section-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-highlight);
+      color: var(--on-highlight);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+    }
+    .subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .info-card-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .info-card p { margin: 0; color: var(--on-surface-variant); }
+    .metric-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    details.acc-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+    details.acc-item > summary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    details.acc-item > summary::-webkit-details-marker { display: none; }
+    details.acc-item[open] > summary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .acc-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    details.acc-item[open] .acc-chevron { transform: rotate(180deg); }
+    .acc-body { padding: var(--space-md); }
+    .acc-body p { margin: 0 0 var(--space-sm); max-width: 68ch; }
+    .acc-body p:last-child { margin-bottom: 0; }
+
+    /* Responsive Tables (stacked cards on mobile <= 640px) */
+    .table-wrap { margin: var(--space-md) 0; }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+    table.data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* Verification Note Box (Conflicts) */
+    .note-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .note-box-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+    .note-box p { margin: 0; }
+
+    /* Exam Callout ("পরীক্ষায় আসে") */
+    .exam-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0 var(--space-md);
+    }
+    .exam-callout-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin: 0 0 var(--space-sm);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      color: var(--on-surface);
+    }
+    .exam-callout li { margin-bottom: var(--space-xs); }
+
+    /* One-line summary ("মূল কথা") */
+    .mul-kotha {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    /* Section pager */
+    .section-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Inline SVG diagram figure */
+    .diagram-figure {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      text-align: center;
+    }
+    .diagram-figure figcaption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Timeline */
+    .timeline-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-list {
+      border-left: 2px solid var(--primary);
+      margin-left: var(--space-sm);
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 7px);
+      top: 16px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+    .timeline-year {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: var(--subhead-size);
+    }
+
+    /* Flashcards */
+    .flashcard-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group { display: flex; flex-direction: column; gap: var(--space-xs); flex: 1; min-width: 200px; }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .flashcard-stage {
+      perspective: 1000px;
+      margin: var(--space-md) 0;
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 210px;
+      padding: var(--space-xl) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: 2px solid var(--primary);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .flashcard-btn.is-flipped {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .fc-side-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary-highlight);
+      color: var(--on-highlight);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .fc-main-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.4;
+    }
+    .fc-sub-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz */
+    .quiz-progress-wrap {
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+    }
+    .quiz-bar-track {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .quiz-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) { background: var(--surface-container); }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+    }
+    .quiz-feedback[hidden] { display: none; }
+    .quiz-feedback.ok { border-left-color: var(--positive); background: var(--positive-bg); }
+    .quiz-feedback.bad { border-left-color: var(--error); background: var(--error-bg); }
+    .quiz-summary-grid {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    .site-footer {
+      border-top: var(--section-rule);
+      background: var(--surface-container);
+      padding: var(--space-lg) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Mobile-first 360px adaptations */
+    @media (max-width: 640px) {
+      .nav-mobile-bar { display: flex; }
+      .chips-wrap.is-collapsed { display: none; }
+      .search-row { flex-direction: column; }
+      .section-panel { padding: var(--space-md); }
+      .section-pager { flex-direction: column; align-items: stretch; }
+      .flashcard-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-secondary { width: 100%; }
+
+      /* Convert tables into stacked cards on mobile */
+      table.data-table,
+      table.data-table thead,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table { border: none; background: transparent; }
+      table.data-table thead { display: none; }
+      table.data-table tr {
+        background: var(--background);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+      }
+      table.data-table td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: var(--space-xs) 0;
+      }
+      table.data-table td:last-child { border-bottom: none; }
+      table.data-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: var(--label-size);
+        color: var(--primary);
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top-bar">
+        <div class="dossier-badge-wrap">
+          <span class="dossier-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            বিসিএস প্রস্তুতি ডসিয়ার
+          </span>
+          <span class="meta-tag">তথ্য ও যোগাযোগ প্রযুক্তি — যাচাইকৃত পূর্ণাঙ্গ সংকলন</span>
+        </div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="রঙের মোড পরিবর্তন করুন">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="theme-toggle-text">রাত মোড</span>
+        </button>
+      </div>
+
+      <h1 class="site-title">তথ্যপ্রযুক্তি: বিবিধ</h1>
+      <p class="site-intro">
+        অফিস ও প্রশাসনে তথ্যের গতিপথ, অবস্থান ও সেন্সর প্রযুক্তি, সরকারি ডিজিটাল সেবা, যন্ত্রের ইতিহাস এবং নেটওয়ার্কিং-ডাটাবেজের মৌলিক ধারণা—তিনটি উৎস নথির প্রতিটি অধ্যায়, যাচাইকৃত তথ্য ও পরীক্ষার প্রশ্নোত্তর একত্রে সাজানো হয়েছে।
+      </p>
+      <div class="header-stats">
+        <span class="stat-pill"><span class="num">১৩</span>টি পূর্ণাঙ্গ অধ্যায়</span>
+        <span class="stat-pill"><span class="num">২৬</span>টি ফ্ল্যাশকার্ড</span>
+        <span class="stat-pill"><span class="num">২০</span>টি বিসিএস-মানের কুইজ</span>
+        <span class="stat-pill" id="progress-status-pill">অগ্রগতি: <span class="num" id="completed-count">০</span>/<span class="num">১৩</span> অধ্যায় পঠিত</span>
+      </div>
+    </div>
+  </header>
+
+  <nav id="sticky-nav" class="sticky-nav" aria-label="অধ্যায় ও টুলস নেভিগেশন">
+    <div class="container">
+      <div class="nav-mobile-bar">
+        <span class="nav-active-label" id="mobile-active-label">অধ্যায়: সারসংক্ষেপ</span>
+        <button type="button" id="nav-collapse-btn" class="nav-collapse-btn" onclick="toggleMobileChips()">তালিকা লুকান</button>
+      </div>
+      <div id="sticky-chips-wrap" class="chips-wrap" role="tablist" aria-label="উৎস অধ্যায়ের ট্যাবসমূহ">
+        <button type="button" class="nav-chip" role="tab" aria-selected="true" data-tab="summary" onclick="selectSectionTab('summary')">১. সারসংক্ষেপ</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="concepts" onclick="selectSectionTab('concepts')">২. অধ্যায়ের ধারণা</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="capture" onclick="selectSectionTab('capture')">৩. ধরা ও অবস্থান</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="documents" onclick="selectSectionTab('documents')">৪. নথি ও স্প্রেডশিট</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sending" onclick="selectSectionTab('sending')">৫. পাঠানো ও শেয়ার</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="search" onclick="selectSectionTab('search')">৬. সার্চ ও SIFT</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="decision" onclick="selectSectionTab('decision')">৭. TPS–ড্যাশবোর্ড</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sdlc" onclick="selectSectionTab('sdlc')">৮. SDLC ও চালু
+<!-- VISUAL-ICT: sdlc -->
+<div class="ict-visual" data-visual="sdlc">
+<h3 class="ict-visual-title">চিত্র: SDLC প্রবাহ চিত্র</h3>
+<svg viewBox="0 0 760 430" width="100%" role="img" aria-label="SDLC প্রবাহ চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><circle cx="380" cy="210" r="118" fill="none" stroke="#174957" stroke-width="2" stroke-dasharray="6 6"/><circle cx="380" cy="60" r="17" fill="#174957"/><text x="380" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="380" y="-2" text-anchor="middle" font-size="13.5" fill="#17181a">পরিকল্পনা</text><circle cx="497" cy="116" r="17" fill="#d99000"/><text x="497" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="546" y="78" text-anchor="middle" font-size="13.5" fill="#17181a">বিশ্লেষণ</text><circle cx="526" cy="243" r="17" fill="#2b6e52"/><text x="526" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="587" y="257" text-anchor="middle" font-size="13.5" fill="#17181a">নকশা</text><circle cx="445" cy="345" r="17" fill="#b84a39"/><text x="445" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="472" y="401" text-anchor="middle" font-size="13.5" fill="#17181a">বাস্তবায়ন</text><circle cx="315" cy="345" r="17" fill="#2f3e75"/><text x="315" y="350" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="288" y="401" text-anchor="middle" font-size="13.5" fill="#17181a">পরীক্ষা</text><circle cx="234" cy="243" r="17" fill="#785008"/><text x="234" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="173" y="257" text-anchor="middle" font-size="13.5" fill="#17181a">চালু</text><circle cx="263" cy="116" r="17" fill="#1f6b48"/><text x="263" y="121" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text><text x="214" y="78" text-anchor="middle" font-size="13.5" fill="#17181a">রক্ষণাবেক্ষণ</text><text x="380" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#174957">SDLC প্রবাহ চিত্র</text></svg>
+</div>
+</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="gov" onclick="selectSectionTab('gov')">৯. সরকারি ও শিক্ষা</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="inventions" onclick="selectSectionTab('inventions')">১০. যন্ত্র ও উদ্ভাবন</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="orgs" onclick="selectSectionTab('orgs')">১১. সংস্থা ও প্রথম</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="exam" onclick="selectSectionTab('exam')">১২. সমাধান ও প্রশ্ন</button>
+        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="ictclass" onclick="selectSectionTab('ictclass')">১৩. নেটওয়ার্ক ও প্রোগ্রামিং</button>
+        <button type="button" class="nav-chip tool-chip" onclick="jumpToBlock('timeline-section')">সময়রেখা</button>
+        <button type="button" class="nav-chip tool-chip" onclick="jumpToBlock('flashcards-section')">ফ্ল্যাশকার্ড</button>
+        <button type="button" class="nav-chip tool-chip" onclick="jumpToBlock('quiz-section')">কুইজ</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="page-grid">
+    <!-- Live Key-Facts Search -->
+    <section class="search-panel" aria-labelledby="search-heading">
+      <label id="search-heading" for="fact-search-input" class="search-label">সব অধ্যায়ের মূল তথ্যে তাৎক্ষণিক অনুসন্ধান করুন</label>
+      <div class="search-row">
+        <input id="fact-search-input" type="search" class="search-input" placeholder="যেমন: নথি, LineShine, BCC, OCR, ৪৮-bit, SIFT, Parallel..." oninput="handleFactSearch(this.value)">
+        <button type="button" class="btn-secondary" onclick="clearFactSearch()">খোঁজ মুছুন</button>
+      </div>
+      <div id="live-search-results" class="search-results-box" hidden></div>
+    </section>
+
+    <!-- Active Tab Panel -->
+    <section id="active-section-panel" class="section-panel" role="tabpanel" aria-live="polite"></section>
+
+    <!-- Timeline Section -->
+    <section id="timeline-section" class="section-panel" aria-labelledby="timeline-heading">
+      <div class="section-header">
+        <span class="section-kicker">সময়রেখা: ১৮৪৩ – ২০২৬</span>
+        <h2 id="timeline-heading" class="section-title">প্রযুক্তি, যন্ত্র ও বাংলাদেশের ডিজিটাল মাইলফলক</h2>
+        <p class="section-lede">উৎস নথিগুলোতে উল্লিখিত গুরুত্বপূর্ণ সাল ও তারিখসমূহের কালানুক্রমিক তালিকা। বিভাগ অনুযায়ী ছাঁকতে নিচের বাটন ব্যবহার করুন।</p>
+      </div>
+      <div class="timeline-filter-row" id="timeline-filters">
+        <button type="button" class="nav-chip" aria-selected="true" onclick="filterTimeline('all', this)">সব মাইলফলক</button>
+        <button type="button" class="nav-chip" aria-selected="false" onclick="filterTimeline('invention', this)">যন্ত্র ও ক্যামেরা</button>
+        <button type="button" class="nav-chip" aria-selected="false" onclick="filterTimeline('standards', this)">মান, সফটওয়্যার ও এআই</button>
+        <button type="button" class="nav-chip" aria-selected="false" onclick="filterTimeline('bd', this)">বাংলাদেশ ও প্রশাসন</button>
+      </div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <!-- Flashcards Section -->
+    <section id="flashcards-section" class="section-panel" aria-labelledby="flashcards-heading">
+      <div class="section-header">
+        <span class="section-kicker">দ্রুত স্মরণ অনুশীলন</span>
+        <h2 id="flashcards-heading" class="section-title">ইন্টারঅ্যাক্টিভ ফ্ল্যাশকার্ড (প্রতি অধ্যায়ে কমপক্ষে ২টি)</h2>
+        <p class="section-lede">কার্ডে ক্লিক করে প্রশ্ন থেকে উত্তর উল্টে দেখুন এবং আয়ত্ত হওয়া কার্ডগুলো চিহ্নিত রাখুন।</p>
+      </div>
+      <div class="flashcard-controls-top">
+        <div class="field-group">
+          <label for="fc-section-filter" class="field-label">অধ্যায় অনুযায়ী কার্ড বাছাই</label>
+          <select id="fc-section-filter" class="select-input" onchange="filterFlashcards(this.value)">
+            <option value="all">সব অধ্যায় (২৬টি কার্ড)</option>
+          </select>
+        </div>
+        <div class="stat-pill" id="fc-counter-pill">কার্ড <span class="num" id="fc-index-label">১</span> / <span class="num" id="fc-total-label">২৬</span> · আয়ত্ত: <span class="num" id="fc-mastered-count">০</span></div>
+      </div>
+      <div class="flashcard-stage">
+        <button type="button" id="flashcard-btn" class="flashcard-btn" onclick="flipFlashcard()">
+          <span class="fc-side-tag" id="fc-side-tag">প্রশ্ন</span>
+          <span class="fc-main-text" id="fc-main-text"></span>
+          <span class="fc-sub-hint" id="fc-sub-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+        </button>
+      </div>
+      <div class="flashcard-actions">
+        <button type="button" class="btn-secondary" onclick="prevFlashcard()">আগের কার্ড</button>
+        <button type="button" id="fc-master-btn" class="btn-secondary" onclick="toggleMasteredCard()">কার্ডটি আয়ত্ত করেছি</button>
+        <button type="button" class="btn-primary" onclick="nextFlashcard()">পরের কার্ড</button>
+      </div>
+    </section>
+
+    <!-- 20-Question MCQ Quiz -->
+    <section id="quiz-section" class="section-panel" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <span class="section-kicker">মূল্যায়ন পরীক্ষা</span>
+        <h2 id="quiz-heading" class="section-title">২০ প্রশ্নের পূর্ণাঙ্গ বিসিএস মডেল কুইজ</h2>
+        <p class="section-lede">সবগুলো অধ্যায় থেকে সমানভাবে বাছাইকৃত ২০টি প্রশ্ন। প্রতিটি উত্তরের সাথে তাৎক্ষণিক ব্যাখ্যা ও শেষে অধ্যায়ভিত্তিক বিশ্লেষণ দেখানো হবে।</p>
+      </div>
+
+      <div id="quiz-active-view">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-meta">
+            <span id="quiz-q-counter">প্রশ্ন ১ / ২০</span>
+            <span id="quiz-sec-badge" class="meta-tag"></span>
+          </div>
+          <div class="quiz-bar-track">
+            <div id="quiz-bar-fill" class="quiz-bar-fill"></div>
+          </div>
+        </div>
+        <div id="quiz-question-text" class="quiz-question-text"></div>
+        <div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+        <div class="section-pager">
+          <span id="quiz-live-score" class="meta-tag">বর্তমান স্কোর: ০</span>
+          <button type="button" id="quiz-prev-btn" class="btn-primary" onclick="prevQuizQuestion()" disabled>পূর্ববর্তী প্রশ্ন</button>
+<button type="button" id="quiz-next-btn" class="btn-primary" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <div id="quiz-result-view" hidden>
+        <div class="info-card">
+          <div class="metric-val" id="quiz-final-score">০ / ২০</div>
+          <p id="quiz-final-msg"></p>
+        </div>
+        <h3 class="subhead">অধ্যায়ভিত্তিক ফলাফল</h3>
+        <div id="quiz-breakdown" class="quiz-summary-grid"></div>
+        <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>উৎসসমূহ:</strong> — তথ্যপ্রযুক্তি: বিবিধ (পূর্ণ পাঠ ও কুইক রিভিশন সামারি) এবং Live MCQ Expert — ICT গুরুত্বপূর্ণ টপিক (Class 11–15 Review, প্রশিক্ষক: লায়ন মাহমুদ নয়ন)। সমস্ত তথ্য, সাল, সংখ্যা ও নাম মূল উৎস নথি থেকে যাচাইকৃত।
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BENGALI_DIGITS = [`০`,`১`,`২`,`৩`,`৪`,`৫`,`৬`,`৭`,`৮`,`৯`];
+    function toBn(num) {
+      return String(num).replace(/\d/g, function(d) { return BENGALI_DIGITS[Number(d)]; });
+    }
+
+    const SECTIONS = [
+      {
+        id: `summary`,
+        tabTitle: `১. সারসংক্ষেপ`,
+        kicker: `অধ্যায় ১ ও ১৫ · কুইক রিভিশন`,
+        title: `এক নজরে তথ্যপ্রযুক্তি: বিবিধ ও এক পাতার রিভিশন`,
+        lede: `প্রতিবেশী বড় অধ্যায়ের (এআই, ব্লকচেইন, নেটওয়ার্ক, সাইবার নিরাপত্তা) বাইরে অফিস ও প্রশাসনে তথ্য কীভাবে চলে—তা এই পাঠের মূল কেন্দ্র।`,
+        intro: [
+          `অফিসে কাগজের কাজ থেকে সিদ্ধান্ত গ্রহণ পর্যন্ত তথ্য সাতটি ধাপে চলে: ধরা, নথি, পাঠানো, খোঁজা, সিদ্ধান্ত, ব্যবস্থা গড়া এবং সরকারি দপ্তর।`,
+          `এই পাঠে বিসিএসে এখন পর্যন্ত একটি প্রশ্ন (৩৮তম বিসিএস) এলেও বিভিন্ন দপ্তর ও শিক্ষক নিয়োগ পরীক্ষায় বাস্তব কর্মক্ষেত্র-ভিত্তিক প্রশ্ন নিয়মিত আসে।`
+        ],
+        cards: [
+          { metric: `৪ ধরন`, title: `তথ্য-ব্যবস্থা`, text: `TPS → MIS → DSS → ESS (নিচ থেকে ওপরে তথ্য ওঠে)।` },
+          { metric: `৪ পথ`, title: `নতুন সিস্টেম চালু`, text: `Direct, Parallel, Pilot এবং Phased পদ্ধতি।` },
+          { metric: `৮ ঘর`, title: `ডিজিটাল নথি নম্বর`, text: `পঞ্চম ঘরটি হলো বিষয়ভিত্তিক শ্রেণিবিন্যাস কোড।` },
+          { metric: `১৮৪৩`, title: `বেইনের পেটেন্ট`, text: `২৭ মে ১৮৪৩; ফ্যাক্স যন্ত্রের আদি পূর্বসূরি।` },
+          { metric: `৪টি উপগ্রহ`, title: `GPS অবস্থান নির্ণয়`, text: `৩টিতে স্থান ও ৪র্থটিতে ঘড়ির ভুল সংশোধন।` },
+          { metric: `১৩.৫৬ MHz`, title: `NFC ফ্রিকোয়েন্সি`, text: `খুব কাছের (কয়েক সেমি) দুইমুখী বেতার যোগাযোগ।` },
+          { metric: `২৫ MB`, title: `Gmail সংযুক্তির সীমা`, text: `এর বেশি ফাইল হলে স্বয়ংক্রিয়ভাবে ড্রাইভের লিংক যায়।` },
+          { metric: `LineShine`, title: `দ্রুততম সুপারকম্পিউটার`, text: `চীন, ২.২০ এক্সাফ্লপস (TOP500, জুন ২০২৬)।` }
+        ],
+        accordions: [
+          {
+            title: `সাত স্টেশনে তথ্যের পূর্ণ গতিপথ`,
+            body: [
+              `১. ধরা: বারকোড, QR, RFID, NFC, OCR, টাচস্ক্রিন, সেন্সর ও GPS দিয়ে হাতে টাইপ ছাড়াই যন্ত্রে তথ্য প্রবেশ।`,
+              `২. নথি: স্ক্যান, OCR, PDF, মার্জ-স্প্লিট, কমপ্রেস, প্রিন্ট ও এক্সেল স্প্রেডশিটের দৈনন্দিন কাজ।`,
+              `৩. পাঠানো: ই-মেইলে To/CC/BCC, ড্রাইভে শেয়ার (V-C-E-O) ও অনলাইন মিটিংয়ে পর্দা প্রদর্শন।`,
+              `৪. খোঁজা ও যাচাই: সার্চ অপারেটর, SIFT পদ্ধতিতে গুজব ছাঁকা এবং কপিরাইট-নৈতিকতা।`,
+              `৫. সিদ্ধান্ত: TPS থেকে ESS ড্যাশবোর্ড। ৬. ব্যবস্থা গড়া: SDLC ও চার পথ। ৭. সরকারি দপ্তর: ডি-নথি, e-GP, iBAS++, শিক্ষা প্রশাসন।`
+            ]
+          },
+          {
+            title: `এক পর্দায় দ্রুত তুলনা ও স্মারক ছড়া`,
+            body: [
+              `চার্ট: ভাগে পাই (Pie), তুলনায় বার (Bar), সময়ে লাইন (Line)।`,
+              `দূরত্ব-মাপা: রাডার = বেতার তরঙ্গ, সোনার = শব্দ (পানির নিচে), লাইডার = লেজার আলো (3D point cloud)।`,
+              `নথি নম্বরের ছড়া: "মন্ত্রী দপ্তরে জিও-শাখা, বিষয় ক্রমে সনে ডাক" — মন্ত্রণালয়, দপ্তর, জিও, শাখা, বিষয়, ক্রমিক, সন, ডেসপাচ।`
+            ]
+          }
+        ],
+        diagramSvg: `<svg viewBox="0 0 720 120" width="100%" role="img" aria-label="তথ্য প্রবাহের সাত স্টেশন">
+          <rect x="6" y="25" width="90" height="58" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="51" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">১. ধরা</text>
+          <text x="51" y="70" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">কোড ও সেন্সর</text>
+          <path d="M98 54 L110 54" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="112" y="25" width="90" height="58" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="157" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">২. নথি</text>
+          <text x="157" y="70" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">PDF ও এক্সেল</text>
+          <path d="M204 54 L216 54" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="218" y="25" width="90" height="58" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="263" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">৩. পাঠানো</text>
+          <text x="263" y="70" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">মেইল ও ড্রাইভ</text>
+          <path d="M310 54 L322 54" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="324" y="25" width="90" height="58" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="369" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">৪. খোঁজা</text>
+          <text x="369" y="70" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">সার্চ ও SIFT</text>
+          <path d="M416 54 L428 54" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="430" y="25" width="90" height="58" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="475" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">৫. সিদ্ধান্ত</text>
+          <text x="475" y="70" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">TPS থেকে ESS</text>
+          <path d="M522 54 L534 54" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="536" y="25" width="84" height="58" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="578" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">৬. গড়া</text>
+          <text x="578" y="70" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">SDLC ও ৪ পথ</text>
+          <path d="M622 54 L632 54" stroke="var(--primary)" stroke-width="2"/>
+          <rect x="634" y="25" width="80" height="58" rx="6" fill="var(--primary-highlight)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="674" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-highlight)">৭. দপ্তর</text>
+          <text x="674" y="70" text-anchor="middle" font-size="11" fill="var(--on-highlight)">ডি-নথি ও e-GP</text>
+        </svg>`,
+        diagramCaption: `তথ্যপ্রযুক্তি: বিবিধ অধ্যায়ে অফিসে তথ্য প্রবাহের সাতটি ধাপ`,
+        keyFacts: [
+          { item: `ফ্যাক্সের পূর্বসূরি ও সাল`, value: `অ্যালেকজান্ডার বেইনের Electric Printing Telegraph, ১৮৪৩` },
+          { item: `দ্রুততম সুপারকম্পিউটার (জুন ২০২৬)`, value: `LineShine (চীন, ২.২০ এক্সাফ্লপস)` },
+          { item: `ডিজিটাল নথি নম্বরের মোট ঘর ও ৫ম ঘর`, value: `৮ ঘর; পঞ্চমটি বিষয়ভিত্তিক শ্রেণিবিন্যাস কোড` },
+          { item: `NFC-এর অপারেটিং ফ্রিকোয়েন্সি`, value: `১৩.৫৬ MHz` },
+          { item: `GPS অবস্থানের জন্য ন্যূনতম উপগ্রহ`, value: `৪টি উপগ্রহ` }
+        ],
+        examFacts: [
+          `৩৮তম বিসিএস: কোন সাইটটি কেনাবেচার জন্য নয়? উত্তর: google.com (বাকিগুলো ছিল ekhanei.com, olx.com, amazon.com)।`,
+          `নতুন সিস্টেম চালুর সবচেয়ে ঝুঁকিপূর্ণ ও কম খরচের পদ্ধতি Direct; সবচেয়ে নিরাপদ ও ব্যয়বহুল পদ্ধতি Parallel।`,
+          `ই-মেইলে অন্য প্রাপকদের কাছ থেকে ঠিকানা গোপন রাখতে BCC (Blind Carbon Copy) ব্যবহার হয়।`,
+          `ড্রাইভ শেয়ারিংয়ের চার ভূমিকা (V-C-E-O): Viewer < Commenter < Editor < Owner।`
+        ],
+        mulKotha: `অফিসে তথ্য সংগ্রহ থেকে নথি তৈরি, নিরাপদ প্রেরণ, যাচাই ও প্রশাসনিক সিদ্ধান্ত গ্রহণ পর্যন্ত পুরো চক্রটিই "তথ্যপ্রযুক্তি: বিবিধ" অধ্যায়ের মূল কাঠামো।`
+      },
+      {
+        id: `concepts`,
+        tabTitle: `২. অধ্যায়ের ধারণা`,
+        kicker: `অধ্যায় ২ ও ১৩ · বিশ্বগ্রাম ও প্রতিবেশী টপিক`,
+        title: `উপাত্ত-তথ্য, বিশ্বগ্রাম এবং প্রতিবেশী টপিকের মূল সূত্র`,
+        lede: `কাঁচা উপাত্ত অর্থপূর্ণ হলে তা তথ্য হয়। এই অধ্যায়ের অনেক প্রশ্ন প্রতিবেশী বড় অধ্যায়ের মৌলিক শব্দ যাচাই করে।`,
+        intro: [
+          `"৭২" হলো উপাত্ত (Data) — কাঁচা সংখ্যা বা অক্ষর। একে সাজিয়ে "রিমার গণিতের নম্বর ৭২" করলে তা তথ্য (Information) হয়।`,
+          `তথ্য সংগ্রহ, সংরক্ষণ, প্রক্রিয়াকরণ ও বিতরণের প্রযুক্তিতে যোগাযোগ যুক্ত হলে তা ICT (তথ্য ও যোগাযোগ প্রযুক্তি) নামে পরিচিত।`
+        ],
+        accordions: [
+          {
+            title: `বিশ্বগ্রাম ও মার্শাল ম্যাকলুহানের দুই গ্রন্থ`,
+            body: [
+              `কানাডার গণমাধ্যম-তাত্ত্বিক মার্শাল ম্যাকলুহান বলেন, ইলেকট্রনিক মাধ্যম পৃথিবীকে একটি গ্রামের মতো কাছাকাছি এনেছে — এটিই Global Village (বিশ্বগ্রাম)।`,
+              `প্রথম উপস্থাপন: The Gutenberg Galaxy (১৯৬২)। বিস্তারিত ব্যাখ্যা: Understanding Media (১৯৬৪)। ছড়া: "আগে গুটেনবার্গ, পরে বোঝাপড়া"।`,
+              `AI, IoT ও রোবোটিক্স মিলিত রূপান্তরকে বলা হয় চতুর্থ শিল্পবিপ্লব (বিসিএসে ১৬ বার সংযুক্ত)।`
+            ]
+          },
+          {
+            title: `প্রতিবেশী ও সংযুক্ত টপিকের মূল তথ্য`,
+            body: [
+              `দৈনন্দিন জীবন ও ই-কমার্স: ক্রায়োসার্জারিতে তরল নাইট্রোজেনের অতিশীতল তাপমাত্রায় অস্বাভাবিক টিস্যু ধ্বংস হয়। oDesk ও Elance মিলে এখন Upwork। ব্যবসা থেকে চূড়ান্ত ভোক্তা = B2C; বড় অসুবিধা লেনদেনের নিরাপত্তা।`,
+              `AI, ব্লকচেইন ও IoT: GPT = Generative Pre-trained Transformer; LLM-এর বানানো ভুল তথ্য = হ্যালুসিনেশন। ব্লকচেইনের প্রথম ব্লক = Genesis Block (আগের ব্লকের হ্যাশ রাখে; বিটকয়েন ২০০৯)। প্রিসিশন কৃষিতে মাটির আর্দ্রতা মাপে IoT সেন্সর; স্মার্ট হোমে নির্দেশ ও সেন্সর অনুযায়ী স্বয়ংক্রিয় নিয়ন্ত্রণ চলে।`,
+              `VR/MR, কোয়ান্টাম ও বায়োমেট্রিক্স: HMD পরে কৃত্রিম 3D জগৎ = VR; বাস্তব ও ভার্চুয়ালের মিথস্ক্রিয়া = MR। ন্যানোপ্রযুক্তির ধারণার জনক রিচার্ড ফাইনম্যান; কিউবিট একই সাথে ০ ও ১; ১ nm = ১০⁻⁹ m; ২৫০ nm = ২.৫ × ১০⁻⁷ m; Etching হলো Top-Down পদ্ধতি। স্বাক্ষর আচরণগত বায়োমেট্রিক্স; জিনোম বিশ্লেষণ = বায়োইনফরমেটিক্স; জেনেটিক ইঞ্জিনিয়ারিংয়ের জনক পল বার্গ।`,
+              `ইন্টারনেট, হার্ডওয়্যার, মাল্টিমিডিয়া ও শর্টকাট: পাসওয়ার্ড + OTP = Two-Factor Authentication; https-এর s = Secure। URL = Uniform Resource Locator; IPv6 = ১২৮ বিট; ভিডিও স্ট্রিমে UDP। RAM উদ্বায়ী মেমোরি; DAC ডিজিটালকে অ্যানালগ করে; SCSI = Small Computer System Interface। শেয়ারওয়্যার = পরীক্ষামূলক ব্যবহারের বাণিজ্যিক সফটওয়্যার; ফটোশপ ব্যবহারিক প্রোগ্রাম; Linux ওপেন সোর্স। নিবল = ৪ বিট। Full HD = ১৯২০ × ১০৮০ পিক্সেল। Ctrl + H = Replace; স্লাইড শোতে স্লাইড নম্বর + Enter চাপলে সেই স্লাইডে যাওয়া যায়।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: ন্যানোমিটার মান ও ম্যাকলুহানের বই`,
+          text: `ম্যাকলুহানের দুটি বই নিয়ে বিভ্রান্তি হয়: "প্রথম উপস্থাপন" চাইলে ১৯৬২-র The Gutenberg Galaxy, আর "বিস্তারিত ব্যাখ্যা" চাইলে ১৯৬৪-র Understanding Media উত্তর হবে। এছাড়া পূর্ণ পিডিএফের স্ক্যান ত্রুটিতে ২৫০ nm-এর ঘাত বিকৃত দেখালেও সঠিক মান ১ nm = ১০⁻⁹ মিটার এবং ২৫০ nm = ২.৫ × ১০⁻⁷ মিটার। সূত্র: তথ্যপ্রযুক্তি: বিবিধ (পূর্ণ পাঠ ও সামারি), অধ্যায় ২।`
+        },
+        keyFacts: [
+          { item: `বিশ্বগ্রাম ধারণা প্রথম কোন গ্রন্থে?`, value: `The Gutenberg Galaxy (১৯৬২) — বিস্তারিত: Understanding Media (১৯৬৪)` },
+          { item: `ন্যানোপ্রযুক্তির ধারণার জনক ও মাপ`, value: `রিচার্ড ফাইনম্যান; ১ nm = ১০⁻⁹ m, ২৫০ nm = ২.৫ × ১০⁻⁷ m` },
+          { item: `ব্লকচেইনের প্রথম ব্লক ও বিটকয়েন`, value: `Genesis Block; বিটকয়েন নেটওয়ার্ক ২০০৯` },
+          { item: `জেনেটিক ইঞ্জিনিয়ারিংয়ের জনক`, value: `পল বার্গ (জিনোম বিশ্লেষণ = বায়োইনফরমেটিক্স)` },
+          { item: `নিবল, IPv6 ও Full HD মাপ`, value: `১ নিবল = ৪ বিট; IPv6 = ১২৮ বিট; Full HD = ১৯২০ × ১০৮০ পিক্সেল` }
+        ],
+        examFacts: [
+          `স্বাক্ষর হলো আচরণগত (Behavioral) বায়োমেট্রিক্স এবং ফিংগারপ্রিন্ট হলো শারীরবৃত্তীয় বায়োমেট্রিক্স।`,
+          `oDesk এবং Elance একীভূত হয়ে গঠিত ফ্রিল্যান্সিং মার্কেটপ্লেসের নাম Upwork।`,
+          `পাসওয়ার্ডের সাথে OTP ব্যবহার করা হলো Two-Factor Authentication (2FA)।`,
+          `Etching হলো ন্যানোপ্রযুক্তির Top-Down পদ্ধতি এবং কিউবিট একসাথে ০ ও ১ অবস্থায় থাকতে পারে।`
+        ],
+        mulKotha: `উপাত্ত প্রক্রিয়াজাত হয়ে অর্থপূর্ণ তথ্য হয় এবং বিশ্বগ্রাম ও ৪র্থ শিল্পবিপ্লবের সাথে প্রতিবেশী অধ্যায়ের মৌলিক পরিভাষাগুলো সরাসরি পরীক্ষায় আসে।`
+      },
+      {
+        id: `capture`,
+        tabTitle: `৩. ধরা ও অবস্থান`,
+        kicker: `অধ্যায় ৩ · স্বয়ংক্রিয় শনাক্তকরণ, টাচস্ক্রিন ও GNSS`,
+        title: `তথ্য ধরা: কোড, ট্যাগ, টাচস্ক্রিন, সেন্সর ও অবস্থান`,
+        lede: `হাতে টাইপ করলে ভুল হয় ও সময় লাগে। তাই যন্ত্র নিজেই আলো, চাপ, চৌম্বক কালি, বেতার তরঙ্গ বা উপগ্রহ সংকেতের মাধ্যমে তথ্য সংগ্রহ করে।`,
+        intro: [
+          `স্বয়ংক্রিয় শনাক্তকরণে মূল প্রশ্ন দুটি: যন্ত্রটি কী পড়ছে (দাগ, অক্ষর, ট্যাগ, না চাপ) এবং কীভাবে পড়ছে।`,
+          `দোকানের পণ্য থেকে MCQ উত্তরপত্র, ব্যাংকের চেক, টোল প্লাজা ও স্মার্টফোনের অবস্থান পর্যন্ত প্রতিটি কাজে আলাদা প্রযুক্তি ব্যবহৃত হয়।`
+        ],
+        table: {
+          headers: [`প্রযুক্তি`, `কী`, `কীভাবে`, `কোথায়`],
+          rows: [
+            [`বারকোড`, `রেখার মোটা-চিকন 1D নকশা`, `আলো ফেলে পড়া; সরাসরি দেখা চাই`, `দোকানের পণ্য`],
+            [`QR কোড`, `বর্গাকার 2D নকশা (Quick Response)`, `ক্যামেরায় পড়া; বেশি তথ্য ধরে`, `বাংলা QR, টিকিট, ওয়েব লিংক`],
+            [`OMR`, `Optical Mark Recognition`, `দাগ বা বৃত্ত ভরাট চেনে`, `MCQ-র উত্তরপত্র`],
+            [`OCR`, `Optical Character Recognition`, `ছবি থেকে সম্পাদনাযোগ্য লেখা`, `স্ক্যান করা চিঠি`],
+            [`MICR`, `Magnetic Ink Character Recognition`, `চৌম্বক কালির অক্ষর পড়া`, `ব্যাংকের চেক`],
+            [`RFID`, `Radio Frequency Identification`, `বেতার তরঙ্গে ট্যাগ পড়া; সরাসরি দেখা লাগে না`, `টোল, গুদাম, লাইব্রেরি, হাজিরা`],
+            [`NFC`, `Near Field Communication (১৩.৫৬ MHz)`, `কয়েক সেমিতে দুই দিকেই আদান-প্রদান`, `ফোন বা কার্ড ছুঁইয়ে পেমেন্ট`]
+          ]
+        },
+        accordions: [
+          {
+            title: `চার ধরনের টাচস্ক্রিন ও সেন্সর`,
+            body: [
+              `প্রথম আঙুলচালিত টাচস্ক্রিন ১৯৬৫ সালে যুক্তরাজ্যের ই. এ. জনসন তৈরি করেন বিমান নিয়ন্ত্রণের কাজে। ১৯৭০-এর দশকে স্যামুয়েল হার্স্টের কাজ থেকে রেজিস্টিভ পর্দা আসে।`,
+              `১. ক্যাপাসিটিভ: আঙুলের সামান্য বিদ্যুৎ-প্রভাব ধরে; স্মার্টফোনে ব্যবহৃত, মাল্টিটাচ বোঝে, সাধারণ দস্তানায় চলে না। ২. রেজিস্টিভ: চাপে দুই পরিবাহী স্তর ছুঁয়ে যায়; ATM ও পুরোনো যন্ত্রে নখ/স্টাইলাস/দস্তানাতেও চলে। ৩. ইনফ্রারেড: পর্দার ধারে অদৃশ্য আলোর জালি ভাঙে (বড় ডিসপ্লে, স্মার্ট বোর্ড)। ৪. সারফেস অ্যাকোস্টিক ওয়েভ (SAW): কাচের ওপর শব্দতরঙ্গ শোষিত হয় (কিয়স্ক, ধুলায় সংবেদনশীল)।`,
+              `সেন্সর ভৌত অবস্থাকে বৈদ্যুতিক সংকেতে বদলায়: বায়োসেন্সর (রক্তের গ্লুকোজ মাপার যন্ত্র), গাইরোস্কোপ (ঘূর্ণন), প্রক্সিমিটি (কাছের বস্তু), লাইট সেন্সর (আলো)।`
+            ]
+          },
+          {
+            title: `অবস্থান নির্ণয়: GPS থেকে ৬টি GNSS ব্যবস্থা`,
+            body: [
+              `GPS রিসিভারে অবস্থান ও সময় নির্ণয়ে অন্তত ৪টি উপগ্রহ লাগে: ৩টির দূরত্বে অক্ষাংশ-দ্রাঘিমা-উচ্চতা এবং ৪র্থটিতে ফোনের ঘড়ির ভুল সংশোধন হয়। ২৪+ উপগ্রহ ৬ কক্ষতলে প্রায় ২০,২০০ কিমি উচ্চতায় ঘোরে (প্রথম উপগ্রহ ১৯৭৮, পূর্ণ সক্ষমতা ১৯৯৫)।`,
+              `বৈশ্বিক ৪ ব্যবস্থা: GPS (যুক্তরাষ্ট্র), GLONASS (রাশিয়া), Galileo (ইউরোপীয় ইউনিয়ন — বেসামরিক), BeiDou (চীন — ২০২০ থেকে বৈশ্বিক, অর্থ সপ্তর্ষিমণ্ডল)।`,
+              `আঞ্চলিক ২ ব্যবস্থা: NavIC (ভারত — নাবিক/নৌচালক) ও QZSS (জাপান — উঁচু ভবনের ফাঁকে সহায়তা)।`,
+              `মনে রাখার কৌশল: "গ্যালিলিও ইউরোপের, নাবিক ভারতের, উত্তরের তারা চীনের।"`,
+              `GIS = মানচিত্রের স্তরে তথ্য রাখা। রিমোট সেন্সিং = উপগ্রহ/বিমান থেকে দূর থেকে তথ্য তোলা (বাংলাদেশে SPARRSO)।`
+            ]
+          },
+          {
+            title: `তরঙ্গ দিয়ে দূরত্ব মাপা: রাডার, সোনার, লাইডার`,
+            body: [
+              `ছড়া: "রেডিওতে রাডার, সাউন্ডে সোনার, লাইটে লাইডার"। তিনটিতে সংকেত গিয়ে ফিরে আসার সময় মাপা হয়।`,
+              `Radar (Radio Detection and Ranging) বেতার তরঙ্গে, Sonar (Sound Navigation and Ranging) পানির নিচে শব্দে এবং LiDAR (Light Detection and Ranging) লেজার পালসে রোবট ও স্বচালিত গাড়ির 3D point cloud মানচিত্র তৈরি করে।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: কন্ট্যাক্টলেস কার্ডে NFC নাকি RFID?`,
+          text: `NFC আসলে RFID-র ১৩.৫৬ MHz ধারার ওপর গড়া খুব কাছের যোগাযোগ। তাই "কন্ট্যাক্টলেস কার্ডে কোন প্রযুক্তি?" প্রশ্নে বিকল্পে RFID থাকলে সেটিই উত্তর, আর "NFC-এর বিকল্প কোনটি?" প্রশ্নেও উত্তর RFID। সূত্র: তথ্যপ্রযুক্তি: বিবিধ, অধ্যায় ৩।`
+        },
+        keyFacts: [
+          { item: `ব্যাংকের চেকে ব্যবহৃত প্রযুক্তি`, value: `MICR (চৌম্বক কালির অক্ষর)` },
+          { item: `প্রথম টাচস্ক্রিন ও স্মার্টফোনের পর্দা`, value: `১৯৬৫ সালে ই. এ. জনসন; স্মার্টফোনে ক্যাপাসিটিভ` },
+          { item: `GPS-এ উপগ্রহের সংখ্যা ও উচ্চতা`, value: `ন্যূনতম ৪টি সংকেত; ~২০,২০০ কিমি উচ্চতায়` },
+          { item: `আঞ্চলিক GNSS ব্যবস্থা দুটি`, value: `NavIC (ভারত) এবং QZSS (জাপান)` },
+          { item: `রোবটের 3D point cloud মানচিত্র`, value: `LiDAR (লেজার আলো ব্যবহার করে)` }
+        ],
+        examFacts: [
+          `MCQ উত্তরপত্র মূল্যায়নে OMR, ব্যাংকের চেকে MICR এবং টোল ও লাইব্রেরি কার্ডে RFID ব্যবহৃত হয়।`,
+          `স্মার্টফোনের ক্যাপাসিটিভ টাচস্ক্রিন আঙুলের বিদ্যুৎ-প্রভাব ধরে মাল্টিটাচ বোঝে, তবে সাধারণ দস্তানায় কাজ করে না।`,
+          `GPS রিসিভারে চতুর্থ উপগ্রহটি মূলত ঘড়ির সময়ের ভুল (Clock error) সংশোধন করতে লাগে।`,
+          `LiDAR লেজার আলোর পালস ব্যবহার করে 3D point cloud মানচিত্র তৈরি করে।`
+        ],
+        mulKotha: `তথ্য যন্ত্রে ঢোকার ধরন (আলো, দাগ, চৌম্বক কালি, বেতার, চাপ ও উপগ্রহ সংকেত) চিনতে পারলেই শনাক্তকরণ ও অবস্থান-সংক্রান্ত সব প্রশ্নের উত্তর সহজেই মেলে।`
+      },
+      {
+        id: `documents`,
+        tabTitle: `৪. নথি ও স্প্রেডশিট`,
+        kicker: `অধ্যায় ৪ · স্ক্যান, PDF, প্রিন্ট ও এক্সেল`,
+        title: `নথি ব্যবস্থাপনা: স্ক্যান, OCR, PDF, প্রিন্ট ও স্প্রেডশিট`,
+        lede: `একটি কাগজের চিঠি স্ক্যান করে ডিজিটাল ফাইলে রূপান্তর, প্রিন্ট এবং স্প্রেডশিটে হিসাব-নিকাশ—অফিসের প্রতিদিনের কাজ থেকেই পরীক্ষার প্রশ্ন আসে।`,
+        intro: [
+          `স্ক্যান করা কাগজ মূলত একটি ছবি (JPG/PDF); এতে সরাসরি শব্দ খোঁজা যায় না। ছবি থেকে সম্পাদনাযোগ্য লেখা পেতে OCR ব্যবহার করতে হয়।`,
+          `নথি চূড়ান্ত করে পাঠাতে PDF, সাইজ কমাতে Compression এবং অখণ্ডতা প্রমাণ করতে ডিজিটাল স্বাক্ষর ব্যবহৃত হয়।`
+        ],
+        table: {
+          headers: [`ধাপ / পরিভাষা`, `কাজ`, `গুরুত্বপূর্ণ তথ্য`],
+          rows: [
+            [`স্ক্যান (DPI)`, `কাগজকে ছবি (JPG/PDF) বানানো`, `সাধারণ নথিতে ৩০০ DPI যথেষ্ট; ছবি বড় হয়`],
+            [`OCR`, `ছবির লেখা সম্পাদনাযোগ্য টেক্সট করা`, `JPG থেকে এডিটযোগ্য লেখা; Resizing নয়`],
+            [`PDF`, `সব যন্ত্রে একই বিন্যাস রাখা`, `১৯৯৩ সালে Adobe আনে; ২০০৮ থেকে ISO মান`],
+            [`মার্জ / স্প্লিট`, `কয়েকটি PDF এক করা / ভাগ করা`, `Converting মানে ফরম্যাট বদলানো`],
+            [`কমপ্রেস`, `ফাইলের সাইজ কমানো`, `Encrypting তালা দেয়, Annotating মন্তব্য যোগ করে`],
+            [`ডিজিটাল স্বাক্ষর`, `সত্যতা ও অপরিবর্তিত থাকার প্রমাণ`, `ক্রিপ্টোগ্রাফিভিত্তিক; ICT আইন ২০০৬-এ বৈধতা`]
+          ]
+        },
+        accordions: [
+          {
+            title: `প্রিন্ট ও পৃষ্ঠা বিন্যাসের পরিভাষা`,
+            body: [
+              `Print Preview: ছাপার আগে পৃষ্ঠার চূড়ান্ত বিন্যাস দেখা। Page Setup: মার্জিন, কাগজের মাপ (A4 = ২১০ × ২৯৭ মিমি) ও দিক ঠিক করা।`,
+              `Portrait (খাড়া) বনাম Landscape (আড়াআড়ি — চওড়া টেবিলের জন্য)।`,
+              `Duplex: স্বয়ংক্রিয়ভাবে কাগজের দুই পিঠে ছাপা (অর্ধেক কাগজ সাশ্রয়)।`,
+              `Collate: একাধিক কপি সেট ধরে ক্রমে ছাপা (১-২-৩, ১-২-৩); না করলে ১-১, ২-২, ৩-৩ আসে। DPI (Dots Per Inch): ছাপা বা স্ক্যানের স্পষ্টতা।`
+            ]
+          },
+          {
+            title: `স্প্রেডশিটের কাজ, ফাংশন, চার্ট ও স্লাইড`,
+            body: [
+              `প্রথম বাণিজ্যিক স্প্রেডশিট VisiCalc (১৯৭৯); পরে Lotus 1-2-3, এখন MS Excel ও Google Sheets। (Oracle ও FoxPro ডেটাবেজ; MS Word ওয়ার্ড প্রসেসর)।`,
+              `Sorting (সব সারি রেখে ক্রমে সাজানো) বনাম Filtering (শর্ত মেলা সারি দেখিয়ে বাকিগুলো লুকানো)। এছাড়া Grouping, Indexing, Validation (ভুল মান ঠেকায়, যেমন ০–১০০) ও Merging (Mail Merge)।`,
+              `আবশ্যিক ৭ ফাংশন: =SUM() যোগফল, =AVERAGE() গড়, =COUNT() সংখ্যাযুক্ত ঘর গণনা, =MAX() / =MIN() বৃহত্তম/ক্ষুদ্রতম, =IF() শর্তে দুই ফল, =TODAY() শুধু আজকের তারিখ বনাম =NOW() তারিখ ও সময়, =VLOOKUP() তালিকা থেকে মান খোঁজা।`,
+              `চার্ট: "ভাগে পাই, তুলনায় বার, সময়ে লাইন"। স্লাইডের ভেতরে বস্তু = Animation; স্লাইড বদলের দৃশ্য = Transition। মুছে ফেলা ফাইল যায় Recycle Bin-এ; Temp ফাইল ডিস্ক ক্লিনআপে মোছা যায়।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: PDF কি একেবারে বদলানো যায় না?`,
+          text: `পরীক্ষায় "পরিবর্তন-অযোগ্য (Read-only) ফরম্যাট" বললে উত্তর PDF হবে। তবে বাস্তবে PDF সম্পাদনার সফটওয়্যার রয়েছে; নথি যে বদলানো হয়নি তার প্রকৃত প্রমাণ দেয় ডিজিটাল স্বাক্ষর (স্বাক্ষরের ছবি বসানো নয়)। সূত্র: তথ্যপ্রযুক্তি: বিবিধ, অধ্যায় ৪।`
+        },
+        keyFacts: [
+          { item: `JPG ছবি থেকে সম্পাদনাযোগ্য লেখা`, value: `OCR (Optical Character Recognition)` },
+          { item: `PDF প্রকাশ ও ISO মান`, value: `Adobe ১৯৯৩; ISO মান ২০০৮` },
+          { item: `উভয় পিঠে ছাপা ও সেট ধরে ছাপা`, value: `Duplex Printing ও Collate` },
+          { item: `=TODAY() এবং =NOW()-এর পার্থক্য`, value: `=TODAY() শুধু তারিখ; =NOW() তারিখ ও সময়` },
+          { item: `Sorting বনাম Filtering`, value: `Sorting সব সারি রাখে; Filtering অপ্রয়োজনীয় সারি লুকায়` }
+        ],
+        examFacts: [
+          `কাগজের দুই পিঠে স্বয়ংক্রিয়ভাবে ছাপার পদ্ধতি হলো Duplex Printing।`,
+          `প্রথম বাণিজ্যিক স্প্রেডশিট হলো VisiCalc (১৯৭৯)।`,
+          `এক্সেলে শর্তসাপেক্ষ দুটি ফলাফল পেতে =IF() এবং তালিকা থেকে মান খুঁজতে =VLOOKUP() ব্যবহৃত হয়।`,
+          `পাশ-ফেলের অনুপাত দেখাতে Pie chart এবং সময়ের সাথে পরিবর্তন দেখাতে Line chart উপযুক্ত।`
+        ],
+        mulKotha: `ডিজিটাল নথি তৈরি ও প্রিন্টে OCR, PDF, Duplex, Collate এবং স্প্রেডশিটে Sorting-Filtering ও ৭টি মূল ফাংশনের পার্থক্যই পরীক্ষার প্রধান ফোকাস।`
+      },
+      {
+        id: `sending`,
+        tabTitle: `৫. পাঠানো ও শেয়ার`,
+        kicker: `অধ্যায় ৫ · ই-মেইল, গুগল ড্রাইভ ও মিটিং`,
+        title: `তথ্য পাঠানো: ই-মেইলের ঘর, ড্রাইভ শেয়ারিং ও অনলাইন মিটিং`,
+        lede: `নথি পাঠানোর প্রশ্নে মূলত তিনটি বিষয় যাচাই করা হয়: প্রাপক কে, সে কী করতে পারবে এবং ফাইলটি কত বড়।`,
+        intro: [
+          `ধরা যাক নীলা মেইল পাঠালেন— To: রহিম, CC: করিম, BCC: সালমা, তুহিন। এখানে মূল কাজের প্রাপক রহিম, অবগতির জন্য করিম (সবাই দেখছে), আর সালমা ও তুহিন গোপন অনুলিপি।`,
+          `BCC-র প্রাপকেরা একে অপরকেও দেখেন না; তবে BCC প্রাপক ভুলে Reply All চাপলে নিজের পরিচয় ফাঁস হয়ে যায়।`
+        ],
+        table: {
+          headers: [`ই-মেইলের ঘর`, `পূর্ণরূপ`, `কাজ`, `অন্য প্রাপক কি দেখে?`],
+          rows: [
+            [`To`, `প্রাপক`, `মূল প্রাপক যাঁকে কাজটি করতে হবে`, `হ্যাঁ`],
+            [`CC`, `Carbon Copy`, `অবগতির জন্য অনুলিপি`, `হ্যাঁ`],
+            [`BCC`, `Blind Carbon Copy`, `গোপন অনুলিপি (ঠিকানা গোপন রাখে)`, `না (একে অপরকেও নয়)`]
+          ]
+        },
+        accordions: [
+          {
+            title: `মেইলের অন্যান্য অংশ, ২৫ MB সীমা ও বাল্ক SMS`,
+            body: [
+              `Subject: মূল বিষয় সংক্ষেপে জানায়। Attachment: সংযুক্ত ফাইল; Gmail-এ এক মেইলে সর্বোচ্চ ২৫ MB ফাইল পাঠানো যায়—এর বেশি হলে ড্রাইভের লিংক যুক্ত হয়।`,
+              `Reply (শুধু প্রেরককে উত্তর) বনাম Reply All (সংশ্লিষ্ট সবাইকে উত্তর)। Forward: পাওয়া মেইল তৃতীয় জনকে পাঠানো।`,
+              `Draft: লেখা হয়েছে কিন্তু পাঠানো হয়নি। Spam: অবাঞ্ছিত মেইল (স্প্যামিং)। Archive: ইনবক্স থেকে সরিয়ে রাখা (মুছে যায় না)।`,
+              `দ্রুত ও সবচেয়ে কম খরচে অনেক অভিভাবক বা নাগরিককে বার্তা জানাতে "বাল্ক SMS" সবচেয়ে সাশ্রয়ী উপায়।`
+            ]
+          },
+          {
+            title: `গুগল ড্রাইভে শেয়ারিং (V-C-E-O) ও অনলাইন মিটিং`,
+            body: [
+              `ক্ষমতার সিঁড়ি ("V-C-E-O: CEO-র আগে V"): নিচ থেকে ওপরে Viewer (শুধু দেখা — চূড়ান্ত নোটিশ) < Commenter (দেখা ও মন্তব্য — খসড়ায় মতামত) < Editor (সম্পাদনা ও শেয়ার — যৌথ লেখা) < Owner (পূর্ণ নিয়ন্ত্রণ, মুছে ফেলা ও মালিকানা হস্তান্তর)।`,
+              `অনলাইন মিটিং (Zoom / Google Meet): পুরো পর্দা শেয়ার করলে ব্যক্তিগত নোটিফিকেশনও দেখা যায়; তাই কেবল একটি নির্দিষ্ট ফাইল বা জানালা দেখাতে Window Sharing বেছে নিতে হয়।`,
+              `মনে রাখুন: Google Drive একটি ক্লাউড স্টোরেজ সেবা, ব্রাউজার নয়।`
+            ]
+          }
+        ],
+        keyFacts: [
+          { item: `BCC-র পূর্ণরূপ ও কাজ`, value: `Blind Carbon Copy — প্রাপকদের ঠিকানা পরস্পরের কাছে গোপন রাখে` },
+          { item: `Gmail-এ সংযুক্তির সর্বোচ্চ সীমা`, value: `২৫ MB (এর বেশি হলে ড্রাইভের লিংক যায়)` },
+          { item: `ড্রাইভে শেয়ারিংয়ের চারটি ভূমিকা`, value: `Viewer < Commenter < Editor < Owner (V-C-E-O)` },
+          { item: `শুধু একটি ফাইল দেখাতে স্ক্রিন শেয়ারিং`, value: `Window Sharing` },
+          { item: `অনেক অভিভাবককে জানানোর সবচেয়ে সাশ্রয়ী পথ`, value: `বাল্ক SMS` }
+        ],
+        examFacts: [
+          `শত শত প্রাপককে মেইল পাঠাতে গিয়ে একে অপরের ঠিকানা গোপন রাখতে সব ঠিকানা BCC ঘরে রাখতে হয়।`,
+          `নোটিশ বা চূড়ান্ত প্রতিবেদন শুধু পড়ার জন্য ড্রাইভে শেয়ার করতে Viewer ভূমিকা দেওয়া হয়।`,
+          `মেইল Archive করলে ইনবক্স থেকে সরে যায়, কিন্তু চিরতরে মুছে যায় না।`,
+          `Gmail-এ এক মেইলে সব মিলিয়ে সংযুক্তির সীমা ২৫ MB।`
+        ],
+        mulKotha: `ই-মেইলে প্রাপকের গোপনীয়তার জন্য BCC, ফাইল সীমায় ২৫ MB এবং ড্রাইভ শেয়ারিংয়ে V-C-E-O অনুক্রম মনে রাখাই মূল চাবিকাঠি।`
+      },
+      {
+        id: `search`,
+        tabTitle: `৬. সার্চ ও SIFT`,
+        kicker: `অধ্যায় ৬ · সার্চ অপারেটর, ব্রাউজার ও গুজব যাচাই`,
+        title: `তথ্য খোঁজা ও যাচাই: সার্চ অপারেটর, SIFT ও নৈতিকতা`,
+        lede: `অসংখ্য ফলাফলের ভিড়ে সঠিক নথি খুঁজে পেতে সার্চ অপারেটর এবং গুজব ও ভুল তথ্য চিনতে SIFT পদ্ধতি অপরিহার্য।`,
+        intro: [
+          `সার্চ বাক্সে নির্দিষ্ট চিহ্ন বা শব্দ যোগ করলে অপ্রাসঙ্গিক ফল বাদ পড়ে। মনে রাখতে হবে: কোলনের পরে কোনো ফাঁকা স্থান রাখা যাবে না (site:bpsc.gov.bd সঠিক, site: bpsc.gov.bd ভুল)।`,
+          `গুজব যাচাইয়ে মাইক কলফিল্ড প্রবর্তিত SIFT (চালুনিতে ছাঁকা) পদ্ধতি পোস্টের ভেতরে আটকে না থেকে বাইরে গিয়ে (lateral reading) উৎস যাচাই করতে শেখায়।`
+        ],
+        table: {
+          headers: [`অপারেটর`, `সঠিক উদাহরণ`, `কাজ`],
+          rows: [
+            [`উদ্ধৃতি চিহ্ন ("")`, `"পাবলিক সার্ভিস কমিশন"`, `ঠিক এই ক্রমের শব্দগুচ্ছ খোঁজে`],
+            [`site:`, `site:bpsc.gov.bd`, `শুধু নির্দিষ্ট ওয়েবসাইটের ভেতরে খোঁজে`],
+            [`filetype:`, `filetype:pdf`, `শুধু নির্দিষ্ট ফরম্যাটের ফাইল দেখায়`],
+            [`intitle:`, `intitle:সিলেবাস`, `শব্দটি পাতার শিরোনামে থাকতে হবে`],
+            [`inurl:`, `inurl:notice`, `শব্দটি ওয়েব ঠিকানায় (URL) থাকতে হবে`],
+            [`বিয়োগ চিহ্ন (-)`, `-কোচিং`, `এই শব্দ থাকা ফলাফল বাদ দেয়`]
+          ]
+        },
+        accordions: [
+          {
+            title: `SIFT: গুজব চেনার চার ধাপ ("থামুন, উৎস দেখুন, ভালো খবর খুঁজুন, মূলে যান")`,
+            body: [
+              `S — Stop (থামুন): খবরটা রাগ বা ভয় জাগালে শেয়ারের আগে থামুন।`,
+              `I — Investigate the source (উৎস দেখুন): পোস্টের ভেতরে নয়, বাইরে গিয়ে দেখুন লেখক বা পেজটি কে—একে "পাশ থেকে পড়া" (lateral reading) বলে।`,
+              `F — Find better coverage (ভালো সংবাদ খুঁজুন): একই দাবি নির্ভরযোগ্য সংবাদমাধ্যম বা সরকারি সাইটে আছে কি না দেখুন।`,
+              `T — Trace claims (মূল উৎসে যান): উদ্ধৃতি, ছবি বা ভিডিওর মূল প্রেক্ষাপট ও তারিখ খুঁজে বের করুন।`
+            ]
+          },
+          {
+            title: `ব্রাউজারের চার শব্দ ও কপিরাইট-নৈতিকতা`,
+            body: [
+              `Bookmark: ব্যবহারকারী পছন্দের ঠিকানা সংরক্ষণ করে। History: ঘুরে আসা পাতার তালিকা ব্রাউজার রাখে। Cache: পাতার ছবি ও ফাইলের অস্থায়ী কপি (পরেরবার দ্রুত খোলে)। Cookies: সাইটের রেখে যাওয়া ছোট তথ্য (লগইন ও পছন্দ মনে রাখে)।`,
+              `অন্যের লেখা, ছবি বা ভিডিও ব্যবহারে উৎস উল্লেখ ও অনুমতি নেওয়া নৈতিক পথ; নিজের নামে চালালে তা প্লেজিয়ারিজম। AI বানানো তথ্যও (হ্যালুসিনেশন) আত্মবিশ্বাসের সাথে বলে, তাই নির্ভরযোগ্যতা যাচাই জরুরি।`
+            ]
+          }
+        ],
+        keyFacts: [
+          { item: `SIFT পদ্ধতির পূর্ণরূপ`, value: `Stop, Investigate the source, Find better coverage, Trace claims` },
+          { item: `শুধু পিডিএফ ফাইল খোঁজার অপারেটর`, value: `filetype:pdf (কোলনের পর ফাঁকা ছাড়া)` },
+          { item: `পাতার শিরোনাম ও ঠিকানায় খোঁজা`, value: `যথাক্রমে intitle: এবং inurl:` },
+          { item: `লগইন ও সাইটের পছন্দ মনে রাখে`, value: `Cookies (ব্রাউজারের ছোট ডেটা)` },
+          { item: `অন্যের কাজ নিজের নামে চালানো`, value: `প্লেজিয়ারিজম (Plagiarism)` }
+        ],
+        examFacts: [
+          `সরকারি সাইট থেকে শুধু পিডিএফ খুঁজতে লিখতে হয়: site:gov.bd filetype:pdf (কোলনের পরে স্পেস থাকবে না)।`,
+          `গুজব চিহ্নিত করার SIFT পদ্ধতিতে "F" মানে Find better coverage এবং প্রথম ধাপ "S" মানে Stop।`,
+          `ওয়েবপৃষ্ঠার ছবি-ফাইলের অস্থায়ী কপি জমা থাকে Cache-এ, যা পরবর্তীতে পেজ দ্রুত খুলতে সাহায্য করে।`,
+          `অনলাইনে উৎসের বাইরে গিয়ে পাতার বিশ্বাসযোগ্যতা যাচাই করাকে Lateral Reading বলে।`
+        ],
+        mulKotha: `সঠিক সার্চে কোলনবিহীন-স্পেস অপারেটর (site:, filetype:) এবং গুজব ছাঁকতে SIFT-এর চার ধাপই পরীক্ষার মূল জিজ্ঞাসা।`
+      },
+      {
+        id: `decision`,
+        tabTitle: `৭. TPS–ড্যাশবোর্ড`,
+        kicker: `অধ্যায় ৭ · তথ্য-ব্যবস্থার চার স্তর ও এক্সপার্ট সিস্টেম`,
+        title: `সিদ্ধান্ত গ্রহণ: TPS থেকে ESS ড্যাশবোর্ড ও এক্সপার্ট সিস্টেম`,
+        lede: `প্রতিষ্ঠানে কর্মী থেকে শীর্ষ কর্মকর্তা পর্যন্ত সিদ্ধান্তের ধরন আলাদা; তাই তথ্য-ব্যবস্থাও চারটি স্তরে সাজানো থাকে।`,
+        intro: [
+          `তথ্য নিচ থেকে ওপরে ওঠে: কর্মীরা প্রতিদিনের লেনদেন TPS-এ জমা রাখেন, সেখান থেকে MIS প্রতিবেদন বানায়, DSS বিশ্লেষণ করে এবং ESS শীর্ষ কর্মকর্তাকে ড্যাশবোর্ড দেখায়।`,
+          `মনে রাখার ছড়া: "টিম দেই" — টি = TPS, ম = MIS, দে = DSS, ই = ESS।`
+        ],
+        diagramSvg: `<svg viewBox="0 0 600 185" width="100%" role="img" aria-label="তথ্য-ব্যবস্থার চার স্তরের পিরামিড">
+          <polygon points="300,10 215,52 385,52" fill="var(--primary)" />
+          <text x="300" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">ESS (শীর্ষ কর্মকর্তা)</text>
+          <polygon points="210,55 390,55 440,95 160,95" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="300" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">DSS (আধা-কাঠামোবদ্ধ / What-if)</text>
+          <polygon points="155,98 445,98 495,138 105,138" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="300" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">MIS (মধ্যম ব্যবস্থাপক · মাসিক প্রতিবেদন)</text>
+          <polygon points="100,141 500,141 550,180 50,180" fill="var(--primary-highlight)" stroke="var(--secondary)" stroke-width="1.5"/>
+          <text x="300" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-highlight)">TPS (কর্মী স্তর · দৈনিক লেনদেন · ATM, POS)</text>
+        </svg>`,
+        diagramCaption: `তথ্য-ব্যবস্থার চার স্তর (নিচের TPS থেকে ওপরে তথ্য প্রবাহিত হয়)`,
+        table: {
+          headers: [`ব্যবস্থা`, `পূর্ণরূপ`, `ব্যবহারকারী`, `সিদ্ধান্ত ও উদাহরণ`],
+          rows: [
+            [`ESS`, `Executive Support System (বা EIS)`, `শীর্ষ কর্মকর্তা`, `কৌশলগত; সচিবের ড্যাশবোর্ডে সব জেলার অগ্রগতি`],
+            [`DSS`, `Decision Support System`, `মধ্যম ও শীর্ষ কর্মকর্তা`, `আধা-কাঠামোবদ্ধ; দাম ১০% বাড়ালে বিক্রি কত কমবে`],
+            [`MIS`, `Management Information System`, `মধ্যম ব্যবস্থাপক`, `কাঠামোবদ্ধ; উপজেলাভিত্তিক মাসিক উপস্থিতি প্রতিবেদন`],
+            [`TPS`, `Transaction Processing System`, `কর্মী ও পরিচালনা-স্তর`, `দৈনিক লেনদেন; ব্যাংকের কাউন্টার, ATM, POS`]
+          ]
+        },
+        accordions: [
+          {
+            title: `ড্যাশবোর্ড ও এক্সপার্ট সিস্টেম`,
+            body: [
+              `ড্যাশবোর্ড তথ্য জমা রাখার জায়গা নয়, বরং এক পর্দায় চিত্র, সূচক ও গ্রাফে দেখার জায়গা।`,
+              `এক্সপার্ট সিস্টেম বিশেষজ্ঞের জ্ঞান নিয়মে সাজিয়ে রাখে। এর তিনটি অংশ: ১. Knowledge Base (জ্ঞানভান্ডার), ২. Inference Engine (যে অংশ নিয়ম খাটিয়ে সিদ্ধান্তে পৌঁছায়) ও ৩. User Interface। চিকিৎসার MYCIN এর ধ্রুপদী উদাহরণ।`
+            ]
+          },
+          {
+            title: `ব্যবসা ও প্রতিষ্ঠানের বড় ৬টি ব্যবস্থা`,
+            body: [
+              `ERP (Enterprise Resource Planning): হিসাব, ক্রয়, মানবসম্পদ ও উৎপাদন এক ব্যবস্থায়।`,
+              `CRM (Customer Relationship Management): গ্রাহকের তথ্য, যোগাযোগ ও অভিযোগ।`,
+              `SCM (Supply Chain Management): কাঁচামাল থেকে ক্রেতা পর্যন্ত সরবরাহ শৃঙ্খল।`,
+              `HRIS (Human Resource Information System): কর্মীর তথ্য, বেতন ও ছুটি। POS: Point of Sale। GIS: মানচিত্রের স্তরে তথ্য।`
+            ]
+          }
+        ],
+        keyFacts: [
+          { item: `সবচেয়ে নিচের ও ভিত্তিমূলক তথ্য-ব্যবস্থা`, value: `TPS (Transaction Processing System)` },
+          { item: `TPS ও MIS-এর সম্পর্ক`, value: `TPS-এর দৈনিক লেনদেন থেকেই MIS নিয়মিত প্রতিবেদন বানায়` },
+          { item: `এক্সপার্ট সিস্টেমের সিদ্ধান্ত নেওয়ার অংশ`, value: `Inference Engine` },
+          { item: `সচিব বা শীর্ষ কর্মকর্তার ড্যাশবোর্ড`, value: `ESS / EIS (Executive Support System)` },
+          { item: `ERP-এর পূর্ণরূপ`, value: `Enterprise Resource Planning` }
+        ],
+        examFacts: [
+          `ATM, দোকানের POS এবং দৈনিক বিল পরিশোধ TPS-এর উদাহরণ; মাসিক প্রতিবেদন MIS; "কী হবে যদি" বিশ্লেষণ DSS।`,
+          `এক্সপার্ট সিস্টেমের তিনটি অংশ: Knowledge Base, Inference Engine এবং User Interface।`,
+          `ধ্রুপদী চিকিৎসা এক্সপার্ট সিস্টেমের নাম MYCIN।`,
+          `ড্যাশবোর্ড তথ্য সংরক্ষণের নয়, বরং তথ্য-ভিত্তিক দ্রুত পর্যবেক্ষণের মাধ্যম।`
+        ],
+        mulKotha: `TPS-এর দৈনিক লেনদেন থেকে MIS-এর প্রতিবেদন, DSS-এর বিশ্লেষণ এবং ESS-এর ড্যাশবোর্ডে পৌঁছানোই প্রতিষ্ঠানের তথ্য-সিদ্ধান্তের পূর্ণ সিঁড়ি।`
+      },
+      {
+        id: `sdlc`,
+        tabTitle: `৮. SDLC ও চালু`,
+        kicker: `অধ্যায় ৮ · System Development Life Cycle`,
+        title: `ব্যবস্থা গড়া: SDLC-র ৭ ধাপ ও সিস্টেম চালুর ৪ পথ`,
+        lede: `শুরুতে ভুল ধরা সস্তা, চালু হওয়ার পরে ব্যয়বহুল—এই কারণেই নতুন সফটওয়্যার ধাপে ধাপে (SDLC) গড়া হয় ও চারটি নির্দিষ্ট পথে চালু করা হয়।`,
+        intro: [
+          `SDLC-র ধাপগুলো সাজানোর বিভিন্ন মডেল রয়েছে: একটার পর একটা (Waterfall), পুনরাবৃত্তি ও ঝুঁকি বিচার (Spiral) এবং ছোট পর্বে দ্রুত সরবরাহ (Agile)।`,
+          `পুরোনো সিস্টেম থেকে ডেটা ও মানুষসহ নতুন সিস্টেমে যাওয়াকে System Implementation বা Changeover বলে।`
+        ],
+        table: {
+          headers: [`SDLC ধাপ`, `মূল প্রশ্ন`, `প্রধান হাতিয়ার / কাজ`],
+          rows: [
+            [`১. পরিকল্পনা ও সম্ভাব্যতা`, `সমস্যা কী, কাজটি করা উচিত কি না`, `Feasibility Study (কারিগরি, অর্থনৈতিক, আইনি, পরিচালনগত, সময়গত)`],
+            [`২. বিশ্লেষণ`, `ব্যবহারকারীর চাহিদা কী`, `সাক্ষাৎকার, প্রশ্নমালা, ডেটা ফ্লো ডায়াগ্রাম (DFD)`],
+            [`৩. নকশা`, `পর্দা, ডেটাবেজ কেমন হবে`, `ফ্লোচার্ট, ER ডায়াগ্রাম`],
+            [`৪. নির্মাণ`, `সফটওয়্যার তৈরি`, `প্রোগ্রামার কর্তৃক কোড লেখা ও ডেটাবেজ বানানো`],
+            [`৫. পরীক্ষা`, `ভুল খোঁজা ও সংশোধন`, `ইউনিট, ইন্টিগ্রেশন, সিস্টেম, অ্যাকসেপ্ট্যান্স টেস্ট`],
+            [`৬. বাস্তবায়ন`, `ব্যবহারকারীর হাতে তুলে দেওয়া`, `প্রশিক্ষণ, ডেটা স্থানান্তর ও চার পথের একটি`],
+            [`৭. রক্ষণাবেক্ষণ`, `চালু অবস্থায় ঠিক ও উন্নত রাখা`, `ত্রুটি সারানো, পরিবেশের সাথে খাপ খাওয়ানো ও উন্নয়ন`]
+          ]
+        },
+        accordions: [
+          {
+            title: `সিস্টেম চালুর চার পথ ("জলে ঝাঁপ, দুই নৌকা, এক শাখা, সিঁড়ি")`,
+            body: [
+              `Direct (Direct Cut / Big Bang — জলে ঝাঁপ): ঝুঁকি সবচেয়ে বেশি, খরচ সবচেয়ে কম। এক দিনে পুরোনো বন্ধ, নতুন চালু; ব্যর্থ হলে ফেরার পথ থাকে না।`,
+              `Parallel (সমান্তরাল — দুই নৌকায় পা): ঝুঁকি সবচেয়ে কম, খরচ সবচেয়ে বেশি। নতুনটি পুরোপুরি কার্যকর না হওয়া পর্যন্ত পুরোনো ও নতুন পাশাপাশি চলে। বেতন ও হিসাবের মতো সংবেদনশীল কাজে আদর্শ।`,
+              `Pilot (পরীক্ষামূলক — এক শাখা): ঝুঁকি মাঝারি, খরচ মাঝারি। একটি শাখা বা কয়েকটি জেলা/সংস্থায় পুরো ব্যবস্থা চালিয়ে দেখা হয়। যেমন: e-GP ২০১১ সালে LGED, সড়ক ও জনপথ, পানি উন্নয়ন বোর্ড ও পল্লী বিদ্যুতায়ন বোর্ডে পরীক্ষামূলক চলেছিল।`,
+              `Phased (ধাপে ধাপে — সিঁড়ি): ঝুঁকি কম-মাঝারি, খরচ মাঝারি ও সময় বেশি। ব্যবস্থার এক এক অংশ বা মডিউল (যেমন আগে হিসাব, পরে মজুত) পর্যায়ক্রমে চালু হয়।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: Pilot নাকি Phased? নাকি System Testing?`,
+          text: `প্রশ্নে "এক জেলায় বা এক শাখায়" থাকলে Pilot; আর "হিসাব অংশ আগে, মজুত অংশ পরে" থাকলে Phased। আর System Testing হয় চালু করার আগে পরীক্ষাগার-পরিবেশে, কিন্তু Pilot Study হয় প্রকৃত বাস্তব শাখায়। সূত্র: তথ্যপ্রযুক্তি: বিবিধ, অধ্যায় ৮।`
+        },
+        keyFacts: [
+          { item: `Feasibility Study কোন ধাপে হয়?`, value: `SDLC-র একেবারে প্রথম ধাপে (পরিকল্পনা ও সম্ভাব্যতা)` },
+          { item: `সর্বোচ্চ ঝুঁকি ও সর্বনিম্ন খরচের পথ`, value: `Direct Implementation` },
+          { item: `সর্বনিম্ন ঝুঁকি ও সর্বোচ্চ ব্যয়ের পথ`, value: `Parallel Implementation (বেতন ও হিসাবের কাজে উপযুক্ত)` },
+          { item: `এক শাখা বা জেলায় পরীক্ষা করে বিস্তার`, value: `Pilot Implementation` },
+          { item: `মডিউল বা অংশ ধরে ক্রমান্বয়ে চালু`, value: `Phased Implementation` }
+        ],
+        examFacts: [
+          `পুরোনো ও নতুন সিস্টেম পাশাপাশি চালানো হলো Parallel Implementation — বেতনের মতো ঝুঁকিপূর্ণ কাজে এটি সেরা।`,
+          `Feasibility Study-র পাঁচ দিক: কারিগরি, অর্থনৈতিক, আইনি, পরিচালনগত এবং সময়গত।`,
+          `২০১১ সালে e-GP প্রথমে ৪টি সংস্থায় Pilot পদ্ধতিতে চালু হয়েছিল।`,
+          `DFD বিশ্লেষণ ধাপে এবং ফ্লোচার্ট ও ER ডায়াগ্রাম নকশা ধাপে ব্যবহৃত হয়।`
+        ],
+        mulKotha: `SDLC-র শুরুতে সম্ভাব্যতা যাচাই (Feasibility) ও শেষে ৪ বাস্তবায়ন পথের (Direct, Parallel, Pilot, Phased) ঝুঁকি-খরচের তুলনাই পরীক্ষায় বারবার আসে।`
+      },
+      {
+        id: `gov`,
+        tabTitle: `৯. সরকারি ও শিক্ষা`,
+        kicker: `অধ্যায় ৯ · ডি-নথি, e-GP, শিক্ষা প্রশাসন ও শ্রেণিকক্ষ`,
+        title: `সরকারি দপ্তর, ডিজিটাল নথি নম্বর ও শিক্ষা প্রশাসন`,
+        lede: `বাংলাদেশের সরকারি দপ্তরের কাগজবিহীন ফাইল চলাচল, অনলাইন দরপত্র এবং শিক্ষা প্রশাসনের মূল প্ল্যাটফর্মগুলো এ অংশে সংকলিত।`,
+        intro: [
+          `সরকারি দপ্তরে অনলাইন ফাইল ব্যবস্থাপনা ই-নথির উন্নত রূপ ডি-নথি (d-Nothi) চালু হয় ২০২৩ সালের ফেব্রুয়ারিতে; এতে ডিজিটাল স্বাক্ষর ও OTP ব্যবহৃত হয়।`,
+          `একটি নথির দুটি অংশ থাকে: নোটাংশ (কর্মকর্তার মতামত বা Note) ও পত্রাংশ (চিঠিপত্র)।`
+        ],
+        diagramSvg: `<svg viewBox="0 0 700 105" width="100%" role="img" aria-label="ডিজিটাল নথি নম্বরের আট ঘর">
+          <rect x="6" y="18" width="78" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="45" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">৪৬</text>
+          <text x="45" y="62" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">১. মন্ত্রণালয়</text>
+          <rect x="92" y="18" width="78" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="131" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">০২</text>
+          <text x="131" y="62" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">২. দপ্তর</text>
+          <rect x="178" y="18" width="78" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="217" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">০৯</text>
+          <text x="217" y="62" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">৩. জিও কোড</text>
+          <rect x="264" y="18" width="78" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="303" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">০০০</text>
+          <text x="303" y="62" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">৪. শাখা</text>
+          <rect x="350" y="18" width="84" height="62" rx="4" fill="var(--primary-highlight)" stroke="var(--secondary)" stroke-width="2"/>
+          <text x="392" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-highlight)">০৭</text>
+          <text x="392" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-highlight)">৫. বিষয় কোড</text>
+          <rect x="442" y="18" width="78" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="481" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">০২২</text>
+          <text x="481" y="62" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">৬. ক্রমিক</text>
+          <rect x="528" y="18" width="74" height="62" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="565" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">১৭</text>
+          <text x="565" y="62" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">৭. সন</text>
+          <rect x="610" y="18" width="84" height="62" rx="4" fill="var(--primary-container)" stroke="var(--primary)"/>
+          <text x="652" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-primary-container)">২৬০৩</text>
+          <text x="652" y="62" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">৮. ডেসপাচ</text>
+        </svg>`,
+        diagramCaption: `LGED-র নমুনা স্মারকের আলোকে সচিবালয় নির্দেশমালার ৮ ঘরের ডিজিটাল নথি নম্বর (৫ম ঘর: বিষয় কোড)`,
+        table: {
+          headers: [`প্ল্যাটফর্ম / সংস্থা`, `কাজ / পূর্ণরূপ`, `মূল তথ্য`],
+          rows: [
+            [`ডি-নথি (d-Nothi)`, `কাগজবিহীন নথি ব্যবস্থাপনা`, `ফেব্রুয়ারি ২০২৩; ডিজিটাল স্বাক্ষর ও OTP`],
+            [`e-GP`, `Electronic Government Procurement`, `২ জুন ২০১১; পরিচালনা BPPA (আগের CPTU)`],
+            [`iBAS++`, `Integrated Budget and Accounting System`, `অর্থ বিভাগ; বাজেট, হিসাব ও বেতন-ভাতা`],
+            [`ekPay ও MyGov`, `সমন্বিত পেমেন্ট ও নাগরিক সেবা আবেদন`, `ekPay হলো a2i-র ফি/বিল পরিশোধ প্ল্যাটফর্ম`],
+            [`BANBEIS`, `Bangladesh Bureau of Educational Info & Statistics`, `১৯৭৭ সালে প্রতিষ্ঠিত; শিক্ষার তথ্য ও পরিসংখ্যান`],
+            [`IEIMS ও EMIS`, `ইউনিক আইডি ও MPO আবেদন`, `IEIMS (BANBEIS-এর ইউনিক আইডি); EMIS (মাউশির MPO)`],
+            [`NTRCA`, `Non-Gov Teachers' Registration & Certification Authority`, `২০০৫ সালে প্রতিষ্ঠিত; বেসরকারি শিক্ষক নিবন্ধন ও সুপারিশ`],
+            [`মুক্তপাঠ ও ebook.gov.bd`, `বাংলা ই-লার্নিং LMS ও ডিজিটাল পাঠ্যবই`, `মুক্তপাঠ (a2i, ১ ফেব্রুয়ারি ২০১৬); NCTB বই`]
+          ]
+        },
+        accordions: [
+          {
+            title: `নথির ৫ ধাপ, তথ্য অধিকার আইন ও শ্রেণিকক্ষের ICT`,
+            body: [
+              `নথির ৫ ধাপ: ১. পত্র গ্রহণ ও নথিজাত (নোটাংশ ও পত্রাংশ) → ২. নোট লেখা (কর্মকর্তার মন্তব্যই Note) → ৩. নথি উপস্থাপন (ফরওয়ার্ডিংকারী) → ৪. অনুমোদন (আদেশ/Order) → ৫. খসড়া ও পত্রজারি (স্মারক নম্বর দিয়ে জারি ও আর্কাইভ)।`,
+              `তথ্য অধিকার আইন ২০০৯ অনুযায়ী আবেদনের ২০ কার্যদিবসের মধ্যে তথ্য দিতে হয়।`,
+              `শ্রেণিকক্ষের ICT: LMS (Moodle ২০০২ মার্টিন ডুগিয়ামাস উন্মুক্ত উৎস, Google Classroom, Blackboard, ATutor, মুক্তপাঠ)। Kahoot! (নরওয়ের কুইজভিত্তিক অ্যাপ)। Blended Learning (সরাসরি + অনলাইন ক্লাস)। Interactive Whiteboard (স্মার্ট বোর্ড)। মাল্টিমিডিয়া ক্লাসরুমে .pptx ফাইল (ছবি না এলে আগে প্রজেক্টর-কম্পিউটার সংযোগ দেখুন)। ডিজিটাল হাজিরা (বায়োমেট্রিক/RFID; হাতে লেখা স্বাক্ষর নয়)।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: e-GP পরিচালনাকারী সংস্থা CPTU নাকি BPPA?`,
+          text: `পুরোনো বইয়ে e-GP-র পরিচালনাকারী সংস্থা হিসেবে পরিকল্পনা মন্ত্রণালয়ের CPTU লেখা থাকে। বর্তমানে সংস্থাটির নাম পরিবর্তিত হয়ে BPPA (Bangladesh Public Procurement Authority) হয়েছে। ২৮ সেপ্টেম্বর ২০২৫ থেকে কার্যকর PPR 2025 সব দরপত্র e-GP-তে করা বাধ্যতামূলক করেছে। সূত্র: তথ্যপ্রযুক্তি: বিবিধ, অধ্যায় ৯।`
+        },
+        keyFacts: [
+          { item: `ডিজিটাল নথি নম্বরের পঞ্চম ঘর`, value: `বিষয়ভিত্তিক শ্রেণিবিন্যাস কোড` },
+          { item: `তথ্য অধিকার আইন ২০০৯ অনুযায়ী তথ্যদানের সময়`, value: `২০ কার্যদিবস` },
+          { item: `বেসরকারি শিক্ষক নিবন্ধন ও সুপারিশ`, value: `NTRCA (২০০৫); সরকারি ক্যাডার নিয়োগ BPSC` },
+          { item: `শিক্ষার্থীর ইউনিক আইডি প্রকল্প`, value: `IEIMS (BANBEIS-এর প্রকল্প)` },
+          { item: `ই-নথিতে কর্মকর্তার লিখিত মতামত`, value: `Note (নথির দুটি অংশ: নোটাংশ ও পত্রাংশ)` }
+        ],
+        examFacts: [
+          `সচিবালয় নির্দেশমালা অনুযায়ী নথি নম্বরের ৮ ঘর: মন্ত্রণালয়, দপ্তর, জিও, শাখা, বিষয়, ক্রমিক, সন, ডেসপাচ (৫ম ঘর = বিষয়)।`,
+          `"বেসরকারি" শিক্ষক নিয়োগ বা নিবন্ধন দেখলেই উত্তর NTRCA; শিক্ষার পরিসংখ্যানে BANBEIS; MPO আবেদনে EMIS।`,
+          `মাল্টিমিডিয়া ক্লাসরুমে প্রজেক্টরে ছবি না এলে সবার আগে প্রজেক্টর ও কম্পিউটারের তারের সংযোগ পরীক্ষা করতে হয়।`,
+          `দরপত্র জারির পর ৮ম ঘর (ডেসপাচ নম্বর) যুক্ত হলে নথি নম্বর স্মারক নম্বরে পরিণত হয়।`
+        ],
+        mulKotha: `ডিজিটাল নথির ৮ ঘরের ক্রম, d-Nothi ও e-GP/BPPA-র আপডেট এবং BANBEIS-IEIMS-EMIS-NTRCA-র কাজ আলাদা করে চিনতে পারাই এ অধ্যায়ের মূল।`
+      },
+      {
+        id: `inventions`,
+        tabTitle: `১০. যন্ত্র ও উদ্ভাবন`,
+        kicker: `অধ্যায় ১০ · ফ্যাক্স থেকে Arduino ও Edge Computing`,
+        title: `যন্ত্র ও উদ্ভাবন: যোগাযোগ, ক্যামেরা, নকশা ও ছোট বোর্ড`,
+        lede: `ই-মেইল ও স্মার্টফোনের আগে লেখা পাঠানোর যন্ত্র, ক্যামেরার বিবর্তন, শিল্প-উৎপাদন এবং Arduino-Raspberry Pi-এর মৌলিক পার্থক্য।`,
+        intro: [
+          `১৮৪৩ সালে অ্যালেকজান্ডার বেইনের প্রিন্টিং টেলিগ্রাফ থেকে আধুনিক ফ্যাক্স, ১৯৬৩-র Sketchpad থেকে CAD এবং জ্যাকার্ডের ছিদ্র কার্ড থেকে কম্পিউটারের পাঞ্চ কার্ড এসেছে।`,
+          `বোর্ড স্তরে Arduino হলো একটি প্রোগ্রাম বারবার চালানোর মাইক্রোকন্ট্রোলার বোর্ড, আর Raspberry Pi হলো লিনাক্স OS-চালিত একক-বোর্ড পূর্ণ কম্পিউটার।`
+        ],
+        table: {
+          headers: [`যন্ত্র / প্রযুক্তি`, `পূর্ণরূপ / মূল বৈশিষ্ট্য`, `পথ / উদাহরণ`],
+          rows: [
+            [`ফ্যাক্স (Fax)`, `Facsimile = হুবহু প্রতিলিপি`, `টেলিফোন লাইনে কাগজের ছবি ও স্বাক্ষর পাঠায়`],
+            [`টেলেক্স (Telex)`, `Teleprinter Exchange (১৯৩৩)`, `সুইচড নেটওয়ার্কে শুধু অক্ষর; answerback দেয়`],
+            [`টেলিটেক্সট (Ceefax)`, `টিভি সংকেতে লেখা (BBC ১৯৭৪–২০১২)`, `একমুখী সম্প্রচার; রিমোটে পাতার নম্বর`],
+            [`CAD / CAM / CNC`, `Computer Aided Design / Manufacturing / Numerical Control`, `নকশা ও সংখ্যাভিত্তিক নির্দেশে ধাতু কাটে (Subtractive)`],
+            [`3D প্রিন্টিং / PLC`, `Additive Manufacturing / Programmable Logic Controller`, `স্তরে স্তরে উপাদান জুড়ে তৈরি; কারখানার শিল্প-নিয়ন্ত্রক`],
+            [`Arduino (২০০৫)`, `মাইক্রোকন্ট্রোলার বোর্ড (Uno-তে ATmega328P)`, `ইতালি; অক্টোবর ২০২৫-এ Qualcomm কিনে নেয়`],
+            [`Raspberry Pi (২০১২)`, `পূর্ণ একক-বোর্ড কম্পিউটার (Linux OS চলে)`, `২৯ ফেব্রুয়ারি ২০১২ যুক্তরাজ্য; প্রোগ্রামিং শিক্ষা ও সার্ভার`],
+            [`Cloud vs Edge`, `দূরের ডেটা সেন্টার বনাম উৎসের কাছে প্রক্রিয়াকরণ`, `Edge-এ latency কম; স্বচালিত গাড়ি ও কারখানার সেন্সরে`]
+          ]
+        },
+        accordions: [
+          {
+            title: `ক্যামেরার তিন "প্রথম" ও জ্যাকার্ড পাঞ্চ কার্ড`,
+            body: [
+              `১৯৭২ (টেক্সাস ইন্সট্রুমেন্টস): উইলিস অ্যাডকক প্রথম ফিল্মবিহীন (অ্যানালগ) ইলেকট্রনিক ক্যামেরার পেটেন্ট আবেদন করেন।`,
+              `১৯৭৫ (কোডাক): স্টিভেন স্যাসন প্রথম বহনযোগ্য ডিজিটাল ক্যামেরা তৈরি করেন (০.০১ মেগাপিক্সেল সাদা-কালো ছবি ক্যাসেটে রাখত)। ১৯৮১-তে সনি বাণিজ্যিক ইলেকট্রনিক ক্যামেরা আনে ও ১৯৯১-তে কোডাক পেশাদার ডিজিটাল ক্যামেরা বিক্রি শুরু করে।`,
+              `জ্যাকার্ড তাঁত: উনিশ শতকের শুরুতে জোসেফ মারি জ্যাকার্ড ছিদ্র করা কার্ডে তাঁতের নকশা নিয়ন্ত্রণ দেখান, যেখান থেকে কম্পিউটারের পাঞ্চ কার্ডের ধারণা আসে।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: প্রথম ফিল্মলেস ক্যামেরা বনাম প্রথম ডিজিটাল ক্যামেরা`,
+          text: `১৯৭২ সালের টেক্সাস ইন্সট্রুমেন্টসের ক্যামেরাটি ছিল অ্যানালগ নকশার প্রথম ফিল্মলেস ইলেকট্রনিক ক্যামেরা; প্রথম প্রকৃত ডিজিটাল ক্যামেরা বানায় কোডাক ১৯৭৫ সালে। প্রশ্নে "ফিল্মলেস" বললে টেক্সাস ইন্সট্রুমেন্টস, আর "ডিজিটাল" বললে কোডাক। সূত্র: তথ্যপ্রযুক্তি: বিবিধ, অধ্যায় ১০ ও ১৫।`
+        },
+        keyFacts: [
+          { item: `ফ্যাক্স কোন লাইনে চলে ও নামের অর্থ`, value: `টেলিফোন লাইনে; Facsimile = হুবহু প্রতিলিপি` },
+          { item: `আধুনিক CAD-এর পূর্বসূরি (১৯৬৩)`, value: `আইভান সাদারল্যান্ডের Sketchpad (MIT)` },
+          { item: `CNC এবং 3D প্রিন্টিংয়ের পার্থক্য`, value: `CNC কেটে সরায় (Subtractive); 3D প্রিন্টিং যোগ করে (Additive)` },
+          { item: `Arduino বনাম Raspberry Pi`, value: `Arduino মাইক্রোকন্ট্রোলার বোর্ড; Pi পূর্ণ একক-বোর্ড কম্পিউটার` },
+          { item: `স্বচালিত গাড়িতে কম latency-র প্রযুক্তি`, value: `Edge Computing (উৎসের কাছেই ডেটা প্রক্রিয়া)` }
+        ],
+        examFacts: [
+          `টেলেক্স নেটওয়ার্কে শুধু অক্ষর পাঠানো যেত (ছবি নয়) এবং অপর প্রান্তের যন্ত্র Answerback দিয়ে পরিচয় জানাত।`,
+          `Arduino Uno বোর্ডে ATmega328P মাইক্রোকন্ট্রোলার ব্যবহৃত হয়; ২০২৫ সালের অক্টোবরে Qualcomm এটি অধিগ্রহণ করে।`,
+          `প্রথম ফিল্মলেস ইলেকট্রনিক ক্যামেরা টেক্সাস ইন্সট্রুমেন্টস (১৯৭২), প্রথম ডিজিটাল ক্যামেরা কোডাক (১৯৭৫)।`,
+          `Edge Computing-এ ডেটা দূরের সার্ভারে না পাঠিয়ে উৎসের কাছেই প্রসেস করায় দ্রুত সাড়া (কম latency) পাওয়া যায়।`
+        ],
+        mulKotha: `পুরোনো যন্ত্রের পূর্বসূরি (বেইন-ফ্যাক্স, Sketchpad-CAD), ক্যামেরার সালভেদ এবং Arduino-Raspberry Pi ও CNC-3D প্রিন্টিংয়ের পার্থক্যই এখানকার মূল পুঁজি।`
+      },
+      {
+        id: `orgs`,
+        tabTitle: `১১. সংস্থা ও প্রথম`,
+        kicker: `অধ্যায় ১১ · মান সংস্থা, বাংলাদেশের প্রথম ও পরিবর্তনশীল তথ্য`,
+        title: `আন্তর্জাতিক মান সংস্থা, বাংলাদেশের প্রথম ও সাম্প্রতিক আপডেট`,
+        lede: `ইন্টারনেটের প্রোটোকল-ডোমেইন নির্ধারক সংস্থা, বাংলাদেশের প্রথম প্রযুক্তির মাইলফলক এবং বছর বছর বদলানো তথ্য (নভেম্বর ২০২৬ পর্যন্ত)।`,
+        intro: [
+          `তারিখনির্ভর পরিবর্তনশীল তথ্যে প্রশ্নে উল্লিখিত মাস বা সাল অনুযায়ী উত্তর দিতে হয়—যেমন সুপারকম্পিউটারের TOP500 তালিকা প্রতি বছর জুন ও নভেম্বরে হালনাগাদ হয়।`,
+          `বাংলাদেশের প্রযুক্তি ইতিহাসে ১৯৬৪ সালের IBM 1620 থেকে ২০২৫ সালের Starlink পর্যন্ত সব মাইলফলক তারিখসহ মনে রাখা জরুরি।`
+        ],
+        table: {
+          headers: [`সংস্থা / বিষয়`, `দায়িত্ব / উত্তর`, `সাল ও টীকা`],
+          rows: [
+            [`Unicode Consortium`, `অক্ষর ও প্রতীকের ইউনিকোড মান`, `১৯৯১; বাংলা অক্ষরের কোডও এর অন্তর্ভুক্ত`],
+            [`W3C`, `ওয়েবের মান (HTML, CSS)`, `অক্টোবর ১৯৯৪; টিম বার্নার্স-লি`],
+            [`ICANN ও IANA`, `ডোমেইন নাম, IP ব্লক, রুট জোন ও প্রোটোকল নম্বর`, `ICANN ১৯৯৮; IANA এখন ICANN-এর অধীনে`],
+            [`IETF, ITU, IEEE`, `TCP/IP-HTTP (RFC), টেলিযোগাযোগ, Wi-Fi 802.11`, `ITU জাতিসংঘের সংস্থা; IEEE প্রকৌশলীদের সংগঠন`],
+            [`বাংলাদেশের প্রথম কম্পিউটার`, `IBM 1620`, `১৯৬৪, পরমাণু শক্তি কেন্দ্র, ঢাকা`],
+            [`প্রথম ই-বুক ও ন্যানো স্যাটেলাইট`, `একুশ ই-বুক ও ব্র্যাক অন্বেষা`, `একুশ ই-বুক ৩০ জানুয়ারি ২০১৬; ব্র্যাক অন্বেষা ২০১৭`],
+            [`প্রথম যোগাযোগ-উপগ্রহ`, `বাংলাদেশ স্যাটেলাইট-১`, `১২ মে ২০১৮ (আগের নাম বঙ্গবন্ধু স্যাটেলাইট-১)`],
+            [`দ্রুততম সুপারকম্পিউটার (জুন ২০২৬)`, `LineShine (চীন, ২.২০ এক্সাফ্লপস)`, `আগের শীর্ষ El Capitan (যুক্তরাষ্ট্র, ১.৮১ এক্সাফ্লপস)`],
+            [`Starlink ও Marslink`, `SpaceX-এর স্যাটেলাইট ইন্টারনেট`, `দক্ষিণ এশিয়ায় প্রথম ভুটান; বাংলাদেশে ২০ মে ২০২৫`],
+            [`নতুন AI ও ব্যক্তিত্ব`, `xAI (Grok), Magistral (Mistral), Muse Spark (Meta)`, `Codex (OpenAI), AlphaFold2 (DeepMind), ফেই-ফেই লি (AI গডমাদার), নীল মোহন (YouTube CEO)`]
+          ]
+        },
+        accordions: [
+          {
+            title: `সকল সাম্প্রতিক প্রযুক্তি ও প্রতিষ্ঠান এক নজরে`,
+            body: [
+              `Alibaba: ১৯৯৯ সালে চীনে B2B দিয়ে যাত্রা শুরু।`,
+              `Muse Spark: Meta Superintelligence Labs (৮ এপ্রিল ২০২৬; সংস্করণ ১.১ জুলাই ২০২৬, এজেন্টিক কাজের জন্য)।`,
+              `Magistral: ফ্রান্সের Mistral AI-এর রিজনিং মডেল (২০২৫)।`,
+              `Marslink: SpaceX ও ইলন মাস্কের মঙ্গল-যোগাযোগ প্রস্তাব (Starlink-এর মঙ্গল সংস্করণ)।`
+            ]
+          }
+        ],
+        noteBox: {
+          title: `উৎস যাচাই নোট: El Capitan বনাম LineShine ও উপগ্রহের নাম`,
+          text: `পুরোনো প্রশ্নে (যেমন জানুয়ারি ২০২৫-এর প্রেক্ষিতে) শীর্ষ সুপারকম্পিউটার হিসেবে যুক্তরাষ্ট্রের El Capitan উত্তর থাকতে পারে; জুন ২০২৬-এর TOP500 অনুযায়ী সঠিক উত্তর চীনের LineShine। একইভাবে ১২ মে ২০১৮-তে উৎক্ষেপিত উপগ্রহের বর্তমান নাম বাংলাদেশ স্যাটেলাইট-১ (আগের নাম বঙ্গবন্ধু স্যাটেলাইট-১)। সূত্র: তথ্যপ্রযুক্তি: বিবিধ, অধ্যায় ১১ ও ১৬।`
+        },
+        keyFacts: [
+          { item: `HTML ও CSS-এর মান নির্ধারক সংস্থা`, value: `W3C (World Wide Web Consortium, ১৯৯৪)` },
+          { item: `Wi-Fi (802.11) ও ব্লুটুথের আদি মান`, value: `IEEE` },
+          { item: `বাংলাদেশে Starlink চালুর তারিখ`, value: `২০ মে ২০২৫ (দক্ষিণ এশিয়ায় প্রথম ভুটান)` },
+          { item: `বাংলাদেশের প্রথম ই-বুক ও ই-লার্নিং`, value: `একুশ ই-বুক (৩০ জানুয়ারি ২০১৬); মুক্তপাঠ (১ ফেব্রুয়ারি ২০১৬)` },
+          { item: `AI-এর গডমাদার ও YouTube CEO`, value: `যথাক্রমে ফেই-ফেই লি (ImageNet) ও নীল মোহন` }
+        ],
+        examFacts: [
+          `বাংলাদেশের প্রথম কম্পিউটার IBM 1620 (১৯৬৪) স্থাপিত হয়েছিল ঢাকার পরমাণু শক্তি কেন্দ্রে।`,
+          `ডোমেইন নাম ও IP ঠিকানার সমন্বয় করে ICANN (১৯৯৮) এবং TCP/IP-HTTP-র RFC নথি প্রকাশ করে IETF।`,
+          `জুন ২০২৬-এর TOP500 তালিকা অনুযায়ী বিশ্বের দ্রুততম সুপারকম্পিউটার চীনের LineShine (২.২০ এক্সাফ্লপস)।`,
+          `বাংলাদেশের প্রথম ন্যানো স্যাটেলাইট ব্র্যাক অন্বেষা (২০১৭) এবং প্রথম যোগাযোগ-উপগ্রহ বাংলাদেশ স্যাটেলাইট-১ (১২ মে ২০১৮)।`
+        ],
+        mulKotha: `আন্তর্জাতিক ৭ মান সংস্থার কাজের পার্থক্য, বাংলাদেশের ৬ প্রথম মাইলফলক এবং প্রশ্নের তারিখ দেখে সুপারকম্পিউটার উত্তর দেওয়াই সাফল্যের চাবিকাঠি।`
+      },
+      {
+        id: `exam`,
+        tabTitle: `১২. সমাধান ও প্রশ্ন`,
+        kicker: `অধ্যায় ১২, ১৪ ও ১৬ · সমাধান কৌশল ও বিগত প্রশ্ন`,
+        title: `অচেনা প্রশ্নের সমাধান-পদ্ধতি, লিখিত উত্তর ও বিগত প্রশ্ন`,
+        lede: `বাস্তব কাজের ছকে আসা অচেনা প্রশ্ন মাত্র ৫ ধাপে সমাধান করা যায়। নিচে বিগত চাকরির পরীক্ষার প্রশ্ন ও লিখিত প্রস্তুতির নমুনা রয়েছে।`,
+        intro: [
+          `১. পূর্ণরূপ দিয়ে শুরু করুন (MIS, OCR, LiDAR ভেঙে নিলেই অর্ধেক উত্তর মেলে)। ২. তথ্যের ৭ স্টেশনের কোনটি তা চিহ্নিত করুন।`,
+          `৩. প্রতিবেশী টপিকের শব্দ আছে কি না দেখুন। ৪. "সবচেয়ে সাশ্রয়ী/প্রথম/আগে" শব্দ খুঁজুন। ৫. তারিখ ("বর্তমানে" বা মাস-সাল) খেয়াল করুন।`
+        ],
+        table: {
+          headers: [`পরীক্ষার প্রশ্ন / বিষয়`, `সঠিক উত্তর`, `মূল যুক্তি`],
+          rows: [
+            [`৩৮তম BCS: কেনাবেচার সাইট নয় কোনটি?`, `google.com`, `Google সার্চ ইঞ্জিন; ekhanei, olx, amazon কেনাবেচার সাইট`],
+            [`নিরীক্ষককে না জানিয়ে কপি পাঠানো`, `BCC`, `অন্য প্রাপকের কাছে পরিচয় গোপন রাখে`],
+            [`পুরোনো ও নতুন সিস্টেম পাশাপাশি`, `Parallel`, `ভুল এড়াতে দুটি একসাথে চলে`],
+            [`১ জেলায় চালু, পরে সারা দেশে`, `Pilot`, `জায়গা ভাগ হলে Pilot; অংশ ভাগ হলে Phased`],
+            [`পুরোনো স্ক্যান থেকে নাম খোঁজা যাচ্ছে না`, `OCR`, `ছবি থেকে সম্পাদনাযোগ্য টেক্সট করতে হয়`],
+            [`সরকারি সাইট থেকে শুধু PDF নীতিমালা`, `site:gov.bd filetype:pdf নীতিমালা`, `কোলনের পরে স্পেস থাকে না`]
+          ]
+        },
+        accordions: [
+          {
+            title: `চাকরির পরীক্ষায় আসা ও সম্ভাব্য নতুন প্রশ্নের ভান্ডার`,
+            body: [
+              `চাকরির পরীক্ষায় এসেছে: "বিশ্বগ্রাম" প্রথম The Gutenberg Galaxy (১৯৬২); ই-মেইলে প্রাপক গোপন = BCC; JPG থেকে টেক্সট = OCR; পাশাপাশি চালু = Parallel; Expert System-এর সিদ্ধান্ত = Inference Engine; বেইনের Electric Printing Telegraph = Fax-এর পূর্বসূরি; NFC = ১৩.৫৬ MHz; রোবটের 3D point cloud = LiDAR; নথি নম্বরের ৫ম ঘর = বিষয়ভিত্তিক শ্রেণিবিন্যাস কোড; ই-নথিতে মতামত = Note; সরকারি অনলাইন দরপত্র = e-GP; ইউনিক আইডি = IEIMS; বেসরকারি শিক্ষক = NTRCA; গুজব যাচাই = SIFT; পিডিএফ খোঁজা = filetype:; উভয় পিঠে ছাপা = Duplex Printing; প্রথম ফিল্মলেস ক্যামেরা = টেক্সাস ইন্সট্রুমেন্টস; প্রথম ই-বুক = একুশ ই-বুক।`,
+              `সম্ভাব্য নতুন প্রশ্ন: Sorting সব সারি রাখে, Filtering কিছু লুকায়; Collate সেট ধরে ছাপে; Commenter মন্তব্য করে; GPS-এ ৪ উপগ্রহ; NavIC ও QZSS আঞ্চলিক; সোনার-রাডার-লাইডার (শব্দ-বেতার-লেজার); Feasibility Study SDLC-র শুরুতে; TPS-এর লেনদেনে MIS প্রতিবেদন হয়; নথির দুই অংশ নোটাংশ ও পত্রাংশ; CNC subtractive, 3D প্রিন্টিং additive।`
+            ]
+          },
+          {
+            title: `লিখিত পরীক্ষার দুটি আদর্শ নমুনা উত্তর`,
+            body: [
+              `প্রশ্ন ১ — MIS কী ও TPS-এর সাথে পার্থক্য: MIS (Management Information System) দৈনিক লেনদেনের তথ্য থেকে নিয়মিত প্রতিবেদন বানিয়ে মধ্যম ব্যবস্থাপকদের তদারকিতে সাহায্য করে। TPS প্রতিটি দৈনিক লেনদেন (যেমন ATM) ধরে রাখে, আর MIS তা সারসংক্ষেপ করে (যেমন শাখাভিত্তিক মাসিক প্রতিবেদন)।`,
+              `প্রশ্ন ২ — নতুন সিস্টেম চালুর ৪ পদ্ধতি: Direct (এক দিনে বদল, ঝুঁকি সবচেয়ে বেশি), Parallel (পাশাপাশি, নিরাপদ কিন্তু ব্যয়বহুল — বেতনে উপযুক্ত), Pilot (এক শাখায় পরীক্ষা), Phased (মডিউল ধরে ধাপে ধাপে)।`
+            ]
+          }
+        ],
+        keyFacts: [
+          { item: `অচেনা প্রশ্নে "সবার আগে কী দেখবেন?"`, value: `সবচেয়ে সহজ কারণ (যেমন প্রজেক্টরের তারের সংযোগ)` },
+          { item: `Viewer ও Commenter-এর মূল পার্থক্য`, value: `Commenter ফাইলে মন্তব্য করতে পারেন` },
+          { item: `৩৮তম বিসিএসে আসা প্রশ্ন`, value: `google.com কেনা-বেচার সাইট নয় (সার্চ ইঞ্জিন)` },
+          { item: `সচিব এক পর্দায় সব জেলার অগ্রগতি দেখবেন`, value: `ESS / ড্যাশবোর্ড` },
+          { item: `বেতনের মতো সংবেদনশীল সিস্টেম চালুর পথ`, value: `Parallel Implementation` }
+        ],
+        examFacts: [
+          `অচেনা প্রশ্নে স্টেশন (ধরা, নথি, পাঠানো, খোঁজা, সিদ্ধান্ত, গড়া, দপ্তর) শনাক্ত করলেই অর্ধেক ভুল বিকল্প বাদ পড়ে।`,
+          `পূর্ণরূপ ভাঙলে (যেমন Optical Character Recognition বা Light Detection and Ranging) উত্তর সরাসরি বের হয়ে আসে।`,
+          `লিখিত পরীক্ষায় TPS-কে ভিত্তি ও MIS-কে নিয়মিত সারসংক্ষেপ প্রতিবেদন হিসেবে ATM ও মাসিক প্রতিবেদনের উদাহরণসহ লিখুন।`,
+          `পাবলিক পরীক্ষায় সবসময় প্রশ্নে থাকা "সবচেয়ে" ও "তারিখ" শব্দ দুটি দুবার পড়ে উত্তর নির্বাচন করুন।`
+        ],
+        mulKotha: `পূর্ণরূপ বিশ্লেষণ, স্টেশন চিহ্নিতকরণ ও "সবচেয়ে/তারিখ" শব্দ যাচাই—এই কৌশল আয়ত্ত করলে অচেনা যেকোনো ব্যবহারিক প্রশ্নের সঠিক উত্তর দেওয়া সম্ভব।`
+      },
+      {
+        id: `ictclass`,
+        tabTitle: `১৩. নেটওয়ার্ক ও প্রোগ্রামিং`,
+        kicker: `সহায়ক উৎস: ICT গুরুত্বপূর্ণ টপিক (Class 11–15 Review)`,
+        title: `নেটওয়ার্ক, ট্রান্সমিশন, DBMS ও প্রোগ্রামিং (ক্লাস ১১–১৫ রিভিউ)`,
+        lede: `নোটবুকের সহায়ক পিডিএফ "ICT গুরুত্বপূর্ণ টপিক (Class 11–15 Review)"-এর ৬টি পাঠ থেকে ডেটা কমিউনিকেশন, নেটওয়ার্ক মডেল, ডিভাইস, DBMS ও প্রোগ্রামিং।`,
+        intro: [
+          `সফল ডেটা কমিউনিকেশনে Sender, Receiver, Medium ও Protocol চারটিই কাজ করতে হয়। ডিজিটাল সিস্টেমে ডেটা bit আকারে প্রসেস হয়ে মাধ্যমে signal আকারে চলে।`,
+          `ফাইল ট্রান্সফার হিসাবের সূত্র: ফাইলের আকার = ট্রান্সফার রেট × সময়; bit থেকে byte পেতে ৮ দিয়ে ভাগ (যেমন: ২০ Mbps × ১২০ সেকেন্ড = ২৪০০ Mb; ২৪০০ ÷ ৮ = ৩০০ MB)।`
+        ],
+        diagramSvg: `<svg viewBox="0 0 680 120" width="100%" role="img" aria-label="তিনটি তারযুক্ত মিডিয়ার স্তর">
+          <rect x="10" y="15" width="205" height="90" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="112" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">টুইস্টেড পেয়ার কেবল</text>
+          <text x="112" y="60" text-anchor="middle" font-size="11" fill="var(--on-surface)">৪ জোড়া পেঁচানো তামার তার</text>
+          <text x="112" y="78" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ইনসুলেশন · বাহ্যিক আবরণ · RJ-45</text>
+          <rect x="235" y="15" width="210" height="90" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="340" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">কো-অ্যাক্সিয়াল কেবল</text>
+          <text x="340" y="60" text-anchor="middle" font-size="11" fill="var(--on-surface)">সেন্টার কন্ডাক্টর + ডাই-ইলেকট্রিক</text>
+          <text x="340" y="78" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ইনসুলেটর · শিল্ড · আউটার জ্যাকেট</text>
+          <rect x="465" y="15" width="205" height="90" rx="6" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+          <text x="567" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">অপটিক্যাল ফাইবার</text>
+          <text x="567" y="60" text-anchor="middle" font-size="11" fill="var(--on-surface)">কোর · ক্ল্যাডিং · স্ট্রেংথ মেম্বার</text>
+          <text x="567" y="78" text-anchor="middle" font-size="11" fill="var(--on-primary-container)">বাফার কোটিং · EMI-মুক্ত দ্রুতগতি</text>
+        </svg>`,
+        diagramCaption: `ক্লাস ১৫ রিভিউ অনুযায়ী তিন ধরনের Guided কেবল (অপটিক্যাল ফাইবারে তড়িৎ-চৌম্বকীয় হস্তক্ষেপ কাজ করে না)`,
+        table: {
+          headers: [`বিষয়`, `মূল তথ্য ও পার্থক্য`, `পরীক্ষার উদাহরণ`],
+          rows: [
+            [`মিডিয়া ও কানেক্টর`, `Guided: Twisted Pair, Coaxial, Optical Fiber; Unguided: Radio, Microwave, Satellite, Infrared`, `LAN-এ RJ-45 (৮ pin); টেলিফোনে RJ-11 (৪ pin); EMI পরিবেশে Optical Fiber`],
+            [`ট্রান্সমিশন মেথড ও মোড`, `Parallel (দ্রুত, স্বল্প দূরত্ব) vs Serial (Async, Sync, Isochronous); মোড: Simplex, Half-Duplex, Full-Duplex`, `লাইভ ভিডিও কনফারেন্সে Isochronous; ব্যাংকের যুগপৎ লেনদেনে Full-Duplex`],
+            [`নেটওয়ার্ক মডেল ও প্রোটোকল`, `মডেল = কাঠামো (OSI, TCP/IP); প্রোটোকল = নিয়ম (TCP reliable, UDP fast, DNS name resolve)`, `OSI Presentation Layer: ফরম্যাটিং, এনকোডিং, কম্প্রেশন, এনক্রিপশন; Router TTL মান ১ কমায়`],
+            [`অ্যাড্রেস, ডিভাইস ও টপোলজি`, `MAC = ৪৮-bit (IPv4 = ৩২-bit, IPv6 = ১২৮-bit); Bridge (MAC-এ LAN যুক্ত), Router (ভিন্ন নেটওয়ার্ক), Switch, Hub, Repeater, NIC`, `Star টপোলজিতে central device নষ্টে সব বন্ধ, ১ কেবল নষ্টে ১টি বিচ্ছিন্ন`],
+            [`ডেটা, DBMS ও কুয়েরি`, `ডেটা = raw fact; ইনফরমেশন = অর্থপূর্ণ ফল; ওপেন সোর্স RDBMS: PostgreSQL (Oracle/SQL Server/Db2 বাণিজ্যিক)`, `QBE (Query By Example) একটি Visual Query Language`],
+            [`ভাষা, অনুবাদক ও অ্যালগরিদম`, `Pascal = Procedural; Prolog = Logic; SQL = Query; Haskell = Functional`, `Compiler (C/C++/FORTRAN); Interpreter (Python); বাইনারি সার্চ worst-case O(log n)`]
+          ]
+        },
+        accordions: [
+          {
+            title: `ক্লাস ১১–১৫ রিভিউ-র বিশেষ পয়েন্ট ও সমাধান`,
+            body: [
+              `পাওয়ার প্ল্যান্টের ২ ভবনের মধ্যে ১ কিমি দূরত্বে ও high-voltage/heavy electrical equipment-এর মাঝে Optical Fiber সেরা, কারণ এতে EMI (তড়িৎ-চৌম্বকীয় হস্তক্ষেপ) কাজ করে না।`,
+              `Router প্রতিটি packet forward করার সময় IP header-এর TTL (Time To Live) মান ১ কমিয়ে দেয়; TTL ০ হলে packet drop হয়।`,
+              `Speed-এর চেয়ে reliability ও সঠিক ক্রম (ordered delivery) বেশি জরুরি হলে TCP (connection-oriented) ব্যবহৃত হয়।`,
+              `Compiler-এর মূল উদ্দেশ্য: High-level source code-কে একবারে machine code-এ রূপান্তর করা।`
+            ]
+          }
+        ],
+        keyFacts: [
+          { item: `২০ Mbps গতিতে ২ মিনিটে ফাইলের আকার`, value: `(২০ × ১২০) ÷ ৮ = ৩০০ MB` },
+          { item: `LAN ইথারনেট ও টেলিফোন কানেক্টর`, value: `যথাক্রমে RJ-45 (৮ pin) ও RJ-11 (৪ pin)` },
+          { item: `MAC অ্যাড্রেস, IPv4 ও IPv6 আকার`, value: `MAC = ৪৮-bit, IPv4 = ৩২-bit, IPv6 = ১২৮-bit` },
+          { item: `ওপেন-সোর্স রিলেশনাল DBMS`, value: `PostgreSQL (QBE হলো Visual Query Language)` },
+          { item: `বাইনারি সার্চের worst-case time complexity`, value: `O(log n)` }
+        ],
+        examFacts: [
+          `OSI মডেলের Presentation Layer-এ ডাটা ফরম্যাটিং, এনকোডিং, কম্প্রেশন ও এনক্রিপশন-ডিক্রিপশন হয়।`,
+          `দুই বা ততোধিক LAN সেগমেন্টকে MAC অ্যাড্রেসের ভিত্তিতে যুক্ত করে Bridge; ভিন্ন নেটওয়ার্কে (যেমন ঢাকা-চট্টগ্রাম) packet পাঠায় Router।`,
+          `Procedural Programming Language হলো Pascal; ইন্টারপ্রেটার ব্যবহৃত হয় Python ভাষায়।`,
+          `লাইভ ভিডিও কনফারেন্সে নির্দিষ্ট সময়-ব্যবধানে ধারাবাহিক ডেটার জন্য Isochronous ট্রান্সমিশন ব্যবহৃত হয়।`
+        ],
+        mulKotha: `অপটিক্যাল ফাইবার (EMI-মুক্ত), Isochronous/Full-Duplex, Presentation Layer, TTL ১ কমানো, MAC ৪৮-bit, PostgreSQL ও বাইনারি সার্চ O(log n) পরীক্ষার নিশ্চিত প্রশ্নবিন্দু।`
+      }
+    ];
+
+    const TIMELINE_DATA = [
+      { year: `১৮৪৩`, cat: `invention`, title: `বেইনের প্রিন্টিং টেলিগ্রাফ`, desc: `স্কটিশ ঘড়িনির্মাতা অ্যালেকজান্ডার বেইন ২৭ মে পেটেন্ট নেন—ফ্যাক্সের পূর্বসূরি।` },
+      { year: `১৮৫১`, cat: `invention`, title: `বেকওয়েলের ইমেজ টেলিগ্রাফ`, desc: `ফ্রেডেরিক বেকওয়েল ঘূর্ণায়মান সিলিন্ডার ব্যবহার করে যন্ত্র প্রকাশ্যে দেখান।` },
+      { year: `১৮৭৮`, cat: `invention`, title: `Remington No. 2 টাইপরাইটার`, desc: `Shift কী চালু হয়; আধুনিক কীবোর্ডের পূর্বসূরি।` },
+      { year: `১৯৩৩`, cat: `invention`, title: `টেলেক্স সেবা চালু`, desc: `জার্মান ডাকবিভাগ টেলিপ্রিন্টারের সুইচড নেটওয়ার্ক শুরু করে।` },
+      { year: `১৯৬২`, cat: `standards`, title: `The Gutenberg Galaxy`, desc: `মার্শাল ম্যাকলুহান বিশ্বগ্রাম (Global Village) ধারণার প্রথম উপস্থাপন করেন।` },
+      { year: `১৯৬৩`, cat: `invention`, title: `Sketchpad (CAD-এর পূর্বসূরি)`, desc: `MIT-তে আইভান সাদারল্যান্ড লাইট পেন দিয়ে নকশা আঁকার প্রোগ্রাম বানান।` },
+      { year: `১৯৬৪`, cat: `bd`, title: `বাংলাদেশে প্রথম কম্পিউটার`, desc: `ঢাকার পরমাণু শক্তি কেন্দ্রে IBM 1620 স্থাপন; একই বছর Understanding Media প্রকাশ।` },
+      { year: `১৯৬৫`, cat: `invention`, title: `প্রথম আঙুলচালিত টাচস্ক্রিন`, desc: `যুক্তরাজ্যের ই. এ. জনসন বিমান নিয়ন্ত্রণের কাজে তৈরি করেন।` },
+      { year: `১৯৭২`, cat: `invention`, title: `প্রথম ফিল্মবিহীন ক্যামেরা পেটেন্ট`, desc: `টেক্সাস ইন্সট্রুমেন্টসের উইলিস অ্যাডককের অ্যানালগ ফিল্মলেস ক্যামেরার আবেদন।` },
+      { year: `১৯৭৪`, cat: `invention`, title: `BBC-তে সিফ্যাক্স (Ceefax)`, desc: `২৩ সেপ্টেম্বর টিভি সংকেতে টেলিটেক্সট সেবা শুরু (২০১২ সালে বন্ধ)।` },
+      { year: `১৯৭৫`, cat: `invention`, title: `প্রথম বহনযোগ্য ডিজিটাল ক্যামেরা`, desc: `কোডাকের স্টিভেন স্যাসন ০.০১ মেগাপিক্সেলের ডিজিটাল ক্যামেরা তৈরি করেন।` },
+      { year: `১৯৭৭`, cat: `bd`, title: `BANBEIS প্রতিষ্ঠা`, desc: `শিক্ষার তথ্য ও পরিসংখ্যান সংগ্রহ-প্রকাশে BANBEIS গঠিত হয়।` },
+      { year: `১৯৭৮`, cat: `standards`, title: `প্রথম GPS উপগ্রহ`, desc: `GPS ব্যবস্থার প্রথম উপগ্রহ উৎক্ষেপণ (পূর্ণ সক্ষমতা ১৯৯৫)।` },
+      { year: `১৯৭৯`, cat: `standards`, title: `প্রথম বাণিজ্যিক স্প্রেডশিট`, desc: `VisiCalc বাজারে আসে (পরে Lotus 1-2-3, MS Excel)।` },
+      { year: `১৯৯১`, cat: `standards`, title: `Unicode Consortium ও পেশাদার ডিজিটাল ক্যামেরা`, desc: `ইউনিকোড কনসোর্টিয়াম প্রতিষ্ঠা এবং কোডাকের পেশাদার ডিজিটাল ক্যামেরা বিক্রি শুরু।` },
+      { year: `১৯৯৩`, cat: `standards`, title: `PDF ফরম্যাট প্রকাশ`, desc: `অ্যাডোবি PDF প্রকাশ করে (২০০৮ থেকে ISO মান)।` },
+      { year: `১৯৯৪`, cat: `standards`, title: `W3C প্রতিষ্ঠা`, desc: `অক্টোবরে টিম বার্নার্স-লির নেতৃত্বে ওয়েবের মান নির্ধারক W3C গঠিত।` },
+      { year: `১৯৯৮`, cat: `standards`, title: `ICANN প্রতিষ্ঠা`, desc: `ডোমেইন নাম ও IP ঠিকানার বৈশ্বিক সমন্বয় সংস্থা ICANN গঠিত।` },
+      { year: `২০০৫`, cat: `bd`, title: `Arduino ও NTRCA`, desc: `ইতালিতে Arduino উদ্ভাবন এবং বাংলাদেশে NTRCA প্রতিষ্ঠা।` },
+      { year: `২০০৬`, cat: `bd`, title: `তথ্য ও যোগাযোগ প্রযুক্তি আইন`, desc: `ডিজিটাল স্বাক্ষরকে আইনি মর্যাদা দেওয়া হয় (ICT আইন ২০০৬)।` },
+      { year: `২০০৯`, cat: `bd`, title: `তথ্য অধিকার আইন ও বিটকয়েন`, desc: `তথ্য অধিকার আইন (২০ কার্যদিবস) ও বিটকয়েন নেটওয়ার্ক চালু।` },
+      { year: `২০১১`, cat: `bd`, title: `বাংলাদেশে e-GP পোর্টাল চালু`, desc: `২ জুন ৪টি সংস্থায় Pilot পদ্ধতিতে সরকারি ই-টেন্ডারিং শুরু।` },
+      { year: `২০১২`, cat: `invention`, title: `Raspberry Pi ও Ceefax বন্ধ`, desc: `২৯ ফেব্রুয়ারি যুক্তরাজ্যে Raspberry Pi বাজারে আসে।` },
+      { year: `২০১৬`, cat: `bd`, title: `একুশ ই-বুক ও মুক্তপাঠ`, desc: `৩০ জানুয়ারি প্রথম বাংলা ই-বুক এবং ১ ফেব্রুয়ারি মুক্তপাঠ LMS চালু।` },
+      { year: `২০১৭`, cat: `bd`, title: `ব্র্যাক অন্বেষা`, desc: `বাংলাদেশের প্রথম ন্যানো স্যাটেলাইট উৎক্ষেপণ।` },
+      { year: `২০১৮`, cat: `bd`, title: `বাংলাদেশ স্যাটেলাইট-১`, desc: `১২ মে দেশের প্রথম যোগাযোগ-উপগ্রহ উৎক্ষেপণ (আগের নাম বঙ্গবন্ধু স্যাটেলাইট-১)।` },
+      { year: `২০২০`, cat: `standards`, title: `BeiDou বৈশ্বিক সেবা`, desc: `চীনের BeiDou আঞ্চলিক থেকে বৈশ্বিক GNSS ব্যবস্থায় রূপান্তরিত হয়।` },
+      { year: `২০২৩`, cat: `bd`, title: `ডি-নথি (d-Nothi) চালু`, desc: `ফেব্রুয়ারিতে ই-নথির উন্নত রূপ ডি-নথি চালু হয়।` },
+      { year: `২০২৫`, cat: `bd`, title: `Starlink, PPR 2025 ও Qualcomm-Arduino`, desc: `২০ মে বাংলাদেশে Starlink; ২৮ সেপ্টেম্বর PPR 2025 কার্যকর; অক্টোবরে Qualcomm Arduino কিনে নেয়।` },
+      { year: `২০২৬`, cat: `standards`, title: `Muse Spark ও LineShine`, desc: `৮ এপ্রিল Meta-র Muse Spark; জুনে TOP500-এ চীনের LineShine শীর্ষ সুপারকম্পিউটার।` }
+    ];
+
+    const FLASHCARDS = [
+      { sec: `summary`, secName: `১. সারসংক্ষেপ`, q: `জুন ২০২৬-এর TOP500 তালিকা অনুযায়ী বিশ্বের দ্রুততম সুপারকম্পিউটার কোনটি?`, a: `LineShine (চীন, ২.২০ এক্সাফ্লপস)। আগের শীর্ষ ছিল যুক্তরাষ্ট্রের El Capitan (১.৮১ এক্সাফ্লপস)।` },
+      { sec: `summary`, secName: `১. সারসংক্ষেপ`, q: `Gmail-এ এক মেইলে সংযুক্তির সর্বোচ্চ সীমা কত?`, a: `২৫ MB। এর চেয়ে বড় ফাইল হলে স্বয়ংক্রিয়ভাবে Google Drive-এর লিংক যায়।` },
+      { sec: `concepts`, secName: `২. অধ্যায়ের ধারণা`, q: `"বিশ্বগ্রাম" (Global Village) ধারণা প্রথম ও বিস্তারিতভাবে কোন দুই গ্রন্থে আসে?`, a: `প্রথম উপস্থাপন: The Gutenberg Galaxy (১৯৬২); বিস্তারিত ব্যাখ্যা: Understanding Media (১৯৬৪) — লেখক মার্শাল ম্যাকলুহান।` },
+      { sec: `concepts`, secName: `২. অধ্যায়ের ধারণা`, q: `২৫০ ন্যানোমিটার (nm) সমান কত মিটার এবং ন্যানোপ্রযুক্তির ধারণার জনক কে?`, a: `২.৫ × ১০⁻⁷ মিটার (১ nm = ১০⁻⁹ m); ন্যানোপ্রযুক্তির ধারণার জনক রিচার্ড ফাইনম্যান।` },
+      { sec: `capture`, secName: `৩. ধরা ও অবস্থান`, q: `GPS-এ সঠিক অবস্থান ও সময় নির্ণয়ে অন্তত কয়টি উপগ্রহ লাগে এবং কেন?`, a: `৪টি উপগ্রহ: ৩টির দূরত্বে অক্ষাংশ-দ্রাঘিমা-উচ্চতা মেলে এবং ৪র্থটি রিসিভারের ঘড়ির ভুল সারায়।` },
+      { sec: `capture`, secName: `৩. ধরা ও অবস্থান`, q: `রাডার, সোনার ও লাইডার দূরত্ব মাপতে কী কী ব্যবহার করে?`, a: `রাডার: বেতার তরঙ্গ; সোনার: শব্দ (পানির নিচে); লাইডার: লেজার আলো (3D point cloud মানচিত্র)।` },
+      { sec: `documents`, secName: `৪. নথি ও স্প্রেডশিট`, q: `এক্সেলে =TODAY() এবং =NOW() ফাংশনের পার্থক্য কী?`, a: `=TODAY() শুধু আজকের তারিখ দেখায়; আর =NOW() আজকের তারিখ ও বর্তমান সময় দুটোই দেখায়।` },
+      { sec: `documents`, secName: `৪. নথি ও স্প্রেডশিট`, q: `প্রিন্টিংয়ে Duplex এবং Collate বলতে কী বোঝায়?`, a: `Duplex: স্বয়ংক্রিয়ভাবে কাগজের দুই পিঠে ছাপা। Collate: একাধিক কপি সেট ধরে ক্রমে (১-২-৩, ১-২-৩) ছাপা।` },
+      { sec: `sending`, secName: `৫. পাঠানো ও শেয়ার`, q: `ই-মেইলে ২০০ জনকে পাঠানোর সময় একে অপরের ঠিকানা গোপন রাখতে কোন ঘর ব্যবহার করবেন?`, a: `BCC (Blind Carbon Copy)। তবে BCC প্রাপক Reply All চাপলে নিজেই ধরা পড়ে যান।` },
+      { sec: `sending`, secName: `৫. পাঠানো ও শেয়ার`, q: `গুগল ড্রাইভে শেয়ার করার চারটি ভূমিকা (ক্ষমতার সিঁড়ি) নিচ থেকে ওপরে কী কী?`, a: `V-C-E-O: Viewer (শুধু দেখা) < Commenter (মন্তব্য) < Editor (সম্পাদনা) < Owner (পূর্ণ নিয়ন্ত্রণ)।` },
+      { sec: `search`, secName: `৬. সার্চ ও SIFT`, q: `গুজব যাচাইয়ের SIFT পদ্ধতির চারটি ধাপ কী কী?`, a: `Stop (থামুন), Investigate the source (উৎস দেখুন / lateral reading), Find better coverage (ভালো খবর খুঁজুন), Trace claims (মূল উৎসে যান)।` },
+      { sec: `search`, secName: `৬. সার্চ ও SIFT`, q: `ব্রাউজারের Cache এবং Cookies-এর মূল কাজ কী?`, a: `Cache পাতার ছবি-ফাইলের অস্থায়ী কপি রেখে দ্রুত পেজ খোলে; Cookies সাইটের লগইন ও পছন্দ মনে রাখে।` },
+      { sec: `decision`, secName: `৭. TPS–ড্যাশবোর্ড`, q: `তথ্য-ব্যবস্থার চারটি স্তর নিচ থেকে ওপরে ("টিম দেই") কী কী?`, a: `TPS (দৈনিক লেনদেন) → MIS (মাসিক প্রতিবেদন) → DSS (What-if বিশ্লেষণ) → ESS (শীর্ষ কর্মকর্তার ড্যাশবোর্ড)।` },
+      { sec: `decision`, secName: `৭. TPS–ড্যাশবোর্ড`, q: `এক্সপার্ট সিস্টেমের তিনটি অংশ কী এবং এর মধ্যে কোনটি সিদ্ধান্তে পৌঁছায়?`, a: `Knowledge Base, Inference Engine এবং User Interface; নিয়ম খাটিয়ে সিদ্ধান্তে পৌঁছায় Inference Engine।` },
+      { sec: `sdlc`, secName: `৮. SDLC ও চালু`, q: `সিস্টেম চালুর Pilot ও Phased পদ্ধতির মূল পার্থক্য কী?`, a: `Pilot-এ একটি শাখা বা জেলায় পুরো ব্যবস্থা চালু করে পরীক্ষা হয়; Phased-এ ব্যবস্থার অংশ বা মডিউল ধাপে ধাপে চালু হয়।` },
+      { sec: `sdlc`, secName: `৮. SDLC ও চালু`, q: `বেতন ও হিসাবের মতো সংবেদনশীল কাজে কোন বাস্তবায়ন পদ্ধতি নিরাপদ ও কেন?`, a: `Parallel Implementation—কারণ পুরোনো ও নতুন ব্যবস্থা পাশাপাশি চালিয়ে ফলাফল মিলিয়ে দেখা হয় (ঝুঁকি সবচেয়ে কম)।` },
+      { sec: `gov`, secName: `৯. সরকারি ও শিক্ষা`, q: `ডিজিটাল নথি নম্বরের আটটি ঘর ক্রমানুসারে কী কী ও পঞ্চম ঘরটি কী?`, a: `মন্ত্রণালয়, দপ্তর, জিও কোড, শাখা, বিষয় কোড (৫ম ঘর), ক্রমিক, সন, ডেসপাচ নম্বর।` },
+      { sec: `gov`, secName: `৯. সরকারি ও শিক্ষা`, q: `শিক্ষা প্রশাসনে BANBEIS, IEIMS, EMIS এবং NTRCA-র মূল পার্থক্য কী?`, a: `BANBEIS পরিসংখ্যান; IEIMS শিক্ষার্থীর ইউনিক আইডি; EMIS শিক্ষকদের MPO আবেদন; NTRCA বেসরকারি শিক্ষক নিবন্ধন ও সুপারিশ।` },
+      { sec: `inventions`, secName: `১০. যন্ত্র ও উদ্ভাবন`, q: `১৯৭২ সালের টেক্সাস ইন্সট্রুমেন্টস বনাম ১৯৭৫ সালের কোডাক ক্যামেরার পার্থক্য কী?`, a: `১৯৭২ (TI): প্রথম ফিল্মবিহীন অ্যানালগ ইলেকট্রনিক ক্যামেরা পেটেন্ট; ১৯৭৫ (কোডাক): প্রথম বহনযোগ্য ডিজিটাল ক্যামেরা (স্টিভেন স্যাসন)।` },
+      { sec: `inventions`, secName: `১০. যন্ত্র ও উদ্ভাবন`, q: `Arduino এবং Raspberry Pi-এর মূল পার্থক্য কী?`, a: `Arduino মাইক্রোকন্ট্রোলার বোর্ড (একটি প্রোগ্রাম বারবার চালায়); Raspberry Pi পূর্ণ Linux OS-চালিত একক-বোর্ড কম্পিউটার।` },
+      { sec: `orgs`, secName: `১১. সংস্থা ও প্রথম`, q: `ওয়েবের মান, ডোমেইন-IP সমন্বয় ও Wi-Fi (802.11)-এর মান কোন সংস্থাগুলো নির্ধারণ করে?`, a: `ওয়েবের মান: W3C (১৯৯৪); ডোমেইন-IP: ICANN (১৯৯৮); Wi-Fi (802.11): IEEE।` },
+      { sec: `orgs`, secName: `১১. সংস্থা ও প্রথম`, q: `বাংলাদেশের প্রথম কম্পিউটার ও প্রথম যোগাযোগ-উপগ্রহের নাম ও সাল কী?`, a: `প্রথম কম্পিউটার: IBM 1620 (১৯৬৪, পরমাণু শক্তি কেন্দ্র); প্রথম যোগাযোগ-উপগ্রহ: বাংলাদেশ স্যাটেলাইট-১ (১২ মে ২০১৮)।` },
+      { sec: `exam`, secName: `১২. সমাধান ও প্রশ্ন`, q: `৩৮তম বিসিএসে "কোন সাইটটি কেনাবেচার জন্য নয়?" প্রশ্নের উত্তর ও কারণ কী ছিল?`, a: `google.com — কারণ এটি একটি সার্চ ইঞ্জিন; বাকি ekhanei.com, olx.com ও amazon.com ছিল কেনাবেচার সাইট।` },
+      { sec: `exam`, secName: `১২. সমাধান ও প্রশ্ন`, q: `Sorting ও Filtering এবং CNC ও 3D প্রিন্টিংয়ের মূল পার্থক্য কী?`, a: `Sorting সব সারি রেখে সাজায়, Filtering শর্তহীন সারি লুকায়। CNC উপাদান কেটে সরায় (Subtractive), 3D প্রিন্টিং যোগ করে (Additive)।` },
+      { sec: `ictclass`, secName: `১৩. নেটওয়ার্ক ও প্রোগ্রামিং`, q: `২০ Mbps ট্রান্সফার রেটে ২ মিনিটে পাঠানো ফাইলের আকার কত MB?`, a: `২০ Mbps × ১২০ সেকেন্ড = ২৪০০ Mb; ২৪০০ ÷ ৮ = ৩০০ MB।` },
+      { sec: `ictclass`, secName: `১৩. নেটওয়ার্ক ও প্রোগ্রামিং`, q: `MAC অ্যাড্রেস, IPv4 ও IPv6 কত বিটের এবং বাইনারি সার্চের worst-case time complexity কত?`, a: `MAC = ৪৮-bit, IPv4 = ৩২-bit, IPv6 = ১২৮-bit; বাইনারি সার্চের worst-case time complexity হলো O(log n)।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        sec: `summary`, secName: `১. সারসংক্ষেপ`,
+        q: `জুন ২০২৬-এর TOP500 তালিকা অনুযায়ী বিশ্বের দ্রুততম সুপারকম্পিউটার কোনটি?`,
+        opts: [`El Capitan`, `Frontier`, `LineShine`, `Fugaku`],
+        ans: 2,
+        exp: `জুন ২০২৬-এর TOP500 তালিকায় চীনের LineShine (২.২০ এক্সাফ্লপস) শীর্ষে এবং যুক্তরাষ্ট্রের El Capitan দ্বিতীয় স্থানে আছে।`
+      },
+      {
+        sec: `concepts`, secName: `২. অধ্যায়ের ধারণা`,
+        q: `"বিশ্বগ্রাম" (Global Village) ধারণাটি প্রথম কোন গ্রন্থে উপস্থাপিত হয়েছিল?`,
+        opts: [`Understanding Media (১৯৬৪)`, `The Gutenberg Galaxy (১৯৬২)`, `The Medium is the Massage`, `Future Shock`],
+        ans: 1,
+        exp: `মার্শাল ম্যাকলুহান "বিশ্বগ্রাম" ধারণা প্রথম উপস্থাপন করেন The Gutenberg Galaxy (১৯৬২) বইয়ে এবং বিস্তারিত ব্যাখ্যা করেন Understanding Media (১৯৬৪)-তে।`
+      },
+      {
+        sec: `concepts`, secName: `২. অধ্যায়ের ধারণা`,
+        q: `নিচের কোনটি আচরণগত (Behavioral) বায়োমেট্রিক্সের উদাহরণ?`,
+        opts: [`হাতের স্বাক্ষর (Signature)`, `আঙুলের ছাপ`, `আইরিস স্ক্যান`, `মুখমণ্ডল শনাক্তকরণ`],
+        ans: 0,
+        exp: `স্বাক্ষর ও কণ্ঠস্বর আচরণগত বায়োমেট্রিক্স; আঙুলের ছাপ, আইরিস ও মুখমণ্ডল শারীরবৃত্তীয় বায়োমেট্রিক্স।`
+      },
+      {
+        sec: `capture`, secName: `৩. ধরা ও অবস্থান`,
+        q: `GPS রিসিভারের সঠিক অবস্থান ও সময় নির্ণয়ে অন্তত কয়টি উপগ্রহের সংকেত প্রয়োজন?`,
+        opts: [`২টি`, `৩টি`, `৪টি`, `৬টি`],
+        ans: 2,
+        exp: `অক্ষাংশ, দ্রাঘিমা, উচ্চতা এবং রিসিভারের ঘড়ির ভুল—এই চারটি অজানা মান নির্ণয়ের জন্য অন্তত ৪টি উপগ্রহ লাগে।`
+      },
+      {
+        sec: `capture`, secName: `৩. ধরা ও অবস্থান`,
+        q: `ব্যাংকের চেকে থাকা বিশেষ নম্বর পড়তে কোন প্রযুক্তি ব্যবহৃত হয়?`,
+        opts: [`OMR`, `MICR`, `OCR`, `QR কোড`],
+        ans: 1,
+        exp: `ব্যাংকের চেকে চৌম্বক কালির অক্ষর পড়তে MICR (Magnetic Ink Character Recognition) ব্যবহৃত হয়।`
+      },
+      {
+        sec: `documents`, secName: `৪. নথি ও স্প্রেডশিট`,
+        q: `স্ক্যান করা JPG ছবিকে সম্পাদনাযোগ্য (Editable) টেক্সটে রূপান্তর করতে কোন প্রযুক্তি ব্যবহার করা হয়?`,
+        opts: [`Resizing`, `Compression`, `OCR`, `Duplexing`],
+        ans: 2,
+        exp: `OCR (Optical Character Recognition) ছবি থেকে অক্ষর চিনে তা সম্পাদনাযোগ্য লেখায় রূপান্তর করে।`
+      },
+      {
+        sec: `documents`, secName: `৪. নথি ও স্প্রেডশিট`,
+        q: `এক্সেলে শুধু আজকের তারিখ ও তারিখ-সহ বর্তমান সময় পেতে যথাক্রমে কোন ফাংশন ব্যবহৃত হয়?`,
+        opts: [`=DATE() ও =TIME()`, `=TODAY() ও =NOW()`, `=NOW() ও =TODAY()`, `=DAY() ও =HOUR()`],
+        ans: 1,
+        exp: `=TODAY() শুধু আজকের তারিখ দেয় এবং =NOW() আজকের তারিখ ও সময় উভয়ই প্রদর্শন করে।`
+      },
+      {
+        sec: `sending`, secName: `৫. পাঠানো ও শেয়ার`,
+        q: `২০০ জন অভিভাবককে একটি ই-মেইল পাঠানোর সময় কেউ যেন অন্যের ঠিকানা না দেখেন, সেজন্য ঠিকানাগুলো কোথায় রাখবেন?`,
+        opts: [`To`, `CC`, `BCC`, `Subject`],
+        ans: 2,
+        exp: `BCC (Blind Carbon Copy)-র প্রাপকেরা একে অপরের ই-মেইল ঠিকানা দেখতে পান না।`
+      },
+      {
+        sec: `sending`, secName: `৫. পাঠানো ও শেয়ার`,
+        q: `গুগল ড্রাইভে একটি খসড়া নথিতে শুধু পড়ার ও মন্তব্য করার অনুমতি দিতে কোন ভূমিকা দেবেন?`,
+        opts: [`Viewer`, `Commenter`, `Editor`, `Owner`],
+        ans: 1,
+        exp: `Viewer শুধু দেখতে পারেন; Commenter দেখা ও মন্তব্য করতে পারেন; Editor সম্পাদনা করতে পারেন।`
+      },
+      {
+        sec: `search`, secName: `৬. সার্চ ও SIFT`,
+        q: `গুজব যাচাইয়ের SIFT পদ্ধতিতে "F" অক্ষরটি কী নির্দেশ করে?`,
+        opts: [`Filter news`, `Forward source`, `Find better coverage`, `Fact check`],
+        ans: 2,
+        exp: `SIFT = Stop, Investigate the source, Find better coverage, Trace claims।`
+      },
+      {
+        sec: `search`, secName: `৬. সার্চ ও SIFT`,
+        q: `গুগলে শুধু bpsc.gov.bd সাইটের ভেতরে থাকা PDF ফাইল খুঁজতে সঠিক সার্চ কুয়েরি কোনটি?`,
+        opts: [`site: bpsc.gov.bd filetype: pdf`, `site:bpsc.gov.bd filetype:pdf`, `url:bpsc file=pdf`, `inurl:bpsc.gov.bd -pdf`],
+        ans: 1,
+        exp: `সার্চ অপারেটরে কোলনের পর কোনো ফাঁকা স্থান রাখা যায় না; তাই site:bpsc.gov.bd filetype:pdf সঠিক।`
+      },
+      {
+        sec: `decision`, secName: `৭. TPS–ড্যাশবোর্ড`,
+        q: `নিচের কোনটি Transaction Processing System (TPS)-এর উদাহরণ?`,
+        opts: [`সচিবের ড্যাশবোর্ড`, `উপজেলাভিত্তিক মাসিক প্রতিবেদন`, `ব্যাংকের ATM লেনদেন`, `দাম বাড়ালে বিক্রি কত কমবে তার বিশ্লেষণ`],
+        ans: 2,
+        exp: `প্রতিদিনের প্রতিটি লেনদেন (যেমন ATM, দোকানের POS) TPS-এ ধারণ হয়; বাকিগুলো ESS, MIS ও DSS।`
+      },
+      {
+        sec: `sdlc`, secName: `৮. SDLC ও চালু`,
+        q: `ব্যাংকের বেতন ও হিসাবের মতো সংবেদনশীল সিস্টেম চালু করার জন্য কোন পদ্ধতি সবচেয়ে নিরাপদ?`,
+        opts: [`Direct`, `Parallel`, `Pilot`, `Phased`],
+        ans: 1,
+        exp: `Parallel পদ্ধতিতে পুরোনো ও নতুন ব্যবস্থা পাশাপাশি চালিয়ে ফলাফল মিলিয়ে দেখা হয়, তাই ঝুঁকি সবচেয়ে কম।`
+      },
+      {
+        sec: `gov`, secName: `৯. সরকারি ও শিক্ষা`,
+        q: `সচিবালয় নির্দেশমালা অনুযায়ী ৮ ঘরের ডিজিটাল নথি নম্বরের পঞ্চম ঘরটি কী নির্দেশ করে?`,
+        opts: [`জিও কোড`, `শাখা কোড`, `বিষয়ভিত্তিক শ্রেণিবিন্যাস কোড`, `ডেসপাচ নম্বর`],
+        ans: 2,
+        exp: `ক্রম: ১. মন্ত্রণালয়, ২. দপ্তর, ৩. জিও, ৪. শাখা, ৫. বিষয়ভিত্তিক শ্রেণিবিন্যাস, ৬. ক্রমিক, ৭. সন, ৮. ডেসপাচ।`
+      },
+      {
+        sec: `gov`, secName: `৯. সরকারি ও শিক্ষা`,
+        q: `বর্তমানে বাংলাদেশের সরকারি অনলাইন দরপত্র ব্যবস্থা e-GP কোন সংস্থা পরিচালনা করে?`,
+        opts: [`BPPA (আগের CPTU)`, `BANBEIS`, `NTRCA`, `DSHE`],
+        ans: 0,
+        exp: `e-GP পূর্বে CPTU তৈরি করলেও বর্তমানে এর পরিচালনাকারী সংস্থা হলো BPPA (Bangladesh Public Procurement Authority)।`
+      },
+      {
+        sec: `inventions`, secName: `১০. যন্ত্র ও উদ্ভাবন`,
+        q: `Arduino এবং Raspberry Pi-এর মধ্যে প্রধান পার্থক্য কী?`,
+        opts: [`Arduino-তে Windows OS চলে`, `Raspberry Pi একটি পূর্ণ একক-বোর্ড কম্পিউটার, Arduino মাইক্রোকন্ট্রোলার বোর্ড`, `দুটোই সুপারকম্পিউটার`, `Arduino যুক্তরাজ্যে তৈরি`],
+        ans: 1,
+        exp: `Raspberry Pi-তে লিনাক্সসহ পূর্ণ অপারেটিং সিস্টেম চলে; আর Arduino একটি মাইক্রোকন্ট্রোলার বোর্ড যা একটি প্রোগ্রাম বারবার চালায়।`
+      },
+      {
+        sec: `orgs`, secName: `১১. সংস্থা ও প্রথম`,
+        q: `বাংলাদেশের প্রথম বাণিজ্যিক উপগ্রহ-ইন্টারনেট সেবা Starlink কবে চালু হয়?`,
+        opts: [`১২ মে ২০১৮`, `২ জুন ২০১১`, `২০ মে ২০২৫`, `১ ফেব্রুয়ারি ২০১৬`],
+        ans: 2,
+        exp: `দক্ষিণ এশিয়ায় প্রথম ভুটানে এবং বাংলাদেশে ২০ মে ২০২৫ তারিখে Starlink চালু হয়।`
+      },
+      {
+        sec: `exam`, secName: `১২. সমাধান ও প্রশ্ন`,
+        q: `৩৮তম বিসিএস-এ আসা প্রশ্নে নিচের কোন সাইটটি কেনা-বেচার জন্য নয়?`,
+        opts: [`ekhanei.com`, `olx.com`, `google.com`, `amazon.com`],
+        ans: 2,
+        exp: `google.com মূলত একটি সার্চ ইঞ্জিন; বাকি তিনটি অনলাইন কেনা-বেচার প্ল্যাটফর্ম।`
+      },
+      {
+        sec: `ictclass`, secName: `১৩. নেটওয়ার্ক ও প্রোগ্রামিং`,
+        q: `কোনো পাওয়ার প্ল্যান্টের দুটি ভবনের মধ্যে ১ কিমি দূরত্বে উচ্চ-গতির ডেটা পাঠাতে ও তড়িৎ-চৌম্বকীয় হস্তক্ষেপ (EMI) এড়াতে কোন মাধ্যম সেরা?`,
+        opts: [`UTP cable`, `Optical fiber`, `Bluetooth`, `Infrared`],
+        ans: 1,
+        exp: `Optical fiber-এ তড়িৎ-চৌম্বকীয় হস্তক্ষেপ (EMI) কাজ করে না এবং দীর্ঘ দূরত্বে উচ্চগতিতে ডেটা প্রেরণ করা যায়।`
+      },
+      {
+        sec: `ictclass`, secName: `১৩. নেটওয়ার্ক ও প্রোগ্রামিং`,
+        q: `বাইনারি সার্চ (Binary Search) অ্যালগরিদমের worst-case time complexity কোনটি?`,
+        opts: [`O(n log n)`, `O(1)`, `O(n)`, `O(log n)`],
+        ans: 3,
+        exp: `সাজানো (sorted) ডেটায় বাইনারি সার্চ প্রতিটি ধাপে খোঁজার পরিসর অর্ধেক করে দেয়, তাই এর worst-case time complexity হলো O(log n)।`
+      }
+    ];
+
+    // App State
+    let appState = {
+      theme: `light`,
+      activeTab: `summary`,
+      completedTabs: [`summary`],
+      masteredCards: [],
+      quizAnswers: {}, // qIndex -> selectedOptIndex
+      quizCurrentIdx: 0,
+      quizFinished: false
+    };
+
+    let currentFcList = FLASHCARDS.slice();
+    let currentFcIdx = 0;
+    let isFcFlipped = false;
+    let mobileNavCollapsed = false;
+
+    function getSecIndex(id) {
+      return SECTIONS.findIndex(function(s) { return s.id === id; });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`);
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const txtEl = document.getElementById(`theme-toggle-text`);
+      if (txtEl) {
+        txtEl.textContent = appState.theme === `dark` ? `দিন মোড` : `রাত মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      persistState();
+    }
+
+    function toggleMobileChips() {
+      mobileNavCollapsed = !mobileNavCollapsed;
+      const wrap = document.getElementById(`sticky-chips-wrap`);
+      const btn = document.getElementById(`nav-collapse-btn`);
+      if (wrap) wrap.classList.toggle(`is-collapsed`, mobileNavCollapsed);
+      if (btn) btn.textContent = mobileNavCollapsed ? `তালিকা দেখুন` : `তালিকা লুকান`;
+    }
+
+    function jumpToBlock(blockId) {
+      const el = document.getElementById(blockId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function updateProgressBadge() {
+      const el = document.getElementById(`completed-count`);
+      if (el) el.textContent = toBn(appState.completedTabs.length);
+    }
+
+    function selectSectionTab(tabId, shouldScroll) {
+      const sec = SECTIONS.find(function(s) { return s.id === tabId; });
+      if (!sec) return;
+      appState.activeTab = tabId;
+      if (appState.completedTabs.indexOf(tabId) === -1) {
+        appState.completedTabs.push(tabId);
+      }
+
+      const chips = document.querySelectorAll(`.nav-chip[data-tab]`);
+      chips.forEach(function(chip) {
+        chip.setAttribute(`aria-selected`, chip.getAttribute(`data-tab`) === tabId ? `true` : `false`);
+      });
+
+      const mobileLabel = document.getElementById(`mobile-active-label`);
+      if (mobileLabel) mobileLabel.textContent = `অধ্যায়: ` + sec.tabTitle;
+
+      renderActiveSection(sec);
+      updateProgressBadge();
+      persistState();
+
+      if (shouldScroll) {
+        const panel = document.getElementById(`active-section-panel`);
+        if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderActiveSection(sec) {
+      const panel = document.getElementById(`active-section-panel`);
+      if (!panel) return;
+      const idx = getSecIndex(sec.id);
+      const prevSec = idx > 0 ? SECTIONS[idx - 1] : null;
+      const nextSec = idx < SECTIONS.length - 1 ? SECTIONS[idx + 1] : null;
+
+      let html = `
+        <div class="section-header">
+          <span class="section-kicker">${escapeHtml(sec.kicker)}</span>
+          <h2 class="section-title">${escapeHtml(sec.title)}</h2>
+          <p class="section-lede">${escapeHtml(sec.lede)}</p>
+        </div>
+      `;
+
+      sec.intro.forEach(function(p) {
+        html += `<p>${escapeHtml(p)}</p>`;
+      });
+
+      if (sec.cards && sec.cards.length) {
+        html += `<div class="card-grid">`;
+        sec.cards.forEach(function(c) {
+          html += `
+            <article class="info-card">
+              <div class="metric-val">${escapeHtml(c.metric)}</div>
+              <h3 class="info-card-title">${escapeHtml(c.title)}</h3>
+              <p>${escapeHtml(c.text)}</p>
+            </article>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (sec.diagramSvg) {
+        html += `
+          <figure class="diagram-figure">
+            ${sec.diagramSvg}
+            <figcaption>${escapeHtml(sec.diagramCaption || ``)}</figcaption>
+          </figure>
+        `;
+      }
+
+      if (sec.table) {
+        html += `<h3 class="subhead">তুলনামূলক ও মূল তথ্য সারণি</h3><div class="table-wrap"><table class="data-table"><thead><tr>`;
+        sec.table.headers.forEach(function(h) {
+          html += `<th>${escapeHtml(h)}</th>`;
+        });
+        html += `</tr></thead><tbody>`;
+        sec.table.rows.forEach(function(row) {
+          html += `<tr>`;
+          row.forEach(function(cell, ci) {
+            const label = sec.table.headers[ci] || ``;
+            html += `<td data-label="${escapeHtml(label)}">${escapeHtml(cell)}</td>`;
+          });
+          html += `</tr>`;
+        });
+        html += `</tbody></table></div>`;
+      }
+
+      if (sec.accordions && sec.accordions.length) {
+        html += `<h3 class="subhead">বিস্তারিত পাঠ (প্রথমটি খোলা)</h3><div class="accordion-group">`;
+        sec.accordions.forEach(function(acc, ai) {
+          const openAttr = ai === 0 ? ` open` : ``;
+          html += `
+            <details class="acc-item"${openAttr}>
+              <summary>
+                <span>${escapeHtml(acc.title)}</span>
+                <svg class="acc-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6"></path>
+                </svg>
+              </summary>
+              <div class="acc-body">
+                ${acc.body.map(function(bp) { return `<p>${escapeHtml(bp)}</p>`; }).join(``)}
+              </div>
+            </details>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (sec.noteBox) {
+        html += `
+          <aside class="note-box">
+            <div class="note-box-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 8v4M12 16h.01"></path>
+              </svg>
+              <span>${escapeHtml(sec.noteBox.title)}</span>
+            </div>
+            <p>${escapeHtml(sec.noteBox.text)}</p>
+          </aside>
+        `;
+      }
+
+      // Per-section Key Facts table
+      if (sec.keyFacts && sec.keyFacts.length) {
+        html += `
+          <h3 class="subhead">এই অধ্যায়ের দ্রুত স্মরণ ছক</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>বিষয়</th><th>মূল তথ্য</th></tr></thead>
+              <tbody>
+                ${sec.keyFacts.map(function(kf) {
+                  return `<tr><td data-label="বিষয়">${escapeHtml(kf.item)}</td><td data-label="মূল তথ্য"><strong>${escapeHtml(kf.value)}</strong></td></tr>`;
+                }).join(``)}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // Exam Callout
+      html += `
+        <div class="exam-callout">
+          <h3 class="exam-callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"></path>
+            </svg>
+            <span>পরীক্ষায় আসে</span>
+          </h3>
+          <ul>
+            ${sec.examFacts.map(function(ef) { return `<li>${escapeHtml(ef)}</li>`; }).join(``)}
+          </ul>
+        </div>
+      `;
+
+      // One-line summary
+      html += `
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span>${escapeHtml(sec.mulKotha)}</span>
+        </div>
+      `;
+
+      // Section pager
+      html += `<div class="section-pager">`;
+      if (prevSec) {
+        html += `<button type="button" class="btn-secondary" onclick="selectSectionTab('${prevSec.id}', true)">আগের অধ্যায়: ${escapeHtml(prevSec.tabTitle)}</button>`;
+      } else {
+        html += `<span></span>`;
+      }
+      if (nextSec) {
+        html += `<button type="button" class="btn-primary" onclick="selectSectionTab('${nextSec.id}', true)">পরের অধ্যায়: ${escapeHtml(nextSec.tabTitle)}</button>`;
+      } else {
+        html += `<button type="button" class="btn-primary" onclick="jumpToBlock('quiz-section')">২০ প্রশ্নের কুইজ শুরু করুন</button>`;
+      }
+      html += `</div>`;
+
+      panel.innerHTML = html;
+    }
+
+    // Live Search
+    function handleFactSearch(query) {
+      const box = document.getElementById(`live-search-results`);
+      if (!box) return;
+      const q = String(query || ``).trim().toLowerCase();
+      if (!q) {
+        box.hidden = true;
+        box.innerHTML = ``;
+        return;
+      }
+      const matches = [];
+      SECTIONS.forEach(function(sec) {
+        (sec.keyFacts || []).forEach(function(kf) {
+          const hay = (kf.item + ` ` + kf.value + ` ` + sec.tabTitle).toLowerCase();
+          if (hay.indexOf(q) !== -1) {
+            matches.push({ secId: sec.id, secTitle: sec.tabTitle, item: kf.item, value: kf.value });
+          }
+        });
+        (sec.examFacts || []).forEach(function(ef) {
+          if (ef.toLowerCase().indexOf(q) !== -1) {
+            matches.push({ secId: sec.id, secTitle: sec.tabTitle, item: `পরীক্ষায় আসে`, value: ef });
+          }
+        });
+      });
+
+      box.hidden = false;
+      if (!matches.length) {
+        box.innerHTML = `<p>কোনো মিল পাওয়া যায়নি। অন্য একটি শব্দ লিখে চেষ্টা করুন অথবা <button type="button" class="search-section-btn" onclick="clearFactSearch()">খোঁজ মুছুন</button></p>`;
+        return;
+      }
+      let out = `<p class="meta-tag">মোট ${toBn(matches.length)}টি প্রাসঙ্গিক তথ্য পাওয়া গেছে:</p>`;
+      matches.slice(0, 18).forEach(function(m) {
+        out += `
+          <div class="search-result-item">
+            <div class="search-result-head">
+              <strong>${escapeHtml(m.item)}</strong>
+              <button type="button" class="search-section-btn" onclick="selectSectionTab('${m.secId}', true)">${escapeHtml(m.secTitle)}</button>
+            </div>
+            <div>${escapeHtml(m.value)}</div>
+          </div>
+        `;
+      });
+      box.innerHTML = out;
+    }
+
+    function clearFactSearch() {
+      const input = document.getElementById(`fact-search-input`);
+      const box = document.getElementById(`live-search-results`);
+      if (input) input.value = ``;
+      if (box) { box.hidden = true; box.innerHTML = ``; }
+    }
+
+    // Timeline
+    function renderTimeline(cat) {
+      const list = document.getElementById(`timeline-list`);
+      if (!list) return;
+      const items = cat === `all` ? TIMELINE_DATA : TIMELINE_DATA.filter(function(t) { return t.cat === cat; });
+      list.innerHTML = items.map(function(t) {
+        return `
+          <article class="timeline-item">
+            <div class="timeline-year">${escapeHtml(t.year)}</div>
+            <strong>${escapeHtml(t.title)}</strong>
+            <div>${escapeHtml(t.desc)}</div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function filterTimeline(cat, btnEl) {
+      const btns = document.querySelectorAll(`#timeline-filters .nav-chip`);
+      btns.forEach(function(b) { b.setAttribute(`aria-selected`, `false`); });
+      if (btnEl) btnEl.setAttribute(`aria-selected`, `true`);
+      renderTimeline(cat);
+    }
+
+    // Flashcards
+    function populateFlashcardFilter() {
+      const sel = document.getElementById(`fc-section-filter`);
+      if (!sel) return;
+      let html = `<option value="all">সব অধ্যায় (${toBn(FLASHCARDS.length)}টি কার্ড)</option>`;
+      SECTIONS.forEach(function(s) {
+        html += `<option value="${s.id}">${escapeHtml(s.tabTitle)}</option>`;
+      });
+      sel.innerHTML = html;
+    }
+
+    function renderFlashcard() {
+      const btn = document.getElementById(`flashcard-btn`);
+      const sideTag = document.getElementById(`fc-side-tag`);
+      const mainText = document.getElementById(`fc-main-text`);
+      const subHint = document.getElementById(`fc-sub-hint`);
+      const idxEl = document.getElementById(`fc-index-label`);
+      const totalEl = document.getElementById(`fc-total-label`);
+      const masteredEl = document.getElementById(`fc-mastered-count`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+
+      if (!currentFcList.length) return;
+      const card = currentFcList[currentFcIdx];
+      const globalIdx = FLASHCARDS.indexOf(card);
+      const isMastered = appState.masteredCards.indexOf(globalIdx) !== -1;
+
+      if (btn) btn.classList.toggle(`is-flipped`, isFcFlipped);
+      if (sideTag) sideTag.textContent = isFcFlipped ? `উত্তর · ${card.secName}` : `প্রশ্ন · ${card.secName}`;
+      if (mainText) mainText.textContent = isFcFlipped ? card.a : card.q;
+      if (subHint) subHint.textContent = isFcFlipped ? `প্রশ্নে ফিরতে আবার ক্লিক করুন` : `উত্তর দেখতে কার্ডে ক্লিক করুন`;
+      if (idxEl) idxEl.textContent = toBn(currentFcIdx + 1);
+      if (totalEl) totalEl.textContent = toBn(currentFcList.length);
+      if (masteredEl) masteredEl.textContent = toBn(appState.masteredCards.length);
+      if (masterBtn) masterBtn.textContent = isMastered ? `আয়ত্ত চিহ্ন সরান` : `কার্ডটি আয়ত্ত করেছি`;
+    }
+
+    function flipFlashcard() {
+      isFcFlipped = !isFcFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      currentFcIdx = (currentFcIdx + 1) % currentFcList.length;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentFcIdx = (currentFcIdx - 1 + currentFcList.length) % currentFcList.length;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    function filterFlashcards(secId) {
+      currentFcList = secId === `all`
+        ? FLASHCARDS.slice()
+        : FLASHCARDS.filter(function(c) { return c.sec === secId; });
+      currentFcIdx = 0;
+      isFcFlipped = false;
+      renderFlashcard();
+    }
+
+    function toggleMasteredCard() {
+      if (!currentFcList.length) return;
+      const card = currentFcList[currentFcIdx];
+      const globalIdx = FLASHCARDS.indexOf(card);
+      const pos = appState.masteredCards.indexOf(globalIdx);
+      if (pos === -1) appState.masteredCards.push(globalIdx);
+      else appState.masteredCards.splice(pos, 1);
+      renderFlashcard();
+      persistState();
+    }
+
+    // Quiz
+    function getQuizCorrectCount() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(q, i) {
+        if (appState.quizAnswers[i] === q.ans) score++;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const resultView = document.getElementById(`quiz-result-view`);
+      if (!activeView || !resultView) return;
+
+      if (appState.quizFinished) {
+        activeView.hidden = true;
+        resultView.hidden = false;
+        renderQuizResult();
+        return;
+      }
+
+      activeView.hidden = false;
+      resultView.hidden = true;
+
+      const idx = appState.quizCurrentIdx;
+      const q = QUIZ_QUESTIONS[idx];
+      const selected = appState.quizAnswers[idx];
+      const answered = typeof selected === `number`;
+
+      const counterEl = document.getElementById(`quiz-q-counter`);
+      const badgeEl = document.getElementById(`quiz-sec-badge`);
+      const fillEl = document.getElementById(`quiz-bar-fill`);
+      const qTextEl = document.getElementById(`quiz-question-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (counterEl) counterEl.textContent = `প্রশ্ন ${toBn(idx + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+      if (badgeEl) badgeEl.textContent = q.secName;
+      if (fillEl) fillEl.style.width = ((idx + 1) / QUIZ_QUESTIONS.length * 100) + `%`;
+      if (qTextEl) qTextEl.textContent = `${toBn(idx + 1)}. ${q.q}`;
+      if (scoreEl) scoreEl.textContent = `বর্তমান স্কোর: ${toBn(getQuizCorrectCount())}`;
+
+      if (optsEl) {
+        const labels = [`ক`, `খ`, `গ`, `ঘ`];
+        optsEl.innerHTML = q.opts.map(function(opt, oi) {
+          let cls = `quiz-opt-btn`;
+          if (answered) {
+            if (oi === q.ans) cls += ` is-correct`;
+            else if (oi === selected) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${answered ? `disabled` : ``} onclick="answerQuizOption(${oi})"><strong>${labels[oi]}.</strong> <span>${escapeHtml(opt)}</span></button>`;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (answered) {
+          const ok = selected === q.ans;
+          fbEl.hidden = false;
+          fbEl.className = `quiz-feedback ` + (ok ? `ok` : `bad`);
+          fbEl.innerHTML = `<strong>${ok ? `সঠিক উত্তর!` : `ভুল উত্তর।`}</strong> ${escapeHtml(q.exp)}`;
+        } else {
+          fbEl.hidden = true;
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !answered;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = idx === 0; }
+
+    }
+
+    function answerQuizOption(optIdx) {
+      const idx = appState.quizCurrentIdx;
+      if (typeof appState.quizAnswers[idx] === `number`) return;
+      appState.quizAnswers[idx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizCurrentIdx < QUIZ_QUESTIONS.length - 1) {
+        appState.quizCurrentIdx++;
+      } else {
+        appState.quizFinished = true;
+      }
+      renderQuiz();
+      persistState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizCurrentIdx > 0) { appState.quizCurrentIdx -= 1; }
+      renderQuiz();
+      persistState()
+    }
+
+
+    function renderQuizResult() {
+      const score = getQuizCorrectCount();
+      const total = QUIZ_QUESTIONS.length;
+      const pct = Math.round((score / total) * 100);
+      const finalScoreEl = document.getElementById(`quiz-final-score`);
+      const finalMsgEl = document.getElementById(`quiz-final-msg`);
+      const breakdownEl = document.getElementById(`quiz-breakdown`);
+
+      if (finalScoreEl) finalScoreEl.textContent = `${toBn(score)} / ${toBn(total)} (${toBn(pct)}%)`;
+      if (finalMsgEl) {
+        finalMsgEl.textContent = pct >= 80
+          ? `চমৎকার প্রস্তুতি! তথ্যপ্রযুক্তি: বিবিধ অধ্যায়ের মূল ও প্রাসঙ্গিক তথ্যগুলো আপনার ভালোভাবে আয়ত্ত হয়েছে।`
+          : pct >= 55
+          ? `ভালো প্রচেষ্টা। যেসব অধ্যায়ে নম্বর কম এসেছে, সেগুলো আরেকবার ঝালিয়ে নিন।`
+          : `আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের "পরীক্ষায় আসে" ছক ও ফ্ল্যাশকার্ড দেখে আবার চেষ্টা করুন।`;
+      }
+
+      if (breakdownEl) {
+        const map = {};
+        QUIZ_QUESTIONS.forEach(function(q, i) {
+          if (!map[q.secName]) map[q.secName] = { ok: 0, total: 0 };
+          map[q.secName].total++;
+          if (appState.quizAnswers[i] === q.ans) map[q.secName].ok++;
+        });
+        breakdownEl.innerHTML = Object.keys(map).map(function(secName) {
+          const item = map[secName];
+          return `
+            <div class="breakdown-row">
+              <span>${escapeHtml(secName)}</span>
+              <strong class="num">${toBn(item.ok)} / ${toBn(item.total)}</strong>
+            </div>
+          `;
+        }).join(``);
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizAnswers = {};
+      appState.quizCurrentIdx = 0;
+      appState.quizFinished = false;
+      renderQuiz();
+      persistState();
+    }
+
+    // Scroll Progress
+    function updateScrollProgress() {
+      const fill = document.getElementById(`scroll-progress-fill`);
+      if (!fill) return;
+      const docEl = document.documentElement;
+      const maxScroll = docEl.scrollHeight - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      fill.style.width = ratio.toFixed(1) + `%`;
+    }
+
+    window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.completedTabs)) appState.completedTabs = saved.completedTabs;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizCurrentIdx === `number`) appState.quizCurrentIdx = saved.quizCurrentIdx;
+            if (typeof saved.quizFinished === `boolean`) appState.quizFinished = saved.quizFinished;
+          }
+        }
+      } catch (e) {}
+
+      applyTheme(appState.theme);
+      populateFlashcardFilter();
+      selectSectionTab(appState.activeTab || `summary`, false);
+      renderTimeline(`all`);
+      renderFlashcard();
+      renderQuiz();
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

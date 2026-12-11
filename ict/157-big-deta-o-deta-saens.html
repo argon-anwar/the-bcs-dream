@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>বিগ ডেটা ও ডেটা সায়েন্স</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5359;
+
+      /* Rules */
+      --outline: #1c242b;
+      --outline-variant: #dedad0;
+
+      /* Deep petrol teal accent + soft warm highlight */
+      --primary: #145369;
+      --on-primary: #ffffff;
+      --primary-container: #e4f1f5;
+      --on-primary-container: #0e3a4a;
+      --highlight-bg: #f6ebd1;
+      --highlight-accent: #f2b705;
+      --on-highlight: #17181a;
+      --on-highlight-accent: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+
+      /* Semantic */
+      --positive: #1f6b4a;
+      --positive-bg: #e7f5ee;
+      --warning: #8a5a00;
+      --warning-bg: #fdf3dc;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+      --focus: #145369;
+
+      /* Data series */
+      --data-1: #145369;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts by role */
+      --font-heading: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-ui: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale (narrative-friendly for Bangla legibility) */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1.1vw, 1.875rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.78rem, 0.75rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & rules */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 999px;
+      --section-rule: 2px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #14181d;
+      --surface-container-low: #1b2027;
+      --surface-container: #222830;
+      --surface-container-high: #2a313b;
+      --on-surface: #f0eee8;
+      --on-surface-variant: #a8b0ba;
+      --outline: #d6d3ca;
+      --outline-variant: #323944;
+      --primary: #5bb8d4;
+      --on-primary: #0f161b;
+      --primary-container: #183440;
+      --on-primary-container: #c8ecf7;
+      --highlight-bg: #2b2517;
+      --highlight-accent: #e5b324;
+      --on-highlight: #f5ebd0;
+      --secondary: #7cc4e8;
+      --tertiary: #f0c24d;
+      --positive: #53c48e;
+      --positive-bg: #162c22;
+      --warning: #f0b849;
+      --warning-bg: #2c2414;
+      --error: #f2746b;
+      --error-bg: #321a19;
+      --on-error: #14181d;
+      --focus: #7cc4e8;
+      --data-1: #5bb8d4;
+      --data-2: #e5b324;
+      --data-3: #53c48e;
+      --data-4: #f2746b;
+      --data-context: #47505c;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: var(--font-ui);
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 80ms linear;
+    }
+
+    /* Page container */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-md) var(--space-2xl);
+    }
+
+    /* Masthead / Header */
+    .masthead {
+      padding: var(--space-lg) 0 var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--highlight-accent);
+      color: var(--on-highlight-accent);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .dossier-meta {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .masthead h1 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .masthead .intro-text {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+    }
+
+    .header-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .stat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .num {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Primary Tabs Navigation */
+    .tabs-wrapper {
+      margin-top: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .tabs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Sticky Section Chips */
+    .sticky-chips-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-lg);
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .chips-label {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-inline-end: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-pill);
+      font-family: var(--font-ui);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip-btn.active-chip {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Typography roles inside content */
+    .section-panel {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .section-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    h2 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    h3, .subheading {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--secondary);
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    p {
+      font-family: var(--font-body);
+      margin: 0 0 var(--space-md);
+      max-width: 72ch;
+    }
+    .short-lead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.08rem;
+      margin-bottom: var(--space-md);
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      min-width: 0;
+    }
+    .figure-card.accent-top {
+      border-top: 3px solid var(--primary);
+    }
+    .figure-card.highlight-card {
+      background: var(--highlight-bg);
+      border-color: var(--highlight-accent);
+    }
+    .card-index {
+      font-family: var(--font-digits);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .card-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .card-body {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Callouts: "পরীক্ষায় আসে" & "মূল কথা" & Source Note */
+    .exam-callout {
+      background: var(--highlight-bg);
+      border-left: 4px solid var(--highlight-accent);
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .callout-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--on-highlight);
+      margin: 0 0 var(--space-sm);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+    }
+    .exam-callout li {
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .source-discrepancy-box {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .source-discrepancy-box h3 {
+      margin-top: 0;
+      color: var(--on-primary-container);
+    }
+
+    .mul-kotha {
+      background: var(--surface-container);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-label {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .mul-kotha-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Accordions (all closed except first) */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: start;
+      cursor: pointer;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-trigger svg {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-item.open .accordion-trigger svg {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+
+    /* Tables & Live Search */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .search-field-group {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .search-label {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .search-count {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    table.responsive-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+    }
+    table.responsive-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--outline);
+      text-align: start;
+    }
+    table.responsive-table tbody td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    table.responsive-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.responsive-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .empty-table-msg {
+      padding: var(--space-lg);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-family: var(--font-ui);
+      display: none;
+    }
+
+    /* Flashcards */
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .flashcard {
+      perspective: 1000px;
+      min-height: 190px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 190px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--primary-container);
+      border-top-color: var(--highlight-accent);
+      color: var(--on-primary-container);
+    }
+    .fc-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .flashcard-back .fc-meta {
+      color: var(--on-primary-container);
+    }
+    .fc-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      line-height: 1.45;
+      margin: var(--space-sm) 0;
+    }
+    .flashcard-back .fc-text {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.98rem;
+    }
+    .fc-hint {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--primary);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Timeline */
+    .timeline-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .timeline-list {
+      position: relative;
+      padding-inline-start: 1.75rem;
+      margin: var(--space-md) 0 var(--space-lg);
+      border-inline-start: 2px solid var(--primary);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: -2.18rem;
+      top: 1rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--highlight-accent);
+      border: 2px solid var(--primary);
+    }
+    .tl-year {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary);
+      display: inline-block;
+      margin-bottom: 0.15rem;
+    }
+    .tl-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      margin: 0 0 0.2rem;
+      font-size: 1rem;
+    }
+    .tl-desc {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Interactive Units Bar Chart (pure CSS) */
+    .unit-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin: var(--space-md) 0;
+    }
+    .unit-bar-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 78px;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+    }
+    .unit-bar-track {
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .unit-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded);
+    }
+
+    /* Conway Venn Diagram (Pure CSS/SVG) */
+    .venn-container {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0 var(--space-lg);
+      text-align: center;
+    }
+    .venn-svg {
+      max-width: 440px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Interactive Privacy / k-anonymity Demo */
+    .privacy-lab {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    .privacy-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .toggle-pill {
+      min-height: 44px;
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .toggle-pill.on {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .privacy-status {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+    }
+    .privacy-status.exposed {
+      background: var(--error-bg);
+      color: var(--error);
+      border-left: 4px solid var(--error);
+    }
+    .privacy-status.protected {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-left: 4px solid var(--positive);
+    }
+    tr.row-match td {
+      background: var(--highlight-bg);
+      font-weight: 600;
+    }
+
+    /* Quiz Engine */
+    .quiz-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-md) 0 var(--space-xl);
+    }
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-section-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-question-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.45;
+      margin: 0 0 var(--space-md);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 1rem;
+      text-align: start;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .quiz-option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .opt-letter {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      min-width: 24px;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xs) var(--space-md);
+      align-items: center;
+      padding: var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+    }
+    .breakdown-bar {
+      grid-column: 1 / -1;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .breakdown-bar-fill {
+      height: 100%;
+      background: var(--primary);
+    }
+
+    /* Footer */
+    .page-footer {
+      margin-top: var(--space-2xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile-first 360px & stacked card tables */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .tab-btn {
+        font-size: 0.82rem;
+        padding: 0.4rem 0.65rem;
+      }
+      .btn-mobile-full {
+        width: 100%;
+      }
+      .quiz-box, .figure-card, .exam-callout, .privacy-lab {
+        padding: var(--space-md);
+      }
+      table.responsive-table thead {
+        display: none;
+      }
+      table.responsive-table,
+      table.responsive-table tbody,
+      table.responsive-table tr,
+      table.responsive-table td {
+        display: block;
+        width: 100%;
+      }
+      table.responsive-table {
+        background: transparent;
+      }
+      .table-wrap {
+        background: transparent;
+        border: none;
+      }
+      table.responsive-table tbody tr {
+        background: var(--surface-container-low);
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--rounded-lg);
+        padding: var(--space-sm);
+        margin-bottom: var(--space-sm);
+      }
+      table.responsive-table tbody td {
+        padding: 0.35rem 0.25rem;
+        border-bottom: 1px dashed var(--outline-variant);
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+      table.responsive-table tbody td:last-child {
+        border-bottom: none;
+      }
+      table.responsive-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-ui);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--primary);
+      }
+      .unit-bar-row {
+        grid-template-columns: 58px 1fr 64px;
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+<style>.tabs-wrapper{position:sticky;top:4px;z-index:40;background:var(--background,#fff)}</style>
+
+<style>
+.nav-chip.is-active,.nav-tab.is-active,.jump-chip.is-active,.tab-chip.is-active,.tab-btn.is-active,.chip-btn.is-active,.main-tab-btn.is-active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}
+</style>
+
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            তথ্য ও যোগাযোগ প্রযুক্তি
+          </span>
+          <span class="dossier-meta">বিসিএস ও চাকরির পরীক্ষা সহায়িকা · উৎস: টপিক-পাঠ ও কুইক রিভিশন সামারি</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()">
+          <svg id="theme-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="theme-toggle-label">ডার্ক মোড</span>
+        </button>
+      </div>
+
+      <h1>বিগ ডেটা ও ডেটা সায়েন্স</h1>
+      <p class="intro-text">
+        যে বিশাল, দ্রুতগামী ও বৈচিত্র্যময় ডেটা প্রচলিত ডেটাবেজ ও একটি কম্পিউটারে সামলানো যায় না তা-ই বিগ ডেটা, আর পরিসংখ্যান, প্রোগ্রামিং ও বিষয়জ্ঞানের সমন্বয়ে সেই ডেটা থেকে জ্ঞান ও সিদ্ধান্ত বের করার বিদ্যা হলো ডেটা সায়েন্স।
+      </p>
+
+      <div class="header-stats-row">
+        <span class="stat-badge">বিসিএস প্রিলিতে এসেছে: <span class="num">০</span> বার (নতুন প্রযুক্তির অংশ)</span>
+        <span class="stat-badge">অধ্যয়ন অধ্যায়: <span class="num">৮</span>টি</span>
+        <span class="stat-badge">মডেল টেস্ট: <span class="num">২০</span>টি প্রশ্ন</span>
+        <span class="stat-badge">ফ্ল্যাশকার্ড আয়ত্ত: <span class="num" id="header-mastered-count">০</span> / <span class="num" id="header-total-cards">২০</span></span>
+      </div>
+
+      <nav class="tabs-wrapper" aria-label="অধ্যায় ট্যাবসমূহ">
+        <div class="tabs-list" id="main-tabs">
+          <button type="button" class="tab-btn active" data-tab="tab-summary" onclick="switchTab('tab-summary')">সারসংক্ষেপ</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec1" onclick="switchTab('tab-sec1')">১. পরিচিতি ও স্কেলিং</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec2" onclick="switchTab('tab-sec2')">২. Vs, ধরন ও একক</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec3" onclick="switchTab('tab-sec3')">৩. ইতিহাস</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec4" onclick="switchTab('tab-sec4')">৪. সংরক্ষণ ও প্রক্রিয়াকরণ</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec5" onclick="switchTab('tab-sec5')">৫. ডেটা সায়েন্স ও ধারা</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec6" onclick="switchTab('tab-sec6')">৬. পরিসংখ্যান ও মডেল</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec7" onclick="switchTab('tab-sec7')">৭. গোপনীয়তা ও ব্যবহার</button>
+          <button type="button" class="tab-btn" data-tab="tab-sec8" onclick="switchTab('tab-sec8')">৮. পরীক্ষা প্রস্তুতি</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Sticky Section Chips -->
+    <nav class="sticky-chips-nav" aria-label="দ্রুত যাওয়ার চিপ">
+      <div class="chips-wrap" id="sticky-chips">
+        <span class="chips-label">দ্রুত যান:</span>
+        <button type="button" class="chip-btn active-chip" data-chip="tab-summary" onclick="jumpToSection('tab-summary')">এক নজরে</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec1" onclick="jumpToSection('tab-sec1')">১. স্কেলিং</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec2" onclick="jumpToSection('tab-sec2')">২. Vs ও একক</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec3" onclick="jumpToSection('tab-sec3')">৩. ইতিহাস</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec4" onclick="jumpToSection('tab-sec4')">৪. Hadoop ও Spark</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec5" onclick="jumpToSection('tab-sec5')">৫. CRISP-DM</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec6" onclick="jumpToSection('tab-sec6')">৬. পরিসংখ্যান</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec7" onclick="jumpToSection('tab-sec7')">৭. আইন ও ব্যবহার</button>
+        <button type="button" class="chip-btn" data-chip="tab-sec8" onclick="jumpToSection('tab-sec8')">৮. অচেনা MCQ</button>
+        <button type="button" class="chip-btn" data-chip="quiz-anchor" onclick="jumpToQuiz()">২০টি MCQ পরীক্ষা</button>
+        <button type="button" class="chip-btn" data-chip="flashcard-anchor" onclick="jumpToFlashcards()">ফ্ল্যাশকার্ড</button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <!-- ==================== TAB 0: সারসংক্ষেপ ==================== -->
+      <section id="tab-summary" class="section-panel active">
+        <div class="section-header">
+          <span class="section-kicker">কুইক রিভিশন ও অনুশীলন কেন্দ্র</span>
+          <h2>এক নজরে বিগ ডেটা ও ডেটা সায়েন্স</h2>
+        </div>
+
+        <p>
+          পুরোনো যন্ত্র ও প্রচলিত রিলেশনাল ডেটাবেজের সীমা ছাড়িয়ে যাওয়া ডেটাকে অনেক সাধারণ যন্ত্রে ভাগ করে সংরক্ষণ ও বিশ্লেষণের আধুনিক কাঠামোই বিগ ডেটা। পরীক্ষার আগের দিন দ্রুত ঝালাইয়ের জন্য নিচের মূল বিন্দু, উৎস-যাচাই সতর্কতা, লাইভ তথ্য-অনুসন্ধান, ফ্ল্যাশকার্ড এবং ২০টি MCQ মডেল টেস্ট একত্রে দেওয়া হলো।
+        </p>
+
+        <div class="card-grid">
+          <div class="figure-card accent-top">
+            <span class="card-index">০১ · মূল মডেল</span>
+            <h3 class="card-title">3V: Volume, Velocity, Variety</h3>
+            <p class="card-body">২০০১ সালে ডগ লেনি প্রস্তাব করেন; পরে Veracity ও Value যোগ হয়ে 5V হয়।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <span class="card-index">০২ · প্রক্রিয়াকরণ</span>
+            <h3 class="card-title">Hadoop (২০০৬) ও Spark (২০০৯)</h3>
+            <p class="card-body">গুগলের GFS ও MapReduce-এর (২০০৪) আদলে ডগ কাটিং ও মাইক ক্যাফারেলা Hadoop গড়েন; Spark মেমোরিতে হিসাব করায় দ্রুত।</p>
+          </div>
+          <div class="figure-card accent-top">
+            <span class="card-index">০৩ · সংরক্ষণ ও ধাপ</span>
+            <h3 class="card-title">ETL ও ডেটা ওয়্যারহাউজিং</h3>
+            <p class="card-body">ETL হলো Extract, Transform, Load। বিল ইনমন ডেটা ওয়্যারহাউজিংয়ের জনক; CRISP-DM ছয় ধাপের প্রকল্প চক্র।</p>
+          </div>
+          <div class="figure-card highlight-card">
+            <span class="card-index">০৪ · বাংলাদেশের আইন</span>
+            <h3 class="card-title">৬৩ নং আইন, ২০২৬</h3>
+            <p class="card-body">ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ (১০ এপ্রিল ২০২৬) আগের অধ্যাদেশ দুটি রহিত করে জারি হয়েছে; তথ্য নভেম্বর ২০২৬ পর্যন্ত যাচাইকৃত।</p>
+          </div>
+        </div>
+
+        <div class="source-discrepancy-box">
+          <h3>উৎস-যাচাই ও পরীক্ষার সূক্ষ্ম সতর্কতা (সূত্র: টপিক-পাঠ ও সামারি)</h3>
+          <p>দুটি সূত্রের তথ্যের মধ্যে পরীক্ষায় যেসব সূক্ষ্ম পার্থক্য বা বিভ্রান্তি তৈরি হতে পারে, তার সঠিক ব্যাখ্যা নিচে দেওয়া হলো:</p>
+          <ul>
+            <li><strong>সবচেয়ে বড় একক (ইয়োটাবাইট বনাম কোয়েটাবাইট):</strong> প্রচলিত চাকরির পরীক্ষার MCQ-তে পেটাবাইট, এক্সাবাইট, জেটাবাইট ও ইয়োটাবাইটের মধ্যে উত্তর <strong>ইয়োটাবাইট</strong>। তবে ১৮ নভেম্বর ২০২২-এ SI-তে ronna (<span class="num">১০²⁷</span>) ও quetta (<span class="num">১০³⁰</span>) গৃহীত হওয়ায় বিকল্পে থাকলে বিশ্বের সবচেয়ে বড় একক <strong>quetta (কোয়েটাবাইট)</strong>।</li>
+            <li><strong>১ KB সমান ১০০০ না ১০২৪?:</strong> আন্তর্জাতিক SI মানে ১ kB = ১০০০ বাইট (এবং ১০২৪ বাইট = KiB), কিন্তু বাংলাদেশের পাঠ্যবই ও চাকরির পরীক্ষায় উত্তর <strong>১০২৪ বাইট</strong>।</li>
+            <li><strong>অধ্যাদেশ ২০২৫ বনাম আইন ২০২৬:</strong> পুরোনো বইয়ে থাকা "ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ, ২০২৫ (৬১ নং)" এবং সংশোধন অধ্যাদেশ ২০২৬ (২৩ নং) ধারা ৪৪ বলে রহিত হয়েছে; বর্তমান মূল আইন হলো <strong>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ (৬৩ নং আইন)</strong>। প্রশ্নে কেবল অধ্যাদেশ থাকলে সেই সময়ের প্রেক্ষিতে উত্তর দেবেন।</li>
+            <li><strong>Hadoop কি DBMS?:</strong> কিছু গাইডবইয়ে উদাহরণে থাকলেও Hadoop কোনো DBMS নয়; এটি ফ্রেমওয়ার্ক। এর ওপরে থাকা HBase ও Hive ডেটাবেজের কাজ করে।</li>
+          </ul>
+        </div>
+
+        <h3>এক পাতার দ্রুত রিভিশন ও পূর্ণরূপ</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="global-facts-search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              সব অধ্যায়ের মূল তথ্যে লাইভ খুঁজুন
+            </label>
+            <input type="search" id="global-facts-search" class="search-input" placeholder="যেমন: লেনি, Spark, NoSQL, ১০২৪, মধ্যক, GDPR, ৬৩ নং..." oninput="filterGlobalFacts(this.value)">
+          </div>
+          <span class="search-count" id="global-facts-count">মোট ৪০টি মূল তথ্য দেখানো হচ্ছে</span>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="global-facts-table">
+            <thead>
+              <tr>
+                <th>অধ্যায় / অংশ</th>
+                <th>বিষয় / পরিভাষা</th>
+                <th>মূল তথ্য (মনে রাখুন)</th>
+              </tr>
+            </thead>
+            <tbody id="global-facts-tbody"></tbody>
+          </table>
+          <div class="empty-table-msg" id="global-facts-empty">আপনার খোঁজা শব্দটির সঙ্গে কোনো তথ্য মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>প্রায়ই আসা পূর্ণরূপ (Acronyms)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="table-wrap">
+                <table class="responsive-table">
+                  <thead><tr><th>সংক্ষেপ</th><th>পূর্ণরূপ</th><th>প্রসঙ্গ</th></tr></thead>
+                  <tbody>
+                    <tr><td data-label="সংক্ষেপ"><strong>HDFS</strong></td><td data-label="পূর্ণরূপ">Hadoop Distributed File System</td><td data-label="প্রসঙ্গ">Google-এর GFS-এর আদলে গড়া Hadoop-এর ফাইল ব্যবস্থা</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>YARN</strong></td><td data-label="পূর্ণরূপ">Yet Another Resource Negotiator</td><td data-label="প্রসঙ্গ">Hadoop 2 থেকে যন্ত্রের সম্পদ বণ্টনকারী অংশ</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>ETL</strong></td><td data-label="পূর্ণরূপ">Extract, Transform, Load</td><td data-label="প্রসঙ্গ">উৎস থেকে তুলে রূপান্তর করে ডেটা ওয়্যারহাউজে বসানো</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>OLTP / OLAP</strong></td><td data-label="পূর্ণরূপ">Online Transaction / Analytical Processing</td><td data-label="প্রসঙ্গ">OLTP প্রতিদিনের লেনদেন; OLAP বড় বিশ্লেষণ</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>ACID</strong></td><td data-label="পূর্ণরূপ">Atomicity, Consistency, Isolation, Durability</td><td data-label="প্রসঙ্গ">রিলেশনাল ডেটাবেজের লেনদেন নিয়ম</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>BASE</strong></td><td data-label="পূর্ণরূপ">Basically Available, Soft state, Eventual consistency</td><td data-label="প্রসঙ্গ">অনেক NoSQL ডেটাবেজের নমনীয় নিয়ম</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>CAP</strong></td><td data-label="পূর্ণরূপ">Consistency, Availability, Partition tolerance</td><td data-label="প্রসঙ্গ">এরিক ব্রুয়ারের (২০০০) ছড়ানো ব্যবস্থার উপপাদ্য</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>CRISP-DM</strong></td><td data-label="পূর্ণরূপ">Cross-Industry Standard Process for Data Mining</td><td data-label="প্রসঙ্গ">ডেটা সায়েন্স প্রকল্পের ৬ ধাপের কাঠামো</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>GDPR</strong></td><td data-label="পূর্ণরূপ">General Data Protection Regulation</td><td data-label="প্রসঙ্গ">ইউরোপীয় ইউনিয়নের ডেটা সুরক্ষা আইন (২৫ মে ২০১৮)</td></tr>
+                    <tr><td data-label="সংক্ষেপ"><strong>CAPI / BBS</strong></td><td data-label="পূর্ণরূপ">Computer Assisted Personal Interviewing / বাংলাদেশ পরিসংখ্যান ব্যুরো</td><td data-label="প্রসঙ্গ">২০২২ সালের ডিজিটাল জনশুমারিতে ট্যাবলেটে তথ্য সংগ্রহ</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>ছড়া ও মনে রাখার দ্রুত কৌশল</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>পাঁচ V:</strong> বড় (Volume), দ্রুত (Velocity), নানা রকম (Variety), সত্য (Veracity), দামি (Value)।</li>
+                <li><strong>এককের ক্রম:</strong> কাকা (Kilo) মামা (Mega) গেলেন (Giga) টাকা (Tera) পেতে (Peta), এলেন (Exa) জেঠা (Zetta) ইয়ার (Yotta) নিয়ে — তারপর ২০২২-এর Ronna (R) ও Quetta (Q)।</li>
+                <li><strong>NoSQL-এর চার ধরন:</strong> রেডিসে চাবি (কী-ভ্যালু), মঙ্গোতে দলিল (ডকুমেন্ট), ক্যাসান্ড্রায় কলাম (কলাম-ফ্যামিলি), নিও-তে জাল (গ্রাফ)।</li>
+                <li><strong>MapReduce-এর ক্রম:</strong> কাটো (Split), লেখো (Map), সাজাও (Shuffle), যোগ করো (Reduce)।</li>
+                <li><strong>ACID ও BASE:</strong> ব্যাংকে অ্যাসিড (ACID), ফেসবুক লাইকে বেস (BASE)।</li>
+                <li><strong>CRISP-DM ছয় ধাপ:</strong> ব্যবসা বুঝে ডেটা বুঝি, প্রস্তুত করে মডেল খুঁজি, যাচাই শেষে কাজে লাগাই।</li>
+                <li><strong>ঘণ্টা-রেখার নিয়ম:</strong> স্বাভাবিক বণ্টনে ১ SD = ৬৮%, ২ SD = ৯৫%, ৩ SD = ৯৯.৭%।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard Hub -->
+        <div id="flashcard-anchor">
+          <h3>ফ্ল্যাশকার্ড অনুশীলন (কার্ডে চাপ দিয়ে উত্তর দেখুন)</h3>
+          <p>প্রতিটি অধ্যায় থেকে বাছাই করা গুরুত্বপূর্ণ ফ্ল্যাশকার্ড। কার্ডের ওপর ক্লিক বা ট্যাপ করলে উত্তর উল্টে দেখা যাবে; জানা হয়ে গেলে "আয়ত্ত হয়েছে" বোতামে চাপ দিন।</p>
+          <div class="timeline-filter-row" id="fc-filter-row">
+            <button type="button" class="chip-btn active-chip" onclick="filterFlashcards('all', this)">সব অধ্যায় (<span class="num">২১</span>)</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec1', this)">১. স্কেলিং</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec2', this)">২. Vs ও একক</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec3', this)">৩. ইতিহাস</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec4', this)">৪. সংরক্ষণ</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec5', this)">৫. ধারা</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec6', this)">৬. পরিসংখ্যান</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec7', this)">৭. আইন</button>
+            <button type="button" class="chip-btn" onclick="filterFlashcards('sec8', this)">৮. পরীক্ষা</button>
+          </div>
+          <div class="flashcards-grid" id="hub-flashcards-grid"></div>
+        </div>
+
+        <!-- 20 MCQ Practice Engine -->
+        <div id="quiz-anchor">
+          <h3>বিসিএস ও চাকরি পরীক্ষার মডেল টেস্ট (<span class="num">২০</span>টি MCQ)</h3>
+          <p>আটটি অধ্যায় থেকে সমানুপাতিকভাবে সাজানো ২০টি প্রশ্ন, একবারে একটি করে। উত্তরে চাপ দিলেই তাৎক্ষণিক ব্যাখ্যা ও শেষে অধ্যায়ভিত্তিক নম্বর বিশ্লেষণ পাওয়া যাবে।</p>
+          <div class="quiz-box" id="quiz-container">
+            <div id="quiz-active-view">
+              <div class="quiz-top-bar">
+                <span class="num" id="quiz-counter">প্রশ্ন ১ / ২০</span>
+                <span class="num" id="quiz-live-score">সঠিক: ০</span>
+              </div>
+              <div class="quiz-progress-bar" aria-hidden="true">
+                <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 5%;"></div>
+              </div>
+              <span class="quiz-section-tag" id="quiz-sec-label">অধ্যায়</span>
+              <p class="quiz-question-text" id="quiz-q-text"></p>
+              <div class="quiz-options" id="quiz-options-list"></div>
+              <div class="quiz-feedback" id="quiz-feedback-box"></div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-secondary" onclick="restartQuiz()">নতুন করে শুরু</button>
+                <button type="button" class="btn btn-primary btn-mobile-full" id="quiz-prev-btn" onclick="prevQuestion()" disabled>পূর্ববর্তী প্রশ্ন</button>
+<button type="button" class="btn btn-primary btn-mobile-full" id="quiz-next-btn" onclick="nextQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+              </div>
+            </div>
+
+            <div id="quiz-result-view" style="display: none;">
+              <h3 style="margin-top: 0;">মডেল টেস্টের চূড়ান্ত ফলাফল</h3>
+              <p class="short-lead" id="quiz-final-summary"></p>
+              <div class="breakdown-list" id="quiz-breakdown-list"></div>
+              <button type="button" class="btn btn-primary btn-mobile-full" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            পরীক্ষায় আসে (সারসংক্ষেপ)
+          </h3>
+          <ul>
+            <li>3V মডেল দিয়েছেন ডগ লেনি (২০০১); Vector, Vision, Virus Vs-এ নেই।</li>
+            <li>"Data is the new oil" উক্তিটি ক্লাইভ হাম্বির (২০০৬), বিল গেটসের নয়।</li>
+            <li>ডেটা ওয়্যারহাউজিংয়ের জনক বিল ইনমন; রিলেশনাল ডেটাবেজের জনক এডগার এফ. কড।</li>
+            <li>Apache Spark ইন-মেমোরি প্রসেসিংয়ের কারণে MapReduce-এর চেয়ে অনেক দ্রুত।</li>
+            <li>বাংলাদেশে প্রযোজ্য আইন: ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ (৬৩ নং আইন)।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">বিগ ডেটা হলো স্কেল-আউট প্রযুক্তিতে বিশাল ডেটা রাখা ও প্রক্রিয়াকরণের ভিত্তি, আর ডেটা সায়েন্স হলো পরিসংখ্যান ও মডেল দিয়ে সেখান থেকে সঠিক সিদ্ধান্ত নেওয়ার বিজ্ঞান।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 1: ১. পরিচিতি ও স্কেলিং ==================== -->
+      <section id="tab-sec1" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ১ · মূল পাঠ: এক নজরে ও বিগ ডেটা কী ও কেন</span>
+          <h2>বিগ ডেটা পরিচিতি, স্কেলিং ও ডেটার ৬ ধাপ</h2>
+        </div>
+
+        <p>
+          গুগল, ফেসবুক বা একটি মোবাইল অপারেটর প্রতিদিন যে বিপুল ডেটা পায় তা একটি কম্পিউটারের ডিস্কে ধরে না, আর ধরলেও তা পড়তে দিন পেরিয়ে যায়। এই সমস্যার সমাধান করতেই প্রচলিত এক-যন্ত্রের ডেটাবেজ ছেড়ে বিগ ডেটা প্রযুক্তির উদ্ভব হয়েছে।
+        </p>
+        <p>
+          সমস্যার সমাধান দুইভাবে করা যায়: একটি যন্ত্রকে আরও শক্তিশালী করা হলো <strong>স্কেল-আপ (Vertical Scaling)</strong>, যার খরচ দ্রুত বাড়ে এবং একটি সীমা আছে। আর অনেকগুলো সাধারণ যন্ত্র জুড়ে কাজ ভাগ করে নেওয়া হলো <strong>স্কেল-আউট (Horizontal Scaling)</strong> — বিগ ডেটার সব হাতিয়ার এই দ্বিতীয় পথের ওপর দাঁড়িয়ে আছে।
+        </p>
+
+        <h3>ডেটা প্রবাহের ৬ ধাপ</h3>
+<!-- VISUAL-ICT: flow6 -->
+<div class="ict-visual" data-visual="flow6">
+<h3 class="ict-visual-title">চিত্র: ডেটা প্রবাহের ৬ ধাপের প্রবাহ চিত্র</h3>
+<svg viewBox="0 0 760 542" width="100%" role="img" aria-label="ডেটা প্রবাহের ৬ ধাপের প্রবাহ চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">অধ্যায় ১</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">পরীক্ষায় আসে</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">ডেটা: বিচ্ছিন্ন কাঁচা মান, যেমন</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">তথ্য (Information): প্রাসঙ্গিক অর্থবহ ডে…</text><text x="380" y="270" text-anchor="middle" font-size="18" fill="#b84a39">&#9660;</text><rect x="90" y="276" width="580" height="46" rx="10" fill="#2f3e75" fill-opacity="0.12" stroke="#2f3e75" stroke-width="1.6"/><circle cx="118" cy="299" r="15" fill="#2f3e75"/><text x="118" y="304" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="142" y="304" font-size="15" fill="#17181a">জ্ঞান (Knowledge): সিদ্ধান্ত নেওয়ার মতো…</text><text x="380" y="334" text-anchor="middle" font-size="18" fill="#2f3e75">&#9660;</text><rect x="90" y="340" width="580" height="46" rx="10" fill="#785008" fill-opacity="0.12" stroke="#785008" stroke-width="1.6"/><circle cx="118" cy="363" r="15" fill="#785008"/><text x="118" y="368" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="142" y="368" font-size="15" fill="#17181a">মেটাডেটা (Metadata): ডেটা সম্পর্কে ডেটা,…</text><text x="380" y="398" text-anchor="middle" font-size="18" fill="#785008">&#9660;</text><rect x="90" y="404" width="580" height="46" rx="10" fill="#1f6b48" fill-opacity="0.12" stroke="#1f6b48" stroke-width="1.6"/><circle cx="118" cy="427" r="15" fill="#1f6b48"/><text x="118" y="432" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">7</text><text x="142" y="432" font-size="15" fill="#17181a">বিগ ডেটার সব হাতিয়ার দাঁড়িয়ে আছে হরাইজন্…</text><text x="380" y="462" text-anchor="middle" font-size="18" fill="#1f6b48">&#9660;</text><rect x="90" y="468" width="580" height="46" rx="10" fill="#8a5600" fill-opacity="0.12" stroke="#8a5600" stroke-width="1.6"/><circle cx="118" cy="491" r="15" fill="#8a5600"/><text x="118" y="496" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">8</text><text x="142" y="496" font-size="15" fill="#17181a">ছবি তোলার সময়, তারিখ ও অবস্থানকে বলা হয়…</text></svg>
+</div>
+
+        <div class="card-grid">
+          <div class="figure-card"><span class="card-index">ধাপ ১</span><h4 class="card-title">উৎস</h4><p class="card-body">মানুষের কাজ (পোস্ট, লেনদেন), যন্ত্র (সেন্সর, GPS, সার্ভারের লগ) ও প্রতিষ্ঠান (বিল, রোগীর নথি)। হাতিয়ার: স্মার্টফোন, IoT সেন্সর।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ২</span><h4 class="card-title">সংগ্রহ</h4><p class="card-body">পুরো ফাইল একবারে আনলে ব্যাচ (Batch), আসামাত্র আনলে স্ট্রিম (Stream)। হাতিয়ার: Apache Kafka, ETL/ELT পাইপলাইন।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৩</span><h4 class="card-title">সংরক্ষণ</h4><p class="card-body">গোছানো ডেটা ওয়্যারহাউজে এবং কাঁচা ডেটা ডেটা লেকে রাখা হয়। হাতিয়ার: HDFS, Amazon S3, NoSQL।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৪</span><h4 class="card-title">প্রক্রিয়াকরণ</h4><p class="card-body">ডেটা টেনে না এনে হিসাবকে শত শত যন্ত্রে ডেটার কাছে পাঠানো হয়। হাতিয়ার: MapReduce, Apache Spark, Apache Flink।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৫</span><h4 class="card-title">বিশ্লেষণ</h4><p class="card-body">পরিসংখ্যান, ডেটা মাইনিং ও মেশিন লার্নিং দিয়ে প্যাটার্ন খোঁজা; এটিই ডেটা সায়েন্সের কেন্দ্র। হাতিয়ার: Python, R, SQL।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৬</span><h4 class="card-title">সিদ্ধান্ত</h4><p class="card-body">ফল ড্যাশবোর্ডে দেখানো বা সরাসরি সেবায় (যেমন সন্দেহজনক লেনদেন আটকানো) প্রয়োগ। হাতিয়ার: Tableau, Power BI।</p></div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>বিগ ডেটার তিনটি মূল ভাবনা ও ডেটা বিস্ফোরণের কারণ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>স্কেল-আউট দর্শন থেকে তিনটি মূল ভাবনা আসে: (১) ডেটা অনেক যন্ত্রে ভাগ করে রাখা, (২) যন্ত্র নষ্ট হবে ধরে নিয়ে প্রতিলিপি রাখা, এবং (৩) নেটওয়ার্কে পেটাবাইট ডেটা সরানোর চেয়ে হিসাবকে (ছোট প্রোগ্রাম) ডেটার কাছে পাঠানো।</p>
+              <p>ডেটা বিস্ফোরণের প্রধান কারণগুলো হলো: সবার হাতে স্মার্টফোন ও ইন্টারনেট, সামাজিক মাধ্যম, সেন্সর ও IoT যন্ত্র, সস্তা হার্ড ডিস্ক এবং ভাড়ায় পাওয়া ক্লাউড।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>ডেটা, তথ্য, জ্ঞান ও মেটাডেটার পার্থক্য</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>ডেটা:</strong> বিচ্ছিন্ন কাঁচা মান, যেমন — "৩৮"।</li>
+                <li><strong>তথ্য (Information):</strong> প্রাসঙ্গিক অর্থবহ ডেটা, যেমন — "আজ ঢাকার তাপমাত্রা ৩৮ ডিগ্রি"।</li>
+                <li><strong>জ্ঞান (Knowledge):</strong> সিদ্ধান্ত নেওয়ার মতো উপলব্ধি, যেমন — "এই গরমে বিদ্যুতের চাহিদা বাড়বে"।</li>
+                <li><strong>মেটাডেটা (Metadata):</strong> ডেটা সম্পর্কে ডেটা, যেমন — একটি ছবি তোলার সময়, তারিখ ও স্থান।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3>অধ্যায় ১: মূল তথ্যের সারণি</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec1">এই অধ্যায়ের তথ্যে খুঁজুন</label>
+            <input type="search" id="search-sec1" class="search-input" placeholder="শব্দ লিখুন (যেমন: স্কেল-আউট, মেটাডেটা, ব্যাচ)..." oninput="filterLocalTable('table-sec1', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec1">
+            <thead><tr><th>বিষয়</th><th>বিবরণ</th><th>উদাহরণ / হাতিয়ার</th></tr></thead>
+            <tbody>
+              <tr><td data-label="বিষয়">স্কেল-আপ (Vertical)</td><td data-label="বিবরণ">একই যন্ত্রের ক্ষমতা বাড়ানো; ব্যয়বহুল ও সীমাবদ্ধ</td><td data-label="উদাহরণ / হাতিয়ার">একক সার্ভারে RAM/CPU বাড়ানো</td></tr>
+              <tr><td data-label="বিষয়">স্কেল-আউট (Horizontal)</td><td data-label="বিবরণ">অনেকগুলো সাধারণ যন্ত্র জুড়ে কাজ ভাগ করা</td><td data-label="উদাহরণ / হাতিয়ার">Hadoop, ক্লাউড ক্লাস্টার</td></tr>
+              <tr><td data-label="বিষয়">হিসাব পাঠানোর নীতি</td><td data-label="বিবরণ">ডেটা টেনে না এনে প্রোগ্রামকে ডেটার কাছে পাঠানো</td><td data-label="উদাহরণ / হাতিয়ার">MapReduce, Spark</td></tr>
+              <tr><td data-label="বিষয়">ব্যাচ বনাম স্ট্রিম</td><td data-label="বিবরণ">একবারে ফাইল আনা ব্যাচ; আসামাত্র আনা স্ট্রিম</td><td data-label="উদাহরণ / হাতিয়ার">ETL (ব্যাচ), Kafka (স্ট্রিম)</td></tr>
+              <tr><td data-label="বিষয়">মেটাডেটা</td><td data-label="বিবরণ">ডেটা সম্পর্কে ডেটা</td><td data-label="উদাহরণ / হাতিয়ার">ছবি তোলার সময় ও স্থান</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ১: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec1-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>বিগ ডেটার সব হাতিয়ার দাঁড়িয়ে আছে হরাইজন্টাল স্কেলিং বা স্কেল-আউটের ওপর, স্কেল-আপের ওপর নয়।</li>
+            <li>ছবি তোলার সময়, তারিখ ও অবস্থানকে বলা হয় মেটাডেটা (ডেটা সম্পর্কে ডেটা)।</li>
+            <li>বিগ ডেটায় নেটওয়ার্ক বাঁচাতে পেটাবাইট ডেটা না সরিয়ে হিসাবকে ডেটার কাছে পাঠানো হয়।</li>
+            <li>ডেটা আসামাত্র সংগ্রহ ও প্রক্রিয়াকরণ হলে তা স্ট্রিম (Kafka), আর জমিয়ে করলে ব্যাচ।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">অনেক যন্ত্রে ভাগ ও প্রতিলিপি করে ডেটা রাখা এবং হিসাবকে ডেটার কাছে পাঠানোই বিগ ডেটার মূল স্থাপত্য।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ২. Vs, ধরন ও একক ==================== -->
+      <section id="tab-sec2" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ২ · মূল পাঠ: Vs, ডেটার ধরন ও একক</span>
+          <h2>বিগ ডেটার 5V, ডেটার ৩ ধরন ও এককের ক্রম</h2>
+        </div>
+
+        <p>
+          ২০০১ সালে META Group-এর বিশ্লেষক ডগ লেনি ডেটা ব্যবস্থাপনার চ্যালেঞ্জকে তিনটি মাত্রায় ভাগ করেন: Volume, Velocity ও Variety। তিনি নোটে "Big Data" শব্দটি না লিখলেও পরে এই 3V-ই বিগ ডেটার সংজ্ঞা হয়ে ওঠে; পরবর্তীতে Veracity ও Value যোগ হয়ে 5V (কখনো Variability ও Visualization সহ 7V) প্রচলিত হয়।
+        </p>
+
+        <div class="card-grid">
+          <div class="figure-card accent-top"><span class="card-index">১ম V · আয়তন</span><h4 class="card-title">Volume (কত বেশি?)</h4><p class="card-body">টেরাবাইট ছাড়িয়ে পেটাবাইট ও এক্সাবাইটের হিসাব। উদাহরণ: মোবাইল অপারেটরের কল-রেকর্ড। সমাধান: HDFS, ক্লাউড।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">২য় V · গতি</span><h4 class="card-title">Velocity (কত দ্রুত?)</h4><p class="card-body">অবিরাম আসা ডেটায় তাৎক্ষণিক সাড়া দেওয়া। উদাহরণ: কার্ড জালিয়াতি ধরা। সমাধান: Kafka, Flink, Spark Streaming।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">৩য় V · বৈচিত্র্য</span><h4 class="card-title">Variety (কত রকম?)</h4><p class="card-body">টেবিল, JSON, ছবি, অডিও, ভিডিও একসঙ্গে। উদাহরণ: রোগীর নথি ও এক্স-রে। সমাধান: NoSQL, ডেটা লেক।</p></div>
+          <div class="figure-card"><span class="card-index">৪র্থ V · সত্যতা</span><h4 class="card-title">Veracity (কতটা বিশ্বাসযোগ্য?)</h4><p class="card-body">ভুল, ফাঁক, পক্ষপাত ও বট হিসাব কমানো। সমাধান: ডেটা ক্লিনিং, ডেটা গভর্ন্যান্স।</p></div>
+          <div class="figure-card highlight-card"><span class="card-index">৫ম V · মূল্য</span><h4 class="card-title">Value (কী কাজে লাগে?)</h4><p class="card-body">জমা ডেটার নিজের দাম নেই; দাম আসে সিদ্ধান্ত ও লাভে। উদাহরণ: পণ্যের সুপারিশ। সমাধান: BI, মেশিন লার্নিং।</p></div>
+        </div>
+
+        <div class="source-discrepancy-box">
+          <h3>এক নামের দুই ডগ ও শব্দ জনপ্রিয়তার তথ্য</h3>
+          <p><strong>ডগ লেনি</strong> দিয়েছেন 3V (২০০১), আর <strong>ডগ কাটিং</strong> বানিয়েছেন Hadoop (২০০৬)। অন্যদিকে "Big Data" শব্দটি জনপ্রিয় করার কৃতিত্ব Silicon Graphics-এর <strong>জন ম্যাশে</strong>-র (১৯৯৮)। Vector, Vision, Virus জাতীয় শব্দ Vs-এ নেই।</p>
+        </div>
+
+        <h3>ডেটার এককের ক্রম ও দশমিক-বাইনারি পার্থক্য</h3>
+        <p>প্রতি ধাপে দশমিক হিসাবে মান ১,০০০ গুণ এবং বাইনারি হিসাবে ১,০২৪ গুণ বাড়ে; ধাপ যত ওপরে ওঠে, এই দুই হিসাবের শতকরা ফাঁক তত বড় হয়।</p>
+        <div class="unit-bars">
+          <div class="unit-bar-row"><span class="num">KB (১০³)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 10%;"></div></div><span class="num">ফাঁক ২.৪%</span></div>
+          <div class="unit-bar-row"><span class="num">MB (১০⁶)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 18%;"></div></div><span class="num">ফাঁক ৪.৯%</span></div>
+          <div class="unit-bar-row"><span class="num">GB (১০⁹)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 28%;"></div></div><span class="num">ফাঁক ৭.৪%</span></div>
+          <div class="unit-bar-row"><span class="num">TB (১০¹²)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 37%;"></div></div><span class="num">ফাঁক ১০.০%</span></div>
+          <div class="unit-bar-row"><span class="num">PB (১০¹⁵)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 47%;"></div></div><span class="num">ফাঁক ১২.৬%</span></div>
+          <div class="unit-bar-row"><span class="num">EB (১০¹⁸)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 57%;"></div></div><span class="num">ফাঁক ১৫.৩%</span></div>
+          <div class="unit-bar-row"><span class="num">ZB (১০²¹)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 68%;"></div></div><span class="num">ফাঁক ১৮.১%</span></div>
+          <div class="unit-bar-row"><span class="num">YB (১০²⁴)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 78%;"></div></div><span class="num">ফাঁক ২০.৯%</span></div>
+          <div class="unit-bar-row"><span class="num">RB (১০²⁷)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 89%;"></div></div><span class="num">ফাঁক ২৩.৮%</span></div>
+          <div class="unit-bar-row"><span class="num">QB (১০³⁰)</span><div class="unit-bar-track"><div class="unit-bar-fill" style="width: 100%;"></div></div><span class="num">ফাঁক ২৬.৮%</span></div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>১০০০ বনাম ১০২৪ এবং ইয়োটাবাইট বনাম কোয়েটাবাইট</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>আন্তর্জাতিক SI মানে ১ kB = ১০০০ বাইট এবং ১০২৪ বাইটের নাম KiB (kibibyte); এজন্য ১ TB হার্ড ডিস্ক উইন্ডোজে প্রায় ৯৩১ "GB" দেখায়। তবে বাংলাদেশের বই ও পরীক্ষায় ১০২৪ ও ১০০০ দুটিই থাকলে উত্তর <strong>১০২৪</strong>।</p>
+              <p>১৮ নভেম্বর ২০২২-এ CGPM সম্মেলনে ronna (RB, <span class="num">১০²⁷</span>) ও quetta (QB, <span class="num">১০³⁰</span>) গৃহীত হয়। প্রচলিত চাকরির পরীক্ষার প্রশ্নে YB (ইয়োটাবাইট) সর্বোচ্চ বিকল্প থাকলেও, ২০২২ সাল থেকে সবচেয়ে বড় SI উপসর্গ হলো <strong>quetta</strong>।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>এককের ব্যবহারিক উদাহরণ (KB থেকে ZB)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>KB:</strong> এক পৃষ্ঠা সাধারণ লেখা; <strong>MB:</strong> ফোনের একটি ছবি; <strong>GB:</strong> একটি HD চলচ্চিত্র।</li>
+                <li><strong>TB:</strong> পোর্টেবল হার্ড ডিস্ক (১–২ TB); <strong>PB:</strong> বড় প্রতিষ্ঠানের ভান্ডার (বিগ ডেটার আলাপ এখান থেকে)।</li>
+                <li><strong>EB:</strong> বিশ্বের বড় গবেষণা/ক্লাউড ভান্ডার; <strong>ZB:</strong> সারা বিশ্বে এক বছরের ডেটা (IDC ২০১৮-তে ২০২৫-এর জন্য ১৭৫ ZB পূর্বাভাস দিয়েছিল)।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3>ডেটার ৩ ধরন ও ১০ এককের সারণি</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec2">ধরন বা এককে খুঁজুন</label>
+            <input type="search" id="search-sec2" class="search-input" placeholder="যেমন: JSON, ভিডিও, SQL, জেটাবাইট..." oninput="filterLocalTable('table-sec2', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec2">
+            <thead><tr><th>ধরন</th><th>বৈশিষ্ট্য</th><th>উদাহরণ</th><th>বিশ্লেষণ পদ্ধতি</th></tr></thead>
+            <tbody>
+              <tr><td data-label="ধরন">স্ট্রাকচার্ড (সংগঠিত)</td><td data-label="বৈশিষ্ট্য">স্থির সারি ও কলাম; পূর্বনির্ধারিত ছাঁচ (schema)</td><td data-label="উদাহরণ">রিলেশনাল টেবিল, Excel, CSV</td><td data-label="বিশ্লেষণ পদ্ধতি">SQL দিয়ে সহজে খোঁজা যায়</td></tr>
+              <tr><td data-label="ধরন">সেমি-স্ট্রাকচার্ড (আধা-সংগঠিত)</td><td data-label="বৈশিষ্ট্য">ট্যাগ বা কী দিয়ে চিহ্নিত, কিন্তু স্থির টেবিল নয়</td><td data-label="উদাহরণ">JSON, XML, সার্ভারের লগ, ইমেইল</td><td data-label="বিশ্লেষণ পদ্ধতি">নমনীয়; NoSQL-এ সহজে বসে</td></tr>
+              <tr><td data-label="ধরন">আনস্ট্রাকচার্ড (অসংগঠিত)</td><td data-label="বৈশিষ্ট্য">কোনো পূর্বনির্ধারিত ছাঁচ নেই (পৃথিবীর ডেটার বড় অংশ)</td><td data-label="উদাহরণ">ভিডিও, ছবি, অডিও, PDF, সামাজিক মাধ্যমের পোস্ট</td><td data-label="বিশ্লেষণ পদ্ধতি">NLP, কম্পিউটার ভিশন লাগে</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ২: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec2-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>মূল 3V-এর অন্তর্ভুক্ত নয় এমন বিকল্প: Vector (সঠিক 3V: Volume, Velocity, Variety)।</li>
+            <li>অসংগঠিত ডেটার চেনা উদাহরণ: ভিডিও ফাইল, ছবি, অডিও ও PDF।</li>
+            <li>JSON ও XML হলো আধা-সংগঠিত (semi-structured) ডেটা।</li>
+            <li>পেটা, এক্সা, জেটা, ইয়োটার মধ্যে বড় ইয়োটাবাইট; আর বিকল্পে থাকলে ২০২২ থেকে সবচেয়ে বড় কোয়েটাবাইট (QB)।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">বিগ ডেটা চেনার উপায় হলো 5V, ছাঁচের দিক থেকে পৃথিবীর অধিকাংশ ডেটা অসংগঠিত, এবং এককের ক্রম KMGT PEZY RQ।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ৩. ইতিহাস ==================== -->
+      <section id="tab-sec3" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ৩ · মূল পাঠ: ইতিহাস (১৮৫৪–২০২৬)</span>
+          <h2>ডেটা ও ডেটা সায়েন্সের ঐতিহাসিক সময়রেখা</h2>
+        </div>
+
+        <p>
+          ডেটার চাপ ও বিশ্লেষণের প্রয়োজন নতুন নয় — ১৮৫৪ সালের কলেরা মানচিত্র থেকে শুরু করে ১৮৯০-এর পাঞ্চ কার্ড ট্যাবুলেটর হয়ে ২০২৬ সালের উপাত্ত সুরক্ষা আইন পর্যন্ত ১৭টি মাইলফলক এই অধ্যায়ে সাজানো হয়েছে।
+        </p>
+
+        <div class="timeline-filter-row">
+          <button type="button" class="chip-btn active-chip" onclick="filterTimeline('all', this)">সব যুগ (<span class="num">১৭</span>)</button>
+          <button type="button" class="chip-btn" onclick="filterTimeline('early', this)">ভিত্তি (১৮৫৪–১৯৯৮)</button>
+          <button type="button" class="chip-btn" onclick="filterTimeline('modern', this)">বিগ ডেটা বিপ্লব (২০০১–২০১২)</button>
+          <button type="button" class="chip-btn" onclick="filterTimeline('recent', this)">আইন ও সাম্প্রতিক (২০১৮–২০২৬)</button>
+        </div>
+
+        <div class="timeline-list" id="history-timeline"></div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>"Data is the new oil" — ক্লাইভ হাম্বি (২০০৬)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>২০০৬ সালে Tesco-র Clubcard-এর পেছনের dunnhumby প্রতিষ্ঠানের সহপ্রতিষ্ঠাতা ক্লাইভ হাম্বি বলেন: অপরিশোধিত তেল যেমন সরাসরি গাড়ি চালায় না, তেমনি ডেটারও পরিশোধন লাগে, তবেই মূল্য তৈরি হয়। উক্তিটি বিল গেটস বা স্টিভ জবসের নয়।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>IBM 350 ডিস্ক (১৯৫৬) ও হলেরিথের ট্যাবুলেটর (১৮৯০)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>১৮৯০ সালের মার্কিন আদমশুমারিতে হারমান হলেরিথের পাঞ্চ কার্ড ট্যাবুলেটর ব্যবহৃত হয়, যার প্রতিষ্ঠান পরে IBM-এর অংশ হয়। ১৯৫৬ সালে IBM 305 RAMAC-এর IBM 350 ডিস্কে ৫০টি থালায় মোট ৫০ লাখ অক্ষর ধরত — আলমারির মতো বড় যন্ত্রে ধরত যা, আজ ফোনের একটি ছবিতে লাগে।</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>কে কী দিয়েছেন — পরীক্ষার সারণি</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec3">ব্যক্তি বা অবদানে খুঁজুন</label>
+            <input type="search" id="search-sec3" class="search-input" placeholder="যেমন: ইনমন, কড, টুকি, ডিক্সন..." oninput="filterLocalTable('table-sec3', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec3">
+            <thead><tr><th>ব্যক্তি</th><th>অবদান / স্বীকৃতি</th><th>সাল</th></tr></thead>
+            <tbody>
+              <tr><td data-label="ব্যক্তি">জন স্নো</td><td data-label="অবদান / স্বীকৃতি">লন্ডনের ব্রড স্ট্রিটে কলেরা মানচিত্র দিয়ে পানির পাম্প চিহ্নিত</td><td data-label="সাল"><span class="num">১৮৫৪</span></td></tr>
+              <tr><td data-label="ব্যক্তি">জন টুকি</td><td data-label="অবদান / স্বীকৃতি">ডেটা বিশ্লেষণকে স্বতন্ত্র বিদ্যা বলা ও EDA (১৯৭৭) বই</td><td data-label="সাল"><span class="num">১৯৬২</span></td></tr>
+              <tr><td data-label="ব্যক্তি">এডগার এফ. কড</td><td data-label="অবদান / স্বীকৃতি">রিলেশনাল ডেটাবেজ মডেলের জনক</td><td data-label="সাল"><span class="num">১৯৭০</span></td></tr>
+              <tr><td data-label="ব্যক্তি">বিল ইনমন</td><td data-label="অবদান / স্বীকৃতি">ডেটা ওয়্যারহাউজিংয়ের জনক (Building the Data Warehouse)</td><td data-label="সাল"><span class="num">১৯৯২</span></td></tr>
+              <tr><td data-label="ব্যক্তি">জন ম্যাশে</td><td data-label="অবদান / স্বীকৃতি">"Big Data" শব্দটি জনপ্রিয় করা (Silicon Graphics)</td><td data-label="সাল"><span class="num">১৯৯৮</span></td></tr>
+              <tr><td data-label="ব্যক্তি">এরিক ব্রুয়ার</td><td data-label="অবদান / স্বীকৃতি">CAP উপপাদ্য প্রস্তাব</td><td data-label="সাল"><span class="num">২০০০</span></td></tr>
+              <tr><td data-label="ব্যক্তি">ডগ লেনি</td><td data-label="অবদান / স্বীকৃতি">3V মডেল (Volume, Velocity, Variety)</td><td data-label="সাল"><span class="num">২০০১</span></td></tr>
+              <tr><td data-label="ব্যক্তি">উইলিয়াম ক্লিভল্যান্ড</td><td data-label="অবদান / স্বীকৃতি">"Data Science" বিষয়টির নাম প্রস্তাব</td><td data-label="সাল"><span class="num">২০০১</span></td></tr>
+              <tr><td data-label="ব্যক্তি">ডগ কাটিং ও মাইক ক্যাফারেলা</td><td data-label="অবদান / স্বীকৃতি">Apache Hadoop তৈরি (Nutch প্রকল্প থেকে আলাদা)</td><td data-label="সাল"><span class="num">২০০৬</span></td></tr>
+              <tr><td data-label="ব্যক্তি">ক্লাইভ হাম্বি</td><td data-label="অবদান / স্বীকৃতি">"Data is the new oil" উক্তি</td><td data-label="সাল"><span class="num">২০০৬</span></td></tr>
+              <tr><td data-label="ব্যক্তি">মাতেই জাহারিয়া</td><td data-label="অবদান / স্বীকৃতি">Apache Spark (UC Berkeley AMPLab)</td><td data-label="সাল"><span class="num">২০০৯</span></td></tr>
+              <tr><td data-label="ব্যক্তি">জেমস ডিক্সন</td><td data-label="অবদান / স্বীকৃতি">"Data Lake" শব্দ প্রবর্তন (Pentaho-র CTO)</td><td data-label="সাল"><span class="num">২০১০</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ৩: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec3-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>MapReduce প্রবন্ধ ২০০৪ সালে গুগলের জেফরি ডিন ও সঞ্জয় ঘেমাওয়াত প্রকাশ করেন।</li>
+            <li>"Data Science" বিষয়ের নাম ২০০১ সালে প্রস্তাব করেন উইলিয়াম ক্লিভল্যান্ড; EDA দেন জন টুকি।</li>
+            <li>ডেটা ওয়্যারহাউজিংয়ের জনক বিল ইনমন; রিলেশনাল ডেটাবেজের জনক এডগার এফ. কড।</li>
+            <li>"একুশ শতকের সবচেয়ে আকর্ষণীয় পেশা" (২০১২, HBR) লিখেছিলেন ড্যাভেনপোর্ট ও ডি. জে. পাটিল।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">১৮৫৪-র মানচিত্র থেকে ২০২৬-এর উপাত্ত আইন — মাপ বদলালেও ডেটা থেকে সত্য বের করার মূল প্রয়াসটি একই রয়েছে।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: ৪. সংরক্ষণ ও প্রক্রিয়াকরণ ==================== -->
+      <section id="tab-sec4" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ৪ · মূল পাঠ: সংরক্ষণ (৫) ও প্রক্রিয়াকরণ (৬)</span>
+          <h2>SQL, NoSQL, ওয়্যারহাউজ, লেক, Hadoop ও Spark</h2>
+        </div>
+
+        <p>
+          রিলেশনাল ডেটাবেজ (MySQL, Oracle, PostgreSQL) টেবিল ও SQL-এ চলে এবং লেনদেনে ACID নিয়ম দেয়, কিন্তু এর ছাঁচ কঠিন ও এক যন্ত্রের বাইরে ছড়ানো কঠিন। তাই ছাঁচ-নমনীয় ও বহু যন্ত্রে ছড়ানোর জন্য এল NoSQL (Not Only SQL), যেখানে অনেক ব্যবস্থায় BASE নিয়ম মেনে চলা হয়।
+        </p>
+
+        <h3>NoSQL-এর চার ধরন</h3>
+        <div class="card-grid">
+          <div class="figure-card accent-top"><span class="card-index">১ · কী-ভ্যালু</span><h4 class="card-title">Redis, Amazon DynamoDB</h4><p class="card-body">অভিধানের মতো চাবি ও মান; সবচেয়ে দ্রুত, সেশন ও ক্যাশে কাজে লাগে।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">২ · ডকুমেন্ট</span><h4 class="card-title">MongoDB, CouchDB</h4><p class="card-body">JSON-সদৃশ দলিল; প্রতিটি দলিলের ঘর আলাদা হতে পারে, পণ্য ক্যাটালগে সুবিধাজনক।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">৩ · কলাম-ফ্যামিলি</span><h4 class="card-title">Apache Cassandra, HBase</h4><p class="card-body">বিশাল টেবিল কলামের দলে ভাগ করা; প্রচুর লেখার কাজে ও সময়ক্রমিক ডেটায় ভালো।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">৪ · গ্রাফ</span><h4 class="card-title">Neo4j</h4><p class="card-body">বিন্দু ও সম্পর্ক; বন্ধুত্বের জাল, জালিয়াতির চক্র ও সুপারিশ খোঁজায় কাজে লাগে।</p></div>
+        </div>
+
+        <h3>MapReduce-এর ৪ ধাপ (ঢাকা-পদ্মা-মেঘনা উদাহরণ)</h3>
+<!-- VISUAL-ICT: mapreduce -->
+<div class="ict-visual" data-visual="mapreduce">
+<h3 class="ict-visual-title">চিত্র: MapReduce-এর ৪ ধাপের চিত্র</h3>
+<svg viewBox="0 0 760 286" width="100%" role="img" aria-label="MapReduce-এর ৪ ধাপের চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="20" width="580" height="46" rx="10" fill="#174957" fill-opacity="0.12" stroke="#174957" stroke-width="1.6"/><circle cx="118" cy="43" r="15" fill="#174957"/><text x="118" y="48" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="142" y="48" font-size="15" fill="#17181a">১ · ভাগ (Split): ঢাকা/পদ্মা/মেঘনা ভাগ করে দেওয়া</text><text x="380" y="78" text-anchor="middle" font-size="18" fill="#174957">&#9660;</text><rect x="90" y="84" width="580" height="46" rx="10" fill="#d99000" fill-opacity="0.12" stroke="#d99000" stroke-width="1.6"/><circle cx="118" cy="107" r="15" fill="#d99000"/><text x="118" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="142" y="112" font-size="15" fill="#17181a">২ · ম্যাপ (Map): প্রতিটি শব্দের পাশে ১ — (ঢাকা, ১)</text><text x="380" y="142" text-anchor="middle" font-size="18" fill="#d99000">&#9660;</text><rect x="90" y="148" width="580" height="46" rx="10" fill="#2b6e52" fill-opacity="0.12" stroke="#2b6e52" stroke-width="1.6"/><circle cx="118" cy="171" r="15" fill="#2b6e52"/><text x="118" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="142" y="176" font-size="15" fill="#17181a">৩ · শাফল (Shuffle): একই কী-এর জোড়া এক জায়গায় আসে</text><text x="380" y="206" text-anchor="middle" font-size="18" fill="#2b6e52">&#9660;</text><rect x="90" y="212" width="580" height="46" rx="10" fill="#b84a39" fill-opacity="0.12" stroke="#b84a39" stroke-width="1.6"/><circle cx="118" cy="235" r="15" fill="#b84a39"/><text x="118" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="142" y="240" font-size="15" fill="#17181a">৪ · রিডিউস (Reduce): ঢাকা ৩, পদ্মা ৩, মেঘনা ২, যমুনা ১</text></svg>
+</div>
+
+        <div class="card-grid">
+          <div class="figure-card"><span class="card-index">১ · ভাগ (Split)</span><h4 class="card-title">কাটো</h4><p class="card-body">যন্ত্র ১: ঢাকা/পদ্মা/মেঘনা · যন্ত্র ২: পদ্মা/ঢাকা/পদ্মা · যন্ত্র ৩: মেঘনা/ঢাকা/যমুনা</p></div>
+          <div class="figure-card"><span class="card-index">২ · ম্যাপ (Map)</span><h4 class="card-title">লেখো</h4><p class="card-body">প্রতিটি শব্দের পাশে ১: (ঢাকা, ১), (পদ্মা, ১) জোড়া তৈরি হয়।</p></div>
+          <div class="figure-card"><span class="card-index">৩ · শাফল (Shuffle)</span><h4 class="card-title">সাজাও (সবচেয়ে ব্যয়বহুল)</h4><p class="card-body">নেটওয়ার্ক দিয়ে একই কী-এর জোড়া এক জায়গায় আসে: ঢাকা: ১, ১, ১।</p></div>
+          <div class="figure-card"><span class="card-index">৪ · রিডিউস (Reduce)</span><h4 class="card-title">যোগ করো</h4><p class="card-body">যোগ করে চূড়ান্ত ফল: ঢাকা ৩, পদ্মা ৩, মেঘনা ২, যমুনা ১।</p></div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>HDFS, Hadoop-এর ৩ অংশ এবং MapReduce বনাম Spark</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>ডগ কাটিংয়ের ছেলের খেলনা হাতি থেকে Hadoop-এর নাম। এর মূল ৩ অংশ: <strong>HDFS</strong> (রাখা), <strong>YARN</strong> (সম্পদ ভাগ) এবং <strong>MapReduce</strong> (হিসাব)। HDFS ফাইলকে ব্লকে কাটে (Hadoop 2 থেকে ডিফল্ট <strong>১২৮ MB</strong>) এবং প্রতিটি ব্লকের <strong>৩টি কপি</strong> রাখে। <strong>NameNode</strong> মানচিত্র রাখে (কোন ব্লক কোথায়), <strong>DataNode</strong> আসল ডেটা রাখে।</p>
+              <p><strong>MapReduce</strong> মাঝের ফল ডিস্কে লেখে (জাভায় লেখা, ধীর, ব্যাচ কাজের উপযোগী)। <strong>Apache Spark</strong> মাঝের ফল মেমোরিতে রাখে (Scala-য় লেখা; Python, Java, R থেকে চলে), তাই বারবার চলা হিসাবে অনেক গুণ দ্রুত এবং ব্যাচ ও স্ট্রিম দুটোই করে।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>CAP উপপাদ্য, ACID বনাম BASE, ETL বনাম ELT ও ইনমন-কিমবল</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>CAP উপপাদ্য (এরিক ব্রুয়ার, ২০০০):</strong> Consistency, Availability ও Partition tolerance — তিনটি একসঙ্গে পুরো পাওয়া যায় না; নেটওয়ার্ক ভাঙলে Consistency অথবা Availability বেছে নিতে হয়।</li>
+                <li><strong>ACID vs BASE:</strong> ব্যাংকের স্থানান্তরে কড়া নিয়ম ACID; ফেসবুক লাইকের মতো কাজে নমনীয়তা BASE।</li>
+                <li><strong>ETL vs ELT:</strong> ETL আগে রূপান্তর করে তারপর ওয়্যারহাউজে তোলে; ক্লাউডে সস্তা ভান্ডারে ELT আগে জমা করে পরে রূপান্তর করে।</li>
+                <li><strong>ইনমন বনাম কিমবল:</strong> বিল ইনমন (top-down) আগে কেন্দ্রীয় ওয়্যারহাউজ বানাতে বলেন; রালফ কিমবল (bottom-up) আগে ডেটা মার্ট। জনক বললে উত্তর ইনমন।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3>সংরক্ষণ ও প্রক্রিয়াকরণ হাতিয়ারের সারণি</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec4">ব্যবস্থা বা হাতিয়ার খুঁজুন</label>
+            <input type="search" id="search-sec4" class="search-input" placeholder="যেমন: Kafka, Flink, লেক, Snowflake, Hive..." oninput="filterLocalTable('table-sec4', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec4">
+            <thead><tr><th>ব্যবস্থা / হাতিয়ার</th><th>কাজ ও বৈশিষ্ট্য</th><th>ছাঁচ / উৎস ও উদাহরণ</th></tr></thead>
+            <tbody>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">ডেটাবেজ (OLTP)</td><td data-label="কাজ ও বৈশিষ্ট্য">প্রতিদিনের গোছানো লেনদেন লেখা ও পড়া</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">schema-on-write · ব্যাংকের হিসাব, দোকান</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">ডেটা ওয়্যারহাউজ (OLAP)</td><td data-label="কাজ ও বৈশিষ্ট্য">পুরোনো পরিষ্কার ডেটা জড়ো করে বিশ্লেষণ ও প্রতিবেদন</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">schema-on-write · Snowflake, BigQuery, Redshift</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">ডেটা মার্ট</td><td data-label="কাজ ও বৈশিষ্ট্য">ওয়্যারহাউজের একটি নির্দিষ্ট বিভাগের ছোট অংশ</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">schema-on-write · শুধু বিপণন বিভাগ</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">ডেটা লেক</td><td data-label="কাজ ও বৈশিষ্ট্য">সব ধরনের কাঁচা ডেটা (ছবি, ভিডিওসহ) জমা</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">schema-on-read · HDFS, Amazon S3</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">লেকহাউজ</td><td data-label="কাজ ও বৈশিষ্ট্য">লেকের সস্তা ভান্ডার ও ওয়্যারহাউজের শৃঙ্খলা</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">দুটোই · Databricks, Delta Lake</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">Hive ও HBase</td><td data-label="কাজ ও বৈশিষ্ট্য">Hive SQL-সদৃশ ভাষায় খোঁজে; HBase কলামভিত্তিক NoSQL</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">Hive (Facebook), HBase (Google Bigtable আদলে)</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">Apache Kafka ও Flink</td><td data-label="কাজ ও বৈশিষ্ট্য">Kafka তাৎক্ষণিক বার্তা বহন; Flink আসামাত্র স্ট্রিম প্রক্রিয়াকরণ</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">Kafka (LinkedIn), Flink (বার্লিনের প্রকল্প)</td></tr>
+              <tr><td data-label="ব্যবস্থা / হাতিয়ার">Apache Spark ও Cassandra</td><td data-label="কাজ ও বৈশিষ্ট্য">Spark মেমোরিতে দ্রুত (SQL, MLlib, গ্রাফ); Cassandra কলাম-ফ্যামিলি</td><td data-label="ছাঁচ / উৎস ও উদাহরণ">Spark (UC Berkeley AMPLab), Cassandra (Facebook)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ৪: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec4-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>HDFS-এ ডিফল্ট ব্লকের মাপ ১২৮ MB ও প্রতিটি ব্লকের ৩টি কপি থাকে; NameNode রাখে মানচিত্র, DataNode রাখে আসল ডেটা।</li>
+            <li>NoSQL উদাহরণ: MongoDB (ডকুমেন্ট), Redis (কী-ভ্যালু), Cassandra (কলাম), Neo4j (গ্রাফ)। MySQL/Oracle SQL-নির্ভর।</li>
+            <li>ডেটা লেকে ছাঁচ বসে পড়ার সময় (schema-on-read); ওয়্যারহাউজে লেখার আগে (schema-on-write)।</li>
+            <li>Kafka LinkedIn-এ, Hive ও Cassandra Facebook-এ তৈরি; Spark লেখা Scala ভাষায়।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">গোছানো বিশ্লেষণে ওয়্যারহাউজ ও SQL, কাঁচা ও বিচিত্র ডেটায় লেক ও NoSQL, আর দ্রুত মেমোরি-ভিত্তিক হিসাবের জন্য Spark সেরা।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: ৫. ডেটা সায়েন্স ও ধারা ==================== -->
+      <section id="tab-sec5" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ৫ · মূল পাঠ: ডেটা সায়েন্স (৭) ও কাজের ধারা (৮)</span>
+          <h2>পেশা, হাতিয়ার, বিশ্লেষণের ধাপ ও CRISP-DM</h2>
+        </div>
+
+        <p>
+          ডেটা সায়েন্স হলো প্রোগ্রামিং দক্ষতা, পরিসংখ্যান ও গণিত, এবং বিষয়জ্ঞান — এই তিন দক্ষতার মিলন। ড্রু কনওয়ের ২০১০ সালের ভেন চিত্র অনুযায়ী, পরিসংখ্যান না জেনে শুধু কোড ও বিষয়জ্ঞান ব্যবহার করলে ভুল সিদ্ধান্তের ঝুঁকি থাকে, যার নাম "বিপদসীমা"।
+        </p>
+
+        <div class="venn-container">
+          <svg class="venn-svg" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ডেটা সায়েন্সের তিন দক্ষতার ভেন চিত্র">
+            <circle cx="155" cy="115" r="88" fill="var(--primary)" fill-opacity="0.16" stroke="var(--primary)" stroke-width="2"/>
+            <circle cx="265" cy="115" r="88" fill="var(--data-3)" fill-opacity="0.16" stroke="var(--data-3)" stroke-width="2"/>
+            <circle cx="210" cy="198" r="88" fill="var(--highlight-accent)" fill-opacity="0.22" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="115" y="90" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="middle">প্রোগ্রামিং</text>
+            <text x="115" y="108" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">(কোড ও হ্যাকিং)</text>
+            <text x="305" y="90" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="middle">পরিসংখ্যান</text>
+            <text x="305" y="108" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="11" fill="var(--on-surface-variant)" text-anchor="middle">ও গণিত</text>
+            <text x="210" y="254" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="13" font-weight="700" fill="var(--on-surface)" text-anchor="middle">বিষয়জ্ঞান (Domain)</text>
+            <text x="210" y="148" font-family="Noto Serif Bengali, serif" font-size="13" font-weight="700" fill="var(--primary)" text-anchor="middle">ডেটা সায়েন্স</text>
+            <text x="166" y="176" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="11" font-weight="700" fill="var(--error)" text-anchor="middle">বিপদসীমা</text>
+            <text x="256" y="176" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">গবেষণা</text>
+            <text x="210" y="95" font-family="Hind Siliguri, Noto Sans Bengali, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface)" text-anchor="middle">মেশিন লার্নিং</text>
+          </svg>
+        </div>
+
+        <h3>CRISP-DM-এর ছয় ধাপ (১৯৯৬–২০০০)</h3>
+<!-- VISUAL-ICT: crispdm -->
+<div class="ict-visual" data-visual="crispdm">
+<h3 class="ict-visual-title">চিত্র: CRISP-DM-এর ছয় ধাপের চক্র চিত্র</h3>
+<svg viewBox="0 0 760 430" width="100%" role="img" aria-label="CRISP-DM-এর ছয় ধাপের চক্র চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><circle cx="380" cy="210" r="118" fill="none" stroke="#174957" stroke-width="2" stroke-dasharray="6 6"/><circle cx="380" cy="60" r="17" fill="#174957"/><text x="380" y="65" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1</text><text x="380" y="-2" text-anchor="middle" font-size="13.5" fill="#17181a">ব্যবসা বোঝা</text><circle cx="510" cy="135" r="17" fill="#d99000"/><text x="510" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2</text><text x="564" y="104" text-anchor="middle" font-size="13.5" fill="#17181a">ডেটা বোঝা</text><circle cx="510" cy="285" r="17" fill="#2b6e52"/><text x="510" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3</text><text x="564" y="316" text-anchor="middle" font-size="13.5" fill="#17181a">ডেটা প্রস্তুতি</text><circle cx="380" cy="360" r="17" fill="#b84a39"/><text x="380" y="365" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4</text><text x="380" y="422" text-anchor="middle" font-size="13.5" fill="#17181a">মডেল গঠন</text><circle cx="250" cy="285" r="17" fill="#2f3e75"/><text x="250" y="290" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">5</text><text x="196" y="316" text-anchor="middle" font-size="13.5" fill="#17181a">মূল্যায়ন</text><circle cx="250" cy="135" r="17" fill="#785008"/><text x="250" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">6</text><text x="196" y="104" text-anchor="middle" font-size="13.5" fill="#17181a">প্রয়োগ</text><text x="380" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#174957">CRISP-DM-এর ছয় ধাপের চক্</text></svg>
+</div>
+
+        <div class="card-grid">
+          <div class="figure-card"><span class="card-index">ধাপ ১</span><h4 class="card-title">ব্যবসা বোঝা (Business Understanding)</h4><p class="card-body">সমস্যা ও লক্ষ্য ঠিক করা (যেমন: প্রতারণা অর্ধেকে নামানো, সৎ গ্রাহক না আটকানো)।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ২</span><h4 class="card-title">ডেটা বোঝা (Data Understanding)</h4><p class="card-body">কী ডেটা আছে ও মান কেমন দেখা; এখানেই Exploratory Data Analysis (EDA) চলে।</p></div>
+          <div class="figure-card highlight-card"><span class="card-index">ধাপ ৩ · সবচেয়ে সময়সাপেক্ষ</span><h4 class="card-title">ডেটা প্রস্তুতি (Data Preparation)</h4><p class="card-body">পরিষ্কার করা, মেলানো ও নতুন বৈশিষ্ট্য (feature) বানানো।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৪</span><h4 class="card-title">মডেল গঠন (Modeling)</h4><p class="card-body">অ্যালগরিদম বেছে ডেটায় প্রশিক্ষণ দেওয়া (যেমন: শ্রেণিবিন্যাস মডেল)।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৫</span><h4 class="card-title">মূল্যায়ন (Evaluation)</h4><p class="card-body">প্রথম ধাপের লক্ষ্য পূরণ হলো কি না তা নতুন ডেটায় পরীক্ষা করা; নইলে গোড়ায় ফেরা।</p></div>
+          <div class="figure-card"><span class="card-index">ধাপ ৬</span><h4 class="card-title">প্রয়োগ (Deployment)</h4><p class="card-body">আসল ব্যবস্থায় বসানো ও নজরে রাখা (যেমন: তাৎক্ষণিক ঝুঁকির নম্বর দেওয়া)।</p></div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>বিশ্লেষণের ৪ ধাপ, ডেটা মাইনিংয়ের ৫ কাজ ও ডেটা পরিষ্কারের ৫ সমস্যা</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>বিশ্লেষণের ৪ ধাপ (ক্রমে কঠিন ও দামি):</strong> বর্ণনামূলক (Descriptive: কী ঘটেছে?), নির্ণয়মূলক (Diagnostic: কেন ঘটেছে?), পূর্বাভাসমূলক (Predictive: কী ঘটতে পারে?), নির্দেশমূলক (Prescriptive: কী করা উচিত?)।</p>
+              <p><strong>ডেটা মাইনিং (KDD প্রক্রিয়ার ধাপ):</strong> (১) শ্রেণিবিন্যাস (স্প্যাম নাকি নয়), (২) রিগ্রেশন (সংখ্যা অনুমান), (৩) ক্লাস্টারিং (K-means, অজানা দল খোঁজা), (৪) অ্যাসোসিয়েশন রুল (Apriori, চাল কিনলে ডাল কেনা), (৫) অ্যানোমালি শনাক্তকরণ (রাত ৩টায় অচেনা যন্ত্র থেকে বড় লেনদেন)। ডেটা এন্ট্রি বা ব্যাকআপ ডেটা মাইনিং নয়।</p>
+              <p><strong>ডেটা পরিষ্কারের ৫ সমস্যা ও GIGO:</strong> ফাঁকা ঘর, ডুপ্লিকেট সারি, ভিন্ন লেখা (ঢাকা/Dhaka/DHAKA), ভুল ধরন, অস্বাভাবিক মান (বয়স ৫০০)। Garbage In, Garbage Out (GIGO) — খারাপ ডেটা দিলে খারাপ ফলই বের হয়।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>পেশা, প্রোগ্রামিং ভাষা ও ভিজ্যুয়ালাইজেশন চার্ট বাছাই</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>R ভাষাটি বিশেষভাবে পরিসংখ্যানের জন্য নিউজিল্যান্ডের অকল্যান্ড বিশ্ববিদ্যালয়ের <strong>রস ইহাকা ও রবার্ট জেন্টলম্যান</strong> তৈরি করেন (S ভাষার ধারায়)। Python সাধারণ কাজের হলেও pandas, NumPy ও scikit-learn-এর কারণে সবচেয়ে জনপ্রিয়। চার্ট টুল: Tableau (Salesforce), Power BI (Microsoft), Looker (Google); ML ফ্রেমওয়ার্ক: TensorFlow (Google), PyTorch (Meta)।</p>
+              <p><strong>চার্ট নির্বাচন:</strong> সময়ের পরিবর্তন = রেখাচিত্র (Line); দল তুলনা = দণ্ডচিত্র (Bar); মোটের অংশ = পাই চার্ট; একটি চলকের বণ্টন = হিস্টোগ্রাম/বক্স প্লট; দুই চলকের সম্পর্ক = স্ক্যাটার প্লট; স্থানভেদে মান = কোরোপ্লেথ মানচিত্র (জন স্নো ১৮৫৪, ফ্লোরেন্স নাইটিঙ্গেল ক্রিমিয়ার যুদ্ধের পোলার এরিয়া চিত্র)।</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>পেশা ও হাতিয়ারের সারণি</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec5">পেশা বা হাতিয়ারে খুঁজুন</label>
+            <input type="search" id="search-sec5" class="search-input" placeholder="যেমন: ইঞ্জিনিয়ার, Tableau, স্ক্যাটার, Apriori..." oninput="filterLocalTable('table-sec5', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec5">
+            <thead><tr><th>পেশা / কাজ</th><th>মূল দায়িত্ব</th><th>প্রধান হাতিয়ার</th></tr></thead>
+            <tbody>
+              <tr><td data-label="পেশা / কাজ">ডেটা ইঞ্জিনিয়ার</td><td data-label="মূল দায়িত্ব">পাইপলাইন ও ভান্ডার বানান, ডেটা জায়গামতো পৌঁছান</td><td data-label="প্রধান হাতিয়ার">SQL, Spark, Kafka, ক্লাউড</td></tr>
+              <tr><td data-label="পেশা / কাজ">ডেটা অ্যানালিস্ট</td><td data-label="মূল দায়িত্ব">যা ঘটেছে তা হিসাব, প্রতিবেদন ও ড্যাশবোর্ড বানান</td><td data-label="প্রধান হাতিয়ার">SQL, Excel, Tableau, Power BI</td></tr>
+              <tr><td data-label="পেশা / কাজ">ডেটা সায়েন্টিস্ট</td><td data-label="মূল দায়িত্ব">প্রশ্ন গড়েন, পরিসংখ্যান ও মডেলে পূর্বাভাস দেন</td><td data-label="প্রধান হাতিয়ার">Python, R, পরিসংখ্যান, মেশিন লার্নিং</td></tr>
+              <tr><td data-label="পেশা / কাজ">ML ইঞ্জিনিয়ার</td><td data-label="মূল দায়িত্ব">প্রশিক্ষিত মডেলকে আসল সেবায় চালু রাখেন</td><td data-label="প্রধান হাতিয়ার">Python, ক্লাউড, PyTorch, TensorFlow</td></tr>
+              <tr><td data-label="পেশা / কাজ">চার্ট ও ড্যাশবোর্ড</td><td data-label="মূল দায়িত্ব">ফলাফল দৃশ্যমান করা ও ভুল ধরা</td><td data-label="প্রধান হাতিয়ার">Tableau, Power BI, Looker, Matplotlib, ggplot2</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ৫: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec5-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>CRISP-DM-এ "ডেটা প্রস্তুতি"-র ঠিক পরের ধাপ মডেল গঠন; আর সবচেয়ে বেশি সময় লাগে ডেটা প্রস্তুতি/পরিষ্কারে।</li>
+            <li>পরিসংখ্যানিক বিশ্লেষণের জন্য তৈরি বিশেষ ভাষা R (স্রষ্টা: রস ইহাকা ও রবার্ট জেন্টলম্যান)।</li>
+            <li>দুই চলকের সম্পর্ক দেখাতে স্ক্যাটার প্লট, আর সময়ের সঙ্গে পরিবর্তনে রেখাচিত্র ব্যবহৃত হয়।</li>
+            <li>Tableau ও Power BI হলো ডেটা ভিজ্যুয়ালাইজেশন টুল; বিশাল ডেটায় লুকানো প্যাটার্ন খোঁজাই ডেটা মাইনিং।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">সঠিক প্রশ্ন থেকে CRISP-DM চক্র অনুসরণ করে পরিষ্কার ডেটায় মডেল বসালেই ডেটা সায়েন্স বাস্তব মূল্য তৈরি করে।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: ৬. পরিসংখ্যান ও মডেল ==================== -->
+      <section id="tab-sec6" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ৬ · মূল পাঠ: পরিসংখ্যান (৯) ও মডেল মূল্যায়ন (১০)</span>
+          <h2>পরিসংখ্যানের মাপনী, বণ্টন, নমুনা ও কনফিউশন ম্যাট্রিক্স</h2>
+        </div>
+
+        <p>
+          বর্ণনামূলক পরিসংখ্যান হাতের ডেটাকে সংক্ষেপে তুলে ধরে, আর আনুমানিক পরিসংখ্যান নমুনা দেখে পুরো জনগোষ্ঠী সম্পর্কে সিদ্ধান্ত টানে। একটি চরম মান (যেমন অফিসে পরিচালকের বিশাল বেতন) গড়কে টেনে নিয়ে যায়, কিন্তু <strong>মধ্যক (Median)</strong> প্রায় নড়ে না — তাই আয় বা বাড়িভাড়ায় মধ্যক বেশি অর্থবহ।
+        </p>
+
+        <div class="card-grid">
+          <div class="figure-card accent-top"><span class="card-index">স্বাভাবিক বণ্টন</span><h4 class="card-title">৬৮ – ৯৫ – ৯৯.৭ নিয়ম</h4><p class="card-body">ঘণ্টা-রেখায় গড়ের দুপাশে ১ SD-তে প্রায় ৬৮%, ২ SD-তে প্রায় ৯৫%, ৩ SD-তে প্রায় ৯৯.৭% মান থাকে।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">হিসাবের উদাহরণ</span><h4 class="card-title">২, ৪, ৪, ৪, ৫, ৫, ৭, ৯</h4><p class="card-body">গড় = ৪০/৮ = ৫; দূরত্বের বর্গের যোগফল = ৩২; ভেদাঙ্ক = ৩২/৮ = ৪; পরিমিত ব্যবধান (SD) = √৪ = ২।</p></div>
+          <div class="figure-card highlight-card"><span class="card-index">সহসম্পর্ক বনাম কারণ</span><h4 class="card-title">Pearson's r (−১ থেকে +১)</h4><p class="card-body">গরমে আইসক্রিম বিক্রি ও পানিতে ডোবা একসঙ্গে বাড়লেও আইসক্রিম ডোবায় না; গরম হলো Confounder। প্রমাণ করতে লাগে A/B test।</p></div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>নমুনায়নের ৫ পদ্ধতি, বড় নমুনার ভুল ও সিম্পসনের প্যারাডক্স</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>৫ নমুনা পদ্ধতি:</strong> সরল দৈব (লটারি), স্তরিত (গ্রাম-শহর ভাগ করে), নিয়মতান্ত্রিক (প্রতি দশম জন), গুচ্ছ (কয়েকটি এলাকার সবাই), সুবিধাজনক (হাতের কাছের জন — পক্ষপাতের ঝুঁকি সবচেয়ে বেশি)।</p>
+              <p><strong>বড় নমুনাই ভালো নয়:</strong> ১৯৩৬ সালের মার্কিন নির্বাচনে Literary Digest ২৪ লাখ মানুষের সাড়ায় ভুল করে রুজভেল্ট হারবেন বলেছিল, কিন্তু জর্জ গ্যালাপ ৫০ হাজার সঠিক নমুনায় বিজয়ীর নাম বলেন। ডেটা বড় হলেই পক্ষপাত দূর হয় না।</p>
+              <p><strong>অ্যানসকম্বের চতুষ্টয় (১৯৭৩) ও সিম্পসনের প্যারাডক্স:</strong> ৪টি ডেটাসেটে গড় ও সহসম্পর্ক (০.৮২) এক হলেও চার্ট আলাদা। আবার সিম্পসনের প্যারাডক্সে কোচিং ক সহজ (৯৫% বনাম ৯০%) ও কঠিন (৩০% বনাম ২৫%) দুই পরীক্ষায় এগিয়ে থেকেও মোটে (৪১% বনাম ৭৯%) পিছিয়ে থাকে।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>মডেল যাচাই: ওভারফিটিং, কনফিউশন ম্যাট্রিক্স ও ৯৯.৯% নির্ভুলতার ফাঁদ</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>প্রশিক্ষণ ডেটা মুখস্থ করে নতুন টেস্ট ডেটায় ব্যর্থ হওয়া হলো <strong>ওভারফিটিং</strong>, আর এত সরল মডেল যে প্যাটার্নই ধরে না তা <strong>আন্ডারফিটিং</strong>। হাইপোথিসিস টেস্টে p-মানের প্রচলিত সীমা ০.০৫; প্রভাব না থাকলে আছে বলা Type I (মিথ্যা ইতিবাচক) ও থাকলে না ধরা Type II ভুল।</p>
+              <p><strong>২০টি লেনদেনের উদাহরণ (TP ৫, FP ৩, FN ১, TN ১১):</strong> Accuracy = ৮০% (মোট কত ঠিক), Precision = ৬৩% (আটকানোগুলোর কত ভাগ সত্যি প্রতারণা — ভুল আটকের খরচ বেশি হলে জরুরি), Recall = ৮৩% (আসল প্রতারণার কত ধরা পড়ল — রোগ পরীক্ষায় জরুরি)। হাজারে ১টি প্রতারণা হলে সবাইকে "বৈধ" বলা মডেলের Accuracy ৯৯.৯% হলেও তা একটিও প্রতারণা ধরে না।</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>পরিসংখ্যানের ৪ মাপনী (Scale) সারণি</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec6">মাপনী বা পরিমাপ খুঁজুন</label>
+            <input type="search" id="search-sec6" class="search-input" placeholder="যেমন: নামিক, প্রচুরক, মধ্যক, তাপমাত্রা..." oninput="filterLocalTable('table-sec6', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec6">
+            <thead><tr><th>মাপনী</th><th>বৈশিষ্ট্য</th><th>উদাহরণ</th><th>উপযুক্ত কেন্দ্রের মাপ</th></tr></thead>
+            <tbody>
+              <tr><td data-label="মাপনী">নামিক (Nominal)</td><td data-label="বৈশিষ্ট্য">শুধু নাম, কোনো ক্রম নেই</td><td data-label="উদাহরণ">লিঙ্গ, জেলা, রক্তের গ্রুপ</td><td data-label="উপযুক্ত কেন্দ্রের মাপ">প্রচুরক (Mode)</td></tr>
+              <tr><td data-label="মাপনী">ক্রমিক (Ordinal)</td><td data-label="বৈশিষ্ট্য">ক্রম আছে, কিন্তু ব্যবধান সমান নয়</td><td data-label="উদাহরণ">প্রথম/দ্বিতীয়, GPA গ্রেড</td><td data-label="উপযুক্ত কেন্দ্রের মাপ">মধ্যক (Median)</td></tr>
+              <tr><td data-label="মাপনী">ব্যবধান (Interval)</td><td data-label="বৈশিষ্ট্য">ব্যবধান সমান, প্রকৃত শূন্য নেই</td><td data-label="উদাহরণ">সেলসিয়াস তাপমাত্রা</td><td data-label="উপযুক্ত কেন্দ্রের মাপ">গড় (Mean)</td></tr>
+              <tr><td data-label="মাপনী">অনুপাত (Ratio)</td><td data-label="বৈশিষ্ট্য">প্রকৃত শূন্য আছে</td><td data-label="উদাহরণ">আয়, বয়স, ওজন</td><td data-label="উপযুক্ত কেন্দ্রের মাপ">গড় (চরম মান থাকলে মধ্যক)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ৬: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec6-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>চরম মানে সবচেয়ে কম নড়ে মধ্যক (Median); রক্তের গ্রুপের মতো নামিক চলকে কেবল প্রচুরক অর্থবহ।</li>
+            <li>স্বাভাবিক বণ্টনে ১ SD-তে প্রায় ৬৮%, ২ SD-তে ৯৫% এবং ৩ SD-তে ৯৯.৭% মান থাকে।</li>
+            <li>সহসম্পর্ক সহগ r-এর সীমা −১ থেকে +১; সহসম্পর্ক মানেই কারণ (causation) নয়।</li>
+            <li>দুর্লভ ঘটনা (যেমন রোগ বা প্রতারণা) ধরতে কেবল Accuracy নয়, Recall ও Precision দেখতে হয়।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">চলকের ধরন ও চরম মান বিবেচনায় পরিসংখ্যানের মাপ বাছা এবং প্রশিক্ষণের বাইরের ডেটায় মডেল যাচাই করাই নির্ভুল বিশ্লেষণের শর্ত।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: ৭. গোপনীয়তা, আইন ও ব্যবহার ==================== -->
+      <section id="tab-sec7" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ৭ · মূল পাঠ: গোপনীয়তা ও আইন (১১) এবং ব্যবহার (১২)</span>
+          <h2>উপাত্ত গোপনীয়তা, সুরক্ষা আইন ২০২৬ ও বাস্তব ব্যবহার</h2>
+        </div>
+
+        <p>
+          নাম মুছে ফেললেও ডেটা নিরাপদ হয় না। লাতানিয়া সুইনির গবেষণায় যুক্তরাষ্ট্রের প্রায় ৮৭% মানুষকে (১৯৯০-এর শুমারিতে; ২০০০-এ প্রায় ৬৩%) শুধু ZIP কোড, লিঙ্গ ও জন্মতারিখ দিয়ে শনাক্ত করা যেত। নিচের ইন্টারেক্টিভ ল্যাবে প্রতিবেশী ২৮ বছর বয়সী ধানমন্ডির নারীর রোগ কীভাবে নাম ছাড়াই বের হয় ও k-anonymity কীভাবে বাঁচায় তা পরীক্ষা করুন।
+        </p>
+
+        <!-- Interactive Privacy / k-anonymity Lab -->
+        <div class="privacy-lab">
+          <h3 style="margin-top: 0;">ইন্টারেক্টিভ পুনঃশনাক্তকরণ ও k-anonymity পরীক্ষক</h3>
+          <p style="margin-bottom: var(--space-sm);">আক্রমণকারী জানে: প্রতিবেশী নারীটির বয়স ২৮, থাকেন ধানমন্ডিতে। হাসপাতালের তালিকায় নাম নেই। তথ্য টগল করে মিল দেখুন:</p>
+          <div class="privacy-controls">
+            <button type="button" class="toggle-pill on" id="priv-btn-area" onclick="togglePrivacy('area')">এলাকা জানে: চালু</button>
+            <button type="button" class="toggle-pill on" id="priv-btn-age" onclick="togglePrivacy('age')">বয়স জানে: চালু</button>
+            <button type="button" class="toggle-pill on" id="priv-btn-gender" onclick="togglePrivacy('gender')">লিঙ্গ জানে: চালু</button>
+            <button type="button" class="toggle-pill" id="priv-btn-kanon" onclick="togglePrivacy('kanon')">k-anonymity সাধারণীকরণ: বন্ধ</button>
+          </div>
+          <div class="privacy-status exposed" id="privacy-status-box">মিলছে ১ জন। নাম ছাড়াই তাঁর রোগ জানা গেল: ডায়াবেটিস।</div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table class="responsive-table" id="privacy-table">
+              <thead><tr><th>সারি</th><th>এলাকা</th><th>বয়স</th><th>লিঙ্গ</th><th>রোগ</th></tr></thead>
+              <tbody id="privacy-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ (৬৩ নং আইন) ও GDPR (২০১৮)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>আইনের নাম ও তারিখ:</strong> ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ (২০২৬ সনের ৬৩ নং আইন), তারিখ ১০ এপ্রিল ২০২৬।</li>
+                <li><strong>রহিত ও কার্যকর:</strong> ধারা ৪৪ অনুযায়ী ২০২৫-এর ৬১ নং ও ২০২৬-এর ২৩ নং অধ্যাদেশ রহিত; ৬ নভেম্বর ২০২৫ থেকে কার্যকর গণ্য (ধারা ২৩ ও ৩১–৩৫ ১৮ মাস পর)।</li>
+                <li><strong>মূল ভাবনা ও শব্দ:</strong> ব্যক্তিগত উপাত্ত ব্যক্তির "মালিকানাধীন"; উপাত্তধারী (data subject), উপাত্ত-জিম্মাদার (data-fiduciary), প্রক্রিয়াকারী।</li>
+                <li><strong>নিয়ন্ত্রক ও অধিকার:</strong> জাতীয় উপাত্ত ব্যবস্থাপনা কর্তৃপক্ষ (জাতীয় উপাত্ত ব্যবস্থাপনা আইন, ২০২৬-এর ধারা ৮ অনুযায়ী); ধারা ১৩-এ উপাত্ত জানা, সংশোধন ও সম্মতি প্রত্যাহারের অধিকার; শিশুর বয়স ১৮ বছরের কম হলে অভিভাবকের সম্মতি।</li>
+                <li><strong>জরিমানা:</strong> অধিকার পূরণে ব্যর্থ হলে অনধিক ২৫ লাখ টাকা; গুরুত্বপূর্ণ উপাত্ত-জিম্মাদারের ক্ষেত্রে অনধিক ৫০ লাখ টাকা।</li>
+                <li><strong>GDPR (ইউরোপ, ২৫ মে ২০১৮):</strong> ফাঁসের ৭২ ঘণ্টার মধ্যে জানানো, মুছে ফেলার অধিকার (অনুচ্ছেদ ১৭), সর্বোচ্চ জরিমানা ২ কোটি ইউরো বা বিশ্বব্যাপী বার্ষিক টার্নওভারের ৪%।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>বাংলাদেশে ডেটার প্রতিষ্ঠান (BBS, ডিজিটাল শুমারি ২০২২) ও মহাসেন-ফ্লু শিক্ষা</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS):</strong> গঠিত ১৯৭৪ সালের আগস্টে; ভিত্তি পরিসংখ্যান আইন ২০১৩। স্বাধীন দেশের প্রথম শুমারি ১৯৭৪ সালে। ২০২২ সালের প্রথম ডিজিটাল শুমারিতে (ট্যাবলেটে CAPI) প্রাথমিক জনসংখ্যা ১৬ কোটি ৫১ লাখ ও চূড়ান্ত প্রতিবেদনে প্রায় <strong>১৬ কোটি ৯৮ লাখ</strong>। জাতীয় ডেটা সেন্টার ও কম্পিউটার কাজ দেখে <strong>BCC</strong>, টেলিযোগাযোগ নিয়ন্ত্রক <strong>BTRC</strong>, ডিজিটাল সেবা উদ্ভাবনে <strong>a2i</strong>।</p>
+              <p><strong>গবেষণা ও শিক্ষা:</strong> ২০১৩ সালের মে মাসে ঘূর্ণিঝড় মহাসেনের সময় Flowminder গ্রামীণফোনের বেনামি রেকর্ডে চট্টগ্রাম থেকে সরে যাওয়ার লক্ষণ দেখেছিল। আর গুগল ফ্লু ট্রেন্ডস ২০১১–১৩-তে ১০৮ সপ্তাহের ১০০ সপ্তাহই সরকারি হিসাবের চেয়ে বেশি বলেছিল — যাকে ২০১৪ সালে লেজার ও সহকর্মীরা "big data hubris" বলেন (বড় ডেটা পরিপূরক, বিকল্প নয়)।</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>গোপনীয়তার কৌশল ও বিশ্ব-বাংলাদেশে ব্যবহার</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec7">কৌশল বা ক্ষেত্র খুঁজুন</label>
+            <input type="search" id="search-sec7" class="search-input" placeholder="যেমন: ছদ্মনাম, ডিফারেনশিয়াল, স্বাস্থ্য, Moneyball..." oninput="filterLocalTable('table-sec7', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec7">
+            <thead><tr><th>বিষয় / কৌশল</th><th>বৈশিষ্ট্য / কাজ</th><th>আইনি ও ব্যবহারিক মন্তব্য</th></tr></thead>
+            <tbody>
+              <tr><td data-label="বিষয় / কৌশল">ছদ্মনামকরণ (Pseudonymization)</td><td data-label="বৈশিষ্ট্য / কাজ">নামের জায়গায় কোড; চাবি আলাদা রাখা</td><td data-label="আইনি ও ব্যবহারিক মন্তব্য">ফেরানো যায়, তাই আইনে এখনো ব্যক্তিগত উপাত্ত</td></tr>
+              <tr><td data-label="বিষয় / কৌশল">বেনামিকরণ (Anonymization)</td><td data-label="বৈশিষ্ট্য / কাজ">শনাক্তের সূত্রই মুছে ফেলা</td><td data-label="আইনি ও ব্যবহারিক মন্তব্য">চাবি না থাকায় ঠিকভাবে করলে ফেরানো যায় না</td></tr>
+              <tr><td data-label="বিষয় / কৌশল">ডিফারেনশিয়াল প্রাইভেসি</td><td data-label="বৈশিষ্ট্য / কাজ">হিসাবের ফলে মাপা নয়েজ মেশানো (ডওয়ার্ক, ২০০৬)</td><td data-label="আইনি ও ব্যবহারিক মন্তব্য">মার্কিন ২০২০ শুমারির ডেটা প্রকাশে ব্যবহৃত</td></tr>
+              <tr><td data-label="বিষয় / কৌশল">Cambridge Analytica (২০১৮)</td><td data-label="বৈশিষ্ট্য / কাজ">প্রায় ২.৭ লাখ অ্যাপ ডাউনলোডে ৮ কোটি ৭০ লাখ তথ্য</td><td data-label="আইনি ও ব্যবহারিক মন্তব্য">রাজনৈতিক কাজে তথ্য অপব্যবহারের নৈতিক ঝুঁকি</td></tr>
+              <tr><td data-label="বিষয় / কৌশল">স্বাস্থ্য, ব্যাংক ও কৃষি</td><td data-label="বৈশিষ্ট্য / কাজ">জিনোম ও কোভিড ড্যাশবোর্ড; জালিয়াতি; ঘূর্ণিঝড়ের গতিপথ</td><td data-label="আইনি ও ব্যবহারিক মন্তব্য">সরকার (ডিজিটাল শুমারি), CERN LHC, Moneyball</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ৭: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec7-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>ছদ্মনামের চাবি থাকে বলে ফেরানো যায় (তাই ব্যক্তিগত উপাত্ত); বেনামির চাবি থাকে না।</li>
+            <li>ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬-এর নং হলো ৬৩ (১০ এপ্রিল ২০২৬); উপাত্তধারী = data subject।</li>
+            <li>বাংলাদেশে আদমশুমারি ও সরকারি পরিসংখ্যানের সংস্থা: বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS, ১৯৭৪)।</li>
+            <li>গুগল ফ্লু ট্রেন্ডসের শিক্ষা: বড় ডেটা প্রচলিত ডেটার বিকল্প নয়, পরিপূরক।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">নাম মুছেও ডেটা নিরাপদ নয়; প্রযুক্তিগত বেনামিকরণ, ৬৩ নং সুরক্ষা আইন ও জবাবদিহির সমন্বয়েই ডেটার নিরাপদ ব্যবহার সম্ভব।</p>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 8: ৮. পরীক্ষা প্রস্তুতি ==================== -->
+      <section id="tab-sec8" class="section-panel">
+        <div class="section-header">
+          <span class="section-kicker">অধ্যায় ৮ · মূল পাঠ: অচেনা প্রশ্ন কৌশল (১৩) ও বিগত প্রশ্ন (১৪)</span>
+          <h2>অচেনা MCQ সমাধানের ৫ সূত্র ও চাকরির পরীক্ষার প্রশ্নোত্তর</h2>
+        </div>
+
+        <p>
+          অজানা কোনো প্রযুক্তি বা পরিসংখ্যানের প্রশ্ন এলে ঘাবড়ে না গিয়ে পাঁচটি সহজ প্রশ্ন — কে, কাজটি কী, গতি কত, ছাঁচ কী এবং পরিসংখ্যানের চলক কী — মিলিয়ে নিলেই বেশিরভাগ MCQ নির্ভুলভাবে সমাধান করা যায়।
+        </p>
+
+        <div class="card-grid">
+          <div class="figure-card accent-top"><span class="card-index">সূত্র ১ · কে?</span><h4 class="card-title">নামের তালিকা</h4><p class="card-body">লেনি = 3V · কাটিং = Hadoop · ইনমন = ওয়্যারহাউজ · কড = রিলেশনাল · হাম্বি = তেল।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">সূত্র ২ · কাজ?</span><h4 class="card-title">কোন স্তরের হাতিয়ার</h4><p class="card-body">রাখে (HDFS, S3) · বহন করে (Kafka) · হিসাব করে (Spark) · দেখায় (Tableau) · বিশ্লেষণ (Python, R)।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">সূত্র ৩ ও ৪ · গতি ও ছাঁচ</span><h4 class="card-title">তাৎক্ষণিক নাকি স্থির?</h4><p class="card-body">"তাৎক্ষণিক" থাকলে স্ট্রিম (Kafka/Flink), রাতের হিসাব থাকলে ব্যাচ; স্থির কলাম হলে সংগঠিত।</p></div>
+          <div class="figure-card accent-top"><span class="card-index">সূত্র ৫ · পরিসংখ্যান</span><h4 class="card-title">চলক ও চরম মান</h4><p class="card-body">চরম মান থাকলে গড় নয় মধ্যক; নামিক চলকে প্রচুরক; সহসম্পর্ক মানেই কারণ নয়।</p></div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>যা এখনো আসেনি, কিন্তু পরীক্ষায় আসতে পারে</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>HDFS-এর প্রতিলিপি ও ব্লক:</strong> ৩ কপি; ১২৮ MB (Hadoop 2 থেকে); NameNode মানচিত্র ও DataNode আসল ডেটা রাখে।</li>
+                <li><strong>Spark কোন ভাষায় লেখা:</strong> Scala (তবে Python, Java, R থেকে চালানো যায়)।</li>
+                <li><strong>R-এর স্রষ্টা:</strong> রস ইহাকা ও রবার্ট জেন্টলম্যান (অকল্যান্ড বিশ্ববিদ্যালয়)।</li>
+                <li><strong>GDPR-এর সর্বোচ্চ জরিমানা:</strong> ২ কোটি ইউরো বা বিশ্বব্যাপী বার্ষিক টার্নওভারের ৪%, যেটি বেশি।</li>
+                <li><strong>গুগল ফ্লু ট্রেন্ডসের শিক্ষা:</strong> বড় ডেটা প্রচলিত ডেটার বিকল্প নয়, পরিপূরক।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>অচেনা প্রশ্নে যেভাবে ভাবতে হবে (৬ উদাহরণ)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>Apache Cassandra:</strong> টেবিল-SQL নয়, বহু যন্ত্রে ছড়ানো → NoSQL (কলাম-ফ্যামিলি)।</li>
+                <li><strong>হাসপাতালের MRI ছবি:</strong> স্থির কলাম বা ট্যাগ নেই → আনস্ট্রাকচার্ড ডেটা।</li>
+                <li><strong>উড়োজাহাজের ইঞ্জিন সেন্সর থেকে তাৎক্ষণিক সতর্কতা:</strong> স্ট্রিম → Kafka, Flink বা Spark Streaming (MapReduce নয়)।</li>
+                <li><strong>পরিচালকের বিশাল বেতনসহ সাধারণ বেতন:</strong> চরম মান আছে → গড় নয়, মধ্যক।</li>
+                <li><strong>রক্তের গ্রুপ:</strong> নামিক চলক → শুধু প্রচুরক অর্থবহ।</li>
+                <li><strong>নাম মুছে ফেলা ডেটা:</strong> বয়স, এলাকা ও লিঙ্গ মিলিয়ে পুনঃশনাক্ত করা যায়, তাই সব ক্ষেত্রে নিরাপদ নয়।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3>চাকরির পরীক্ষায় আসা ১৫টি প্রশ্ন ও উত্তর</h3>
+        <div class="table-toolbar">
+          <div class="search-field-group">
+            <label class="search-label" for="search-sec8">বিগত প্রশ্নে খুঁজুন</label>
+            <input type="search" id="search-sec8" class="search-input" placeholder="যেমন: MongoDB, Tableau, R, HDFS..." oninput="filterLocalTable('table-sec8', this.value)">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table" id="table-sec8">
+            <thead><tr><th>ক্রম</th><th>পরীক্ষার প্রশ্ন</th><th>সঠিক উত্তর</th></tr></thead>
+            <tbody>
+              <tr><td data-label="ক্রম"><span class="num">১</span></td><td data-label="পরীক্ষার প্রশ্ন">বিগ ডেটার "3V" মডেল প্রথম কে প্রস্তাব করেন?</td><td data-label="সঠিক উত্তর">ডগ লেনি</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">২</span></td><td data-label="পরীক্ষার প্রশ্ন">কোনটি মূল 3V-এর অন্তর্ভুক্ত নয়?</td><td data-label="সঠিক উত্তর">Vector</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৩</span></td><td data-label="পরীক্ষার প্রশ্ন">"Data is the new oil" উক্তিটি কার?</td><td data-label="সঠিক উত্তর">ক্লাইভ হাম্বি</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৪</span></td><td data-label="পরীক্ষার প্রশ্ন">MapReduce মডেল প্রথম কোন প্রতিষ্ঠান প্রকাশ করে?</td><td data-label="সঠিক উত্তর">গুগল</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৫</span></td><td data-label="পরীক্ষার প্রশ্ন">HDFS-এর পূর্ণরূপ কী?</td><td data-label="সঠিক উত্তর">Hadoop Distributed File System</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৬</span></td><td data-label="পরীক্ষার প্রশ্ন">ইন-মেমোরি প্রসেসিংয়ের কারণে MapReduce-এর চেয়ে দ্রুত ফ্রেমওয়ার্ক</td><td data-label="সঠিক উত্তর">Apache Spark</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৭</span></td><td data-label="পরীক্ষার প্রশ্ন">ETL-এর পূর্ণরূপ কী?</td><td data-label="সঠিক উত্তর">Extract, Transform, Load</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৮</span></td><td data-label="পরীক্ষার প্রশ্ন">ডেটা ওয়্যারহাউজিংয়ের জনক কে?</td><td data-label="সঠিক উত্তর">বিল ইনমন</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">৯</span></td><td data-label="পরীক্ষার প্রশ্ন">কোনটি NoSQL? (MySQL, Oracle, PostgreSQL, MongoDB)</td><td data-label="সঠিক উত্তর">MongoDB</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">১০</span></td><td data-label="পরীক্ষার প্রশ্ন">অসংগঠিত ডেটার উদাহরণ কোনটি?</td><td data-label="সঠিক উত্তর">ভিডিও ফাইল</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">১১</span></td><td data-label="পরীক্ষার প্রশ্ন">পেটাবাইট, এক্সাবাইট, ইয়োটাবাইট, জেটাবাইটের মধ্যে সবচেয়ে বড়</td><td data-label="সঠিক উত্তর">ইয়োটাবাইট</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">১২</span></td><td data-label="পরীক্ষার প্রশ্ন">ডেটা ভিজ্যুয়ালাইজেশন টুল কোনটি?</td><td data-label="সঠিক উত্তর">Tableau</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">১৩</span></td><td data-label="পরীক্ষার প্রশ্ন">পরিসংখ্যানিক বিশ্লেষণের জন্য তৈরি ভাষা</td><td data-label="সঠিক উত্তর">R</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">১৪</span></td><td data-label="পরীক্ষার প্রশ্ন">বিশাল ডেটা থেকে লুকানো প্যাটার্ন খোঁজার প্রক্রিয়া</td><td data-label="সঠিক উত্তর">ডেটা মাইনিং</td></tr>
+              <tr><td data-label="ক্রম"><span class="num">১৫</span></td><td data-label="পরীক্ষার প্রশ্ন">বাংলাদেশে আদমশুমারি ও সরকারি পরিসংখ্যানের জাতীয় সংস্থা</td><td data-label="সঠিক উত্তর">বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>অধ্যায় ৮: ফ্ল্যাশকার্ড</h3>
+        <div class="flashcards-grid" id="sec8-flashcards"></div>
+
+        <div class="exam-callout">
+          <h3 class="callout-title">পরীক্ষায় আসে</h3>
+          <ul>
+            <li>নতুন প্রযুক্তির অংশ বলে ভবিষ্যতে বিসিএস প্রিলিমিনারিতে এখান থেকে প্রশ্ন আসার সম্ভাবনা রয়েছে।</li>
+            <li>"কোনটি DBMS নয়" প্রশ্নে Hadoop উত্তর হবে; এটি রাখা ও প্রক্রিয়াকরণের ফ্রেমওয়ার্ক।</li>
+            <li>অচেনা প্রশ্ন এলে কে, কাজ কী, গতি কী, ছাঁচ কী ও চলক কী — এই ৫ ধাপ যাচাই করুন।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-label">মূল কথা</span>
+          <p class="mul-kotha-text">বিগত ১৫টি প্রশ্ন ও অচেনা প্রশ্ন সমাধানের ৫টি সূত্র আয়ত্ত থাকলেই বিসিএস ও চাকরি পরীক্ষার প্রায় সব MCQ সমাধান সম্ভব।</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>উৎস: টপিক-পাঠ ও কুইক রিভিশন সামারি · তথ্যের সময়সীমা: নভেম্বর ২০২৬ পর্যন্ত যাচাইকৃত।</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    function toBn(val) {
+      return String(val).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+
+    const SECTION_NAMES = {
+      sec1: `১. পরিচিতি ও স্কেলিং`,
+      sec2: `২. Vs, ধরন ও একক`,
+      sec3: `৩. ইতিহাস`,
+      sec4: `৪. সংরক্ষণ ও প্রক্রিয়াকরণ`,
+      sec5: `৫. ডেটা সায়েন্স ও ধারা`,
+      sec6: `৬. পরিসংখ্যান ও মডেল`,
+      sec7: `৭. গোপনীয়তা ও ব্যবহার`,
+      sec8: `৮. পরীক্ষা প্রস্তুতি`
+    };
+
+    const GLOBAL_FACTS = [
+      { sec: `১. পরিচিতি`, key: `বিগ ডেটার সংজ্ঞা`, val: `যে বিপুল, দ্রুত ও বিচিত্র ডেটা এক যন্ত্রে ও প্রচলিত ডেটাবেজে সামলানো যায় না` },
+      { sec: `১. পরিচিতি`, key: `স্কেল-আউট (Horizontal)`, val: `অনেক সাধারণ যন্ত্র জুড়ে কাজ ভাগ করা; বিগ ডেটার সব হাতিয়ার এর ওপর দাঁড়ানো` },
+      { sec: `১. পরিচিতি`, key: `হিসাব পাঠানোর নীতি`, val: `পেটাবাইট ডেটা না সরিয়ে ছোট প্রোগ্রামকে ডেটার কাছে পাঠানো হয়` },
+      { sec: `১. পরিচিতি`, key: `মেটাডেটা`, val: `ডেটা সম্পর্কে ডেটা, যেমন ছবি তোলার সময় ও স্থান` },
+      { sec: `১. পরিচিতি`, key: `বিসিএসে আসার সংখ্যা`, val: `বিসিএস প্রিলিমিনারিতে ০ বার; তবে অন্যান্য চাকরির পরীক্ষায় এসেছে` },
+      { sec: `২. Vs ও একক`, key: `মূল 3V ও স্রষ্টা`, val: `Volume, Velocity, Variety — ডগ লেনি (২০০১, META Group)` },
+      { sec: `২. Vs ও একক`, key: `চতুর্থ ও পঞ্চম V`, val: `Veracity (সত্যতা/বিশ্বাসযোগ্যতা) ও Value (মূল্য/লাভ)` },
+      { sec: `২. Vs ও একক`, key: `Big Data শব্দ`, val: `জনপ্রিয় করেন Silicon Graphics-এর জন ম্যাশে (১৯৯৮)` },
+      { sec: `২. Vs ও একক`, key: `ডেটার ৩ ধরন`, val: `সংগঠিত (টেবিল, CSV), আধা-সংগঠিত (JSON, XML), অসংগঠিত (ভিডিও, ছবি, PDF)` },
+      { sec: `২. Vs ও একক`, key: `১ KB = কত বাইট`, val: `আন্তর্জাতিক SI মানে ১০০০ বাইট; বাংলাদেশের বই ও পরীক্ষায় ১০২৪ বাইট` },
+      { sec: `২. Vs ও একক`, key: `সবচেয়ে বড় একক`, val: `প্রচলিত পরীক্ষায় ইয়োটাবাইট (YB); ২০২২ থেকে সর্বোচ্চ SI উপসর্গ quetta (QB, ১০³⁰)` },
+      { sec: `৩. ইতিহাস`, key: `রিলেশনাল ডেটাবেজ`, val: `এডগার এফ. কড (১৯৭০)` },
+      { sec: `৩. ইতিহাস`, key: `ডেটা ওয়্যারহাউজিংয়ের জনক`, val: `বিল ইনমন (১৯৯২); অপর নাম রালফ কিমবল (bottom-up)` },
+      { sec: `৩. ইতিহাস`, key: `MapReduce ও GFS`, val: `গুগল — GFS ২০০৩, MapReduce ২০০৪ (ডিন ও ঘেমাওয়াত)` },
+      { sec: `৩. ইতিহাস`, key: `Data is the new oil`, val: `ক্লাইভ হাম্বি (২০০৬, dunnhumby সহপ্রতিষ্ঠাতা)` },
+      { sec: `৩. ইতিহাস`, key: `Data Science ও EDA`, val: `EDA ও স্বতন্ত্র বিদ্যা জন টুকি (১৯৬২/১৯৭৭); নাম প্রস্তাব উইলিয়াম ক্লিভল্যান্ড (২০০১)` },
+      { sec: `৩. ইতিহাস`, key: `Data Lake শব্দ`, val: `জেমস ডিক্সন (২০১০, Pentaho-র CTO)` },
+      { sec: `৪. সংরক্ষণ`, key: `NoSQL-এর ৪ ধরন`, val: `কী-ভ্যালু (Redis), ডকুমেন্ট (MongoDB), কলাম (Cassandra), গ্রাফ (Neo4j)` },
+      { sec: `৪. সংরক্ষণ`, key: `ACID বনাম BASE`, val: `ব্যাংকের লেনদেনে ACID (কড়া নিয়ম); সামাজিক লাইকে BASE (নমনীয়)` },
+      { sec: `৪. সংরক্ষণ`, key: `CAP উপপাদ্য`, val: `এরিক ব্রুয়ার (২০০০) — নেটওয়ার্ক ভাঙলে Consistency বা Availability বাছতে হয়` },
+      { sec: `৪. সংরক্ষণ`, key: `ওয়্যারহাউজ বনাম লেক`, val: `ওয়্যারহাউজ গোছানো ও schema-on-write; লেক কাঁচা ও schema-on-read` },
+      { sec: `৪. সংরক্ষণ`, key: `ETL-এর পূর্ণরূপ`, val: `Extract, Transform, Load (ক্লাউডে এখন ELT-ও চলে)` },
+      { sec: `৪. প্রক্রিয়াকরণ`, key: `HDFS-এর ব্লক ও কপি`, val: `ডিফল্ট ১২৮ MB ব্লক (Hadoop 2+), প্রতিটি ব্লকের ৩ কপি; NameNode ও DataNode` },
+      { sec: `৪. প্রক্রিয়াকরণ`, key: `Apache Spark`, val: `মাতেই জাহারিয়া (২০০৯); মেমোরিতে হিসাব করায় দ্রুত; Scala ভাষায় লেখা` },
+      { sec: `৪. প্রক্রিয়াকরণ`, key: `Hadoop কি DBMS?`, val: `না, এটি ফ্রেমওয়ার্ক; এর ওপরের HBase ও Hive ডেটাবেজের কাজ করে` },
+      { sec: `৪. প্রক্রিয়াকরণ`, key: `Kafka ও Flink`, val: `Kafka তাৎক্ষণিক বার্তা বহন (LinkedIn); Flink আসামাত্র স্ট্রিম প্রক্রিয়াকরণ` },
+      { sec: `৫. ডেটা সায়েন্স`, key: `R ভাষার স্রষ্টা`, val: `রস ইহাকা ও রবার্ট জেন্টলম্যান (অকল্যান্ড বিশ্ববিদ্যালয়)` },
+      { sec: `৫. ডেটা সায়েন্স`, key: `ভিজ্যুয়ালাইজেশন টুল`, val: `Tableau (Salesforce), Power BI (Microsoft), Looker (Google)` },
+      { sec: `৫. ডেটা সায়েন্স`, key: `CRISP-DM ৬ ধাপ`, val: `ব্যবসা বোঝা, ডেটা বোঝা, ডেটা প্রস্তুতি, মডেল গঠন, মূল্যায়ন, প্রয়োগ` },
+      { sec: `৫. ডেটা সায়েন্স`, key: `GIGO`, val: `Garbage In, Garbage Out — খারাপ ডেটা ঢুকলে খারাপ ফল বের হয়` },
+      { sec: `৬. পরিসংখ্যান`, key: `মধ্যক বনাম গড়`, val: `চরম মান (যেমন পরিচালকের বিশাল বেতন) গড়কে সরায়, কিন্তু মধ্যক প্রায় নড়ে না` },
+      { sec: `৬. পরিসংখ্যান`, key: `স্বাভাবিক বণ্টনের নিয়ম`, val: `গড়ের দুপাশে ১ SD = ৬৮%, ২ SD = ৯৫%, ৩ SD = ৯৯.৭%` },
+      { sec: `৬. পরিসংখ্যান`, key: `সহসম্পর্ক (r) ও কারণ`, val: `r থাকে −১ থেকে +১; সহসম্পর্ক মানেই কারণ নয় (তৃতীয় কারণ Confounder)` },
+      { sec: `৬. পরিসংখ্যান`, key: `নামিক চলকের গড়`, val: `রক্তের গ্রুপ বা জেলার মতো নামিক চলকে কেবল প্রচুরক অর্থবহ` },
+      { sec: `৭. গোপনীয়তা`, key: `ছদ্মনাম বনাম বেনাম`, val: `ছদ্মনামকরণে চাবি থাকে বলে ফেরানো যায়; বেনামিকরণ ফেরানো যায় না` },
+      { sec: `৭. গোপনীয়তা`, key: `GDPR (ইউরোপীয় ইউনিয়ন)`, val: `কার্যকর ২৫ মে ২০১৮; ৭২ ঘণ্টায় তথ্য, অনুচ্ছেদ ১৭ মুছে ফেলার অধিকার, জরিমানা ২ কোটি ইউরো বা ৪%` },
+      { sec: `৭. গোপনীয়তা`, key: `বাংলাদেশের আইন, ২০২৬`, val: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ (৬৩ নং আইন, ১০ এপ্রিল ২০২৬); জরিমানা ২৫/৫০ লাখ টাকা` },
+      { sec: `৭. ব্যবহার`, key: `BBS ও ডিজিটাল শুমারি`, val: `BBS গঠিত আগস্ট ১৯৭৪; ২০২২ শুমারি (CAPI) চূড়ান্ত জনসংখ্যা প্রায় ১৬ কোটি ৯৮ লাখ` },
+      { sec: `৭. ব্যবহার`, key: `গুগল ফ্লু ট্রেন্ডস`, val: `লেজার (২০১৪) একে "big data hubris" বলেন — বড় ডেটা প্রচলিত ডেটার পরিপূরক, বিকল্প নয়` },
+      { sec: `৮. পরীক্ষা`, key: `রোগ বা প্রতারণা মাপা`, val: `বিরল ঘটনায় শুধু Accuracy (যেমন ৯৯.৯%) যথেষ্ট নয়; Recall ও Precision দেখতে হয়` }
+    ];
+
+    const TIMELINE_EVENTS = [
+      { era: `early`, year: `১৮৫৪`, title: `জন স্নোর কলেরা মানচিত্র`, desc: `লন্ডনের ব্রড স্ট্রিটে মৃত্যুগুলো মানচিত্রে বসিয়ে দূষিত পানির পাম্প চিহ্নিত করেন।` },
+      { era: `early`, year: `১৮৯০`, title: `হলেরিথের পাঞ্চ কার্ড ট্যাবুলেটর`, desc: `মার্কিন আদমশুমারির হিসাব যন্ত্রে করা হয়; এই প্রতিষ্ঠান পরে IBM-এর অংশ হয়।` },
+      { era: `early`, year: `১৯৫৬`, title: `IBM 305 RAMAC (IBM 350 ডিস্ক)`, desc: `চলমান হেডের হার্ড ডিস্কযুক্ত প্রথম বাণিজ্যিক কম্পিউটার; ৫০ লাখ অক্ষর ধরত।` },
+      { era: `early`, year: `১৯৬২`, title: `জন টুকি: The Future of Data Analysis`, desc: `পরিসংখ্যানবিদ টুকি ডেটা বিশ্লেষণকে স্বতন্ত্র বিজ্ঞান বলেন; ১৯৭৭-এ EDA বই লেখেন।` },
+      { era: `early`, year: `১৯৭০`, title: `এডগার এফ. কডের রিলেশনাল মডেল`, desc: `টেবিল-ভিত্তিক ডেটাবেজের তত্ত্ব, যা আজকের সব SQL ডেটাবেজের ভিত্তি।` },
+      { era: `early`, year: `১৯৯২`, title: `বিল ইনমনের Building the Data Warehouse`, desc: `ইনমনকে বলা হয় ডেটা ওয়্যারহাউজিংয়ের জনক।` },
+      { era: `early`, year: `১৯৯৮`, title: `জন ম্যাশের "Big Data" উপস্থাপনা`, desc: `Silicon Graphics-এ ১৯৯০-এর মাঝামাঝি থেকে শব্দটি চালু ছিল; ১৯৯৮-এর স্লাইড সবচেয়ে পরিচিত প্রমাণ।` },
+      { era: `modern`, year: `২০০১`, title: `ডগ লেনির 3V; ক্লিভল্যান্ডের "Data Science"`, desc: `META Group-এর নোটে Volume, Velocity, Variety; একই বছর উইলিয়াম ক্লিভল্যান্ড Data Science নাম প্রস্তাব করেন।` },
+      { era: `modern`, year: `২০০৩`, title: `Google File System (GFS) প্রবন্ধ`, desc: `সস্তা যন্ত্রের ওপর বিশাল ফাইল ব্যবস্থার নকশা; এর আদলেই HDFS গড়া।` },
+      { era: `modern`, year: `২০০৪`, title: `Google-এর MapReduce প্রবন্ধ`, desc: `জেফরি ডিন ও সঞ্জয় ঘেমাওয়াতের প্রবন্ধ; বড় কাজ ভেঙে অনেক যন্ত্রে চালানোর নিয়ম।` },
+      { era: `modern`, year: `২০০৬`, title: `Apache Hadoop ও "Data is the new oil"`, desc: `ডগ কাটিং ও মাইক ক্যাফারেলা Hadoop আলাদা করেন; একই বছর ক্লাইভ হাম্বির বিখ্যাত উক্তি।` },
+      { era: `modern`, year: `২০০৯`, title: `Apache Spark-এর শুরু`, desc: `UC Berkeley-র AMPLab-এ মাতেই জাহারিয়া শুরু করেন; ২০১৪-তে Apache-র শীর্ষ প্রকল্প হয়।` },
+      { era: `modern`, year: `২০১০`, title: `জেমস ডিক্সনের "Data Lake" শব্দ`, desc: `Pentaho-র CTO ডিক্সন কাঁচা ডেটার প্রাকৃতিক ভান্ডার বোঝাতে এই শব্দ ব্যবহার করেন।` },
+      { era: `modern`, year: `২০১২`, title: `HBR: "একুশ শতকের সবচেয়ে আকর্ষণীয় পেশা"`, desc: `ড্যাভেনপোর্ট ও ডি. জে. পাটিলের প্রবন্ধে ডেটা সায়েন্টিস্ট পদবি ব্যাপক পরিচিতি পায়।` },
+      { era: `recent`, year: `২০১৮`, title: `GDPR কার্যকর ও Cambridge Analytica`, desc: `২৫ মে থেকে ইউরোপে GDPR কার্যকর; একই বছর ফেসবুকের ৮.৭ কোটি ব্যবহারকারীর তথ্য অপব্যবহার ফাঁস।` },
+      { era: `recent`, year: `২০২২`, title: `বাংলাদেশের ডিজিটাল শুমারি; ronna ও quetta`, desc: `ট্যাবলেটে CAPI শুমারি; ১৮ নভেম্বরে SI-তে নতুন দুই উপসর্গ ronna (১০²⁷) ও quetta (১০³⁰) যুক্ত।` },
+      { era: `recent`, year: `১০ এপ্রিল ২০২৬`, title: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬`, desc: `২০২৬ সনের ৬৩ নং আইন; ২০২৫ ও ২০২৬-এর আগের অধ্যাদেশ দুটি রহিত হয়।` }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { id: `fc1`, sec: `sec1`, q: `বিগ ডেটায় প্রচলিত এক-যন্ত্র শক্তিশালী করাকে কী বলে, আর বিগ ডেটা কোন পথে চলে?`, a: `এক যন্ত্র শক্তিশালী করা হলো স্কেল-আপ (Vertical Scaling); বিগ ডেটার সব হাতিয়ার চলে স্কেল-আউট (Horizontal Scaling) পথে।` },
+      { id: `fc2`, sec: `sec1`, q: `বিগ ডেটায় ডেটা নেটওয়ার্কে না টেনে কী করা হয়?`, a: `হিসাবকে (ছোট প্রোগ্রামকে) ডেটার কাছে পাঠানো হয়, কারণ পেটাবাইট সরানো ব্যয়বহুল।` },
+      { id: `fc3`, sec: `sec1`, q: `ছবি তোলার সময়, তারিখ ও অবস্থান ডেটার কোন রূপ?`, a: `মেটাডেটা (Metadata) — অর্থাৎ ডেটা সম্পর্কে ডেটা।` },
+      { id: `fc4`, sec: `sec2`, q: `3V মডেল কে ও কবে দেন? 5V-এর অতিরিক্ত দুটি V কী?`, a: `ডগ লেনি, ২০০১ সালে (Volume, Velocity, Variety)। অতিরিক্ত দুটি হলো Veracity (সত্যতা) ও Value (মূল্য)।` },
+      { id: `fc5`, sec: `sec2`, q: `JSON, XML ও ইমেইল কোন ধরনের ডেটা?`, a: `সেমি-স্ট্রাকচার্ড (আধা-সংগঠিত) ডেটা; ট্যাগ বা কী আছে, কিন্তু স্থির টেবিল নয়।` },
+      { id: `fc6`, sec: `sec2`, q: `২০২২ সাল থেকে বিশ্বের সবচেয়ে বড় SI একক কোনটি?`, a: `কোয়েটাবাইট (quetta, ১০³⁰); তবে পুরোনো MCQ বিকল্পে পেটা-এক্সা-জেটা-ইয়োটার মধ্যে উত্তর ইয়োটাবাইট।` },
+      { id: `fc7`, sec: `sec3`, q: `"Data is the new oil" উক্তিটি কার ও কত সালের?`, a: `ক্লাইভ হাম্বির (২০০৬); অপরিশোধিত তেলের মতো ডেটারও পরিশোধন লাগে।` },
+      { id: `fc8`, sec: `sec3`, q: `রিলেশনাল ডেটাবেজ ও ডেটা ওয়্যারহাউজিংয়ের জনক কে কে?`, a: `রিলেশনাল ডেটাবেজের জনক এডগার এফ. কড (১৯৭০); ডেটা ওয়্যারহাউজিংয়ের জনক বিল ইনমন (১৯৯২)।` },
+      { id: `fc9`, sec: `sec4`, q: `NoSQL-এর ৪টি ধরন ও প্রতিটির একটি উদাহরণ বলুন।`, a: `কী-ভ্যালু (Redis), ডকুমেন্ট (MongoDB), কলাম-ফ্যামিলি (Cassandra/HBase), গ্রাফ (Neo4j)।` },
+      { id: `fc10`, sec: `sec4`, q: `HDFS-এর ডিফল্ট ব্লকের মাপ ও প্রতিলিপি সংখ্যা কত?`, a: `Hadoop 2 থেকে ব্লক ১২৮ MB এবং প্রতিটি ব্লকের ৩টি কপি থাকে। NameNode মানচিত্র ও DataNode ডেটা রাখে।` },
+      { id: `fc11`, sec: `sec4`, q: `Apache Spark কেন MapReduce-এর চেয়ে অনেক দ্রুত?`, a: `Spark মাঝের ফল ডিস্কে না লিখে মেমোরিতে রাখে (ইন-মেমোরি প্রসেসিং); এটি Scala ভাষায় লেখা।` },
+      { id: `fc12`, sec: `sec5`, q: `CRISP-DM-এর ছয়টি ধাপ ক্রমানুসারে কী কী?`, a: `ব্যবসা বোঝা → ডেটা বোঝা → ডেটা প্রস্তুতি → মডেল গঠন → মূল্যায়ন → প্রয়োগ।` },
+      { id: `fc13`, sec: `sec5`, q: `R ভাষাটি বিশেষভাবে কীসের জন্য তৈরি ও এর স্রষ্টা কারা?`, a: `পরিসংখ্যানিক বিশ্লেষণের জন্য; তৈরি করেছেন রস ইহাকা ও রবার্ট জেন্টলম্যান।` },
+      { id: `fc14`, sec: `sec5`, q: `দুই চলকের সম্পর্ক ও সময়ের পরিবর্তন দেখাতে কোন কোন চার্ট ব্যবহৃত হয়?`, a: `দুই চলকের সম্পর্কে স্ক্যাটার প্লট; সময়ের সঙ্গে পরিবর্তনে রেখাচিত্র (Line chart)।` },
+      { id: `fc15`, sec: `sec6`, q: `বেতনে একজন পরিচালকের বিশাল বেতন থাকলে কোনটি উপযুক্ত — গড় না মধ্যক?`, a: `মধ্যক (Median); কারণ চরম মানে গড় ছুটে যায়, মধ্যক প্রায় নড়ে না।` },
+      { id: `fc16`, sec: `sec6`, q: `স্বাভাবিক বণ্টনে ১, ২ ও ৩ পরিমিত ব্যবধানে কত শতাংশ মান থাকে?`, a: `যথাক্রমে প্রায় ৬৮%, ৯৫% ও ৯৯.৭% মান।` },
+      { id: `fc17`, sec: `sec6`, q: `গরমে আইসক্রিম বিক্রি ও পানিতে ডোবা বাড়ে — এখানে "গরম" কী?`, a: `তৃতীয় কারণ বা Confounder; সহসম্পর্ক (r) থাকলেই তা কারণ (causation) প্রমাণ করে না।` },
+      { id: `fc18`, sec: `sec7`, q: `ছদ্মনামকরণ ও বেনামিকরণের মধ্যে মূল পার্থক্য কী?`, a: `ছদ্মনামকরণে চাবি আলাদা থাকায় ফেরানো যায় (তাই এখনো ব্যক্তিগত উপাত্ত); বেনামিকরণে সূত্র মুছে ফেলা হয়।` },
+      { id: `fc19`, sec: `sec7`, q: `বাংলাদেশের ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬-এ "উপাত্তধারী" কে?`, a: `যাঁর ব্যক্তিগত উপাত্ত (data subject); আর যিনি উদ্দেশ্য ঠিক করে প্রক্রিয়া করেন তিনি উপাত্ত-জিম্মাদার।` },
+      { id: `fc20`, sec: `sec8`, q: `Hadoop কি DBMS? এবং "কোনটি DBMS নয়" প্রশ্নে উত্তর কী?`, a: `Hadoop কোনো DBMS নয়, এটি ডেটা রাখা ও প্রক্রিয়াকরণের ফ্রেমওয়ার্ক; তাই "কোনটি DBMS নয়" প্রশ্নে সঠিক উত্তর Hadoop।` },
+      { id: `fc21`, sec: `sec8`, q: `GDPR-এর সর্বোচ্চ জরিমানা?`, a: `GDPR-এর সর্বোচ্চ জরিমানা: ২ কোটি ইউরো বা বিশ্বব্যাপী বার্ষিক টার্নওভারের ৪%, যেটি বেশি।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { sec: `sec1`, q: `বিগ ডেটার সব আধুনিক হাতিয়ার নিচের কোন নীতির ওপর দাঁড়িয়ে আছে?`, opts: [`স্কেল-আপ (Vertical scaling)`, `স্কেল-আউট (Horizontal scaling)`, `একক কম্পিউটারের RAM বৃদ্ধি`, `ফ্লপি ও টেপ ড্রাইভ`], ans: 1, exp: `একটি যন্ত্র শক্তিশালী করা (স্কেল-আপ) ব্যয়বহুল ও সীমাবদ্ধ। অনেক সাধারণ যন্ত্র জুড়ে কাজ ভাগ করা বা স্কেল-আউটের ওপরই বিগ ডেটার সব হাতিয়ার দাঁড়িয়ে আছে।` },
+      { sec: `sec1`, q: `একটি ডিজিটাল ছবি তোলার সময়, তারিখ ও ভৌগোলিক স্থানকে কী বলা হয়?`, opts: [`রিলেশনাল ডেটা`, `মেটাডেটা`, `ব্যাচ ডেটা`, `সিম্পসন ডেটা`], ans: 1, exp: `ডেটা সম্পর্কে ডেটা, যেমন ছবি তোলার সময় ও স্থান হলো মেটাডেটা (Metadata)।` },
+      { sec: `sec2`, q: `বিগ ডেটার "3V" মডেলটি প্রথম প্রস্তাব করেন কে?`, opts: [`ডগ লেনি`, `ডগ কাটিং`, `বিল ইনমন`, `জন ম্যাশে`], ans: 0, exp: `ডগ লেনি ২০০১ সালের META Group-এর নোটে 3V (Volume, Velocity, Variety) দেন। ডগ কাটিং Hadoop-এর এবং জন ম্যাশে "Big Data" শব্দের সঙ্গে যুক্ত।` },
+      { sec: `sec2`, q: `কোনটি মূল 3V-এর অন্তর্ভুক্ত নয়?`, opts: [`Volume`, `Velocity`, `Variety`, `Vector`], ans: 3, exp: `মূল 3V হলো Volume, Velocity ও Variety। Vector, Vision, Virus জাতীয় শব্দ বিগ ডেটার Vs-এ নেই।` },
+      { sec: `sec2`, q: `পেটাবাইট, এক্সাবাইট, ইয়োটাবাইট ও জেটাবাইটের মধ্যে সবচেয়ে বড় একক কোনটি?`, opts: [`পেটাবাইট`, `এক্সাবাইট`, `ইয়োটাবাইট`, `জেটাবাইট`], ans: 2, exp: `ক্রম: পেটা, এক্সা, জেটা, ইয়োটা। বিকল্পে ২০২২-এর ronna বা quetta থাকলে সেগুলো আরও বড়।` },
+      { sec: `sec3`, q: `"Data is the new oil" উক্তিটি কার?`, opts: [`বিল গেটস`, `ক্লাইভ হাম্বি`, `স্টিভ জবস`, `জন টুকি`], ans: 1, exp: `২০০৬ সালে dunnhumby-র সহপ্রতিষ্ঠাতা ক্লাইভ হাম্বি উপমাটি দেন: অপরিশোধিত তেলের মতো ডেটারও পরিশোধন লাগে, তবেই দাম।` },
+      { sec: `sec3`, q: `MapReduce মডেলটি প্রথম কোন প্রতিষ্ঠান প্রকাশ করে?`, opts: [`মাইক্রোসফট`, `ইয়াহু`, `গুগল`, `আইবিএম`], ans: 2, exp: `২০০৪ সালে গুগলের জেফরি ডিন ও সঞ্জয় ঘেমাওয়াতের প্রবন্ধে MapReduce প্রকাশিত হয়।` },
+      { sec: `sec4`, q: `HDFS-এ প্রতিটি ব্লকের ডিফল্ট কয়টি কপি (প্রতিলিপি) থাকে?`, opts: [`১টি`, `২টি`, `৩টি`, `৫টি`], ans: 2, exp: `সস্তা যন্ত্র নষ্ট হবে ধরে নিয়ে প্রতিটি ব্লকের (ডিফল্ট ১২৮ MB) তিনটি কপি আলাদা যন্ত্রে রাখা হয়।` },
+      { sec: `sec4`, q: `Redis কোন ধরনের NoSQL ডেটাবেজ?`, opts: [`ডকুমেন্ট`, `গ্রাফ`, `কলাম-ফ্যামিলি`, `কী-ভ্যালু`], ans: 3, exp: `Redis কী-ভ্যালু ডেটাবেজ। MongoDB ডকুমেন্ট, Neo4j গ্রাফ এবং Cassandra কলাম-ফ্যামিলি।` },
+      { sec: `sec4`, q: `ইন-মেমোরি প্রসেসিংয়ের কারণে MapReduce-এর চেয়ে দ্রুত ফ্রেমওয়ার্ক কোনটি?`, opts: [`Apache Spark`, `Apache Ant`, `Apache Maven`, `Apache OpenOffice`], ans: 0, exp: `Apache Spark মাঝের ফল ডিস্কে না লিখে মেমোরিতে রাখে, তাই অনেক দ্রুত। Ant ও Maven বিল্ড টুল।` },
+      { sec: `sec5`, q: `ডেটা ওয়্যারহাউজে ব্যবহৃত ETL-এর পূর্ণরূপ কী?`, opts: [`Extract, Transform, Load`, `Edit, Transfer, Link`, `Encode, Test, Launch`, `Export, Track, Log`], ans: 0, exp: `উৎস থেকে তোলা (Extract), রূপান্তর করা (Transform) এবং ওয়্যারহাউজে বসানো (Load)।` },
+      { sec: `sec5`, q: `CRISP-DM-এ "ডেটা প্রস্তুতি"-র ঠিক পরের ধাপ কোনটি?`, opts: [`ব্যবসা বোঝা`, `মডেল গঠন`, `মূল্যায়ন`, `প্রয়োগ`], ans: 1, exp: `ক্রম: ব্যবসা বোঝা → ডেটা বোঝা → ডেটা প্রস্তুতি → মডেল গঠন → মূল্যায়ন → প্রয়োগ।` },
+      { sec: `sec5`, q: `পরিসংখ্যানিক বিশ্লেষণের জন্য তৈরি ভাষা কোনটি এবং দুই চলকের সম্পর্ক কোন চার্টে দেখানো হয়?`, opts: [`Java ও পাই চার্ট`, `R ও স্ক্যাটার প্লট`, `PHP ও দণ্ডচিত্র`, `HTML ও রেখাচিত্র`], ans: 1, exp: `রস ইহাকা ও রবার্ট জেন্টলম্যান পরিসংখ্যানের জন্য R তৈরি করেন; দুই চলকের সম্পর্ক দেখাতে স্ক্যাটার প্লট ব্যবহৃত হয়।` },
+      { sec: `sec6`, q: `একটি অফিসের বেতনের তালিকায় পরিচালকের বেতন বিশাল। "সাধারণ" বেতন বোঝাতে কোনটি উপযুক্ত?`, opts: [`গড়`, `পরিসর`, `সর্বোচ্চ মান`, `মধ্যক`], ans: 3, exp: `একটি চরম মান গড়কে টেনে নিয়ে যায়, কিন্তু মধ্যক (Median) প্রায় নড়ে না।` },
+      { sec: `sec6`, q: `স্বাভাবিক বণ্টনে গড়ের দুপাশে ১ পরিমিত ব্যবধানে (1 SD) প্রায় কত শতাংশ মান থাকে?`, opts: [`৫০%`, `৬৮%`, `৯৫%`, `৯৯.৭%`], ans: 1, exp: `ঘণ্টা-রেখার নিয়ম অনুযায়ী ১ SD-তে প্রায় ৬৮%, ২ SD-তে প্রায় ৯৫% এবং ৩ SD-তে প্রায় ৯৯.৭% মান থাকে।` },
+      { sec: `sec6`, q: `গ্রীষ্মে আইসক্রিম বিক্রি ও পানিতে ডোবার ঘটনা একসঙ্গে বাড়ে — এখানে "গরম" কী ধরনের চলক?`, opts: [`Confounder (তৃতীয় কারণ)`, `ওভারফিটিং`, `নামিক চলক`, `Precision`], ans: 0, exp: `সহসম্পর্ক মানেই কারণ নয়; দুটির পেছনে থাকা তৃতীয় কারণটিকে বলে Confounder।` },
+      { sec: `sec7`, q: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন, ২০২৬ অনুযায়ী "উপাত্তধারী" কে?`, opts: [`যাঁর ব্যক্তিগত উপাত্ত`, `যে প্রতিষ্ঠান ডেটা রাখে`, `সরকারের নিয়ন্ত্রক সংস্থা`, `ডেটা বিশ্লেষক`], ans: 0, exp: `উপাত্তধারী হলেন data subject (যাঁর ব্যক্তিগত উপাত্ত)। প্রতিষ্ঠানটি হলো উপাত্ত-জিম্মাদার।` },
+      { sec: `sec7`, q: `উপাত্ত থেকে নাম সরিয়ে কোড বসানো হলো এবং কোডের তালিকা আলাদা রাখা আছে। এটি কী?`, opts: [`এনক্রিপশন`, `বেনামিকরণ`, `ছদ্মনামকরণ`, `কম্প্রেশন`], ans: 2, exp: `আলাদা চাবি বা তালিকা থাকায় ফেরানো যায় বলে এটি ছদ্মনামকরণ (pseudonymization), বেনামিকরণ নয়।` },
+      { sec: `sec8`, q: `বাংলাদেশে আদমশুমারি ও সরকারি পরিসংখ্যানের জাতীয় সংস্থা কোনটি?`, opts: [`BCC`, `BTRC`, `বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS)`, `a2i`], ans: 2, exp: `১৯৭৪ সালের আগস্টে গঠিত বাংলাদেশ পরিসংখ্যান ব্যুরো (BBS) শুমারি ও সরকারি পরিসংখ্যানের মূল সংস্থা।` },
+      { sec: `sec8`, q: `নিচের কোনটি ডেটাবেজ ম্যানেজমেন্ট সিস্টেম (DBMS) নয়, বরং ডেটা রাখা ও প্রক্রিয়াকরণের ফ্রেমওয়ার্ক?`, opts: [`MySQL`, `PostgreSQL`, `MongoDB`, `Hadoop`], ans: 3, exp: `Hadoop কোনো DBMS নয়; এটি বড় ডেটা রাখা ও প্রক্রিয়াকরণের ফ্রেমওয়ার্ক। এর ওপরের HBase ও Hive ডেটাবেজের কাজ করে।` }
+    ];
+
+    const PRIVACY_ROWS = [
+      { idx: 1, area: `ধানমন্ডি`, age: 28, ageRange: `২৫–২৯`, gender: `নারী`, disease: `ডায়াবেটিস` },
+      { idx: 2, area: `ধানমন্ডি`, age: 31, ageRange: `৩০–৩৪`, gender: `নারী`, disease: `হাঁপানি` },
+      { idx: 3, area: `ধানমন্ডি`, age: 28, ageRange: `২৫–২৯`, gender: `পুরুষ`, disease: `জ্বর` },
+      { idx: 4, area: `ধানমন্ডি`, age: 33, ageRange: `৩০–৩৪`, gender: `পুরুষ`, disease: `হাঁপানি` },
+      { idx: 5, area: `মিরপুর`, age: 28, ageRange: `২৫–২৯`, gender: `নারী`, disease: `উচ্চ রক্তচাপ` },
+      { idx: 6, area: `মিরপুর`, age: 34, ageRange: `৩০–৩৪`, gender: `পুরুষ`, disease: `ডায়াবেটিস` },
+      { idx: 7, area: `মিরপুর`, age: 36, ageRange: `৩৫–৩৯`, gender: `নারী`, disease: `জ্বর` },
+      { idx: 8, area: `উত্তরা`, age: 27, ageRange: `২৫–২৯`, gender: `নারী`, disease: `হাঁপানি` },
+      { idx: 9, area: `উত্তরা`, age: 33, ageRange: `৩০–৩৪`, gender: `পুরুষ`, disease: `গ্যাস্ট্রিক` },
+      { idx: 10, area: `উত্তরা`, age: 29, ageRange: `২৫–২৯`, gender: `পুরুষ`, disease: `জ্বর` }
+    ];
+
+    let appState = {
+      theme: `light`,
+      activeTab: `tab-summary`,
+      masteredCards: [],
+      quizIdx: 0,
+      quizAnswers: [],
+      quizFinished: false
+    };
+
+    let privacyFlags = { area: true, age: true, gender: true, kanon: false };
+    let currentFcFilter = `all`;
+
+    function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(() => {});
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const lbl = document.getElementById(`theme-toggle-label`);
+      const icon = document.getElementById(`theme-icon-svg`);
+      if (lbl) lbl.textContent = appState.theme === `dark` ? `হালকা মোড` : `ডার্ক মোড`;
+      if (icon) {
+        icon.innerHTML = appState.theme === `dark`
+          ? `<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveState();
+    }
+
+    function switchTab(tabId, skipSave) {
+      appState.activeTab = tabId;
+      document.querySelectorAll(`.section-panel`).forEach(p => {
+        p.classList.toggle(`active`, p.id === tabId);
+      });
+      document.querySelectorAll(`.tab-btn`).forEach(b => {
+        b.classList.toggle(`active`, b.dataset.tab === tabId);
+      });
+      document.querySelectorAll(`.chip-btn[data-chip]`).forEach(c => {
+        c.classList.toggle(`active-chip`, c.dataset.chip === tabId);
+      });
+      updateScrollProgress();
+      if (!skipSave) saveState();
+    }
+
+    function jumpToSection(tabId) {
+      switchTab(tabId);
+      const mainEl = document.getElementById(`main-content`);
+      if (mainEl) mainEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToQuiz() {
+      switchTab(`tab-summary`);
+      const q = document.getElementById(`quiz-anchor`);
+      if (q) q.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToFlashcards() {
+      switchTab(`tab-summary`);
+      const f = document.getElementById(`flashcard-anchor`);
+      if (f) f.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn ? btn.closest(`.accordion-item`) : null;
+      if (!item) return;
+      item.classList.toggle(`open`);
+    }
+
+    function renderGlobalFacts(query) {
+      const tbody = document.getElementById(`global-facts-tbody`);
+      const empty = document.getElementById(`global-facts-empty`);
+      const countEl = document.getElementById(`global-facts-count`);
+      if (!tbody) return;
+      const q = (query || ``).trim().toLowerCase();
+      const filtered = GLOBAL_FACTS.filter(f =>
+        !q || f.sec.toLowerCase().includes(q) || f.key.toLowerCase().includes(q) || f.val.toLowerCase().includes(q)
+      );
+      tbody.innerHTML = filtered.map(f => `
+        <tr>
+          <td data-label="অধ্যায় / অংশ">${f.sec}</td>
+          <td data-label="বিষয় / পরিভাষা"><strong>${f.key}</strong></td>
+          <td data-label="মূল তথ্য">${f.val}</td>
+        </tr>
+      `).join(``);
+      if (empty) empty.style.display = filtered.length === 0 ? `block` : `none`;
+      if (countEl) countEl.textContent = `মোট ${toBn(filtered.length)}টি মূল তথ্য দেখানো হচ্ছে`;
+    }
+
+    function filterGlobalFacts(val) {
+      renderGlobalFacts(val);
+    }
+
+    function filterLocalTable(tableId, val) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+      const q = (val || ``).trim().toLowerCase();
+      let visibleCount = 0;
+      table.querySelectorAll(`tbody tr`).forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const show = !q || text.includes(q);
+        row.style.display = show ? `` : `none`;
+        if (show) visibleCount += 1;
+      });
+      const wrap = table.closest(`.table-wrap`);
+      if (wrap) {
+        let msg = wrap.querySelector(`.empty-table-msg`);
+        if (!msg) {
+          msg = document.createElement(`div`);
+          msg.className = `empty-table-msg`;
+          msg.textContent = `খোঁজা শব্দটির সঙ্গে এই সারণির কোনো তথ্য মেলেনি।`;
+          wrap.appendChild(msg);
+        }
+        msg.style.display = visibleCount === 0 ? `block` : `none`;
+      }
+    }
+
+    function renderTimeline(era) {
+      const box = document.getElementById(`history-timeline`);
+      if (!box) return;
+      const list = era === `all` ? TIMELINE_EVENTS : TIMELINE_EVENTS.filter(e => e.era === era);
+      box.innerHTML = list.map(e => `
+        <div class="tl-item">
+          <span class="tl-year">${e.year}</span>
+          <h4 class="tl-title">${e.title}</h4>
+          <p class="tl-desc">${e.desc}</p>
+        </div>
+      `).join(``);
+    }
+
+    function filterTimeline(era, btn) {
+      document.querySelectorAll(`#tab-sec3 .timeline-filter-row .chip-btn`).forEach(c => c.classList.remove(`active-chip`));
+      if (btn) btn.classList.add(`active-chip`);
+      renderTimeline(era);
+    }
+
+    function createFlashcardHtml(card) {
+      const mastered = appState.masteredCards.includes(card.id);
+      return `
+        <div class="flashcard" onclick="flipCard(this, event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard(this,event);}" tabindex="0" role="button" aria-label="ফ্ল্যাশকার্ড উল্টে দেখুন">
+          <div class="flashcard-inner">
+            <div class="flashcard-face">
+              <div class="fc-meta">
+                <span>${SECTION_NAMES[card.sec]}</span>
+                <span>${mastered ? `আয়ত্তকৃত` : `প্রশ্ন`}</span>
+              </div>
+              <p class="fc-text">${card.q}</p>
+              <span class="fc-hint">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                উত্তর দেখতে চাপুন
+              </span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-meta">
+                <span>উত্তর</span>
+                <button type="button" class="chip-btn ${mastered ? `active-chip` : ``}" onclick="toggleMastered('${card.id}', event)">
+                  ${mastered ? `আয়ত্ত হয়েছে` : `আয়ত্ত চিহ্ন দিন`}
+                </button>
+              </div>
+              <p class="fc-text">${card.a}</p>
+              <span class="fc-hint" style="color: inherit;">আবার চাপলে প্রশ্ন ফিরবে</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipCard(cardEl, evt) {
+      if (evt && evt.target && evt.target.closest(`button`)) return;
+      if (cardEl) cardEl.classList.toggle(`flipped`);
+    }
+
+    function toggleMastered(id, evt) {
+      if (evt) evt.stopPropagation();
+      const idx = appState.masteredCards.indexOf(id);
+      if (idx === -1) appState.masteredCards.push(id);
+      else appState.masteredCards.splice(idx, 1);
+      saveState();
+      renderAllFlashcards();
+      updateHeaderCounts();
+    }
+
+    function filterFlashcards(sec, btn) {
+      currentFcFilter = sec;
+      document.querySelectorAll(`#fc-filter-row .chip-btn`).forEach(c => c.classList.remove(`active-chip`));
+      if (btn) btn.classList.add(`active-chip`);
+      renderHubFlashcards();
+    }
+
+    function renderHubFlashcards() {
+      const hub = document.getElementById(`hub-flashcards-grid`);
+      if (!hub) return;
+      const list = currentFcFilter === `all` ? FLASHCARDS_DATA : FLASHCARDS_DATA.filter(c => c.sec === currentFcFilter);
+      hub.innerHTML = list.map(createFlashcardHtml).join(``);
+    }
+
+    function renderAllFlashcards() {
+      renderHubFlashcards();
+      Object.keys(SECTION_NAMES).forEach(secKey => {
+        const container = document.getElementById(`${secKey}-flashcards`);
+        if (container) {
+          container.innerHTML = FLASHCARDS_DATA.filter(c => c.sec === secKey).map(createFlashcardHtml).join(``);
+        }
+      });
+    }
+
+    function updateHeaderCounts() {
+      const mEl = document.getElementById(`header-mastered-count`);
+      const tEl = document.getElementById(`header-total-cards`);
+      if (mEl) mEl.textContent = toBn(appState.masteredCards.length);
+      if (tEl) tEl.textContent = toBn(FLASHCARDS_DATA.length);
+    }
+
+    function renderPrivacyLab() {
+      const tbody = document.getElementById(`privacy-tbody`);
+      const statusBox = document.getElementById(`privacy-status-box`);
+      const bArea = document.getElementById(`priv-btn-area`);
+      const bAge = document.getElementById(`priv-btn-age`);
+      const bGender = document.getElementById(`priv-btn-gender`);
+      const bKanon = document.getElementById(`priv-btn-kanon`);
+      if (!tbody || !statusBox) return;
+
+      if (bArea) {
+        bArea.classList.toggle(`on`, privacyFlags.area);
+        bArea.textContent = `এলাকা জানে: ${privacyFlags.area ? `চালু` : `বন্ধ`}`;
+      }
+      if (bAge) {
+        bAge.classList.toggle(`on`, privacyFlags.age);
+        bAge.textContent = `বয়স জানে: ${privacyFlags.age ? `চালু` : `বন্ধ`}`;
+      }
+      if (bGender) {
+        bGender.classList.toggle(`on`, privacyFlags.gender);
+        bGender.textContent = `লিঙ্গ জানে: ${privacyFlags.gender ? `চালু` : `বন্ধ`}`;
+      }
+      if (bKanon) {
+        bKanon.classList.toggle(`on`, privacyFlags.kanon);
+        bKanon.textContent = `k-anonymity সাধারণীকরণ: ${privacyFlags.kanon ? `চালু` : `বন্ধ`}`;
+      }
+
+      const matches = [];
+      tbody.innerHTML = PRIVACY_ROWS.map(r => {
+        const areaText = privacyFlags.kanon ? `ঢাকা` : r.area;
+        const ageText = privacyFlags.kanon ? r.ageRange : toBn(r.age);
+        let isMatch = true;
+        if (privacyFlags.area && !privacyFlags.kanon && r.area !== `ধানমন্ডি`) isMatch = false;
+        if (privacyFlags.age) {
+          if (privacyFlags.kanon && r.ageRange !== `২৫–২৯`) isMatch = false;
+          if (!privacyFlags.kanon && r.age !== 28) isMatch = false;
+        }
+        if (privacyFlags.gender && r.gender !== `নারী`) isMatch = false;
+        if (isMatch) matches.push(r);
+        return `
+          <tr class="${isMatch ? `row-match` : ``}">
+            <td data-label="সারি"><span class="num">${toBn(r.idx)}</span></td>
+            <td data-label="এলাকা">${areaText}</td>
+            <td data-label="বয়স">${ageText}</td>
+            <td data-label="লিঙ্গ">${r.gender}</td>
+            <td data-label="রোগ">${r.disease}</td>
+          </tr>
+        `;
+      }).join(``);
+
+      if (matches.length === 1) {
+        statusBox.className = `privacy-status exposed`;
+        statusBox.textContent = `মিলছে ১ জন (সারি ${toBn(matches[0].idx)})। নাম ছাড়াই তাঁর রোগ জানা গেল: ${matches[0].disease}।`;
+      } else {
+        statusBox.className = `privacy-status protected`;
+        statusBox.textContent = `মিলছে ${toBn(matches.length)} জন। কে তিনি, নিশ্চিত হওয়া গেল না।`;
+      }
+    }
+
+    function togglePrivacy(key) {
+      privacyFlags[key] = !privacyFlags[key];
+      renderPrivacyLab();
+    }
+
+    function renderQuiz() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const resultView = document.getElementById(`quiz-result-view`);
+      if (!activeView || !resultView) return;
+
+      if (appState.quizFinished) {
+        activeView.style.display = `none`;
+        resultView.style.display = `block`;
+        renderQuizResults();
+        return;
+      }
+
+      activeView.style.display = `block`;
+      resultView.style.display = `none`;
+
+      const idx = appState.quizIdx;
+      const qObj = QUIZ_QUESTIONS[idx];
+      const total = QUIZ_QUESTIONS.length;
+      const answeredCount = appState.quizAnswers.filter(a => a !== undefined && a !== null).length;
+      const correctCount = appState.quizAnswers.reduce((acc, a, i) => acc + (a === QUIZ_QUESTIONS[i].ans ? 1 : 0), 0);
+
+      const counterEl = document.getElementById(`quiz-counter`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const secEl = document.getElementById(`quiz-sec-label`);
+      const qTextEl = document.getElementById(`quiz-q-text`);
+      const optsEl = document.getElementById(`quiz-options-list`);
+      const fbEl = document.getElementById(`quiz-feedback-box`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (counterEl) counterEl.textContent = `প্রশ্ন ${toBn(idx + 1)} / ${toBn(total)}`;
+      if (scoreEl) scoreEl.textContent = `সঠিক: ${toBn(correctCount)} / ${toBn(answeredCount)}`;
+      if (fillEl) fillEl.style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+      if (secEl) secEl.textContent = SECTION_NAMES[qObj.sec];
+      if (qTextEl) qTextEl.textContent = qObj.q;
+
+      const userChoice = appState.quizAnswers[idx];
+      const hasAnswered = userChoice !== undefined && userChoice !== null;
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+
+      if (optsEl) {
+        optsEl.innerHTML = qObj.opts.map((optText, oIdx) => {
+          let cls = `quiz-option-btn`;
+          if (hasAnswered) {
+            if (oIdx === qObj.ans) cls += ` correct`;
+            else if (oIdx === userChoice) cls += ` wrong`;
+          }
+          return `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectOption(${oIdx})">
+              <span class="opt-letter">${letters[oIdx]}.</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (fbEl) {
+        if (hasAnswered) {
+          const isOk = userChoice === qObj.ans;
+          fbEl.className = `quiz-feedback show ${isOk ? `ok` : `bad`}`;
+          fbEl.innerHTML = `<strong>${isOk ? `সঠিক উত্তর!` : `ভুল উত্তর। সঠিক উত্তর: ${letters[qObj.ans]}. ${qObj.opts[qObj.ans]}`}</strong><br>${qObj.exp}`;
+        } else {
+          fbEl.className = `quiz-feedback`;
+          fbEl.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered;
+        nextBtn.textContent = idx === total - 1 ? `চূড়ান্ত ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = idx === 0; }
+
+    }
+
+    function selectOption(optIdx) {
+      if (appState.quizAnswers[appState.quizIdx] !== undefined && appState.quizAnswers[appState.quizIdx] !== null) return;
+      appState.quizAnswers[appState.quizIdx] = optIdx;
+      saveState();
+      renderQuiz();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIdx < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIdx += 1;
+      } else {
+        appState.quizFinished = true;
+      }
+      saveState();
+      renderQuiz();
+    }
+    function prevQuestion() {
+      if (appState.quizIdx > 0) { appState.quizIdx -= 1; }
+      renderQuiz();
+      saveState()
+    }
+
+
+    function renderQuizResults() {
+      const sumEl = document.getElementById(`quiz-final-summary`);
+      const listEl = document.getElementById(`quiz-breakdown-list`);
+      if (!sumEl || !listEl) return;
+
+      const total = QUIZ_QUESTIONS.length;
+      const correct = appState.quizAnswers.reduce((acc, a, i) => acc + (a === QUIZ_QUESTIONS[i].ans ? 1 : 0), 0);
+      const pct = Math.round((correct / total) * 100);
+      sumEl.textContent = `আপনি মোট ${toBn(total)}টি প্রশ্নের মধ্যে ${toBn(correct)}টির সঠিক উত্তর দিয়েছেন (${toBn(pct)}%)।`;
+
+      const secStats = {};
+      Object.keys(SECTION_NAMES).forEach(k => { secStats[k] = { total: 0, correct: 0 }; });
+      QUIZ_QUESTIONS.forEach((q, i) => {
+        secStats[q.sec].total += 1;
+        if (appState.quizAnswers[i] === q.ans) secStats[q.sec].correct += 1;
+      });
+
+      listEl.innerHTML = Object.keys(SECTION_NAMES).map(k => {
+        const st = secStats[k];
+        const sPct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+        return `
+          <div class="breakdown-row">
+            <span>${SECTION_NAMES[k]}</span>
+            <span class="num">${toBn(st.correct)} / ${toBn(st.total)} (${toBn(sPct)}%)</span>
+            <div class="breakdown-bar"><div class="breakdown-bar-fill" style="width: ${sPct}%;"></div></div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function restartQuiz() {
+      appState.quizIdx = 0;
+      appState.quizAnswers = [];
+      appState.quizFinished = false;
+      saveState();
+      renderQuiz();
+    }
+
+    function updateScrollProgress() {
+      const fill = document.getElementById(`scroll-progress-fill`);
+      if (!fill) return;
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      fill.style.width = `${pct}%`;
+    }
+
+    window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+    window.addEventListener(`resize`, updateScrollProgress, { passive: true });
+
+    document.addEventListener(`DOMContentLoaded`, async () => {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              theme: saved.theme === `dark` ? `dark` : `light`,
+              activeTab: typeof saved.activeTab === `string` ? saved.activeTab : `tab-summary`,
+              masteredCards: Array.isArray(saved.masteredCards) ? saved.masteredCards : [],
+              quizIdx: typeof saved.quizIdx === `number` ? saved.quizIdx : 0,
+              quizAnswers: Array.isArray(saved.quizAnswers) ? saved.quizAnswers : [],
+              quizFinished: Boolean(saved.quizFinished)
+            };
+          }
+        }
+      } catch (e) {
+        // Ignore storage read failure
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab, true);
+      renderGlobalFacts(``);
+      renderTimeline(`all`);
+      renderAllFlashcards();
+      updateHeaderCounts();
+      renderPrivacyLab();
+      renderQuiz();
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.tabs-wrapper");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>

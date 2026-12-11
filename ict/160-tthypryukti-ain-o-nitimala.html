@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>তথ্যপ্রযুক্তি আইন ও নীতিমালা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Briefing core tokens */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #56585c;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --secondary-soft: #e6eff2;
+  --tertiary: #785008;
+  --tertiary-soft: #f5e6c4;
+  --error: #b42318;
+  --error-soft: #fdeceb;
+  --on-error: #ffffff;
+
+  /* Semantic & focus */
+  --positive: #1f6b48;
+  --positive-soft: #e4f3eb;
+  --warning: #9a6000;
+  --warning-soft: #fdf2dc;
+  --focus: #1f4e5f;
+
+  /* Data series */
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* Fonts */
+  --font-headline: 'Noto Serif Bengali', 'Kalpurush', serif;
+  --font-body: 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+  --font-label: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', sans-serif;
+  --font-mono: 'Geist Mono', 'Noto Sans Bengali', monospace;
+
+  /* Type scale (dashboard/study tool) */
+  --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.22rem);
+  --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.03rem);
+  --label-size: 0.8125rem;
+
+  /* Shape & effects */
+  --rounded: 0.25rem;
+  --rounded-lg: 0.375rem;
+  --rounded-full: 0.25rem;
+  --badge-radius: 2px;
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --heading-tracking: 0;
+  --label-tracking: 0;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121417;
+  --surface-container-low: #181b1f;
+  --surface-container: #20242a;
+  --surface-container-high: #2a3038;
+
+  --on-surface: #f2f0ea;
+  --on-surface-variant: #a6acb5;
+
+  --outline: #f2f0ea;
+  --outline-variant: #2c313a;
+
+  --primary: #f2f0ea;
+  --on-primary: #121417;
+  --primary-container: #f2b705;
+  --on-primary-container: #121417;
+  --secondary: #7cc4e8;
+  --secondary-soft: #1c2e38;
+  --tertiary: #f2b705;
+  --tertiary-soft: #2f2612;
+  --error: #f87171;
+  --error-soft: #36191b;
+  --on-error: #121417;
+
+  --positive: #5fd19d;
+  --positive-soft: #142b21;
+  --warning: #f5b942;
+  --warning-soft: #2e2411;
+  --focus: #7cc4e8;
+
+  --data-1: #7cc4e8;
+  --data-2: #f2b705;
+  --data-3: #5fd19d;
+  --data-4: #f28473;
+  --data-context: #4b525e;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Scroll progress bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--surface-container-high);
+  z-index: 100;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-container);
+  transition: width 80ms linear;
+}
+
+/* Main layout shell */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
+
+/* Header / Dossier Masthead */
+.masthead {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  margin-top: var(--space-xs);
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--badge-radius);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.theme-toggle:hover { background: var(--surface-container-high); }
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.18;
+  margin: 0 0 var(--space-sm);
+  color: var(--on-surface);
+}
+.hero-intro {
+  margin: 0;
+  color: var(--secondary);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.55;
+  max-width: 72ch;
+}
+.hero-stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+.hero-stat {
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border-left: 3px solid var(--secondary);
+}
+.hero-stat-num {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--on-surface);
+  display: block;
+}
+.hero-stat-label {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Sticky section chips bar */
+.sticky-chips-nav {
+  position: sticky;
+  top: 4px;
+  z-index: 60;
+  background: var(--background);
+  border-top: var(--card-border);
+  border-bottom: var(--section-rule);
+  padding: var(--space-sm) 0;
+}
+.chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+.jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.jump-chip:hover {
+  background: var(--surface-container-high);
+}
+.jump-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.jump-chip.is-tool {
+  background: var(--tertiary-soft);
+  color: var(--tertiary);
+  border-color: var(--outline-variant);
+}
+.jump-chip.is-tool:hover {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Section tabs strip */
+.tabs-container {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.tabs-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: var(--space-md);
+  background: var(--surface-container);
+  border-bottom: var(--section-rule);
+}
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover { background: var(--surface-container-high); }
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.tab-idx {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container);
+  color: var(--secondary);
+}
+.tab-btn[aria-selected="true"] .tab-idx {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.tab-panel {
+  display: none;
+  padding: var(--space-lg);
+  animation: panelFade var(--dur-short) var(--ease-out);
+}
+.tab-panel.is-active { display: block; }
+
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section headings & cards */
+.sec-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.sec-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.25;
+}
+.sec-subtitle {
+  color: var(--secondary);
+  font-weight: 600;
+  margin: var(--space-xs) 0 var(--space-md);
+  font-size: var(--subhead-size);
+}
+.prose {
+  max-width: 72ch;
+  margin: 0 0 var(--space-md);
+}
+
+/* Exam important callout: পরীক্ষায় আসে */
+.exam-callout {
+  background: var(--warning-soft);
+  border: var(--card-border);
+  border-left: 4px solid var(--primary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.exam-callout-head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-sm);
+}
+.exam-callout ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* One-line summary: মূল কথা */
+.bottom-line {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: var(--secondary-soft);
+  border-left: 4px solid var(--secondary);
+  border-radius: var(--rounded);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.bottom-line-tag {
+  color: var(--secondary);
+  font-weight: 700;
+  margin-right: var(--space-xs);
+}
+
+/* Figure cards & grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.figure-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+}
+.figure-card.is-tinted {
+  background: var(--surface-container);
+}
+.figure-card h4, .figure-card h3 {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  margin: 0 0 var(--space-xs);
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+}
+
+h2 {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+}
+.index-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  display: inline-block;
+  margin-bottom: 0.2rem;
+}
+.aside-box {
+  background: var(--surface-container);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.correction-box {
+  background: var(--error-soft);
+  border: var(--card-border);
+  border-left: 4px solid var(--error);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+}
+.correction-badge {
+  display: inline-block;
+  background: var(--error);
+  color: var(--on-error);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-xs);
+}
+
+/* Interactive segmented widgets (Legal Hierarchy, 7 Domains, 5 Laws, Digital Sig, EU AI Pyramid) */
+.selector-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: var(--space-md);
+}
+.sel-btn {
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.sel-btn:hover { background: var(--surface-container-high); }
+.sel-btn.is-active {
+  background: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+[data-theme="dark"] .sel-btn.is-active {
+  color: var(--on-primary);
+}
+.detail-stage {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.detail-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+/* Pyramid tiers */
+.pyramid-stack {
+  display: grid;
+  gap: var(--space-xs);
+  margin: var(--space-md) 0;
+}
+.pyramid-tier {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+.pyramid-tier:hover { transform: translateX(3px); }
+.pyramid-tier.tier-1 { border-left: 6px solid var(--error); background: var(--error-soft); }
+.pyramid-tier.tier-2 { border-left: 6px solid var(--warning); background: var(--warning-soft); }
+.pyramid-tier.tier-3 { border-left: 6px solid var(--secondary); background: var(--secondary-soft); }
+.pyramid-tier.tier-4 { border-left: 6px solid var(--positive); background: var(--positive-soft); }
+.pyramid-tier.is-active { box-shadow: inset 0 0 0 2px var(--outline); }
+
+/* Timeline */
+.timeline-list {
+  position: relative;
+  display: grid;
+  gap: var(--space-md);
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--outline-variant);
+  margin: var(--space-md) 0;
+}
+.timeline-item {
+  position: relative;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.9rem;
+  top: 0.9rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-container);
+  border: 2px solid var(--outline);
+}
+.timeline-year {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: 0.25rem;
+}
+
+/* Responsive Tables */
+.table-wrap {
+  width: 100%;
+  margin: var(--space-md) 0;
+}
+table.responsive-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+}
+table.responsive-table th {
+  text-align: left;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 0.65rem 0.85rem;
+  border-bottom: var(--section-rule);
+}
+table.responsive-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+table.responsive-table tr:last-child td { border-bottom: none; }
+
+/* Accordions */
+.accordion-group {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.accordion-item {
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  overflow: hidden;
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.7rem var(--space-md);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: none;
+  font-weight: 700;
+  font-size: var(--body-size);
+  text-align: left;
+  cursor: pointer;
+}
+.accordion-trigger:hover { background: var(--surface-container-high); }
+.accordion-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.accordion-trigger[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+.accordion-body {
+  display: none;
+  padding: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+.accordion-body.is-open { display: block; }
+
+/* Standalone Interactive Tools Sections */
+.tool-section {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+
+/* Search Input */
+.search-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: end;
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: grid;
+  gap: 0.3rem;
+}
+.field-label {
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--on-surface);
+}
+.text-input, .select-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+.select-input { padding-right: 2rem; }
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--rounded);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: var(--card-border);
+}
+.btn-secondary:hover { background: var(--surface-container-high); }
+
+/* Flashcards */
+.flashcard-stage {
+  perspective: 1000px;
+  max-width: 680px;
+  margin: var(--space-md) auto;
+}
+.flashcard-btn {
+  width: 100%;
+  min-height: 230px;
+  padding: var(--space-lg);
+  border-radius: var(--rounded-lg);
+  border: var(--section-rule);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+}
+.flashcard-btn:hover { background: var(--surface-container-high); }
+.flashcard-btn.is-flipped {
+  background: var(--secondary-soft);
+  border-color: var(--secondary);
+}
+.flashcard-badge {
+  font-size: var(--label-size);
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--badge-radius);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.flashcard-main {
+  font-family: var(--font-headline);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.45;
+  margin: var(--space-md) 0;
+}
+.flashcard-hint {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.flashcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* MCQ Quiz */
+.quiz-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.quiz-bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+}
+.quiz-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.quiz-q-card {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.quiz-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  text-align: left;
+  font-size: var(--body-size);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt-btn:hover:not(:disabled) { background: var(--surface-container-high); }
+.quiz-opt-btn:disabled { cursor: default; }
+.quiz-opt-btn.is-correct {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+  font-weight: 700;
+}
+.quiz-opt-btn.is-wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+}
+.quiz-opt-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container);
+  font-weight: 700;
+  font-size: var(--label-size);
+}
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--rounded);
+  border-left: 4px solid var(--secondary);
+  background: var(--surface-container-low);
+}
+.quiz-feedback.is-good { border-left-color: var(--positive); background: var(--positive-soft); }
+.quiz-feedback.is-bad { border-left-color: var(--error); background: var(--error-soft); }
+.breakdown-list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.breakdown-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-sm);
+  align-items: center;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+}
+
+/* Digital Signature SVG */
+.svg-schematic {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  margin: var(--space-md) 0;
+}
+
+.footer-note {
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  border-top: var(--section-rule);
+  padding-top: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Mobile-first responsive rules */
+@media (max-width: 640px) {
+  .page-grid { padding: var(--space-sm) var(--space-sm) var(--space-xl); gap: var(--space-md); }
+  .masthead, .tab-panel, .tool-section { padding: var(--space-md); }
+  .search-controls { grid-template-columns: 1fr; }
+  table.responsive-table thead { display: none; }
+  table.responsive-table, table.responsive-table tbody, table.responsive-table tr, table.responsive-table td {
+    display: block;
+    width: 100%;
+  }
+  table.responsive-table { border: none; background: transparent; }
+  table.responsive-table tr {
+    margin-bottom: var(--space-sm);
+    background: var(--surface-container-low);
+    border: var(--card-border);
+    border-radius: var(--rounded);
+    padding: var(--space-xs) 0;
+  }
+  table.responsive-table td {
+    padding: 0.45rem var(--space-md);
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  table.responsive-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--secondary);
+    margin-bottom: 0.1rem;
+  }
+  table.responsive-table td:last-child { border-bottom: none; }
+  .btn-primary, .btn-secondary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+</head>
+<body>
+<div class="scroll-progress-track" aria-hidden="true">
+  <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+</div>
+
+<div class="page-grid">
+  <header class="masthead" id="top-header">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">বিসিএস আইসিটি ডসিয়ার</span>
+        <span class="dossier-meta">হালনাগাদ: অক্টোবর ২০২৬ • ৮টি অধ্যায় • কুইজ ও ফ্ল্যাশকার্ড</span>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="রাতের ও দিনের থিম পরিবর্তন করুন">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <span id="theme-toggle-label">রাতের থিম</span>
+      </button>
+    </div>
+    <h1 class="hero-title">তথ্যপ্রযুক্তি আইন ও নীতিমালা</h1>
+    <p class="hero-intro">বাংলাদেশের ICT আইন ২০০৬ থেকে সাইবার সুরক্ষা আইন ২০২৬, ব্যক্তিগত উপাত্ত সুরক্ষা, তথ্য অধিকার, মেধাস্বত্ব, টেলিযোগাযোগ ও আন্তর্জাতিক AI নিয়ন্ত্রণের পূর্ণাঙ্গ বিসিএস প্রস্তুতি সহায়িকা।</p>
+    <div class="hero-stats-row">
+      <div class="hero-stat">
+        <span class="hero-stat-num">২০০৬ → ২০২৬</span>
+        <span class="hero-stat-label">সাইবার আইনের ৫ ধাপ বিবর্তন</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">২০০৯ (৪৩তম)</span>
+        <span class="hero-stat-label">তথ্য অধিকার আইন ও তথ্য কমিশন</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">২০২৬</span>
+        <span class="hero-stat-label">সাইবার সুরক্ষা ও উপাত্ত সুরক্ষা আইন</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">২০ প্রশ্ন • ১৮ কার্ড</span>
+        <span class="hero-stat-label">তাৎক্ষণিক মূল্যায়ন ও অনুশীলন</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-chips-nav" aria-label="দ্রুত অধ্যায় ও টুল নেভিগেশন">
+    <div class="chips-wrap" id="sticky-chips-wrap">
+      <button type="button" class="jump-chip is-active" data-jump-tab="tab-overview" onclick="jumpToTab('tab-overview', this)">সারসংক্ষেপ</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec1" onclick="jumpToTab('tab-sec1', this)">১. আইন ও নীতিমালা</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec2" onclick="jumpToTab('tab-sec2', this)">২. সময়রেখা</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec3" onclick="jumpToTab('tab-sec3', this)">৩. সাইবার আইন</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec4" onclick="jumpToTab('tab-sec4', this)">৪. ডিজিটাল স্বাক্ষর</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec5" onclick="jumpToTab('tab-sec5', this)">৫. উপাত্ত ও তথ্য অধিকার</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec6" onclick="jumpToTab('tab-sec6', this)">৬. মেধাস্বত্ব ও লাইসেন্স</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec7" onclick="jumpToTab('tab-sec7', this)">৭. টেলিযোগাযোগ ও প্রতিষ্ঠান</button>
+      <button type="button" class="jump-chip" data-jump-tab="tab-sec8" onclick="jumpToTab('tab-sec8', this)">৮. আন্তর্জাতিক ও কৌশল</button>
+      <button type="button" class="jump-chip is-tool" onclick="scrollToEl('search-facts-section')">তথ্য অনুসন্ধান</button>
+      <button type="button" class="jump-chip is-tool" onclick="scrollToEl('flashcards-section')">ফ্ল্যাশকার্ড</button>
+      <button type="button" class="jump-chip is-tool" onclick="scrollToEl('quiz-section')">মডেল টেস্ট</button>
+    </div>
+  </nav>
+
+  <main class="tabs-container" id="study-tabs">
+    <div class="tabs-header" role="tablist" aria-label="পাঠের অধ্যায়সমূহ">
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-overview" aria-selected="true" aria-controls="tab-overview" onclick="activateTab('tab-overview')"><span class="tab-idx">০০</span>সারসংক্ষেপ</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec1" aria-selected="false" aria-controls="tab-sec1" onclick="activateTab('tab-sec1')"><span class="tab-idx">০১</span>আইন ও নীতিমালা</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec2" aria-selected="false" aria-controls="tab-sec2" onclick="activateTab('tab-sec2')"><span class="tab-idx">০২</span>সময়রেখা</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec3" aria-selected="false" aria-controls="tab-sec3" onclick="activateTab('tab-sec3')"><span class="tab-idx">০৩</span>সাইবার আইন</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec4" aria-selected="false" aria-controls="tab-sec4" onclick="activateTab('tab-sec4')"><span class="tab-idx">০৪</span>ডিজিটাল স্বাক্ষর</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec5" aria-selected="false" aria-controls="tab-sec5" onclick="activateTab('tab-sec5')"><span class="tab-idx">০৫</span>উপাত্ত ও তথ্য অধিকার</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec6" aria-selected="false" aria-controls="tab-sec6" onclick="activateTab('tab-sec6')"><span class="tab-idx">০৬</span>মেধাস্বত্ব ও লাইসেন্স</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec7" aria-selected="false" aria-controls="tab-sec7" onclick="activateTab('tab-sec7')"><span class="tab-idx">০৭</span>টেলিযোগাযোগ ও প্রতিষ্ঠান</button>
+      <button type="button" class="tab-btn" role="tab" id="btn-tab-sec8" aria-selected="false" aria-controls="tab-sec8" onclick="activateTab('tab-sec8')"><span class="tab-idx">০৮</span>আন্তর্জাতিক ও কৌশল</button>
+    </div>
+
+    <!-- TAB 0: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel is-active" role="tabpanel" aria-labelledby="btn-tab-overview">
+      <div class="sec-header">
+        <h2 class="sec-title">এক নজরে: ২০২৫–২৬ সালে সবচেয়ে বেশি বদলানো ICT অধ্যায়</h2>
+        <span class="dossier-meta">মূল পাঠ ও কুইক রিভিশন সামারি</span>
+      </div>
+      <p class="prose">প্রযুক্তি যত এগোয়, নতুন প্রশ্ন তত জাগে: ইমেইলের চুক্তি কি কাগজের চুক্তির সমান? ফেসবুক পোস্টের জন্য জেল হতে পারে কি? আমার মোবাইল নম্বর আর জাতীয় পরিচয়পত্রের তথ্য কে রাখবে? AI-এর বানানো ডিপফেকের দায় কার? এসব প্রশ্নের উত্তর দেয় তথ্যপ্রযুক্তি আইন (বাধ্যতামূলক, শাস্তিসহ) আর নীতিমালা (লক্ষ্য ও দিকনির্দেশনা)।</p>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>২০০৬:</strong> প্রথম ICT আইন — সবচেয়ে বিতর্কিত ছিল <strong>৫৭ ধারা</strong> (সর্বোচ্চ ১৪ বছর শাস্তি, ২০১৩)।</li>
+          <li><strong>২০০২:</strong> প্রথম জাতীয় ICT নীতিমালা; <strong>২০০১:</strong> টেলিযোগাযোগ আইন → BTRC গঠন (৩১ জানুয়ারি ২০০২)।</li>
+          <li><strong>২০০৯:</strong> তথ্য অধিকার আইন (৪৩তম BCS-এ এসেছে); তথ্য কমিশন (১ জুলাই ২০০৯)।</li>
+          <li><strong>২০২৬:</strong> সাইবার সুরক্ষা আইন ২০২৬ (১০ এপ্রিল ২০২৬) ও ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬।</li>
+          <li><strong>জেনেভা:</strong> WIPO-এর সদর দপ্তর (৩৫তম BCS)।</li>
+        </ul>
+      </div>
+
+      <div class="correction-box">
+        <span class="correction-badge">তথ্য যাচাই ও সংশোধনী নোট (সূত্রসহ)</span>
+        <ul style="margin: 0.4rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.35rem;">
+          <li><strong>“তথ্য অধিকার আইন ২০০৯ (৪৩তম)” জোড়ার ব্যাখ্যা:</strong> এখানে ২০০৯ হলো আইনের চালুর সাল এবং ৪৩তম বলতে ৪৩তম BCS প্রিলিমিনারি পরীক্ষা (২৯ অক্টোবর ২০২১)-কে বোঝানো হয়েছে। ICT আইন ২০০৬-এর সাথে এটি গুলিয়ে ফেলবেন না। <em>(সূত্র: মূল পাঠ, সেকশন ১ ও ৬)</em></li>
+          <li><strong>৪৪তম BCS — Chrome কি ওপেন সোর্স?:</strong> সরকারি কর্ম কমিশনের উত্তর Google Chrome; তবে কঠোরভাবে Chrome গুগলের মালিকানাধীন ফ্রিওয়্যার, আর উন্মুক্ত উৎস হলো এর ভিত্তি <strong>Chromium</strong>। বাকি অপশন (Windows, Zoom, Photoshop) নিশ্চিতভাবে মালিকানাধীন হওয়ায় Chrome সবচেয়ে কাছের উত্তর। <em>(সূত্র: মূল পাঠ, সেকশন ৭)</em></li>
+          <li><strong>“নিরাপত্তা” বনাম “সুরক্ষা” এবং অধ্যাদেশ বনাম আইন:</strong> ডিজিটাল নিরাপত্তা আইন ২০১৮ রহিত করে সাইবার নিরাপত্তা আইন ২০২৩; তা রহিত করে সাইবার সুরক্ষা অধ্যাদেশ ২০২৫ (২১ মে ২০২৫); এরপর স্থায়ী হয় সাইবার সুরক্ষা আইন ২০২৬ (১০ এপ্রিল ২০২৬)। ৩০ জুন ২০২৬-এর সংশোধনে জুয়ার ২০ ধারা বাতিল হয়। <em>(সূত্র: মূল পাঠ, সেকশন ৩ ও ৪)</em></li>
+          <li><strong>AI নীতিমালা ২০২৬–২০৩০:</strong> এটি জুলাই ২০২৬ পর্যন্ত খসড়া পর্যায়ে রয়েছে, চূড়ান্ত হয়নি। জাতীয় AI কৌশল ২০২০ হলো প্রথম জাতীয় দলিল। <em>(সূত্র: সামারি ও মূল পাঠ, সেকশন ৮)</em></li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">এক পাতার শেষ রাতের রিভিশন (দেখলে → মনে করুন)</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th>দেখলে</th>
+              <th>মনে করুন</th>
+              <th>বিভাগ / ধরন</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="দেখলে">টেলিগ্রাফ আইন</td><td data-label="মনে করুন">১৮৮৫ (ব্রিটিশ আমল; আংশিক বহাল)</td><td data-label="বিভাগ / ধরন">টেলিযোগাযোগ</td></tr>
+            <tr><td data-label="দেখলে">টেলিযোগাযোগ আইন</td><td data-label="মনে করুন">২০০১ → BTRC গঠিত ৩১ জানুয়ারি ২০০২</td><td data-label="বিভাগ / ধরন">টেলিযোগাযোগ</td></tr>
+            <tr><td data-label="দেখলে">প্রথম ICT নীতিমালা</td><td data-label="মনে করুন">অক্টোবর ২০০২ (পরে ২০০৯, ২০১৫, ২০১৮)</td><td data-label="বিভাগ / ধরন">নীতিমালা</td></tr>
+            <tr><td data-label="দেখলে">ICT আইন ও ৫৭ ধারা</td><td data-label="মনে করুন">২০০৬; সংশোধন ২০০৯, ২০১৩ (সর্বোচ্চ ১৪ বছর)</td><td data-label="বিভাগ / ধরন">সাইবার ও ই-লেনদেন</td></tr>
+            <tr><td data-label="দেখলে">তথ্য অধিকার আইন</td><td data-label="মনে করুন">২০০৯ → তথ্য কমিশন (১ জুলাই ২০০৯)</td><td data-label="বিভাগ / ধরন">তথ্য অধিকার</td></tr>
+            <tr><td data-label="দেখলে">ডিজিটাল ও সাইবার আইন ধারা</td><td data-label="মনে করুন">DSA ২০১৮ → CSA ২০২৩ → অধ্যাদেশ ২১ মে ২০২৫ → আইন ১০ এপ্রিল ২০২৬</td><td data-label="বিভাগ / ধরন">সাইবার অপরাধ</td></tr>
+            <tr><td data-label="দেখলে">উপাত্ত সুরক্ষা</td><td data-label="মনে করুন">অধ্যাদেশ নভেম্বর ২০২৫ → সংশোধন ফেব ২০২৬ → আইন ২০২৬</td><td data-label="বিভাগ / ধরন">উপাত্ত সুরক্ষা</td></tr>
+            <tr><td data-label="দেখলে">কপিরাইট, পেটেন্ট ও GI</td><td data-label="মনে করুন">কপিরাইট ২০০০ → ২০২৩ (মৃত্যুর পর ৬০ বছর); পেটেন্ট ২০২২ (২০ বছর); GI ২০১৩ (জামদানি)</td><td data-label="বিভাগ / ধরন">মেধাস্বত্ব</td></tr>
+            <tr><td data-label="দেখলে">আন্তর্জাতিক (WIPO, GDPR, AI)</td><td data-label="মনে করুন">WIPO জেনেভা; GDPR ইউরোপ ২০১৮; EU AI Act ২০২৪ (চার স্তর)</td><td data-label="বিভাগ / ধরন">আন্তর্জাতিক</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>BCS-এ আসা ৫টি সম্পর্কিত প্রশ্ন (সরাসরি উত্তরসহ)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <div class="table-wrap" style="margin:0;">
+              <table class="responsive-table">
+                <thead>
+                  <tr><th>পরীক্ষা</th><th>প্রশ্ন</th><th>উত্তর</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="পরীক্ষা">৪৪তম BCS</td><td data-label="প্রশ্ন">নিচের কোনটি Open Source Software? (Google Chrome, Microsoft Windows, Zoom, Adobe Photoshop)</td><td data-label="উত্তর"><strong>Google Chrome</strong></td></tr>
+                  <tr><td data-label="পরীক্ষা">৪৩তম BCS</td><td data-label="প্রশ্ন">তথ্য অধিকার আইন কোন সালে চালু হয়?</td><td data-label="উত্তর"><strong>২০০৯</strong></td></tr>
+                  <tr><td data-label="পরীক্ষা">৪৩তম BCS</td><td data-label="প্রশ্ন">নিচের কোনটি Open Source DBMS?</td><td data-label="উত্তর"><strong>MySQL</strong></td></tr>
+                  <tr><td data-label="পরীক্ষা">৩৫তম BCS</td><td data-label="প্রশ্ন">নিচের কোন স্মার্টফোন অপারেটিং সিস্টেম ওপেন সোর্স প্লাটফর্ম?</td><td data-label="উত্তর"><strong>Android</strong></td></tr>
+                  <tr><td data-label="পরীক্ষা">৩৫তম BCS</td><td data-label="প্রশ্ন">WIPO-এর সদর দপ্তর—</td><td data-label="উত্তর"><strong>জেনেভা</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>গুরুত্বপূর্ণ পূর্ণরূপ (CCA, CIRT, BTRC, NTMC, WIPO, GDPR)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <ul style="margin:0; padding-left:1.25rem; display:grid; gap:0.35rem;">
+              <li><strong>CCA:</strong> Controller of Certifying Authorities (ICT আইন ২০০৬)।</li>
+              <li><strong>CIRT:</strong> Computer Incident Response Team (জাতীয় পর্যায়ে BGD e-GOV CIRT)।</li>
+              <li><strong>BTRC:</strong> বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রক কমিশন (আইন ২০০১, গঠন ৩১ জানুয়ারি ২০০২)।</li>
+              <li><strong>NTMC:</strong> ন্যাশনাল টেলিকমিউনিকেশন মনিটরিং সেন্টার।</li>
+              <li><strong>WIPO:</strong> বিশ্ব মেধাস্বত্ব সংস্থা (সদর দপ্তর জেনেভা; ২৬ এপ্রিল বিশ্ব মেধাস্বত্ব দিবস)।</li>
+              <li><strong>GDPR:</strong> ইউরোপীয় ইউনিয়নের উপাত্ত সুরক্ষা আইন (কার্যকর ২৫ মে ২০১৮)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>তথ্যপ্রযুক্তি আইন বাধ্যতামূলক ও শাস্তিযোগ্য, আর নীতিমালা লক্ষ্য নির্ধারণ করে — পরীক্ষায় সাল, ধারা ও অধীনস্থ প্রতিষ্ঠান আলাদা করে মনে রাখাই সাফল্যের চাবিকাঠি।</div>
+    </section>
+
+    <!-- TAB 1: আইন, অধ্যাদেশ, নীতিমালা -->
+    <section id="tab-sec1" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec1">
+      <div class="sec-header">
+        <h2 class="sec-title">১. আইন, অধ্যাদেশ, নীতিমালা ও সাতটি ক্ষেত্র</h2>
+        <span class="dossier-meta">কাঠামো বুঝে নাম-সাল আয়ত্ত করুন</span>
+      </div>
+      <p class="prose">সাধারণ আইন কাগজ, সই ও শারীরিক উপস্থিতি ধরে লেখা। ইন্টারনেটে চুক্তি হয় ক্লিকে, সই হয় গাণিতিক চাবিতে, অপরাধী থাকে অন্য দেশে, প্রমাণ থাকে সার্ভারে। বাংলাদেশে ডিজিটাল সংক্রান্ত দলিলগুলো ছয়টি স্তরে সাজানো — ওপরের স্তরের বিরুদ্ধে নিচের কোনো স্তর যেতে পারে না।</p>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li>সংবিধানের দুটি অনুচ্ছেদ ঘিরে সাইবার আইনের মূল বিতর্ক: <strong>অনুচ্ছেদ ৩৯</strong> (চিন্তা, বিবেক ও বাকস্বাধীনতা) ও <strong>অনুচ্ছেদ ৪৩</strong> (চিঠিপত্র ও যোগাযোগের গোপনীয়তা)।</li>
+          <li>সংসদ ভেঙে গেলে বা অধিবেশন না থাকলে <strong>রাষ্ট্রপতি অধ্যাদেশ জারি করেন (অনুচ্ছেদ ৯৩)</strong>; পরের সংসদের প্রথম বৈঠকে অনুমোদন না পেলে কার্যকারিতা হারায়।</li>
+          <li><strong>প্রথম জাতীয় ICT নীতিমালা = ২০০২</strong>; <strong>প্রথম ICT আইন = ২০০৬</strong>। নীতিমালা শাস্তি দেয় না, আইন বাধ্যতামূলক।</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">আইনি দলিলের ৬ স্তর (বাম থেকে ডানে বা ক্লিক করে দেখুন)</h3>
+<!-- VISUAL-ICT: legal6 -->
+<div class="ict-visual" data-visual="legal6">
+<h3 class="ict-visual-title">চিত্র: আইনি দলিলের ৬ স্তরের চিত্র</h3>
+<svg viewBox="0 0 760 142" width="100%" role="img" aria-label="আইনি দলিলের ৬ স্তরের চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="60" y="16" width="640" height="44" rx="8" fill="#174957" fill-opacity="0.14" stroke="#174957" stroke-width="1.6"/><text x="380" y="44" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">আইনের সাতটি ক্ষেত্র (ক্লিক করে দেশীয় ও ব…</text><rect x="80" y="72" width="600" height="44" rx="8" fill="#d99000" fill-opacity="0.14" stroke="#d99000" stroke-width="1.6"/><text x="380" y="100" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">অধ্যায়ের মূল তথ্য ছক</text></svg>
+</div>
+
+      <div class="selector-row" id="hierarchy-btns">
+        <button type="button" class="sel-btn is-active" onclick="selectHierarchy(0, this)">১. সংবিধান</button>
+        <button type="button" class="sel-btn" onclick="selectHierarchy(1, this)">২. আইন (Act)</button>
+        <button type="button" class="sel-btn" onclick="selectHierarchy(2, this)">৩. অধ্যাদেশ (Ordinance)</button>
+        <button type="button" class="sel-btn" onclick="selectHierarchy(3, this)">৪. বিধিমালা (Rules)</button>
+        <button type="button" class="sel-btn" onclick="selectHierarchy(4, this)">৫. নীতিমালা (Policy)</button>
+        <button type="button" class="sel-btn" onclick="selectHierarchy(5, this)">৬. কৌশল ও নির্দেশিকা</button>
+      </div>
+      <div class="detail-stage" id="hierarchy-detail"></div>
+
+      <h3 class="sec-subtitle" style="margin-top: var(--space-lg);">আইনের সাতটি ক্ষেত্র (ক্লিক করে দেশীয় ও বৈশ্বিক আইন দেখুন)</h3>
+      <div class="selector-row" id="domain-btns">
+        <button type="button" class="sel-btn is-active" onclick="selectDomain(0, this)">ই-লেনদেন ও ডিজিটাল স্বাক্ষর</button>
+        <button type="button" class="sel-btn" onclick="selectDomain(1, this)">সাইবার অপরাধ</button>
+        <button type="button" class="sel-btn" onclick="selectDomain(2, this)">উপাত্ত ও গোপনীয়তা</button>
+        <button type="button" class="sel-btn" onclick="selectDomain(3, this)">তথ্য অধিকার</button>
+        <button type="button" class="sel-btn" onclick="selectDomain(4, this)">মেধাস্বত্ব</button>
+        <button type="button" class="sel-btn" onclick="selectDomain(5, this)">টেলিযোগাযোগ</button>
+        <button type="button" class="sel-btn" onclick="selectDomain(6, this)">কৃত্রিম বুদ্ধিমত্তা</button>
+      </div>
+      <div class="detail-stage" id="domain-detail"></div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>আইন বনাম নীতিমালা: প্রধান পার্থক্য কী?</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0;"><strong>আইন (Act)</strong> জাতীয় সংসদ পাস করে ও রাষ্ট্রপতি সম্মতি দেন; এটি স্থায়ী, বাধ্যতামূলক ও শাস্তিসহ প্রণীত হয় (যেমন ICT আইন ২০০৬, সাইবার সুরক্ষা আইন ২০২৬)। অপরদিকে <strong>নীতিমালা (Policy)</strong> মন্ত্রিসভার অনুমোদনে সরকার প্রণয়ন করে; এটি লক্ষ্য ও দিকনির্দেশনা ঠিক করে, নিজে শাস্তি দেয় না বরং আইন তৈরির পথ দেখায় (যেমন জাতীয় ICT নীতিমালা ২০০২, ডিজিটাল কমার্স নীতিমালা ২০১৮)।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>জাতীয় সংসদ ও অধ্যাদেশের সাংবিধানিক ভিত্তি (অনুচ্ছেদ ৯৩)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p style="margin:0;">আইন পাস হয় জাতীয় সংসদ ভবনে (শেরেবাংলা নগর)। সংসদ ভেঙে গেলে বা অধিবেশন না থাকলে রাষ্ট্রপতি সংবিধানের <strong>অনুচ্ছেদ ৯৩</strong> অনুযায়ী অধ্যাদেশ জারি করেন। অধ্যাদেশের ক্ষমতা আইনের সমান হলেও তা অস্থায়ী—এ কারণেই ২০২৫ সালের অন্তর্বর্তী সরকারের অধ্যাদেশগুলো (সাইবার সুরক্ষা, উপাত্ত সুরক্ষা) ২০২৬ সালে ত্রয়োদশ সংসদে আইন হিসেবে পাস হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-subtitle">অধ্যায়ের মূল তথ্য ছক</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>স্তর / ক্ষেত্র</th><th>কে প্রণয়ন করে</th><th>মূল বৈশিষ্ট্য ও উদাহরণ</th></tr></thead>
+          <tbody>
+            <tr><td data-label="স্তর / ক্ষেত্র">সংবিধান</td><td data-label="কে প্রণয়ন করে">গণপরিষদ / সর্বোচ্চ আইন</td><td data-label="মূল বৈশিষ্ট্য ও উদাহরণ">অনুচ্ছেদ ৩৯ (বাকস্বাধীনতা) ও ৪৩ (যোগাযোগের গোপনীয়তা)</td></tr>
+            <tr><td data-label="স্তর / ক্ষেত্র">আইন (Act)</td><td data-label="কে প্রণয়ন করে">জাতীয় সংসদ ও রাষ্ট্রপতি</td><td data-label="মূল বৈশিষ্ট্য ও উদাহরণ">স্থায়ী ও বাধ্যতামূলক: ICT আইন ২০০৬, সাইবার সুরক্ষা আইন ২০২৬</td></tr>
+            <tr><td data-label="স্তর / ক্ষেত্র">অধ্যাদেশ</td><td data-label="কে প্রণয়ন করে">রাষ্ট্রপতি (অনুচ্ছেদ ৯৩)</td><td data-label="মূল বৈশিষ্ট্য ও উদাহরণ">অস্থায়ী: সাইবার সুরক্ষা ও ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫</td></tr>
+            <tr><td data-label="স্তর / ক্ষেত্র">বিধিমালা (Rules)</td><td data-label="কে প্রণয়ন করে">আইনের ক্ষমতাবলে সরকার</td><td data-label="মূল বৈশিষ্ট্য ও উদাহরণ">ফরম, ফি ও পদ্ধতি: ডিজিটাল নিরাপত্তা বিধিমালা ২০২০</td></tr>
+            <tr><td data-label="স্তর / ক্ষেত্র">নীতিমালা ও নির্দেশিকা</td><td data-label="কে প্রণয়ন করে">সরকার / মন্ত্রণালয়</td><td data-label="মূল বৈশিষ্ট্য ও উদাহরণ">ICT নীতিমালা ২০০২, ডিজিটাল কমার্স নির্দেশিকা ২০২১, AI কৌশল ২০২০</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>ওপরে সংবিধান ও নিচে নির্দেশিকা—কোনো আইন বা নীতিমালা সংবিধানের অনুচ্ছেদ ৩৯ ও ৪৩-এর চেয়ে বড় হতে পারে না।</div>
+    </section>
+
+    <!-- TAB 2: সময়রেখা -->
+    <section id="tab-sec2" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec2">
+      <div class="sec-header">
+        <h2 class="sec-title">২. বাংলাদেশের ICT আইনের সময়রেখা (১৮৮৫–২০২৬)</h2>
+<!-- VISUAL-ICT: timeline -->
+<div class="ict-visual" data-visual="timeline">
+<h3 class="ict-visual-title">চিত্র: বাংলাদেশের ICT আইনের সময়রেখা চার্ট (১৮৮৫–২০২৬)</h3>
+<svg viewBox="0 0 1290 190" width="100%" role="img" aria-label="বাংলাদেশের ICT আইনের সময়রেখা চার্ট (১৮৮৫–২০২৬)" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="95" x2="1250" y2="95" stroke="#174957" stroke-width="3"/><circle cx="70" cy="95" r="9" fill="#174957" stroke="#ffffff" stroke-width="2"/><text x="70" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">১৮৮৫</text><text x="70" y="135" text-anchor="middle" font-size="12.5" fill="#17181a">সময়রেখার শুরু</text><circle cx="213" cy="95" r="9" fill="#d99000" stroke="#ffffff" stroke-width="2"/><text x="213" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#d99000">২০০১</text><text x="213" y="165" text-anchor="middle" font-size="12.5" fill="#17181a">টেলিযোগাযোগ আইন</text><circle cx="357" cy="95" r="9" fill="#2b6e52" stroke="#ffffff" stroke-width="2"/><text x="357" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#2b6e52">২০০২</text><text x="357" y="135" text-anchor="middle" font-size="12.5" fill="#17181a">ICT নীতিমালা</text><circle cx="501" cy="95" r="9" fill="#b84a39" stroke="#ffffff" stroke-width="2"/><text x="501" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#b84a39">২০০৬</text><text x="501" y="165" text-anchor="middle" font-size="12.5" fill="#17181a">ICT আইন</text><circle cx="645" cy="95" r="9" fill="#2f3e75" stroke="#ffffff" stroke-width="2"/><text x="645" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#2f3e75">২০০৯</text><text x="645" y="135" text-anchor="middle" font-size="12.5" fill="#17181a">তথ্য অধিকার আইন</text><circle cx="788" cy="95" r="9" fill="#785008" stroke="#ffffff" stroke-width="2"/><text x="788" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#785008">২০১৮</text><text x="788" y="165" text-anchor="middle" font-size="12.5" fill="#17181a">DSA</text><circle cx="932" cy="95" r="9" fill="#1f6b48" stroke="#ffffff" stroke-width="2"/><text x="932" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#1f6b48">২০২৩</text><text x="932" y="135" text-anchor="middle" font-size="12.5" fill="#17181a">CSA</text><circle cx="1076" cy="95" r="9" fill="#8a5600" stroke="#ffffff" stroke-width="2"/><text x="1076" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5600">২০২৫</text><text x="1076" y="165" text-anchor="middle" font-size="12.5" fill="#17181a">অধ্যাদেশ</text><circle cx="1220" cy="95" r="9" fill="#174957" stroke="#ffffff" stroke-width="2"/><text x="1220" y="72" text-anchor="middle" font-size="14" font-weight="700" fill="#174957">২০২৬</text><text x="1220" y="135" text-anchor="middle" font-size="12.5" fill="#17181a">সাইবার সুরক্ষা আইন</text></svg>
+</div>
+
+        <span class="dossier-meta">সাল মেলানোর প্রশ্নের ঘর</span>
+      </div>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>সাল মনে রাখার সিঁড়ি:</strong> “এক টেলি, দুই নীতি, ছয় আইন, নয় অধিকার” — ২০০১ টেলিযোগাযোগ, ২০০২ ICT নীতিমালা, ২০০৬ ICT আইন, ২০০৯ তথ্য অধিকার।</li>
+          <li><strong>সাইবার আইনের ৫ ধাপ:</strong> ০৬ (ICT) → ১৮ (DSA) → ২৩ (CSA) → ২৫ (অধ্যাদেশ) → ২৬ (সাইবার সুরক্ষা আইন)।</li>
+          <li><strong>ডিসেম্বর ২০২৫:</strong> টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ—কোনো অবস্থাতেই ইন্টারনেট বন্ধ করা যাবে না।</li>
+          <li><strong>১০ এপ্রিল ২০২৬ ও ৩০ জুন ২০২৬:</strong> সাইবার সুরক্ষা আইন ২০২৬ পাস (১০ এপ্রিল); জুয়ার ২০ ধারা বাতিল (৩০ জুন)।</li>
+        </ul>
+      </div>
+
+      <div class="selector-row" id="timeline-filter-btns">
+        <button type="button" class="sel-btn is-active" onclick="filterTimeline('all', this)">সব সময়কাল (১৮টি ধাপ)</button>
+        <button type="button" class="sel-btn" onclick="filterTimeline('early', this)">১৮৮৫–২০১২</button>
+        <button type="button" class="sel-btn" onclick="filterTimeline('mid', this)">২০১৩–২০২৩</button>
+        <button type="button" class="sel-btn" onclick="filterTimeline('recent', this)">২০২৫–২০২৬ (নতুন)</button>
+      </div>
+
+      <div class="timeline-list" id="timeline-list"></div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>মনে রাখার সূত্র: “এক টেলি, দুই নীতি, ছয় আইন, নয় অধিকার”</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0;">২০০১ সালে বাংলাদেশ টেলিযোগাযোগ আইন, ২০০২ সালে প্রথম জাতীয় ICT নীতিমালা, ২০০৬ সালে প্রথম ICT আইন এবং ২০০৯ সালে তথ্য অধিকার আইন পাস হয়। এরপর সাইবার আইনের ধারাবাহিক উত্তরাধিকার: ২০০৬ → ২০১৮ → ২০২৩ → ২০২৫ → ২০২৬।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>২০২২ ও ২০২৩-এর গুরুত্বপূর্ণ আইন রহিত ও সংশোধন</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p style="margin:0;">২০২২ সালে ব্রিটিশ আমলের ১৯১১ সালের পেটেন্ট আইন রহিত করে নতুন <strong>পেটেন্ট আইন ২০২২</strong> এবং আদালতে ডিজিটাল রেকর্ড সাক্ষ্য হিসেবে গ্রহণের জন্য <strong>সাক্ষ্য (সংশোধন) আইন ২০২২</strong> প্রণীত হয়। সেপ্টেম্বর ২০২৩-এ ডিজিটাল নিরাপত্তা আইন রহিত করে সাইবার নিরাপত্তা আইন ২০২৩ এবং ২০০০-এর কপিরাইট আইন রহিত করে <strong>কপিরাইট আইন ২০২৩</strong> পাস হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-subtitle">সময়রেখার সংক্ষিপ্ত ছক</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>সাল / তারিখ</th><th>আইন বা নীতিমালা</th><th>গুরুত্বপূর্ণ ফলাফল</th></tr></thead>
+          <tbody>
+            <tr><td data-label="সাল / তারিখ">১৮৮৫ ও ১৯৯০</td><td data-label="আইন বা নীতিমালা">টেলিগ্রাফ আইন ও BCC আইন</td><td data-label="গুরুত্বপূর্ণ ফলাফল">আড়ি পাতার পুরোনো ভিত্তি (১৮৮৫); BCC যাত্রা ১৯৮৩, আইন ১৯৯০</td></tr>
+            <tr><td data-label="সাল / তারিখ">২০০১ ও ২০০২</td><td data-label="আইন বা নীতিমালা">টেলিযোগাযোগ আইন ও ICT নীতিমালা</td><td data-label="গুরুত্বপূর্ণ ফলাফল">৩১ জানু ২০০২ BTRC গঠন; অক্টো ২০০২ প্রথম ICT নীতিমালা</td></tr>
+            <tr><td data-label="সাল / তারিখ">২০০৬ ও ২০০৯</td><td data-label="আইন বা নীতিমালা">ICT আইন ও তথ্য অধিকার আইন</td><td data-label="গুরুত্বপূর্ণ ফলাফল">প্রথম ICT আইন (অক্টো ২০০৬); তথ্য কমিশন (১ জুলাই ২০০৯)</td></tr>
+            <tr><td data-label="সাল / তারিখ">২০১০ ও ২০১২</td><td data-label="আইন বা নীতিমালা">হাই-টেক পার্ক ও পর্নোগ্রাফি আইন</td><td data-label="গুরুত্বপূর্ণ ফলাফল">হাই-টেক পার্ক কর্তৃপক্ষ (২০১০); অনলাইন অশ্লীলতা দমন (২০১২)</td></tr>
+            <tr><td data-label="সাল / তারিখ">২০২৫–২০২৬</td><td data-label="আইন বা নীতিমালা">সাইবার ও উপাত্ত সুরক্ষা, টেলিযোগাযোগ</td><td data-label="গুরুত্বপূর্ণ ফলাফল">ইন্টারনেট বন্ধ নিষিদ্ধ (ডিসে ২০২৫); সাইবার সুরক্ষা আইন ১০ এপ্রিল ২০২৬</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>১৮৮৫ সালের টেলিগ্রাফ আইন থেকে ২০২৬ সালের সাইবার ও উপাত্ত সুরক্ষা আইন—সিঁড়ির মতো ধারাবাহিকতা মনে রাখলেই সাল মেলানো সহজ হয়।</div>
+    </section>
+
+    <!-- TAB 3: সাইবার আইনের বিবর্তন -->
+    <section id="tab-sec3" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec3">
+      <div class="sec-header">
+        <h2 class="sec-title">৩. সাইবার আইনের বিবর্তন: ৫৭ ধারা থেকে সাইবার সুরক্ষা আইন ২০২৬</h2>
+        <span class="dossier-meta">অপরাধ দমন বনাম মত প্রকাশের স্বাধীনতা</span>
+      </div>
+      <p class="prose">বিশ বছরে বাংলাদেশে সাইবার অপরাধের আইন পাঁচবার বদলেছে—প্রতিটি নতুন আইন আগেরটিকে রহিত করেছে। প্রতিটি আইন অপরাধ ঠেকানোর কথা বললেও অস্পষ্ট শব্দে সমালোচক ও সাংবাদিকদের বিরুদ্ধে ব্যবহারের অভিযোগ উঠেছে।</p>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>ICT আইন ২০০৬:</strong> CCA ও সাইবার ট্রাইব্যুনালের প্রথম বিধান (প্রথমটি ঢাকায়, ২০১৩); <strong>৫৭ ধারা</strong> সবচেয়ে বিতর্কিত (২০১৩ সংশোধনে শাস্তি ৭–১৪ বছর)।</li>
+          <li><strong>ডিজিটাল নিরাপত্তা আইন ২০১৮:</strong> ডিজিটাল নিরাপত্তা এজেন্সি (২০১৯); বিতর্কিত ধারা ২১, ২৫, ২৮, ২৯, ৩১, ৩২।</li>
+          <li><strong>সাইবার নিরাপত্তা আইন ২০২৩:</strong> জাতীয় সাইবার নিরাপত্তা এজেন্সি (নভেম্বর ২০২৩); মানহানিতে কারাদণ্ডের বদলে <strong>সর্বোচ্চ ২৫ লাখ টাকা জরিমানা</strong>।</li>
+          <li><strong>সাইবার সুরক্ষা অধ্যাদেশ ২০২৫ (২১ মে ২০২৫):</strong> বিতর্কিত ৯ ধারা ও মামলা বাদ; ইন্টারনেট নাগরিক অধিকার।</li>
+          <li><strong>সাইবার সুরক্ষা আইন ২০২৬ (১০ এপ্রিল ২০২৬):</strong> ৩০ জুনের সংশোধনে জুয়ার ২০ ধারা বাতিল (একই দিনে জুয়া প্রতিরোধ আইন ২০২৬ পাস)।</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">পাঁচ আইনের উত্তরাধিকার (ক্লিক করে বিস্তারিত দেখুন)</h3>
+      <div class="selector-row" id="cyber-law-btns">
+        <button type="button" class="sel-btn is-active" onclick="selectCyberLaw(0, this)">ICT ২০০৬</button>
+        <button type="button" class="sel-btn" onclick="selectCyberLaw(1, this)">DSA ২০১৮</button>
+        <button type="button" class="sel-btn" onclick="selectCyberLaw(2, this)">CSA ২০২৩</button>
+        <button type="button" class="sel-btn" onclick="selectCyberLaw(3, this)">অধ্যাদেশ ২০২৫</button>
+        <button type="button" class="sel-btn" onclick="selectCyberLaw(4, this)">আইন ২০২৬</button>
+      </div>
+      <div class="detail-stage" id="cyber-law-detail"></div>
+
+      <h3 class="sec-subtitle" style="margin-top: var(--space-lg);">পাঁচ আইন পাশাপাশি তুলনা</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>আইন</th><th>যে প্রতিষ্ঠান গড়ে</th><th>সবচেয়ে আলোচিত বিষয়</th></tr></thead>
+          <tbody>
+            <tr><td data-label="আইন">ICT আইন ২০০৬</td><td data-label="যে প্রতিষ্ঠান গড়ে">CCA, সাইবার ট্রাইব্যুনাল</td><td data-label="সবচেয়ে আলোচিত বিষয়">৫৭ ধারা (২০১৩-তে সর্বোচ্চ ১৪ বছর)</td></tr>
+            <tr><td data-label="আইন">ডিজিটাল নিরাপত্তা আইন ২০১৮</td><td data-label="যে প্রতিষ্ঠান গড়ে">ডিজিটাল নিরাপত্তা এজেন্সি (২০১৯)</td><td data-label="সবচেয়ে আলোচিত বিষয়">২১, ২৫, ২৮, ২৯, ৩১, ৩২ ধারা</td></tr>
+            <tr><td data-label="আইন">সাইবার নিরাপত্তা আইন ২০২৩</td><td data-label="যে প্রতিষ্ঠান গড়ে">জাতীয় সাইবার নিরাপত্তা এজেন্সি</td><td data-label="সবচেয়ে আলোচিত বিষয়">মানহানিতে জরিমানা ২৫ লাখ টাকা</td></tr>
+            <tr><td data-label="আইন">সাইবার সুরক্ষা অধ্যাদেশ ২০২৫</td><td data-label="যে প্রতিষ্ঠান গড়ে">জাতীয় সাইবার সুরক্ষা এজেন্সি</td><td data-label="সবচেয়ে আলোচিত বিষয়">৯ ধারা বাদ, ইন্টারনেট নাগরিক অধিকার</td></tr>
+            <tr><td data-label="আইন">সাইবার সুরক্ষা আইন ২০২৬</td><td data-label="যে প্রতিষ্ঠান গড়ে">জাতীয় সাইবার সুরক্ষা এজেন্সি</td><td data-label="সবচেয়ে আলোচিত বিষয়">বিতর্কিত ৮ ধারা ফেরার অভিযোগ; জুয়ার ২০ ধারা বাদ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>নিরাপত্তা না সুরক্ষা — পরীক্ষার নামের ফাঁদ ও ধারার ফাঁদ</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0;">“ডিজিটাল নিরাপত্তা” = ২০১৮; “সাইবার নিরাপত্তা” = ২০২৩; “সাইবার সুরক্ষা” = অধ্যাদেশ ২০২৫ ও আইন ২০২৬। প্রশ্ন হলে: ডিজিটাল নিরাপত্তা আইন রহিত করে কোনটি? উত্তর: <strong>সাইবার নিরাপত্তা আইন ২০২৩</strong>। সাইবার নিরাপত্তা আইন রহিত করে কোনটি? উত্তর: <strong>সাইবার সুরক্ষা অধ্যাদেশ ২০২৫</strong>। এছাড়া <strong>৩২ ধারা</strong> (DSA-র ডিজিটাল গুপ্তচরবৃত্তি) ও <strong>৫৪ ধারা</strong> (ফৌজদারি কার্যবিধির পরোয়ানা ছাড়া গ্রেপ্তার) ৫৭ ধারার সাথে গুলিয়ে ফেলার ফাঁদ।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>ত্রয়োদশ জাতীয় সংসদ ও নতুন বিতর্ক (২০২৬)</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p style="margin:0;">ত্রয়োদশ সংসদের প্রথম অধিবেশনে ১০ এপ্রিল ২০২৬ কণ্ঠভোটে সাইবার সুরক্ষা আইন ২০২৬ পাস হয়। কোটি টাকা জরিমানার একটি বিধান বাদ পড়লেও সমালোচকদের মতে ২০২৩-এর বিতর্কিত ৮টি ধারা প্রায় হুবহু ফিরেছে। পরবর্তীতে AI-তৈরি ক্ষতিকর কনটেন্ট দ্রুত সরানো ও মানহানিতে কারাদণ্ড ফেরানোর প্রস্তাব নিয়েও নতুন বিতর্ক সৃষ্টি হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>“নিরাপত্তা” (২০১৮, ২০২৩) থেকে “সুরক্ষা” (২০২৫, ২০২৬)—প্রতিটি আইনই পূর্ববর্তী আইন রহিত করেছে এবং প্রতিটির সাথে নির্দিষ্ট এজেন্সি বা ট্রাইব্যুনাল যুক্ত।</div>
+    </section>
+
+    <!-- TAB 4: ই-লেনদেন ও ডিজিটাল স্বাক্ষর -->
+    <section id="tab-sec4" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec4">
+      <div class="sec-header">
+        <h2 class="sec-title">৪. ICT আইন ২০০৬: ই-লেনদেন ও ডিজিটাল স্বাক্ষর</h2>
+        <span class="dossier-meta">আইনের প্রথম কাজ ছিল অনলাইন লেনদেনকে বৈধ করা</span>
+      </div>
+      <p class="prose">ICT আইন ২০০৬ শুধু অপরাধের আইন নয়—জাতিসংঘের UNCITRAL মডেল আইনের (ই-কমার্স ১৯৯৬, ইলেকট্রনিক স্বাক্ষর ২০০১) আদলে এর প্রথম উদ্দেশ্য ছিল ইলেকট্রনিক রেকর্ড ও ডিজিটাল স্বাক্ষরকে কাগজের নথি ও হাতের সইয়ের সমান আইনি মর্যাদা দেওয়া।</p>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li>ডিজিটাল স্বাক্ষর তৈরিতে প্রেরক ব্যবহার করেন <strong>নিজের প্রাইভেট কি</strong>, আর প্রাপক যাচাই করেন প্রেরকের <strong>পাবলিক কি</strong> দিয়ে।</li>
+          <li>ডিজিটাল স্বাক্ষরের সার্টিফিকেট দেয় <strong>CA</strong> (সার্টিফিকেট প্রদানকারী কর্তৃপক্ষ), আর তাদের লাইসেন্স ও তদারকি করে <strong>CCA</strong> (Controller of Certifying Authorities)।</li>
+          <li><strong>সাক্ষ্য (সংশোধন) আইন ২০২২:</strong> ডিজিটাল রেকর্ড আদালতে সাক্ষ্য হিসেবে গ্রহণযোগ্য হয়েছে।</li>
+          <li>ডিজিটাল স্বাক্ষরে নথির একটি অক্ষর বদলালেও হ্যাশ পুরো বদলে যায় এবং সই অবৈধ হয়।</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">ডিজিটাল স্বাক্ষরের ৪ ধাপ (ধাপ বদলে দেখুন)</h3>
+      <div class="selector-row" id="sig-step-btns">
+        <button type="button" class="sel-btn is-active" onclick="selectSigStep(0, this)">১. হ্যাশ</button>
+        <button type="button" class="sel-btn" onclick="selectSigStep(1, this)">২. সই</button>
+        <button type="button" class="sel-btn" onclick="selectSigStep(2, this)">৩. যাচাই</button>
+        <button type="button" class="sel-btn" onclick="selectSigStep(3, this)">৪. মেলানো</button>
+      </div>
+      <svg class="svg-schematic" viewBox="0 0 760 220" role="img" aria-label="ডিজিটাল স্বাক্ষরের চারটি ধাপ: হ্যাশ, সই, যাচাই, মেলানো">
+        <rect x="14" y="14" width="732" height="192" rx="6" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+        <!-- Sender Row -->
+        <text x="30" y="42" font-size="13" font-weight="700" fill="var(--secondary)">প্রেরক (পাঠানোর ধাপ)</text>
+        <g id="svg-step-1">
+          <rect x="30" y="56" width="145" height="52" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="102" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">১. বার্তা / নথি</text>
+          <text x="102" y="97" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">হ্যাশ (SHA-256)</text>
+        </g>
+        <path d="M180 82 L212 82" stroke="var(--outline)" stroke-width="1.5" marker-end="none"/>
+        <g id="svg-step-2">
+          <rect x="215" y="56" width="175" height="52" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="302" y="79" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">২. প্রাইভেট কি দিয়ে সই</text>
+          <text x="302" y="97" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ডিজিটাল স্বাক্ষর তৈরি</text>
+        </g>
+        <path d="M395 82 L440 82" stroke="var(--outline)" stroke-width="1.5"/>
+        <rect x="442" y="62" width="120" height="40" rx="4" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="1"/>
+        <text x="502" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">পাঠানো (CA সনদসহ)</text>
+
+        <!-- Receiver Row -->
+        <text x="30" y="138" font-size="13" font-weight="700" fill="var(--secondary)">প্রাপক (গ্রহণের ধাপ)</text>
+        <g id="svg-step-3">
+          <rect x="215" y="148" width="175" height="50" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="302" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">৩. পাবলিক কি দিয়ে খোলা</text>
+          <text x="302" y="187" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">CA সনদ যাচাই</text>
+        </g>
+        <path d="M395 173 L440 173" stroke="var(--outline)" stroke-width="1.5"/>
+        <g id="svg-step-4">
+          <rect x="442" y="148" width="280" height="50" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="582" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">৪. দুই হ্যাশ মেলানো → মিললে আসল</text>
+          <text x="582" y="187" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">প্রমাণীকরণ, অখণ্ডতা, অ-অস্বীকারযোগ্যতা</text>
+        </g>
+      </svg>
+      <div class="detail-stage" id="sig-step-detail"></div>
+
+      <h3 class="sec-subtitle" style="margin-top: var(--space-lg);">ডিজিটাল স্বাক্ষর বনাম স্ক্যান করা ইলেকট্রনিক সই</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>বিষয়</th><th>ডিজিটাল স্বাক্ষর</th><th>স্ক্যান করা/আঁকা ইলেকট্রনিক সই</th></tr></thead>
+          <tbody>
+            <tr><td data-label="বিষয়">পদ্ধতি</td><td data-label="ডিজিটাল স্বাক্ষর">গাণিতিক — প্রাইভেট-পাবলিক কি (অপ্রতিসম এনক্রিপশন)</td><td data-label="স্ক্যান করা/আঁকা ইলেকট্রনিক সই">শুধু সইয়ের ছবি</td></tr>
+            <tr><td data-label="বিষয়">নথি বদলালে</td><td data-label="ডিজিটাল স্বাক্ষর">সই অবৈধ হয়ে যায়</td><td data-label="স্ক্যান করা/আঁকা ইলেকট্রনিক সই">নথি বদলালেও সই একই থাকে</td></tr>
+            <tr><td data-label="বিষয়">সনদ ও নিরাপত্তা</td><td data-label="ডিজিটাল স্বাক্ষর">CA-র সার্টিফিকেট লাগে; উচ্চ নিরাপত্তা</td><td data-label="স্ক্যান করা/আঁকা ইলেকট্রনিক সই">সহজে নকল করা যায়; নিরাপত্তা অনেক কম</td></tr>
+            <tr><td data-label="বিষয়">আইনি ভিত্তি</td><td data-label="ডিজিটাল স্বাক্ষর">ICT আইন ২০০৬-এ পূর্ণ আইনি স্বীকৃতি</td><td data-label="স্ক্যান করা/আঁকা ইলেকট্রনিক সই">সার্টিফিকেট ছাড়া প্রমাণ দুর্বল</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>ডিজিটাল স্বাক্ষরের তিনটি আইনি নিশ্চয়তা কী কী?</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0;">দুই হ্যাশ মিললে তিনটি বিষয় প্রমাণিত হয়: (১) <strong>প্রমাণীকরণ</strong> — নথি প্রকৃত প্রেরকেরই, (২) <strong>অখণ্ডতা</strong> — পথে নথির কোনো অংশ বদলায়নি, এবং (৩) <strong>অ-অস্বীকারযোগ্যতা (non-repudiation)</strong> — প্রেরক পরে সই অস্বীকার করতে পারবেন না।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>প্রাইভেট কি দিয়ে সই, পাবলিক কি দিয়ে যাচাই ও CCA-র তদারকি—এই গাণিতিক ব্যবস্থাই ডিজিটাল স্বাক্ষরকে কাগজের সইয়ের সমান বৈধতা দেয়।</div>
+    </section>
+
+    <!-- TAB 5: উপাত্ত সুরক্ষা ও তথ্য অধিকার -->
+    <section id="tab-sec5" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec5">
+      <div class="sec-header">
+        <h2 class="sec-title">৫. উপাত্ত সুরক্ষা ও তথ্য অধিকার</h2>
+        <span class="dossier-meta">দুই আইন, উল্টো দিক: একটি তথ্য খোলে, অন্যটি আগলে রাখে</span>
+      </div>
+      <p class="prose">তথ্য অধিকার আইন ২০০৯ নাগরিককে সরকারি দপ্তরের কাছে স্বচ্ছতার জন্য তথ্য চাওয়ার অধিকার দেয়। অপরদিকে ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬ ব্যক্তির নাম, ফোন, জাতীয় পরিচয়পত্র, অবস্থান ও স্বাস্থ্যের মতো তথ্য প্রতিষ্ঠানগুলো কীভাবে রাখবে তা নিয়ন্ত্রণ করে।</p>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>তথ্য অধিকার আইন ২০০৯:</strong> সংসদে পাস ২৯ মার্চ ২০০৯, তথ্য কমিশন ১ জুলাই ২০০৯ (<strong>৪৩তম BCS</strong>); সাধারণত <strong>২০ কার্যদিবসে</strong> তথ্য দিতে হয়।</li>
+          <li><strong>ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬:</strong> অধ্যাদেশ নভেম্বর ২০২৫ → সংশোধন ফেব্রুয়ারি ২০২৬ → আইন ২০২৬ (সঙ্গে জাতীয় উপাত্ত ব্যবস্থাপনা আইন ২০২৬)।</li>
+          <li><strong>শিশু ও সম্মতি (BCS প্রিয়):</strong> তথ্য নেওয়ার আগে সুস্পষ্ট সম্মতি ও ১৮ বছরের কম বয়সী (শিশু) হলে <strong>অভিভাবকের সম্মতি</strong> বাধ্যতামূলক।</li>
+          <li><strong>ডেটা লোকালাইজেশন (BCS প্রিয়):</strong> সংরক্ষিত তথ্য ও গুরুত্বপূর্ণ তথ্য-পরিকাঠামোর তথ্যের অন্তত একটি তাৎক্ষণিক হালনাগাদ কপি বাংলাদেশের ভেতরে রাখতে হবে।</li>
+        </ul>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">০১ • স্বচ্ছতা</span>
+          <h3>তথ্য অধিকার আইন ২০০৯</h3>
+          <ul style="margin:0.4rem 0 0; padding-left:1.2rem; display:grid; gap:0.3rem;">
+            <li>নাগরিক → সরকার: “তথ্য দাও”</li>
+            <li>প্রতিটি দপ্তরে দায়িত্বপ্রাপ্ত কর্মকর্তা</li>
+            <li>সাধারণত ২০ কার্যদিবসে তথ্য প্রদান</li>
+            <li>তথ্য না পেলে আপিল, তারপর তথ্য কমিশনে অভিযোগ</li>
+            <li>বিশ্বে প্রথম: সুইডেন (১৭৬৬); ভারত (২০০৫)</li>
+          </ul>
+        </div>
+        <div class="figure-card">
+          <span class="index-num">০২ • গোপনীয়তা</span>
+          <h3>ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬</h3>
+          <ul style="margin:0.4rem 0 0; padding-left:1.2rem; display:grid; gap:0.3rem;">
+            <li>প্রতিষ্ঠান → ব্যক্তির তথ্য: “সাবধানে রাখো”</li>
+            <li>শ্রেণিবিভাগ: উন্মুক্ত, অভ্যন্তরীণ, গোপনীয় ও সংরক্ষিত</li>
+            <li>ব্যক্তির অধিকার: তথ্য জানা, সংশোধন, মুছে ফেলা ও আপত্তি</li>
+            <li>সংরক্ষিত তথ্যের কপি দেশে (ডেটা লোকালাইজেশন)</li>
+            <li>ফেব্রুয়ারি ২০২৬ সংশোধন: কয়েকটি অপরাধে কারাদণ্ডের বদলে শুধু আর্থিক জরিমানা</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>ফাঁদ সতর্কতা: ২০০৬ না ২০০৯, আর GDPR কোন আইনের সাথে যুক্ত?</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0;">তথ্য অধিকার আইন ২০০৯ (৪৩তম BCS)-কে ICT আইন ২০০৬-এর সাথে গুলিয়ে ফেলবেন না। আর ইউরোপের <strong>GDPR (কার্যকর ২৫ মে ২০১৮)</strong> হলো উপাত্ত সুরক্ষার আদর্শ আইন—এটি তথ্য অধিকারের আইন নয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sec-subtitle">তথ্য অধিকার বনাম উপাত্ত সুরক্ষা তুলনামূলক ছক</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>তুলনার ভিত্তি</th><th>তথ্য অধিকার আইন ২০০৯</th><th>ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬</th></tr></thead>
+          <tbody>
+            <tr><td data-label="তুলনার ভিত্তি">মূল লক্ষ্য</td><td data-label="তথ্য অধিকার আইন ২০০৯">সরকারি তথ্যে নাগরিকের প্রবেশাধিকার</td><td data-label="ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬">নাগরিকের ব্যক্তিগত তথ্যের গোপনীয়তা রক্ষা</td></tr>
+            <tr><td data-label="তুলনার ভিত্তি">তদারকি / দায়িত্ব</td><td data-label="তথ্য অধিকার আইন ২০০৯">তথ্য কমিশন (১ জুলাই ২০০৯)</td><td data-label="ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬">তথ্য প্রক্রিয়াকারী প্রতিষ্ঠান ও জাতীয় কর্তৃপক্ষ</td></tr>
+            <tr><td data-label="তুলনার ভিত্তি">সময়সীমা / শর্ত</td><td data-label="তথ্য অধিকার আইন ২০০৯">সাধারণত ২০ কার্যদিবস</td><td data-label="ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬">সুস্পষ্ট সম্মতি ও উদ্দেশ্য পূরণের মেয়াদ</td></tr>
+            <tr><td data-label="তুলনার ভিত্তি">আন্তর্জাতিক উদাহরণ</td><td data-label="তথ্য অধিকার আইন ২০০৯">সুইডেন ১৭৬৬, ভারত ২০০৫</td><td data-label="ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬">ইউরোপ GDPR ২০১৮, ভারত DPDP ২০২৩, চীন PIPL ২০২১</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>তথ্য অধিকার আইন ২০০৯ সরকারি তথ্য উন্মুক্ত করে, আর ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬ নাগরিকের তথ্য দেশে ও সুরক্ষিত রাখে।</div>
+    </section>
+
+    <!-- TAB 6: মেধাস্বত্ব ও সফটওয়্যার লাইসেন্স -->
+    <section id="tab-sec6" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec6">
+      <div class="sec-header">
+        <h2 class="sec-title">৬. মেধাস্বত্ব ও সফটওয়্যার লাইসেন্স</h2>
+        <span class="dossier-meta">সফটওয়্যারও সাহিত্যকর্ম — কপিরাইটের আওতায়</span>
+      </div>
+      <p class="prose">মানুষের বুদ্ধি দিয়ে তৈরি সম্পদ (বই, গান, সফটওয়্যারের কোড, উদ্ভাবন, লোগো) মেধাসম্পদ। আইন নির্দিষ্ট সময়ের জন্য একচেটিয়া অধিকার দেয়; মেয়াদ শেষে তা পাবলিক ডোমেইন হয়। অনুমতি ছাড়া কপি করা হলো পাইরেসি।</p>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>কপিরাইট আইন ২০২৩:</strong> লেখকের জীবনকাল + <strong>মৃত্যুর পর ৬০ বছর</strong>; নিবন্ধন না করলেও সৃষ্টির মুহূর্তেই জন্মায়।</li>
+          <li><strong>পেটেন্ট আইন ২০২২:</strong> মেয়াদ <strong>২০ বছর</strong>; আবেদন করে নিতে হয়। (১৯১১ সালের আইন রহিত)।</li>
+          <li><strong>ভৌগোলিক নির্দেশক (GI) আইন ২০১৩:</strong> বাংলাদেশের প্রথম GI পণ্য <strong>জামদানি (২০১৬)</strong>; পরে ইলিশ, ফজলি আম ইত্যাদি।</li>
+          <li><strong>WIPO:</strong> সদর দপ্তর <strong>জেনেভা</strong> (৩৫তম BCS); ২৬ এপ্রিল বিশ্ব মেধাস্বত্ব দিবস।</li>
+          <li><strong>ওপেন সোর্স উদাহরণ:</strong> Linux, Android (AOSP — ৩৫তম BCS), MySQL (৪৩তম BCS), Firefox, Chromium, LibreOffice, VLC। (৪৪তম BCS-এ কমিশনের উত্তর Google Chrome)।</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">বাংলাদেশে মেধাস্বত্বের ৫ ধরন</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>ধরন</th><th>কী রক্ষা করে</th><th>আইন</th><th>মেয়াদ ও মূল কথা</th></tr></thead>
+          <tbody>
+            <tr><td data-label="ধরন">কপিরাইট</td><td data-label="কী রক্ষা করে">বই, গান, চলচ্চিত্র, ছবি, সফটওয়্যারের কোড</td><td data-label="আইন">কপিরাইট আইন ২০২৩</td><td data-label="মেয়াদ ও মূল কথা">জীবনকাল + মৃত্যুর পর ৬০ বছর; সৃষ্টির মুহূর্তেই জন্মায়</td></tr>
+            <tr><td data-label="ধরন">পেটেন্ট</td><td data-label="কী রক্ষা করে">নতুন উদ্ভাবন — যন্ত্র, প্রক্রিয়া, ওষুধ</td><td data-label="আইন">পেটেন্ট আইন ২০২২</td><td data-label="মেয়াদ ও মূল কথা">২০ বছর; আবেদন করে নিতে হয়</td></tr>
+            <tr><td data-label="ধরন">ট্রেডমার্ক</td><td data-label="কী রক্ষা করে">নাম, লোগো, প্রতীক</td><td data-label="আইন">ট্রেডমার্ক আইন ২০০৯</td><td data-label="মেয়াদ ও মূল কথা">নিবন্ধন নবায়ন করে যতদিন খুশি</td></tr>
+            <tr><td data-label="ধরন">ভৌগোলিক নির্দেশক (GI)</td><td data-label="কী রক্ষা করে">অঞ্চলের নামে পরিচিত পণ্য</td><td data-label="আইন">ভৌগোলিক নির্দেশক পণ্য আইন ২০১৩</td><td data-label="মেয়াদ ও মূল কথা">প্রথম GI জামদানি (২০১৬); পরে ইলিশ, ফজলি আম</td></tr>
+            <tr><td data-label="ধরন">শিল্প-নকশা</td><td data-label="কী রক্ষা করে">পণ্যের বাহ্যিক নকশা ও আকার</td><td data-label="আইন">শিল্প-নকশা আইন ২০২৩</td><td data-label="মেয়াদ ও মূল কথা">বাহ্যিক রূপ ও নকশার সুরক্ষা</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-subtitle">সফটওয়্যার লাইসেন্সের ৫ ধরন</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>ধরন</th><th>দাম</th><th>কোড দেখা-বদলানো</th><th>উদাহরণ</th></tr></thead>
+          <tbody>
+            <tr><td data-label="ধরন">মালিকানাধীন (প্রোপ্রাইটারি)</td><td data-label="দাম">সাধারণত দাম</td><td data-label="কোড দেখা-বদলানো">না</td><td data-label="উদাহরণ">Windows, macOS, MS Office, Adobe Photoshop</td></tr>
+            <tr><td data-label="ধরন">ফ্রিওয়্যার</td><td data-label="দাম">বিনা মূল্যে</td><td data-label="কোড দেখা-বদলানো">না</td><td data-label="উদাহরণ">Adobe Acrobat Reader, Google Chrome</td></tr>
+            <tr><td data-label="ধরন">শেয়ারওয়্যার</td><td data-label="দাম">আগে ট্রায়াল, পরে দাম</td><td data-label="কোড দেখা-বদলানো">না</td><td data-label="উদাহরণ">WinRAR, WinZip</td></tr>
+            <tr><td data-label="ধরন">ওপেন সোর্স</td><td data-label="দাম">সাধারণত বিনা মূল্যে</td><td data-label="কোড দেখা-বদলানো">হ্যাঁ — শর্ত মেনে</td><td data-label="উদাহরণ">Linux, Android (AOSP), Firefox, Chromium, MySQL, LibreOffice, VLC</td></tr>
+            <tr><td data-label="ধরন">পাবলিক ডোমেইন</td><td data-label="দাম">বিনা মূল্যে</td><td data-label="কোড দেখা-বদলানো">হ্যাঁ, কোনো শর্ত নেই</td><td data-label="উদাহরণ">মেয়াদোত্তীর্ণ লেখা (যেমন রবীন্দ্রনাথের লেখা ২০০১-এর পর), স্বেচ্ছায় ছেড়ে দেওয়া কাজ</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>রিচার্ড স্টলম্যান ও ক্রিয়েটিভ কমন্স (CC) লাইসেন্স</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0 0 0.5rem;"><strong>রিচার্ড স্টলম্যান:</strong> ১৯৮৩-তে GNU প্রকল্প, ১৯৮৫-তে ফ্রি সফটওয়্যার ফাউন্ডেশন ও ১৯৮৯-এ GPL লাইসেন্স চালু করেন। “ফ্রি” মানে বিনা মূল্য নয়—চালানো, পড়া, বদলানো ও বিলানোর স্বাধীনতা।</p>
+            <p style="margin:0;"><strong>ক্রিয়েটিভ কমন্স:</strong> ২০০১-এ আইনবিদ লরেন্স লেসিগ শুরু করেন। শর্ত: BY (নাম উল্লেখ), SA (একই শর্তে বিলানো), NC (অবাণিজ্যিক), ND (বদলানো যাবে না)। উইকিপিডিয়ার লেখা CC BY-SA।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>লাইসেন্স যাচাই: ১০টি পরিচিত সফটওয়্যার ও কাজ</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <ul style="margin:0; padding-left:1.25rem; display:grid; gap:0.3rem;">
+              <li>Linux (GPL) — ওপেন সোর্স | MySQL (৪৩তম BCS, মালিক Oracle হলেও GPL) — ওপেন সোর্স</li>
+              <li>Android (AOSP, ৩৫তম BCS) — ওপেন সোর্স | VLC মিডিয়া প্লেয়ার — ওপেন সোর্স</li>
+              <li>Microsoft Windows ও Adobe Photoshop — মালিকানাধীন (প্রোপ্রাইটারি)</li>
+              <li>Adobe Acrobat Reader — ফ্রিওয়্যার | WinRAR (৪০ দিনের ট্রায়াল) — শেয়ারওয়্যার</li>
+              <li>উইকিপিডিয়ার লেখা — ক্রিয়েটিভ কমন্স (CC BY-SA) | রবীন্দ্রনাথের লেখা (মৃত্যু ১৯৪১, ৬০ বছর পর ২০০১ থেকে) — পাবলিক ডোমেইন</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>কপিরাইট (জীবনকাল+৬০ বছর), পেটেন্ট (২০ বছর) ও ওপেন সোর্স সফটওয়্যারের উদাহরণ (Linux, MySQL, Android) বিসিএস পরীক্ষার নিয়মিত প্রশ্ন।</div>
+    </section>
+
+    <!-- TAB 7: টেলিযোগাযোগ, নীতিমালা ও প্রতিষ্ঠান -->
+    <section id="tab-sec7" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec7">
+      <div class="sec-header">
+        <h2 class="sec-title">৭. টেলিযোগাযোগ, জাতীয় নীতিমালা ও প্রধান প্রতিষ্ঠান</h2>
+        <span class="dossier-meta">কে নিয়ন্ত্রণ করে, কোন দলিলে লক্ষ্য লেখা</span>
+      </div>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ ২০২৫ (ডিসেম্বর ২০২৫):</strong> কোনো অবস্থাতেই ইন্টারনেট বা টেলিযোগাযোগ সেবা বন্ধ করা যাবে না; লাইসেন্স ক্ষমতা BTRC-র হাতে; আড়ি পাতার অনুমোদন দেবে একটি কাউন্সিল।</li>
+          <li><strong>BTRC:</strong> টেলিযোগাযোগ আইন ২০০১-এর অধীনে গঠিত <strong>৩১ জানুয়ারি ২০০২</strong>।</li>
+          <li><strong>বাংলাদেশ কম্পিউটার কাউন্সিল (BCC):</strong> যাত্রা ১৯৮৩, আইন ১৯৯০ (সরকারি ডেটা সেন্টার ও BGD e-GOV CIRT)।</li>
+          <li><strong>ডিজিটাল কমার্স নির্দেশিকা ২০২১:</strong> ইভ্যালি-কাণ্ডের পর পণ্য হাতে পাওয়ার পর টাকা ছাড় (এসক্রো) ব্যবস্থা।</li>
+          <li><strong>মন্ত্রণালয়:</strong> ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রণালয় — মন্ত্রী ফকির মাহবুব আনাম (২০২৬)।</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">জাতীয় নীতিমালা ও কৌশলসমূহ</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>দলিল</th><th>সাল</th><th>মূল কথা</th></tr></thead>
+          <tbody>
+            <tr><td data-label="দলিল">জাতীয় টেলিযোগাযোগ নীতিমালা</td><td data-label="সাল">১৯৯৮; পরে ২০১৮</td><td data-label="মূল কথা">টেলিযোগাযোগ খাত উন্মুক্তকরণ</td></tr>
+            <tr><td data-label="দলিল">জাতীয় ICT নীতিমালা</td><td data-label="সাল">২০০২ (প্রথম), ২০০৯, ২০১৫, ২০১৮</td><td data-label="মূল কথা">২০০৯-এর নীতিমালা “ডিজিটাল বাংলাদেশ”-এর ভিত্তি</td></tr>
+            <tr><td data-label="দলিল">ডিজিটাল / স্মার্ট বাংলাদেশ</td><td data-label="সাল">২০০৮ (রূপকল্প ২০২১) / ২০২২ (২০৪১)</td><td data-label="মূল কথা">তৎকালীন সরকারের ঘোষিত রূপকল্প</td></tr>
+            <tr><td data-label="দলিল">জাতীয় ডিজিটাল কমার্স নীতিমালা</td><td data-label="সাল">২০১৮ (সংশোধন ২০২০)</td><td data-label="মূল কথা">ই-কমার্সের নিয়মকানুন</td></tr>
+            <tr><td data-label="দলিল">ডিজিটাল কমার্স পরিচালনা নির্দেশিকা</td><td data-label="সাল">২০২১</td><td data-label="মূল কথা">ইভ্যালি-কাণ্ডের পর পণ্য হাতে পাওয়ার পর টাকা ছাড় (এসক্রো)</td></tr>
+            <tr><td data-label="দলিল">জাতীয় AI কৌশল</td><td data-label="সাল">২০২০</td><td data-label="মূল কথা">কৃত্রিম বুদ্ধিমত্তার প্রথম জাতীয় দলিল</td></tr>
+            <tr><td data-label="দলিল">জাতীয় AI নীতিমালা ২০২৬–২০৩০</td><td data-label="সাল">খসড়া (জুলাই ২০২৬)</td><td data-label="মূল কথা">AI উদ্ভাবন তহবিল, রেগুলেটরি স্যান্ডবক্স, উচ্চ-ঝুঁকির AI-তে তদারকি</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sec-subtitle">প্রধান ১০টি প্রতিষ্ঠান ও আইনি ভিত্তি</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>প্রতিষ্ঠান</th><th>আইনি ভিত্তি ও পরিচয়</th></tr></thead>
+          <tbody>
+            <tr><td data-label="প্রতিষ্ঠান">ডাক, টেলিযোগাযোগ ও তথ্যপ্রযুক্তি মন্ত্রণালয়</td><td data-label="আইনি ভিত্তি ও পরিচয়">ICT বিভাগ ও ডাক-টেলিযোগাযোগ বিভাগ; মন্ত্রী ফকির মাহবুব আনাম (২০২৬)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">বাংলাদেশ কম্পিউটার কাউন্সিল (BCC)</td><td data-label="আইনি ভিত্তি ও পরিচয়">যাত্রা ১৯৮৩; আইন ১৯৯০ — সরকারি ডেটা সেন্টার, BGD e-GOV CIRT</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">BTRC</td><td data-label="আইনি ভিত্তি ও পরিচয়">টেলিযোগাযোগ আইন ২০০১-এর অধীনে, ৩১ জানুয়ারি ২০০২</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">CCA</td><td data-label="আইনি ভিত্তি ও পরিচয়">Controller of Certifying Authorities — ICT আইন ২০০৬-এর অধীনে ডিজিটাল স্বাক্ষরের লাইসেন্স দেয়</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">জাতীয় সাইবার সুরক্ষা এজেন্সি</td><td data-label="আইনি ভিত্তি ও পরিচয়">আগে ডিজিটাল নিরাপত্তা এজেন্সি (২০১৯) → জাতীয় সাইবার নিরাপত্তা এজেন্সি (২০২৩) → বর্তমান নাম</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">CIRT</td><td data-label="আইনি ভিত্তি ও পরিচয়">Computer Incident Response Team — সাইবার হামলায় দ্রুত সাড়া (BGD e-GOV CIRT)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">সাইবার ট্রাইব্যুনাল</td><td data-label="আইনি ভিত্তি ও পরিচয়">ICT আইন ২০০৬-এ প্রথম বিধান; প্রথমটি ঢাকায় (২০১৩), পরে বিভাগীয় শহরে</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">তথ্য কমিশন</td><td data-label="আইনি ভিত্তি ও পরিচয়">তথ্য অধিকার আইন ২০০৯-এর অধীনে, ১ জুলাই ২০০৯</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">বাংলাদেশ হাই-টেক পার্ক কর্তৃপক্ষ</td><td data-label="আইনি ভিত্তি ও পরিচয়">হাই-টেক পার্ক কর্তৃপক্ষ আইন ২০১০ (কালিয়াকৈরসহ হাই-টেক পার্ক)</td></tr>
+            <tr><td data-label="প্রতিষ্ঠান">NTMC</td><td data-label="আইনি ভিত্তি ও পরিচয়">ন্যাশনাল টেলিকমিউনিকেশন মনিটরিং সেন্টার — আইনসম্মত আড়ি পাতা; ২০২৫-এর অধ্যাদেশে তদারকি কড়া</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ ২০২৫ কেন গুরুত্বপূর্ণ?</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <p style="margin:0;">জুলাই ২০২৪-এর আন্দোলনে দেশজুড়ে ইন্টারনেট বন্ধ রাখার অভিজ্ঞতার পর ডিসেম্বর ২০২৫-এ উপদেষ্টা পরিষদ টেলিযোগাযোগ আইন ২০০১-এর বড় সংশোধন অনুমোদন করে। এতে বলা হয়—কোনো অবস্থাতেই ইন্টারনেট বা টেলিযোগাযোগ সেবা বন্ধ করা যাবে না; বেশির ভাগ লাইসেন্সের ক্ষমতা আবার BTRC-র হাতে যায়; সিম ও ডিভাইস নিবন্ধনের তথ্য দিয়ে অন্যায় নজরদারি শাস্তিযোগ্য হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>কোন প্রতিষ্ঠান কোন আইনে তৈরি (যেমন BTRC-২০০১, CCA-২০০৬, তথ্য কমিশন-২০০৯, হাই-টেক পার্ক-২০১০)—এগুলোই প্রিলিমিনারির সবচেয়ে বেশি চাওয়া তথ্য।</div>
+    </section>
+
+    <!-- TAB 8: আন্তর্জাতিক আইন, AI নিয়ন্ত্রণ ও পরীক্ষার কৌশল -->
+    <section id="tab-sec8" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-sec8">
+      <div class="sec-header">
+        <h2 class="sec-title">৮. আন্তর্জাতিক আইন, AI নিয়ন্ত্রণ ও পরীক্ষার সমাধান-কৌশল</h2>
+        <span class="dossier-meta">GDPR থেকে EU AI Act ও ৩-ধাপ সমাধান-পদ্ধতি</span>
+      </div>
+
+      <div class="exam-callout">
+        <span class="exam-callout-head">পরীক্ষায় আসে</span>
+        <ul>
+          <li><strong>EU AI Act (কার্যকর ১ আগস্ট ২০২৪):</strong> বিশ্বের প্রথম পূর্ণাঙ্গ AI আইন; ঝুঁকি অনুযায়ী ৪ স্তর (সরকারি সামাজিক স্কোর <strong>অগ্রহণযোগ্য — নিষিদ্ধ</strong>)।</li>
+          <li><strong>GDPR (কার্যকর ২৫ মে ২০১৮):</strong> ইউরোপীয় ইউনিয়নের উপাত্ত সুরক্ষা আইন (জরিমানা বার্ষিক বৈশ্বিক আয়ের ৪% বা ২ কোটি ইউরো পর্যন্ত)।</li>
+          <li><strong>বুদাপেস্ট কনভেনশন (২০০১, ইউরোপ কাউন্সিল):</strong> প্রথম আন্তর্জাতিক সাইবার অপরাধ চুক্তি।</li>
+          <li><strong>জাতিসংঘ সাইবার অপরাধ কনভেনশন:</strong> গৃহীত ২৪ ডিসেম্বর ২০২৪; স্বাক্ষর হ্যানয়ে অক্টোবর ২০২৫ (“হ্যানয় কনভেনশন”)।</li>
+          <li><strong>বিদেশি আইন:</strong> ভারতের IT Act (২০০০, ৬৬A ধারা ২০১৫-এ বাতিল), ভারতের DPDP Act (২০২৩), চীনের PIPL (২০২১)।</li>
+        </ul>
+      </div>
+
+      <h3 class="sec-subtitle">EU AI Act-এর চার স্তরের ঝুঁকি পিরামিড (স্তরে ক্লিক করুন)</h3>
+<!-- VISUAL-ICT: pyramid -->
+<div class="ict-visual" data-visual="pyramid">
+<h3 class="ict-visual-title">চিত্র: EU AI Act-এর চার স্তরের ঝুঁকি পিরামিড</h3>
+<svg viewBox="0 0 760 262" width="100%" role="img" aria-label="EU AI Act-এর চার স্তরের ঝুঁকি পিরামিড" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="290" y="16" width="180" height="46" rx="8" fill="#174957" fill-opacity="0.16" stroke="#174957" stroke-width="1.6"/><text x="380" y="45" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">আন্তর্জাতিক চুক্তি ও বিদেশি আইন</text><rect x="235" y="74" width="290" height="46" rx="8" fill="#d99000" fill-opacity="0.16" stroke="#d99000" stroke-width="1.6"/><text x="380" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">ধাপ ১ (কোন ক্ষেত্র?): অপরাধ / লেনদেন / উ…</text><rect x="180" y="132" width="400" height="46" rx="8" fill="#2b6e52" fill-opacity="0.16" stroke="#2b6e52" stroke-width="1.6"/><text x="380" y="161" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">ধাপ ২ (কোন যুগ?): উত্তরাধিকারের সিঁড়িতে…</text><rect x="125" y="190" width="510" height="46" rx="8" fill="#b84a39" fill-opacity="0.16" stroke="#b84a39" stroke-width="1.6"/><text x="380" y="219" text-anchor="middle" font-size="15" font-weight="600" fill="#17181a">ধাপ ৩ (দেশি না বিদেশি?)</text></svg>
+</div>
+
+      <div class="pyramid-stack" id="ai-pyramid-btns">
+        <button type="button" class="pyramid-tier tier-1 is-active" onclick="selectPyramid(0, this)">
+          <span>১. অগ্রহণযোগ্য ঝুঁকি — নিষিদ্ধ</span>
+          <span class="dossier-meta">কার্যকর: ২ ফেব্রুয়ারি ২০২৫</span>
+        </button>
+        <button type="button" class="pyramid-tier tier-2" onclick="selectPyramid(1, this)">
+          <span>২. উচ্চ ঝুঁকি — কড়া শর্তে অনুমোদিত</span>
+          <span class="dossier-meta">ধাপে ধাপে: ২০২৬–২০২৭</span>
+        </button>
+        <button type="button" class="pyramid-tier tier-3" onclick="selectPyramid(2, this)">
+          <span>৩. সীমিত ঝুঁকি — স্বচ্ছতা বাধ্যতামূলক</span>
+          <span class="dossier-meta">আগস্ট ২০২৬ থেকে</span>
+        </button>
+        <button type="button" class="pyramid-tier tier-4" onclick="selectPyramid(3, this)">
+          <span>৪. ন্যূনতম ঝুঁকি — মুক্ত</span>
+          <span class="dossier-meta">কোনো বাড়তি শর্ত নেই</span>
+        </button>
+      </div>
+      <div class="detail-stage" id="ai-pyramid-detail"></div>
+
+      <h3 class="sec-subtitle" style="margin-top: var(--space-lg);">আন্তর্জাতিক চুক্তি ও বিদেশি আইন</h3>
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead><tr><th>নাম</th><th>কোথায়, কবে</th><th>মূল কথা</th></tr></thead>
+          <tbody>
+            <tr><td data-label="নাম">বুদাপেস্ট কনভেনশন</td><td data-label="কোথায়, কবে">ইউরোপ কাউন্সিল, নভে ২০০১ (কার্যকর ২০০৪)</td><td data-label="মূল কথা">প্রথম আন্তর্জাতিক সাইবার অপরাধ চুক্তি</td></tr>
+            <tr><td data-label="নাম">জাতিসংঘ সাইবার অপরাধ কনভেনশন</td><td data-label="কোথায়, কবে">গৃহীত ২৪ ডিসে ২০২৪; স্বাক্ষর হ্যানয় অক্টো ২০২৫</td><td data-label="মূল কথা">জাতিসংঘের প্রথম সাইবার অপরাধ চুক্তি (“হ্যানয় কনভেনশন”)</td></tr>
+            <tr><td data-label="নাম">GDPR</td><td data-label="কোথায়, কবে">ইউরোপীয় ইউনিয়ন, ২৫ মে ২০১৮</td><td data-label="মূল কথা">উপাত্ত সুরক্ষার আদর্শ আইন (৪% আয় বা ২ কোটি ইউরো জরিমানা)</td></tr>
+            <tr><td data-label="নাম">EU AI Act ও AI ফ্রেমওয়ার্ক কনভেনশন</td><td data-label="কোথায়, কবে">ইইউ (আগস্ট ২০২৪) ও ইউরোপ কাউন্সিল (সেপ্টে ২০২৪)</td><td data-label="মূল কথা">প্রথম পূর্ণাঙ্গ AI আইন; প্রথম বাধ্যতামূলক আন্তর্জাতিক AI চুক্তি</td></tr>
+            <tr><td data-label="নাম">ভারতের IT Act ও DPDP Act</td><td data-label="কোথায়, কবে">IT Act ১৭ অক্টো ২০০০; DPDP আগস্ট ২০২৩</td><td data-label="মূল কথা">৬৬A ধারা (৫৭-র মতো) বাতিল ২০১৫; DPDP উপাত্ত সুরক্ষা আইন</td></tr>
+            <tr><td data-label="নাম">চীনের PIPL</td><td data-label="কোথায়, কবে">১ নভেম্বর ২০২১</td><td data-label="মূল কথা">ব্যক্তিগত তথ্য সুরক্ষা আইন</td></tr>
+            <tr><td data-label="নাম">AI শীর্ষ সম্মেলন ও জাতিসংঘ প্যানেল</td><td data-label="কোথায়, কবে">ব্লেচলি পার্ক ২০২৩ → সিউল ২০২৪ → প্যারিস ২০২৫ → নয়াদিল্লি ২০২৬</td><td data-label="মূল কথা">আগস্ট ২০২৫-এ জাতিসংঘের স্বাধীন AI বিজ্ঞান প্যানেল গঠনের প্রস্তাব</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>অচেনা প্রশ্নের ৩-ধাপ সমাধান-পদ্ধতি</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body is-open">
+            <ul style="margin:0; padding-left:1.25rem; display:grid; gap:0.35rem;">
+              <li><strong>ধাপ ১ (কোন ক্ষেত্র?):</strong> অপরাধ / লেনদেন / উপাত্ত / তথ্য অধিকার / মেধাস্বত্ব / টেলিযোগাযোগ / AI — যেমন “BTRC কোন আইনে?” → টেলিযোগাযোগ → ২০০১।</li>
+              <li><strong>ধাপ ২ (কোন যুগ?):</strong> উত্তরাধিকারের সিঁড়িতে বসান — যেমন “DSA রহিত করে” → পরের ধাপ সাইবার নিরাপত্তা আইন ২০২৩; “অধ্যাদেশের জায়গায়” → ২০২৬ আইন।</li>
+              <li><strong>ধাপ ৩ (দেশি না বিদেশি?):</strong> GDPR ও EU AI Act ইউরোপের; IT Act ও DPDP ভারতের; PIPL চীনের; বুদাপেস্ট কনভেনশন ইউরোপ কাউন্সিলের।</li>
+            </ul>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>লিখিত পরীক্ষার কাঠামো: বাংলাদেশে সাইবার আইন — নিরাপত্তা বনাম মত প্রকাশের স্বাধীনতা</span>
+            <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p style="margin:0;"><strong>প্রেক্ষাপট:</strong> অনলাইন প্রতারণা, হ্যাকিং, গুজব ও ডিপফেক ঠেকাতে আইন জরুরি। <strong>বিবর্তন:</strong> ২০০৬ → ২০১৮ → ২০২৩ → ২০২৫ → ২০২৬। <strong>সমস্যা:</strong> অস্পষ্ট সংজ্ঞা, পরোয়ানা ছাড়া গ্রেপ্তার ও সাংবাদিকদের বিরুদ্ধে মামলা (অনুচ্ছেদ ৩৯-এর সাথে টানাপোড়েন)। <strong>সমাধান:</strong> সুনির্দিষ্ট সংজ্ঞা, মানহানিকে দেওয়ানি রাখা, বিচারিক তদারকিতে কনটেন্ট সরানো, স্বাধীন উপাত্ত-সুরক্ষা কর্তৃপক্ষ, প্রযুক্তি-দক্ষ পুলিশ ও ট্রাইব্যুনাল। <strong>উপসংহার:</strong> লক্ষ্য হওয়া উচিত নাগরিককে সাইবার অপরাধ থেকে রক্ষা—সমালোচনা থেকে সরকারকে নয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-line"><span class="bottom-line-tag">মূল কথা:</span>আন্তর্জাতিক আইন (GDPR, EU AI Act, বুদাপেস্ট কনভেনশন) ও ৩-ধাপ সমাধান সূত্র (ক্ষেত্র → যুগ → দেশ/বিদেশ) জানলে যেকোনো অচেনা প্রশ্নও নির্ভুলভাবে সমাধান করা যায়।</div>
+    </section>
+  </main>
+
+  <!-- LIVE SEARCHABLE KEY-FACTS MASTER TABLE -->
+  <section class="tool-section" id="search-facts-section" aria-labelledby="search-facts-heading">
+    <div class="sec-header">
+      <h2 class="sec-title" id="search-facts-heading">সকল অধ্যায়ের মূল তথ্য ও তাৎক্ষণিক অনুসন্ধান</h2>
+      <span class="dossier-meta" id="facts-count-meta">মোট ৩২টি মূল তথ্য</span>
+    </div>
+    <div class="search-controls">
+      <div class="field-group">
+        <label class="field-label" for="fact-search-input">আইন, সাল, ধারা বা প্রতিষ্ঠান লিখে খুঁজুন</label>
+        <input type="search" id="fact-search-input" class="text-input" placeholder="যেমন: ২০০৯, ৫৭ ধারা, BTRC, কপিরাইট, GDPR, জামদানি…" oninput="filterMasterFacts()">
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="fact-section-select">অধ্যায় অনুযায়ী ছাঁকুন</label>
+        <select id="fact-section-select" class="select-input" onchange="filterMasterFacts()">
+          <option value="all">সকল অধ্যায়</option>
+          <option value="১. আইন ও নীতিমালা">১. আইন ও নীতিমালা</option>
+          <option value="২. সময়রেখা">২. সময়রেখা</option>
+          <option value="৩. সাইবার আইন">৩. সাইবার আইন</option>
+          <option value="৪. ডিজিটাল স্বাক্ষর">৪. ডিজিটাল স্বাক্ষর</option>
+          <option value="৫. উপাত্ত ও তথ্য অধিকার">৫. উপাত্ত ও তথ্য অধিকার</option>
+          <option value="৬. মেধাস্বত্ব ও লাইসেন্স">৬. মেধাস্বত্ব ও লাইসেন্স</option>
+          <option value="৭. টেলিযোগাযোগ ও প্রতিষ্ঠান">৭. টেলিযোগাযোগ ও প্রতিষ্ঠান</option>
+          <option value="৮. আন্তর্জাতিক ও কৌশল">৮. আন্তর্জাতিক ও কৌশল</option>
+        </select>
+      </div>
+    </div>
+    <div class="table-wrap" id="master-facts-wrap">
+      <table class="responsive-table">
+        <thead>
+          <tr><th>অধ্যায়</th><th>বিষয় / আইন</th><th>সাল / মেয়াদ / ধারা</th><th>মূল পরীক্ষা-তথ্য</th></tr>
+        </thead>
+        <tbody id="master-facts-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FLASHCARDS -->
+  <section class="tool-section" id="flashcards-section" aria-labelledby="flashcards-heading">
+    <div class="sec-header">
+      <h2 class="sec-title" id="flashcards-heading">ফ্ল্যাশকার্ড অনুশীলন (প্রতি অধ্যায় থেকে অন্তত ২টি)</h2>
+      <span class="dossier-meta" id="fc-progress-meta">জানা হয়েছে: ০ / ১৮</span>
+    </div>
+    <div class="selector-row" id="fc-filter-row">
+      <button type="button" class="sel-btn is-active" onclick="filterFlashcards('all', this)">সব কার্ড (১৮টি)</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('সারসংক্ষেপ', this)">সারসংক্ষেপ</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('১. আইন ও নীতিমালা', this)">১. আইন ও নীতি</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('২. সময়রেখা', this)">২. সময়রেখা</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('৩. সাইবার আইন', this)">৩. সাইবার</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('৪. ডিজিটাল স্বাক্ষর', this)">৪. স্বাক্ষর</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('৫. উপাত্ত ও তথ্য অধিকার', this)">৫. উপাত্ত/তথ্য</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('৬. মেধাস্বত্ব ও লাইসেন্স', this)">৬. মেধাস্বত্ব</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('৭. টেলিযোগাযোগ ও প্রতিষ্ঠান', this)">৭. প্রতিষ্ঠান</button>
+      <button type="button" class="sel-btn" onclick="filterFlashcards('৮. আন্তর্জাতিক ও কৌশল', this)">৮. আন্তর্জাতিক</button>
+    </div>
+
+    <div class="flashcard-stage">
+      <button type="button" class="flashcard-btn" id="flashcard-card" onclick="flipFlashcard()" aria-live="polite">
+        <div style="display:flex; width:100%; justify-content:space-between; align-items:center; gap:0.5rem;">
+          <span class="flashcard-badge" id="fc-badge">অধ্যায়</span>
+          <span class="dossier-meta" id="fc-side-label">প্রশ্ন — উল্টাতে ক্লিক করুন</span>
+        </div>
+        <div class="flashcard-main" id="fc-text">লোড হচ্ছে…</div>
+        <div style="display:flex; width:100%; justify-content:space-between; align-items:center;">
+          <span class="flashcard-hint" id="fc-counter">কার্ড ১ / ১৮</span>
+          <span class="flashcard-hint" id="fc-mastered-tag"></span>
+        </div>
+      </button>
+    </div>
+
+    <div class="flashcard-controls">
+      <button type="button" class="btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+      <button type="button" class="btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+      <button type="button" class="btn-secondary" id="fc-master-btn" onclick="toggleMasteredCard()">জানা আছে চিহ্নিত করি</button>
+      <button type="button" class="btn-secondary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+    </div>
+  </section>
+
+  <!-- 20-QUESTION MCQ QUIZ -->
+  <section class="tool-section" id="quiz-section" aria-labelledby="quiz-heading">
+    <div class="sec-header">
+      <h2 class="sec-title" id="quiz-heading">বিসিএস মূল্যায়ন পরীক্ষা (২০টি বহুনির্বাচনি প্রশ্ন)</h2>
+      <span class="dossier-meta" id="quiz-best-meta">সর্বোচ্চ স্কোর: এখনো পরীক্ষা দেওয়া হয়নি</span>
+    </div>
+    <p class="prose">সবগুলো অধ্যায় থেকে সমানুপাতিকভাবে সাজানো ২০টি প্রশ্ন (বিগত ৪৪তম, ৪৩তম ও ৩৫তম বিসিএস-এর ৫টি সম্পর্কিত প্রশ্নসহ)। প্রতিটি প্রশ্নের সাথে তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখানো হবে।</p>
+
+    <div id="quiz-active-view">
+      <div class="quiz-progress-row">
+        <span class="dossier-meta" id="quiz-q-counter">প্রশ্ন ১ / ২০</span>
+        <span class="flashcard-badge" id="quiz-sec-badge">অধ্যায়</span>
+        <span class="dossier-meta" id="quiz-live-score">বর্তমান স্কোর: ০</span>
+      </div>
+      <div class="quiz-bar-track" aria-hidden="true">
+        <div class="quiz-bar-fill" id="quiz-bar-fill"></div>
+      </div>
+
+      <div class="quiz-q-card">
+        <h3 style="margin:0 0 var(--space-md); font-family:var(--font-headline); font-size:var(--subhead-size);" id="quiz-q-text">প্রশ্ন লোড হচ্ছে…</h3>
+        <div class="quiz-options" id="quiz-options-box"></div>
+        <div class="quiz-feedback" id="quiz-feedback-box" style="display:none;"></div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--space-sm); margin-top:var(--space-md);">
+          <button type="button" class="btn-secondary" id="quiz-restart-inline-btn" onclick="restartQuiz()">নতুন করে শুরু করি</button>
+          <button type="button" class="btn-primary" id="quiz-prev-btn" onclick="prevQuizQuestion()" disabled>পূর্ববর্তী প্রশ্ন</button>
+<button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="quiz-result-view" style="display:none;">
+      <div class="exam-callout" style="margin-top:0;">
+        <span class="exam-callout-head">চূড়ান্ত ফলাফল</span>
+        <h3 style="margin:0.25rem 0; font-family:var(--font-headline); font-size:var(--headline-size);" id="quiz-final-score-title">আপনার স্কোর: ০ / ২০</h3>
+        <p style="margin:0;" id="quiz-final-comment"></p>
+      </div>
+      <h3 class="sec-subtitle">অধ্যায়ভিত্তিক ফলাফল বিশ্লেষণ</h3>
+      <div class="breakdown-list" id="quiz-breakdown-box"></div>
+      <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+    </div>
+  </section>
+
+  <footer class="footer-note">
+    <span>তথ্যসূত্র: তথ্যপ্রযুক্তি আইন ও নীতিমালা (মূল পাঠ ও কুইক রিভিশন সামারি), — অক্টোবর ২০২৬ পর্যন্ত হালনাগাদ।</span>
+    <span>সম্পূর্ণ অফলাইন-সক্ষম ও রেসপন্সিভ অনুশীলন সহায়িকা।</span>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+const HIERARCHY_DATA = [
+  {
+    title: `সংবিধান — রাষ্ট্রের সর্বোচ্চ আইন`,
+    maker: `সর্বোচ্চ সাংবিধানিক দলিল`,
+    role: `সব আইনের উৎস; এর সাথে সাংঘর্ষিক যেকোনো আইন বাতিলযোগ্য।`,
+    example: `অনুচ্ছেদ ৩৯ (চিন্তা, বিবেক ও বাকস্বাধীনতা — যুক্তিসংগত বাধানিষেধ সাপেক্ষে) এবং অনুচ্ছেদ ৪৩ (চিঠিপত্র ও যোগাযোগের গোপনীয়তা)।`
+  },
+  {
+    title: `আইন (Act) — স্থায়ী ও বাধ্যতামূলক`,
+    maker: `জাতীয় সংসদ পাস করে, রাষ্ট্রপতি সম্মতি দেন`,
+    role: `স্থায়ী ও বাধ্যতামূলক বিধান; অপরাধের সংজ্ঞা ও শাস্তি আইনে নির্ধারিত হয়।`,
+    example: `তথ্য ও যোগাযোগ প্রযুক্তি আইন ২০০৬; সাইবার সুরক্ষা আইন ২০২৬; ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬।`
+  },
+  {
+    title: `অধ্যাদেশ (Ordinance) — অস্থায়ী জরুরি আইন`,
+    maker: `সংসদ ভেঙে গেলে বা অধিবেশন না থাকলে রাষ্ট্রপতি (অনুচ্ছেদ ৯৩)`,
+    role: `আইনের সমান ক্ষমতা, কিন্তু অস্থায়ী। পরের সংসদের প্রথম বৈঠকে তুলতে হয়, অনুমোদন না পেলে কার্যকারিতা হারায়।`,
+    example: `সাইবার সুরক্ষা অধ্যাদেশ ২০২৫; ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫ (২০২৬-এ আইন হয়েছে)।`
+  },
+  {
+    title: `বিধিমালা (Rules) — বাস্তবায়নের খুঁটিনাটি`,
+    maker: `আইনের ক্ষমতাবলে সরকার`,
+    role: `আইন কীভাবে চলবে তার ফরম, ফি, পদ্ধতি ও সময়সীমা নির্ধারণ করে।`,
+    example: `ডিজিটাল নিরাপত্তা বিধিমালা ২০২০।`
+  },
+  {
+    title: `নীতিমালা (Policy) — লক্ষ্য ও দিকনির্দেশনা`,
+    maker: `সরকার (মন্ত্রিসভার অনুমোদন)`,
+    role: `ভবিষ্যৎ লক্ষ্য ঠিক করে; নিজে কোনো শাস্তি দেয় না, বরং নতুন আইন তৈরির পথ দেখায়।`,
+    example: `জাতীয় ICT নীতিমালা ২০০২, ২০০৯, ২০১৮; জাতীয় ডিজিটাল কমার্স নীতিমালা ২০১৮।`
+  },
+  {
+    title: `কৌশল ও নির্দেশিকা (Strategy & Guidelines)`,
+    maker: `সংশ্লিষ্ট মন্ত্রণালয় বা বিভাগ`,
+    role: `কর্মপরিকল্পনা ও চলার নিয়ম — কে কবে কী করবে তার সুনির্দিষ্ট ধাপ।`,
+    example: `জাতীয় AI কৌশল ২০২০; ডিজিটাল কমার্স পরিচালনা নির্দেশিকা ২০২১ (এসক্রো ব্যবস্থা)।`
+  }
+];
+
+const DOMAIN_DATA = [
+  {
+    name: `ই-লেনদেন ও ডিজিটাল স্বাক্ষর`,
+    question: `ইলেকট্রনিক নথি কাগজের সমান বৈধ কি না, ডিজিটাল স্বাক্ষর কে দেয়?`,
+    bd: `তথ্য ও যোগাযোগ প্রযুক্তি আইন ২০০৬; সাক্ষ্য (সংশোধন) আইন ২০২২ (ডিজিটাল রেকর্ড আদালতে সাক্ষ্য); পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন ২০২৪; ডিজিটাল কমার্স নীতিমালা ২০১৮ ও নির্দেশিকা ২০২১।`,
+    world: `জাতিসংঘের UNCITRAL মডেল আইন — ই-কমার্স (১৯৯৬), ইলেকট্রনিক স্বাক্ষর (২০০১); এগুলোর আদলেই দেশে দেশে ICT আইন।`
+  },
+  {
+    name: `সাইবার অপরাধ`,
+    question: `হ্যাকিং, প্রতারণা, ব্ল্যাকমেইল, অনলাইনে ঘৃণা — কোনটি অপরাধ, শাস্তি কত?`,
+    bd: `সাইবার সুরক্ষা আইন ২০২৬ (আগে: ICT আইন ২০০৬ → ডিজিটাল নিরাপত্তা আইন ২০১৮ → সাইবার নিরাপত্তা আইন ২০২৩ → অধ্যাদেশ ২০২৫); পর্নোগ্রাফি নিয়ন্ত্রণ আইন ২০১২।`,
+    world: `বুদাপেস্ট কনভেনশন (২০০১, ইউরোপ কাউন্সিল) — প্রথম আন্তর্জাতিক সাইবার অপরাধ চুক্তি; জাতিসংঘ সাইবার অপরাধ কনভেনশন (গৃহীত ডিসে ২০২৪, স্বাক্ষর হ্যানয়ে অক্টো ২০২৫)।`
+  },
+  {
+    name: `উপাত্ত ও গোপনীয়তা`,
+    question: `আমার তথ্য কে নিতে পারে, কতদিন রাখবে, দেশের বাইরে যাবে কি না?`,
+    bd: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬ ও জাতীয় উপাত্ত ব্যবস্থাপনা আইন ২০২৬ (আগে অধ্যাদেশ, নভেম্বর ২০২৫; সংশোধিত অধ্যাদেশ ফেব ২০২৬)।`,
+    world: `ইউরোপের GDPR (২০১৮), ভারতের DPDP আইন (২০২৩), চীনের PIPL (২০২১)।`
+  },
+  {
+    name: `তথ্য অধিকার`,
+    question: `নাগরিক সরকারি দপ্তরের কাছে তথ্য চাইতে পারবেন কি না (উপাত্ত সুরক্ষার উল্টো দিক)?`,
+    bd: `তথ্য অধিকার আইন ২০০৯ (৪৩তম BCS); তথ্য কমিশন (১ জুলাই ২০০৯)।`,
+    world: `সুইডেন ১৭৬৬ — বিশ্বের প্রথম তথ্য-স্বাধীনতা আইন; ভারত ২০০৫।`
+  },
+  {
+    name: `মেধাস্বত্ব`,
+    question: `সফটওয়্যার, গান, বই, উদ্ভাবন, লোগো — কার মালিকানা, কতদিন?`,
+    bd: `কপিরাইট আইন ২০২৩ (২০০০-এর আইন রহিত), পেটেন্ট আইন ২০২২, ট্রেডমার্ক আইন ২০০৯, ভৌগোলিক নির্দেশক পণ্য আইন ২০১৩, শিল্প-নকশা আইন ২০২৩।`,
+    world: `WIPO (জেনেভা), বার্ন কনভেনশন (১৮৮৬, কপিরাইট), প্যারিস কনভেনশন (১৮৮৩, শিল্প-সম্পদ), WTO-র TRIPS (১৯৯৪)।`
+  },
+  {
+    name: `টেলিযোগাযোগ`,
+    question: `লাইসেন্স, তরঙ্গ, কলরেট, আড়ি পাতা, ইন্টারনেট বন্ধ সংক্রান্ত নিয়ম?`,
+    bd: `টেলিগ্রাফ আইন ১৮৮৫, বাংলাদেশ টেলিযোগাযোগ আইন ২০০১ (BTRC ২০০২), টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ ২০২৫ (ইন্টারনেট বন্ধ নিষিদ্ধ)।`,
+    world: `ITU (১৮৬৫, জেনেভা) — বেতার তরঙ্গ ও মানের আন্তর্জাতিক সমন্বয়।`
+  },
+  {
+    name: `কৃত্রিম বুদ্ধিমত্তা (AI)`,
+    question: `AI কোথায় নিষিদ্ধ, কোথায় কড়া তদারকি, ডিপফেকের দায় কার?`,
+    bd: `জাতীয় AI কৌশল (২০২০); জাতীয় AI নীতিমালা ২০২৬–২০৩০ খসড়া, চূড়ান্ত হয়নি (জুলাই ২০২৬)।`,
+    world: `EU AI Act (২০২৪), ইউরোপ কাউন্সিলের AI কনভেনশন (২০২৪, প্রথম বাধ্যতামূলক আন্তর্জাতিক AI চুক্তি), জাতিসংঘের AI বিজ্ঞান প্যানেল (২০২৫)।`
+  }
+];
+
+const TIMELINE_DATA = [
+  { era: `early`, year: `১৮৮৫`, title: `টেলিগ্রাফ আইন`, desc: `ব্রিটিশ আমলের আইন — আড়ি পাতার পুরোনো ভিত্তি; এখনো আংশিক বহাল।` },
+  { era: `early`, year: `১৯৯০`, title: `বাংলাদেশ কম্পিউটার কাউন্সিল (BCC) আইন`, desc: `BCC-এর যাত্রা ১৯৮৩ সালে, আইন ১৯৯০; সরকারের ICT অবকাঠামো ও প্রশিক্ষণের প্রতিষ্ঠান।` },
+  { era: `early`, year: `২০০০`, title: `কপিরাইট আইন ২০০০`, desc: `সফটওয়্যারকেও কপিরাইটের আওতায় আনে; ২০২৩-এ নতুন আইনে রহিত হয়।` },
+  { era: `early`, year: `২০০১`, title: `বাংলাদেশ টেলিযোগাযোগ আইন`, desc: `এর অধীনে ৩১ জানুয়ারি ২০০২ সালে BTRC গঠিত হয়।` },
+  { era: `early`, year: `অক্টো ২০০২`, title: `প্রথম জাতীয় ICT নীতিমালা`, desc: `পরে ২০০৯-এ নতুন নীতিমালা (ডিজিটাল বাংলাদেশের ভিত্তি), তারপর ২০১৫ ও ২০১৮-এ হালনাগাদ।` },
+  { era: `early`, year: `অক্টো ২০০৬`, title: `তথ্য ও যোগাযোগ প্রযুক্তি (ICT) আইন`, desc: `দেশের প্রথম ICT আইন — ডিজিটাল স্বাক্ষর, CCA, সাইবার অপরাধ ও ট্রাইব্যুনালের বিধান।` },
+  { era: `early`, year: `মার্চ ২০০৯`, title: `তথ্য অধিকার আইন`, desc: `সংসদে পাস ২৯ মার্চ ২০০৯; ১ জুলাই ২০০৯ তথ্য কমিশন গঠিত (৪৩তম BCS-এ প্রশ্ন এসেছে)।` },
+  { era: `early`, year: `২০১০`, title: `হাই-টেক পার্ক কর্তৃপক্ষ আইন`, desc: `কালিয়াকৈরসহ হাই-টেক পার্ক গড়ার কর্তৃপক্ষ প্রতিষ্ঠা।` },
+  { era: `early`, year: `২০১২`, title: `পর্নোগ্রাফি নিয়ন্ত্রণ আইন`, desc: `অনলাইনে অশ্লীল ছবি-ভিডিও তৈরি ও ছড়ানো শাস্তিযোগ্য অপরাধ।` },
+  { era: `mid`, year: `অক্টো ২০১৩`, title: `ICT আইনের সংশোধন`, desc: `৫৭ ধারা কঠোর (আমলযোগ্য ও অজামিনযোগ্য, সর্বোচ্চ ১৪ বছর শাস্তি); ঢাকায় প্রথম সাইবার ট্রাইব্যুনাল।` },
+  { era: `mid`, year: `অক্টো ২০১৮`, title: `ডিজিটাল নিরাপত্তা আইন (DSA)`, desc: `পাস ১৯ সেপ্টে, গেজেট ৮ অক্টো ২০১৮; ৫৭ ধারা বাতিল, কিন্তু নতুন বিতর্কিত ধারা; ২০১৯-এ ডিজিটাল নিরাপত্তা এজেন্সি।` },
+  { era: `mid`, year: `২০২২`, title: `পেটেন্ট আইন ও সাক্ষ্য (সংশোধন) আইন`, desc: `১৯১১ সালের পেটেন্ট আইন রহিত; ডিজিটাল রেকর্ড আদালতে সাক্ষ্য হিসেবে গ্রহণযোগ্য।` },
+  { era: `mid`, year: `সেপ্টে ২০২৩`, title: `সাইবার নিরাপত্তা আইন ও কপিরাইট আইন ২০২৩`, desc: `ডিজিটাল নিরাপত্তা আইন রহিত; কপিরাইট আইন ২০০০ রহিত হয়ে নতুন কপিরাইট আইন।` },
+  { era: `recent`, year: `২১ মে ২০২৫`, title: `সাইবার সুরক্ষা অধ্যাদেশ ২০২৫`, desc: `অন্তর্বর্তী সরকার জারি করে; বিতর্কিত ৯টি ধারা ও মামলা বাদ; ইন্টারনেট নাগরিক অধিকার।` },
+  { era: `recent`, year: `নভে ২০২৫`, title: `ব্যক্তিগত উপাত্ত ও জাতীয় উপাত্ত ব্যবস্থাপনা অধ্যাদেশ`, desc: `দেশে প্রথম উপাত্ত-সুরক্ষা কাঠামো (ফেব্রুয়ারি ২০২৬-এ সংশোধিত, পরে সংসদে আইন)।` },
+  { era: `recent`, year: `ডিসে ২০২৫`, title: `টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ`, desc: `কোনো অবস্থায় ইন্টারনেট বা টেলিযোগাযোগ সেবা বন্ধ করা যাবে না; BTRC-কে বেশি স্বাধীনতা।` },
+  { era: `recent`, year: `১০ এপ্রিল ২০২৬`, title: `সাইবার সুরক্ষা আইন ও ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬`, desc: `ত্রয়োদশ সংসদের প্রথম অধিবেশনে কণ্ঠভোটে পাস।` },
+  { era: `recent`, year: `৩০ জুন ২০২৬`, title: `সাইবার সুরক্ষা (সংশোধন) ২০২৬`, desc: `জুয়ার ২০ ধারা বাদ; একই দিনে জুয়া প্রতিরোধ আইন ২০২৬ পাস হওয়ায়।` }
+];
+
+const CYBER_LAWS_DATA = [
+  {
+    name: `তথ্য ও যোগাযোগ প্রযুক্তি আইন, ২০০৬`,
+    dates: `পাস অক্টোবর ২০০৬; সংশোধন ২০০৯ ও ২০১৩`,
+    institution: `সার্টিফিকেট প্রদানকারী কর্তৃপক্ষের নিয়ন্ত্রক (CCA); সাইবার ট্রাইব্যুনাল (প্রথমটি ঢাকায়, ২০১৩)।`,
+    core: `ইলেকট্রনিক রেকর্ড ও ডিজিটাল স্বাক্ষরের আইনি স্বীকৃতি; হ্যাকিং, কম্পিউটারের ক্ষতি ও তথ্য চুরি অপরাধ।`,
+    controversy: `৫৭ ধারা — অনলাইনে “মিথ্যা, অশ্লীল, মানহানিকর” বা “ধর্মীয় অনুভূতিতে আঘাত” প্রকাশ অপরাধ। ২০১৩-র সংশোধনে পরোয়ানা ছাড়া গ্রেপ্তার, অজামিনযোগ্য এবং শাস্তি ৭ থেকে ১৪ বছর।`
+  },
+  {
+    name: `ডিজিটাল নিরাপত্তা আইন, ২০১৮`,
+    dates: `পাস ১৯ সেপ্টেম্বর, গেজেট ৮ অক্টোবর ২০১৮`,
+    institution: `ডিজিটাল নিরাপত্তা এজেন্সি (২০১৯); জাতীয় ডিজিটাল নিরাপত্তা কাউন্সিল।`,
+    core: `ICT আইনের ৫৭সহ কয়েকটি ধারা বাতিল; গুরুত্বপূর্ণ তথ্য-পরিকাঠামো (CII) সুরক্ষা; ডিজিটাল ফরেনসিক ল্যাব।`,
+    controversy: `ধারা ২১, ২৫, ২৮, ২৯, ৩১, ৩২ (“ডিজিটাল গুপ্তচরবৃত্তি”) নিয়ে সাংবাদিক ও সমালোচকদের বিরুদ্ধে বহু মামলা; লেখক মুশতাক আহমেদের কারাগারে মৃত্যু (ফেব্রুয়ারি ২০২১) বড় প্রতিবাদ জাগায়।`
+  },
+  {
+    name: `সাইবার নিরাপত্তা আইন, ২০২৩`,
+    dates: `পাস ১৩ সেপ্টেম্বর, গেজেট ১৮ সেপ্টেম্বর ২০২৩`,
+    institution: `জাতীয় সাইবার নিরাপত্তা এজেন্সি (নভেম্বর ২০২৩)।`,
+    core: `ডিজিটাল নিরাপত্তা আইন রহিত; মানহানিতে কারাদণ্ডের বদলে সর্বোচ্চ ২৫ লাখ টাকা জরিমানা; অনেক ধারার শাস্তি কমানো।`,
+    controversy: `সমালোচকদের মতে “নতুন বোতলে পুরোনো মদ” — বিতর্কিত ধারাগুলো প্রায় একই থেকে যায়।`
+  },
+  {
+    name: `সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫`,
+    dates: `জারি ২১ মে ২০২৫ (অন্তর্বর্তী সরকার)`,
+    institution: `জাতীয় সাইবার সুরক্ষা এজেন্সি ও কাউন্সিল।`,
+    core: `বিতর্কিত ৯টি ধারা বাদ ও ওই ধারার মামলা বাতিল; ইন্টারনেট-ব্যবহারকে নাগরিক অধিকার হিসেবে স্বীকৃতি; AI দিয়ে প্রপাগান্ডা, অনলাইন জুয়া, যৌন হয়রানি ও ব্ল্যাকমেইল নতুন অপরাধ।`,
+    controversy: `মানবাধিকার সংস্থাগুলো “ঘৃণা ছড়ানো”, “সাইবার বুলিং”-এর অস্পষ্ট সংজ্ঞা ও তড়িঘড়ি প্রক্রিয়া নিয়ে আপত্তি তোলে।`
+  },
+  {
+    name: `সাইবার সুরক্ষা আইন, ২০২৬`,
+    dates: `ত্রয়োদশ সংসদে পাস ১০ এপ্রিল ২০২৬; সংশোধন ৩০ জুন ২০২৬`,
+    institution: `জাতীয় সাইবার সুরক্ষা এজেন্সি।`,
+    core: `অধ্যাদেশকে স্থায়ী আইন করা; কোটি টাকা জরিমানার একটি বিধান বাদ; ৩০ জুনের সংশোধনে জুয়ার ২০ ধারা বাতিল (একই দিনে জুয়া প্রতিরোধ আইন ২০২৬)।`,
+    controversy: `সমালোচকদের মতে ২০২৩-এর বিতর্কিত ৮টি ধারা প্রায় হুবহু ফিরেছে; পরে AI-তৈরি ক্ষতিকর কনটেন্ট দ্রুত সরানো ও মানহানিতে কারাদণ্ড ফেরানোর প্রস্তাব নিয়ে নতুন বিতর্ক।`
+  }
+];
+
+const SIG_STEPS_DATA = [
+  {
+    title: `১. হ্যাশ তৈরি (প্রেরক)`,
+    desc: `প্রেরকের সফটওয়্যার নথির একটি ছোট “আঙুলের ছাপ” (হ্যাশ, যেমন SHA-256) বানায় — নথির একটি অক্ষর বদলালেও হ্যাশ পুরো বদলে যায়।`,
+    svgId: `svg-step-1`
+  },
+  {
+    title: `২. প্রাইভেট কি দিয়ে সই (প্রেরক)`,
+    desc: `হ্যাশটিকে প্রেরকের নিজের প্রাইভেট কি (গোপন চাবি) দিয়ে এনক্রিপ্ট করা হয় — এটাই ডিজিটাল স্বাক্ষর। নথি + স্বাক্ষর + CA সার্টিফিকেট একসঙ্গে পাঠানো হয়।`,
+    svgId: `svg-step-2`
+  },
+  {
+    title: `৩. পাবলিক কি দিয়ে খোলা ও যাচাই (প্রাপক)`,
+    desc: `প্রাপক প্রেরকের পাবলিক কি (সার্টিফিকেটে থাকে) দিয়ে স্বাক্ষর খুলে মূল হ্যাশ পান। সার্টিফিকেটটি যে আসলেই প্রেরকের, তার নিশ্চয়তা দেয় সার্টিফিকেট প্রদানকারী কর্তৃপক্ষ (CA)।`,
+    svgId: `svg-step-3`
+  },
+  {
+    title: `৪. দুই হ্যাশ মেলানো (প্রাপক)`,
+    desc: `প্রাপক নিজেও নথির হ্যাশ বানিয়ে মেলান। মিললে প্রমাণ হয়: নথি প্রেরকেরই (প্রমাণীকরণ), পথে বদলায়নি (অখণ্ডতা), এবং প্রেরক পরে অস্বীকার করতে পারবেন না (non-repudiation)।`,
+    svgId: `svg-step-4`
+  }
+];
+
+const PYRAMID_DATA = [
+  {
+    level: `১. অগ্রহণযোগ্য ঝুঁকি — নিষিদ্ধ (কার্যকর ২ ফেব্রুয়ারি ২০২৫)`,
+    desc: `মানুষের দুর্বলতা কাজে লাগিয়ে প্রভাবিত করা, সরকারি “সামাজিক স্কোর”, প্রকাশ্যে তাৎক্ষণিক মুখ-শনাক্তকরণ (সামান্য ব্যতিক্রম ছাড়া) এবং কর্মস্থলে আবেগ-শনাক্তকরণ সম্পূর্ণ নিষিদ্ধ।`
+  },
+  {
+    level: `২. উচ্চ ঝুঁকি — কড়া শর্তে অনুমোদিত (ধাপে ধাপে ২০২৬–২০২৭)`,
+    desc: `চাকরির বাছাই, ঋণ দেওয়ার যোগ্যতা, পরীক্ষার মূল্যায়ন, চিকিৎসা-যন্ত্র, সীমান্ত ও বিচার। এক্ষেত্রে ঝুঁকি মূল্যায়ন, মানুষের তদারকি ও নথি সংরক্ষণ বাধ্যতামূলক।`
+  },
+  {
+    level: `৩. সীমিত ঝুঁকি — স্বচ্ছতা বাধ্যতামূলক (আগস্ট ২০২৬ থেকে)`,
+    desc: `চ্যাটবট ব্যবহারকারীকে জানাবে যে এটি AI; এবং ডিপফেক ও AI-তৈরি কনটেন্টে স্পষ্ট লেবেল থাকতে হবে।`
+  },
+  {
+    level: `৪. ন্যূনতম ঝুঁকি — মুক্ত`,
+    desc: `স্প্যাম ফিল্টার বা ভিডিও গেমের AI — এগুলোর জন্য কোনো বাড়তি আইনি শর্ত নেই।`
+  }
+];
+
+const MASTER_FACTS = [
+  { sec: `১. আইন ও নীতিমালা`, title: `সংবিধানের অনুচ্ছেদ ৩৯ ও ৪৩`, val: `মৌলিক অধিকার`, note: `বাকস্বাধীনতা (৩৯) ও যোগাযোগের গোপনীয়তা (৪৩) ঘিরে সাইবার আইনের বিতর্ক` },
+  { sec: `১. আইন ও নীতিমালা`, title: `অধ্যাদেশ জারির ক্ষমতা`, val: `অনুচ্ছেদ ৯৩`, note: `সংসদ না থাকলে রাষ্ট্রপতি জারি করেন; অস্থায়ী ক্ষমতা` },
+  { sec: `১. আইন ও নীতিমালা`, title: `সাক্ষ্য (সংশোধন) আইন`, val: `২০২২`, note: `ডিজিটাল রেকর্ড আদালতে সাক্ষ্য হিসেবে গ্রহণযোগ্য` },
+  { sec: `১. আইন ও নীতিমালা`, title: `পেমেন্ট ও সেটেলমেন্ট সিস্টেমস আইন`, val: `২০২৪`, note: `ই-লেনদেন ও পেমেন্ট ব্যবস্থার আইনি কাঠামো` },
+  { sec: `২. সময়রেখা`, title: `টেলিগ্রাফ আইন`, val: `১৮৮৫`, note: `ব্রিটিশ আমলের আইন; আড়ি পাতার পুরোনো ভিত্তি, আংশিক বহাল` },
+  { sec: `২. সময়রেখা`, title: `পর্নোগ্রাফি নিয়ন্ত্রণ আইন`, val: `২০১২`, note: `অনলাইনে অশ্লীল ছবি-ভিডিও তৈরি ও ছড়ানো অপরাধ` },
+  { sec: `২. সময়রেখা`, title: `জুয়া প্রতিরোধ আইন`, val: `৩০ জুন ২০২৬`, note: `সাইবার সুরক্ষার ২০ ধারা বাদ দিয়ে আলাদা জুয়া প্রতিরোধ আইন পাস` },
+  { sec: `৩. সাইবার আইন`, title: `ICT আইন ও ৫৭ ধারা`, val: `২০০৬ (সংশোধন ২০০৯, ২০১৩)`, note: `৫৭ ধারায় সর্বোচ্চ ১৪ বছর কারাদণ্ড (২০১৩); প্রথম সাইবার ট্রাইব্যুনাল ঢাকায়` },
+  { sec: `৩. সাইবার আইন`, title: `ডিজিটাল নিরাপত্তা আইন (DSA)`, val: `১৯ সেপ্টে / ৮ অক্টো ২০১৮`, note: `৫৭ ধারা বাতিল; ৩২ ধারা (ডিজিটাল গুপ্তচরবৃত্তি); এজেন্সি ২০১৯` },
+  { sec: `৩. সাইবার আইন`, title: `সাইবার নিরাপত্তা আইন (CSA)`, val: `১৩ / ১৮ সেপ্টে ২০২৩`, note: `DSA রহিত; মানহানিতে সর্বোচ্চ ২৫ লাখ টাকা জরিমানা` },
+  { sec: `৩. সাইবার আইন`, title: `সাইবার সুরক্ষা অধ্যাদেশ`, val: `২১ মে ২০২৫`, note: `বিতর্কিত ৯ ধারা বাদ; ইন্টারনেট নাগরিক অধিকার হিসেবে স্বীকৃত` },
+  { sec: `৩. সাইবার আইন`, title: `সাইবার সুরক্ষা আইন`, val: `১০ এপ্রিল ২০২৬`, note: `ত্রয়োদশ সংসদে কণ্ঠভোটে পাস; ৩০ জুনের সংশোধনে ২০ ধারা বাদ` },
+  { sec: `৪. ডিজিটাল স্বাক্ষর`, title: `প্রাইভেট ও পাবলিক কি`, val: `অপ্রতিসম এনক্রিপশন`, note: `নিজের প্রাইভেট কি দিয়ে সই, প্রেরকের পাবলিক কি দিয়ে যাচাই` },
+  { sec: `৪. ডিজিটাল স্বাক্ষর`, title: `CCA (লাইসেন্স ও তদারকি)`, val: `ICT আইন ২০০৬`, note: `Controller of Certifying Authorities; CA-দের লাইসেন্স দেয়` },
+  { sec: `৫. উপাত্ত ও তথ্য অধিকার`, title: `তথ্য অধিকার আইন`, val: `২০০৯ (২৯ মার্চ পাস)`, note: `৪৩তম BCS; তথ্য কমিশন ১ জুলাই ২০০৯; সাধারণত ২০ কার্যদিবসে তথ্য` },
+  { sec: `৫. উপাত্ত ও তথ্য অধিকার`, title: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন`, val: `২০২৬ (অধ্যাদেশ নভে ২০২৫)`, note: `শিশুর তথ্যে অভিভাবকের সম্মতি; সংরক্ষিত তথ্যের কপি দেশে (ডেটা লোকালাইজেশন)` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, title: `কপিরাইট আইন`, val: `২০২৩ (আগেরটি ২০০০)`, note: `লেখকের জীবনকাল + মৃত্যুর পর ৬০ বছর; সফটওয়্যারের কোড রক্ষা করে` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, title: `পেটেন্ট ও শিল্প-নকশা আইন`, val: `২০২২ ও ২০২৩`, note: `পেটেন্টের মেয়াদ ২০ বছর; শিল্প-নকশা আইন ২০২৩` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, title: `ট্রেডমার্ক ও GI আইন`, val: `২০০৯ ও ২০১৩`, note: `প্রথম GI পণ্য জামদানি (২০১৬); পরে ইলিশ, ফজলি আম` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, title: `ওপেন সোর্স ও ফ্রিওয়্যার`, val: `লাইসেন্স ধরন`, note: `ওপেন সোর্স: Linux, Android (AOSP), MySQL, VLC; ফ্রিওয়্যার: Chrome (ভিত্তি Chromium)` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, title: `শেয়ারওয়্যার ও পাবলিক ডোমেইন`, val: `লাইসেন্স ধরন`, note: `শেয়ারওয়্যার: WinRAR, WinZip; পাবলিক ডোমেইন: রবীন্দ্রনাথের লেখা (২০০১ থেকে)` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, title: `BTRC`, val: `৩১ জানুয়ারি ২০০২`, note: `বাংলাদেশ টেলিযোগাযোগ আইন ২০০১-এর অধীনে গঠিত` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, title: `টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ`, val: `ডিসেম্বর ২০২৫`, note: `কোনো অবস্থায় ইন্টারনেট বন্ধ নিষিদ্ধ; BTRC-র ক্ষমতা বৃদ্ধি` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, title: `প্রথম জাতীয় ICT নীতিমালা`, val: `অক্টোবর ২০০২`, note: `পরে ২০০৯ (ডিজিটাল বাংলাদেশের ভিত্তি), ২০১৫, ২০১৮` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, title: `বাংলাদেশ কম্পিউটার কাউন্সিল (BCC)`, val: `১৯৮৩ / আইন ১৯৯০`, note: `সরকারি ডেটা সেন্টার ও BGD e-GOV CIRT পরিচালনা করে` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, title: `হাই-টেক পার্ক কর্তৃপক্ষ ও NTMC`, val: `আইন ২০১০ / অধ্যাদেশ ২০২৫`, note: `হাই-টেক পার্ক ২০১০; NTMC আইনসম্মত আড়ি পাতা (২০২৫-এ কড়া তদারকি)` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, title: `ডিজিটাল কমার্স নির্দেশিকা ও AI কৌশল`, val: `২০২১ ও ২০২০`, note: `এসক্রো ব্যবস্থা (২০২১); প্রথম জাতীয় AI কৌশল (২০২০); ২০২৬–৩০ নীতিমালা খসড়া` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, title: `WIPO ও বিশ্ব মেধাস্বত্ব দিবস`, val: `জেনেভা • ২৬ এপ্রিল`, note: `৩৫তম BCS-এ সদর দপ্তর এসেছে` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, title: `GDPR`, val: `ইউরোপীয় ইউনিয়ন, ২৫ মে ২০১৮`, note: `উপাত্ত সুরক্ষার আদর্শ আইন; বার্ষিক আয়ের ৪% বা ২ কোটি ইউরো জরিমানা` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, title: `EU AI Act`, val: `১ আগস্ট ২০২৪`, note: `বিশ্বের প্রথম পূর্ণাঙ্গ AI আইন; ঝুঁকির ৪ স্তর (সামাজিক স্কোর নিষিদ্ধ)` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, title: `বুদাপেস্ট ও হ্যানয় কনভেনশন`, val: `২০০১ ও ২০২৪/২০২৫`, note: `বুদাপেস্ট প্রথম সাইবার অপরাধ চুক্তি; জাতিসংঘ হ্যানয় কনভেনশন ২০২৫` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, title: `ভারত ও চীনের ডিজিটাল আইন`, val: `২০০০, ২০২১, ২০২৩`, note: `ভারতের IT Act ২০০০ (৬৬A বাতিল ২০১৫) ও DPDP ২০২৩; চীনের PIPL ২০২১` }
+];
+
+const FLASHCARDS_DATA = [
+  { sec: `সারসংক্ষেপ`, q: `“এক টেলি, দুই নীতি, ছয় আইন, নয় অধিকার” — এই সূত্রটি কোন চারটি সাল মনে রাখার জন্য?`, a: `২০০১ টেলিযোগাযোগ আইন, ২০০২ প্রথম ICT নীতিমালা, ২০০৬ প্রথম ICT আইন এবং ২০০৯ তথ্য অধিকার আইন।` },
+  { sec: `সারসংক্ষেপ`, q: `৪৪তম BCS-এ Google Chrome ওপেন সোর্স হিসেবে উত্তর হলেও কঠোরভাবে এর ওপেন সোর্স ভিত্তি কী?`, a: `Chromium। Chrome নিজে গুগলের মালিকানাধীন ফ্রিওয়্যার, কিন্তু অপশনের বাকি তিনটি নিশ্চিতভাবে মালিকানাধীন হওয়ায় Chrome সবচেয়ে কাছের উত্তর ছিল।` },
+  { sec: `১. আইন ও নীতিমালা`, q: `সংসদ না থাকলে রাষ্ট্রপতি সংবিধানের কোন অনুচ্ছেদ অনুযায়ী অধ্যাদেশ জারি করেন?`, a: `অনুচ্ছেদ ৯৩ অনুযায়ী। এটি অস্থায়ী; পরের সংসদের প্রথম বৈঠকে তুলতে হয়।` },
+  { sec: `১. আইন ও নীতিমালা`, q: `সংবিধানের কোন দুটি অনুচ্ছেদ ঘিরে বাংলাদেশের সাইবার আইনের মূল বিতর্ক আবর্তিত হয়?`, a: `অনুচ্ছেদ ৩৯ (চিন্তা, বিবেক ও বাকস্বাধীনতা) ও অনুচ্ছেদ ৪৩ (চিঠিপত্র ও যোগাযোগের গোপনীয়তা)।` },
+  { sec: `২. সময়রেখা`, q: `কোন আইনের মাধ্যমে বাংলাদেশে ডিজিটাল রেকর্ড আদালতে সাক্ষ্য হিসেবে গ্রহণযোগ্য হয়েছে?`, a: `সাক্ষ্য (সংশোধন) আইন, ২০২২।` },
+  { sec: `২. সময়রেখা`, q: `সাইবার সুরক্ষা আইন, ২০২৬ কবে পাস হয় এবং কবে এর জুয়ার ২০ ধারা বাতিল হয়?`, a: `ত্রয়োদশ সংসদে পাস ১০ এপ্রিল ২০২৬; ৩০ জুন ২০২৬-এর সংশোধনে জুয়ার ২০ ধারা বাতিল হয় (একই দিনে জুয়া প্রতিরোধ আইন ২০২৬ পাস)।` },
+  { sec: `৩. সাইবার আইন`, q: `ডিজিটাল নিরাপত্তা আইন ২০১৮-এর কোন ধারাটি “ডিজিটাল গুপ্তচরবৃত্তি” হিসেবে পরিচিত এবং ৩২/৫৪/৫৭ ধারার পার্থক্য কী?`, a: `৩২ ধারা DSA-র “ডিজিটাল গুপ্তচরবৃত্তি”, ৫৪ ধারা ফৌজদারি কার্যবিধির পরোয়ানা ছাড়া গ্রেপ্তার, আর ৫৭ ধারা ICT আইন ২০০৬-এর সবচেয়ে বিতর্কিত ধারা।` },
+  { sec: `৩. সাইবার আইন`, q: `“নিরাপত্তা” থেকে “সুরক্ষা” — সাইবার নিরাপত্তা আইন ২০২৩ রহিত করে কোন অধ্যাদেশ জারি হয়?`, a: `সাইবার সুরক্ষা অধ্যাদেশ, ২০২৫ (২১ মে ২০২৫); এতে বিতর্কিত ৯টি ধারা বাদ যায় এবং ইন্টারনেট নাগরিক অধিকার স্বীকৃত হয়।` },
+  { sec: `৪. ডিজিটাল স্বাক্ষর`, q: `ডিজিটাল স্বাক্ষর তৈরিতে প্রেরক ও যাচাইয়ে প্রাপক কোন কোন চাবি ব্যবহার করেন?`, a: `প্রেরক নিজের প্রাইভেট কি দিয়ে সই করেন এবং প্রাপক প্রেরকের পাবলিক কি (CA সার্টিফিকেটে থাকা) দিয়ে যাচাই করেন।` },
+  { sec: `৪. ডিজিটাল স্বাক্ষর`, q: `CCA-এর পূর্ণরূপ কী এবং এর মূল কাজ কী?`, a: `Controller of Certifying Authorities — ICT আইন ২০০৬-এর অধীনে ডিজিটাল স্বাক্ষরের সার্টিফিকেটদাতা (CA)-দের লাইসেন্স দেয় ও তদারকি করে।` },
+  { sec: `৫. উপাত্ত ও তথ্য অধিকার`, q: `তথ্য অধিকার আইন ২০০৯ (৪৩তম BCS) অনুযায়ী সাধারণত কত কার্যদিবসে তথ্য দিতে হয় ও তদারকি সংস্থা কোনটি?`, a: `সাধারণত ২০ কার্যদিবসে তথ্য দিতে হয়; তদারকি সংস্থা তথ্য কমিশন (গঠিত ১ জুলাই ২০০৯)।` },
+  { sec: `৫. উপাত্ত ও তথ্য অধিকার`, q: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬-এ “ডেটা লোকালাইজেশন” ও শিশুর তথ্যের শর্ত কী?`, a: `সংরক্ষিত ও CII তথ্যের একটি তাৎক্ষণিক হালনাগাদ কপি বাংলাদেশের ভেতরে রাখতে হবে; ১৮ বছরের কম বয়সীদের তথ্যে অভিভাবকের সম্মতি লাগবে।` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, q: `বাংলাদেশে কপিরাইট (২০২৩) ও পেটেন্ট (২০২২) আইনের মেয়াদ কত এবং প্রথম GI পণ্য কোনটি?`, a: `কপিরাইট লেখকের জীবনকাল + মৃত্যুর পর ৬০ বছর; পেটেন্ট ২০ বছর; প্রথম GI পণ্য জামদানি (২০১৬)।` },
+  { sec: `৬. মেধাস্বত্ব ও লাইসেন্স`, q: `ফ্রিওয়্যার, শেয়ারওয়্যার ও ওপেন সোর্স সফটওয়্যারের একটি করে উদাহরণ দিন।`, a: `ফ্রিওয়্যার: Adobe Acrobat Reader/Chrome; শেয়ারওয়্যার: WinRAR/WinZip; ওপেন সোর্স: Linux, MySQL, Android (AOSP), VLC।` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, q: `BTRC কোন আইনের অধীনে কবে গঠিত হয় এবং ডিসেম্বর ২০২৫-এর অধ্যাদেশে কী বড় পরিবর্তন আসে?`, a: `বাংলাদেশ টেলিযোগাযোগ আইন ২০০১-এর অধীনে ৩১ জানুয়ারি ২০০২ গঠিত; ডিসেম্বর ২০২৫-এর সংশোধনে যেকোনো অবস্থায় ইন্টারনেট বন্ধ নিষিদ্ধ হয়।` },
+  { sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`, q: `ডিজিটাল কমার্স পরিচালনা নির্দেশিকা ২০২১-এর এসক্রো (Escrow) ব্যবস্থা কী?`, a: `ইভ্যালি-কাণ্ডের পর চালু হওয়া নিয়ম — ক্রেতা পণ্য হাতে পাওয়ার পরই বিক্রেতার কাছে টাকা ছাড় করা হয়।` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, q: `WIPO-এর সদর দপ্তর কোথায় (৩৫তম BCS) এবং GDPR কী?`, a: `WIPO-এর সদর দপ্তর সুইজারল্যান্ডের জেনেভায় (২৬ এপ্রিল বিশ্ব মেধাস্বত্ব দিবস); GDPR ইউরোপীয় ইউনিয়নের উপাত্ত সুরক্ষা আইন (কার্যকর ২৫ মে ২০১৮)।` },
+  { sec: `৮. আন্তর্জাতিক ও কৌশল`, q: `EU AI Act (২০২৪) অনুযায়ী সরকারি “সামাজিক স্কোর” ও “চাকরির বাছাইয়ে AI” কোন কোন স্তরে পড়ে?`, a: `সরকারি “সামাজিক স্কোর” পড়ে ১ম স্তর (অগ্রহণযোগ্য — নিষিদ্ধ), আর চাকরির বাছাই পড়ে ২য় স্তর (উচ্চ ঝুঁকি — কড়া শর্তে অনুমোদিত)।` }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    sec: `১. আইন ও নীতিমালা`,
+    q: `সংসদ ভেঙে গেলে বা অধিবেশন না থাকলে সংবিধানের কোন অনুচ্ছেদ অনুযায়ী রাষ্ট্রপতি অধ্যাদেশ জারি করেন?`,
+    opts: [`অনুচ্ছেদ ৩৯`, `অনুচ্ছেদ ৪৩`, `অনুচ্ছেদ ৯৩`, `অনুচ্ছেদ ১০২`],
+    ans: 2,
+    exp: `সংবিধানের অনুচ্ছেদ ৯৩ অনুযায়ী রাষ্ট্রপতি অধ্যাদেশ জারি করেন; পরের সংসদের প্রথম বৈঠকে অনুমোদন না পেলে তা কার্যকারিতা হারায়।`
+  },
+  {
+    sec: `১. আইন ও নীতিমালা`,
+    q: `বাংলাদেশের সাইবার আইনের বিতর্ক প্রধানত সংবিধানের কোন দুটি অনুচ্ছেদ ঘিরে?`,
+    opts: [`অনুচ্ছেদ ২৭ ও ২৮`, `অনুচ্ছেদ ৩৯ ও ৪৩`, `অনুচ্ছেদ ৪৪ ও ৯৩`, `অনুচ্ছেদ ৩১ ও ৩২`],
+    ans: 1,
+    exp: `অনুচ্ছেদ ৩৯ (চিন্তা, বিবেক ও বাকস্বাধীনতা) এবং অনুচ্ছেদ ৪৩ (চিঠিপত্র ও যোগাযোগের গোপনীয়তা) ঘিরে মূল বিতর্ক।`
+  },
+  {
+    sec: `২. সময়রেখা`,
+    q: `বাংলাদেশে প্রথম জাতীয় ICT নীতিমালা কোন সালে প্রণীত হয়?`,
+    opts: [`২০০১`, `২০০২`, `২০০৬`, `২০০৯`],
+    ans: 1,
+    exp: `অক্টোবর ২০০২ সালে প্রথম জাতীয় ICT নীতিমালা প্রণীত হয় (পরে ২০০৯, ২০১৫ ও ২০১৮-এ হালনাগাদ হয়)।`
+  },
+  {
+    sec: `২. সময়রেখা`,
+    q: `কোন সংশোধনী আইনের মাধ্যমে ডিজিটাল রেকর্ড আদালতে সাক্ষ্য হিসেবে গ্রহণযোগ্য হয়েছে?`,
+    opts: [`ICT আইন ২০০৬`, `সাক্ষ্য (সংশোধন) আইন ২০২২`, `ডিজিটাল নিরাপত্তা আইন ২০১৮`, `তথ্য অধিকার আইন ২০০৯`],
+    ans: 1,
+    exp: `২০২২ সালের সাক্ষ্য (সংশোধন) আইনের মাধ্যমে ডিজিটাল রেকর্ড আদালতে সাক্ষ্য হিসেবে গ্রহণযোগ্য হয়।`
+  },
+  {
+    sec: `৩. সাইবার আইন`,
+    q: `বাংলাদেশে সাইবার ট্রাইব্যুনাল গঠনের বিধান প্রথম কোন আইনে রাখা হয়?`,
+    opts: [`ডিজিটাল নিরাপত্তা আইন ২০১৮`, `বাংলাদেশ টেলিযোগাযোগ আইন ২০০১`, `সাইবার নিরাপত্তা আইন ২০২৩`, `তথ্য ও যোগাযোগ প্রযুক্তি আইন ২০০৬`],
+    ans: 3,
+    exp: `ICT আইন ২০০৬-এ প্রথম সাইবার ট্রাইব্যুনালের বিধান রাখা হয়; প্রথম ট্রাইব্যুনাল গঠিত হয় ঢাকায় ২০১৩ সালে।`
+  },
+  {
+    sec: `৩. সাইবার আইন`,
+    q: `ICT আইন ২০০৬-এর কোন ধারা নিয়ে সবচেয়ে বেশি বিতর্ক হয়েছিল?`,
+    opts: [`৩২ ধারা`, `৫৪ ধারা`, `৫৭ ধারা`, `৬৮ ধারা`],
+    ans: 2,
+    exp: `ICT আইন ২০০৬-এর ৫৭ ধারা নিয়ে সবচেয়ে বেশি বিতর্ক হয় (২০১৩-তে সর্বোচ্চ ১৪ বছর শাস্তি)। ৩২ ধারা DSA-র ও ৫৪ ধারা ফৌজদারি কার্যবিধির ফাঁদ।`
+  },
+  {
+    sec: `৩. সাইবার আইন`,
+    q: `সাইবার নিরাপত্তা আইন ২০২৩ রহিত করে কোনটি জারি হয়?`,
+    opts: [`ডিজিটাল নিরাপত্তা আইন ২০১৮`, `সাইবার সুরক্ষা অধ্যাদেশ ২০২৫`, `টেলিযোগাযোগ আইন ২০০১`, `তথ্য অধিকার আইন ২০০৯`],
+    ans: 1,
+    exp: `২১ মে ২০২৫ তারিখে সাইবার সুরক্ষা অধ্যাদেশ ২০২৫ জারি হয়; পরে ১০ এপ্রিল ২০২৬ সংসদে সাইবার সুরক্ষা আইন পাস হয়।`
+  },
+  {
+    sec: `৪. ডিজিটাল স্বাক্ষর`,
+    q: `ডিজিটাল স্বাক্ষর তৈরিতে প্রেরক কোন চাবি ব্যবহার করেন?`,
+    opts: [`প্রাপকের পাবলিক কি`, `নিজের প্রাইভেট কি`, `নিজের পাবলিক কি`, `CCA-র চাবি`],
+    ans: 1,
+    exp: `প্রেরক নিজের প্রাইভেট কি দিয়ে হ্যাশ এনক্রিপ্ট করে সই করেন, আর প্রাপক প্রেরকের পাবলিক কি দিয়ে যাচাই করেন।`
+  },
+  {
+    sec: `৪. ডিজিটাল স্বাক্ষর`,
+    q: `বাংলাদেশে ডিজিটাল স্বাক্ষরের সার্টিফিকেট প্রদানকারী কর্তৃপক্ষ (CA)-দের লাইসেন্স দেয় ও তদারকি করে কে?`,
+    opts: [`BTRC`, `CCA`, `BCC`, `NTMC`],
+    ans: 1,
+    exp: `ICT আইন ২০০৬-এর অধীনে গঠিত CCA (Controller of Certifying Authorities) CA-দের লাইসেন্স দেয় ও তদারকি করে।`
+  },
+  {
+    sec: `৫. উপাত্ত ও তথ্য অধিকার`,
+    q: `(৪৩তম BCS) তথ্য অধিকার আইন কোন সালে চালু হয়?`,
+    opts: [`২০০২`, `২০০৬`, `২০০৯`, `২০১১`],
+    ans: 2,
+    exp: `তথ্য অধিকার আইন ২০০৯ সালে চালু হয় (২৯ মার্চ পাস, ১ জুলাই তথ্য কমিশন)। ২০০৬ ICT আইনের সাল।`
+  },
+  {
+    sec: `৫. উপাত্ত ও তথ্য অধিকার`,
+    q: `ব্যক্তিগত উপাত্ত সুরক্ষা আইন ২০২৬ অনুযায়ী ১৮ বছরের কম বয়সী শিশুর তথ্য নেওয়ার আগে কার সম্মতি বাধ্যতামূলক?`,
+    opts: [`দপ্তর প্রধানের`, `তথ্য কমিশনের`, `অভিভাবকের`, `সংশ্লিষ্ট প্রতিষ্ঠানের`],
+    ans: 2,
+    exp: `তথ্য নেওয়ার আগে নির্দিষ্ট উদ্দেশ্য জানিয়ে সম্মতি নিতে হয়; ১৮ বছরের কম বয়সী হলে অভিভাবকের সম্মতি বাধ্যতামূলক।`
+  },
+  {
+    sec: `৬. মেধাস্বত্ব ও লাইসেন্স`,
+    q: `বাংলাদেশে বইয়ের কপিরাইট লেখকের মৃত্যুর কত বছর পর পর্যন্ত থাকে?`,
+    opts: [`২০ বছর`, `৫০ বছর`, `৬০ বছর`, `৭০ বছর`],
+    ans: 2,
+    exp: `কপিরাইট আইন ২০২৩ অনুযায়ী লেখকের জীবনকাল + মৃত্যুর পর ৬০ বছর; অপরদিকে পেটেন্টের মেয়াদ ২০ বছর।`
+  },
+  {
+    sec: `৬. মেধাস্বত্ব ও লাইসেন্স`,
+    q: `(৪৪তম BCS) নিচের কোনটি Open Source Software?`,
+    opts: [`Google Chrome`, `Microsoft Windows`, `Zoom`, `Adobe Photoshop`],
+    ans: 0,
+    exp: `সরকারি কর্ম কমিশনের উত্তর Google Chrome (যদিও কঠোরভাবে এর ভিত্তি Chromium উন্মুক্ত, বাকি তিনটি নিশ্চিতভাবে মালিকানাধীন)।`
+  },
+  {
+    sec: `৬. মেধাস্বত্ব ও লাইসেন্স`,
+    q: `(৪৩তম BCS) নিচের কোনটি Open Source DBMS?`,
+    opts: [`MySQL`, `Microsoft SQL Server`, `Microsoft Access`, `Oracle`],
+    ans: 0,
+    exp: `MySQL GPL লাইসেন্সে উন্মুক্ত ডেটাবেজ ম্যানেজমেন্ট সিস্টেম (মালিকানা Oracle হলেও)।`
+  },
+  {
+    sec: `৬. মেধাস্বত্ব ও লাইসেন্স`,
+    q: `(৩৫তম BCS) নিচের কোন স্মার্টফোন অপারেটিং সিস্টেম ওপেন সোর্স প্লাটফর্ম?`,
+    opts: [`iOS`, `Windows phone`, `Android`, `Symbian`],
+    ans: 2,
+    exp: `Android-এর মূল কোড (AOSP) উন্মুক্ত উৎসের; তবে গুগলের নিজস্ব অ্যাপগুলো মালিকানাধীন।`
+  },
+  {
+    sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`,
+    q: `বাংলাদেশ টেলিযোগাযোগ নিয়ন্ত্রক কমিশন (BTRC) কোন আইনের অধীনে গঠিত হয়?`,
+    opts: [`টেলিগ্রাফ আইন ১৮৮৫`, `বাংলাদেশ টেলিযোগাযোগ আইন ২০০১`, `ICT আইন ২০০৬`, `কম্পিউটার কাউন্সিল আইন ১৯৯০`],
+    ans: 1,
+    exp: `বাংলাদেশ টেলিযোগাযোগ আইন ২০০১-এর অধীনে ৩১ জানুয়ারি ২০০২ তারিখে BTRC গঠিত হয়।`
+  },
+  {
+    sec: `৭. টেলিযোগাযোগ ও প্রতিষ্ঠান`,
+    q: `কোন অধ্যাদেশে বলা হয়েছে যে কোনো অবস্থাতেই ইন্টারনেট বা টেলিযোগাযোগ সেবা বন্ধ করা যাবে না?`,
+    opts: [`সাইবার সুরক্ষা অধ্যাদেশ ২০২৫`, `ব্যক্তিগত উপাত্ত সুরক্ষা অধ্যাদেশ ২০২৫`, `টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ ২০২৫`, `ডিজিটাল কমার্স নির্দেশিকা ২০২১`],
+    ans: 2,
+    exp: `ডিসেম্বর ২০২৫-এ অনুমোদিত টেলিযোগাযোগ (সংশোধন) অধ্যাদেশ ২০২৫-এ ইন্টারনেট বন্ধ নিষিদ্ধ করা হয়েছে।`
+  },
+  {
+    sec: `৮. আন্তর্জাতিক ও কৌশল`,
+    q: `(৩৫তম BCS) 'WIPO'-এর সদর দপ্তর কোথায়?`,
+    opts: [`ব্রাসেলস`, `লন্ডন`, `জেনেভা`, `প্যারিস`],
+    ans: 2,
+    exp: `জাতিসংঘের বিশ্ব মেধাস্বত্ব সংস্থা (WIPO)-র সদর দপ্তর সুইজারল্যান্ডের জেনেভায়।`
+  },
+  {
+    sec: `৮. আন্তর্জাতিক ও কৌশল`,
+    q: `GDPR কোন অঞ্চলের উপাত্ত সুরক্ষা আইন?`,
+    opts: [`যুক্তরাষ্ট্র`, `দক্ষিণ এশিয়া`, `আসিয়ান`, `ইউরোপীয় ইউনিয়ন`],
+    ans: 3,
+    exp: `GDPR ইউরোপীয় ইউনিয়নের উপাত্ত সুরক্ষা আইন, যা ২৫ মে ২০১৮ থেকে কার্যকর হয়।`
+  },
+  {
+    sec: `৮. আন্তর্জাতিক ও কৌশল`,
+    q: `EU AI Act-এ সরকারি “সামাজিক স্কোর” ব্যবস্থা কোন স্তরে পড়ে?`,
+    opts: [`ন্যূনতম ঝুঁকি`, `সীমিত ঝুঁকি`, `উচ্চ ঝুঁকি`, `অগ্রহণযোগ্য — নিষিদ্ধ`],
+    ans: 3,
+    exp: `সরকারি সামাজিক স্কোর EU AI Act-এর ১ম স্তরে পড়ে (অগ্রহণযোগ্য — নিষিদ্ধ), যা ২ ফেব্রুয়ারি ২০২৫ থেকে কার্যকর।`
+  }
+];
+
+/* App state */
+let appState = {
+  theme: `light`,
+  activeTab: `tab-overview`,
+  masteredFc: [],
+  bestQuizScore: null
+};
+
+let fcFiltered = FLASHCARDS_DATA.slice();
+let fcIndex = 0;
+let fcFlipped = false;
+
+function toBn(n) { var d = ['০','১','২','৩','৪','৫','৬','৭','৮','৯']; return String(n).replace(/\d/g, function(x) { return d[+x]; }); }
+let quizIndex = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizAnswers = {};
+let quizSectionStats = {};
+
+function updateScrollProgress() {
+  const bar = document.getElementById('scroll-progress-bar');
+  if (!bar) return;
+  const docEl = document.documentElement;
+  const scrollTop = window.scrollY || docEl.scrollTop || 0;
+  const maxScroll = Math.max(1, docEl.scrollHeight - docEl.clientHeight);
+  const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+  bar.style.width = pct.toFixed(1) + `%`;
+}
+
+async function saveAppState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (err) {
+      /* ignore */
+    }
+  }
+}
+
+function applyTheme(theme) {
+  appState.theme = theme === `dark` ? `dark` : `light`;
+  document.documentElement.setAttribute(`data-theme`, appState.theme);
+  const label = document.getElementById(`theme-toggle-label`);
+  if (label) {
+    label.textContent = appState.theme === `dark` ? `দিনের থিম` : `রাতের থিম`;
+  }
+}
+
+function toggleTheme() {
+  const next = appState.theme === `dark` ? `light` : `dark`;
+  applyTheme(next);
+  saveAppState();
+}
+
+function activateTab(tabId) {
+  const panels = document.querySelectorAll(`.tab-panel`);
+  panels.forEach((p) => {
+    p.classList.toggle(`is-active`, p.id === tabId);
+  });
+  const btns = document.querySelectorAll(`.tab-btn`);
+  btns.forEach((b) => {
+    const controls = b.getAttribute(`aria-controls`);
+    b.setAttribute(`aria-selected`, controls === tabId ? `true` : `false`);
+  });
+  const chips = document.querySelectorAll(`.jump-chip[data-jump-tab]`);
+  chips.forEach((c) => {
+    c.classList.toggle(`is-active`, c.getAttribute(`data-jump-tab`) === tabId);
+  });
+  appState.activeTab = tabId;
+  saveAppState();
+}
+
+function jumpToTab(tabId) {
+  activateTab(tabId);
+  const container = document.getElementById(`study-tabs`);
+  if (container) {
+    container.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function scrollToEl(elId) {
+  const target = document.getElementById(elId);
+  if (target) {
+    target.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+function toggleAccordion(btn) {
+  if (!btn) return;
+  const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+  btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+  const body = btn.nextElementSibling;
+  if (body) {
+    body.classList.toggle(`is-open`, !expanded);
+  }
+}
+
+function setActiveGroupBtn(containerId, clickedBtn) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.querySelectorAll(`.sel-btn, .pyramid-tier`).forEach((b) => {
+    b.classList.remove(`is-active`);
+  });
+  if (clickedBtn) clickedBtn.classList.add(`is-active`);
+}
+
+function selectHierarchy(idx, btn) {
+  setActiveGroupBtn(`hierarchy-btns`, btn);
+  const item = HIERARCHY_DATA[idx];
+  const box = document.getElementById(`hierarchy-detail`);
+  if (!item || !box) return;
+  box.innerHTML = `<h4 style="margin:0 0 0.4rem; font-family:var(--font-headline);">${item.title}</h4>
+    <p style="margin:0 0 0.35rem;"><strong>প্রণয়নকারী:</strong> ${item.maker}</p>
+    <p style="margin:0 0 0.35rem;"><strong>ভূমিকা:</strong> ${item.role}</p>
+    <p style="margin:0;"><strong>উদাহরণ:</strong> ${item.example}</p>`;
+}
+
+function selectDomain(idx, btn) {
+  setActiveGroupBtn(`domain-btns`, btn);
+  const item = DOMAIN_DATA[idx];
+  const box = document.getElementById(`domain-detail`);
+  if (!item || !box) return;
+  box.innerHTML = `<h4 style="margin:0 0 0.4rem; font-family:var(--font-headline);">${item.name}</h4>
+    <div class="detail-grid-3">
+      <div><strong>যে প্রশ্নের উত্তর দেয়:</strong><br>${item.question}</div>
+      <div><strong>বাংলাদেশে:</strong><br>${item.bd}</div>
+      <div><strong>বিশ্বে:</strong><br>${item.world}</div>
+    </div>`;
+}
+
+function filterTimeline(era, btn) {
+  setActiveGroupBtn(`timeline-filter-btns`, btn);
+  const list = document.getElementById(`timeline-list`);
+  if (!list) return;
+  const items = era === `all` ? TIMELINE_DATA : TIMELINE_DATA.filter((d) => d.era === era);
+  list.innerHTML = items.map((d) =>
+    `<div class="timeline-item">
+      <span class="timeline-year">${d.year}</span>
+      <h4 style="margin:0 0 0.2rem; font-family:var(--font-headline);">${d.title}</h4>
+      <p style="margin:0;">${d.desc}</p>
+    </div>`
+  ).join(``);
+}
+
+function selectCyberLaw(idx, btn) {
+  setActiveGroupBtn(`cyber-law-btns`, btn);
+  const item = CYBER_LAWS_DATA[idx];
+  const box = document.getElementById(`cyber-law-detail`);
+  if (!item || !box) return;
+  box.innerHTML = `<h4 style="margin:0 0 0.3rem; font-family:var(--font-headline);">${item.name}</h4>
+    <p style="margin:0 0 0.35rem; color:var(--secondary); font-weight:600;">${item.dates}</p>
+    <p style="margin:0 0 0.35rem;"><strong>প্রতিষ্ঠান:</strong> ${item.institution}</p>
+    <p style="margin:0 0 0.35rem;"><strong>মূল কথা:</strong> ${item.core}</p>
+    <p style="margin:0;"><strong>বিতর্ক:</strong> ${item.controversy}</p>`;
+}
+
+function selectSigStep(idx, btn) {
+  setActiveGroupBtn(`sig-step-btns`, btn);
+  const item = SIG_STEPS_DATA[idx];
+  const box = document.getElementById(`sig-step-detail`);
+  if (!item || !box) return;
+  box.innerHTML = `<h4 style="margin:0 0 0.35rem; font-family:var(--font-headline);">${item.title}</h4>
+    <p style="margin:0;">${item.desc}</p>`;
+  SIG_STEPS_DATA.forEach((step, i) => {
+    const g = document.getElementById(step.svgId);
+    if (!g) return;
+    const rect = g.querySelector(`rect`);
+    if (rect) {
+      rect.setAttribute(`fill`, i === idx ? `var(--primary-container)` : `var(--surface-container)`);
+      rect.setAttribute(`stroke`, i === idx ? `var(--outline)` : `var(--outline-variant)`);
+      rect.setAttribute(`stroke-width`, i === idx ? `2.5` : `1.5`);
+    }
+  });
+}
+
+function selectPyramid(idx, btn) {
+  setActiveGroupBtn(`ai-pyramid-btns`, btn);
+  const item = PYRAMID_DATA[idx];
+  const box = document.getElementById(`ai-pyramid-detail`);
+  if (!item || !box) return;
+  box.innerHTML = `<h4 style="margin:0 0 0.35rem; font-family:var(--font-headline);">${item.level}</h4>
+    <p style="margin:0;">${item.desc}</p>`;
+}
+
+function filterMasterFacts() {
+  const input = document.getElementById(`fact-search-input`);
+  const sel = document.getElementById(`fact-section-select`);
+  const tbody = document.getElementById(`master-facts-tbody`);
+  const meta = document.getElementById(`facts-count-meta`);
+  if (!tbody) return;
+  const query = input ? input.value.trim().toLowerCase() : ``;
+  const secVal = sel ? sel.value : `all`;
+
+  const matches = MASTER_FACTS.filter((row) => {
+    const secOk = secVal === `all` || row.sec === secVal;
+    if (!secOk) return false;
+    if (!query) return true;
+    const hay = `${row.sec} ${row.title} ${row.val} ${row.note}`.toLowerCase();
+    return hay.includes(query);
+  });
+
+  if (meta) {
+    meta.textContent = `পাওয়া গেছে: ${matches.length}টি তথ্য`;
+  }
+
+  if (matches.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="4" data-label="ফলাফল">কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ লিখে খুঁজুন বা অধ্যায় পরিবর্তন করুন।</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = matches.map((r) =>
+    `<tr>
+      <td data-label="অধ্যায়">${r.sec}</td>
+      <td data-label="বিষয় / আইন"><strong>${r.title}</strong></td>
+      <td data-label="সাল / মেয়াদ / ধারা">${r.val}</td>
+      <td data-label="মূল পরীক্ষা-তথ্য">${r.note}</td>
+    </tr>`
+  ).join(``);
+}
+
+/* Flashcards logic */
+function renderFlashcard() {
+  const cardBtn = document.getElementById(`flashcard-card`);
+  const badge = document.getElementById(`fc-badge`);
+  const sideLabel = document.getElementById(`fc-side-label`);
+  const textEl = document.getElementById(`fc-text`);
+  const counterEl = document.getElementById(`fc-counter`);
+  const masteredTag = document.getElementById(`fc-mastered-tag`);
+  const masterBtn = document.getElementById(`fc-master-btn`);
+  const progressMeta = document.getElementById(`fc-progress-meta`);
+
+  if (progressMeta) {
+    progressMeta.textContent = `জানা হয়েছে: ${appState.masteredFc.length} / ${FLASHCARDS_DATA.length}`;
+  }
+  if (fcFiltered.length === 0) return;
+  const card = fcFiltered[fcIndex];
+  const globalIdx = FLASHCARDS_DATA.indexOf(card);
+  const isMastered = appState.masteredFc.includes(globalIdx);
+
+  if (cardBtn) cardBtn.classList.toggle(`is-flipped`, fcFlipped);
+  if (badge) badge.textContent = card.sec;
+  if (sideLabel) sideLabel.textContent = fcFlipped ? `উত্তর — আবার উল্টাতে ক্লিক করুন` : `প্রশ্ন — উত্তর দেখতে ক্লিক করুন`;
+  if (textEl) textEl.textContent = fcFlipped ? card.a : card.q;
+  if (counterEl) counterEl.textContent = `কার্ড ${fcIndex + 1} / ${fcFiltered.length}`;
+  if (masteredTag) masteredTag.textContent = isMastered ? `চিহ্নিত: জানা আছে` : ``;
+  if (masterBtn) masterBtn.textContent = isMastered ? `জানা চিহ্ন সরাই` : `জানা আছে চিহ্নিত করি`;
+}
+
+function flipFlashcard() {
+  fcFlipped = !fcFlipped;
+  renderFlashcard();
+}
+
+function nextFlashcard() {
+  if (fcFiltered.length === 0) return;
+  fcIndex = (fcIndex + 1) % fcFiltered.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  if (fcFiltered.length === 0) return;
+  fcIndex = (fcIndex - 1 + fcFiltered.length) % fcFiltered.length;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function filterFlashcards(sec, btn) {
+  setActiveGroupBtn(`fc-filter-row`, btn);
+  fcFiltered = sec === `all` ? FLASHCARDS_DATA.slice() : FLASHCARDS_DATA.filter((c) => c.sec === sec);
+  fcIndex = 0;
+  fcFlipped = false;
+  renderFlashcard();
+}
+
+function toggleMasteredCard() {
+  if (fcFiltered.length === 0) return;
+  const card = fcFiltered[fcIndex];
+  const globalIdx = FLASHCARDS_DATA.indexOf(card);
+  if (globalIdx === -1) return;
+  const pos = appState.masteredFc.indexOf(globalIdx);
+  if (pos === -1) {
+    appState.masteredFc.push(globalIdx);
+  } else {
+    appState.masteredFc.splice(pos, 1);
+  }
+  saveAppState();
+  renderFlashcard();
+}
+
+/* Quiz logic */
+const OPT_LETTERS = [`ক`, `খ`, `গ`, `ঘ`];
+
+function initQuizStats() {
+  quizSectionStats = {};
+  QUIZ_QUESTIONS.forEach((q) => {
+    if (!quizSectionStats[q.sec]) {
+      quizSectionStats[q.sec] = { total: 0, correct: 0 };
+    }
+    quizSectionStats[q.sec].total += 1;
+  });
+}
+
+function renderQuizQuestion() {
+  const activeView = document.getElementById(`quiz-active-view`);
+  const resultView = document.getElementById(`quiz-result-view`);
+  const counterEl = document.getElementById(`quiz-q-counter`);
+  const secBadge = document.getElementById(`quiz-sec-badge`);
+  const liveScore = document.getElementById(`quiz-live-score`);
+  const barFill = document.getElementById(`quiz-bar-fill`);
+  const qText = document.getElementById(`quiz-q-text`);
+  const optsBox = document.getElementById(`quiz-options-box`);
+  const fbBox = document.getElementById(`quiz-feedback-box`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+  const bestMeta = document.getElementById(`quiz-best-meta`);
+
+  if (bestMeta) {
+    bestMeta.textContent = appState.bestQuizScore !== null
+      ? `সর্বোচ্চ স্কোর: ${toBn(appState.bestQuizScore)} / ${toBn(QUIZ_QUESTIONS.length)}`
+      : `সর্বোচ্চ স্কোর: এখনো পরীক্ষা দেওয়া হয়নি`;
+  }
+
+  if (activeView) activeView.style.display = `block`;
+  if (resultView) resultView.style.display = `none`;
+
+  const q = QUIZ_QUESTIONS[quizIndex];
+  if (!q) return;
+  quizAnswered = false;
+
+  if (counterEl) counterEl.textContent = `প্রশ্ন ${toBn(quizIndex + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+  if (secBadge) secBadge.textContent = q.sec;
+  if (liveScore) liveScore.textContent = `বর্তমান স্কোর: ${toBn(quizScore)}`;
+  if (barFill) barFill.style.width = (((quizIndex) / QUIZ_QUESTIONS.length) * 100).toFixed(0) + `%`;
+  if (qText) qText.textContent = `${toBn(quizIndex + 1)}. ${q.q}`;
+  if (fbBox) {
+    fbBox.style.display = `none`;
+    fbBox.className = `quiz-feedback`;
+    fbBox.innerHTML = ``;
+  }
+  if (nextBtn) {
+    nextBtn.disabled = true;
+    nextBtn.textContent = quizIndex === QUIZ_QUESTIONS.length - 1 ? `চূড়ান্ত ফলাফল দেখি` : `পরবর্তী প্রশ্ন`;
+  }
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = quizIndex === 0; }
+
+
+  if (optsBox) {
+    optsBox.innerHTML = q.opts.map((opt, i) =>
+      `<button type="button" class="quiz-opt-btn" onclick="answerQuiz(${i})">
+        <span class="quiz-opt-label">${OPT_LETTERS[i]}</span>
+        <span>${opt}</span>
+      </button>`
+    ).join(``);
+  }
+
+  var saved160 = quizAnswers[quizIndex];
+  if (saved160 !== undefined) {
+    quizAnswered = true;
+    var isRight160 = saved160 === q.ans;
+    var savedBtns160 = optsBox ? optsBox.querySelectorAll('.quiz-opt-btn') : [];
+    savedBtns160.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === q.ans) b.classList.add('is-correct');
+      if (i === saved160 && !isRight160) b.classList.add('is-wrong');
+    });
+    if (fbBox) {
+      fbBox.style.display = 'block';
+      fbBox.className = 'quiz-feedback ' + (isRight160 ? 'is-good' : 'is-bad');
+      fbBox.innerHTML = '<strong>' + (isRight160 ? 'সঠিক উত্তর!' : 'ভুল উত্তর — সঠিক উত্তর: ' + OPT_LETTERS[q.ans] + '. ' + q.opts[q.ans]) + '</strong><br>' + q.exp;
+    }
+    if (nextBtn) nextBtn.disabled = false;
+  }
+}
+
+function answerQuiz(chosenIdx) {
+  if (quizAnswers[quizIndex] !== undefined) return;
+  quizAnswers[quizIndex] = chosenIdx;
+  quizAnswered = true;
+  const q = QUIZ_QUESTIONS[quizIndex];
+  const isRight = chosenIdx === q.ans;
+  if (isRight) {
+    quizScore += 1;
+    if (quizSectionStats[q.sec]) quizSectionStats[q.sec].correct += 1;
+  }
+
+  const optsBox = document.getElementById(`quiz-options-box`);
+  if (optsBox) {
+    const btns = optsBox.querySelectorAll(`.quiz-opt-btn`);
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.ans) b.classList.add(`is-correct`);
+      if (i === chosenIdx && !isRight) b.classList.add(`is-wrong`);
+    });
+  }
+
+  const fbBox = document.getElementById(`quiz-feedback-box`);
+  if (fbBox) {
+    fbBox.style.display = `block`;
+    fbBox.className = `quiz-feedback ${isRight ? `is-good` : `is-bad`}`;
+    fbBox.innerHTML = `<strong>${isRight ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${OPT_LETTERS[q.ans]}. ${q.opts[q.ans]}`}</strong><br>${q.exp}`;
+  }
+
+  const liveScore = document.getElementById(`quiz-live-score`);
+  if (liveScore) liveScore.textContent = `বর্তমান স্কোর: ${toBn(quizScore)}`;
+
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+  if (nextBtn) nextBtn.disabled = false;
+}
+
+function nextQuizQuestion() {
+  if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+    quizIndex += 1;
+    renderQuizQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+function prevQuizQuestion() {
+  if (quizIndex > 0) { quizIndex -= 1; renderQuizQuestion(); }
+}
+
+
+function showQuizResult() {
+  const activeView = document.getElementById(`quiz-active-view`);
+  const resultView = document.getElementById(`quiz-result-view`);
+  const scoreTitle = document.getElementById(`quiz-final-score-title`);
+  const comment = document.getElementById(`quiz-final-comment`);
+  const breakdownBox = document.getElementById(`quiz-breakdown-box`);
+
+  if (activeView) activeView.style.display = `none`;
+  if (resultView) resultView.style.display = `block`;
+
+  if (appState.bestQuizScore === null || quizScore > appState.bestQuizScore) {
+    appState.bestQuizScore = quizScore;
+    saveAppState();
+  }
+
+  const bestMeta = document.getElementById(`quiz-best-meta`);
+  if (bestMeta) bestMeta.textContent = `সর্বোচ্চ স্কোর: ${toBn(appState.bestQuizScore)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+
+  if (scoreTitle) scoreTitle.textContent = `আপনার স্কোর: ${toBn(quizScore)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+  if (comment) {
+    if (quizScore >= 17) {
+      comment.textContent = `চমৎকার প্রস্তুতি! নতুন ২০২৫–২৬ আইন ও বিসিএস প্রশ্নে আপনার দখল অত্যন্ত শক্তিশালী।`;
+    } else if (quizScore >= 12) {
+      comment.textContent = `ভালো হয়েছে! ভুল হওয়া অধ্যায়গুলোর “পরীক্ষায় আসে” বক্স আরেকবার ঝালিয়ে নিন।`;
+    } else {
+      comment.textContent = `আরও অনুশীলন প্রয়োজন। সময়রেখা ও ফ্ল্যাশকার্ড দেখে আবার চেষ্টা করুন।`;
+    }
+  }
+
+  if (breakdownBox) {
+    breakdownBox.innerHTML = Object.keys(quizSectionStats).map((sec) => {
+      const st = quizSectionStats[sec];
+      return `<div class="breakdown-row">
+        <span><strong>${sec}</strong></span>
+        <span class="flashcard-badge">${st.correct} / ${st.total} সঠিক</span>
+      </div>`;
+    }).join(``);
+  }
+}
+
+function restartQuiz() {
+  quizIndex = 0;
+  quizAnswers = {};
+  quizAnswered = false;
+  quizScore = 0;
+  initQuizStats();
+  renderQuizQuestion();
+}
+
+async function initApp() {
+  window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.theme) appState.theme = saved.theme;
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (Array.isArray(saved.masteredFc)) appState.masteredFc = saved.masteredFc;
+        if (typeof saved.bestQuizScore === `number`) appState.bestQuizScore = saved.bestQuizScore;
+      }
+    } catch (err) {
+      /* fallback to defaults */
+    }
+  }
+
+  applyTheme(appState.theme);
+  activateTab(appState.activeTab);
+
+  selectHierarchy(0, document.querySelector(`#hierarchy-btns .sel-btn`));
+  selectDomain(0, document.querySelector(`#domain-btns .sel-btn`));
+  filterTimeline(`all`, document.querySelector(`#timeline-filter-btns .sel-btn`));
+  selectCyberLaw(0, document.querySelector(`#cyber-law-btns .sel-btn`));
+  selectSigStep(0, document.querySelector(`#sig-step-btns .sel-btn`));
+  selectPyramid(0, document.querySelector(`#ai-pyramid-btns .pyramid-tier`));
+
+  filterMasterFacts();
+  renderFlashcard();
+  initQuizStats();
+  renderQuizQuestion();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-chips-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>
