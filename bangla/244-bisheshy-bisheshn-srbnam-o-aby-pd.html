@@ -1210,23 +1210,23 @@
     <!-- Sticky Section Chips -->
     <nav class="sticky-chips-nav" id="sticky-chips-nav" aria-label="দ্রুত নেভিগেশন চিপস">
       <div class="chips-scroll">
-        <button type="button" class="chip-btn" onclick="jumpInActiveTab('core')">
+        <button type="button" class="chip-btn" data-target="overview-core" onclick="jumpInActiveTab('core')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           মূল আলোচনা
         </button>
-        <button type="button" class="chip-btn" onclick="jumpInActiveTab('exam')">
+        <button type="button" class="chip-btn" data-target="overview-exam" onclick="jumpInActiveTab('exam')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           পরীক্ষায় আসে
         </button>
-        <button type="button" class="chip-btn" onclick="jumpInActiveTab('acc')">
+        <button type="button" class="chip-btn" data-target="overview-acc" onclick="jumpInActiveTab('acc')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           বিস্তারিত বিশ্লেষণ
         </button>
-        <button type="button" class="chip-btn" onclick="jumpInActiveTab('table')">
+        <button type="button" class="chip-btn" data-target="overview-table" onclick="jumpInActiveTab('table')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           তথ্য-সারণি খুঁজুন
         </button>
-        <button type="button" class="chip-btn" onclick="jumpInActiveTab('cards')">
+        <button type="button" class="chip-btn" data-target="overview-cards" onclick="jumpInActiveTab('cards')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg>
           ফ্ল্যাশকার্ড
         </button>
@@ -2986,5 +2986,43 @@
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
+
+<script>
+/* Bangla lane variant scrollspy (added 2026-12-11): section chips in
+   #sticky-chips-nav jump via jumpInActiveTab(suffix) to <activeTab>-suffix
+   blocks. Observe all such blocks in document order; the chip whose suffix
+   matches the intersecting block lights up. */
+function setupScrollSpy() {
+  var nav = document.querySelector('#sticky-chips-nav');
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  var pairs = [];
+  nav.querySelectorAll('button').forEach(function (chip) {
+    var oc = chip.getAttribute('onclick') || '';
+    var m = oc.match(/jumpInActiveTab\('([^']+)'\)/);
+    if (m) pairs.push({ chip: chip, suffix: m[1] });
+  });
+  if (!pairs.length) return;
+  var targets = document.querySelectorAll('[id$="-core"],[id$="-exam"],[id$="-acc"],[id$="-table"],[id$="-cards"]');
+  if (!targets.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var suffix = entry.target.id.slice(entry.target.id.lastIndexOf('-') + 1);
+      pairs.forEach(function (p) {
+        var on = p.suffix === suffix;
+        p.chip.classList.toggle('is-active', on);
+        p.chip.classList.toggle('active', on);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function (el) { observer.observe(el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
 </body>
 </html>
