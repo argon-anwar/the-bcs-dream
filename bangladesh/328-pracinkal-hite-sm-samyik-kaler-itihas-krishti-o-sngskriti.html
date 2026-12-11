@@ -1248,12 +1248,12 @@
     <!-- (৯) যেকোনো অংশে যাওয়ার জন্য স্টিকি সেকশন চিপস -->
     <nav class="sticky-chips-nav" aria-label="যুগ ও অনুশীলন দ্রুত নেভিগেশন">
       <div class="chips-wrap" id="sticky-chips-wrap">
-        <button type="button" class="chip-btn active" data-chip-target="overview" onclick="selectTabAndScroll('overview')">সারসংক্ষেপ</button>
-        <button type="button" class="chip-btn" data-chip-target="ancient" onclick="selectTabAndScroll('ancient')">১. প্রাচীন বাংলা</button>
-        <button type="button" class="chip-btn" data-chip-target="medieval" onclick="selectTabAndScroll('medieval')">২. মধ্যযুগ ও নবাবী</button>
-        <button type="button" class="chip-btn" data-chip-target="british" onclick="selectTabAndScroll('british')">৩. ব্রিটিশ শাসন</button>
-        <button type="button" class="chip-btn" data-chip-target="revolt" onclick="selectTabAndScroll('revolt')">৪. বিদ্রোহ ও নবজাগরণ</button>
-        <button type="button" class="chip-btn" data-chip-target="pakistan" onclick="selectTabAndScroll('pakistan')">৫. দেশভাগ ও পাকিস্তান</button>
+        <button type="button" class="chip-btn active" data-target="active-chapter-panel" data-chip-target="overview" onclick="selectTabAndScroll('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="chip-btn" data-target="active-chapter-panel" data-chip-target="ancient" onclick="selectTabAndScroll('ancient')">১. প্রাচীন বাংলা</button>
+        <button type="button" class="chip-btn" data-target="active-chapter-panel" data-chip-target="medieval" onclick="selectTabAndScroll('medieval')">২. মধ্যযুগ ও নবাবী</button>
+        <button type="button" class="chip-btn" data-target="active-chapter-panel" data-chip-target="british" onclick="selectTabAndScroll('british')">৩. ব্রিটিশ শাসন</button>
+        <button type="button" class="chip-btn" data-target="active-chapter-panel" data-chip-target="revolt" onclick="selectTabAndScroll('revolt')">৪. বিদ্রোহ ও নবজাগরণ</button>
+        <button type="button" class="chip-btn" data-target="active-chapter-panel" data-chip-target="pakistan" onclick="selectTabAndScroll('pakistan')">৫. দেশভাগ ও পাকিস্তান</button>
         <button type="button" class="chip-btn chip-practice" onclick="scrollToSection('mcq-section')">এমসিকিউ (২০)</button>
         <button type="button" class="chip-btn chip-practice" onclick="scrollToSection('flashcard-section')">ফ্ল্যাশকার্ড (১৮)</button>
       </div>
@@ -2816,16 +2816,47 @@
 
 <script id="bdspy-script">
 function setupScrollSpy() {
+  if (typeof IntersectionObserver === 'undefined') { return; }
   var panel = document.getElementById('active-chapter-panel');
-  if (!panel || typeof IntersectionObserver === 'undefined') { return; }
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting && typeof syncActiveTabUI === 'function' && typeof appState !== 'undefined') {
-        syncActiveTabUI(appState.activeTab);
+  var mcq = document.getElementById('mcq-section');
+  var fc = document.getElementById('flashcard-section');
+  var chips = document.querySelectorAll('#sticky-chips-wrap .chip-btn');
+  if (!chips.length) { return; }
+  function chipFor(key) {
+    var found = null;
+    chips.forEach(function(chip) {
+      if (chip.getAttribute('data-chip-target') === key) { found = chip; }
+      if (!found) {
+        var oc = chip.getAttribute('onclick') || '';
+        if (oc.indexOf("'" + key + "'") !== -1) { found = chip; }
       }
     });
+    return found;
+  }
+  function activate(chip) {
+    chips.forEach(function(c) {
+      c.classList.toggle('active', c === chip);
+      c.classList.toggle('is-active', c === chip);
+    });
+  }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) { return; }
+      var id = entry.target.id;
+      var chip = null;
+      if (id === 'active-chapter-panel') {
+        var tab = 'overview';
+        try { if (typeof appState !== 'undefined' && appState.activeTab) { tab = appState.activeTab; } } catch (e) {}
+        chip = chipFor(tab);
+      } else {
+        chip = chipFor(id);
+      }
+      if (chip) { activate(chip); }
+    });
   }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
-  observer.observe(panel);
+  if (panel) { observer.observe(panel); }
+  if (mcq) { observer.observe(mcq); }
+  if (fc) { observer.observe(fc); }
 }
 document.addEventListener('DOMContentLoaded', function(){ setupScrollSpy(); });
 </script>
