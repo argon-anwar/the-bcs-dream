@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>আন্তর্জাতিক দিবসসমূহ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* উষ্ণ কাগজের মতো হালকা পটভূমি (Briefing নকশা) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* কালি ও লেখা */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5256;
+
+      /* সীমানা ও রেখা */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* প্রধান অ্যাক্সেন্ট (গভীর পেট্রল-টিল) ও কোমল হাইলাইট */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --highlight-soft: #f5e6c4;
+      --highlight-border: #d99000;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fdecea;
+      --positive: #1f6b4a;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5a00;
+      --warning-soft: #fcf3db;
+      --focus: #1f4e5f;
+
+      /* তথ্যচিত্রের রঙ */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* ফন্ট পরিবার (বাংলা-বান্ধব) */
+      --font-headline: 'Noto Serif Bengali', 'SolaimanLipi', serif;
+      --font-subhead: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* মাপের স্কেল */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* দূরত্ব ও আকার */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-pill: 999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+
+      /* গতি */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #14181d;
+      --surface-container-low: #1b2027;
+      --surface-container: #222831;
+      --surface-container-high: #2b333e;
+
+      --on-surface: #f1efe8;
+      --on-surface-variant: #b3bac2;
+
+      --outline: #e2dfd5;
+      --outline-variant: #323a46;
+
+      --primary: #63b4cf;
+      --on-primary: #14181d;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #7cc4e8;
+      --tertiary: #f2c96b;
+      --highlight-soft: #2e291b;
+      --highlight-border: #d99000;
+      --error: #f27c72;
+      --on-error: #14181d;
+      --error-soft: #361d1c;
+      --positive: #63cf9c;
+      --positive-soft: #173024;
+      --warning: #f2c96b;
+      --warning-soft: #302815;
+      --focus: #7cc4e8;
+
+      --data-1: #63b4cf;
+      --data-2: #f2b705;
+      --data-3: #63cf9c;
+      --data-4: #e87a6b;
+      --data-context: #3b4452;
+    }
+
+    /* বেস রিসেট */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    *:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .tabular-nums {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* স্ক্রল অগ্রগতি দণ্ড */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 60;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* মূল কন্টেইনার */
+    .app-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* হেডার ব্লক */
+    .site-header {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-intro {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* স্টিকি সেকশন চিপস */
+    .sticky-chips-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 45;
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--rounded-pill);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--surface-container-high);
+    }
+    .jump-chip.chip-accent {
+      background: var(--highlight-soft);
+      color: var(--tertiary);
+      border-color: var(--highlight-border);
+    }
+    .jump-chip.active-chip {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* ট্যাব নেভিগেশন */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-num {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      padding: 0.08rem 0.38rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .tab-btn.is-active .tab-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* প্যানেল ও কার্ড */
+    .tab-panel {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    /* কেপিআই গ্রিড */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* সংক্ষিপ্ত ওভারভিউ কার্ড গ্রিড */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .overview-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .overview-card h3 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .overview-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .card-action-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      cursor: pointer;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .card-action-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* "পরীক্ষায় আসে" কলআউট */
+    .exam-callout {
+      background: var(--highlight-soft);
+      border: 1px solid var(--highlight-border);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .exam-callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-right: 0;
+      padding-left: 1.2rem;
+    }
+    .exam-callout li {
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    /* তথ্য-যাচাই (Conflict Note) বক্স */
+    .conflict-note {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--data-4);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.92rem;
+    }
+    .conflict-note-title {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--data-4);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .conflict-note p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* "মূল কথা" এক লাইনের সারাংশ */
+    .mul-kotha {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+    .mul-kotha-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* অ্যাকর্ডিয়ন */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.8rem var(--space-md);
+      background: var(--surface-container-low);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-trigger[aria-expanded="true"] {
+      background: var(--surface-container);
+      border-bottom: var(--card-border);
+      color: var(--secondary);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md) var(--space-lg);
+    }
+    .accordion-body.is-open {
+      display: block;
+    }
+    .accordion-body p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .accordion-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* তথ্য কার্ড ও অনুভূমিক বার ভিজ্যুয়াল */
+    .visual-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .visual-title {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .bar-chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(110px, 185px) 1fr auto;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .bar-track {
+      height: 14px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--rounded);
+    }
+    .bar-fill.gold { background: var(--data-2); }
+    .bar-fill.pine { background: var(--data-3); }
+    .bar-fill.brick { background: var(--data-4); }
+
+    .svg-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .svg-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .svg-card svg {
+      width: 100%;
+      max-width: 180px;
+      height: 110px;
+      display: block;
+      margin: 0 auto var(--space-xs) auto;
+    }
+    .svg-card-label {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 0.95rem;
+    }
+    .svg-card-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* সারণি (Key-Facts Tables) + মোবাইল স্ট্যাকড কার্ড */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .table-caption {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+      font-size: 1rem;
+    }
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .facts-table thead th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 2px solid var(--outline);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .facts-table tbody td {
+      padding: 0.6rem 0.75rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .facts-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* অনুসন্ধান বাক্স */
+    .search-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    .search-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .select-input {
+      min-height: 44px;
+      padding: 0.55rem 2rem 0.55rem 0.85rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+    }
+    .search-status {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .search-results-list {
+      max-height: 420px;
+      overflow-y: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+    }
+
+    /* সময়রেখা (Timeline) */
+    .interactive-module {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .timeline-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pill {
+      min-height: 38px;
+      padding: 0.35rem 0.8rem;
+      border-radius: var(--rounded-pill);
+      border: var(--card-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.92rem;
+      top: 0.9rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+    }
+    .timeline-date {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--secondary);
+      margin-bottom: 0.15rem;
+    }
+    .timeline-text {
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    /* ফ্ল্যাশকার্ড */
+    .flashcard-stage {
+      perspective: 1000px;
+      max-width: 680px;
+      margin: var(--space-md) auto;
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 220px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      display: block;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-btn.is-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid var(--outline-variant);
+      overflow-y: auto;
+    }
+    .flashcard-front {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .flashcard-back {
+      background: var(--highlight-soft);
+      border-color: var(--highlight-border);
+      color: var(--on-surface);
+      transform: rotateY(180deg);
+    }
+    .flashcard-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .flashcard-main {
+      font-family: var(--font-headline);
+      font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.45;
+      margin: var(--space-sm) 0;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* বাটনসমূহ */
+    .btn-primary, .btn-secondary {
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.9;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+
+    /* এমসিকিউ কুইজ */
+    .quiz-progress-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .quiz-progress-bar-wrap {
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-bar-fill {
+      height: 100%;
+      width: 5%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-text {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 0 0 var(--space-md) 0;
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-option-btn {
+      min-height: 48px;
+      padding: 0.65rem var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-body);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .option-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .quiz-feedback.show-correct {
+      display: block;
+      background: var(--positive-soft);
+      border: 1px solid var(--positive);
+    }
+    .quiz-feedback.show-wrong {
+      display: block;
+      background: var(--error-soft);
+      border: 1px solid var(--error);
+    }
+    .quiz-result-box {
+      display: none;
+    }
+    .quiz-result-box.is-visible {
+      display: block;
+    }
+    .score-banner {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    /* ফুটার */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-2xl);
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* মোবাইল রেসপন্সিভ (৩৬০px সহ) */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .search-controls {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+      .btn-primary, .btn-secondary, .card-action-btn, .theme-toggle-btn {
+        width: 100%;
+      }
+      .facts-table thead {
+        display: none;
+      }
+      .facts-table, .facts-table tbody, .facts-table tr, .facts-table td {
+        display: block;
+        width: 100%;
+      }
+      .facts-table tr {
+        background: var(--surface-container);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        padding: var(--space-sm);
+        margin-bottom: var(--space-sm);
+      }
+      .facts-table tbody td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: 0.35rem 0;
+      }
+      .facts-table tbody td:last-child {
+        border-bottom: 0;
+      }
+      .facts-table tbody td::before {
+        content: attr(data-label) ': ';
+        font-family: var(--font-label);
+        font-weight: 700;
+        color: var(--secondary);
+        display: inline-block;
+        margin-right: 0.25rem;
+      }
+      .flashcard-btn, .flashcard-inner {
+        min-height: 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* ইনলাইন SVG ভিজ্যুয়াল কার্ড (visual-audit new13) */
+    .diagram-card { background: var(--surface-container-low); border: var(--card-border); border-radius: var(--rounded-lg); padding: var(--space-md); margin: var(--space-md) 0 var(--space-lg); }
+    .diagram-title { font-family: var(--font-subhead); font-weight: 600; font-size: 1.1rem; color: var(--primary); margin-bottom: var(--space-xs); }
+    .diagram-caption { font-family: var(--font-label); font-size: 0.85rem; color: var(--on-surface-variant); margin-top: var(--space-xs); }
+    .diagram-svg { width: 100%; height: auto; display: block; border-radius: var(--rounded); }
+    .diagram-svg .bx { fill: var(--surface-container, #eef4f5); stroke: var(--primary); stroke-width: 1.5; }
+    .diagram-svg .bx-solid { fill: var(--primary); stroke: var(--primary); stroke-width: 1.5; }
+    .diagram-svg .tx { fill: var(--on-surface); font-size: 14px; }
+    .diagram-svg .tx-b { fill: var(--on-surface); font-size: 14px; font-weight: 700; }
+    .diagram-svg .tx-sm { fill: var(--on-surface-variant); font-size: 12px; }
+    .diagram-svg .tx-w { fill: #ffffff; font-size: 14px; font-weight: 700; }
+    .diagram-svg .tx-wsm { fill: #ffffff; font-size: 12px; }
+    .diagram-svg .ln { stroke: var(--primary); stroke-width: 2; fill: none; }
+    .diagram-svg .ln-thin { stroke: var(--outline-variant); stroke-width: 1.5; fill: none; }
+
+    .photo-img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="site-header" id="top-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস প্রিলিমিনারি · আন্তর্জাতিক বিষয়াবলি</span>
+          <span class="dossier-meta">সিলেবাস-বহির্ভূত অধ্যায় · উৎসভিত্তিক পূর্ণাঙ্গ নোট</span>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" id="theme-icon">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">ডার্ক মোড</span>
+        </button>
+      </div>
+      <h1 class="hero-title">আন্তর্জাতিক দিবসসমূহ</h1>
+      <p class="hero-intro">বছরের বারো মাসের আন্তর্জাতিক ও জাতীয় দিবসসমূহ একত্রে — মাসভিত্তিক সারণি, সময়রেখা ও কুইজের মাধ্যমে ১৮৩টি উৎসভিত্তিক প্রশ্নের ভিত্তিতে সাজানো হয়েছে।</p>
+    </header>
+
+    <nav class="sticky-chips-nav" aria-label="দ্রুত অধ্যায় নেভিগেশন">
+      <div class="chips-wrap" id="sticky-chips-wrap">
+        <button type="button" class="jump-chip active-chip" data-jump-tab="overview" onclick="jumpToSection('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="jump-chip" data-jump-tab="sec1" onclick="jumpToSection('sec1')">১. জানুয়ারি–মার্চ</button>
+        <button type="button" class="jump-chip" data-jump-tab="sec2" onclick="jumpToSection('sec2')">২. এপ্রিল–জুন</button>
+        <button type="button" class="jump-chip" data-jump-tab="sec3" onclick="jumpToSection('sec3')">৩. জুলাই–সেপ্টেম্বর</button>
+        <button type="button" class="jump-chip" data-jump-tab="sec4" onclick="jumpToSection('sec4')">৪. অক্টোবর–ডিসেম্বর</button>
+        <button type="button" class="jump-chip" data-jump-tab="sec5" onclick="jumpToSection('sec5')">৫. ইতিহাস ও প্রতিপাদ্য</button>
+        <button type="button" class="jump-chip chip-accent" onclick="scrollToModule('global-search-section')">তথ্য অনুসন্ধান</button>
+        <button type="button" class="jump-chip chip-accent" onclick="scrollToModule('timeline-section')">সময়রেখা</button>
+        <button type="button" class="jump-chip chip-accent" onclick="scrollToModule('flashcards-section')">ফ্ল্যাশকার্ড</button>
+        <button type="button" class="jump-chip chip-accent" onclick="scrollToModule('quiz-section')">কুইজ পরীক্ষা</button>
+      </div>
+    </nav>
+
+    <div class="tabs-bar" role="tablist" aria-label="অধ্যায়সমূহ" id="main-tabs-bar">
+      <button type="button" role="tab" aria-selected="true" class="tab-btn is-active" data-tab="overview" onclick="switchTab('overview')"><span class="tab-num">০০</span> সারসংক্ষেপ</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="sec1" onclick="switchTab('sec1')"><span class="tab-num">১</span> জানুয়ারি–মার্চের দিবসসমূহ</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="sec2" onclick="switchTab('sec2')"><span class="tab-num">২</span> এপ্রিল–জুনের দিবসসমূহ</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="sec3" onclick="switchTab('sec3')"><span class="tab-num">৩</span> জুলাই–সেপ্টেম্বরের দিবসসমূহ</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="sec4" onclick="switchTab('sec4')"><span class="tab-num">৪</span> অক্টোবর–ডিসেম্বরের দিবসসমূহ</button>
+      <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="sec5" onclick="switchTab('sec5')"><span class="tab-num">৫</span> দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য</button>
+    </div>
+
+    <main id="sections-container">
+      <section class="tab-panel is-active" id="panel-overview" role="tabpanel">
+        <div class="section-header-box">
+          <div class="section-kicker">অধ্যায় ০০ · সামগ্রিক চিত্র</div>
+          <h2 class="section-title">আন্তর্জাতিক দিবসসমূহের সারসংক্ষেপ</h2>
+          <p class="section-lead">জানুয়ারি থেকে ডিসেম্বর — চারটি ত্রৈমাসিক অধ্যায়ে বছরের সব গুরুত্বপূর্ণ দিবস এবং পঞ্চম অধ্যায়ে দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য সাজানো হয়েছে। প্রতিটি অধ্যায়ে পাবেন সংক্ষিপ্ত ব্যাখ্যা, পরীক্ষায় আসে তালিকা, ভাঁজযোগ্য অংশ ও তথ্যের সারণি।</p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">মোট অনুশীলনী প্রশ্ন</div><div class="kpi-value tabular-nums">১৮৩টি</div><div class="kpi-sub">উৎস প্রশ্নব্যাংক থেকে যাচাইকৃত</div></div>
+          <div class="kpi-card"><div class="kpi-label">অধ্যায়</div><div class="kpi-value tabular-nums">৫টি</div><div class="kpi-sub">বিষয়ভিত্তিক সাজানো</div></div>
+          <div class="kpi-card"><div class="kpi-label">তথ্য সারণি</div><div class="kpi-value tabular-nums">৭০টি তথ্য</div><div class="kpi-sub">সব অধ্যায়ের মূল তথ্য</div></div>
+          <div class="kpi-card"><div class="kpi-label">অনুশীলন সরঞ্জাম</div><div class="kpi-value tabular-nums">২০ কুইজ · ১৫ কার্ড</div><div class="kpi-sub">সময়রেখা ও লাইভ অনুসন্ধান</div></div>
+        </div>
+
+        <div class="overview-grid" id="overview-cards-grid"></div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <p class="mul-kotha-text">দিবসের নামের সঙ্গে তারিখ জোড়া লাগিয়ে মনে রাখুন — মাসভিত্তিক সারণিই সবচেয়ে দ্রুত রিভিশনের উপায়।</p>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-sec1" role="tabpanel"></section>
+      <section class="tab-panel" id="panel-sec2" role="tabpanel"></section>
+      <section class="tab-panel" id="panel-sec3" role="tabpanel"></section>
+      <section class="tab-panel" id="panel-sec4" role="tabpanel"></section>
+      <section class="tab-panel" id="panel-sec5" role="tabpanel"></section>
+    </main>
+
+    <section class="search-panel" id="global-search-section">
+      <div class="module-head">
+        <h2 class="module-title">সকল অধ্যায়ের গুরুত্বপূর্ণ তথ্য অনুসন্ধান</h2>
+        <span class="dossier-meta">লাইভ ফিল্টার</span>
+      </div>
+      <div class="search-controls">
+        <div class="field-group">
+          <label class="field-label" for="global-search-input">বিষয়, নাম, দেশ বা সাল লিখুন</label>
+          <input type="search" id="global-search-input" class="text-input" placeholder="যেমন: পরিবেশ দিবস, শিক্ষক দিবস, নারী দিবস, ৫ জুন..." oninput="filterGlobalFacts()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="global-search-category">অধ্যায় বাছাই</label>
+          <select id="global-search-category" class="select-input" onchange="filterGlobalFacts()">
+            <option value="all">সকল অধ্যায়</option>
+            <option value="sec1">১. জানুয়ারি–মার্চের দিবসসমূহ</option>
+            <option value="sec2">২. এপ্রিল–জুনের দিবসসমূহ</option>
+            <option value="sec3">৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ</option>
+            <option value="sec4">৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ</option>
+            <option value="sec5">৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-status" id="global-search-status"></div>
+      <div class="search-results-list">
+        <table class="facts-table">
+          <thead>
+            <tr>
+              <th>অধ্যায়</th>
+              <th>বিষয় / শিরোনাম</th>
+              <th>মূল তথ্য ও বৈশিষ্ট্য</th>
+            </tr>
+          </thead>
+          <tbody id="global-search-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="interactive-module" id="timeline-section">
+      <div class="module-head">
+        <h2 class="module-title">উৎসভিত্তিক সময়রেখা</h2>
+        <span class="dossier-meta">জানুয়ারি – ডিসেম্বর</span>
+      </div>
+      <p class="section-lead" style="margin-bottom: var(--space-md);">বছরের মাসগুলো ধরে গুরুত্বপূর্ণ দিবসগুলোর কালানুক্রমিক তালিকা — জানুয়ারি থেকে ডিসেম্বর পর্যন্ত।</p>
+      <div class="timeline-filter-row" id="timeline-filter-row">
+        <button type="button" class="filter-pill is-active" data-tl="all" onclick="filterTimeline('all')">সবগুলো</button>
+        <button type="button" class="filter-pill" data-tl="q1" onclick="filterTimeline('q1')">জানুয়ারি–মার্চ</button>
+        <button type="button" class="filter-pill" data-tl="q2" onclick="filterTimeline('q2')">এপ্রিল–জুন</button>
+        <button type="button" class="filter-pill" data-tl="q3" onclick="filterTimeline('q3')">জুলাই–সেপ্টেম্বর</button>
+        <button type="button" class="filter-pill" data-tl="q4" onclick="filterTimeline('q4')">অক্টোবর–ডিসেম্বর</button>
+      </div>
+      <div class="timeline-list" id="timeline-list"></div>
+    </section>
+
+    <section class="interactive-module" id="flashcards-section">
+      <div class="module-head">
+        <h2 class="module-title">দ্রুত রিভিশন ফ্ল্যাশকার্ড</h2>
+        <span class="dossier-meta tabular-nums" id="flashcard-counter">কার্ড ১ / ১৫</span>
+      </div>
+      <div class="timeline-filter-row" id="flashcard-filter-row">
+        <button type="button" class="filter-pill is-active" data-fc="all" onclick="filterFlashcards('all')">সব অধ্যায় (১৫)</button>
+        <button type="button" class="filter-pill" data-fc="sec1" onclick="filterFlashcards('sec1')">১. জানুয়ারি–মার্চ</button>
+        <button type="button" class="filter-pill" data-fc="sec2" onclick="filterFlashcards('sec2')">২. এপ্রিল–জুন</button>
+        <button type="button" class="filter-pill" data-fc="sec3" onclick="filterFlashcards('sec3')">৩. জুলাই–সেপ্টেম্বর</button>
+        <button type="button" class="filter-pill" data-fc="sec4" onclick="filterFlashcards('sec4')">৪. অক্টোবর–ডিসেম্বর</button>
+        <button type="button" class="filter-pill" data-fc="sec5" onclick="filterFlashcards('sec5')">৫. ইতিহাস ও প্রতিপাদ্য</button>
+      </div>
+
+      <div class="flashcard-stage">
+        <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <span class="flashcard-tag" id="fc-front-tag">অধ্যায়</span>
+              <div class="flashcard-main" id="fc-front-text">প্রশ্ন লোড হচ্ছে...</div>
+              <span class="flashcard-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="flashcard-tag" id="fc-back-tag">সঠিক উত্তর ও ব্যাখ্যা</span>
+              <div class="flashcard-main" id="fc-back-text">উত্তর লোড হচ্ছে...</div>
+              <span class="flashcard-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <div class="flashcard-controls">
+        <button type="button" class="btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+        <button type="button" class="btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+        <button type="button" class="btn-secondary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+      </div>
+    </section>
+
+    <section class="interactive-module" id="quiz-section">
+      <div class="module-head">
+        <h2 class="module-title">বিসিএস মডেল কুইজ পরীক্ষা (২০ প্রশ্ন)</h2>
+        <span class="dossier-meta tabular-nums" id="quiz-live-score">বর্তমান স্কোর: ০</span>
+      </div>
+
+      <div id="quiz-play-area">
+        <div class="quiz-progress-meta">
+          <span id="quiz-q-counter">প্রশ্ন ১ / ২০</span>
+          <span id="quiz-q-section">অধ্যায়: ০১</span>
+        </div>
+        <div class="quiz-progress-bar-wrap">
+          <div class="quiz-progress-bar-fill" id="quiz-progress-fill"></div>
+        </div>
+        <h3 class="quiz-question-text" id="quiz-question-text"></h3>
+        <div class="quiz-options" id="quiz-options-container"></div>
+        <div class="quiz-feedback" id="quiz-feedback-box">
+          <strong id="quiz-feedback-title"></strong>
+          <p id="quiz-feedback-desc" style="margin: var(--space-xs) 0 0 0;"></p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); justify-content: flex-end;">
+          <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <div class="quiz-result-box" id="quiz-result-box">
+        <div class="score-banner">
+          <h3 style="margin: 0 0 var(--space-xs) 0; font-family: var(--font-headline);" id="quiz-final-heading">পরীক্ষার ফলাফল</h3>
+          <p style="margin: 0; font-size: 1.05rem; font-weight: 600;" id="quiz-final-summary"></p>
+        </div>
+        <div class="table-wrap" style="padding: 0; border: 0;">
+          <h4 class="table-caption">অধ্যায়ভিত্তিক ফলাফল বিশ্লেষণ</h4>
+          <table class="facts-table">
+            <thead>
+              <tr>
+                <th>অধ্যায়</th>
+                <th>মোট প্রশ্ন</th>
+                <th>সঠিক উত্তর</th>
+                <th>সাফল্যের হার</th>
+              </tr>
+            </thead>
+            <tbody id="quiz-breakdown-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top: var(--space-md);">
+          <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>তথ্যসূত্র: উৎসভিত্তিক অনুশীলনী প্রশ্নব্যাংক — আন্তর্জাতিক বিষয়াবলি</span>
+      <span>তৈরি: উৎসভিত্তিক ইন্টারেক্টিভ পাঠ-সহায়িকা</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(val) {
+      return String(val).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+
+    
+    const SECTION_DATA = [{
+        id: `sec1`, num: `১`, title: `জানুয়ারি–মার্চের দিবসসমূহ`, lead: `বছরের প্রথম তিন মাসের আন্তর্জাতিক ও জাতীয় দিবস — আন্তর্জাতিক মাতৃভাষা দিবস, নারী দিবসসহ গুরুত্বপূর্ণ দিনগুলো।`, visualHtml: `<div class="diagram-card" data-visual="439-year-wheel"><div class="diagram-title">বছরের দিবস-চক্র</div><svg class="diagram-svg" viewBox="0 0 760 500" role="img" aria-label="বছরের দিবস-চক্র"><circle cx="380" cy="150" r="105" fill="var(--surface-container, #eef4f5)" stroke="var(--primary)" stroke-width="2"/><text class="tx-sm" x="380" y="49" text-anchor="middle">জানুয়ারি</text><text class="tx-sm" x="432" y="63" text-anchor="middle">ফেব্রুয়ারি</text><text class="tx-sm" x="471" y="102" text-anchor="middle">মার্চ</text><text class="tx-sm" x="485" y="154" text-anchor="middle">এপ্রিল</text><text class="tx-sm" x="471" y="206" text-anchor="middle">মে</text><text class="tx-sm" x="432" y="245" text-anchor="middle">জুন</text><text class="tx-sm" x="380" y="259" text-anchor="middle">জুলাই</text><text class="tx-sm" x="328" y="245" text-anchor="middle">আগস্ট</text><text class="tx-sm" x="289" y="206" text-anchor="middle">সেপ্টেম্বর</text><text class="tx-sm" x="275" y="154" text-anchor="middle">অক্টোবর</text><text class="tx-sm" x="289" y="101" text-anchor="middle">নভেম্বর</text><text class="tx-sm" x="327" y="63" text-anchor="middle">ডিসেম্বর</text><text class="tx-b" x="380" y="146" text-anchor="middle">১২ মাসের</text><text class="tx-b" x="380" y="168" text-anchor="middle">দিবস-চক্র</text><rect class="bx" x="10" y="276" width="370" height="98" rx="10"/><text class="tx-b" x="195" y="298" text-anchor="middle">জানুয়ারি–মার্চ</text><text class="tx-sm" x="195" y="318" text-anchor="middle">২৬ জানুয়ারি — আন্তর্জাতিক শুল্ক দিবস</text><text class="tx-sm" x="195" y="333" text-anchor="middle">২৬ জানুয়ারি — ভারতের প্রজাতন্ত্র দিবস</text><text class="tx-sm" x="195" y="348" text-anchor="middle">১৩ ফেব্রুয়ারি — বিশ্ব বেতার দিবস</text><text class="tx-sm" x="195" y="363" text-anchor="middle">৩ মার্চ — বিশ্ব বন্যপ্রাণী দিবস</text><rect class="bx" x="390" y="276" width="370" height="98" rx="10"/><text class="tx-b" x="575" y="298" text-anchor="middle">এপ্রিল–জুন</text><text class="tx-sm" x="575" y="318" text-anchor="middle">২ এপ্রিল — বিশ্ব অটিজম সচেতনতা দিবস</text><text class="tx-sm" x="575" y="333" text-anchor="middle">৭ এপ্রিল — বিশ্ব স্বাস্থ্য দিবস</text><text class="tx-sm" x="575" y="348" text-anchor="middle">২২ এপ্রিল — বিশ্ব ধরিত্রী দিবস</text><rect class="bx" x="10" y="384" width="370" height="98" rx="10"/><text class="tx-b" x="195" y="406" text-anchor="middle">জুলাই–সেপ্টেম্বর</text><text class="tx-sm" x="195" y="426" text-anchor="middle">৪ জুলাই — মার্কিন স্বাধীনতা দিবস</text><text class="tx-sm" x="195" y="441" text-anchor="middle">১১ জুলাই — বিশ্ব জনসংখ্যা দিবস</text><text class="tx-sm" x="195" y="456" text-anchor="middle">২৯ জুলাই — বিশ্ব বাঘ দিবস</text><text class="tx-sm" x="195" y="471" text-anchor="middle">৯ আগস্ট — জাতীয় জ্বালানি নিরাপত্তা দিবস</text><rect class="bx" x="390" y="384" width="370" height="98" rx="10"/><text class="tx-b" x="575" y="406" text-anchor="middle">অক্টোবর–ডিসেম্বর</text><text class="tx-sm" x="575" y="426" text-anchor="middle">১ অক্টোবর — আন্তর্জাতিক প্রবীণ দিবস</text><text class="tx-sm" x="575" y="441" text-anchor="middle">২ অক্টোবর — আন্তর্জাতিক অহিংস দিবস</text><text class="tx-sm" x="575" y="456" text-anchor="middle">৫ অক্টোবর — আন্তর্জাতিক শিক্ষক দিবস</text></svg><div class="diagram-caption">সময়রেখার ১৮টি দিবস-ঘটনা থেকে বাছাই করা তারিখ — পুরো তালিকা ‘উৎসভিত্তিক সময়রেখা’ সেকশনে আছে।</div></div><div class="diagram-card" data-visual="439-photo"><div class="diagram-title">বছরের দিবস-চাকা</div><img class="photo-img" loading="lazy" src="data:image/jpeg;base64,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" alt="বছরের চাকা — প্রতি মাসেই আছে কোনো না কোনো দিবস।"><div class="diagram-caption">বছরের চাকা — প্রতি মাসেই আছে কোনো না কোনো দিবস।</div></div><div class="diagram-card" data-visual="439-items-chart"><div class="diagram-title">প্রতি অংশে তথ্য-বিন্দু (বার-চার্ট)</div><canvas id="viz-439-items" height="220" role="img" aria-label="প্রতি অংশে তথ্য-বিন্দুর বার-চার্ট"></canvas><div class="diagram-caption">প্রতি অধ্যায়ে ৩টি অ্যাকর্ডিয়নে তথ্য-বিন্দু গুনে হিসাব: প্রথম চার অংশে ২৪টি করে, শেষ অংশে ১৮টি।</div></div>`,
+        accordions: [
+          { title: `দিবস ও তারিখ`, body: `&lt;ul&gt;&lt;li&gt;'বিশ্ব পানি দিবস' পালিত হয়- — 'বিশ্ব পানি দিবস' পালিত হয় ২২ মার্চ।&lt;/li&gt;&lt;li&gt;ইন্টারন্যাশনাল ওয়াইল্ডলাইফ ডে পালিত হয়- — ইন্টারন্যাশনাল ওয়াইল্ডলাইফ ডে পালিত হয় ৩ মার্চ।&lt;/li&gt;&lt;li&gt;বিশ্ব বন দিবস পালিত হয়? — বিশ্ব বন দিবস পালিত হয় ২১ মার্চ।&lt;/li&gt;&lt;li&gt;ভারতের প্রজাতান্ত্রিক দিবস কোনটি? — ২৬ জানুয়ারি ১৯৪৭ সালের ১৫ আগস্ট ভারত ব্রিটিশদের নিকট থেকে স্বাধীনতা লাভ করে, তাই ১৫ আগস্ট স্বাধীনতা দিবস।&lt;/li&gt;&lt;li&gt;ভারতে প্রজাতন্ত্র দিবস পালিত হয় - — ১৯৫০ সালের ২৬ জানুয়ারি ভারতীয় সংবিধান কার্যকর হয়।&lt;/li&gt;&lt;li&gt;বিশ্ব পানি দিবস পালিত হয় কবে? — ২২ মার্চ বিশ্ব পানি দিবস।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক শুল্ক দিবস- — ২৬ জানুয়ারি&lt;/li&gt;&lt;li&gt;কোন তারিখে 'বিশ্ব বেতার দিবস' পালিত হয়? — প্রতি বছর ১৩ ফেব্রুয়ারি 'বিশ্ব বেতার দিবস' পালিত হয়।&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `প্রতিপাদ্য ও ইতিহাস`, body: `&lt;ul&gt;&lt;li&gt;'বিশ্ব নাট্য দিবস' কোন তারিখে পালন করা হয়? — ২৭ মার্চ&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক বর্ণবৈষম্যবাদ বিলোপ দিবস - — ২১ মার্চ&lt;/li&gt;&lt;li&gt;বিশ্ব নারী দিবস পালিত হয়- — ১৯৭৫ সালের ৮ মার্চ নারী দিবস হিসেবে পালনের দিন ধার্য করে জাতিসংঘ।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক নারী দিবস (International Women's Day) পালিত হয় প্রতি বছর- — প্রতি বছর ৮ মার্চ আন্তর্জাতিক নারী দিবস পালিত হয়।&lt;/li&gt;&lt;li&gt;‘বিশ্ব আবহাওয়া দিবস’ পালিত হয়- — ২৩ মার্চ&lt;/li&gt;&lt;li&gt;বিশ্ব যক্ষ্মা দিবস- — ২৪ মার্চ&lt;/li&gt;&lt;li&gt;World sleeping day is on——- — 2nd Friday in March&lt;/li&gt;&lt;li&gt;বিশ্ব নারী দিবস- — দিবস বিষয়ক তথ্য: ৮ মার্চ বিশ্ব নারী দিবস ২১ ফেব্রুয়ারি আন্তর্জাতিক মাতৃভাষা দিবস ২২ এপ্রিল বিশ্ব ধরিত্রী দিবস ৫ জুন বিশ্ব পরিবেশ দিবস ১০ ডিসেম্বর বিশ্ব মানবাধিকার দিবস&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `মনে রাখার তথ্য`, body: `&lt;ul&gt;&lt;li&gt;কোন প্রতিষ্ঠান ২১ ফেব্রুয়ারি আন্তর্জাতিক ভাষা দিবস হিসেবে স্বীকৃতি প্রদান করে? — UNESCO&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক নারী দিবস- — আন্তর্জাতিক নারী দিবস প্রতি বছর ৮ মার্চ পালিত হয়।&lt;/li&gt;&lt;li&gt;বিশ্ব নারী দিবস কোন তারিখে পালিত হয়? — ৮ মার্চ ১৯১৪ সাল থেকে বেশ কয়েকটি দেশ ৮মার্চ নারী দিবস পালন করে আসছে।&lt;/li&gt;&lt;li&gt;নিচের কোন দিনটিকে আর্থ আওয়ার বলা হয়? — মার্চ এর শেষ শনিবার&lt;/li&gt;&lt;li&gt;জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় কবে? — জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় ২১ মার্চ।&lt;/li&gt;&lt;li&gt;বিশ্ব সমাজকর্ম দিবস কবে পালিত হয়? — মার্চের ৩য় মঙ্গলবার&lt;/li&gt;&lt;li&gt;বিশ্ব নাট্য দিবস- — ২৭ মার্চ&lt;/li&gt;&lt;li&gt;বিশ্ব আবহাওয়া দিবস কবে পালিত হয়? — ২৩ মার্চ&lt;/li&gt;&lt;/ul&gt;` }
+        ],
+        examFacts: [
+          `জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় কবে? — জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় ২১ মার্চ।`,
+          `কত তারিখ বিশ্বব্যাপী আন্তর্জাতিক নারী দিবস পালন করা হয়? — মার্চের ৮ তারিখ ১৯৭৭ সালে জাতিসংঘ ৮ মার্চকে 'আন্তর্জাতিক নারী দিবস' হিসেবে পালনের ঘোষণা দেয়।`,
+          `বিশ্ব নারী দিবস পালিত হয়- — ১৯৭৫ সালের ৮ মার্চ নারী দিবস হিসেবে পালনের দিন ধার্য করে জাতিসংঘ।`,
+          `বিশ্ব পানি দিবস পালিত হয় কবে? — ২২ মার্চ বিশ্ব পানি দিবস।`
+        ],
+        conflictNote: `কিছু দিবস সপ্তাহের নির্দিষ্ট দিনে পালিত হয় (যেমন মার্চের তৃতীয় মঙ্গলবার বিশ্ব সমাজকর্ম দিবস); তারিখটি প্রতি বছর বদলায়, দিনটি নয়।`,
+        tableCaption: `জানুয়ারি–মার্চের দিবসসমূহ — গুরুত্বপূর্ণ তথ্যের সারণি`,
+        tableHeaders: [`দিবস`, `তারিখ`, `তথ্য`],
+        tableRows: [
+          [`'বিশ্ব পানি দিবস' পালিত হয়`, `২২ মার্চ`, `'বিশ্ব পানি দিবস' পালিত হয় ২২ মার্চ।`],
+          [`ইন্টারন্যাশনাল ওয়াইল্ডলাইফ ডে পালিত হয়`, `৩ মার্চ`, `ইন্টারন্যাশনাল ওয়াইল্ডলাইফ ডে পালিত হয় ৩ মার্চ।`],
+          [`বিশ্ব বন দিবস`, `২১ মার্চ`, `বিশ্ব বন দিবস পালিত হয় ২১ মার্চ।`],
+          [`ভারতের প্রজাতান্ত্রিক দিবস`, `২৬ জানুয়ারি`, `১৯৪৭ সালের ১৫ আগস্ট ভারত ব্রিটিশদের নিকট থেকে স্বাধীনতা লাভ করে, তাই ১৫ আগস্ট স্বাধীনতা দিবস।`],
+          [`ভারতে প্রজাতন্ত্র দিবস পালিত হয়`, `২৬ জানুয়ারি`, `১৯৫০ সালের ২৬ জানুয়ারি ভারতীয় সংবিধান কার্যকর হয়।`],
+          [`বিশ্ব পানি দিবস পালিত হয়`, `২২ মার্চ`, `২২ মার্চ বিশ্ব পানি দিবস।`],
+          [`কোন তারিখে 'বিশ্ব বেতার দিবস'`, `১৩ ফেব্রুয়ারি`, `প্রতি বছর ১৩ ফেব্রুয়ারি 'বিশ্ব বেতার দিবস' পালিত হয়।`],
+          [`কত তারিখ বিশ্বব্যাপী আন্তর্জাতিক নারী দিবস পালন করা হয়`, `মার্চের ৮ তারিখ`, `১৯৭৭ সালে জাতিসংঘ ৮ মার্চকে 'আন্তর্জাতিক নারী দিবস' হিসেবে পালনের ঘোষণা দেয়।`],
+          [`বিশ্ব নারী দিবস পালিত হয়`, `৮ মার্চ`, `১৯৭৫ সালের ৮ মার্চ নারী দিবস হিসেবে পালনের দিন ধার্য করে জাতিসংঘ।`],
+          [`বিশ্ব নারী দিবস`, `৮ মার্চ`, `দিবস বিষয়ক তথ্য: ৮ মার্চ বিশ্ব নারী দিবস ২১ ফেব্রুয়ারি আন্তর্জাতিক মাতৃভাষা দিবস ২২ এপ্রিল বিশ্ব ধরিত্রী দিবস ৫ জুন বিশ্ব পরিবেশ দিবস ১০ ডিসেম্বর…`],
+          [`ক্লারা জেটকিন`, `—`, `১৯১০ সালে ডেনমার্কের কোপেনহেগেনে অনুষ্ঠিত দ্বিতীয় আন্তর্জাতিক সমাজতান্ত্রিক নারী সম্মেলনে জার্মান সমাজতান্ত্রিক নেত্রী ক্লারা জেটকিন প্রতি বছর…`],
+          [`আন্তর্জাতিক নারী দিবস`, `৮ মার্চ`, `আন্তর্জাতিক নারী দিবস প্রতি বছর ৮ মার্চ পালিত হয়।`],
+          [`জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক…`, `২১ মার্চ`, `জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় ২১ মার্চ।`],
+          [`আন্তর্জাতিক বর্ণবাদবিরোধী দিবস`, `২১ মার্চ`, `১৯৬০ সালের ২১ মার্চ দক্ষিণ আফ্রিকার শার্পভিলে বর্ণবাদবিরোধী বিক্ষোভকারীদের হত্যার স্মরণে প্রতিবছর ২১ মার্চ আন্তর্জাতিক বর্ণবৈষম্য বিলোপ দিবস পালিত হয়।`]
+        ],
+        summaryLine: `বছরের শুরুতে ২১ ফেব্রুয়ারি আন্তর্জাতিক মাতৃভাষা দিবস ও ৮ মার্চ আন্তর্জাতিক নারী দিবস — দুটি দিনই পরীক্ষায় বারবার আসে।`
+      },
+      {
+        id: `sec2`, num: `২`, title: `এপ্রিল–জুনের দিবসসমূহ`, lead: `বসন্ত ও গ্রীষ্মের শুরুর দিবসগুলো — বিশ্ব স্বাস্থ্য দিবস, পহেলা মে শ্রমিক দিবস ও বিশ্ব পরিবেশ দিবস।`, visualHtml: ``,
+        accordions: [
+          { title: `দিবস ও তারিখ`, body: `&lt;ul&gt;&lt;li&gt;'বিশ্ব তামাকমুক্ত দিবস' প্রতিপালিত হয় প্রতি বছরের - — বিশ্ব তামাকমুক্ত দিবস প্রতি বছর ৩১ মে পালিত হয়।&lt;/li&gt;&lt;li&gt;কত সাল থেকে ৫ই জুন কে বিশ্ব পরিবেশ দিবস হিসাবে পালন করা হয়? — ১৯৭৩ সাল থেকে ৫ জুন বিশ্ব পরিবেশ দিবস পালিত হয়ে আসছে।&lt;/li&gt;&lt;li&gt;বিশ্ব পরিবেশ দিবস কবে? — আন্তর্জাতিক পরিবেশ দিবস পালিত হয় ৫ জুন।&lt;/li&gt;&lt;li&gt;বিশ্ব ধরিত্রী দিবস কবে? — বিশ্ব ধরিত্রী দিবস: ২২ এপ্রিল।&lt;/li&gt;&lt;li&gt;বিশ্ব স্বাস্থ্য দিবস কবে? — ১৯৪৮ সালের ৭ এপ্রিল বিশ্ব স্বাস্থ্য সংস্থা (WHO) প্রতিষ্ঠিত হয়।&lt;/li&gt;&lt;li&gt;বিশ্ব মেধাস্বত্ব দিবস পালিত হয়---- — ২৬ এপ্রিল এই প্রশ্নের ব্যাখ্যা এখনো যোগ করা হয়নি।&lt;/li&gt;&lt;li&gt;বিশ্ব পরিবেশ দিবস কোনটি? — ১৯৭২ সালের ৫-১৬ জুন স্টকহোমে অনুষ্ঠিত United Nations Conference on the Human Environment-এ UNEP প্রতিষ্ঠিত হয় এবং ৫ জুনকে বিশ্ব পরিবেশ দিবস হিসেবে পালনের সিদ্ধান্ত হয়।&lt;/li&gt;&lt;li&gt;কোন দিনটি বিশ্ব শরণার্থী দিবস (World Refugee Day) হিসেবে পালিত হয়? — ২০ জুন&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `প্রতিপাদ্য ও ইতিহাস`, body: `&lt;ul&gt;&lt;li&gt;৫ জুন কি দিবস হিসেবে পালন করা হয়? — গুরুত্বপূর্ণ দিবস ও তারিখ : বিশ্ব পানি দিবস- ২২ মার্চ বিশ্ব প্রাণী দিবস- ৪ অক্টোবর বিশ্ব জীববৈচিত্র্য দিবস- ২২ মে বিশ্ব পরিবেশ দিবস- ৫ জুন&lt;/li&gt;&lt;li&gt;‘বিশ্ব পরিবেশ দিবস’ হিসাবে ঘোষণা করা হয় কোন তারিখ? — ৫ জুন&lt;/li&gt;&lt;li&gt;কোন তারিখ বিশ্ব পরিবেশ দিবস হিসেবে পালন করা হয়? — বিশ্ব পরিবেশ দিবস পালন করা হয়: ক) ৫ জুন ৮ মার্চ (ঘ): আন্তর্জাতিক নারী দিবস।&lt;/li&gt;&lt;li&gt;বিশ্ব শরণার্থী দিবস- — ২০ জুন দিবস (Day) তারিখ (Date) দিবস (Day) তারিখ (Date) বিশ্ব নারী দিবস ৮ মার্চ বিশ্ব জীববৈচিত্র্য দিবস ২২ মে বিশ্ব বন্যপ্রাণী দিবস ৩ মার্চ বিশ্ব তামাক মুক্ত দিবস ৩১ মে বিশ্ব আবহাওয়া দিবস ২৩ মার্চ বিশ্ব রেডক্রস ডে ৮ মে বিশ্ব…&lt;/li&gt;&lt;li&gt;নিম্নলিখিত কোনটি International Mother Earth Day? — International Mother Earth Day হলো ২২ এপ্রিল।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক পাবলিক সার্ভিস দিবস কত তারিখে পালন করা হয়? — ২৩ জুন&lt;/li&gt;&lt;li&gt;কোন শহরের শ্রমিক আন্দোলনের ঘটনাকে কেন্দ্র করে প্রতি বছর পহেলা মে শ্রমিক দিবস পালিত হয়? — শিকাগো&lt;/li&gt;&lt;li&gt;World Environment Day is celebrated on- — 5 June&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `মনে রাখার তথ্য`, body: `&lt;ul&gt;&lt;li&gt;জাতিসংঘ ঘোষিত Public Service Day কোনটি? — জাতিসংঘ সাধারণ পরিষদ ২০০২ সালে ২৩ জুনকে জাতিসংঘ জনসেবা দিবস (United Nations Public Service Day) ঘোষণা করে; ২০০৩ সাল থেকে দিবসটি পালিত হচ্ছে।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক মরুকরণ ও খরা প্রতিরোধ দিবস- — ১৭ জুন&lt;/li&gt;&lt;li&gt;নিচের কোন তারিখটি "বিশ্ব তামাক মুক্ত দিবস" রূপে পালিত হয়? — ৩১ মে&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক পরিবেশ দিবস যেদিন পালিত হয়- — আন্তর্জাতিক পরিবেশ দিবস প্রতি বছর ৫ জুন পালিত হয়।&lt;/li&gt;&lt;li&gt;বিশ্ব রেডক্রস দিবস হিসেবে প্রতিবছর কোন দিনটি পালন করা হয়? — ৮ মে&lt;/li&gt;&lt;li&gt;২৯ মে কোন দিবসটি পালিত হয়ে থাকে? — জাতিসংঘ শান্তিরক্ষী দিবস&lt;/li&gt;&lt;li&gt;বিশ্ব সংবাদপত্র স্বাধীনতা দিবস- — ৩ মে&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক জাদুঘর দিবস- — ১৮ মে&lt;/li&gt;&lt;/ul&gt;` }
+        ],
+        examFacts: [
+          `বিশ্ব শরণার্থী দিবস- — ২০ জুন দিবস (Day) তারিখ (Date) দিবস (Day) তারিখ (Date) বিশ্ব নারী দিবস ৮ মার্চ বিশ্ব জীববৈচিত্র্য দিবস ২২ মে বিশ্ব বন্যপ্রাণী দিবস ৩ মার্চ বিশ্ব তামাক মুক্ত দিবস ৩১ মে বিশ্ব আবহাওয়া দিবস ২৩ মার্চ বিশ্ব রেডক্রস ডে ৮ মে বিশ্ব…`,
+          `আন্তর্জাতিক পরিবেশ দিবস কবে? — ৫ জুন কয়েকটি গুরুত্বপূর্ণ দিবস তারিখসহ নিম্নরূপ: তারিখ দিবস ৪ ফেব্রুয়ারি বিশ্ব ক্যান্সার দিবস ৩ মার্চ বিশ্ব বন্যপ্রাণী দিবস ৮ মার্চ আন্তর্জাতিক নারী দিবস ২১ মার্চ বিশ্ব বর্ণবৈষম্য বিরোধী দিবস ২২ মার্চ বিশ্ব পানি দিবস ২২…`,
+          `কত সাল থেকে ৫ই জুন কে বিশ্ব পরিবেশ দিবস হিসাবে পালন করা হয়? — ১৯৭৩ সাল থেকে ৫ জুন বিশ্ব পরিবেশ দিবস পালিত হয়ে আসছে।`,
+          `আন্তর্জাতিক মাতৃত্ব দিবস কোনটি? — নিরাপদ মাতৃস্বাস্থ্য, মাতৃমৃত্যু হার হ্রাস ও নবজাতকের স্বাস্থ্য নিশ্চিত করার লক্ষ্যে আন্তর্জাতিক নিরাপদ মাতৃত্ব দিবস প্রতিবছর ২৮ মে পালিত হয়।`
+        ],
+        conflictNote: `বিশ্ব পরিবেশ দিবসের প্রথম উদযাপনের সাল নিয়ে উৎসের ব্যাখ্যায় ১৯৭৩ সাল দেওয়া হয়েছে — এটিই এখানে ব্যবহার করা হয়েছে।`,
+        tableCaption: `এপ্রিল–জুনের দিবসসমূহ — গুরুত্বপূর্ণ তথ্যের সারণি`,
+        tableHeaders: [`দিবস`, `তারিখ`, `তথ্য`],
+        tableRows: [
+          [`'বিশ্ব তামাকমুক্ত দিবস' প্রতিপালিত হয় প্রতি বছরের`, `৩১ মে`, `বিশ্ব তামাকমুক্ত দিবস প্রতি বছর ৩১ মে পালিত হয়।`],
+          [`কত সাল থেকে ৫ই জুন কে বিশ্ব পরিবেশ দিবস হিসাবে পালন করা হয়`, `—`, `১৯৭৩ সাল থেকে ৫ জুন বিশ্ব পরিবেশ দিবস পালিত হয়ে আসছে।`],
+          [`বিশ্ব পরিবেশ দিবস`, `৫ জুন`, `আন্তর্জাতিক পরিবেশ দিবস পালিত হয় ৫ জুন।`],
+          [`বিশ্ব ধরিত্রী দিবস`, `২২ এপ্রিল`, `বিশ্ব ধরিত্রী দিবস: ২২ এপ্রিল।`],
+          [`বিশ্ব স্বাস্থ্য দিবস`, `৭ এপ্রিল`, `১৯৪৮ সালের ৭ এপ্রিল বিশ্ব স্বাস্থ্য সংস্থা (WHO) প্রতিষ্ঠিত হয়।`],
+          [`বিশ্ব পরিবেশ দিবস`, `৫ জুন`, `১৯৭২ সালের ৫-১৬ জুন স্টকহোমে অনুষ্ঠিত United Nations Conference on the Human Environment-এ UNEP প্রতিষ্ঠিত হয় এবং ৫ জুনকে বিশ্ব পরিবেশ দিবস হিসেবে…`],
+          [`আন্তর্জাতিক পরিবেশ দিবস`, `৫ জুন`, `গুরুত্বপূর্ণ দিবস ও তারিখ : তারিখ—- দিবস ৩১ মে— বিশ্ব তামাকমুক্ত দিবস ২০ জুন ——বিশ্ব শরণার্থী দিবস ১১ জুলাই— বিশ্ব জনসংখ্যা দিবস ৮ সেপ্টেম্বর-…`],
+          [`প্রতি বছর কোন তারিখে World Hand Hygiene Day পালন করা হয়`, `৫ মে`, `বিশ্ব স্বাস্থ্য সংস্থার (WHO) উদ্যোগে প্রতি বছর ৫ মে World Hand Hygiene Day পালন করা হয়।`],
+          [`কোন তারিখ বিশ্ব পরিবেশ দিবস হিসেবে পালন করা হয়`, `৫ জুন`, `বিশ্ব পরিবেশ দিবস পালন করা হয়: ক) ৫ জুন ৮ মার্চ (ঘ): আন্তর্জাতিক নারী দিবস।`],
+          [`বিশ্ব শরণার্থী দিবস`, `২০ জুন`, `দিবস (Day) তারিখ (Date) দিবস (Day) তারিখ (Date) বিশ্ব নারী দিবস ৮ মার্চ বিশ্ব জীববৈচিত্র্য দিবস ২২ মে বিশ্ব বন্যপ্রাণী দিবস ৩ মার্চ বিশ্ব তামাক মুক্ত…`],
+          [`বিশ্ব মেধাসম্পদ দিবস`, `26 এপ্রিল`, `বিশ্ব মেধাসম্পদ দিবস প্রতিবছর ২৬ এপ্রিল তারিখে পালন করা হয়।`],
+          [`আন্তর্জাতিক পরিবেশ দিবস যেদিন পালিত হয়`, `৫ জুন`, `আন্তর্জাতিক পরিবেশ দিবস প্রতি বছর ৫ জুন পালিত হয়।`],
+          [`আন্তর্জাতিক মাতৃত্ব দিবস`, `২৮ মে`, `নিরাপদ মাতৃস্বাস্থ্য, মাতৃমৃত্যু হার হ্রাস ও নবজাতকের স্বাস্থ্য নিশ্চিত করার লক্ষ্যে আন্তর্জাতিক নিরাপদ মাতৃত্ব দিবস প্রতিবছর ২৮ মে পালিত হয়।`],
+          [`আন্তর্জাতিক পরিবেশ দিবস`, `৫ জুন`, `কয়েকটি গুরুত্বপূর্ণ দিবস তারিখসহ নিম্নরূপ: তারিখ দিবস ৪ ফেব্রুয়ারি বিশ্ব ক্যান্সার দিবস ৩ মার্চ বিশ্ব বন্যপ্রাণী দিবস ৮ মার্চ আন্তর্জাতিক নারী দিবস…`]
+        ],
+        summaryLine: `৫ জুন বিশ্ব পরিবেশ দিবস প্রথম পালিত হয় ১৯৭৩ সালে; পহেলা মে শ্রমিক দিবসের উৎস শিকাগোর শ্রমিক আন্দোলন।`
+      },
+      {
+        id: `sec3`, num: `৩`, title: `জুলাই–সেপ্টেম্বরের দিবসসমূহ`, lead: `বর্ষা ও শরতের দিবসগুলো — বিশ্ব জনসংখ্যা দিবস, আন্তর্জাতিক সাক্ষরতা দিবস ও বিশ্ব গণতন্ত্র দিবস।`, visualHtml: ``,
+        accordions: [
+          { title: `দিবস ও তারিখ`, body: `&lt;ul&gt;&lt;li&gt;'জাতীয় জ্বালানি নিরাপত্তা দিবস' কত তারিখে পালিত হয়? — জাতীয় জ্বালানি নিরাপত্তা দিবস পালিত হয় ৯ আগস্ট।&lt;/li&gt;&lt;li&gt;'বিশ্ব বাঘ দিবস' কবে পালিত হয়? — প্রতিবছর ২৯ জুলাই বিশ্ব বাঘ দিবস পালিত হয়।&lt;/li&gt;&lt;li&gt;সৌদি আরবের জাতীয় দিবস কোনটি? — সৌদি আরবের জাতীয় দিবস ২৩ সেপ্টেম্বর।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক স্বাক্ষরতা দিবস উপলক্ষ্যে ১ সেপ্টেম্বর, ২০২১ তারিখে প্রকাশিত তথ্য মতে বাংলাদেশে নিরক্ষরতার শতকরা হার কত? — আন্তর্জাতিক স্বাক্ষরতা দিবস উপলক্ষ্যে ১ সেপ্টেম্বর, ২০২১ তারিখে প্রকাশিত তথ্য অনুযায়ী বাংলাদেশে নিরক্ষরতার হার ২৪.৪% এবং সাক্ষরতার হার ৭৫.৬%।&lt;/li&gt;&lt;li&gt;বিশ্ব গণতন্ত্র দিবস কবে পালিত হয়? — ১৫ সেপ্টেম্বর&lt;/li&gt;&lt;li&gt;11 জুলাই কোন দিবস পালিত হয়? — তারিখ দিবস ১১ জুলাই ২১ সেপ্টেম্বর ১০ ডিসেম্বর ৭ এপ্রিল বিশ্ব জনসংখ্যা দিবস বিশ্ব শান্তি দিবস বিশ্ব মানবাধিকার দিবস বিশ্ব স্বাস্থ্য দিবস&lt;/li&gt;&lt;li&gt;বিশ্ব মানবিক দিবস কোনটি? — ১৯ আগস্ট&lt;/li&gt;&lt;li&gt;'বিশ্ব সাক্ষরতা দিবস' (World literacy Day) পালিত হয়- — ৮ সেপ্টেম্বর&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `প্রতিপাদ্য ও ইতিহাস`, body: `&lt;ul&gt;&lt;li&gt;আন্তর্জাতিক গণতন্ত্র দিবস কোন তারিখে পালিত হয়? — ১৫ সেপ্টেম্বর&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক গণতন্ত্র দিবস কত তারিখে পালিত হয়? — ১৫ সেপ্টেম্বর&lt;/li&gt;&lt;li&gt;'বিশ্ব আদিবাসী দিবস' পালিত হয়ে থাকে- — ৯ আগস্ট&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক ওজোনস্তর সংরক্ষণ দিবস পালিত হয় কত তারিখে? — ১৬ সেপ্টেম্বর&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক যুব দিবস কবে? — আগস্ট ১২&lt;/li&gt;&lt;li&gt;‘_____ সেপ্টেম্বর বিশ্ব সাক্ষরতা দিবস।’ শূন্যস্থান পূরণ করুন। — ৮&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক শান্তি দিবস উদযাপিত হয়- — তারিখ দিবস ২ জানুয়ারী ১১ ফেব্রুয়ারী মার্চের ২য় সোমবার ৮ মার্চ ১৫ মার্চ মার্চের শেষ শনিবার ২ এপ্রিল ৭ এপ্রিল ৮ মে ২৮ মে ৫ জুন ১১ জুলাই ১৭ জুলাই ৯ আগস্ট ৮ সেপ্টেম্বর ২১ সেপ্টেম্বর ২৭ সেপ্টেম্বর ২৯ সেপ্টেম্বর ১৫ অক্টোবর ২৪…&lt;/li&gt;&lt;li&gt;বিশ্ব মানবিক দিবস- — ১৯ আগস্ট জাতিসংঘের নির্দেশনায় প্রতি বৎসর ঊনিশে আগস্ট সারা বিশ্বে উদযাপিত হয় - বিশ্ব মানবতা দিবস (ইংরেজি: World Humanitarian Day)।&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `মনে রাখার তথ্য`, body: `&lt;ul&gt;&lt;li&gt;When is international cooperative Day celebrated? — First Saturday of July&lt;/li&gt;&lt;li&gt;'বিশ্ব শান্তি দিবস' কোন তারিখে পালন করা হয়? — প্রতি বছর ২১ সেপ্টেম্বর সারা বিশ্বে জাতিসংঘ ঘোষিত আন্তর্জাতিক শান্তি দিবস (International Day of Peace) পালন করা হয়।&lt;/li&gt;&lt;li&gt;‘বিশ্ব আদিবাসী দিবস' পালিত হয়ে থাকে- — ৯ আগস্ট জাতিসংঘ ১৯৮২ সালে সর্বপ্রথম আদিবাসীদের স্বীকৃতি দিয়ে ১৯৯৩ সালকে 'আন্তর্জাতিক বিশ্ব আদিবাসী জনগোষ্ঠী বর্ষ এবং ১৯৯৫-২০০৪ সাল 'আন্তর্জাতিক বিশ্ব আদিবাসী জনগোষ্ঠী দশক' ঘোষণা করে।&lt;/li&gt;&lt;li&gt;মার্কিন যুক্তরাষ্ট্রের জাতীয় দিবস কোনটি? — ৪ জুলাই&lt;/li&gt;&lt;li&gt;International Day of Friendship is observed globally on- — 30 July&lt;/li&gt;&lt;li&gt;বিশ্ব মানবতা দিবস কবে? — জাতিসংঘ ঘোষিত বিশ্ব মানবতা দিবস (World Humanitarian Day) প্রতি বছর ১৯ আগস্ট পালিত হয়।&lt;/li&gt;&lt;li&gt;জাতিসংঘ ঘোষিত 'শান্তি দিবস' পালিত হয়- — ২১ সেপ্টেম্বর&lt;/li&gt;&lt;li&gt;'বিশ্ব জনসংখ্যা দিবস' (World Population Day) উদযাপিত হয় - — ১১ জুলাই&lt;/li&gt;&lt;/ul&gt;` }
+        ],
+        examFacts: [
+          `আন্তর্জাতিক শান্তি দিবস উদযাপিত হয়- — তারিখ দিবস ২ জানুয়ারী ১১ ফেব্রুয়ারী মার্চের ২য় সোমবার ৮ মার্চ ১৫ মার্চ মার্চের শেষ শনিবার ২ এপ্রিল ৭ এপ্রিল ৮ মে ২৮ মে ৫ জুন ১১ জুলাই ১৭ জুলাই ৯ আগস্ট ৮ সেপ্টেম্বর ২১ সেপ্টেম্বর ২৭ সেপ্টেম্বর ২৯ সেপ্টেম্বর ১৫ অক্টোবর ২৪…`,
+          `'বিশ্ব বাঘ দিবস' কবে পালিত হয়? — প্রতিবছর ২৯ জুলাই বিশ্ব বাঘ দিবস পালিত হয়।`,
+          `জাতিসংঘ ঘোষিত শান্তি দিবস পালিত হয়- — জাতিসংঘ ঘোষিত আন্তর্জাতিক শান্তি দিবস প্রতিবছর ২১ সেপ্টেম্বর পালিত হয়।`,
+          `বিশ্ব শান্তি দিবস' কোন তারিখে পালন করা হয়? — প্রতি বছর ২১ সেপ্টেম্বর সারা বিশ্বে বিশ্ব শান্তি দিবস পালিত হয়।`
+        ],
+        conflictNote: `কিছু দিবসের তারিখ উৎসের প্রশ্নে মাসের নামে দেওয়া; নির্দিষ্ট তারিখ সারণিতে দেওয়া হয়েছে।`,
+        tableCaption: `জুলাই–সেপ্টেম্বরের দিবসসমূহ — গুরুত্বপূর্ণ তথ্যের সারণি`,
+        tableHeaders: [`দিবস`, `তারিখ`, `তথ্য`],
+        tableRows: [
+          [`'জাতীয় জ্বালানি নিরাপত্তা দিবস'`, `৯ আগস্ট`, `জাতীয় জ্বালানি নিরাপত্তা দিবস পালিত হয় ৯ আগস্ট।`],
+          [`'বিশ্ব বাঘ দিবস'`, `২৯ জুলাই`, `প্রতিবছর ২৯ জুলাই বিশ্ব বাঘ দিবস পালিত হয়।`],
+          [`সৌদি আরবের জাতীয় দিবস`, `২৩ সেপ্টেম্বর`, `সৌদি আরবের জাতীয় দিবস ২৩ সেপ্টেম্বর।`],
+          [`আন্তর্জাতিক স্বাক্ষরতা দিবস উপলক্ষ্যে ১ সেপ্টেম্বর, ২০২১…`, `—`, `আন্তর্জাতিক স্বাক্ষরতা দিবস উপলক্ষ্যে ১ সেপ্টেম্বর, ২০২১ তারিখে প্রকাশিত তথ্য অনুযায়ী বাংলাদেশে নিরক্ষরতার হার ২৪.৪% এবং সাক্ষরতার হার ৭৫.৬%।`],
+          [`বিশ্ব জনসংখ্যা দিবস`, `—`, `তারিখ দিবস ১১ জুলাই ২১ সেপ্টেম্বর ১০ ডিসেম্বর ৭ এপ্রিল বিশ্ব জনসংখ্যা দিবস বিশ্ব শান্তি দিবস বিশ্ব মানবাধিকার দিবস বিশ্ব স্বাস্থ্য দিবস`],
+          [`বিশ্ব তথ্য অধিকার দিবস`, `২৮ সেপ্টেম্বর`, `বিশ্বের আরো কয়েকটি গুরুত্বপূর্ণ দিবস: ৮ মার্চ বিশ্ব নারী দিবস ১১ জুলাই বিশ্ব জনসংখ্যা দিবস ৭ এপ্রিল বিশ্ব স্বাস্থ্য দিবস ৮ সেপ্টেম্বর বিশ্ব সাক্ষরতা…`],
+          [`জাতিসংঘ ঘোষিত শান্তি দিবস পালিত হয়`, `২১ সেপ্টেম্বর`, `জাতিসংঘ ঘোষিত আন্তর্জাতিক শান্তি দিবস প্রতিবছর ২১ সেপ্টেম্বর পালিত হয়।`],
+          [`আন্তর্জাতিক শান্তি দিবস উদযাপিত হয়`, `২১ সেপ্টেম্বর`, `তারিখ দিবস ২ জানুয়ারী ১১ ফেব্রুয়ারী মার্চের ২য় সোমবার ৮ মার্চ ১৫ মার্চ মার্চের শেষ শনিবার ২ এপ্রিল ৭ এপ্রিল ৮ মে ২৮ মে ৫ জুন ১১ জুলাই ১৭ জুলাই ৯…`],
+          [`বিশ্ব মানবিক দিবস`, `১৯ আগস্ট`, `জাতিসংঘের নির্দেশনায় প্রতি বৎসর ঊনিশে আগস্ট সারা বিশ্বে উদযাপিত হয় - বিশ্ব মানবতা দিবস (ইংরেজি: World Humanitarian Day)।`],
+          [`বিশ্ব শান্তি দিবস' কোন তারিখে পালন করা হয়`, `২১ সেপ্টেম্বর`, `প্রতি বছর ২১ সেপ্টেম্বর সারা বিশ্বে বিশ্ব শান্তি দিবস পালিত হয়।`],
+          [`'বিশ্ব শান্তি দিবস' কোন তারিখে পালন করা হয়`, `২১ সেপ্টেম্বর`, `প্রতি বছর ২১ সেপ্টেম্বর সারা বিশ্বে জাতিসংঘ ঘোষিত আন্তর্জাতিক শান্তি দিবস (International Day of Peace) পালন করা হয়।`],
+          [`‘বিশ্ব আদিবাসী দিবস' পালিত হয়ে থাকে`, `৯ আগস্ট`, `জাতিসংঘ ১৯৮২ সালে সর্বপ্রথম আদিবাসীদের স্বীকৃতি দিয়ে ১৯৯৩ সালকে 'আন্তর্জাতিক বিশ্ব আদিবাসী জনগোষ্ঠী বর্ষ এবং ১৯৯৫-২০০৪ সাল 'আন্তর্জাতিক বিশ্ব আদিবাসী…`],
+          [`বিশ্ব মানবতা দিবস`, `১৯ আগস্ট`, `জাতিসংঘ ঘোষিত বিশ্ব মানবতা দিবস (World Humanitarian Day) প্রতি বছর ১৯ আগস্ট পালিত হয়।`],
+          [`আন্তর্জাতিক সমবায় দিবস`, `জুলাই মাসের ১ম শনিবার`, `আন্তর্জাতিক সমবায় দিবস হল সমবায় আন্দোলনের একটি বার্ষিক উদযাপন, যা ১৯২৩ সাল থেকে আন্তর্জাতিক সমবায় জোট দ্বারা জুলাই মাসের প্রথম শনিবার পালন করা হয়।`]
+        ],
+        summaryLine: `১১ জুলাই বিশ্ব জনসংখ্যা দিবস; ৮ সেপ্টেম্বর আন্তর্জাতিক সাক্ষরতা দিবস; ১৫ সেপ্টেম্বর বিশ্ব গণতন্ত্র দিবস।`
+      },
+      {
+        id: `sec4`, num: `৪`, title: `অক্টোবর–ডিসেম্বরের দিবসসমূহ`, lead: `বছরের শেষ তিন মাসের দিবসগুলো — বিশ্ব শিক্ষক দিবস, শিশু দিবস, মানবাধিকার দিবসসহ গুরুত্বপূর্ণ দিনগুলো।`, visualHtml: ``,
+        accordions: [
+          { title: `দিবস ও তারিখ`, body: `&lt;ul&gt;&lt;li&gt;নিচের কোন দিনটি 'বিশ্ব শিক্ষক দিবস' হিসেবে পালিত হয়? — ৫ অক্টোবর বিশ্ব শিক্ষক দিবস।&lt;/li&gt;&lt;li&gt;'বিশ্ব মানসিক স্বাস্থ্য' দিবস কবে পালিত হয়? — মানসিক স্বাস্থ্য বিষয়ে সচেতনতা বৃদ্ধির জন্য প্রতিবছর ১০ অক্টোবর বিশ্ব মানসিক স্বাস্থ্য দিবস পালিত হয়।&lt;/li&gt;&lt;li&gt;অক্টোবর মাসের প্রথম সোমবার - — অক্টোবর মাসের প্রথম সোমবার পালিত হয় বিশ্ব প্রতিবেশ দিবস (World Habitat Day)।&lt;/li&gt;&lt;li&gt;বিশ্ব হাত ধোয়া দিবস পালন করা হয় - — বিশ্ব হাত ধোয়া দিবস প্রতি বছর ১৫ অক্টোবর পালন করা হয়।&lt;/li&gt;&lt;li&gt;প্রতিবছর কত তারিখে ‘আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস’ পালিত হয়? — প্রতিবছর ২৯ নভেম্বর ‘আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস’ পালিত হয়।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক দুর্যোগ প্রশমন দিবস কত তারিখ? — ১৩ অক্টোবর&lt;/li&gt;&lt;li&gt;'বিশ্ব ডাক দিবস' কত তারিখ? — ৯ অক্টোবর&lt;/li&gt;&lt;li&gt;বিশ্ব হাত ধোয়া দিবস কত তারিখে পালন করা হয়? — ১৫ অক্টোবর&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `প্রতিপাদ্য ও ইতিহাস`, body: `&lt;ul&gt;&lt;li&gt;বিশ্ব দুর্নীতিবিরোধী দিবস পালিত হয় কবে? — ৯ ডিসেম্বর&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক শিক্ষক দিবস- — তারিখ ও দিবসের নাম: তারিখ দিবস ১৮ ডিসেম্বর আন্তর্জাতিক অভিবাসী দিবস ১০ ডিসেম্বর বিশ্ব মানবাধিকার দিবস ২৪ অক্টোবর জাতিসংঘ দিবস ৫ অক্টোবর আন্তর্জাতিক শিক্ষক দিবস&lt;/li&gt;&lt;li&gt;বিশ্ব কন্যা শিশু দিবস কবে পালিত হয়- — ১১ অক্টোবর&lt;/li&gt;&lt;li&gt;বিশ্ব শিক্ষক দিবস পালিত হয় কত তারিখে ? — ১৯৯৫ সাল থেকে প্রতিবছর ৫ অক্টোবর বিশ্বব্যাপী পালিত হয়ে থাকে বিশ্ব শিক্ষক দিবস।&lt;/li&gt;&lt;li&gt;বিশ্ব মানবাধিকার দিবস পালিত হয় কোন তারিখে? — ১০ ডিসেম্বর&lt;/li&gt;&lt;li&gt;কোন দিনটিকে 'International Civil Aviation Day' হিসাবে পালন করা হয়? — ৭ ডিসেম্বর আন্তর্জাতিক বেসামরিক বিমান চলাচল সংস্থা (ইংরেজি: International Civil Aviation Organization সংক্ষেপে আইসিএও; ICAO) জাতিসংঘের একটি বিশেষায়িত সংস্থা, যা বেসামরিক বিমান চলাচল সংক্রান্ত সকল বিষয় তদারকি করে।&lt;/li&gt;&lt;li&gt;বিশ্ব ডাক দিবস- — বিশ্ব ডাক দিবস ৯ অক্টোবর পালিত হয়।&lt;/li&gt;&lt;li&gt;প্রতি বছর অক্টোবর মাসের কোন দিন বিশ্ব প্রতিবেশ দিবস পালিত হয়ে থাকে? — প্রতি বছর অক্টোবর মাসের প্রথম সোমবার বিশ্ব প্রতিবেশ দিবস (World Habitat Day) পালিত হয়।&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `মনে রাখার তথ্য`, body: `&lt;ul&gt;&lt;li&gt;জাতিসংঘ ফিলিস্তিন দিবস পালন করে- — ১৯৭৭ সালে জাতিসংঘের সাধারণ পরিষদ ২৯ নভেম্বরকে ফিলিস্তিনি জনগণের সাথে সংহতি প্রদর্শনস্বরূপ “আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস" হিসেবে গ্রহণ করে।&lt;/li&gt;&lt;li&gt;বিশ্ব মানসিক স্বাস্থ্য দিবস- — ১০ অক্টোবর&lt;/li&gt;&lt;li&gt;বিশ্ব খাদ্য দিবস পালিত হয়? — ১৬ অক্টোবর&lt;/li&gt;&lt;li&gt;বিশ্ব মান দিবস প্রতিপালিত হয় প্রতি বছর- — ১৪ অক্টোবর&lt;/li&gt;&lt;li&gt;বিশ্ব মৃত্তিকা দিবস কত তারিখ পালিত হয়? — ৫ই ডিসেম্বর&lt;/li&gt;&lt;li&gt;Which day is observed as 'World Human Rights Day"? (কোন দিনে বিশ্ব মানবাধিকার দিবস পালনকরা হয়?) — 10 December&lt;/li&gt;&lt;li&gt;যে দিনটি মানবাধিকার দিবস হিসেবে পালিত হয়- — ১০ ডিসেম্বর&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক নারী নির্যাতন বিলোপ দিবস কোনটি? — ২৫ নভেম্বর&lt;/li&gt;&lt;/ul&gt;` }
+        ],
+        examFacts: [
+          `কোন দিনটিকে 'International Civil Aviation Day' হিসাবে পালন করা হয়? — ৭ ডিসেম্বর আন্তর্জাতিক বেসামরিক বিমান চলাচল সংস্থা (ইংরেজি: International Civil Aviation Organization সংক্ষেপে আইসিএও; ICAO) জাতিসংঘের একটি বিশেষায়িত সংস্থা, যা বেসামরিক বিমান চলাচল…`,
+          `প্রতিবছর কত তারিখে ‘আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস’ পালিত হয়? — প্রতিবছর ২৯ নভেম্বর ‘আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস’ পালিত হয়।`,
+          `'বিশ্ব মানসিক স্বাস্থ্য' দিবস কবে পালিত হয়? — মানসিক স্বাস্থ্য বিষয়ে সচেতনতা বৃদ্ধির জন্য প্রতিবছর ১০ অক্টোবর বিশ্ব মানসিক স্বাস্থ্য দিবস পালিত হয়।`,
+          `অক্টোবর মাসের প্রথম সোমবার - — অক্টোবর মাসের প্রথম সোমবার পালিত হয় বিশ্ব প্রতিবেশ দিবস (World Habitat Day)।`
+        ],
+        conflictNote: `শিক্ষক দিবস ও শিশু দিবসের আশপাশের তারিখগুলো (৩, ৪, ৫, ৬ অক্টোবর) গুলিয়ে যায় — সারণিতে পাশাপাশি তারিখগুলো একসঙ্গে দেওয়া হয়েছে।`,
+        tableCaption: `অক্টোবর–ডিসেম্বরের দিবসসমূহ — গুরুত্বপূর্ণ তথ্যের সারণি`,
+        tableHeaders: [`দিবস`, `তারিখ`, `তথ্য`],
+        tableRows: [
+          [`নিচের 'বিশ্ব শিক্ষক দিবস' হিসেবে`, `৫ অক্টোবর`, `৫ অক্টোবর বিশ্ব শিক্ষক দিবস।`],
+          [`'বিশ্ব মানসিক স্বাস্থ্য' দিবস`, `১০ অক্টোবর`, `মানসিক স্বাস্থ্য বিষয়ে সচেতনতা বৃদ্ধির জন্য প্রতিবছর ১০ অক্টোবর বিশ্ব মানসিক স্বাস্থ্য দিবস পালিত হয়।`],
+          [`অক্টোবর মাসের প্রথম সোমবার`, `—`, `অক্টোবর মাসের প্রথম সোমবার পালিত হয় বিশ্ব প্রতিবেশ দিবস (World Habitat Day)।`],
+          [`প্রতিবছর কত তারিখে ‘আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস’`, `২৯ নভেম্বর`, `প্রতিবছর ২৯ নভেম্বর ‘আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস’ পালিত হয়।`],
+          [`ইউনেস্কো কোন তারিখে ২১ শে ফেব্রুয়ারিকে আন্তর্জাতিক মাতৃভাষা…`, `১৭ নভেম্বর ১৯৯৯`, `১৯৯৯ খ্রিষ্টাব্দের ১৭ নভেম্বর ইউনেস্কোর প্যারিসে অনুষ্ঠিত অধিবেশনে প্রস্তাব উত্থাপন করা হয় ও এতে ১৮৮টি দেশ সমর্থন জানালে একুশে ফেব্রুয়ারিকে…`],
+          [`বিশ্ব মানবাধিকার দিবস পালিত হয়`, `১০ ডিসেম্বর`, `মানবাধিকার দিবস জাতিসংঘের নির্দেশনায় বিশ্বের সকল দেশে প্রতি বছর ১০ ডিসেম্বর পালিত হয়।`],
+          [`আন্তর্জাতিক শিক্ষক দিবস`, `৫ অক্টোবর`, `তারিখ ও দিবসের নাম: তারিখ দিবস ১৮ ডিসেম্বর আন্তর্জাতিক অভিবাসী দিবস ১০ ডিসেম্বর বিশ্ব মানবাধিকার দিবস ২৪ অক্টোবর জাতিসংঘ দিবস ৫ অক্টোবর আন্তর্জাতিক…`],
+          [`বিশ্ব শিক্ষক দিবস পালিত হয় কত তারিখে`, `৫ অক্টোবর`, `১৯৯৫ সাল থেকে প্রতিবছর ৫ অক্টোবর বিশ্বব্যাপী পালিত হয়ে থাকে বিশ্ব শিক্ষক দিবস।`],
+          [`কে 'International Civil Aviation Day' হিসাবে পালন করা হয়`, `৭ ডিসেম্বর`, `আন্তর্জাতিক বেসামরিক বিমান চলাচল সংস্থা (ইংরেজি: International Civil Aviation Organization সংক্ষেপে আইসিএও; ICAO) জাতিসংঘের একটি বিশেষায়িত সংস্থা, যা…`],
+          [`'বিশ্ব মানবাধিকার দিবস'`, `১০ ডিসেম্বর`, `জাতিসংঘের নির্দেশনায় ১০ ডিসেম্বর বিশ্বের প্রতিটি দেশে মানবাধিকার দিবস হিসেবে পালন করা হয়ে থাকে।`],
+          [`আন্তর্জাতিক দুর্নীতিবিরোধী দিবস কত তারিখ`, `৯ ডিসেম্বর`, `আন্তর্জাতিক দুর্নীতিবিরোধী দিবস দুর্নীতি বিরোধী জনসচেতনতা বৃদ্ধির জন্য ৩১ অক্টোবর ২০০৩ তারিখে জাতিসংঘের দুর্নীতির বিরুদ্ধে কনভেনশন পাস হওয়ার পর থেকে…`],
+          [`জাতিসংঘ ফিলিস্তিন দিবস পালন করে`, `২৯ নভেম্বর`, `১৯৭৭ সালে জাতিসংঘের সাধারণ পরিষদ ২৯ নভেম্বরকে ফিলিস্তিনি জনগণের সাথে সংহতি প্রদর্শনস্বরূপ “আন্তর্জাতিক ফিলিস্তিন সংহতি দিবস" হিসেবে গ্রহণ করে।`],
+          [`কোন সাল থেকে ১০ ডিসেম্বর বিশ্ব মানবাধিকার দিবস' পালন শুরু হয়`, `—`, `১৯৪৮ সাল থেকে প্রতি বৎসরের ১০ই ডিসেম্বর দিবসটি যথাযোগ্য মর্যাদা ও গুরুত্বের সাথে বিশ্বব্যাপী পালিত হয়।`],
+          [`মানবাধিকার দিবস পালিত হয়`, `১০ ডিসেম্বর`, `১৯৪৮ সালের ১০ ডিসেম্বর জাতিসংঘ সাধারণ পরিষদে সর্বজনীন মানবাধিকার ঘোষণাপত্র গৃহীত হয়; তাই প্রতিবছর ১০ ডিসেম্বর মানবাধিকার দিবস পালিত হয়।`]
+        ],
+        summaryLine: `৫ অক্টোবর বিশ্ব শিক্ষক দিবস; ১০ ডিসেম্বর বিশ্ব মানবাধিকার দিবস; ২০ নভেম্বর বিশ্ব শিশু অধিকার দিবস।`
+      },
+      {
+        id: `sec5`, num: `৫`, title: `দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`, lead: `কোন দিবস কবে থেকে শুরু, কে প্রস্তাব করেছিলেন, প্রতিপাদ্য কী ছিল — তারিখের বাইরের গুরুত্বপূর্ণ তথ্যগুলো।`, visualHtml: ``,
+        accordions: [
+          { title: `দিবস ও তারিখ`, body: `&lt;ul&gt;&lt;li&gt;কৃষি দিবস কবে পালন করা হয় - — বাংলাদেশে কৃষি দিবস পালিত হয় পহেলা অগ্রহায়ণ (১৫ নভেম্বর)।&lt;/li&gt;&lt;li&gt;বিশ্ব নিরাপদ সড়ক সপ্তাহ - ২০১৯ এর স্লোগান কী? — জীবন বাঁচান, আওয়াজ তুলুন ব্যাখ্যা দেওয়া নেই&lt;/li&gt;&lt;li&gt;বিশ্ব পরিবেশ দিবস প্রথম উদযাপন করা হয় কত সালে? — প্রথম বিশ্ব পরিবেশ দিবস উদযাপন করা হয় ১৯৭৩ সালে।&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক 'বন বর্ষ' ঘোষণা করা হয়েছিল কোন সাল কে? — ২০১১ সাল আন্তর্জাতিক বন বর্ষ।&lt;/li&gt;&lt;li&gt;প্রথম বিশ্ব পরিবেশ দিবস কত সালে উদ্‌যাপিত হয়? — প্রথম বিশ্ব পরিবেশ দিবস ১৯৭৩ সালের ৫ জুন উদ্‌যাপিত হয়।&lt;/li&gt;&lt;li&gt;'World day against Trafficking, 2021' এর প্রতিপাদ্য কী ছিল? — ২০২১ সালের 'World day against Trafficking'-এর প্রতিপাদ্য ছিল Victims' voice lead the way।&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `প্রতিপাদ্য ও ইতিহাস`, body: `&lt;ul&gt;&lt;li&gt;What is the duration of the 'International Decade for Action : Water for Sustainable Development? — 2018-2028&lt;/li&gt;&lt;li&gt;'বিশ্ব ডিম দিবস' সর্বপ্রথম কোন সালে পালিত হয়? — ১৯৯৬&lt;/li&gt;&lt;li&gt;SAARC observed a decade (2010-2020) of which of the following? — Intra-Regional Connectivity&lt;/li&gt;&lt;li&gt;জাতিসংঘ 'আদিবাসী বর্ষ' হিসাবে কোন সালকে ঘোষণা করেছে? — ১৯৯৩&lt;/li&gt;&lt;li&gt;গণতন্ত্রের সূচনা হয় কোন দেশে? — গ্রীস&lt;/li&gt;&lt;li&gt;২০১৮ সালের বিশ্ব পরিবেশ দিবসের প্রতিপাদ্য বিষয় কোনটি? — প্লাস্টিক (plastic) দূষণকে পরাজিত করি&lt;/li&gt;&lt;/ul&gt;` },
+          { title: `মনে রাখার তথ্য`, body: `&lt;ul&gt;&lt;li&gt;এ বছর আন্তর্জাতিক সাক্ষরতা দিবসের প্রতিপাদ্য বিষয়- — শান্তির জন্য সাক্ষরতা&lt;/li&gt;&lt;li&gt;কোন দেশ থেকে আরব বসন্তের সূত্রপাত ঘটেছিল? — তিউনেশিয়া আরব বসন্তের সূচনা হয় তিউনিশিয়াতে।&lt;/li&gt;&lt;li&gt;বিশ্ব এইডস দিবসের একটি প্রধান আন্তর্জাতিক প্রতীক হল- — লাল ফিতা&lt;/li&gt;&lt;li&gt;২০২৫-এর বিশ্ব পরিবেশ দিবসের প্রধান থিম কোনটি? — প্লাস্টিক দূষণ&lt;/li&gt;&lt;li&gt;আন্তর্জাতিক ভাষাবর্ষ হিসেবে প্রথম উদযাপন করা হয়- — ২০০৮ সালে&lt;/li&gt;&lt;li&gt;জিএসপি (GSP) এর পূর্ণরূপ কী? — Generalized System of Preference&lt;/li&gt;&lt;/ul&gt;` }
+        ],
+        examFacts: [
+          `'World day against Trafficking, 2021' এর প্রতিপাদ্য কী ছিল? — ২০২১ সালের 'World day against Trafficking'-এর প্রতিপাদ্য ছিল Victims' voice lead the way।`,
+          `বিশ্ব পরিবেশ দিবস প্রথম উদযাপন করা হয় কত সালে? — প্রথম বিশ্ব পরিবেশ দিবস উদযাপন করা হয় ১৯৭৩ সালে।`,
+          `প্রথম বিশ্ব পরিবেশ দিবস কত সালে উদ্‌যাপিত হয়? — প্রথম বিশ্ব পরিবেশ দিবস ১৯৭৩ সালের ৫ জুন উদ্‌যাপিত হয়।`,
+          `কোন দেশ থেকে আরব বসন্তের সূত্রপাত ঘটেছিল? — তিউনেশিয়া আরব বসন্তের সূচনা হয় তিউনিশিয়াতে।`
+        ],
+        conflictNote: `প্রতিপাদ্য (থিম) প্রতিবছর বদলায়; এখানে উল্লিখিত প্রতিপাদ্য সংশ্লিষ্ট সালের।`,
+        tableCaption: `দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য — গুরুত্বপূর্ণ তথ্যের সারণি`,
+        tableHeaders: [`দিবস`, `তারিখ`, `তথ্য`],
+        tableRows: [
+          [`কৃষি দিবস`, `—`, `বাংলাদেশে কৃষি দিবস পালিত হয় পহেলা অগ্রহায়ণ (১৫ নভেম্বর)।`],
+          [`বিশ্ব নিরাপদ সড়ক সপ্তাহ - ২০১৯ এর স্লোগান কী`, `—`, `ব্যাখ্যা দেওয়া নেই`],
+          [`বিশ্ব পরিবেশ দিবস প্রথম উদযাপন করা হয় কত সালে`, `—`, `প্রথম বিশ্ব পরিবেশ দিবস উদযাপন করা হয় ১৯৭৩ সালে।`],
+          [`আন্তর্জাতিক 'বন বর্ষ' ঘোষণা করা হয়েছিল কোন সাল কে`, `—`, `২০১১ সাল আন্তর্জাতিক বন বর্ষ।`],
+          [`প্রথম বিশ্ব পরিবেশ দিবস কত সালে উদ্‌যাপিত হয়`, `—`, `প্রথম বিশ্ব পরিবেশ দিবস ১৯৭৩ সালের ৫ জুন উদ্‌যাপিত হয়।`],
+          [`'World day against Trafficking, 2021' এর প্রতিপাদ্য কী ছিল`, `—`, `২০২১ সালের 'World day against Trafficking'-এর প্রতিপাদ্য ছিল Victims' voice lead the way।`],
+          [`2018-2028`, `—`, `2018-2028`],
+          [`'বিশ্ব ডিম দিবস' সর্বপ্রথম কোন সালে`, `—`, `১৯৯৬`],
+          [`SAARC observed a decade (2010-2020) of which of the…`, `—`, `Intra-Regional Connectivity`],
+          [`জাতিসংঘ 'আদিবাসী বর্ষ' হিসাবে কোন সালকে ঘোষণা করেছে`, `—`, `১৯৯৩`],
+          [`গণতন্ত্রের সূচনা হয় কোন দেশে`, `—`, `গ্রীস`],
+          [`প্লাস্টিক (plastic) দূষণকে পরাজিত করি`, `—`, `প্লাস্টিক (plastic) দূষণকে পরাজিত করি`],
+          [`এ বছর আন্তর্জাতিক সাক্ষরতা দিবসের প্রতিপাদ্য বিষয়`, `—`, `শান্তির জন্য সাক্ষরতা`],
+          [`কোন দেশ থেকে আরব বসন্তের সূত্রপাত ঘটেছিল`, `—`, `আরব বসন্তের সূচনা হয় তিউনিশিয়াতে।`]
+        ],
+        summaryLine: `দিবসের ইতিহাস ও প্রতিপাদ্য থেকেও প্রশ্ন আসে — প্রথম উদযাপনের সাল ও প্রস্তাবকের নাম মনে রাখুন।`
+      }];
+
+    const TIMELINE_EVENTS = [{ year: `২৬ জানুয়ারি`, cat: `q1`, desc: `আন্তর্জাতিক শুল্ক দিবস` },
+      { year: `২৬ জানুয়ারি`, cat: `q1`, desc: `ভারতে প্রজাতন্ত্র দিবস পালিত হয়` },
+      { year: `২৬ জানুয়ারি`, cat: `q1`, desc: `ভারতের প্রজাতান্ত্রিক দিবস` },
+      { year: `১৩ ফেব্রুয়ারি`, cat: `q1`, desc: `কোন তারিখে 'বিশ্ব বেতার দিবস'` },
+      { year: `৩ মার্চ`, cat: `q1`, desc: `ইন্টারন্যাশনাল ওয়াইল্ডলাইফ ডে পালিত হয়` },
+      { year: `২ এপ্রিল`, cat: `q2`, desc: `জাতিসংঘ ঘোষিত বিশ্ব অটিজম সচেতনতা দিবস` },
+      { year: `৭ এপ্রিল`, cat: `q2`, desc: `বিশ্ব স্বাস্থ্য দিবস` },
+      { year: `২২ এপ্রিল`, cat: `q2`, desc: `Earth Day -` },
+      { year: `২২ এপ্রিল`, cat: `q2`, desc: `নিম্নলিখিত International Mother Earth Day` },
+      { year: `২২ এপ্রিল`, cat: `q2`, desc: `বিশ্ব ধরিত্রী দিবস` },
+      { year: `৪ জুলাই`, cat: `q3`, desc: `মার্কিন যুক্তরাষ্ট্রের জাতীয় দিবস` },
+      { year: `৪ জুলাই`, cat: `q3`, desc: `মার্কিন যুক্তরাষ্ট্রের স্বাধীনতা দিবস` },
+      { year: `১১ জুলাই`, cat: `q3`, desc: `'বিশ্ব জনসংখ্যা দিবস' (World Population Day) উদযাপিত হয়` },
+      { year: `২৯ জুলাই`, cat: `q3`, desc: `'বিশ্ব বাঘ দিবস'` },
+      { year: `৯ আগস্ট`, cat: `q3`, desc: `'জাতীয় জ্বালানি নিরাপত্তা দিবস'` },
+      { year: `১ অক্টোবর`, cat: `q4`, desc: `আন্তর্জাতিক প্রবীণ দিবস` },
+      { year: `২ অক্টোবর`, cat: `q4`, desc: `আন্তর্জাতিক অহিংস দিবস` },
+      { year: `৫ অক্টোবর`, cat: `q4`, desc: `আন্তর্জাতিক শিক্ষক দিবস` }];
+
+    const FLASHCARDS = [{ sec: `sec1`, secLabel: `১. জানুয়ারি–মার্চের দিবসসমূহ`, q: `'বিশ্ব পানি দিবস' পালিত হয়-`, a: `২২ মার্চ` },
+      { sec: `sec1`, secLabel: `১. জানুয়ারি–মার্চের দিবসসমূহ`, q: `বিশ্ব যক্ষ্মা দিবস-`, a: `২৪ মার্চ` },
+      { sec: `sec1`, secLabel: `১. জানুয়ারি–মার্চের দিবসসমূহ`, q: `প্রতি বছর কোন তারিখে জাতীয় জনসংখ্যা দিবস পালন করা হয়?`, a: `\\(2\\) ফেব্রুয়ারি — বাংলাদেশে প্রতি বছর ২ ফেব্রুয়ারি জাতীয় জনসংখ্যা দিবস পালিত হয়।` },
+      { sec: `sec2`, secLabel: `২. এপ্রিল–জুনের দিবসসমূহ`, q: `'বিশ্ব তামাকমুক্ত দিবস' প্রতিপালিত হয় প্রতি বছরের -`, a: `৩১ মে` },
+      { sec: `sec2`, secLabel: `২. এপ্রিল–জুনের দিবসসমূহ`, q: `World Environment Day is celebrated on-`, a: `5 June` },
+      { sec: `sec2`, secLabel: `২. এপ্রিল–জুনের দিবসসমূহ`, q: `আন্তর্জাতিক পরিবেশ দিবস কবে?`, a: `৫ জুন — কয়েকটি গুরুত্বপূর্ণ দিবস তারিখসহ নিম্নরূপ: তারিখ দিবস ৪ ফেব্রুয়ারি বিশ্ব ক্যান্সার দিবস ৩ মার্চ বিশ্ব বন্যপ্রাণী দিবস ৮ মার্চ আন্তর্জাতিক নারী দিবস ২১ মার্চ…` },
+      { sec: `sec3`, secLabel: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`, q: `'জাতীয় জ্বালানি নিরাপত্তা দিবস' কত তারিখে পালিত হয়?`, a: `৯ আগস্ট` },
+      { sec: `sec3`, secLabel: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`, q: `‘_____ সেপ্টেম্বর বিশ্ব সাক্ষরতা দিবস।’ শূন্যস্থান পূরণ করুন।`, a: `৮` },
+      { sec: `sec3`, secLabel: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`, q: `বিশ্ব পর্যটন দিবস (World Tourism Day) কবে পালিত হয়?`, a: `২৭ সেপ্টেম্বর` },
+      { sec: `sec4`, secLabel: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`, q: `নিচের কোন দিনটি 'বিশ্ব শিক্ষক দিবস' হিসেবে পালিত হয়?`, a: `৫ অক্টোবর` },
+      { sec: `sec4`, secLabel: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`, q: `আন্তর্জাতিক অভিবাসী দিবস কত তারিখ?`, a: `১৮ ডিসেম্বর` },
+      { sec: `sec4`, secLabel: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`, q: `আন্তর্জাতিক প্রতিবন্ধী দিবস কোনটি?`, a: `৩ ডিসেম্বর` },
+      { sec: `sec5`, secLabel: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`, q: `কৃষি দিবস কবে পালন করা হয় -`, a: `পহেলা অগ্রহায়ণ` },
+      { sec: `sec5`, secLabel: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`, q: `জাতিসংঘ 'আদিবাসী বর্ষ' হিসাবে কোন সালকে ঘোষণা করেছে?`, a: `১৯৯৩` },
+      { sec: `sec5`, secLabel: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`, q: `জিএসপি (GSP) এর পূর্ণরূপ কী?`, a: `Generalized System of Preference` }];
+
+    const QUIZ_QUESTIONS = [{
+        sec: `sec1`, secName: `১. জানুয়ারি–মার্চের দিবসসমূহ`,
+        q: `'বিশ্ব পানি দিবস' পালিত হয়-`,
+        options: [`২৯ জুলাই`, `১৭ জুন`, `২২ এপ্রিল`, `২২ মার্চ`],
+        ans: 3,
+        exp: `'বিশ্ব পানি দিবস' পালিত হয় ২২ মার্চ। বিভিন্ন দিবস: দিবসতারিখ বিশ্ব বাঘ দিবস২৯ জুলাই বিশ্ব পরিবেশ দিবস৫ জুন বিশ্ব ধরিত্রী দিবস২২ এপ্রিল বিশ্ব পর্যটন দিবস২৭ সেপ্টেম্বর বিশ্ব মরুকরণ ও খরা প্রতিরোধ দিবস১৭ জুন`
+      },
+      {
+        sec: `sec1`, secName: `১. জানুয়ারি–মার্চের দিবসসমূহ`,
+        q: `কত তারিখ বিশ্বব্যাপী আন্তর্জাতিক নারী দিবস পালন করা হয়?`,
+        options: [`মার্চের ৫ তারিখ`, `মার্চের ৬ তারিখ`, `মার্চের ৭ তারিখ`, `মার্চের ৮ তারিখ`],
+        ans: 3,
+        exp: `১৯৭৭ সালে জাতিসংঘ ৮ মার্চকে 'আন্তর্জাতিক নারী দিবস' হিসেবে পালনের ঘোষণা দেয়। নারীর প্রতি সব ধরনের বৈষম্য বিলোপ সনদটি 'সিডও' নামে পরিচিত। ১৯৭৯ সালের ডিসেম্বর মাসে জাতিসংঘের সাধারণ পরিষদে এটি গৃহীত হয়। ১৯৮১ সালে ২০টি দেশ সমর্থন করার পর এটি কার্যকর হয়। বাংলাদেশসহ মোট ১৮৯টি দেশ বর্তমানে সনদটির পক্ষভুক্ত।`
+      },
+      {
+        sec: `sec1`, secName: `১. জানুয়ারি–মার্চের দিবসসমূহ`,
+        q: `জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় কবে?`,
+        options: [`৮ মার্চ`, `২১ মার্চ`, `২৪ অক্টোবর`, `৮ এপ্রিল`],
+        ans: 1,
+        exp: `জাতিসংঘের সাধারণ পরিষদের সিদ্ধান্ত অনুযায়ী আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস পালন করা হয় ২১ মার্চ। এই দিনটি ১৯৬০ সালে দক্ষিণ আফ্রিকার শার্পভিলে একটি শান্তিপূর্ণ প্রতিবাদে পুলিশ গুলি চালিয়ে ৬৯ জনকে হত্যা করার স্মরণে পালিত হয়। ১৯৬৬ সালে জাতিসংঘ এই দিনটি আন্তর্জাতিক বর্ণবৈষম্য-বাদ বিরোধী দিবস হিসেবে ঘোষণা করে।`
+      },
+      {
+        sec: `sec1`, secName: `১. জানুয়ারি–মার্চের দিবসসমূহ`,
+        q: `‘বিশ্ব আবহাওয়া দিবস’ পালিত হয়-`,
+        options: [`২৩ মার্চ`, `১১ জুলাই`, `২৭ সেপ্টেম্বর`, `১৬ অক্টোবর`],
+        ans: 0,
+        exp: `সঠিক উত্তর: ২৩ মার্চ।`
+      },
+      {
+        sec: `sec2`, secName: `২. এপ্রিল–জুনের দিবসসমূহ`,
+        q: `'বিশ্ব তামাকমুক্ত দিবস' প্রতিপালিত হয় প্রতি বছরের -`,
+        options: [`২৫ মে`, `২৭ মে`, `২৯ মে`, `৩১ মে`],
+        ans: 3,
+        exp: `বিশ্ব তামাকমুক্ত দিবস প্রতি বছর ৩১ মে পালিত হয়। মনে রাখার তারিখ: ২৫ মে: আর্জেন্টিনা বাংলাদেশকে স্বাধীন দেশ হিসেবে স্বীকৃতি দেয় ২৯ মে: শান্তিরক্ষী দিবস ১ মে: আন্তর্জাতিক শ্রমিক দিবস`
+      },
+      {
+        sec: `sec2`, secName: `২. এপ্রিল–জুনের দিবসসমূহ`,
+        q: `বিশ্ব শরণার্থী দিবস-`,
+        options: [`১০ জুন`, `২০ জুন`, `২৫ জুন`, `২০ জুলাই`],
+        ans: 1,
+        exp: `দিবস (Day) তারিখ (Date) দিবস (Day) তারিখ (Date) বিশ্ব নারী দিবস ৮ মার্চ বিশ্ব জীববৈচিত্র্য দিবস ২২ মে বিশ্ব বন্যপ্রাণী দিবস ৩ মার্চ বিশ্ব তামাক মুক্ত দিবস ৩১ মে বিশ্ব আবহাওয়া দিবস ২৩ মার্চ বিশ্ব রেডক্রস ডে ৮ মে বিশ্ব স্বাস্থ্য দিবস ৭ এপ্রিল বিশ্ব পরিবেশ দিবস ৫ জুন বিশ্ব আর্থ ডে ২২ এপ্রিল বিশ্ব শরণার্থী দিবস ২০ জুন…`
+      },
+      {
+        sec: `sec2`, secName: `২. এপ্রিল–জুনের দিবসসমূহ`,
+        q: `আন্তর্জাতিক জাতিসংঘ শান্তিরক্ষী দিবস কবে?`,
+        options: [`২৮ মার্চ`, `২৯ মে`, `৩০ জুন`, `৩১ জুলাই`],
+        ans: 1,
+        exp: `সঠিক উত্তর: ২৯ মে।`
+      },
+      {
+        sec: `sec2`, secName: `২. এপ্রিল–জুনের দিবসসমূহ`,
+        q: `আন্তর্জাতিক পরিবেশ দিবস কত তারিখে পালিত হয়?`,
+        options: [`৫ মার্চ`, `৪ এপ্রিল`, `২৭ এপ্রিল`, `৫ জুন`],
+        ans: 3,
+        exp: `সঠিক উত্তর: ৫ জুন।`
+      },
+      {
+        sec: `sec3`, secName: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`,
+        q: `'জাতীয় জ্বালানি নিরাপত্তা দিবস' কত তারিখে পালিত হয়?`,
+        options: [`১ আগস্ট`, `৯ আগস্ট`, `১৪ আগস্ট`, `১৮ আগস্ট`],
+        ans: 1,
+        exp: `জাতীয় জ্বালানি নিরাপত্তা দিবস পালিত হয় ৯ আগস্ট। এবছরের প্রতিপাদ্য: বহুমুখী জ্বালানি, সমৃদ্ধ আগামী।`
+      },
+      {
+        sec: `sec3`, secName: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`,
+        q: `বিশ্ব মানবিক দিবস-`,
+        options: [`১৯ আগস্ট`, `২২ এপ্রিল`, `২৩ অক্টোবর`, `১১ ফেব্রুয়ারি`],
+        ans: 0,
+        exp: `জাতিসংঘের নির্দেশনায় প্রতি বৎসর ঊনিশে আগস্ট সারা বিশ্বে উদযাপিত হয় - বিশ্ব মানবতা দিবস (ইংরেজি: World Humanitarian Day)। যাঁরা চরম আত্মত্যাগ করে, মানব সেবায় ব্রতী হয়েছেন, যাঁরা মানব কল্যাণে, মানবের উন্নতি সাধনে নিজেদের জীবন উত্‍‌সর্গ করেছেন জাতিসংঘের ঘোষণা অনুসারে তাঁদের উদ্দেশ্যে বিশ্বজুড়ে অত্যন্ত শ্রদ্ধায় পালিত হয়…`
+      },
+      {
+        sec: `sec3`, secName: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`,
+        q: `বিশ্ব সাক্ষরতা দিবস কোনটি?`,
+        options: [`৮ সেপ্টেম্বর`, `৯ সেপ্টেম্বর`, `১৩ সেপ্টেম্বর`, `১৭ সেপ্টেম্বর`],
+        ans: 0,
+        exp: `সঠিক উত্তর: ৮ সেপ্টেম্বর।`
+      },
+      {
+        sec: `sec3`, secName: `৩. জুলাই–সেপ্টেম্বরের দিবসসমূহ`,
+        q: `আন্তর্জাতিক পুলিশ সহযোগিতা দিবস কবে?`,
+        options: [`৭ সেপ্টেম্বর`, `৮ সেপ্টেম্বর`, `১০ সেপ্টেম্বর`, `১৩ সেপ্টেম্বর`],
+        ans: 0,
+        exp: `সঠিক উত্তর: ৭ সেপ্টেম্বর।`
+      },
+      {
+        sec: `sec4`, secName: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`,
+        q: `নিচের কোন দিনটি 'বিশ্ব শিক্ষক দিবস' হিসেবে পালিত হয়?`,
+        options: [`৪ অক্টোবর`, `৩ অক্টোবর`, `৬ অক্টোবর`, `৫ অক্টোবর`],
+        ans: 3,
+        exp: `৫ অক্টোবর বিশ্ব শিক্ষক দিবস। ৩ অক্টোবর বিশ্ব শিশু দিবস। ৪ অক্টোবর বিশ্ব প্রাণী দিবস। ৬ অক্টোবর জাতীয় জন্ম ও মৃত্যু নিবন্ধন দিবস।`
+      },
+      {
+        sec: `sec4`, secName: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`,
+        q: `'বিশ্ব মানবাধিকার দিবস' কবে?`,
+        options: [`১০ ডিসেম্বর`, `১০ নভেম্বর`, `১০ অক্টোবর`, `১০ জানুয়ারি`],
+        ans: 0,
+        exp: `জাতিসংঘের নির্দেশনায় ১০ ডিসেম্বর বিশ্বের প্রতিটি দেশে মানবাধিকার দিবস হিসেবে পালন করা হয়ে থাকে। ১৯৪৮ সাল থেকে দিবসটি পালিত হয়ে আসছে।`
+      },
+      {
+        sec: `sec4`, secName: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`,
+        q: `We celebrate International Day Child Rights on/ বিশ্ব শিশু অধিকার দিবস পালিত হয়-`,
+        options: [`29th September`, `20th November`, `19th March`, `6th June`],
+        ans: 1,
+        exp: `সঠিক উত্তর: 20th November।`
+      },
+      {
+        sec: `sec4`, secName: `৪. অক্টোবর–ডিসেম্বরের দিবসসমূহ`,
+        q: `বিশ্ব মানসিক স্বাস্থ্য দিবস-`,
+        options: [`৫ সেপ্টেম্বর`, `১০ অক্টোবর`, `২১ নভেম্বর`, `২৫ ডিসেম্বর`],
+        ans: 1,
+        exp: `সঠিক উত্তর: ১০ অক্টোবর।`
+      },
+      {
+        sec: `sec5`, secName: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`,
+        q: `কৃষি দিবস কবে পালন করা হয় -`,
+        options: [`পহেলা পৌষ`, `পহেলা আষাঢ়`, `পহেলা অগ্রহায়ণ`, `পহেলা কার্তিক`],
+        ans: 2,
+        exp: `বাংলাদেশে কৃষি দিবস পালিত হয় পহেলা অগ্রহায়ণ (১৫ নভেম্বর)। স্লোগান: “কৃষিই কৃষ্টি, কৃষিই সমৃদ্ধি”। ২০০৮ সালের ১৫ নভেম্বর প্রথম জাতীয় কৃষি দিবস পালনের জন্য সরকার কর্মসূচি গ্রহণ করে; এরপর থেকে প্রতিবছর পহেলা অগ্রহায়ণ এটি পালিত হচ্ছে।`
+      },
+      {
+        sec: `sec5`, secName: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`,
+        q: `প্রথম বিশ্ব পরিবেশ দিবস কত সালে উদ্‌যাপিত হয়?`,
+        options: [`১৯৭২ সালে`, `১৯৭৪ সালে`, `১৯৭৩ সালে`, `১৯৭১ সালে`],
+        ans: 2,
+        exp: `প্রথম বিশ্ব পরিবেশ দিবস ১৯৭৩ সালের ৫ জুন উদ্‌যাপিত হয়। দিবসটি জাতিসংঘ পরিবেশ কর্মসূচি (UNEP)-এর নেতৃত্বে পালিত হয়। জাতিসংঘ সাধারণ পরিষদ ১৯৭২ সালে এই দিবস প্রতিষ্ঠা করে। ৫ জুন তারিখটি মানব পরিবেশ বিষয়ক স্টকহোম সম্মেলনের প্রথম দিনকে স্মরণ করে নির্ধারিত হয়। একই দিনে গৃহীত প্রস্তাবে UNEP প্রতিষ্ঠিত হয়।`
+      },
+      {
+        sec: `sec5`, secName: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`,
+        q: `SAARC observed a decade (2010-2020) of which of the following?`,
+        options: [`Rights of the child`, `Intra-Regional Connectivity`, `Poverty Alleviation`, `Quality Education`],
+        ans: 1,
+        exp: `সঠিক উত্তর: Intra-Regional Connectivity।`
+      },
+      {
+        sec: `sec5`, secName: `৫. দিবসের ইতিহাস, প্রতিপাদ্য ও বিশেষ তথ্য`,
+        q: `এ বছর আন্তর্জাতিক সাক্ষরতা দিবসের প্রতিপাদ্য বিষয়-`,
+        options: [`শান্তির জন্য সাক্ষরতা`, `উন্নয়নের জন্য সাক্ষরতা`, `গণতন্ত্রের জন্য সাক্ষরতা`, `মানবতার জন্য সাক্ষরতা`],
+        ans: 0,
+        exp: `সঠিক উত্তর: শান্তির জন্য সাক্ষরতা।`
+      }];
+
+    /* অ্যাপের অবস্থা */
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      timelineFilter: `all`,
+      flashcardFilter: `all`,
+      flashcardIndex: 0,
+      flashcardFlipped: false,
+      quizIndex: 0,
+      quizAnswers: [],
+      quizFinished: false
+    };
+
+    let filteredFlashcards = FLASHCARDS.slice();
+    let globalFactsIndex = [];
+
+    function renderAllSections() {
+      const overviewGrid = document.getElementById(`overview-cards-grid`);
+      if (overviewGrid) {
+        overviewGrid.innerHTML = SECTION_DATA.map(sec => `
+          <article class="overview-card">
+            <div>
+              <div class="section-kicker">অধ্যায় ${sec.num}</div>
+              <h3>${sec.title}</h3>
+              <p>${sec.lead}</p>
+            </div>
+            <button type="button" class="card-action-btn" onclick="jumpToSection('${sec.id}')">অধ্যায় পড়ুন</button>
+          </article>
+        `).join(``);
+      }
+
+      globalFactsIndex = [];
+      SECTION_DATA.forEach(sec => {
+        const panel = document.getElementById(`panel-${sec.id}`);
+        if (!panel) return;
+
+        sec.tableRows.forEach(row => {
+          globalFactsIndex.push({
+            secId: sec.id,
+            secLabel: `${sec.num}. ${sec.title}`,
+            topic: row[0],
+            detail: row.slice(1).join(` · `)
+          });
+        });
+
+        const accHtml = sec.accordions.map((acc, idx) => {
+          const isOpen = idx === 0;
+          return `
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion(this)">
+                <span>${acc.title}</span>
+                <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <div class="accordion-body${isOpen ? ` is-open` : ``}">
+                ${acc.body}
+              </div>
+            </div>
+          `;
+        }).join(``);
+
+        const examListHtml = sec.examFacts.map(f => `<li>${f}</li>`).join(``);
+
+        const headersHtml = sec.tableHeaders.map(h => `<th>${h}</th>`).join(``);
+        const rowsHtml = sec.tableRows.map(r => {
+          const cells = r.map((cell, ci) => `<td data-label="${sec.tableHeaders[ci]}">${cell}</td>`).join(``);
+          return `<tr>${cells}</tr>`;
+        }).join(``);
+
+        panel.innerHTML = `
+          <div class="section-header-box">
+            <div class="section-kicker">অধ্যায় ${sec.num}</div>
+            <h2 class="section-title">${sec.title}</h2>
+            <p class="section-lead">${sec.lead}</p>
+          </div>
+          ${sec.visualHtml}
+          <div class="accordion-group">${accHtml}</div>
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>পরীক্ষায় আসে (গুরুত্বপূর্ণ তথ্য)</span>
+            </div>
+            <ul>${examListHtml}</ul>
+          </div>
+          <div class="conflict-note">
+            <div class="conflict-note-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>উৎস-যাচাই ও অসঙ্গতি নিরসন</span>
+            </div>
+            <p>${sec.conflictNote}</p>
+          </div>
+          <div class="table-wrap">
+            <h3 class="table-caption">${sec.tableCaption}</h3>
+            <table class="facts-table">
+              <thead><tr>${headersHtml}</tr></thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <p class="mul-kotha-text">${sec.summaryLine}</p>
+          </div>
+        `;
+      });
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const body = btn.nextElementSibling;
+      if (body) {
+        body.classList.toggle(`is-open`, !expanded);
+      }
+    }
+
+    function switchTab(tabId, shouldSave = true) {
+      appState.activeTab = tabId;
+      document.querySelectorAll(`.tab-btn`).forEach(btn => {
+        const active = btn.getAttribute(`data-tab`) === tabId;
+        btn.classList.toggle(`is-active`, active);
+        btn.setAttribute(`aria-selected`, active ? `true` : `false`);
+      });
+      document.querySelectorAll(`.tab-panel`).forEach(panel => {
+        panel.classList.toggle(`is-active`, panel.id === `panel-${tabId}`);
+      });
+      document.querySelectorAll(`.jump-chip[data-jump-tab]`).forEach(chip => {
+        chip.classList.toggle(`active-chip`, chip.getAttribute(`data-jump-tab`) === tabId);
+      });
+      if (shouldSave) saveState();
+    }
+
+
+    function setupScrollSpy() {
+      var panels = document.querySelectorAll('.tab-panel');
+      var modules = document.querySelectorAll('.interactive-module, .search-panel');
+      if ((!panels.length && !modules.length) || typeof IntersectionObserver === 'undefined') return;
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          var id = entry.target.id;
+          var isModule = entry.target.classList.contains('interactive-module') || entry.target.classList.contains('search-panel');
+          document.querySelectorAll('.jump-chip').forEach(function(chip) { chip.classList.remove('active-chip'); });
+          var sel = null;
+          if (isModule) { sel = document.querySelector('.jump-chip[onclick*="' + id + '"]'); }
+          else { sel = document.querySelector('.jump-chip[data-jump-tab="' + id.replace('panel-', '') + '"]'); }
+          if (sel) sel.classList.add('active-chip');
+        });
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+      panels.forEach(function(p) { observer.observe(p); });
+      modules.forEach(function(m) { observer.observe(m); });
+    }
+
+    function jumpToSection(tabId) {
+      switchTab(tabId);
+      const container = document.getElementById(`main-tabs-bar`);
+      if (container) {
+        container.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function scrollToModule(elId) {
+      const target = document.getElementById(elId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = document.getElementById(`theme-label`);
+      const icon = document.getElementById(`theme-icon`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+      }
+      if (icon) {
+        icon.innerHTML = appState.theme === `dark`
+          ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveState();
+    }
+
+    /* লাইভ অনুসন্ধান */
+    function filterGlobalFacts() {
+      const inputEl = document.getElementById(`global-search-input`);
+      const catEl = document.getElementById(`global-search-category`);
+      const statusEl = document.getElementById(`global-search-status`);
+      const tbodyEl = document.getElementById(`global-search-tbody`);
+      if (!inputEl || !catEl || !statusEl || !tbodyEl) return;
+
+      const query = inputEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+
+      const matches = globalFactsIndex.filter(item => {
+        const catOk = cat === `all` || item.secId === cat;
+        if (!catOk) return false;
+        if (!query) return true;
+        return (
+          item.topic.toLowerCase().includes(query) ||
+          item.detail.toLowerCase().includes(query) ||
+          item.secLabel.toLowerCase().includes(query)
+        );
+      });
+
+      statusEl.textContent = `মোট ${toBn(matches.length)}টি তথ্য পাওয়া গেছে`;
+      if (matches.length === 0) {
+        tbodyEl.innerHTML = `<tr><td colspan="3" data-label="ফলাফল">দুঃখিত, এই অনুসন্ধানে কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন।</td></tr>`;
+        return;
+      }
+      tbodyEl.innerHTML = matches.map(m => `
+        <tr>
+          <td data-label="অধ্যায়">${m.secLabel}</td>
+          <td data-label="বিষয়">${m.topic}</td>
+          <td data-label="মূল তথ্য">${m.detail}</td>
+        </tr>
+      `).join(``);
+    }
+
+    /* সময়রেখা */
+    function renderTimeline(filter, shouldSave = true) {
+      appState.timelineFilter = filter;
+      document.querySelectorAll(`#timeline-filter-row .filter-pill`).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-tl`) === filter);
+      });
+      const list = document.getElementById(`timeline-list`);
+      if (!list) return;
+      const items = TIMELINE_EVENTS.filter(ev => filter === `all` || ev.cat === filter);
+      list.innerHTML = items.map(ev => `
+        <div class="timeline-item">
+          <div class="timeline-date">${ev.year}</div>
+          <p class="timeline-text">${ev.desc}</p>
+        </div>
+      `).join(``);
+      if (shouldSave) saveState();
+    }
+
+    function filterTimeline(cat) {
+      renderTimeline(cat, true);
+    }
+
+    /* ফ্ল্যাশকার্ড */
+    function filterFlashcards(sec, shouldSave = true) {
+      appState.flashcardFilter = sec;
+      filteredFlashcards = sec === `all` ? FLASHCARDS.slice() : FLASHCARDS.filter(c => c.sec === sec);
+      if (appState.flashcardIndex >= filteredFlashcards.length) {
+        appState.flashcardIndex = 0;
+      }
+      appState.flashcardFlipped = false;
+      document.querySelectorAll(`#flashcard-filter-row .filter-pill`).forEach(btn => {
+        btn.classList.toggle(`is-active`, btn.getAttribute(`data-fc`) === sec);
+      });
+      renderFlashcard();
+      if (shouldSave) saveState();
+    }
+
+    function renderFlashcard() {
+      const btn = document.getElementById(`flashcard-btn`);
+      const counter = document.getElementById(`flashcard-counter`);
+      const fTag = document.getElementById(`fc-front-tag`);
+      const fText = document.getElementById(`fc-front-text`);
+      const bTag = document.getElementById(`fc-back-tag`);
+      const bText = document.getElementById(`fc-back-text`);
+      if (!btn || !counter || !fTag || !fText || !bTag || !bText || filteredFlashcards.length === 0) return;
+
+      const card = filteredFlashcards[appState.flashcardIndex] || filteredFlashcards[0];
+      btn.classList.toggle(`is-flipped`, appState.flashcardFlipped);
+      counter.textContent = `কার্ড ${toBn(appState.flashcardIndex + 1)} / ${toBn(filteredFlashcards.length)}`;
+      fTag.textContent = card.secLabel;
+      fText.textContent = card.q;
+      bTag.textContent = `${card.secLabel} · উত্তর`;
+      bText.textContent = card.a;
+    }
+
+    function flipFlashcard() {
+      appState.flashcardFlipped = !appState.flashcardFlipped;
+      renderFlashcard();
+      saveState();
+    }
+
+    function nextFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % filteredFlashcards.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    function prevFlashcard() {
+      if (filteredFlashcards.length === 0) return;
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      appState.flashcardFlipped = false;
+      renderFlashcard();
+      saveState();
+    }
+
+    /* কুইজ */
+    const OPTION_LABELS = [`ক`, `খ`, `গ`, `ঘ`];
+
+    function renderQuiz() {
+      const playArea = document.getElementById(`quiz-play-area`);
+      const resultBox = document.getElementById(`quiz-result-box`);
+      const liveScoreEl = document.getElementById(`quiz-live-score`);
+      if (!playArea || !resultBox || !liveScoreEl) return;
+
+      const currentScore = appState.quizAnswers.reduce((sum, ansIdx, qi) => {
+        return sum + (ansIdx === QUIZ_QUESTIONS[qi].ans ? 1 : 0);
+      }, 0);
+      liveScoreEl.textContent = `বর্তমান স্কোর: ${toBn(currentScore)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+
+      if (appState.quizFinished) {
+        playArea.style.display = `none`;
+        resultBox.classList.add(`is-visible`);
+        renderQuizResults(currentScore);
+        return;
+      }
+
+      playArea.style.display = `block`;
+      resultBox.classList.remove(`is-visible`);
+
+      const qIdx = appState.quizIndex;
+      const qObj = QUIZ_QUESTIONS[qIdx];
+      const userAns = appState.quizAnswers[qIdx];
+      const hasAnswered = typeof userAns === `number`;
+
+      const qCounter = document.getElementById(`quiz-q-counter`);
+      const qSec = document.getElementById(`quiz-q-section`);
+      const pFill = document.getElementById(`quiz-progress-fill`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsWrap = document.getElementById(`quiz-options-container`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbDesc = document.getElementById(`quiz-feedback-desc`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+
+      if (!qCounter || !qSec || !pFill || !qText || !optsWrap || !fbBox || !fbTitle || !fbDesc || !nextBtn) return;
+
+      qCounter.textContent = `প্রশ্ন ${toBn(qIdx + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+      qSec.textContent = `অধ্যায়: ${qObj.secName}`;
+      pFill.style.width = `${((qIdx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      qText.textContent = `${toBn(qIdx + 1)}. ${qObj.q}`;
+
+      optsWrap.innerHTML = qObj.options.map((opt, oi) => {
+        let cls = `quiz-option-btn`;
+        if (hasAnswered) {
+          if (oi === qObj.ans) cls += ` is-correct`;
+          else if (oi === userAns) cls += ` is-wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption(${oi})">
+            <span class="option-badge">${OPTION_LABELS[oi]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      fbBox.className = `quiz-feedback`;
+      if (hasAnswered) {
+        const correct = userAns === qObj.ans;
+        fbBox.classList.add(correct ? `show-correct` : `show-wrong`);
+        fbTitle.textContent = correct ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${OPTION_LABELS[qObj.ans]} (${qObj.options[qObj.ans]})`;
+        fbDesc.textContent = qObj.exp;
+        nextBtn.disabled = false;
+        nextBtn.textContent = qIdx === QUIZ_QUESTIONS.length - 1 ? `চূড়ান্ত ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.textContent = `পরবর্তী প্রশ্ন`;
+      }
+      if (prevBtn) prevBtn.disabled = (qIdx === 0);
+    }
+
+    function selectQuizOption(optIdx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      saveState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizFinished = true;
+      }
+      renderQuiz();
+      saveState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+        renderQuiz();
+        saveState();
+      }
+    }
+
+    function renderQuizResults(score) {
+      const heading = document.getElementById(`quiz-final-heading`);
+      const summary = document.getElementById(`quiz-final-summary`);
+      const tbody = document.getElementById(`quiz-breakdown-tbody`);
+      if (!heading || !summary || !tbody) return;
+
+      const pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+      let remark = `আরও অনুশীলন প্রয়োজন — প্রতিটি অধ্যায়ের সারণি আবার দেখে নিন।`;
+      if (pct >= 85) remark = `অসাধারণ প্রস্তুতি! আপনার বিসিএস প্রিলিমিনারি দখল অত্যন্ত দৃঢ়।`;
+      else if (pct >= 65) remark = `ভালো ফলাফল! তথ্য-যাচাই টীকা ও সারণিগুলো ঝালিয়ে নিলে পূর্ণ নম্বর পাবেন।`;
+
+      heading.textContent = `মোট স্কোর: ${toBn(score)} / ${toBn(QUIZ_QUESTIONS.length)} (${toBn(pct)}%)`;
+      summary.textContent = remark;
+
+      const breakdown = {};
+      SECTION_DATA.forEach(s => {
+        breakdown[s.id] = { label: `${s.num}. ${s.title}`, total: 0, correct: 0 };
+      });
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (breakdown[q.sec]) {
+          breakdown[q.sec].total += 1;
+          if (appState.quizAnswers[idx] === q.ans) {
+            breakdown[q.sec].correct += 1;
+          }
+        }
+      });
+
+      tbody.innerHTML = Object.values(breakdown).map(b => {
+        const rate = b.total > 0 ? Math.round((b.correct / b.total) * 100) : 0;
+        return `
+          <tr>
+            <td data-label="অধ্যায়">${b.label}</td>
+            <td data-label="মোট প্রশ্ন" class="tabular-nums">${toBn(b.total)}টি</td>
+            <td data-label="সঠিক উত্তর" class="tabular-nums">${toBn(b.correct)}টি</td>
+            <td data-label="সাফল্যের হার" class="tabular-nums">${toBn(rate)}%</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      appState.quizFinished = false;
+      renderQuiz();
+      saveState();
+    }
+
+    /* স্ক্রল প্রগ্রেস বার */
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress-bar`);
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    /* notebookAppApi দিয়ে অবস্থা সংরক্ষণ ও পুনরুদ্ধার */
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // স্যান্ডবক্স বাইরে নিরাপদ উপেক্ষা
+      }
+    }
+
+    async function initApp() {
+      renderAllSections();
+      filterGlobalFacts();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // প্রথমবার ব্যবহারের ডিফল্ট অবস্থা থাকবে
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab || `overview`, false);
+      renderTimeline(appState.timelineFilter || `all`, false);
+      filterFlashcards(appState.flashcardFilter || `all`, false);
+      renderQuiz();
+      updateScrollProgress();
+      setupScrollSpy();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+    </script>
+
+<script>
+(function () {
+  var tries = 0;
+  function draw() {
+    var c = document.getElementById("viz-439-items");
+    if (!c || typeof Chart === "undefined") { if (++tries < 10) setTimeout(draw, 300); return; }
+    new Chart(c, { type: "bar", data: { labels: ["জানুয়ারি–মার্চ", "এপ্রিল–জুন", "জুলাই–সেপ্টেম্বর", "অক্টোবর–ডিসেম্বর", "ইতিহাস-প্রতিপাদ্য"], datasets: [{ label: "অবস্থান", data: [24, 24, 24, 24, 18], backgroundColor: "#1f4e5f" }] }, options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, reverse: false } } } });
+  }
+  if (document.readyState === "complete") draw(); else window.addEventListener("load", draw);
+})();
+</script>
+
+</body>
+</html>
