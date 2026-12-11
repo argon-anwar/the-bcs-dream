@@ -1206,6 +1206,7 @@ button, input, select, textarea {
   }
 }
 </style>
+<style>.nav-chip.is-active,.nav-chip.active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}</style>
 </head>
 <body>
 
@@ -1250,7 +1251,7 @@ button, input, select, textarea {
   <main>
 
     <!-- TAB 0: OVERVIEW -->
-    <section class="tab-panel active" data-panel="overview" aria-label="সারসংক্ষেপ">
+    <section class="tab-panel active" id="panel-overview" data-panel="overview" aria-label="সারসংক্ষেপ">
       <div class="section-header">
         <h2 class="section-title">এক নজরে টপিক ও বিসিএস পরীক্ষার গুরুত্ব</h2>
         <span class="section-tag">সারসংক্ষেপ ড্যাশবোর্ড</span>
@@ -1396,7 +1397,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 1: POETRY & PROSODY -->
-    <section class="tab-panel" data-panel="poetry" aria-label="কবিতা ও ছন্দ">
+    <section class="tab-panel" id="panel-poetry" data-panel="poetry" aria-label="কবিতা ও ছন্দ">
       <div class="section-header">
         <h2 class="section-title">০১. কবিতার ধারা, রূপ ও ছন্দ (Poetry &amp; Prosody)</h2>
         <span class="section-tag">কবিতা ও ছন্দ</span>
@@ -1562,7 +1563,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 2: DRAMA & STAGE TERMS -->
-    <section class="tab-panel" data-panel="drama" aria-label="নাটক ও মঞ্চপরিভাষা">
+    <section class="tab-panel" id="panel-drama" data-panel="drama" aria-label="নাটক ও মঞ্চপরিভাষা">
       <div class="section-header">
         <h2 class="section-title">০২. নাটক ও মঞ্চপরিভাষা (Drama &amp; Stage Terms)</h2>
         <span class="section-tag">নাট্যতত্ত্ব</span>
@@ -1731,7 +1732,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 3: FICTION, NON-FICTION & THEMES -->
-    <section class="tab-panel" data-panel="fiction" aria-label="কথাসাহিত্য ও মূলভাব">
+    <section class="tab-panel" id="panel-fiction" data-panel="fiction" aria-label="কথাসাহিত্য ও মূলভাব">
       <div class="section-header">
         <h2 class="section-title">০৩. কথাসাহিত্য, অকথাসাহিত্য ও বিখ্যাত রচনার মূলভাব</h2>
         <span class="section-tag">গদ্য ও থিম</span>
@@ -1930,7 +1931,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 4: FIGURES OF SPEECH & CRITICISM -->
-    <section class="tab-panel" data-panel="figures" aria-label="অলংকার ও সমালোচনাতত্ত্ব">
+    <section class="tab-panel" id="panel-figures" data-panel="figures" aria-label="অলংকার ও সমালোচনাতত্ত্ব">
       <div class="section-header">
         <h2 class="section-title">০৪. অলংকার ও সাহিত্য-সমালোচনার পরিভাষা</h2>
         <span class="section-tag">Figures of Speech</span>
@@ -2103,7 +2104,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 5: LITERARY PERIODS & TIMELINE -->
-    <section class="tab-panel" data-panel="periods" aria-label="সাহিত্যের যুগ ও কালানুক্রম">
+    <section class="tab-panel" id="panel-periods" data-panel="periods" aria-label="সাহিত্যের যুগ ও কালানুক্রম">
       <div class="section-header">
         <h2 class="section-title">০৫. ইংরেজি সাহিত্যের যুগ বিভাজন ও টাইমলাইন</h2>
         <span class="section-tag">৪৫০ — বর্তমান</span>
@@ -2272,7 +2273,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 6: TITLES, PEN NAMES & FULL NAMES -->
-    <section class="tab-panel" data-panel="reference" aria-label="উপাধি, ছদ্মনাম ও গ্রন্থনাম">
+    <section class="tab-panel" id="panel-reference" data-panel="reference" aria-label="উপাধি, ছদ্মনাম ও গ্রন্থনাম">
       <div class="section-header">
         <h2 class="section-title">০৬. লেখকদের উপাধি, ছদ্মনাম, পূর্ণরূপ ও একই নামের গ্রন্থ</h2>
         <span class="section-tag">রেফারেন্স ডিরেক্টরি</span>
@@ -2490,7 +2491,7 @@ button, input, select, textarea {
     </section>
 
     <!-- TAB 7: 20-QUESTION INTERACTIVE QUIZ -->
-    <section class="tab-panel" data-panel="quiz" aria-label="বিসিএস কুইজ অনুশীলন">
+    <section class="tab-panel" id="panel-quiz" data-panel="quiz" aria-label="বিসিএস কুইজ অনুশীলন">
       <div class="section-header">
         <h2 class="section-title">০৭. পূর্ণাঙ্গ বিসিএস কুইজ পরীক্ষা (২০টি প্রশ্ন)</h2>
         <span class="section-tag">তাৎক্ষণিক মূল্যায়ন</span>
@@ -3049,5 +3050,61 @@ async function initApp() {
 
 document.addEventListener(`DOMContentLoaded`, initApp);
 </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
 </body>
 </html>
