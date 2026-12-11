@@ -1,0 +1,2662 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>সরল ঘনবস্তু ও ঘনবস্তুর আয়তন — বিসিএস প্রস্তুতি সহায়িকা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* ১. মূল রঙ ও পৃষ্ঠতল (Briefing প্যালেট — উষ্ণ কাগজ ও গভীর টিল) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5459;
+
+      --outline: #1f4e5f;
+      --outline-variant: #dedad0;
+
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #153c4a;
+      --tertiary: #785008;
+      --soft-highlight: #f5e6c4;
+      --teal-wash: #e8f1f3;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-wash: #fdeceb;
+      --positive: #1f6b48;
+      --positive-wash: #e5f3ec;
+      --warning: #8a5a00;
+      --focus: #1f4e5f;
+
+      /* ডেটা সিরিজ */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* ফন্ট রোল */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', sans-serif;
+
+      /* টাইপ স্কেল */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.975rem, 0.94rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* স্পেসিং স্কেল */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* আকার ও প্রভাব */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+      --section-rule: 2px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 3px rgb(23 24 26 / 0.05), 0 4px 12px rgb(23 24 26 / 0.04);
+
+      /* মোশন */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #14181d;
+      --surface-container-low: #1b2128;
+      --surface-container: #222931;
+      --surface-container-high: #2b343e;
+
+      --on-surface: #efede6;
+      --on-surface-variant: #b3b9c0;
+
+      --outline: #5da9bf;
+      --outline-variant: #323c47;
+
+      --primary: #5da9bf;
+      --on-primary: #11161b;
+      --primary-container: #e6b012;
+      --on-primary-container: #14181d;
+      --secondary: #8bc6d8;
+      --tertiary: #f0c24b;
+      --soft-highlight: #2e2919;
+      --teal-wash: #1b2c33;
+      --error: #f27c72;
+      --on-error: #1b1212;
+      --error-wash: #341e1d;
+      --positive: #63c795;
+      --positive-wash: #192d24;
+      --warning: #f0c24b;
+      --focus: #5da9bf;
+      --card-shadow: 0 2px 6px rgb(0 0 0 / 0.25);
+    }
+
+    /* বেস রিসেট */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* স্ক্রল প্রগ্রেস বার (হেডারের অংশ হিসেবে শীর্ষে স্থির নয়, বা পাতলা ইনডিকেটর) */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    .page-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* হেডার */
+    .site-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .theme-btn:hover { background: var(--surface-container-high); }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs);
+      color: var(--secondary);
+    }
+    .intro-lead {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .digit {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* স্ট্যাটাস সারসংক্ষেপ রো */
+    .header-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .metric-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .metric-val {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+
+    /* স্টিকি সেকশন চিপস (মোবাইলে ভাঁজ হয়ে নিচে নামবে, কোনো অনুভূমিক স্ক্রল নয়) */
+    .sticky-chips-bar {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-md);
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .nav-chip {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--teal-wash);
+    }
+    .nav-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgb(31 78 95 / 0.25);
+    }
+
+    /* ট্যাব নেভিগেশন (মূল বিভাগসমূহ) */
+    .tabs-panel {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .tabs-title {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) var(--space-xs);
+    }
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container-high); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+
+    /* লাইভ সার্চ বার */
+    .search-box-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .search-field {
+      flex: 1 1 260px;
+    }
+    .input-label {
+      display: block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+    .text-input:focus, .select-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+
+    .search-results-panel {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .search-results-panel[hidden] { display: none; }
+
+    /* সেকশন কার্ড */
+    .section-view {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .section-view.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-index {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--teal-wash);
+      color: var(--secondary);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .section-intro {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    /* দুই-কলাম লেআউট: ডায়াগ্রাম ও মূল তথ্য */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      align-items: start;
+    }
+    .diagram-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .info-card.highlight {
+      border-left-color: var(--primary-container);
+      background: var(--soft-highlight);
+    }
+    .formula-display {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--secondary);
+      margin: var(--space-xs) 0;
+      word-break: break-word;
+    }
+    .short-note {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* পরীক্ষায় আসে কলআউট */
+    .exam-callout {
+      background: var(--soft-highlight);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .exam-callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .exam-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .exam-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    /* ভ্রান্তি ও সংশোধন বক্স */
+    .conflict-box {
+      background: var(--error-wash);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .conflict-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--error);
+      margin: 0 0 var(--space-xs);
+    }
+    .source-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded);
+      margin-top: var(--space-xs);
+    }
+
+    /* মূল কথা সারাংশ */
+    .key-takeaway {
+      background: var(--teal-wash);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+    }
+
+    /* টেবিল (ডেস্কটপে টেবিল, ৩৬০ পিক্সেল মোবাইলে স্ট্যাকড কার্ড) */
+    .table-wrap {
+      margin-bottom: var(--space-lg);
+    }
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .facts-table th {
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: left;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 2px solid var(--outline);
+    }
+    .facts-table td {
+      padding: 0.65rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      word-break: break-word;
+    }
+    .facts-table tr:last-child td { border-bottom: none; }
+    .facts-table tr.hidden-row { display: none; }
+
+    /* অ্যাকর্ডিয়ন */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .accordion-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.75rem 1rem;
+      background: var(--surface-container);
+      border: none;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface-container-high); }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .accordion-panel.open { display: block; }
+
+    /* ইন্টারেক্টিভ ফর্মুলা ক্যালকুলেটর */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .calc-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      background: var(--teal-wash);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .calc-out-item strong {
+      display: block;
+      font-family: var(--font-digit);
+      font-size: 1.15rem;
+      color: var(--secondary);
+    }
+
+    /* ফ্ল্যাশকার্ড */
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: flex-end;
+      margin-bottom: var(--space-md);
+    }
+    .flashcard-stage {
+      perspective: 1000px;
+      max-width: 640px;
+      margin: 0 auto var(--space-md);
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 210px;
+      background: var(--surface-container-low);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .flashcard-btn:hover { background: var(--teal-wash); }
+    .flashcard-btn.flipped {
+      background: var(--soft-highlight);
+      border-color: var(--primary-container);
+    }
+    .fc-side-badge {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .flashcard-btn.flipped .fc-side-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .fc-main-text {
+      font-family: var(--font-subhead);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .fc-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+    }
+
+    /* কুইজ সেকশন */
+    .quiz-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-inner {
+      height: 100%;
+      width: 5%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-text {
+      font-family: var(--font-subhead);
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 1rem;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--teal-wash);
+    }
+    .quiz-opt-btn.correct {
+      background: var(--positive-wash);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.wrong {
+      background: var(--error-wash);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+    }
+    .quiz-feedback.ok {
+      background: var(--positive-wash);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.bad {
+      background: var(--error-wash);
+      border-left-color: var(--error);
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* ফুটার */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      margin-top: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* ৩৬০ পিক্সেল মোবাইল ও ক্ষুদ্র স্ক্রিন রেসপনসিভ নিয়ম */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+      .site-header, .section-card, .search-box-card {
+        padding: var(--space-md);
+      }
+      .btn, .theme-btn, .tab-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .tab-list {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .chips-wrap .nav-chip {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+      /* টেবিল স্ট্যাকড কার্ডে রূপান্তর */
+      .facts-table thead {
+        display: none;
+      }
+      .facts-table, .facts-table tbody, .facts-table tr, .facts-table td {
+        display: block;
+        width: 100%;
+      }
+      .facts-table tr {
+        background: var(--surface-container-low);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+      }
+      .facts-table td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: 0.45rem 0.25rem;
+      }
+      .facts-table td:last-child {
+        border-bottom: none;
+      }
+      .facts-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--secondary);
+        margin-bottom: 0.15rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="scroll-progress"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header" id="top-anchor">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">গাণিতিক যুক্তি ও পরিমিতি</span>
+          <span class="dossier-meta">বিসিএস ও চাকরির পরীক্ষা প্রস্তুতি নোটবুক</span>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1>সরল ঘনবস্তু ও ঘনবস্তুর আয়তন</h1>
+      <p class="intro-lead">
+        দৈর্ঘ্য, প্রস্থ ও উচ্চতাবিশিষ্ট ত্রিমাত্রিক বস্তুগুলোর তল, কর্ণ, ক্ষেত্রফল ও আয়তনের সকল সূত্র এবং বিসিএস পরীক্ষার কৌশল একসাথে সাজানো হয়েছে।
+        নিচের ট্যাব ও বিভাগ চিপ ব্যবহার করে প্রতিটি অধ্যায়, ফ্ল্যাশকার্ড এবং ২০ প্রশ্নের মডেল টেস্ট অনুশীলন করুন।
+      </p>
+
+      <div class="header-metrics">
+        <div class="metric-tile">
+          <span class="metric-label">মোট ঘনবস্তু প্রকার</span>
+          <span class="metric-val digit">৫টি প্রধান</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">বিসিএস অনুশীলন প্রশ্ন</span>
+          <span class="metric-val digit" id="hdr-quiz-status">০ / ২০ সম্পন্ন</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">আয়ত্তকৃত ফ্ল্যাশকার্ড</span>
+          <span class="metric-val digit" id="hdr-fc-status">০ / ১৬টি</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- স্টিকি সেকশন চিপস (ভাঁজ হয়ে নিচে নামবে) -->
+    <nav class="sticky-chips-bar" aria-label="দ্রুত বিভাগ নেভিগেশন">
+      <div class="chips-wrap" id="sticky-chips">
+        <button type="button" class="nav-chip active" data-target="sec-overview" onclick="switchSection('sec-overview')">সারসংক্ষেপ</button>
+        <button type="button" class="nav-chip" data-target="sec-intro" onclick="switchSection('sec-intro')">১. ঘনবস্তু পরিচিতি</button>
+        <button type="button" class="nav-chip" data-target="sec-cuboid" onclick="switchSection('sec-cuboid')">২. আয়তাকার ঘনবস্তু</button>
+        <button type="button" class="nav-chip" data-target="sec-cube" onclick="switchSection('sec-cube')">৩. ঘনক</button>
+        <button type="button" class="nav-chip" data-target="sec-cylinder" onclick="switchSection('sec-cylinder')">৪. বেলন/সিলিন্ডার</button>
+        <button type="button" class="nav-chip" data-target="sec-cone" onclick="switchSection('sec-cone')">৫. কোণক</button>
+        <button type="button" class="nav-chip" data-target="sec-sphere" onclick="switchSection('sec-sphere')">৬. গোলক</button>
+        <button type="button" class="nav-chip" data-target="sec-units" onclick="switchSection('sec-units')">৭. সরলক্ষেত্র ও একক</button>
+        <button type="button" class="nav-chip" data-target="sec-practice" onclick="switchSection('sec-practice')">কুইজ ও ফ্ল্যাশকার্ড</button>
+      </div>
+    </nav>
+
+    <!-- বিভাগ ট্যাব বার -->
+    <section class="tabs-panel" aria-label="উৎস ভিত্তিক অধ্যায় ট্যাব">
+      <p class="tabs-title">উৎস অনুযায়ী অধ্যায় নির্বাচন করুন:</p>
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="sec-overview" onclick="switchSection('sec-overview')">সারসংক্ষেপ</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-intro" onclick="switchSection('sec-intro')">ঘনবস্তুর সংজ্ঞা ও বৈশিষ্ট্য</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-cuboid" onclick="switchSection('sec-cuboid')">আয়তাকার ঘনবস্তু</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-cube" onclick="switchSection('sec-cube')">ঘনক</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-cylinder" onclick="switchSection('sec-cylinder')">বেলন (সিলিন্ডার)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-cone" onclick="switchSection('sec-cone')">কোণক</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-sphere" onclick="switchSection('sec-sphere')">গোলক</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-units" onclick="switchSection('sec-units')">সরলক্ষেত্র ও একক রূপান্তর</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sec-practice" onclick="switchSection('sec-practice')">অনুশীলন: ২০ এমসিকিউ ও ফ্ল্যাশকার্ড</button>
+      </div>
+    </section>
+
+    <!-- লাইভ সার্চ বক্স (সব মূল-তথ্য সারণিতে তাৎক্ষণিক অনুসন্ধান) -->
+    <section class="search-box-card" aria-label="সূত্র ও তথ্য অনুসন্ধান">
+      <div class="search-row">
+        <div class="search-field">
+          <label for="global-search" class="input-label">সব অধ্যায়ের মূল-তথ্য ও সূত্র খুঁজুন</label>
+          <input type="text" id="global-search" class="text-input" placeholder="যেমন: কর্ণ, উচ্চতা, গোলক, বক্রতল, ব্যাসার্ধ..." oninput="handleGlobalSearch(this.value)">
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="clearGlobalSearch()">অনুসন্ধান মুছুন</button>
+      </div>
+      <div class="search-results-panel" id="search-results-panel" hidden>
+        <h3>অনুসন্ধানের ফলাফল (<span class="digit" id="search-count">০</span>টি মিল)</h3>
+        <div class="table-wrap">
+          <table class="facts-table">
+            <thead>
+              <tr>
+                <th>অধ্যায়</th>
+                <th>বিষয়</th>
+                <th>সূত্র বা মূল তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="search-results-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ট্যাব ০: সারসংক্ষেপ ==================== -->
+    <main id="main-content">
+      <section class="section-view active" id="sec-overview">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>সারসংক্ষেপ: ৫টি ঘনবস্তুর তুলনামূলক চিত্র ও ক্যালকুলেটর</h2>
+            <span class="section-index">অধ্যায় ০০</span>
+          </div>
+          <p class="section-intro">
+            বিসিএস ও চাকরির পরীক্ষায় ঘন জ্যামিতির প্রশ্ন মূলত পাঁচটি ঘনবস্তুকে ঘিরে আসে—আয়তাকার ঘনবস্তু, ঘনক, বেলন, কোণক এবং গোলক।
+            প্রতিটি চিত্রের মৌলিক সূত্র ও মাত্রার সম্পর্ক নিচের সারণি ও ইন্টারেক্টিভ হিসাবযন্ত্রে যাচাই করুন।
+          </p>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="সারসংক্ষেপ">
+              <thead>
+                <tr>
+                  <th>ঘনবস্তু</th>
+                  <th>আয়তন</th>
+                  <th>বক্র / পার্শ্বতল</th>
+                  <th>সমগ্রতলের ক্ষেত্রফল</th>
+                  <th>বিশেষ সূত্র / কর্ণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ঘনবস্তু"><strong>আয়তাকার ঘনবস্তু</strong></td>
+                  <td data-label="আয়তন" class="digit">abc ঘন একক</td>
+                  <td data-label="বক্র / পার্শ্বতল" class="digit">চার দেয়াল: ২(a + b)c</td>
+                  <td data-label="সমগ্রতলের ক্ষেত্রফল" class="digit">২(ab + bc + ca)</td>
+                  <td data-label="বিশেষ সূত্র / কর্ণ" class="digit">কর্ণ = √(a² + b² + c²)</td>
+                </tr>
+                <tr>
+                  <td data-label="ঘনবস্তু"><strong>ঘনক (বাহু a)</strong></td>
+                  <td data-label="আয়তন" class="digit">a³ ঘন একক</td>
+                  <td data-label="বক্র / পার্শ্বতল" class="digit">১ তল: a²</td>
+                  <td data-label="সমগ্রতলের ক্ষেত্রফল" class="digit">৬a² বর্গ একক</td>
+                  <td data-label="বিশেষ সূত্র / কর্ণ" class="digit">কর্ণ = √৩ a (তলের কর্ণ √২ a)</td>
+                </tr>
+                <tr>
+                  <td data-label="ঘনবস্তু"><strong>বেলন বা সিলিন্ডার</strong></td>
+                  <td data-label="আয়তন" class="digit">πr²h ঘন একক</td>
+                  <td data-label="বক্র / পার্শ্বতল" class="digit">২πrh বর্গ একক</td>
+                  <td data-label="সমগ্রতলের ক্ষেত্রফল" class="digit">২πr(h + r) বর্গ একক</td>
+                  <td data-label="বিশেষ সূত্র / কর্ণ" class="digit">দুই প্রান্তের ক্ষেত্রফল = ২πr²</td>
+                </tr>
+                <tr>
+                  <td data-label="ঘনবস্তু"><strong>কোণক</strong></td>
+                  <td data-label="আয়তন" class="digit">⅓πr²h ঘন একক</td>
+                  <td data-label="বক্র / পার্শ্বতল" class="digit">πrl বর্গ একক</td>
+                  <td data-label="সমগ্রতলের ক্ষেত্রফল" class="digit">πr(r + l) বর্গ একক</td>
+                  <td data-label="বিশেষ সূত্র / কর্ণ" class="digit">হেলানো উচ্চতা l = √(h² + r²)</td>
+                </tr>
+                <tr>
+                  <td data-label="ঘনবস্তু"><strong>গোলক</strong></td>
+                  <td data-label="আয়তন" class="digit">(৪/৩)πr³ ঘন একক</td>
+                  <td data-label="বক্র / পার্শ্বতল" class="digit">সবই বক্রতল</td>
+                  <td data-label="সমগ্রতলের ক্ষেত্রফল" class="digit">৪πr² বর্গ একক</td>
+                  <td data-label="বিশেষ সূত্র / কর্ণ" class="digit">গোলকের ব্যাস = ২r</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ইন্টারেক্টিভ সূত্র হিসাবযন্ত্র -->
+          <div class="info-card">
+            <h3>তাৎক্ষণিক সূত্র যাচাই ও আয়তন হিসাবযন্ত্র</h3>
+            <p class="short-note">উৎসের উদাহরণ বা নিজের মান বসিয়ে আয়তন, ক্ষেত্রফল ও কর্ণের মান পরীক্ষা করুন (π ≈ ৩.১৪১৬)।</p>
+            <div class="calc-grid" style="margin-top: var(--space-md);">
+              <div>
+                <label for="calc-shape" class="input-label">ঘনবস্তুর ধরন</label>
+                <select id="calc-shape" class="select-input" onchange="updateCalcInputs()">
+                  <option value="cuboid">আয়তাকার ঘনবস্তু (a, b, c)</option>
+                  <option value="cube">ঘনক (ধার a)</option>
+                  <option value="cylinder">বেলন / সিলিন্ডার (r, h)</option>
+                  <option value="cone">কোণক (r, h)</option>
+                  <option value="sphere">গোলক (ব্যাসার্ধ r)</option>
+                </select>
+              </div>
+              <div id="calc-field-1">
+                <label for="calc-v1" class="input-label" id="calc-l1">দৈর্ঘ্য (a)</label>
+                <input type="number" step="any" min="0.1" id="calc-v1" class="text-input" value="7.5" oninput="runGeometryCalc()">
+              </div>
+              <div id="calc-field-2">
+                <label for="calc-v2" class="input-label" id="calc-l2">প্রস্থ (b)</label>
+                <input type="number" step="any" min="0.1" id="calc-v2" class="text-input" value="6" oninput="runGeometryCalc()">
+              </div>
+              <div id="calc-field-3">
+                <label for="calc-v3" class="input-label" id="calc-l3">উচ্চতা (c)</label>
+                <input type="number" step="any" min="0.1" id="calc-v3" class="text-input" value="4" oninput="runGeometryCalc()">
+              </div>
+            </div>
+            <div class="calc-result-grid" id="calc-results">
+              <div class="calc-out-item">
+                <span class="metric-label" id="res-label-1">আয়তন</span>
+                <strong id="res-val-1" class="digit">১৮০.০০ ঘন একক</strong>
+              </div>
+              <div class="calc-out-item">
+                <span class="metric-label" id="res-label-2">সমগ্রতলের ক্ষেত্রফল</span>
+                <strong id="res-val-2" class="digit">১৯৮.০০ বর্গ একক</strong>
+              </div>
+              <div class="calc-out-item">
+                <span class="metric-label" id="res-label-3">কর্ণ / বক্রতল</span>
+                <strong id="res-val-3" class="digit">১০.৪০ একক</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="conflict-box" style="margin-top: var(--space-lg);">
+            <h3 class="conflict-title">উৎসগুলোর বিভ্রান্তিকর তথ্য ও ছাপার ভুল সংশোধন</h3>
+            <ul class="exam-list">
+              <li>
+                <strong>গোলকের আয়তন (স্লাইডের ছাপার ভুল):</strong> স্লাইডে গোলকের আয়তনের জায়গায় কোণকের সূত্র (⅓ × ভূমির ক্ষেত্রফল × উচ্চতা) ছাপা ছিল।
+                <strong>সঠিক সূত্র: (৪/৩)πr³ ঘন একক</strong>, যা পাশের ⅓ × r × ৪πr² হিসাব থেকেই প্রমাণিত।
+                <span class="source-tag">সূত্র: ঘন জ্যামিতি সারাংশ-শিট</span>
+              </li>
+              <li>
+                <strong>কোণকের বক্রতল বনাম উচ্চতা (উদাহরণ যাচাই):</strong> লেকচার ১৭-এ r = ৩ সেমি, h = ৫ সেমি কোণকের বক্রতল ৩ × ৩.১৪১৬ × ৫ = ৪৭.১২৪ ধরা হয়েছে;
+                কিন্তু সঠিক জ্যামিতিক সূত্র <strong>πrl</strong> যেখানে <strong>l = √(h² + r²) = √৩৪ ≈ ৫.৮৩</strong>। পরীক্ষায় h ও r দিলে আগে l বের করতে হবে।
+                <span class="source-tag">সূত্র: ঘনবস্তু লেকচার-১৭ ও সারাংশ-শিট</span>
+              </li>
+              <li>
+                <strong>সমান ভূমি ও উচ্চতার তিন ঘনবস্তুর অনুপাত:</strong> একই ভূমি ও একই উচ্চতাবিশিষ্ট কোণক, অর্ধগোলক এবং সিলিন্ডারের আয়তনের অনুপাত সর্বদা <strong>১ : ২ : ৩</strong> হয়।
+                <span class="source-tag">সূত্র: ঘনজ্যামিতি ও পরিমিতি লেকচার-৫</span>
+              </li>
+              <li>
+                <strong>ফুটবলের ব্যাস ও আয়তনের হিসাব:</strong> এক স্থানে ব্যাস ৪ ইঞ্চি ছাপা থাকলেও উত্তর ২৬৮.০৮৩২ ঘন ইঞ্চির জন্য ব্যাস আসলে <strong>৮ ইঞ্চি (r = ৪)</strong>; অপর উদাহরণে ব্যাস ১০ ইঞ্চি হলে r = ৫ এবং আয়তন ৫২৩.৬০ ঘন ইঞ্চি।
+                <span class="source-tag">সূত্র: লেকচার-৫ ও লেকচার-১৭</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <span class="exam-badge">পরীক্ষায় আসে</span>
+              <strong>দ্রুত নম্বর তোলার ৫টি মূল নিয়ম</strong>
+            </div>
+            <ul class="exam-list">
+              <li>ব্যাস দেওয়া থাকলে প্রথমে ২ দিয়ে ভাগ করে ব্যাসার্ধ (r) বের করুন—সরাসরি ব্যাস বসালে উত্তর ভুল হয়।</li>
+              <li>লিটার থেকে ঘনমিটার করতে ১০০০ দিয়ে ভাগ, আর ঘনমিটার থেকে লিটার করতে ১০০০ দিয়ে গুণ করুন।</li>
+              <li>ব্যাসার্ধ দ্বিগুণ করলে ক্ষেত্রফল ৪ গুণ (২²) এবং আয়তন ৮ গুণ (২³) হয়।</li>
+              <li>দশমিক উত্তর থাকলে π ≈ ৩.১৪ বা ৩.১৪১৬ এবং ভগ্নাংশ থাকলে π ≈ ২২/৭ ধরে হিসাব মেলান।</li>
+              <li>সমান ভূমি ও উচ্চতার কোণক : অর্ধগোলক : বেলনের আয়তনের অনুপাত = ১ : ২ : ৩।</li>
+            </ul>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: প্রশ্নে চিত্র চিনে সঠিক ব্যাসার্ধ ও একক রূপান্তর করলেই ঘন জ্যামিতির অর্ধেক সমাধান হয়ে যায়।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ১: ঘনবস্তু পরিচিতি ==================== -->
+      <section class="section-view" id="sec-intro">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>১. ঘনবস্তু: সংজ্ঞা, প্রকারভেদ ও বৈশিষ্ট্য</h2>
+            <span class="section-index">অধ্যায় ০১</span>
+          </div>
+          <p class="section-intro">
+            যে বস্তুর দৈর্ঘ্য, প্রস্থ ও উচ্চতা (বা বেধ) এই তিনটি মাত্রাই আছে, তাকে ঘনবস্তু (Solid) বলে।
+            সমতল জ্যামিতির ক্ষেত্রের কেবল দৈর্ঘ্য ও প্রস্থ থাকে (বেধ নেই), কিন্তু ঘনবস্তুর বেধ থাকায় এর আয়তন নির্ণয় করা যায়।
+          </p>
+
+          <div class="split-grid">
+            <div class="diagram-box">
+              <svg width="260" height="175" viewBox="0 0 260 175" aria-hidden="true">
+                <polygon points="45,55 155,55 195,30 85,30" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="45,55 155,55 155,135 45,135" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="155,55 195,30 195,110 155,135" fill="var(--soft-highlight)" stroke="var(--primary)" stroke-width="2"/>
+                <line x1="85" y1="30" x2="85" y2="110" stroke="var(--on-surface-variant)" stroke-dasharray="4 4" stroke-width="1.5"/>
+                <line x1="45" y1="135" x2="85" y2="110" stroke="var(--on-surface-variant)" stroke-dasharray="4 4" stroke-width="1.5"/>
+                <line x1="85" y1="110" x2="195" y2="110" stroke="var(--on-surface-variant)" stroke-dasharray="4 4" stroke-width="1.5"/>
+                <circle cx="45" cy="55" r="4" fill="var(--primary-container)" stroke="var(--on-surface)"/>
+                <circle cx="155" cy="55" r="4" fill="var(--primary-container)" stroke="var(--on-surface)"/>
+                <text x="95" y="154" font-size="13" fill="var(--secondary)" font-weight="700">দৈর্ঘ্য (মাত্রা ১)</text>
+                <text x="199" y="75" font-size="12" fill="var(--secondary)" font-weight="700">উচ্চতা</text>
+                <text x="165" y="38" font-size="12" fill="var(--tertiary)" font-weight="700">প্রস্থ</text>
+              </svg>
+              <p class="diagram-caption">চিত্র ১: ঘনবস্তুর ৩টি মাত্রা, ৬টি তল, ১২টি ধার ও ৮টি শীর্ষবিন্দু</p>
+            </div>
+
+            <div class="card-grid" style="margin-bottom:0;">
+              <div class="info-card">
+                <h3>তিনটি মাত্রা ও উদাহরণ</h3>
+                <p class="short-note">ইট, বই, ম্যাচের বাক্স, ফুটবল ও লুডুর ছক্কা ঘনবস্তুর পরিচিত উদাহরণ। ঘনবস্তুর তলের কেবল দৈর্ঘ্য ও প্রস্থ আছে, বেধ নেই।</p>
+              </div>
+              <div class="info-card highlight">
+                <h3>পাঁচটি প্রধান প্রকারভেদ</h3>
+                <p class="short-note">১. আয়তাকার ঘনবস্তু, ২. ঘনক, ৩. কোণক, ৪. বেলন (সিলিন্ডার), ৫. গোলক।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="১. ঘনবস্তু পরিচিতি">
+              <thead>
+                <tr>
+                  <th>বৈশিষ্ট্যের উপাদান</th>
+                  <th>পরিমাণ / সংখ্যা</th>
+                  <th>ব্যাখ্যা ও মনে রাখার উপায়</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="উপাদান"><strong>মাত্রা (Dimension)</strong></td>
+                  <td data-label="সংখ্যা" class="digit">৩টি</td>
+                  <td data-label="ব্যাখ্যা">দৈর্ঘ্য, প্রস্থ ও উচ্চতা (বা বেধ)</td>
+                </tr>
+                <tr>
+                  <td data-label="উপাদান"><strong>তল বা পৃষ্ঠ (আয়তাকার ও ঘনক)</strong></td>
+                  <td data-label="সংখ্যা" class="digit">৬টি</td>
+                  <td data-label="ব্যাখ্যা">৩ জোড়া বিপরীতমুখী তল: উপরে-নিচে, সামনে-পেছনে, ডানে-বামে</td>
+                </tr>
+                <tr>
+                  <td data-label="উপাদান"><strong>ধার বা বাহু (Edges)</strong></td>
+                  <td data-label="সংখ্যা" class="digit">১২টি</td>
+                  <td data-label="ব্যাখ্যা">চারটি দৈর্ঘ্য, চারটি প্রস্থ ও চারটি উচ্চতার ধার</td>
+                </tr>
+                <tr>
+                  <td data-label="উপাদান"><strong>শীর্ষবিন্দু (Vertices)</strong></td>
+                  <td data-label="সংখ্যা" class="digit">৮টি</td>
+                  <td data-label="ব্যাখ্যা">উপরের পৃষ্ঠে ৪টি এবং নিচের পৃষ্ঠে ৪টি কোণ বিন্দু</td>
+                </tr>
+                <tr>
+                  <td data-label="উপাদান"><strong>মোট সমকোণ</strong></td>
+                  <td data-label="সংখ্যা" class="digit">২৪টি</td>
+                  <td data-label="ব্যাখ্যা">৬টি তলের প্রতিটিতে ৪টি করে মোট ৬ × ৪ = ২৪টি সমকোণ</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>বিগত প্রশ্নের তথ্য</strong></div>
+            <ul class="exam-list">
+              <li>ঘনবস্তুর মাত্রা কয়টি? উত্তর: <strong>৩টি</strong> (দৈর্ঘ্য, প্রস্থ ও উচ্চতা)।</li>
+              <li>আয়তাকার ঘনবস্তু বা ঘনকের কয়টি তল থাকে? উত্তর: <strong>৬টি</strong> [বিমান বাংলাদেশ এয়ারলাইন্স-২১]।</li>
+              <li>একটি ঘনকের বাহু ১২টি, শীর্ষবিন্দু ৮টি এবং মোট সমকোণ <strong>২৪টি</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>তল বনাম ঘনবস্তু ও বাক্সের ভেতর বাক্স অনুশীলন</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <p><strong>বাক্স গণনা:</strong> একটি বড় বাক্সের মধ্যে ৪টি বাক্স এবং তার প্রতিটির ভেতর ৬টি করে ছোট বাক্স থাকলে মোট বাক্স = ১ + ৪ + (৪ × ৬) = ২৯টি (বড় বাক্স বাদে ধরলে ২৮টি, উৎস উত্তর: ২৯টি)।</p>
+                <p><strong>তলের সীমাবদ্ধতা:</strong> তলের দৈর্ঘ্য ও প্রস্থ আছে কিন্তু বেধ নেই। তাই তল দ্বিমাত্রিক এবং ঘনবস্তু ত্রিমাত্রিক।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: ঘনবস্তু ত্রিমাত্রিক; আয়তাকার ঘনবস্তু ও ঘনকের ৬টি তল, ১২টি ধার, ৮টি শীর্ষবিন্দু ও ২৪টি সমকোণ থাকে।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ২: আয়তাকার ঘনবস্তু ==================== -->
+      <section class="section-view" id="sec-cuboid">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>২. আয়তাকার ঘনবস্তু (Rectangular Solid)</h2>
+            <span class="section-index">অধ্যায় ০২</span>
+          </div>
+          <p class="section-intro">
+            তিন জোড়া সমান্তরাল আয়তাকার সমতল বা পৃষ্ঠ দ্বারা আবদ্ধ ঘনবস্তুকে আয়তাকার ঘনবস্তু বলে।
+            এর বিপরীত তল দুটি পরস্পর সমান ও সমান্তরাল। দৈর্ঘ্য a, প্রস্থ b এবং উচ্চতা c হলে নিচের সূত্রগুলো প্রযোজ্য।
+          </p>
+
+          <div class="split-grid">
+            <div class="diagram-box">
+              <svg width="260" height="175" viewBox="0 0 260 175" aria-hidden="true">
+                <polygon points="40,60 170,60 210,32 80,32" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="40,60 170,60 170,135 40,135" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="170,60 210,32 210,107 170,135" fill="var(--soft-highlight)" stroke="var(--primary)" stroke-width="2"/>
+                <line x1="40" y1="135" x2="210" y2="32" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="5 3"/>
+                <text x="95" y="153" font-size="13" fill="var(--secondary)" font-weight="700">a (দৈর্ঘ্য)</text>
+                <text x="200" y="75" font-size="13" fill="var(--secondary)" font-weight="700">c (উচ্চতা)</text>
+                <text x="175" y="42" font-size="13" fill="var(--tertiary)" font-weight="700">b</text>
+                <text x="85" y="95" font-size="12" fill="var(--error)" font-weight="700">কর্ণ = √(a²+b²+c²)</text>
+              </svg>
+              <p class="diagram-caption">চিত্র ২: আয়তাকার ঘনবস্তুর দৈর্ঘ্য a, প্রস্থ b, উচ্চতা c ও কর্ণ</p>
+            </div>
+
+            <div class="card-grid" style="margin-bottom:0;">
+              <div class="info-card">
+                <h3>আয়তন ও চার দেয়াল</h3>
+                <div class="formula-display">আয়তন = abc ঘন একক</div>
+                <p class="short-note">ঘরের চার দেয়ালের ক্ষেত্রফল = ২(দৈর্ঘ্য + প্রস্থ) × উচ্চতা = ২(a + b)c বর্গ একক।</p>
+              </div>
+              <div class="info-card highlight">
+                <h3>সমগ্রতল ও কর্ণ</h3>
+                <div class="formula-display">সমগ্রতল = ২(ab + bc + ca)</div>
+                <p class="short-note">দুই ধাপে পিথাগোরাস প্রয়োগে কর্ণ = √(a² + b² + c²) একক।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="২. আয়তাকার ঘনবস্তু">
+              <thead>
+                <tr>
+                  <th>বিষয়</th>
+                  <th>সূত্র / নিয়ম</th>
+                  <th>পরীক্ষার প্রয়োগ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বিষয়">আয়তন</td>
+                  <td data-label="সূত্র" class="digit">abc ঘন একক</td>
+                  <td data-label="প্রয়োগ">দৈর্ঘ্য ৩, প্রস্থ ২, উচ্চতা ৫ হলে আয়তন ৩০ ঘন সেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">সমগ্রতলের ক্ষেত্রফল</td>
+                  <td data-label="সূত্র" class="digit">২(ab + bc + ca) বর্গ একক</td>
+                  <td data-label="প্রয়োগ">দৈর্ঘ্য ৭.৫, প্রস্থ ৬, উচ্চতা ৪ হলে সমগ্রতল ১৯৮ বর্গসেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">কর্ণের দৈর্ঘ্য</td>
+                  <td data-label="সূত্র" class="digit">√(a² + b² + c²) একক</td>
+                  <td data-label="প্রয়োগ">দৈর্ঘ্য ৬, প্রস্থ ৪, উচ্চতা ২ হলে কর্ণ √৫৬ = ২√১৪ সেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">ঘরের চার দেয়ালের ক্ষেত্রফল</td>
+                  <td data-label="সূত্র" class="digit">২(a + b) × c বর্গ একক</td>
+                  <td data-label="প্রয়োগ">দৈর্ঘ্য ৮, প্রস্থ ৬, উচ্চতা ৩ মিটার হলে চার দেয়াল ৮৪ বর্গমি।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>অনুপাত ও কর্ণের কৌশল</strong></div>
+            <ul class="exam-list">
+              <li>দৈর্ঘ্য : প্রস্থ : উচ্চতা = ৫ : ৪ : ৩ এবং সমগ্রপৃষ্ঠ ১৫০৪ বর্গসেমি হলে, ৫x, ৪x, ৩x ধরে ৯৪x² = ১৫০৪ ⇒ x = ৪; উচ্চতা ৩x = ১২ সেমি [স্থলবন্দর-২৪]।</li>
+              <li>বাক্সের দৈর্ঘ্য ৩ ফুট, প্রস্থ ২ ফুট ও উচ্চতা ১৮ ইঞ্চি (= ১.৫ ফুট) হলে আয়তন = ৩ × ২ × ১.৫ = ৯ ঘনফুট।</li>
+              <li>আয়তাকার বাক্সের উচ্চতা দৈর্ঘ্যের ⅔ এবং প্রস্থ দৈর্ঘ্যের ⅕; প্রস্থ ৩ মিটার হলে দৈর্ঘ্য ১৫ মি, উচ্চতা ১০ মি এবং আয়তন ৪৫০ ঘনমি।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>কর্ণের সূত্রের প্রমাণ ও কাস্টমস-২২ সমাধান</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>কর্ণের প্রমাণ:</strong> প্রথমে ভূমির কর্ণ x ধরলে পিথাগোরাস অনুযায়ী x² = a² + b²। এরপর ঘনবস্তুর কর্ণ y হলে y² = c² + x² = a² + b² + c²। অতএব কর্ণ = √(a² + b² + c²)।</p>
+                <p><strong>কাস্টমস এক্সাইজ ও ভ্যাট সিপাই-২২:</strong> দৈর্ঘ্য ৭.৫ সেমি, প্রস্থ ৬ সেমি, উচ্চতা ৪ সেমি। সমগ্রতল = ২(৭.৫×৬ + ৬×৪ + ৭.৫×৪) = ২(৪৫ + ২৪ + ৩০) = ২ × ৯৯ = ১৯৮ বর্গসেমি।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>আরও সমাধানকৃত উদাহরণ (কর্ণ, চার দেয়াল ও ক্ষেত্রফল)</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>উদাহরণ ১:</strong> দৈর্ঘ্য ২৫ সেমি, প্রস্থ ২০ সেমি, উচ্চতা ১৫ সেমি হলে আয়তন = ৭৫০০ ঘন সেমি এবং কর্ণ = √(৬২৫ + ৪০০ + ২২৫) = √১২৫০ সেমি।</p>
+                <p><strong>উদাহরণ ২:</strong> দৈর্ঘ্য ১৬ মি, প্রস্থ ১২ মি, উচ্চতা ৪.৫ মি হলে সমগ্র পৃষ্ঠের ক্ষেত্রফল = ২(১৯২ + ৫৪ + ৭২) = ২ × ৩১৮ = ৬৩৬ বর্গমিটার।</p>
+                <p><strong>উদাহরণ ৩:</strong> ঘর ৮ মি × ৬ মি × ৩ মি হলে সমগ্রতলের ক্ষেত্রফল = ২(৪৮ + ১৮ + ২৪) = ১৮০ বর্গমি (আর চার দেয়াল = ৮৪ বর্গমি)।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: আয়তাকার ঘনবস্তুর ৬টি তল ৩ জোড়ায় বিভক্ত—তাই সমগ্রতল ২(ab+bc+ca) এবং কর্ণ √(a²+b²+c²)।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ৩: ঘনক ==================== -->
+      <section class="section-view" id="sec-cube">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>৩. ঘনক (Cube)</h2>
+            <span class="section-index">অধ্যায় ০৩</span>
+          </div>
+          <p class="section-intro">
+            আয়তাকার ঘনবস্তুর দৈর্ঘ্য, প্রস্থ ও উচ্চতা সমান হলে তাকে ঘনক বলে। ঘনকের প্রতিটি ধার সমান (ধরি a) এবং প্রতিটি তলই একটি বর্গক্ষেত্র (যেমন লুডুর ছক্কা)।
+          </p>
+
+          <div class="split-grid">
+            <div class="diagram-box">
+              <svg width="240" height="175" viewBox="0 0 240 175" aria-hidden="true">
+                <polygon points="60,55 145,55 180,28 95,28" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="60,55 145,55 145,140 60,140" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="145,55 180,28 180,113 145,140" fill="var(--soft-highlight)" stroke="var(--primary)" stroke-width="2"/>
+                <line x1="60" y1="140" x2="180" y2="28" stroke="var(--error)" stroke-width="2.2" stroke-dasharray="5 3"/>
+                <line x1="60" y1="140" x2="145" y2="55" stroke="var(--tertiary)" stroke-width="1.8" stroke-dasharray="3 3"/>
+                <text x="98" y="158" font-size="13" fill="var(--secondary)" font-weight="700">ধার = a</text>
+                <text x="150" y="96" font-size="12" fill="var(--secondary)" font-weight="700">a</text>
+                <text x="115" y="75" font-size="12" fill="var(--error)" font-weight="700">√৩ a</text>
+              </svg>
+              <p class="diagram-caption">চিত্র ৩: ঘনকের প্রতিটি ধার a, তলের কর্ণ √২ a এবং সমগ্র ঘনকের কর্ণ √৩ a</p>
+            </div>
+
+            <div class="card-grid" style="margin-bottom:0;">
+              <div class="info-card">
+                <h3>মূল তিনটি সূত্র</h3>
+                <div class="formula-display">আয়তন = a³ | সমগ্রতল = ৬a²</div>
+                <p class="short-note">ঘনকের কর্ণ = √৩ a একক এবং একটি তলের কর্ণ = √২ a একক।</p>
+              </div>
+              <div class="info-card highlight">
+                <h3>কর্ণ ও সমগ্রতল থেকে ধার</h3>
+                <div class="formula-display">a = কর্ণ ÷ √৩ | a² = সমগ্রতল ÷ ৬</div>
+                <p class="short-note">তলের কর্ণ ৮ হলে: a√২ = ৮ ⇒ ঘনকের কর্ণ = √৩ × (৮/√২) = ৪√৬ (অথবা উৎস অনুযায়ী ৮√৩/√২)।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="৩. ঘনক">
+              <thead>
+                <tr>
+                  <th>রাশি</th>
+                  <th>সূত্র</th>
+                  <th>বিগত পরীক্ষার উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="রাশি">আয়তন</td>
+                  <td data-label="সূত্র" class="digit">a³ ঘন একক</td>
+                  <td data-label="উদাহরণ">আয়তন ৭২৯ হলে a = ৯; একটি তলের ক্ষেত্রফল = ৯² = ৮১ বর্গসেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="রাশি">সমগ্রতলের ক্ষেত্রফল</td>
+                  <td data-label="সূত্র" class="digit">৬a² বর্গ একক</td>
+                  <td data-label="উদাহরণ">সমগ্রতল ৪৮ হলে ৬a²=৪৮ ⇒ a=২√২, কর্ণ=√৩×২√২ = ২√৬ মি [৪৯তম বিসিএস]।</td>
+                </tr>
+                <tr>
+                  <td data-label="রাশি">ঘনকের কর্ণ</td>
+                  <td data-label="সূত্র" class="digit">√৩ a একক</td>
+                  <td data-label="উদাহরণ">কর্ণ ৬√৩ মিটার হলে ধার a = ৬ মিটার [ব্যক্তিগত কর্মকর্তা-২২]।</td>
+                </tr>
+                <tr>
+                  <td data-label="রাশি">শতকরা বৃদ্ধি</td>
+                  <td data-label="সূত্র" class="digit">ধার ৩০% বাড়লে ক্ষেত্রফল ৬৯% বাড়ে</td>
+                  <td data-label="উদাহরণ">(১.৩)² = ১.৬৯ ⇒ বৃদ্ধি ৬৯% [বাংলাদেশ পল্লিবিদ্যুতায়ন বোর্ড-২৩]।</td>
+                </tr>
+                <tr>
+                  <td data-label="রাশি">গলিয়ে নতুন ঘনক</td>
+                  <td data-label="সূত্র" class="digit">a³ = a₁³ + a₂³ + a₃³</td>
+                  <td data-label="উদাহরণ">৩, ৪ ও ৫ সেমি গলালে ২৭+৬৪+১২৫ = ২১৬ = ৬³ ⇒ বাহু ৬ সেমি [৩৩তম বিসিএস]।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>ঘনক সংক্রান্ত হট শর্টকাট</strong></div>
+            <ul class="exam-list">
+              <li>ঘনকের পৃষ্ঠতলের ক্ষেত্রফল ২৪০০ বর্গসেমি হলে ৬a²=২৪০০ ⇒ a=২০ ⇒ কর্ণ = ২০√৩ সেমি [বিসিক-২৩]।</li>
+              <li>আয়তন ৩৪৩ ঘনসেমি হলে a = ৭ সেমি, একটি তলের ক্ষেত্রফল = ৪৯ বর্গসেমি।</li>
+              <li>৪ মিটার ব্যাস বিশিষ্ট একটি বলকে ঘনবাক্সে রাখতে হলে ঘনবাক্সের ধার = ৪ মিটার এবং আয়তন = ৪³ = ৬৪ ঘনমিটার।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>আরও অনুশীলন: সমগ্রতল ৫ ফুট ৬ বর্গ ইঞ্চি ও অন্যান্য</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>৫ বর্গফুট ৬ বর্গ ইঞ্চি অঙ্ক:</strong> ১ বর্গফুট = ১৪৪ বর্গ ইঞ্চি। মোট ক্ষেত্রফল = (৫ × ১৪৪) + ৬ = ৭২৬ বর্গ ইঞ্চি। অতএব ৬a² = ৭২৬ ⇒ a² = ১২১ ⇒ বাহুর দৈর্ঘ্য a = ১১ ইঞ্চি।</p>
+                <p><strong>বর্গমূল ছাড়াই অনুপাত:</strong> ঘনকের ধার p% বাড়লে ক্ষেত্রফল বৃদ্ধি = ২p + (p²/১০০)%। যেমন p = ৩০% হলে ৬০ + ৯ = ৬৯%।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: ঘনকের সব ধার সমান বলে কর্ণ √৩ a, সমগ্রতল ৬a² এবং গলানোর অঙ্কে আয়তনের সমষ্টি অপরিবর্তিত থাকে।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ৪: বেলন বা সিলিন্ডার ==================== -->
+      <section class="section-view" id="sec-cylinder">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>৪. বেলন বা সিলিন্ডার (Cylinder)</h2>
+            <span class="section-index">অধ্যায় ০৪</span>
+          </div>
+          <p class="section-intro">
+            কোনো আয়তক্ষেত্রের যে কোনো একটি বাহুকে অক্ষ ধরে তার চারদিকে ঘোরালে যে ঘনবস্তু উৎপন্ন হয়, তাকে সমবৃত্তভূমিক বেলন বা সিলিন্ডার বলে।
+            এর উপরে ও নিচে দুটি বৃত্তাকার সমান তল এবং মাঝখানে একটি বক্রতল থাকে।
+          </p>
+
+          <div class="split-grid">
+            <div class="diagram-box">
+              <svg width="240" height="175" viewBox="0 0 240 175" aria-hidden="true">
+                <ellipse cx="120" cy="40" rx="55" ry="18" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="2"/>
+                <path d="M65,40 L65,135 A55,18 0 0,0 175,135 L175,40" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"/>
+                <ellipse cx="120" cy="135" rx="55" ry="18" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/>
+                <line x1="120" y1="40" x2="175" y2="40" stroke="var(--error)" stroke-width="2"/>
+                <line x1="120" y1="40" x2="120" y2="135" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="140" y="34" font-size="13" fill="var(--error)" font-weight="700">r</text>
+                <text x="125" y="92" font-size="13" fill="var(--tertiary)" font-weight="700">h</text>
+              </svg>
+              <p class="diagram-caption">চিত্র ৪: বেলনের ভূমির ব্যাসার্ধ r ও উচ্চতা h</p>
+            </div>
+
+            <div class="card-grid" style="margin-bottom:0;">
+              <div class="info-card">
+                <h3>আয়তন ও বক্রতল</h3>
+                <div class="formula-display">আয়তন = πr²h | বক্রতল = ২πrh</div>
+                <p class="short-note">বক্রতলকে খুললে তা ২πr দৈর্ঘ্য ও h প্রস্থের একটি আয়তক্ষেত্র হয়।</p>
+              </div>
+              <div class="info-card highlight">
+                <h3>সমগ্র পৃষ্ঠের ক্ষেত্রফল</h3>
+                <div class="formula-display">সমগ্রতল = ২πr(h + r)</div>
+                <p class="short-note">বক্রতল ২πrh এর সাথে দুই প্রান্তের দুটি বৃত্ত ২πr² যোগ করলে ২πr(h + r) হয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="৪. বেলন বা সিলিন্ডার">
+              <thead>
+                <tr>
+                  <th>বিষয়</th>
+                  <th>সূত্র / সম্পর্ক</th>
+                  <th>বিসিএস ও চাকরির পরীক্ষার উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বিষয়">আয়তন</td>
+                  <td data-label="সূত্র" class="digit">πr²h ঘন একক</td>
+                  <td data-label="উদাহরণ">উচ্চতা ১০, ব্যাস ১৪ সেমি হলে r=৭; আয়তন = ১৫৩৯.৩৮ ঘন সেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">বক্রতলের ক্ষেত্রফল</td>
+                  <td data-label="সূত্র" class="digit">২πrh বর্গ একক</td>
+                  <td data-label="উদাহরণ">ব্যাস ৮, উচ্চতা ৬ হলে r=৪; বক্রতল = ৪৮π ≈ ১৫০.৭ বর্গসেমি [MES-২৫]।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">সমগ্রতলের ক্ষেত্রফল</td>
+                  <td data-label="সূত্র" class="digit">২πr(h + r) বর্গ একক</td>
+                  <td data-label="উদাহরণ">ব্যাসার্ধ ২ সেমি, উচ্চতা ৬ সেমি হলে ২π×২(২+৬) = ৩২π বর্গসেমি [৪৬তম বিসিএস]।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">মাত্রা দ্বিগুণের প্রভাব</td>
+                  <td data-label="সূত্র" class="digit">π(২r)²(২h) = ৮πr²h</td>
+                  <td data-label="উদাহরণ">ব্যাসার্ধ ও উচ্চতা উভয়ই দ্বিগুণ করলে আয়তন ৮ গুণ হয় [পল্লিবিদ্যুৎ-২৩]।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>গুরুত্বপূর্ণ অঙ্ক ও ফাঁদ</strong></div>
+            <ul class="exam-list">
+              <li>বক্রতল ১০০ বর্গসেমি ও আয়তন ১৫০ ঘনসেমি হলে: (πr²h) ÷ (২πrh) = ১৫০ ÷ ১০০ ⇒ r/২ = ১.৫ ⇒ ব্যাসার্ধ <strong>r = ৩ সেমি</strong>।</li>
+              <li>আয়তন ২১৬π ঘন মি ও উচ্চতা ৬ মি হলে πr²×৬ = ২১৬π ⇒ r² = ৩৬ ⇒ r = ৬ মিটার [BKB-১২]।</li>
+              <li>উচ্চতা ১০ মি ও আয়তন ২৫০π হলে r² = ২৫ ⇒ ব্যাসার্ধ r = ৫ মিটার।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>কুয়া খননের অঙ্ক ও পাতের ব্যাসার্ধ নির্ণয়</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>কুয়া খনন [BKB সিনিয়র অফিসার-১৫]:</strong> ব্যাস ২৮ সেমি ⇒ r = ১৪ সেমি; উচ্চতা ৫ মিটার = ৫০০ সেমি। আয়তন = (২২/৭) × ১৪² × ৫০০ = ৩,০৮,০০০ ঘনসেমি। প্রতি ঘনসেমি ৫ টাকা হলে খরচ = ৩,০৮,০০০ × ৫ = ১৫,৪০,০০০ টাকা।</p>
+                <p><strong>লৌহগোলক পিটিয়ে পাত তৈরি:</strong> ৪ সেমি ব্যাসের (r = ২ সেমি) গোলকের আয়তন = (৪/৩)π×২³ = (৩২/৩)π। পাতের পুরুত্ব ⅔ সেমি হলে πR²×(⅔) = (৩২/৩)π ⇒ R² = ১৬ ⇒ পাতের ব্যাসার্ধ ৪ সেমি।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: বেলনের বক্রতল হলো ২πr প্রস্থের একটি আয়তক্ষেত্র এবং ব্যাস দেওয়া থাকলে প্রথমেই অর্ধেক করে r নিতে হয়।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ৫: কোণক ==================== -->
+      <section class="section-view" id="sec-cone">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>৫. কোণক (Cone)</h2>
+            <span class="section-index">অধ্যায় ০৫</span>
+          </div>
+          <p class="section-intro">
+            কোনো সমকোণী ত্রিভুজের সমকোণ সংলগ্ন একটি বাহুকে স্থির রেখে তার চারদিকে ত্রিভুজটিকে ঘোরালে যে ঘনবস্তু উৎপন্ন হয়, তাকে সমবৃত্তভূমিক কোণক বলে।
+            কোণকের ভূমি একটি বৃত্ত, শীর্ষবিন্দু ১টি, উচ্চতা h, ব্যাসার্ধ r এবং হেলানো উচ্চতা l।
+          </p>
+
+          <div class="split-grid">
+            <div class="diagram-box">
+              <svg width="240" height="175" viewBox="0 0 240 175" aria-hidden="true">
+                <ellipse cx="120" cy="135" rx="60" ry="18" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="2"/>
+                <polygon points="120,25 60,135 180,135" fill="none" stroke="var(--primary)" stroke-width="2"/>
+                <line x1="120" y1="25" x2="120" y2="135" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="4 3"/>
+                <line x1="120" y1="135" x2="180" y2="135" stroke="var(--error)" stroke-width="2"/>
+                <text x="125" y="92" font-size="13" fill="var(--tertiary)" font-weight="700">h (১২)</text>
+                <text x="145" y="152" font-size="13" fill="var(--error)" font-weight="700">r (৫)</text>
+                <text x="155" y="82" font-size="13" fill="var(--secondary)" font-weight="700">l (১৩)</text>
+              </svg>
+              <p class="diagram-caption">চিত্র ৫: কোণকের উচ্চতা h = ১২, ব্যাসার্ধ r = ৫ এবং হেলানো উচ্চতা l = ১৩ (পিথাগোরিয়ান ত্রয়ী)</p>
+            </div>
+
+            <div class="card-grid" style="margin-bottom:0;">
+              <div class="info-card">
+                <h3>হেলানো উচ্চতা ও বক্রতল</h3>
+                <div class="formula-display">l = √(h² + r²) | বক্রতল = πrl</div>
+                <p class="short-note">h, r ও l একটি সমকোণী ত্রিভুজ গঠন করে যেখানে l অতিভুজ। ৫-১২-১৩ ত্রয়ীটি খুব আসে।</p>
+              </div>
+              <div class="info-card highlight">
+                <h3>সমগ্রতল ও আয়তন</h3>
+                <div class="formula-display">সমগ্রতল = πr(r + l) | আয়তন = ⅓πr²h</div>
+                <p class="short-note">কোণকের আয়তন একই ভূমি ও উচ্চতার বেলনের আয়তনের এক-তৃতীয়াংশ।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="৫. কোণক">
+              <thead>
+                <tr>
+                  <th>সূত্রের নাম</th>
+                  <th>গাণিতিক রূপ</th>
+                  <th>বোর্ড বই ও পরীক্ষার উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="নাম">হেলানো উচ্চতা (l)</td>
+                  <td data-label="সূত্র" class="digit">√(h² + r²) একক</td>
+                  <td data-label="উদাহরণ">r=৫ সেমি, h=১২ সেমি হলে l=১৩ সেমি [নিবন্ধন-১০]।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম">বক্র বা হেলানো তল</td>
+                  <td data-label="সূত্র" class="digit">πrl বর্গ একক</td>
+                  <td data-label="উদাহরণ">½ × ২πr × l = πrl। r=৫, l=১৩ হলে ৬৫π ≈ ২০৪.২০ বর্গসেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম">সমগ্রতলের ক্ষেত্রফল</td>
+                  <td data-label="সূত্র" class="digit">πr(r + l) বর্গ একক</td>
+                  <td data-label="উদাহরণ">ভূমি πr² + বক্রতল πrl। r=৫, l=১৩ হলে ৯০π ≈ ২৮২.৭৪ বর্গসেমি।</td>
+                </tr>
+                <tr>
+                  <td data-label="নাম">আয়তন</td>
+                  <td data-label="সূত্র" class="digit">⅓πr²h ঘন একক</td>
+                  <td data-label="উদাহরণ">r=৫, h=১২ হলে ১০০π ≈ ৩১৪.১৬ ঘনসেমি; r=৬, h=৮ হলে ৩০১.৬ ঘনসেমি।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>তাঁবু ও ত্রয়ী কৌশল</strong></div>
+            <ul class="exam-list">
+              <li>দ্রুত মনে রাখুন সমকোণী ত্রয়ী: (৩, ৪, ৫), (৫, ১২, ১৩), (৬, ৮, ১০) এবং (১.৫, ২, ২.৫)।</li>
+              <li>তাঁবু দ্বারা ২০০০ বর্গমিটার জমি ঘিরতে চাইলে ভূমি πr² = ২০০০ ⇒ r ≈ ২৫.২৩ মি; উচ্চতা ৭.৫ মি হলে l ≈ ২৬.৩২ মি, ক্যানভাস (πrl) ≈ ২০৮৬.৪৮ বর্গমিটার।</li>
+              <li>সমান ভূমি ও উচ্চতার কোণক, অর্ধগোলক ও সিলিন্ডারের আয়তনের অনুপাত = <strong>১ : ২ : ৩</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>নবম-দশম বোর্ড বইয়ের পূর্ণাঙ্গ অঙ্ক ও বক্রতল প্রমাণ</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>পূর্ণ অঙ্ক:</strong> উচ্চতা h = ১২ সেমি, ব্যাস ১০ সেমি ⇒ ব্যাসার্ধ r = ৫ সেমি। হেলানো উচ্চতা l = √(১২² + ৫²) = √১৬৯ = ১৩ সেমি। বক্রতল = π×৫×১৩ = ৬৫π ≈ ২০৪.২০ বর্গসেমি; সমগ্রতল = π×৫×(৫+১৩) = ৯০π ≈ ২৮২.৭৪ বর্গসেমি; আয়তন = ⅓×π×২৫×১২ = ১০০π ≈ ৩১৪.১৬ ঘনসেমি।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: কোণকের অঙ্কে r ও h দেওয়া থাকলে আগে l = √(h² + r²) বের করুন এবং আয়তনে ⅓ গুণ করতে ভুলবেন না।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ৬: গোলক ==================== -->
+      <section class="section-view" id="sec-sphere">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>৬. গোলক (Sphere)</h2>
+            <span class="section-index">অধ্যায় ০৬</span>
+          </div>
+          <p class="section-intro">
+            কোনো অর্ধবৃত্তের ব্যাসকে অক্ষ ধরে তার চারদিকে অর্ধবৃত্তটিকে ঘোরালে যে ঘনবস্তু সৃষ্টি হয়, তাকে গোলক বলে (যেমন ফুটবল)।
+            কেন্দ্র থেকে পৃষ্ঠের প্রতিটি বিন্দুর দূরত্ব সমান, যা এর ব্যাসার্ধ r।
+          </p>
+
+          <div class="split-grid">
+            <div class="diagram-box">
+              <svg width="240" height="175" viewBox="0 0 240 175" aria-hidden="true">
+                <circle cx="120" cy="88" r="62" fill="var(--teal-wash)" stroke="var(--primary)" stroke-width="2"/>
+                <ellipse cx="120" cy="88" rx="62" ry="20" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <circle cx="120" cy="88" r="3.5" fill="var(--on-surface)"/>
+                <line x1="120" y1="88" x2="182" y2="88" stroke="var(--error)" stroke-width="2.2"/>
+                <text x="145" y="80" font-size="13" fill="var(--error)" font-weight="700">r</text>
+                <text x="72" y="168" font-size="12" fill="var(--secondary)" font-weight="700">পৃষ্ঠ = ৪πr² | আয়তন = (৪/৩)πr³</text>
+              </svg>
+              <p class="diagram-caption">চিত্র ৬: গোলকের ব্যাসার্ধ r ও মহাবৃত্তাকার প্রস্থচ্ছেদ</p>
+            </div>
+
+            <div class="card-grid" style="margin-bottom:0;">
+              <div class="info-card">
+                <h3>পৃষ্ঠের ক্ষেত্রফল ও প্রমাণ</h3>
+                <div class="formula-display">পৃষ্ঠের ক্ষেত্রফল = ৪πr² বর্গ একক</div>
+                <p class="short-note">একবার গড়ালে দৈর্ঘ্য ২πr ও প্রস্থ ২r সমতল আয়তক্ষেত্র তৈরি করে; তাই ২πr × ২r = ৪πr²।</p>
+              </div>
+              <div class="info-card highlight">
+                <h3>গোলকের আয়তন</h3>
+                <div class="formula-display">আয়তন = (৪/৩)πr³ ঘন একক</div>
+                <p class="short-note">ক্ষুদ্র ক্ষুদ্র কোণকে ভাগ করলে সমষ্টি = ⅓ × r × ৪πr² = (৪/৩)πr³।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="conflict-box">
+            <h3 class="conflict-title">স্লাইডের ছাপার ভুল সংশোধনী (অত্যন্ত জরুরি)</h3>
+            <p style="margin:0;">
+              মূল স্লাইডের গোলকের আয়তন অংশে ভুলবশত কোণকের সূত্র <em>"⅓ × ভূমির ক্ষেত্রফল × উচ্চতা"</em> ছাপা ছিল।
+              পাশের প্রমাণ ও গাণিতিক হিসাব (⅓ × r × ৪πr² = (৪/৩)πr³) অনুযায়ী গোলকের সঠিক আয়তন <strong>(৪/৩)πr³ ঘন একক</strong>।
+              <span class="source-tag">সূত্র: ঘন জ্যামিতি সারাংশ-শিট</span>
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="৬. গোলক">
+              <thead>
+                <tr>
+                  <th>অনুপাত ও সূত্র</th>
+                  <th>গাণিতিক নিয়ম</th>
+                  <th>বিসিএস ও নিয়োগ পরীক্ষার উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="নিয়ম">ব্যাসার্ধ বনাম ক্ষেত্রফল</td>
+                  <td data-label="গাণিতিক রূপ" class="digit">ক্ষেত্রফলের অনুপাত = r₁² : r₂²</td>
+                  <td data-label="উদাহরণ">ক্ষেত্রফল ৪:২৫ হলে ব্যাসার্ধ ২:৫, আয়তন ৮:১২৫; ক্ষেত্রফল ৯:২৫ হলে আয়তন ২৭:১২৫।</td>
+                </tr>
+                <tr>
+                  <td data-label="নিয়ম">ব্যাসার্ধ বনাম আয়তন</td>
+                  <td data-label="গাণিতিক রূপ" class="digit">আয়তনের অনুপাত = r₁³ : r₂³</td>
+                  <td data-label="উদাহরণ">আয়তন ৮:২৭ ⇒ ব্যাসার্ধ ২:৩ ⇒ ক্ষেত্রফল ৪:৯ [NSI-২১]; r₁:r₂=৩:২ হলে আয়তন ২৭:৮ [সংসদ-২৩]।</td>
+                </tr>
+                <tr>
+                  <td data-label="নিয়ম">ব্যাসার্ধ বৃদ্ধি</td>
+                  <td data-label="গাণিতিক রূপ" class="digit">r তিনগুণ হলে আয়তন ২৭ গুণ</td>
+                  <td data-label="উদাহরণ">ব্যাসার্ধ ৩ গুণ বৃদ্ধি পেলে আয়তন ৩³ = ২৭ গুণ হয় [ফায়ার সার্ভিস-১২]।</td>
+                </tr>
+                <tr>
+                  <td data-label="নিয়ম">একাধিক গোলক গলানো</td>
+                  <td data-label="গাণিতিক রূপ" class="digit">R³ = r₁³ + r₂³ + r₃³</td>
+                  <td data-label="উদাহরণ">৩, ৪ ও ৫ সেমি গোলক গলালে নতুন গোলকের ব্যাসার্ধ ৬ সেমি [১৩তম নিবন্ধন-১৬]।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>গোলক সম্পর্কিত বাছাইকৃত অঙ্ক</strong></div>
+            <ul class="exam-list">
+              <li>ব্যাসার্ধ ৩ মিটার হলে আয়তন = (৪/৩)π×২৭ = ৩৬π ঘন মিটার এবং ক্ষেত্রফল = ৪π×৯ = ৩৬π বর্গমিটার (সংখ্যাগত মান সমান!)।</li>
+              <li>আয়তাকার তাম্রপিণ্ড (১১ মি × ১০ মি × ৫ মি) গলিয়ে ৫০ সেমি (= ০.৫ মি ব্যাস বা ০.২৫ মি ব্যাসার্ধ) গোলক তৈরি করলে সংখ্যা ≈ ৮৪০৩টি।</li>
+              <li>ব্যাসার্ধ ৫ সেমি হলে পৃষ্ঠের ক্ষেত্রফল = ৪π×২৫ = ১০০π বর্গসেমি [৭ম নিবন্ধন-১১]।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>গোলকের পৃষ্ঠতলের ক্ষেত্রফলের ৪ ধাপের চিত্রভিত্তিক প্রমাণ</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>১) r ব্যাসার্ধের গোলক সমতল ভূমিতে গড়ালে সমতল অংশ ঢেকে দেয়। ২) একবার পূর্ণ আবর্তনে দূরত্ব = পরিধি ২πr। ৩) সৃষ্ট সমতলটি একটি আয়তক্ষেত্র যার দৈর্ঘ্য ২πr ও প্রস্থ ২r। ৪) আয়তক্ষেত্রের ক্ষেত্রফল = ২πr × ২r = ৪πr²।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: গোলকের ক্ষেত্রে ক্ষেত্রফল বর্গের (r²) ও আয়তন ঘনের (r³) সমানুপাতিক; অনুপাতের অঙ্কে ঘনমূল-বর্গমূল খুব কাজে লাগে।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ৭: সরলক্ষেত্র ও একক রূপান্তর ==================== -->
+      <section class="section-view" id="sec-units">
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>৭. সরলক্ষেত্র (লেকচার-১৬) ও একক রূপান্তর কৌশল</h2>
+            <span class="section-index">অধ্যায় ০৭</span>
+          </div>
+          <p class="section-intro">
+            ঘনবস্তুর অঙ্ক করার আগে ত্রিভুজ, চতুর্ভুজ ও বৃত্তের ক্ষেত্রফল (পরিমিতি লেকচার-১৬) এবং আয়তনের একক রূপান্তর (লিটার, ঘনমিটার, মিলিমিটার ও ওজন) পরিষ্কার থাকা জরুরি।
+          </p>
+
+          <div class="card-grid">
+            <div class="info-card">
+              <h3>একক রূপান্তর সূত্র</h3>
+              <div class="formula-display">১ ঘনমিটার = ১০০০ লিটার</div>
+              <p class="short-note">১ লিটার = ১০০০ ঘনসেমি | ১ সেমি = ১০ মিমি | ১ ফুট = ১২ ইঞ্চি | ১ বর্গফুট = ১৪৪ বর্গ ইঞ্চি।</p>
+            </div>
+            <div class="info-card highlight">
+              <h3>বিশেষ কৌশল: পৃষ্ঠা বনাম পাতা</h3>
+              <div class="formula-display">২ পৃষ্ঠা = ১ পাতা</div>
+              <p class="short-note">২০০ পৃষ্ঠার বই মানে ১০০ পাতা। প্রতি পাতা ০.১ মিমি পুরু হলে মোট বেধ ১০ মিমি = ১ সেমি।</p>
+            </div>
+            <div class="info-card">
+              <h3>কাঠ ও পানির ওজন</h3>
+              <div class="formula-display">১ ঘনসেমি পানি = ১ গ্রাম (১০ ডেসিগ্রাম)</div>
+              <p class="short-note">১ ঘনসেমি কাঠের ওজন ৭ ডেসিগ্রাম হলে সমআয়তন পানির ওজনের শতকরা ৭০ ভাগ [১৭তম নিবন্ধন-২২]।</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="facts-table" data-section-name="৭. সরলক্ষেত্র ও একক রূপান্তর">
+              <thead>
+                <tr>
+                  <th>সরলক্ষেত্র / রূপান্তর</th>
+                  <th>সূত্র</th>
+                  <th>পরিসীমা / উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="ক্ষেত্র">ত্রিভুজক্ষেত্র (সাধারণ / সমবাহু)</td>
+                  <td data-label="সূত্র" class="digit">½×ভূমি×উচ্চতা | সমবাহু: (√৩/৪)a²</td>
+                  <td data-label="পরিসীমা/উদাহরণ">অন্তর্ভুক্ত কোণ θ হলে: ½ ab sinθ</td>
+                </tr>
+                <tr>
+                  <td data-label="ক্ষেত্র">সমদ্বিবাহু ও বিষমবাহু (হেরনের সূত্র)</td>
+                  <td data-label="সূত্র" class="digit">সমদ্বিবাহু: (b/৪)√(৪a²−b²)</td>
+                  <td data-label="পরিসীমা/উদাহরণ">s=(a+b+c)/২; ক্ষেত্রফল = √[s(s−a)(s−b)(s−c)]</td>
+                </tr>
+                <tr>
+                  <td data-label="ক্ষেত্র">বর্গ, আয়ত, সামান্তরিক, ট্রাপিজিয়াম</td>
+                  <td data-label="সূত্র" class="digit">বর্গ: a² | আয়ত: ab | সামান্তরিক: ভূমি×উচ্চতা</td>
+                  <td data-label="পরিসীমা/উদাহরণ">ট্রাপিজিয়াম: ½×উচ্চতা×(সমান্তরাল বাহুদ্বয়ের সমষ্টি)</td>
+                </tr>
+                <tr>
+                  <td data-label="ক্ষেত্র">সুষম বহুভুজ ও বৃত্ত</td>
+                  <td data-label="সূত্র" class="digit">বহুভুজ: (na²/৪)cot(১৮০°/n) | বৃত্ত: πr²</td>
+                  <td data-label="পরিসীমা/উদাহরণ">পরিধি = ২πr; বৃত্তকলা = (θ/৩৬০°)×πr²</td>
+                </tr>
+                <tr>
+                  <td data-label="ক্ষেত্র">চৌবাচ্চা ও সাবানের বাক্স</td>
+                  <td data-label="সূত্র" class="digit">সংখ্যা = বড় আয়তন ÷ একটি বস্তুর আয়তন</td>
+                  <td data-label="পরিসীমা/উদাহরণ">৫৫×৪৮×৩০ বাক্সে ৫×৪×১.৫ সাবান ধরে ২৬৪০টি [৩৩তম বিসিএস]।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head"><span class="exam-badge">পরীক্ষায় আসে</span><strong>চৌবাচ্চা ও এককের ৪টি বিসিএস অঙ্ক</strong></div>
+            <ul class="exam-list">
+              <li>৩মি × ৪মি × ৫মি চৌবাচ্চা = ৬০ ঘনমিটার = <strong>৬০,০০০ লিটার</strong> [৪৮তম বিসিএস]।</li>
+              <li>৮০০০ লিটার পানি ধরে এমন চৌবাচ্চা (দৈর্ঘ্য ২.৫৬ মি, প্রস্থ ১.২৫ মি): গভীরতা = ৮ ÷ (২.৫৬×১.২৫) = ৮ ÷ ৩.২ = <strong>২.৫ মিটার</strong> [৪২তম বিসিএস]।</li>
+              <li>১০মি × ৫মি × ০.৪মি (বা ৪০ সেমি) চৌবাচ্চার ধারণক্ষমতা = ২০ ঘনমিটার = <strong>২০,০০০ লিটার</strong>।</li>
+              <li>চৌবাচ্চার দৈর্ঘ্য, প্রস্থ ও উচ্চতা ০.১ মিটার করে হলে আয়তন = (০.১)³ = <strong>০.০০১ ঘনমিটার</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>বইয়ের আয়তন ও কাঠের ওজন প্রশ্নের সমাধান</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>বইয়ের আয়তন [পররাষ্ট্র-১৯ / ২০১১]:</strong> দৈর্ঘ্য ২৫ সেমি, প্রস্থ ১৮ সেমি, ২০০ পৃষ্ঠা, প্রতি পাতার পুরুত্ব ০.১ মিমি। ২০০ পৃষ্ঠা = ১০০ পাতা। পুরুত্ব = ১০০ × ০.১ = ১০ মিমি = ১ সেমি। আয়তন = ২৫ × ১৮ × ১ = ৪৫০ ঘনসেমি।</p>
+                <p><strong>কাঠের ওজন [১৭তম প্রভাষক নিবন্ধন-২২]:</strong> ১ ঘনসেমি পানির ওজন ১ গ্রাম = ১০ ডেসিগ্রাম। কাঠের ওজন ৭ ডেসিগ্রাম। অতএব শতকরা = (৭/১০) × ১০০ = ৭০ ভাগ।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="key-takeaway">মূল কথা: ঘনমিটারকে ১০০০ দিয়ে গুণ করলে লিটার, আর পাতার সংখ্যার জন্য পৃষ্ঠা সংখ্যাকে ২ দিয়ে ভাগ করতে হয়।</div>
+        </div>
+      </section>
+
+      <!-- ==================== ট্যাব ৮: কুইজ ও ফ্ল্যাশকার্ড ==================== -->
+      <section class="section-view" id="sec-practice">
+        <!-- ফ্ল্যাশকার্ড সেকশন -->
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>স্মৃতি-ঝালাই ফ্ল্যাশকার্ড (১৬টি কার্ড — প্রতি অধ্যায়ে ২+ কার্ড)</h2>
+            <span class="section-index digit" id="fc-counter">কার্ড ১ / ১৬</span>
+          </div>
+          <p class="section-intro">কার্ডে ক্লিক করে উল্টো পাশের সূত্র ও সমাধান দেখুন। প্রতিটি অধ্যায় আলাদাভাবে অনুশীলন করা যাবে।</p>
+
+          <div class="flashcard-controls">
+            <div style="flex:1 1 240px;">
+              <label for="fc-filter" class="input-label">অধ্যায় অনুযায়ী বাছাই</label>
+              <select id="fc-filter" class="select-input" onchange="filterFlashcards(this.value)">
+                <option value="all">সকল অধ্যায় (১৬টি কার্ড)</option>
+                <option value="ঘনবস্তু পরিচিতি">১. ঘনবস্তু পরিচিতি</option>
+                <option value="আয়তাকার ঘনবস্তু">২. আয়তাকার ঘনবস্তু</option>
+                <option value="ঘনক">৩. ঘনক</option>
+                <option value="বেলন/সিলিন্ডার">৪. বেলন/সিলিন্ডার</option>
+                <option value="কোণক">৫. কোণক</option>
+                <option value="গোলক">৬. গোলক</option>
+                <option value="সরলক্ষেত্র ও একক">৭. সরলক্ষেত্র ও একক</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="toggleCardMastered()">
+              <span id="fc-mastered-btn-text">আয়ত্ত হয়েছে চিহ্নিত করুন</span>
+            </button>
+          </div>
+
+          <div class="flashcard-stage">
+            <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipFlashcard()">
+              <span class="fc-side-badge" id="fc-side-badge">প্রশ্ন • ঘনবস্তু পরিচিতি</span>
+              <p class="fc-main-text" id="fc-main-text"></p>
+              <span class="fc-hint" id="fc-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            </button>
+          </div>
+
+          <div class="fc-nav-row">
+            <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">আগের কার্ড</button>
+            <button type="button" class="btn btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+            <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">পরের কার্ড</button>
+          </div>
+        </div>
+
+        <!-- ২০ প্রশ্নের বিসিএস মডেল টেস্ট -->
+        <div class="section-card">
+          <div class="section-header-bar">
+            <h2>২০ প্রশ্নের সমন্বিত এমসিকিউ পরীক্ষা</h2>
+            <span class="section-index digit" id="quiz-progress-label">প্রশ্ন ১ / ২০</span>
+          </div>
+
+          <div id="quiz-active-panel">
+            <div class="quiz-meta-row">
+              <span class="section-index" id="quiz-sec-tag">অধ্যায়: ঘনবস্তু পরিচিতি</span>
+              <span class="dossier-meta digit" id="quiz-score-live">সঠিক উত্তর: ০</span>
+            </div>
+            <div class="quiz-progress-bar" aria-hidden="true">
+              <div class="quiz-progress-inner" id="quiz-progress-inner"></div>
+            </div>
+
+            <p class="quiz-question-text" id="quiz-question-text"></p>
+            <div class="quiz-options" id="quiz-options"></div>
+
+            <div class="quiz-feedback" id="quiz-feedback" hidden>
+              <strong id="quiz-fb-title"></strong>
+              <p id="quiz-fb-desc" style="margin:0.3rem 0 0;"></p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); justify-content:space-between;">
+              <button type="button" class="btn btn-secondary" id="quiz-restart-inline" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+              <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+            </div>
+          </div>
+
+          <div id="quiz-summary-panel" hidden>
+            <h3>মডেল টেস্টের ফলাফল বিশ্লেষণ</h3>
+            <p class="intro-lead" id="quiz-final-headline"></p>
+            <div class="breakdown-grid" id="quiz-breakdown-grid"></div>
+            <button type="button" class="btn btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      তথ্যসূত্র: ঘন জ্যামিতি সারাংশ-শিট (লেকচার ৩৩), ঘনজ্যামিতি ও পরিমিতি (লেকচার ৫), ঘনবস্তু (লেকচার ১৭) এবং পরিমিতি - সরলক্ষেত্র ও ঘনবস্তু (লেকচার ১৬)।
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const FLASHCARDS = [
+      { sec: `ঘনবস্তু পরিচিতি`, q: `আয়তাকার ঘনবস্তু ও ঘনকের তল, ধার, শীর্ষবিন্দু ও সমকোণ কয়টি?`, a: `তল ৬টি, ধার (বাহু) ১২টি, শীর্ষবিন্দু ৮টি এবং মোট সমকোণ ২৪টি।` },
+      { sec: `ঘনবস্তু পরিচিতি`, q: `কোন পাঁচটি প্রধান ঘনবস্তু নিয়ে বিসিএস পরিমিতিতে আলোচনা করা হয়?`, a: `১. আয়তাকার ঘনবস্তু, ২. ঘনক, ৩. বেলন (সিলিন্ডার), ৪. কোণক ও ৫. গোলক।` },
+      { sec: `আয়তাকার ঘনবস্তু`, q: `দৈর্ঘ্য a, প্রস্থ b ও উচ্চতা c হলে আয়তাকার ঘনবস্তুর সমগ্রতলের ক্ষেত্রফল ও কর্ণ কত?`, a: `সমগ্রতল = ২(ab + bc + ca) বর্গ একক এবং কর্ণ = √(a² + b² + c²) একক।` },
+      { sec: `আয়তাকার ঘনবস্তু`, q: `একটি ঘরের চার দেয়ালের ক্ষেত্রফলের সূত্র কী?`, a: `২(দৈর্ঘ্য + প্রস্থ) × উচ্চতা = ২(a + b)c বর্গ একক।` },
+      { sec: `ঘনক`, q: `ঘনকের একটি ধার a হলে এর আয়তন, সমগ্রতল, তলের কর্ণ ও ঘনকের কর্ণ কত?`, a: `আয়তন = a³, সমগ্রতল = ৬a², একটি তলের কর্ণ = √২ a এবং ঘনকের কর্ণ = √৩ a।` },
+      { sec: `ঘনক`, q: `ঘনকের ধার ৩০% বাড়ালে পৃষ্ঠতলের ক্ষেত্রফল শতকরা কত বাড়বে?`, a: `৬৯% বাড়বে; কারণ (১.৩)² = ১.৬৯।` },
+      { sec: `ঘনক`, q: `৩, ৪ ও ৫ সেমি ধারবিশিষ্ট তিনটি ঘনক গলিয়ে একটি নতুন ঘনক বানালে তার বাহু কত হবে?`, a: `৬ সেমি; কারণ ২৭ + ৬৪ + ১২৫ = ২১৬ = ৬³।` },
+      { sec: `বেলন/সিলিন্ডার`, q: `সিলিন্ডারের ব্যাসার্ধ r ও উচ্চতা h হলে আয়তন, বক্রতল ও সমগ্রতল কত?`, a: `আয়তন = πr²h, বক্রতল = ২πrh এবং সমগ্রতল = ২πr(h + r)।` },
+      { sec: `বেলন/সিলিন্ডার`, q: `বেলনের ব্যাসার্ধ ও উচ্চতা উভয়ই দ্বিগুণ করলে আয়তন পূর্বের কত গুণ হয়?`, a: `৮ গুণ; কারণ π(২r)²(২h) = ৮πr²h।` },
+      { sec: `কোণক`, q: `কোণকের উচ্চতা h ও ব্যাসার্ধ r হলে হেলানো উচ্চতা l, বক্রতল ও আয়তন কত?`, a: `l = √(h² + r²), বক্রতল = πrl এবং আয়তন = ⅓πr²h।` },
+      { sec: `কোণক`, q: `সমান ভূমি ও উচ্চতাবিশিষ্ট কোণক, অর্ধগোলক ও সিলিন্ডারের আয়তনের অনুপাত কত?`, a: `১ : ২ : ৩।` },
+      { sec: `গোলক`, q: `ব্যাসার্ধ r হলে গোলকের পৃষ্ঠের ক্ষেত্রফল ও সঠিক আয়তনের সূত্র কী?`, a: `পৃষ্ঠের ক্ষেত্রফল = ৪πr² বর্গ একক ও আয়তন = (৪/৩)πr³ ঘন একক।` },
+      { sec: `গোলক`, q: `দুটি গোলকের আয়তনের অনুপাত ৮ : ২৭ হলে তাদের ক্ষেত্রফলের অনুপাত কত?`, a: `৪ : ৯ (ব্যাসার্ধের অনুপাত ঘনমূলে ২ : ৩, তাই ক্ষেত্রফল বর্গে ৪ : ৯)।` },
+      { sec: `গোলক`, q: `একটি গোলকের ব্যাসার্ধ ৩ গুণ বৃদ্ধি পেলে আয়তন কত গুণ বৃদ্ধি পাবে?`, a: `২৭ গুণ (৩³ = ২৭)।` },
+      { sec: `সরলক্ষেত্র ও একক`, q: `১ ঘনমিটার সমান কত লিটার এবং ১ লিটার সমান কত ঘনসেমি?`, a: `১ ঘনমিটার = ১০০০ লিটার এবং ১ লিটার = ১০০০ ঘনসেমি।` },
+      { sec: `সরলক্ষেত্র ও একক`, q: `২০০ পৃষ্ঠার বইয়ে কতটি পাতা থাকে এবং সমবাহু ত্রিভুজের ক্ষেত্রফলের সূত্র কী?`, a: `২০০ পৃষ্ঠা = ১০০ পাতা (২ পৃষ্ঠা = ১ পাতা); সমবাহু ত্রিভুজের ক্ষেত্রফল = (√৩/৪) × বাহু²।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      /* অধ্যায় ১: ঘনবস্তু পরিচিতি (২টি) */
+      {
+        sec: `ঘনবস্তু পরিচিতি`,
+        q: `একটি ঘনকের মোট সমকোণ ও ধারের সংখ্যা যথাক্রমে কতটি?`,
+        opts: [`১২টি ও ৬টি`, `২৪টি ও ১২টি`, `১৬টি ও ৮টি`, `২৪টি ও ৮টি`],
+        ans: 1,
+        exp: `ঘনকের ৬টি তলের প্রতিটিতে ৪টি করে মোট ২৪টি সমকোণ এবং মোট ১২টি ধার থাকে।`
+      },
+      {
+        sec: `ঘনবস্তু পরিচিতি`,
+        q: `একটি আয়তাকার ঘনবস্তু কয়টি তল দ্বারা সীমাবদ্ধ?`,
+        opts: [`৩টি`, `৪টি`, `৬টি`, `৮টি`],
+        ans: 2,
+        exp: `তিন জোড়া সমান্তরাল আয়তাকার তল অর্থাৎ মোট ৬টি তল দ্বারা আয়তাকার ঘনবস্তু সীমাবদ্ধ [বিমান-২১]।`
+      },
+      /* অধ্যায় ২: আয়তাকার ঘনবস্তু (৩টি) */
+      {
+        sec: `আয়তাকার ঘনবস্তু`,
+        q: `আয়তাকার ঘনবস্তুর দৈর্ঘ্য ৭.৫ সেমি, প্রস্থ ৬ সেমি ও উচ্চতা ৪ সেমি হলে সমগ্রতলের ক্ষেত্রফল কত?`,
+        opts: [`১৮০ বর্গসেমি`, `১৯৮ বর্গসেমি`, `১৬৪ বর্গসেমি`, `২১০ বর্গসেমি`],
+        ans: 1,
+        exp: `২(৭.৫×৬ + ৬×৪ + ৭.৫×৪) = ২(৪৫ + ২৪ + ৩০) = ২ × ৯৯ = ১৯৮ বর্গসেমি [কাস্টমস-২২]।`
+      },
+      {
+        sec: `আয়তাকার ঘনবস্তু`,
+        q: `একটি আয়তাকার ঘনবস্তুর সমগ্র পৃষ্ঠের ক্ষেত্রফল ১৫০৪ বর্গসেমি; দৈর্ঘ্য : প্রস্থ : উচ্চতা = ৫ : ৪ : ৩ হলে উচ্চতা কত?`,
+        opts: [`৯ সেমি`, `১২ সেমি`, `১৬ সেমি`, `২০ সেমি`],
+        ans: 1,
+        exp: `৫x, ৪x, ৩x ধরে ২(২০x² + ১২x² + ১৫x²) = ৯৪x² = ১৫০৪ ⇒ x² = ১৬ ⇒ x = ৪; অতএব উচ্চতা ৩x = ১২ সেমি [স্থলবন্দর-২৪]।`
+      },
+      {
+        sec: `আয়তাকার ঘনবস্তু`,
+        q: `একটি ঘরের দৈর্ঘ্য ৮ মিটার, প্রস্থ ৬ মিটার এবং উচ্চতা ৩ মিটার হলে চার দেয়ালের ক্ষেত্রফল কত?`,
+        opts: [`৮৪ বর্গমিটার`, `৯৬ বর্গমিটার`, `১৮০ বর্গমিটার`, `১৪৪ বর্গমিটার`],
+        ans: 0,
+        exp: `চার দেয়ালের ক্ষেত্রফল = ২(দৈর্ঘ্য + প্রস্থ) × উচ্চতা = ২(৮ + ৬) × ৩ = ২৮ × ৩ = ৮৪ বর্গমিটার।`
+      },
+      /* অধ্যায় ৩: ঘনক (৩টি) */
+      {
+        sec: `ঘনক`,
+        q: `ঘনকের সম্পূর্ণ পৃষ্ঠের ক্ষেত্রফল ৪৮ বর্গমিটার হলে এর কর্ণের দৈর্ঘ্য কত মিটার?`,
+        opts: [`৪√৩`, `২√৬`, `৬√২`, `২√৩`],
+        ans: 1,
+        exp: `৬a² = ৪৮ ⇒ a² = ৮ ⇒ a = ২√২; অতএব কর্ণ = √৩ × ২√২ = ২√৬ মিটার [৪৯তম বিসিএস]।`
+      },
+      {
+        sec: `ঘনক`,
+        q: `৩ সেমি, ৪ সেমি ও ৫ সেমি বাহুবিশিষ্ট তিনটি ঘনক গলিয়ে তৈরি নতুন ঘনকের বাহুর দৈর্ঘ্য কত?`,
+        opts: [`৫.৫ সেমি`, `৬ সেমি`, `৬.৫ সেমি`, `৭ সেমি`],
+        ans: 1,
+        exp: `নতুন আয়তন = ৩³ + ৪³ + ৫³ = ২৭ + ৬৪ + ১২৫ = ২১৬ = ৬³; তাই বাহু = ৬ সেমি [৩৩তম বিসিএস]।`
+      },
+      {
+        sec: `ঘনক`,
+        q: `একটি ঘনকের ধার ৩০% বাড়ালে পৃষ্ঠতলের ক্ষেত্রফল শতকরা কত বাড়বে?`,
+        opts: [`৩০%`, `৬০%`, `৬৯%`, `৯০%`],
+        ans: 2,
+        exp: `নতুন ধার ১.৩ গুণ হলে ক্ষেত্রফল (১.৩)² = ১.৬৯ গুণ হয়, অর্থাৎ বৃদ্ধি ৬৯% [পল্লিবিদ্যুৎ-২৩]।`
+      },
+      /* অধ্যায় ৪: বেলন/সিলিন্ডার (৩টি) */
+      {
+        sec: `বেলন/সিলিন্ডার`,
+        q: `একটি সিলিন্ডারের বৃত্তীয় তলের ব্যাসার্ধ ২ সেমি এবং উচ্চতা ৬ সেমি হলে তলগুলির মোট ক্ষেত্রফল কত?`,
+        opts: [`১৬π বর্গসেমি`, `২৪π বর্গসেমি`, `৩২π বর্গসেমি`, `৪৮π বর্গসেমি`],
+        ans: 2,
+        exp: `মোট ক্ষেত্রফল = ২πr(r + h) = ২π × ২ × (২ + ৬) = ৩২π বর্গসেমি [৪৬তম বিসিএস]।`
+      },
+      {
+        sec: `বেলন/সিলিন্ডার`,
+        q: `বেলনের ভূমির ব্যাসার্ধ ও উচ্চতা প্রতিটি দ্বিগুণ করলে আয়তন পূর্বের কত গুণ হবে?`,
+        opts: [`৪ গুণ`, `৬ গুণ`, `৮ গুণ`, `১৬ গুণ`],
+        ans: 2,
+        exp: `নতুন আয়তন = π(২r)²(২h) = ৮πr²h, অর্থাৎ পূর্বের ৮ গুণ [পল্লিবিদ্যুৎ-২৩]।`
+      },
+      {
+        sec: `বেলন/সিলিন্ডার`,
+        q: `একটি বেলনের বক্রতলের ক্ষেত্রফল ১০০ বর্গসেমি এবং আয়তন ১৫০ ঘনসেমি হলে ভূমির ব্যাসার্ধ কত?`,
+        opts: [`৩ সেমি`, `৪ সেমি`, `৫ সেমি`, `৬ সেমি`],
+        ans: 0,
+        exp: `(πr²h) ÷ (২πrh) = ১৫০ ÷ ১০০ ⇒ r/২ = ১.৫ ⇒ r = ৩ সেমি।`
+      },
+      /* অধ্যায় ৫: কোণক (৩টি) */
+      {
+        sec: `কোণক`,
+        q: `একটি কোণকের ভূমির ব্যাসার্ধ ৫ সেমি ও উচ্চতা ১২ সেমি হলে হেলানো উচ্চতা কত?`,
+        opts: [`৭ সেমি`, `১২.৫ সেমি`, `১৩ সেমি`, `১৭ সেমি`],
+        ans: 2,
+        exp: `l = √(১২² + ৫²) = √(১৪৪ + ২৫) = √১৬৯ = ১৩ সেমি [নিবন্ধন-১০]।`
+      },
+      {
+        sec: `কোণক`,
+        q: `সমান উচ্চতা ও সমান ভূমির উপর অবস্থিত একটি সমবৃত্তভূমিক কোণক, একটি অর্ধগোলক ও একটি সিলিন্ডারের আয়তনের অনুপাত কত?`,
+        opts: [`১ : ২ : ৩`, `২ : ৩ : ৪`, `৩ : ৪ : ৫`, `১ : ৩ : ৪`],
+        ans: 0,
+        exp: `⅓πr²h : ⅔πr³ : πr²h (যেখানে h = r) ⇒ ⅓ : ⅔ : ১ = ১ : ২ : ৩।`
+      },
+      {
+        sec: `কোণক`,
+        q: `কোণকের উচ্চতা ১২ সেমি ও ভূমির ব্যাস ১০ সেমি হলে এর আয়তন কত?`,
+        opts: [`১০০π ঘনসেমি`, `১৫০π ঘনসেমি`, `২০০π ঘনসেমি`, `৩০০π ঘনসেমি`],
+        ans: 0,
+        exp: `ব্যাস ১০ ⇒ ব্যাসার্ধ r = ৫ সেমি। আয়তন = ⅓ × π × ৫² × ১২ = ১০০π ঘনসেমি।`
+      },
+      /* অধ্যায় ৬: গোলক (৩টি) */
+      {
+        sec: `গোলক`,
+        q: `দুটি গোলকের আয়তনের অনুপাত ৮ : ২৭ হলে তাদের পৃষ্ঠতলের ক্ষেত্রফলের অনুপাত কত?`,
+        opts: [`২ : ৩`, `৪ : ৯`, `৮ : ৯`, `১৬ : ৮১`],
+        ans: 1,
+        exp: `আয়তন থেকে ঘনমূল নিলে ব্যাসার্ধের অনুপাত ২ : ৩; বর্গ করলে ক্ষেত্রফলের অনুপাত ৪ : ৯ [NSI-২১]।`
+      },
+      {
+        sec: `গোলক`,
+        q: `কোনো গোলকের ব্যাসার্ধ ৩ মিটার হলে এর আয়তন ও পৃষ্ঠতলের ক্ষেত্রফল যথাক্রমে কত?`,
+        opts: [`৩৬π ও ৩৬π`, `৩৬π ও ৩০π`, `২৭π ও ৩৬π`, `১৮π ও ৩৬π`],
+        ans: 0,
+        exp: `আয়তন = (৪/৩)π×৩³ = ৩৬π এবং পৃষ্ঠের ক্ষেত্রফল = ৪π×৩² = ৩৬π।`
+      },
+      {
+        sec: `গোলক`,
+        q: `দুটি গোলকের ব্যাসার্ধের অনুপাত ৩ : ২ হলে তাদের আয়তনের অনুপাত কত?`,
+        opts: [`৯ : ৪`, `২৭ : ৮`, `৬ : ৪`, `২৭ : ৪`],
+        ans: 1,
+        exp: `আয়তনের অনুপাত = ৩³ : ২³ = ২৭ : ৮ [জাতীয় সংসদ সচিবালয়-২৩]।`
+      },
+      /* অধ্যায় ৭: সরলক্ষেত্র ও একক (৩টি) */
+      {
+        sec: `সরলক্ষেত্র ও একক`,
+        q: `একটি চৌবাচ্চায় ৮০০০ লিটার পানি ধরে; দৈর্ঘ্য ২.৫৬ মিটার ও প্রস্থ ১.২৫ মিটার হলে গভীরতা কত?`,
+        opts: [`২.০ মিটার`, `২.৫ মিটার`, `৩.০ মিটার`, `৩.২ মিটার`],
+        ans: 1,
+        exp: `৮০০০ লিটার = ৮ ঘনমিটার। গভীরতা = ৮ ÷ (২.৫৬ × ১.২৫) = ৮ ÷ ৩.২ = ২.৫ মিটার [৪২তম বিসিএস]।`
+      },
+      {
+        sec: `সরলক্ষেত্র ও একক`,
+        q: `৫×৪×১.৫ সেমি মাপের কতটি সাবান ৫৫×৪৮×৩০ সেমি মাপের একটি বাক্সে রাখা যাবে?`,
+        opts: [`১৩২০টি`, `২৬৪০টি`, `৩৬০০টি`, `৫২৪০টি`],
+        ans: 1,
+        exp: `(৫৫ × ৪৮ × ৩০) ÷ (৫ × ৪ × ১.৫) = ৭৯,২০০ ÷ ৩০ = ২৬৪০টি [৩৩তম বিসিএস]।`
+      },
+      {
+        sec: `সরলক্ষেত্র ও একক`,
+        q: `বইয়ের দৈর্ঘ্য ২৫ সেমি, প্রস্থ ১৮ সেমি, ২০০ পৃষ্ঠা ও প্রতি পাতার পুরুত্ব ০.১ মিমি হলে বইটির আয়তন কত?`,
+        opts: [`২২৫ ঘনসেমি`, `৪৫০ ঘনসেমি`, `৯০০ ঘনসেমি`, `১৮০ ঘনসেমি`],
+        ans: 1,
+        exp: `২০০ পৃষ্ঠা = ১০০ পাতা। বেধ = ১০০ × ০.১ = ১০ মিমি = ১ সেমি। আয়তন = ২৫ × ১৮ × ১ = ৪৫০ ঘনসেমি [পররাষ্ট্র-১৯]।`
+      }
+    ];
+
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(val) {
+      return String(val).replace(/[0-9]/g, function(d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    let appState = {
+      theme: 'light',
+      activeSection: 'sec-overview',
+      fcIndex: 0,
+      fcFilter: 'all',
+      fcMastered: [],
+      quizIdx: 0,
+      quizAnswers: {}
+    };
+    let isFlipped = false;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const lbl = document.getElementById('theme-label');
+      if (lbl) lbl.textContent = theme === 'dark' ? 'দিনের মোড' : 'রাতের মোড';
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      persistState();
+    }
+
+    function switchSection(secId) {
+      appState.activeSection = secId;
+      document.querySelectorAll('.section-view').forEach(function(el) {
+        el.classList.toggle('active', el.id === secId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        const isActive = btn.dataset.tab === secId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      document.querySelectorAll('.nav-chip').forEach(function(chip) {
+        chip.classList.toggle('active', chip.dataset.target === secId);
+      });
+      const mainEl = document.getElementById('main-content');
+      if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      persistState();
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const panel = btn.nextElementSibling;
+      if (panel) panel.classList.toggle('open', !expanded);
+    }
+
+    /* গ্লোবাল লাইভ সার্চ */
+    function handleGlobalSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      const panel = document.getElementById('search-results-panel');
+      const tbody = document.getElementById('search-results-body');
+      const countEl = document.getElementById('search-count');
+      if (!panel || !tbody || !countEl) return;
+
+      if (!q) {
+        panel.hidden = true;
+        tbody.innerHTML = '';
+        return;
+      }
+
+      const rows = [];
+      document.querySelectorAll('table.facts-table[data-section-name]').forEach(function(tbl) {
+        const secName = tbl.dataset.sectionName || '';
+        tbl.querySelectorAll('tbody tr').forEach(function(tr) {
+          const cells = tr.querySelectorAll('td');
+          if (cells.length >= 2) {
+            const textAll = tr.textContent.toLowerCase();
+            if (textAll.includes(q)) {
+              rows.push({
+                sec: secName,
+                topic: cells[0].textContent.trim(),
+                fact: Array.from(cells).slice(1).map(function(c) { return c.textContent.trim(); }).join(' — ')
+              });
+            }
+          }
+        });
+      });
+
+      panel.hidden = false;
+      countEl.textContent = toBn(rows.length);
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" data-label="ফলাফল">কোনো মিল পাওয়া যায়নি। অন্য শব্দ যেমন "কর্ণ", "উচ্চতা", "গোলক" বা "বক্রতল" লিখে চেষ্টা করুন।</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map(function(r) {
+          return `<tr>
+            <td data-label="অধ্যায়"><strong>${r.sec}</strong></td>
+            <td data-label="বিষয়">${r.topic}</td>
+            <td data-label="সূত্র বা তথ্য">${r.fact}</td>
+          </tr>`;
+        }).join('');
+      }
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById('global-search');
+      if (inp) inp.value = '';
+      handleGlobalSearch('');
+    }
+
+    /* ক্যালকুলেটর */
+    function updateCalcInputs() {
+      const shapeEl = document.getElementById('calc-shape');
+      if (!shapeEl) return;
+      const shape = shapeEl.value;
+      const f2 = document.getElementById('calc-field-2');
+      const f3 = document.getElementById('calc-field-3');
+      const l1 = document.getElementById('calc-l1');
+      const l2 = document.getElementById('calc-l2');
+      const l3 = document.getElementById('calc-l3');
+      const v1 = document.getElementById('calc-v1');
+      const v2 = document.getElementById('calc-v2');
+      const v3 = document.getElementById('calc-v3');
+      if (!f2 || !f3 || !l1 || !l2 || !l3 || !v1 || !v2 || !v3) return;
+
+      if (shape === 'cuboid') {
+        f2.style.display = ''; f3.style.display = '';
+        l1.textContent = 'দৈর্ঘ্য (a)'; l2.textContent = 'প্রস্থ (b)'; l3.textContent = 'উচ্চতা (c)';
+        v1.value = 7.5; v2.value = 6; v3.value = 4;
+      } else if (shape === 'cube') {
+        f2.style.display = 'none'; f3.style.display = 'none';
+        l1.textContent = 'প্রতিটি ধার (a)';
+        v1.value = 6;
+      } else if (shape === 'cylinder') {
+        f2.style.display = ''; f3.style.display = 'none';
+        l1.textContent = 'ব্যাসার্ধ (r)'; l2.textContent = 'উচ্চতা (h)';
+        v1.value = 2; v2.value = 6;
+      } else if (shape === 'cone') {
+        f2.style.display = ''; f3.style.display = 'none';
+        l1.textContent = 'ব্যাসার্ধ (r)'; l2.textContent = 'উচ্চতা (h)';
+        v1.value = 5; v2.value = 12;
+      } else if (shape === 'sphere') {
+        f2.style.display = 'none'; f3.style.display = 'none';
+        l1.textContent = 'ব্যাসার্ধ (r)';
+        v1.value = 3;
+      }
+      runGeometryCalc();
+    }
+
+    function runGeometryCalc() {
+      const shape = (document.getElementById('calc-shape') || {}).value || 'cuboid';
+      const a = Math.max(0, parseFloat((document.getElementById('calc-v1') || {}).value) || 0);
+      const b = Math.max(0, parseFloat((document.getElementById('calc-v2') || {}).value) || 0);
+      const c = Math.max(0, parseFloat((document.getElementById('calc-v3') || {}).value) || 0);
+      const rl1 = document.getElementById('res-label-1');
+      const rl2 = document.getElementById('res-label-2');
+      const rl3 = document.getElementById('res-label-3');
+      const rv1 = document.getElementById('res-val-1');
+      const rv2 = document.getElementById('res-val-2');
+      const rv3 = document.getElementById('res-val-3');
+      if (!rl1 || !rl2 || !rl3 || !rv1 || !rv2 || !rv3) return;
+
+      const PI = 3.1416;
+      if (shape === 'cuboid') {
+        const vol = a * b * c;
+        const tsa = 2 * (a * b + b * c + c * a);
+        const diag = Math.sqrt(a * a + b * b + c * c);
+        rl1.textContent = 'আয়তন (abc)'; rv1.textContent = toBn(vol.toFixed(2)) + ' ঘন একক';
+        rl2.textContent = 'সমগ্রতলের ক্ষেত্রফল'; rv2.textContent = toBn(tsa.toFixed(2)) + ' বর্গ একক';
+        rl3.textContent = 'কর্ণের দৈর্ঘ্য'; rv3.textContent = toBn(diag.toFixed(2)) + ' একক';
+      } else if (shape === 'cube') {
+        rl1.textContent = 'আয়তন (a³)'; rv1.textContent = toBn((a * a * a).toFixed(2)) + ' ঘন একক';
+        rl2.textContent = 'সমগ্রতল (৬a²)'; rv2.textContent = toBn((6 * a * a).toFixed(2)) + ' বর্গ একক';
+        rl3.textContent = 'কর্ণ (√৩ a)'; rv3.textContent = toBn((Math.sqrt(3) * a).toFixed(2)) + ' একক';
+      } else if (shape === 'cylinder') {
+        const vol = PI * a * a * b;
+        const csa = 2 * PI * a * b;
+        const tsa = 2 * PI * a * (a + b);
+        rl1.textContent = 'আয়তন (πr²h)'; rv1.textContent = toBn(vol.toFixed(2)) + ' ঘন একক';
+        rl2.textContent = 'সমগ্রতল ২πr(h+r)'; rv2.textContent = toBn(tsa.toFixed(2)) + ' বর্গ একক';
+        rl3.textContent = 'বক্রতল (২πrh)'; rv3.textContent = toBn(csa.toFixed(2)) + ' বর্গ একক';
+      } else if (shape === 'cone') {
+        const l = Math.sqrt(a * a + b * b);
+        const vol = (1 / 3) * PI * a * a * b;
+        const csa = PI * a * l;
+        const tsa = PI * a * (a + l);
+        rl1.textContent = 'আয়তন (⅓πr²h)'; rv1.textContent = toBn(vol.toFixed(2)) + ' ঘন একক';
+        rl2.textContent = 'সমগ্রতল πr(r+l)'; rv2.textContent = toBn(tsa.toFixed(2)) + ' বর্গ একক';
+        rl3.textContent = `হেলানো উচ্চতা ও বক্রতল`; rv3.textContent = `l=${toBn(l.toFixed(2))}, বক্রতল=${toBn(csa.toFixed(2))}`;
+      } else if (shape === 'sphere') {
+        const vol = (4 / 3) * PI * a * a * a;
+        const tsa = 4 * PI * a * a;
+        rl1.textContent = 'আয়তন (৪/৩)πr³'; rv1.textContent = toBn(vol.toFixed(2)) + ' ঘন একক';
+        rl2.textContent = 'পৃষ্ঠের ক্ষেত্রফল (৪πr²)'; rv2.textContent = toBn(tsa.toFixed(2)) + ' বর্গ একক';
+        rl3.textContent = 'ব্যাস (২r)'; rv3.textContent = toBn((2 * a).toFixed(2)) + ' একক';
+      }
+    }
+
+    /* ফ্ল্যাশকার্ড লজিক */
+    function getFilteredCards() {
+      if (appState.fcFilter === 'all') {
+        return FLASHCARDS.map(function(c, i) { return { item: c, origIdx: i }; });
+      }
+      return FLASHCARDS.map(function(c, i) { return { item: c, origIdx: i }; })
+        .filter(function(entry) { return entry.item.sec === appState.fcFilter; });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredCards();
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      const entry = list[appState.fcIndex];
+      const card = entry.item;
+
+      const btn = document.getElementById('flashcard-btn');
+      const badge = document.getElementById('fc-side-badge');
+      const textEl = document.getElementById('fc-main-text');
+      const hintEl = document.getElementById('fc-hint');
+      const counterEl = document.getElementById('fc-counter');
+      const mBtn = document.getElementById('fc-mastered-btn-text');
+      const hdrFc = document.getElementById('hdr-fc-status');
+
+      if (btn) btn.classList.toggle('flipped', isFlipped);
+      if (badge) badge.textContent = (isFlipped ? 'উত্তর' : 'প্রশ্ন') + ' • ' + card.sec;
+      if (textEl) textEl.textContent = isFlipped ? card.a : card.q;
+      if (hintEl) hintEl.textContent = isFlipped ? 'প্রশ্নে ফিরতে আবার ক্লিক করুন' : 'উত্তর দেখতে কার্ডে ক্লিক করুন';
+      if (counterEl) counterEl.textContent = `কার্ড ${toBn(appState.fcIndex + 1)} / ${toBn(list.length)}`;
+
+      const isMastered = appState.fcMastered.includes(entry.origIdx);
+      if (mBtn) mBtn.textContent = isMastered ? 'আয়ত্তকৃত (বাতিল করুন)' : 'আয়ত্ত হয়েছে চিহ্নিত করুন';
+      if (hdrFc) hdrFc.textContent = `${toBn(appState.fcMastered.length)} / ${toBn(FLASHCARDS.length)}টি`;
+    }
+
+    function flipFlashcard() {
+      isFlipped = !isFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredCards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      isFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredCards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      isFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function filterFlashcards(val) {
+      appState.fcFilter = val;
+      appState.fcIndex = 0;
+      isFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function toggleCardMastered() {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const origIdx = list[appState.fcIndex].origIdx;
+      const pos = appState.fcMastered.indexOf(origIdx);
+      if (pos === -1) {
+        appState.fcMastered.push(origIdx);
+      } else {
+        appState.fcMastered.splice(pos, 1);
+      }
+      renderFlashcard();
+      persistState();
+    }
+
+    /* ২০ প্রশ্নের কুইজ */
+    function renderQuiz() {
+      const activePanel = document.getElementById('quiz-active-panel');
+      const summaryPanel = document.getElementById('quiz-summary-panel');
+      const progLbl = document.getElementById('quiz-progress-label');
+      const hdrQuiz = document.getElementById('hdr-quiz-status');
+
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      if (hdrQuiz) hdrQuiz.textContent = `${toBn(answeredCount)} / ${toBn(QUIZ_QUESTIONS.length)} সম্পন্ন`;
+
+      if (appState.quizIdx >= QUIZ_QUESTIONS.length) {
+        if (activePanel) activePanel.hidden = true;
+        if (summaryPanel) summaryPanel.hidden = false;
+        if (progLbl) progLbl.textContent = `সম্পন্ন (${toBn(QUIZ_QUESTIONS.length)} / ${toBn(QUIZ_QUESTIONS.length)})`;
+        renderQuizSummary();
+        return;
+      }
+
+      if (activePanel) activePanel.hidden = false;
+      if (summaryPanel) summaryPanel.hidden = true;
+
+      const qObj = QUIZ_QUESTIONS[appState.quizIdx];
+      if (progLbl) progLbl.textContent = `প্রশ্ন ${toBn(appState.quizIdx + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+
+      const secTag = document.getElementById('quiz-sec-tag');
+      if (secTag) secTag.textContent = `অধ্যায়: ${qObj.sec}`;
+
+      const pct = ((appState.quizIdx + 1) / QUIZ_QUESTIONS.length) * 100;
+      const bar = document.getElementById('quiz-progress-inner');
+      if (bar) bar.style.width = `${pct}%`;
+
+      let correctSoFar = 0;
+      Object.keys(appState.quizAnswers).forEach(function(k) {
+        const idx = Number(k);
+        if (QUIZ_QUESTIONS[idx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[idx].ans) {
+          correctSoFar++;
+        }
+      });
+      const scoreLive = document.getElementById('quiz-score-live');
+      if (scoreLive) scoreLive.textContent = `সঠিক উত্তর: ${toBn(correctSoFar)}`;
+
+      const qText = document.getElementById('quiz-question-text');
+      if (qText) qText.textContent = `${toBn(appState.quizIdx + 1)}. ${qObj.q}`;
+
+      const optsEl = document.getElementById('quiz-options');
+      const fbEl = document.getElementById('quiz-feedback');
+      const fbTitle = document.getElementById('quiz-fb-title');
+      const fbDesc = document.getElementById('quiz-fb-desc');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      const chosen = appState.quizAnswers[appState.quizIdx];
+      const hasAnswered = chosen !== undefined;
+      const optLetters = ['ক', 'খ', 'গ', 'ঘ'];
+
+      if (optsEl) {
+        optsEl.innerHTML = qObj.opts.map(function(opt, idx) {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (idx === qObj.ans) cls += ' correct';
+            else if (idx === chosen) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="selectQuizOption(${idx})">
+            <strong class="digit">${optLetters[idx]}.</strong>
+            <span>${opt}</span>
+          </button>`;
+        }).join('');
+      }
+
+      if (fbEl && fbTitle && fbDesc) {
+        if (hasAnswered) {
+          const isOk = chosen === qObj.ans;
+          fbEl.hidden = false;
+          fbEl.className = 'quiz-feedback ' + (isOk ? 'ok' : 'bad');
+          fbTitle.textContent = isOk ? 'সঠিক উত্তর!' : `ভুল উত্তর — সঠিক হলো (${optLetters[qObj.ans]})`;
+          fbDesc.textContent = qObj.exp;
+        } else {
+          fbEl.hidden = true;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered;
+        nextBtn.textContent = appState.quizIdx === QUIZ_QUESTIONS.length - 1 ? 'ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন';
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      if (appState.quizAnswers[appState.quizIdx] !== undefined) return;
+      appState.quizAnswers[appState.quizIdx] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      appState.quizIdx++;
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuizSummary() {
+      const headline = document.getElementById('quiz-final-headline');
+      const grid = document.getElementById('quiz-breakdown-grid');
+      if (!headline || !grid) return;
+
+      let totalCorrect = 0;
+      const secStats = {};
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        if (!secStats[q.sec]) secStats[q.sec] = { total: 0, ok: 0 };
+        secStats[q.sec].total++;
+        if (appState.quizAnswers[idx] === q.ans) {
+          totalCorrect++;
+          secStats[q.sec].ok++;
+        }
+      });
+
+      const pct = Math.round((totalCorrect / QUIZ_QUESTIONS.length) * 100);
+      headline.textContent = `আপনি মোট ${toBn(QUIZ_QUESTIONS.length)}টি প্রশ্নের মধ্যে ${toBn(totalCorrect)}টি সঠিক উত্তর দিয়েছেন (${toBn(pct)}%)। অধ্যায়ভিত্তিক বিশ্লেষণ নিচে দেখুন:`;
+
+      grid.innerHTML = Object.keys(secStats).map(function(sec) {
+        const st = secStats[sec];
+        return `<div class="breakdown-card">
+          <span class="metric-label">${sec}</span>
+          <strong class="digit">${toBn(st.ok)} / ${toBn(st.total)} সঠিক</strong>
+        </div>`;
+      }).join('');
+    }
+
+    function restartQuiz() {
+      appState.quizIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    /* স্ক্রল প্রগ্রেস বার */
+    window.addEventListener('scroll', function() {
+      const doc = document.documentElement;
+      const scrollTop = doc.scrollTop || document.body.scrollTop;
+      const maxScroll = (doc.scrollHeight - doc.clientHeight) || 1;
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      const fill = document.getElementById('scroll-progress');
+      if (fill) fill.style.width = `${pct}%`;
+    });
+
+    /* প্রাথমিক লোড ও স্টেট রিস্টোর */
+    (async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (e) {}
+      }
+
+      applyTheme(appState.theme || 'light');
+      const filterEl = document.getElementById('fc-filter');
+      if (filterEl) filterEl.value = appState.fcFilter || 'all';
+
+      // প্রথমে সঠিক ট্যাব সক্রিয় করুন (স্ক্রল না করে)
+      document.querySelectorAll('.section-view').forEach(function(el) {
+        el.classList.toggle('active', el.id === appState.activeSection);
+      });
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        const isActive = btn.dataset.tab === appState.activeSection;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      document.querySelectorAll('.nav-chip').forEach(function(chip) {
+        chip.classList.toggle('active', chip.dataset.target === appState.activeSection);
+      });
+
+      runGeometryCalc();
+      renderFlashcard();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    })();
+  </script>
+</body>
+</html>

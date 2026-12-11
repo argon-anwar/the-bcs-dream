@@ -1,0 +1,3244 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>সরল ও দ্বিঘাত সমীকরণ — বিসিএস গাণিতিক যুক্তি সহায়িকা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm paper-like stone-white */
+      --background: #faf8f3;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-highlight-teal: #e7f3f5;
+      --surface-highlight-indigo: #eceef9;
+      --surface-highlight-amber: #fef5dc;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5259;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents: deep teal + deep indigo + warm signal gold */
+      --primary: #144d5c;
+      --on-primary: #faf8f3;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #2b3a80;
+      --tertiary: #785008;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b4b;
+      --positive-bg: #e6f4ed;
+      --warning: #8a5300;
+      --warning-bg: #fef3d6;
+      --focus: #144d5c;
+
+      /* Data series */
+      --data-1: #144d5c;
+      --data-2: #2b3a80;
+      --data-3: #d99000;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', sans-serif;
+      --font-label: 'Hind Siliguri', sans-serif;
+      --font-mono: 'Geist Mono', 'Noto Sans Bengali', monospace;
+
+      /* Type scale (dashboard/study explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 0.25rem;
+      --shadow-subtle: 0 2px 10px color-mix(in srgb, var(--on-surface) 6%, transparent);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #12151a;
+      --surface-container-low: #191d24;
+      --surface-container: #212630;
+      --surface-container-high: #2a313e;
+      --surface-highlight-teal: #162c33;
+      --surface-highlight-indigo: #1e2338;
+      --surface-highlight-amber: #2e2614;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a8aeb8;
+
+      --outline: #e2dfd7;
+      --outline-variant: #313846;
+
+      --primary: #5cb8cf;
+      --on-primary: #0d1417;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #98a9ff;
+      --tertiary: #f4c44e;
+      --error: #ff8a80;
+      --error-bg: #331717;
+      --on-error: #12151a;
+
+      --positive: #5fd39e;
+      --positive-bg: #142b21;
+      --warning: #f4c44e;
+      --warning-bg: #2e2512;
+      --focus: #5cb8cf;
+
+      --data-1: #5cb8cf;
+      --data-2: #98a9ff;
+      --data-3: #f2b705;
+      --data-4: #ff8a80;
+      --data-context: #475063;
+      --shadow-subtle: 0 4px 16px color-mix(in srgb, var(--background) 55%, transparent);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Dossier Bar */
+    .dossier-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover { background: var(--surface-container-high); }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+
+    /* Progress box */
+    .progress-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .progress-sub {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-card.accent-teal { border-top: 3px solid var(--primary); }
+    .figure-card.accent-indigo { border-top: 3px solid var(--secondary); }
+    .figure-card.accent-gold { border-top: 3px solid var(--tertiary); }
+    .figure-card.accent-red { border-top: 3px solid var(--data-4); }
+
+    .figure-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .figure-note {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigation Tabs */
+    .tab-nav-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .tab-done-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--positive);
+      display: none;
+      flex-shrink: 0;
+    }
+    .tab-btn[aria-selected="true"] .tab-done-dot {
+      background: var(--primary-container);
+    }
+    .tab-btn.is-read .tab-done-dot {
+      display: inline-block;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headers & Main Summary ("মূল কথা") */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .index-badge {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--surface-highlight-indigo);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .section-title {
+      font-family: var(--font-subhead);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .mul-kotha {
+      background: var(--surface-highlight-teal);
+      border: 1px solid var(--outline-variant);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .mul-kotha-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    .mul-kotha-text {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Callouts: পরীক্ষায় আসে & সংশোধন */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .callout-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .callout-exam {
+      background: var(--surface-highlight-amber);
+      border-left: 5px solid var(--primary-container);
+    }
+
+    .callout-trap {
+      background: var(--error-bg);
+      border-left: 5px solid var(--error);
+    }
+
+    .callout-note {
+      background: var(--surface-highlight-indigo);
+      border-left: 5px solid var(--secondary);
+    }
+
+    .callout-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .callout-exam .callout-header { color: var(--tertiary); }
+    .callout-trap .callout-header { color: var(--error); }
+    .callout-note .callout-header { color: var(--secondary); }
+
+    .bcs-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 2px 6px;
+      border-radius: var(--badge-radius);
+      margin-right: 4px;
+    }
+
+    /* Content Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .content-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .content-card h3 {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .content-card p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    .content-card ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Math Typography */
+    .math-inline {
+      font-family: var(--font-mono);
+      background: var(--surface-container);
+      padding: 1px 6px;
+      border-radius: var(--badge-radius);
+      font-size: 0.92em;
+      color: var(--secondary);
+      font-weight: 600;
+      display: inline-block;
+      direction: ltr;
+    }
+
+    .formula-block {
+      font-family: var(--font-mono);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.88em;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac-den {
+      padding: 2px 4px 0;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--surface-container); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    .btn-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-chip.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: transparent;
+      border: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+    .accordion-trigger:hover { background: var(--surface-container); }
+
+    .accordion-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    .accordion-body.open {
+      display: block;
+      padding-top: var(--space-md);
+    }
+
+    /* Tables (Responsive card stacking on narrow screens) */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    table.data-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.92rem;
+    }
+
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+    table.data-table tbody tr:hover { background: var(--surface-container); }
+
+    /* Interactive Explorers (Balance, Parabola, Digit Swap) */
+    .explorer-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .explorer-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .svg-stage {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Searchable Formula Table Controls */
+    .filter-toolbar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+    }
+
+    .input-group label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+    }
+
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Flashcards */
+    .flashcard-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    .flashcard-stage {
+      width: 100%;
+      max-width: 680px;
+      perspective: 1100px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      border-top-color: var(--secondary);
+      background: var(--surface-highlight-teal);
+    }
+
+    .flashcard-question {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    .flashcard-answer {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* Quiz */
+    .quiz-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .quiz-header-bar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .quiz-question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .quiz-option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    .quiz-option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-explanation {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.94rem;
+    }
+
+    .score-breakdown {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .breakdown-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .breakdown-item {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Section Footer Action */
+    .section-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Source Attribution Footer */
+    .source-footer {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile breakpoints */
+    @media (max-width: 820px) {
+      .hero-main, .explorer-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .dossier-header, .content-card, .explorer-panel, .quiz-question-card {
+        padding: var(--space-md);
+      }
+      .flashcard-face {
+        padding: var(--space-md);
+      }
+      .flashcard-inner {
+        min-height: 320px;
+      }
+      /* Full-width buttons on mobile */
+      .flashcard-controls .btn {
+        flex: 1 1 100%;
+      }
+      /* Stack tables into cards on mobile */
+      table.data-table thead {
+        display: none;
+      }
+      table.data-table, table.data-table tbody, table.data-table tr, table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table tr {
+        margin-bottom: var(--space-sm);
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--rounded);
+        background: var(--surface-container-low);
+        padding: var(--space-xs) 0;
+      }
+      table.data-table td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: var(--space-xs) var(--space-md);
+      }
+      table.data-table td:last-child {
+        border-bottom: none;
+      }
+      table.data-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--on-surface-variant);
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">বিসিএস গাণিতিক যুক্তি</span>
+          <span class="dossier-meta">বীজগণিত • ১০ম–৪৭তম BCS বিশ্লেষণ • সর্বশেষ ৪৭তম BCS</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <span id="theme-toggle-label">ডার্ক মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-main">
+        <div>
+          <h1 class="hero-title">সরল ও দ্বিঘাত সমীকরণ</h1>
+          <p class="hero-standfirst">
+            অভেদ, ভগ্নাংশযুক্ত সমীকরণের বর্জিত মান, সহসমীকরণ, নিশ্চায়ক ও মূলের প্রকৃতি, কথার অঙ্কের অনুবাদ এবং অনুশীলন—সবকিছু নির্ভুল উৎস-ভিত্তিক ও যাচাইকৃত।
+          </p>
+        </div>
+
+        <div class="progress-card" aria-label="পড়ার অগ্রগতি">
+          <div class="progress-header">
+            <span>পড়ার অগ্রগতি</span>
+            <span id="progress-percent-text">০% (০/৬ অধ্যায়)</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-role">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-sub">
+            <span id="quiz-mini-stat">কুইজ: এখনো শুরু হয়নি</span>
+            <span id="flashcard-mini-stat">ফ্ল্যাশকার্ড: ০/২০ আয়ত্ত</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card accent-teal">
+          <span class="figure-label">বিসিএস গুরুত্ব (১০ম–৪৭তম)</span>
+          <span class="figure-value">৩৬ বার প্রশ্ন</span>
+          <span class="figure-note">৪০তম থেকে ৪৭তম BCS-এর ছয়টি পরীক্ষায় নিয়মিত এসেছে</span>
+        </div>
+        <div class="figure-card accent-indigo">
+          <span class="figure-label">সর্বাধিক প্রশ্ন যে অংশে</span>
+          <span class="figure-value">কথার অঙ্ক (১৪টি)</span>
+          <span class="figure-note">স্থান বিনিময়, চাঁদা, দাম–ভাড়া, মিশ্রণ ও গতি</span>
+        </div>
+        <div class="figure-card accent-gold">
+          <span class="figure-label">দ্বিঘাতের মূল চাবিকাঠি</span>
+          <span class="figure-value">D = b² − 4ac</span>
+          <span class="figure-note">সমাধান না করেই মূলের প্রকৃতি বলে দেয়</span>
+        </div>
+        <div class="figure-card accent-red">
+          <span class="figure-label">সবচেয়ে বড় পরীক্ষার ফাঁদ</span>
+          <span class="figure-value">হর = ০ হলে বর্জিত</span>
+          <span class="figure-note">সব মূল বাতিল হলে সমাধান সেট ∅ বা {}</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS -->
+    <nav class="tab-nav-wrap" aria-label="অধ্যায় ও অনুশীলন মেনু">
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" onclick="switchTab('overview')">
+          <span class="tab-done-dot" aria-hidden="true"></span>১. ধারণা ও অভেদ
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-simple" id="tab-simple" onclick="switchTab('simple')">
+          <span class="tab-done-dot" aria-hidden="true"></span>২. সরল ও ভগ্নাংশ
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-simultaneous" id="tab-simultaneous" onclick="switchTab('simultaneous')">
+          <span class="tab-done-dot" aria-hidden="true"></span>৩. সহসমীকরণ
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quadratic" id="tab-quadratic" onclick="switchTab('quadratic')">
+          <span class="tab-done-dot" aria-hidden="true"></span>৪. দ্বিঘাত সমীকরণ
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-discriminant" id="tab-discriminant" onclick="switchTab('discriminant')">
+          <span class="tab-done-dot" aria-hidden="true"></span>৫. নিশ্চায়ক ও মূলের প্রকৃতি
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-word" id="tab-word" onclick="switchTab('word')">
+          <span class="tab-done-dot" aria-hidden="true"></span>৬. কথার অঙ্ক
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-shortcuts" id="tab-shortcuts" onclick="switchTab('shortcuts')">
+          ৭. শর্টকাট ও সূত্রভান্ডার
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-flashcards" id="tab-flashcards" onclick="switchTab('flashcards')">
+          ৮. ফ্ল্যাশকার্ড (২০)
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-quiz" id="tab-quiz" onclick="switchTab('quiz')">
+          ৯. এমসিকিউ কুইজ (২০)
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT PANELS -->
+    <main id="main-panels">
+
+      <!-- PANEL 1: OVERVIEW & IDENTITY -->
+      <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০১</span>
+            <h2 class="section-title">সমীকরণ, অভেদ ও দাঁড়িপাল্লার মূলনীতি</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">চলকের কেবল নির্দিষ্ট কিছু মানে সত্য হলে তা সমীকরণ, আর সব মানে সত্য হলে অভেদ; সমীকরণ হলো একটি সমান দাঁড়িপাল্লা—দুই পক্ষে একই কাজ করলে সমতা অটুট থাকে।</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>সমীকরণ বনাম অভেদ (Identity)</h3>
+            <ul>
+              <li><strong>সমীকরণ (Equation):</strong> সমান চিহ্ন (<span class="math-inline">=</span>) দিয়ে যুক্ত দুটি রাশি চলকের কেবল নির্দিষ্ট কিছু মানে সমান হয়। যেমন: <span class="math-inline">3x − 2 = 7 ⇒ x = 3</span>। সেই মানগুলো সমীকরণের <strong>মূল বা বীজ (root)</strong>; সব মূলের সেট হলো <strong>সমাধান সেট</strong>।</li>
+              <li><strong>অভেদ (Identity):</strong> যে সমতা চলকের <strong>সব বাস্তব মানে</strong> সত্য হয়। যেমন: <span class="math-inline">(x + 5)² = x² + 10x + 25</span>।</li>
+              <li><strong>উচ্চঘাত ও মূল:</strong> <span class="math-inline">n</span> ঘাতের সমীকরণের মূল সর্বোচ্চ <span class="math-inline">n</span> টি। কোনো মূল জানা থাকলে তা সমীকরণে বসালে সমীকরণটি সিদ্ধ হয়।</li>
+            </ul>
+          </article>
+
+          <article class="content-card">
+            <h3>চাকরির পরীক্ষায় ৩৬টি প্রশ্নের বণ্টন</h3>
+            <p>১০ম থেকে ৪৭তম বিসিএস পর্যন্ত ৩৬টি বাস্তব প্রশ্নের বিষয়ভিত্তিক বিন্যাস:</p>
+            <ul>
+              <li>কথার অঙ্ক (সংখ্যা, ভগ্নাংশ, পরীক্ষা, খেলা, গতি): <strong>৮টি</strong></li>
+              <li>সরল সহসমীকরণ ও ক্রমজোড়: <strong>৬টি</strong></li>
+              <li>যোগফল–গুণফল থেকে দুই সংখ্যা: <strong>৫টি</strong></li>
+              <li>কথার অঙ্ক (চাঁদা, দাম, ভাড়া, মিশ্রণ): <strong>৪টি</strong></li>
+              <li>অভেদ, সমাধান সেট, ভগ্নাংশযুক্ত সমীকরণ: <strong>৪টি</strong></li>
+              <li>দ্বিঘাত (মূলের প্রকৃতি, মূল বসানো): <strong>৩টি</strong></li>
+              <li>এক চলকের সরল সমীকরণ ও সরলীকরণ: <strong>৩টি</strong></li>
+              <li>অঙ্কের স্থান বিনিময় (<strong>২টি</strong>) ও সরলরেখার সমীকরণ (<strong>১টি</strong>)</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Callout Boxes -->
+        <div class="callout-grid">
+          <div class="callout-box callout-exam">
+            <div class="callout-header">
+              <span class="bcs-tag">পরীক্ষায় আসে</span> ৪৫তম ও ১০ম BCS: অভেদ ও সহগ মেলানো
+            </div>
+            <p><strong>৪৫তম BCS:</strong> <span class="math-inline">(x + 5)² = x² + bx + c</span> অভেদ হলে <span class="math-inline">b</span> ও <span class="math-inline">c</span> কত? বাম পক্ষ খুলে <span class="math-inline">x² + 10x + 25</span> পাই, তাই সহগ মিলিয়ে <strong>b = ১০, c = ২৫</strong>।</p>
+            <p><strong>১০ম BCS:</strong> <span class="math-inline">(x − 5)(a + x) = x² − 25</span> হলে <span class="math-inline">a</span> কত? ডান পক্ষ <span class="math-inline">(x − 5)(x + 5)</span>, তাই <strong>a = ৫</strong>।</p>
+          </div>
+          <div class="callout-box callout-trap">
+            <div class="callout-header">ফাঁদ সতর্কতা: সহগ মেলানো ও চলক দিয়ে ভাগ</div>
+            <p><strong>১) সহগের ফাঁদ:</strong> <span class="math-inline">(x + 5)²</span>-এ মধ্যপদ <span class="math-inline">2 × 5 = 10</span> (৫ নয়) এবং ধ্রুবক <span class="math-inline">5² = 25</span> (১০ নয়)। করণীতেও একই নিয়ম: <span class="math-inline">(3 + 2√5)² = 29 + K√5</span> হলে <span class="math-inline">K = 12</span>।</p>
+            <p><strong>২) চলক দিয়ে ভাগ:</strong> <span class="math-inline">x² = 3x</span>-এর দুই পক্ষকে <span class="math-inline">x</span> দিয়ে ভাগ করলে <span class="math-inline">x = 0</span> মূলটি হারিয়ে যায়! সঠিক পথ: <span class="math-inline">x(x − 3) = 0 ⇒ x = 0, 3</span>।</p>
+          </div>
+        </div>
+
+        <!-- Interactive Balance Scale Explorer -->
+        <div class="explorer-panel">
+          <div class="explorer-controls">
+            <div>
+              <h3 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); color:var(--primary);">ইন্টারেক্টিভ দাঁড়িপাল্লা: দুই পক্ষে একই কাজ</h3>
+              <p style="margin:0; font-size:0.9rem; color:var(--on-surface-variant);">সমীকরণের দুই পাল্লায় সমান ওজন যোগ, বিয়োগ, গুণ বা শূন্য-ভিন্ন সংখ্যা দিয়ে ভাগ করলে পাল্লা সমান থাকে। এক পাল্লায় করলে সমতা ভেঙে যায়।</p>
+            </div>
+            <div class="chip-group">
+              <button type="button" class="btn-chip active" id="bal-preset-1" onclick="setBalancePreset(0)">উদাহরণ ১: 5x + 2 = 2x + 14</button>
+              <button type="button" class="btn-chip" id="bal-preset-2" onclick="setBalancePreset(1)">২৬তম BCS: x/2 + 6 = 2x/3</button>
+            </div>
+            <div class="formula-block" id="bal-eq-display">ধাপ ১/৪: 5x + 2 = 2x + 14</div>
+            <p id="bal-step-desc" style="margin:0; font-weight:600; color:var(--secondary);">শুরু: দুই পাল্লা সমান (যেখানে x = ৪ হলে বাঁ পাল্লা ২২, ডান পাল্লা ২২)।</p>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm);">
+              <button type="button" class="btn btn-sm" onclick="prevBalanceStep()">পূর্ববর্তী ধাপ</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="nextBalanceStep()">পরবর্তী ধাপ</button>
+              <button type="button" class="btn btn-sm" id="bal-wrong-btn" onclick="triggerWrongMove()">ভুল চাল দেখুন (এক পাল্লায়)</button>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 360 210" role="img" aria-label="সমীকরণের দাঁড়িপাল্লার চিত্র">
+              <line x1="180" y1="30" x2="180" y2="178" stroke="var(--outline-variant)" stroke-width="4" stroke-linecap="round"/>
+              <rect x="135" y="176" width="90" height="12" rx="4" fill="var(--outline-variant)"/>
+              <g id="balance-beam-group" style="transform-origin: 180px 52px; transition: transform 320ms var(--ease-out);">
+                <line x1="56" y1="52" x2="304" y2="52" stroke="var(--primary)" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="180" cy="52" r="7" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2"/>
+                <!-- Left pan -->
+                <line x1="65" y1="52" x2="45" y2="115" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <line x1="65" y1="52" x2="85" y2="115" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <rect x="20" y="115" width="96" height="36" rx="6" fill="var(--surface-highlight-teal)" stroke="var(--primary)" stroke-width="2"/>
+                <text id="bal-left-label" x="68" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">বাঁ: ২২</text>
+                <!-- Right pan -->
+                <line x1="295" y1="52" x2="275" y2="115" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <line x1="295" y1="52" x2="315" y2="115" stroke="var(--on-surface-variant)" stroke-width="2"/>
+                <rect x="244" y="115" width="96" height="36" rx="6" fill="var(--surface-highlight-indigo)" stroke="var(--secondary)" stroke-width="2"/>
+                <text id="bal-right-label" x="292" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">ডান: ২২</text>
+              </g>
+              <text id="bal-status-text" x="180" y="203" text-anchor="middle" font-size="13" font-weight="700" fill="var(--positive)">সমান (সমতা বজায় আছে)</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Types Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ধরন</th>
+                <th>সাধারণ রূপ ও উদাহরণ</th>
+                <th>মূল কয়টি</th>
+                <th>বিসিএস সূত্র</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="ধরন"><strong>সরল (একঘাত)</strong></td>
+                <td data-label="সাধারণ রূপ"><span class="math-inline">ax + b = 0 (a ≠ 0)</span></td>
+                <td data-label="মূল">ঠিক ১টি: <span class="math-inline">-b/a</span></td>
+                <td data-label="বিসিএস">১৫, ১৮, ২৬তম</td>
+              </tr>
+              <tr>
+                <td data-label="ধরন"><strong>দ্বিঘাত</strong></td>
+                <td data-label="সাধারণ রূপ"><span class="math-inline">ax² + bx + c = 0 (a ≠ 0)</span></td>
+                <td data-label="মূল">সর্বোচ্চ ২টি</td>
+                <td data-label="বিসিএস">৪০, ১৭তম</td>
+              </tr>
+              <tr>
+                <td data-label="ধরন"><strong>ত্রিঘাত</strong></td>
+                <td data-label="সাধারণ রূপ"><span class="math-inline">x³ + hx + 10 = 0</span></td>
+                <td data-label="মূল">সর্বোচ্চ ৩টি</td>
+                <td data-label="বিসিএস">১৩তম (<span class="math-inline">x = 2 ⇒ h = -9</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="ধরন"><strong>দুই চলকের সরল</strong></td>
+                <td data-label="সাধারণ রূপ"><span class="math-inline">ax + by = c</span></td>
+                <td data-label="মূল">একটিতে অসংখ্য; জোটে সাধারণত ১ জোড়া</td>
+                <td data-label="বিসিএস">৪৬, ৩৩, ৩১, ১৮, ১৭তম</td>
+              </tr>
+              <tr>
+                <td data-label="ধরন"><strong>অভেদ (Identity)</strong></td>
+                <td data-label="সাধারণ রূপ"><span class="math-inline">(x + 5)² = x² + 10x + 25</span></td>
+                <td data-label="মূল">সব বাস্তব মান</td>
+                <td data-label="বিসিএস">৪৫, ১০ম</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-sm" id="mark-read-overview" onclick="toggleRead('overview')">পঠিত হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('simple')">পরবর্তী: সরল ও ভগ্নাংশ →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 2: SIMPLE & FRACTIONAL EQUATIONS -->
+      <section class="tab-panel" id="panel-simple" role="tabpanel" aria-labelledby="tab-simple">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০২</span>
+            <h2 class="section-title">এক চলকের সরল, ভগ্নাংশযুক্ত ও বর্গমূল সমীকরণ</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">পক্ষান্তরে যোগ–বিয়োগ ও গুণ–ভাগ উল্টায়; ভগ্নাংশ থাকলে আগে হর শূন্য হওয়া বর্জিত মান লিখে ল.সা.গু দিয়ে গুণ করুন, আর বর্গমূল সরালে শেষে মান বসিয়ে যাচাই করুন।</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>সরল সমীকরণ সমাধানের ৫ ধাপ</h3>
+            <ul>
+              <li><strong>১. বন্ধনী খোলা:</strong> ভেতর থেকে বাইরে (<span class="math-inline"></span> → <span class="math-inline">{}</span> → <span class="math-inline">[]</span>)। বিয়োগ চিহ্নের পরের বন্ধনী খুললে ভেতরের সব চিহ্ন উল্টায়।</li>
+              <li><strong>২. ল.সা.গু দিয়ে গুণ:</strong> ভগ্নাংশ থাকলে হরের ল.সা.গু দিয়ে দুই পক্ষ গুণ অথবা আড়গুণন (<span class="math-inline">a/b = c/d ⇒ ad = bc</span>, যেখানে <span class="math-inline">b, d ≠ 0</span>)।</li>
+              <li><strong>৩. পক্ষান্তর (Transposition):</strong> <span class="math-inline">+ ↔ −</span> এবং <span class="math-inline">× ↔ ÷</span> (সমান চিহ্নের একই পাশে থাকলে চিহ্ন বদলায় না)।</li>
+              <li><strong>৪. চলকের সহগ দিয়ে ভাগ:</strong> অশূন্য সহগ দিয়ে ভাগ করে মান বের করা।</li>
+              <li><strong>৫. যাচাই:</strong> মূল সমীকরণে বসিয়ে দেখা।</li>
+            </ul>
+          </article>
+
+          <article class="content-card">
+            <h3>বর্গমূলযুক্ত (করণী) সমীকরণ ও দুটি শর্ত</h3>
+            <p><span class="math-inline">√(ax + b) = c ⇒ ax + b = c²</span></p>
+            <ul>
+              <li><strong>উৎস স্পষ্টীকরণ:</strong> নোটে "উভয় পাশে বর্গমূল থাকলে" লেখা হলেও প্রকৃত নিয়ম হলো এক পাশে বা উভয় পাশে বর্গমূল থাকলে উভয় পক্ষকে বর্গ করতে হয়।</li>
+              <li><strong>শর্ত ১:</strong> বর্গমূলের ভেতরের রাশি ঋণাত্মক হতে পারে না (<span class="math-inline">ax + b ≥ 0</span>)।</li>
+              <li><strong>শর্ত ২:</strong> <span class="math-inline">c ≥ 0</span> হতে হবে (বর্গমূলের মান ঋণাত্মক নয়)।</li>
+              <li><strong>বাধ্যতামূলক যাচাই:</strong> বর্গ করলে অতিরিক্ত মূল (extraneous root) ঢুকতে পারে—যেমন <span class="math-inline">√(2x + 3) = 5 ⇒ x = 11</span> (যাচাই: <span class="math-inline">√25 = 5</span>)।</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-exam">
+            <div class="callout-header">
+              <span class="bcs-tag">পরীক্ষায় আসে</span> ৪৩তম BCS: ভগ্নাংশে বর্জিত মান ও ফাঁকা সমাধান সেট
+            </div>
+            <p><span class="math-inline">(x − 2)/(x − 1) + 1/(x − 1) − 2 = 0</span>-এর সমাধান সেট কোনটি?</p>
+            <p>১) আগে বর্জিত মান: <span class="math-inline">x ≠ 1</span> (কারণ <span class="math-inline">x = 1</span>-এ হর শূন্য, যা অসংজ্ঞায়িত)।</p>
+            <p>২) আড়গুণন করলে <span class="math-inline">x = 1</span> আসে, যা বর্জিত! তাই সমাধান সেট ফাঁকা: <strong>{} বা ∅</strong> (অপশনে <span class="math-inline">{1}</span> ফাঁদ!)। পরীক্ষায় অপশনে <span class="math-inline">{∅}</span> লেখা থাকলে 'সমাধান নেই' অর্থে সেটিই উত্তর ধরতে হয় (যদিও কঠোর সেটতত্ত্বে <span class="math-inline">{∅}</span>-এর সদস্য <span class="math-inline">∅</span>)।</p>
+          </div>
+          <div class="callout-box callout-trap">
+            <div class="callout-header">উৎসের ভুল সংশোধন: ৩৫তম BCS ও সমাধান সেট লেখা</div>
+            <p><strong>৩৫তম BCS (<span class="math-inline">3/x + 4/(x + 1) = 2</span>):</strong> সমাধানে <span class="math-inline">2x² − 5x − 3 = 0 ⇒ (x − 3)(2x + 1) = 0</span> থেকে দুটি বৈধ মূল <span class="math-inline">x = 3</span> ও <span class="math-inline">x = -1/2</span> আসে। প্রচলিত প্রশ্নব্যাংকে <span class="math-inline">-1/2</span>-কে 'গ্রহণযোগ্য নয়' বলা হয়—এটি ভুল! <span class="math-inline">-1/2</span> বসালে <span class="math-inline">-6 + 8 = 2</span> হয় ও হর শূন্য হয় না। অপশনে শুধু <span class="math-inline">3</span> ছিল বলে উত্তর <strong>৩</strong>।</p>
+            <p><strong>সমাধান সেটের রূপ:</strong> এক চলকের সমাধান সেট <span class="math-inline">{5}</span>; দুই চলকের সমাধান <strong>ক্রমিক জোড়া</strong> <span class="math-inline">(x, y) = (5, 2)</span>, সেট <span class="math-inline">{x, y}</span> নয়।</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0; font-family:var(--font-headline);">অনুশীলনী সমাধান (সকল উৎস থেকে যাচাইকৃত)</h3>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>১. (2 + x) + 3 = 3(x + 2) হলে x-এর মান কত? (১৫তম BCS)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>১. বন্ধনী খুলে: <span class="math-inline">x + 5 = 3x + 6</span></p>
+              <p>২. পক্ষান্তর করে: <span class="math-inline">5 − 6 = 3x − x ⇒ -1 = 2x ⇒ x = -1/2</span></p>
+              <p>৩. যাচাই: বাম পক্ষ <span class="math-inline">4.5</span>, ডান পক্ষ <span class="math-inline">3 × 1.5 = 4.5</span>। <strong>উত্তর: −১/২</strong></p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. (2x + 3)/5 + 2 = (x − 1)/2 হলে x = ? (লেকচার ২১)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>১. পক্ষান্তর: <span class="math-inline">2 = (x − 1)/2 − (2x + 3)/5</span></p>
+              <p>২. ল.সা.গু <span class="math-inline">10</span> নিয়ে: <span class="math-inline">(5x − 5 − 4x − 6)/10 = 2 ⇒ (x − 11)/10 = 2 ⇒ x − 11 = 20</span></p>
+              <p><strong>উত্তর: x = ৩১</strong></p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. x/a + a = x/b + b হলে x = ? এবং x − 4 = (x − 4)/x হলে সমাধান সেট?</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>প্রথমটি:</strong> <span class="math-inline">x(1/a − 1/b) = b − a ⇒ x(b − a)/(ab) = b − a ⇒ x = ab</span> (যেখানে <span class="math-inline">a ≠ b</span>)। <strong>উত্তর: ab</strong></p>
+              <p><strong>দ্বিতীয়টি:</strong> <span class="math-inline">(x − 4)(1 − 1/x) = 0</span> (<span class="math-inline">x ≠ 0</span>)। তাই <span class="math-inline">x − 4 = 0 ⇒ x = 4</span> অথবা <span class="math-inline">1 − 1/x = 0 ⇒ x = 1</span>। <strong>সমাধান সেট: {১, ৪}</strong></p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৪. বিসিএস ও চাকরির পরীক্ষার আরও দ্রুত সরলীকরণ (৭টি প্রশ্ন)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><span class="math-inline">a − {a − (a + 1)} = a − {a − a − 1} = a − {-1} = a + 1</span> (১১তম BCS)</li>
+                <li><span class="math-inline">Q/P = 1/4 ⇒ P = 4Q ⇒ (P + Q)/(P − Q) = 5Q/3Q = 5/3</span> (৩১তম BCS)</li>
+                <li><span class="math-inline">2(3x + 5) = -(x − 31) ⇒ 7x = 21 ⇒ x = 3</span></li>
+                <li><span class="math-inline">5(x − 3) + 2x = 4x + 9 ⇒ 3x = 24 ⇒ x = 8</span></li>
+                <li><span class="math-inline">(x − 1)(x + 2) = (x + 4)(x − 2) ⇒ x² + x − 2 = x² + 2x − 8 ⇒ x = 6</span></li>
+                <li><span class="math-inline">8x + 2√2 = 3x − 5 − 3√2 ⇒ 5x = -5(1 + √2) ⇒ x = -(1 + √2)</span></li>
+                <li><span class="math-inline">(b − 3)(4 + 2/b) = 0, b ≠ 3 ⇒ 4 + 2/b = 0 ⇒ b = -1/2</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-sm" id="mark-read-simple" onclick="toggleRead('simple')">পঠিত হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('simultaneous')">পরবর্তী: সহসমীকরণ →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SIMULTANEOUS EQUATIONS -->
+      <section class="tab-panel" id="panel-simultaneous" role="tabpanel" aria-labelledby="tab-simultaneous">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৩</span>
+            <h2 class="section-title">দুই চলকের সহসমীকরণ ও যোগফল–গুণফল কৌশল</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">অপনয়ন বা প্রতিস্থাপনে দুটি চলক সমাধান করে ক্রমিক জোড়া (x, y) মেলে; আর দুটি সংখ্যার যোগফল S ও গুণফল P জানা থাকলে সংখ্যা দুটি t² − St + P = 0 দ্বিঘাতের দুই মূল।</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>অপনয়ন, প্রতিস্থাপন ও ছেদবিন্দু</h3>
+            <ul>
+              <li><strong>অপনয়ন পদ্ধতি:</strong> দুটি সমীকরণ যোগ বা বিয়োগ করে একটি চলক বাদ দেওয়া। যেমন: <span class="math-inline">x + y = 4, x − y = 2 ⇒ 2x = 6 ⇒ (3, 1)</span>।</li>
+              <li><strong>প্রতিস্থাপন পদ্ধতি:</strong> একটি সমীকরণ থেকে একটি চলকের মান অন্যটিতে বসানো। যেমন: <span class="math-inline">x + 3y = 40, y = 3x ⇒ 10x = 40 ⇒ x = 4, y = 12</span>।</li>
+              <li><strong>একটিমাত্র সমাধানের শর্ত:</strong> দুই রেখা ছেদ করে যখন <span class="math-inline">a₁/a₂ ≠ b₁/b₂</span>। ১৭তম BCS: <span class="math-inline">x + y = 0</span> ও <span class="math-inline">2x − y + 3 = 0 ⇒ (-1, 1)</span>।</li>
+              <li><strong>ক্রমজোড়ের সমতা (৩৩তম BCS):</strong> <span class="math-inline">(x − y, 3) = (0, x + 2y)</span> হলে প্রথম পদে প্রথম পদ ও দ্বিতীয় পদে দ্বিতীয় পদ সমান ধরে দুটি সমীকরণ পাওয়া যায়।</li>
+            </ul>
+          </article>
+
+          <article class="content-card">
+            <h3>যোগফল S ও গুণফল P থেকে দ্রুত সমাধান</h3>
+            <p>৩১তম BCS-এ একাই তিনটি, ৩৬ ও ৪১তম BCS-এ আরও দুটি প্রশ্ন এসেছে এই কাঠামো থেকে:</p>
+            <div class="formula-block">
+              সংখ্যা দুটি = t² − St + P = 0-এর মূল<br>
+              ব্যস্ত মানের যোগফল: 1/x + 1/y = S / P<br>
+              বর্গের অভেদ: (x + y)² = (x − y)² + 4xy
+            </div>
+            <ul>
+              <li><strong>সরাসরি মান বের:</strong> <span class="math-inline">2x = 3y + 5 ⇒ 2x − 3y = 5</span>; দুই গুণ করলে <span class="math-inline">4x − 6y = 10</span> (আলাদা করে x, y বের করা লাগে না)।</li>
+              <li><strong>অনুপাত ও গুণফল:</strong> <span class="math-inline">x/y = 15, xy = 9375 ⇒ y² = 625 ⇒ y = 25, x = 375 ⇒ x + y = 400</span>।</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-exam">
+            <div class="callout-header">
+              <span class="bcs-tag">পরীক্ষায় আসে</span> ৩১তম, ৩৬তম ও ৪১তম BCS-এর সেরা প্রশ্নসমূহ
+            </div>
+            <ul>
+              <li><strong>৩১তম BCS:</strong> যোগফল <span class="math-inline">48</span> ও গুণফল <span class="math-inline">432</span>; বড় সংখ্যা? <span class="math-inline">t² − 48t + 432 = (t − 36)(t − 12) = 0</span> ⇒ বড় সংখ্যা <strong>৩৬</strong> (১২ নয়)।</li>
+              <li><strong>৩১তম BCS:</strong> যোগফল <span class="math-inline">20</span> ও গুণফল <span class="math-inline">96</span>; ব্যস্ত মানের যোগফল? <span class="math-inline">20/96 = 5/24</span> (সংখ্যা দুটি বের করারই দরকার নেই)।</li>
+              <li><strong>৪১তম BCS:</strong> <span class="math-inline">a + b = 7, ab = 12 ⇒ 1/a² + 1/b² = ((a+b)² − 2ab)/(ab)² = (49 − 24)/144 = 25/144</span>।</li>
+            </ul>
+          </div>
+          <div class="callout-box callout-note">
+            <div class="callout-header">MCQ কৌশল: কঠিন শর্তটি আগে যাচাই (৩৬তম BCS)</div>
+            <p><span class="math-inline">x² + y² = 185, x − y = 3</span> প্রশ্নে চারটি অপশনই (<span class="math-inline">(7,4), (9,6), (10,7), (11,8)</span>) <span class="math-inline">x − y = 3</span> মানে। তাই বর্গের যোগফল যাচাই করলেই দ্রুত মেলে: <span class="math-inline">11² + 8² = 121 + 64 = 185</span> ⇒ <strong>(১১, ৮)</strong>।</p>
+            <p>বিকল্প বীজগাণিতিক পথ: <span class="math-inline">2xy = 185 − 9 = 176 ⇒ (x + y)² = 9 + 352 = 361 ⇒ x + y = 19</span> (অথবা <span class="math-inline">-19</span> নিলে <span class="math-inline">(-8, -11)</span>)।</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>প্রশ্ন / শর্ত</th>
+                <th>কৌশল ও পথ</th>
+                <th>উত্তর</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="প্রশ্ন"><span class="math-inline">a + b = 2, ab = 1</span> হলে <span class="math-inline">a, b</span> (৩১তম BCS)</td>
+                <td data-label="পথ"><span class="math-inline">(a − b)² = 4 − 4 = 0 ⇒ a = b</span></td>
+                <td data-label="উত্তর"><strong>১, ১</strong></td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন">যোগফল ১০, উল্টোর যোগফল ৫/১২: অন্তর?</td>
+                <td data-label="পথ">গুণফল <span class="math-inline">= 10 ÷ (5/12) = 24 ⇒ (6, 4)</span></td>
+                <td data-label="উত্তর"><strong>২</strong></td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন">অন্তর ৭, গুণফল ৬০: বড় সংখ্যা?</td>
+                <td data-label="পথ"><span class="math-inline">(x + y)² = 49 + 240 = 289 ⇒ x + y = 17</span></td>
+                <td data-label="উত্তর"><strong>১২</strong></td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন"><span class="math-inline">x − y = 5, x² − y² = 65 ⇒ 4x + y = ?</span></td>
+                <td data-label="পথ"><span class="math-inline">x + y = 65 ÷ 5 = 13 ⇒ x = 9, y = 4</span></td>
+                <td data-label="উত্তর"><strong>৪০</strong></td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন"><span class="math-inline">2x + 5y = 7, xy = 5 ⇒ 5/x + 2/y = ?</span></td>
+                <td data-label="পথ"><span class="math-inline">(5y + 2x)/(xy) = 7/5</span></td>
+                <td data-label="উত্তর"><strong>৭/৫</strong></td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন">আয়তের পরিসীমা ১৮ মি, ক্ষেত্রফল ২০ বর্গমি</td>
+                <td data-label="পথ">দৈর্ঘ্য + প্রস্থ <span class="math-inline">= 9</span>, গুণফল <span class="math-inline">= 20</span></td>
+                <td data-label="উত্তর"><strong>৫ ও ৪ মি</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-sm" id="mark-read-simultaneous" onclick="toggleRead('simultaneous')">পঠিত হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('quadratic')">পরবর্তী: দ্বিঘাত সমীকরণ →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 4: QUADRATIC EQUATIONS -->
+      <section class="tab-panel" id="panel-quadratic" role="tabpanel" aria-labelledby="tab-quadratic">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৪</span>
+            <h2 class="section-title">দ্বিঘাত সমীকরণ, উৎপাদকে বিশ্লেষণ ও শ্রীধর আচার্যের সূত্র</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">ax² + bx + c = 0 (a ≠ 0)-এর দুটি মূল বের করতে প্রথমে মধ্যপদ ভেঙে উৎপাদক চেষ্টা করুন (গুণফল a×c, যোগফল b); না মিললে শ্রীধর আচার্যের সূত্র ব্যবহার করুন।</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>আদর্শ রূপ ও a ≠ 0 শর্তের গুরুত্ব</h3>
+            <div class="formula-block">ax² + bx + c = 0 (যেখানে a ≠ 0)</div>
+            <p>চলকের সর্বোচ্চ ঘাত ২ বলেই এটি দ্বিঘাত সমীকরণ। <span class="math-inline">a = 0</span> হলে <span class="math-inline">x²</span>-এর পদটি থাকে না, ফলে সমীকরণটি আর দ্বিঘাত না থেকে সরল সমীকরণে পরিণত হয়।</p>
+            <p><strong>উৎপাদকের বিশ্লেষণ পদ্ধতি (সঠিক নিয়ম):</strong> মাঝের পদকে এমন দুটি অংশে ভাঙতে হয় যেন তাদের <strong>গুণফল = প্রথম পদের সহগ (a) × শেষ পদের ধ্রুবক (c)</strong> এবং <strong>যোগফল = মাঝের পদের সহগ (b)</strong> হয়।</p>
+            <p><em>উৎস স্পষ্টীকরণ:</em> মূল নোটে "প্রথম ও শেষ পদের গুণফল" লেখা থাকায় অস্পষ্টতা ছিল; সঠিক অর্থ হলো প্রথম পদের সহগ <span class="math-inline">a</span> ও ধ্রুবক <span class="math-inline">c</span>-এর গুণফল <span class="math-inline">a × c</span>।</p>
+          </article>
+
+          <article class="content-card">
+            <h3>শ্রীধর আচার্যের সূত্র (Quadratic Formula)</h3>
+            <div class="formula-block">x = (−b ± √(b² − 4ac)) / 2a</div>
+            <p>উৎপাদক না মিললে সরাসরি এই সূত্রে বসিয়ে মূল পাওয়া যায়।</p>
+            <p><strong>উদাহরণ:</strong> <span class="math-inline">x² − 4x + 1 = 0</span> সমীকরণে <span class="math-inline">a = 1, b = -4, c = 1</span>।</p>
+            <p><span class="math-inline">x = (4 ± √((-4)² − 4·1·1)) / 2 = (4 ± √12)/2 = 2 ± √3</span>।</p>
+            <p><strong>চিহ্নের ফাঁদ:</strong> সূত্রে <span class="math-inline">-b</span> বসাতে গিয়ে <span class="math-inline">b</span>-এর চিহ্ন ভুল করা সবচেয়ে সাধারণ ভুল! এখানে <span class="math-inline">b = -4</span> বলে <span class="math-inline">-b = +4</span> হয়।</p>
+          </article>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-trap">
+            <div class="callout-header">উৎসের ভুল সংশোধন (নোট)</div>
+            <ul>
+              <li><strong>বানান ও রেন্ডারিং ত্রুটি:</strong> মূল নোটে "নিশ্চয়ক বা পৃথায়ক" বানান ভুল ছিল (সঠিক: <strong>নিশ্চায়ক</strong>) এবং KaTeX রেন্ডারিং ত্রুটি (`rac{...}`) ও <span class="math-inline">b = 4</span> ছাপা হয়েছিল। সঠিক প্রতিস্থাপন উপরে দেওয়া হয়েছে।</li>
+              <li><strong>নিশ্চায়ক সূত্রের ছাপার ভুল:</strong> পিডিএফে <span class="math-inline">b² + 4ac</span> ছাপা হয়েছিল; সঠিক সূত্র অবশ্যই <strong><span class="math-inline">D = b² − 4ac</span></strong>।</li>
+            </ul>
+          </div>
+          <div class="callout-box callout-note">
+            <div class="callout-header">ইতিহাস: আল-খোয়ারিজমি ও '=' চিহ্ন</div>
+            <p>নবম শতকে (আনু. ৮২০) আল-খোয়ারিজমি তাঁর <em>আল-জাবর ওয়াল-মুকাবালা</em> গ্রন্থে বর্গ ও আয়ত জুড়ে দ্বিঘাত সমীকরণ সমাধান করেন—যেটি আজকের <strong>বর্গ পূর্ণ করা</strong>। 'আল-জাবর' থেকেই 'Algebra'। আর ১৫৫৭ সালে রবার্ট রেকর্ড দুটি সমান্তরাল রেখা দিয়ে প্রথম <span class="math-inline">=</span> চিহ্ন ব্যবহার করেন।</p>
+          </div>
+        </div>
+
+        <h3 style="margin:0; font-family:var(--font-headline);">প্রমাণ ও রূপান্তরযোগ্য দ্বিঘাত সমীকরণ</h3>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>প্রমাণ: বর্গ পূর্ণ করে শ্রীধর আচার্যের সূত্র প্রতিষ্ঠা (লেকচার ২১)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>১. <span class="math-inline">ax² + bx + c = 0</span> সমীকরণের উভয় পক্ষকে <span class="math-inline">4a</span> দিয়ে গুণ করলে: <span class="math-inline">4a²x² + 4abx + 4ac = 0</span></p>
+              <p>২. বর্গ পূর্ণ করতে উভয় পক্ষে <span class="math-inline">b²</span> যোগ ও সাজিয়ে: <span class="math-inline">(2ax)² + 2·(2ax)·b + b² = b² − 4ac</span></p>
+              <p>৩. অর্থাৎ <span class="math-inline">(2ax + b)² = b² − 4ac</span></p>
+              <p>৪. বর্গমূল নিয়ে: <span class="math-inline">2ax + b = ±√(b² − 4ac) ⇒ x = (−b ± √(b² − 4ac)) / 2a</span> (প্রমাণিত)।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>উৎপাদকের বিশ্লেষণ: উদাহরণ ও দ্রুত সমাধান</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><span class="math-inline">x² − 5x + 6 = 0</span>: গুণফল <span class="math-inline">1 × 6 = 6</span>, যোগফল <span class="math-inline">-5</span> ⇒ সংখ্যা জোড়া <span class="math-inline">-3, -2</span> ⇒ <span class="math-inline">(x − 3)(x − 2) = 0 ⇒ x = 3, 2</span>।</li>
+                <li><span class="math-inline">x² − 9x + 20 = 0</span>: <span class="math-inline">(x − 5)(x − 4) = 0 ⇒ x = 4, 5</span>।</li>
+                <li><span class="math-inline">x² − x − 6 = 0</span>: <span class="math-inline">(x − 3)(x + 2) = 0 ⇒ x = 3, -2</span>।</li>
+                <li><span class="math-inline">x² − x − 12 = 0</span>: <span class="math-inline">(x − 4)(x + 3) = 0 ⇒ x = 4, -3</span>।</li>
+                <li><span class="math-inline">5x − x² − 6 = 0 ⇒ x² − 5x + 6 = 0 ⇒ x = 2, 3</span>।</li>
+                <li><span class="math-inline">x² + pq = (p + q)x ⇒ (x − p)(x − q) = 0 ⇒ x = p, q</span>।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>দ্বিঘাতে রূপান্তরযোগ্য সমীকরণ (√x, ঘনমূল ও পূর্ণবর্গ)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><span class="math-inline">x − 7√x + 10 = 0</span>: <span class="math-inline">√x = t</span> ধরলে <span class="math-inline">t² − 7t + 10 = 0 ⇒ t = 5, 2 ⇒ x = 25, 4</span>।</li>
+                <li><span class="math-inline">(∛x)² + ∛x = 2</span>: <span class="math-inline">∛x = t</span> ধরলে <span class="math-inline">t² + t − 2 = 0 ⇒ t = 1, -2 ⇒ x = 1, -8</span>।</li>
+                <li><span class="math-inline">(y + 5)(y − 5) = 39 ⇒ y² − 25 = 39 ⇒ y² = 64 ⇒ y = ±8</span>।</li>
+                <li><span class="math-inline">x² + 6x + 9 + 4(x + 4) = 0 ⇒ x² + 10x + 25 = 0 ⇒ (x + 5)² = 0 ⇒ x = -5</span>।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-sm" id="mark-read-quadratic" onclick="toggleRead('quadratic')">পঠিত হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('discriminant')">পরবর্তী: নিশ্চায়ক ও মূলের প্রকৃতি →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 5: DISCRIMINANT & NATURE OF ROOTS -->
+      <section class="tab-panel" id="panel-discriminant" role="tabpanel" aria-labelledby="tab-discriminant">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৫</span>
+            <h2 class="section-title">নিশ্চায়ক (D = b² − 4ac), মূলের প্রকৃতি ও মূল–সহগ সম্পর্ক</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">সমাধান না করেই নিশ্চায়ক D = b² − 4ac দেখে মূলের প্রকৃতি নির্ণয় করা যায়; আর α + β = −b/a ও αβ = c/a দিয়ে মূল ছাড়াই সমীকরণ বা যোগফল–গুণফল মেলে।</p>
+        </div>
+
+        <!-- Interactive Parabola & Discriminant Explorer -->
+        <div class="explorer-panel">
+          <div class="explorer-controls">
+            <div>
+              <h3 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); color:var(--primary);">ইন্টারেক্টিভ নিশ্চায়ক ও পরাবৃত্ত ল্যাব</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">বিসিএস উদাহরণ বেছে নিন অথবা <span class="math-inline">a, b, c</span> পরিবর্তন করে দেখুন <span class="math-inline">y = ax² + bx + c</span> লেখচিত্র <span class="math-inline">x</span>-অক্ষকে কীভাবে ছেদ করে।</p>
+            </div>
+
+            <div class="chip-group">
+              <button type="button" class="btn-chip active" id="quad-preset-0" onclick="setQuadPreset(0)">পূর্ণবর্গ (D = 1)</button>
+              <button type="button" class="btn-chip" id="quad-preset-1" onclick="setQuadPreset(1)">৪০তম BCS (D = 145)</button>
+              <button type="button" class="btn-chip" id="quad-preset-2" onclick="setQuadPreset(2)">মূল সমান (D = 0)</button>
+              <button type="button" class="btn-chip" id="quad-preset-3" onclick="setQuadPreset(3)">বাস্তব মূল নেই (D = -16)</button>
+            </div>
+
+            <div class="control-row">
+              <label class="control-label" for="slider-a"><span>সহগ a (a ≠ 0):</span><span class="math-inline" id="val-a">3</span></label>
+              <input type="range" id="slider-a" min="-6" max="8" step="1" value="3" oninput="updateQuadFromSlider()">
+            </div>
+            <div class="control-row">
+              <label class="control-label" for="slider-b"><span>সহগ b:</span><span class="math-inline" id="val-b">-5</span></label>
+              <input type="range" id="slider-b" min="-15" max="15" step="1" value="-5" oninput="updateQuadFromSlider()">
+            </div>
+            <div class="control-row">
+              <label class="control-label" for="slider-c"><span>ধ্রুবক c:</span><span class="math-inline" id="val-c">2</span></label>
+              <input type="range" id="slider-c" min="-10" max="10" step="1" value="2" oninput="updateQuadFromSlider()">
+            </div>
+
+            <div class="formula-block" id="quad-summary-box">
+              সমীকরণ: 3x² − 5x + 2 = 0 | D = 1 | α + β = 1.67, αβ = 0.67
+            </div>
+            <div id="quad-nature-badge" class="callout-box callout-exam" style="padding:var(--space-sm) var(--space-md);">
+              <strong>প্রকৃতি:</strong> D &gt; 0 এবং পূর্ণবর্গ ⇒ বাস্তব, অসমান ও মূলদ (x-অক্ষকে দুই বিন্দুতে ছেদ)
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="parabola-svg" viewBox="0 0 340 240" role="img" aria-label="দ্বিঘাত সমীকরণের পরাবৃত্ত লেখচিত্র">
+              <rect x="0" y="0" width="340" height="240" fill="var(--surface-container-low)" rx="6"/>
+              <!-- Gridlines -->
+              <line x1="20" y1="140" x2="320" y2="140" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="170" y1="15" x2="170" y2="225" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="312" y="134" font-size="11" fill="var(--on-surface-variant)">x</text>
+              <text x="176" y="25" font-size="11" fill="var(--on-surface-variant)">y</text>
+              <path id="parabola-path" d="" fill="none" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"/>
+              <circle id="root-dot-1" cx="0" cy="140" r="5.5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" style="display:none"/>
+              <circle id="root-dot-2" cx="0" cy="140" r="5.5" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" style="display:none"/>
+              <text id="root-label-1" x="0" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" style="display:none"></text>
+              <text id="root-label-2" x="0" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)" style="display:none"></text>
+            </svg>
+            <p style="margin:0; font-size:0.82rem; color:var(--on-surface-variant); text-align:center;">
+              <span class="math-inline">y = ax² + bx + c</span>-এর লেখচিত্র <span class="math-inline">x</span>-অক্ষকে যেখানে ছেদ বা স্পর্শ করে, সেগুলোই বাস্তব মূল।
+            </p>
+          </div>
+        </div>
+
+        <!-- 4 Cases Table -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>নিশ্চায়ক (D = b² − 4ac)</th>
+                <th>মূলের প্রকৃতি (a, b, c মূলদ হলে)</th>
+                <th>লেখচিত্রে অবস্থান</th>
+                <th>যাচাইকৃত উদাহরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="নিশ্চায়ক"><strong>D &gt; 0 এবং পূর্ণবর্গ</strong></td>
+                <td data-label="মূলের প্রকৃতি">বাস্তব, অসমান ও মূলদ</td>
+                <td data-label="লেখচিত্র">x-অক্ষকে দুই বিন্দুতে ছেদ</td>
+                <td data-label="উদাহরণ"><span class="math-inline">x² − 5x + 6 = 0</span> (<span class="math-inline">D = 1</span>, মূল <span class="math-inline">3, 2</span>); <span class="math-inline">6m² − 13m + 6 = 0</span> (<span class="math-inline">D = 25</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="নিশ্চায়ক"><strong>D &gt; 0, পূর্ণবর্গ নয়</strong></td>
+                <td data-label="মূলের প্রকৃতি">বাস্তব, অসমান ও অমূলদ</td>
+                <td data-label="লেখচিত্র">x-অক্ষকে দুই বিন্দুতে ছেদ</td>
+                <td data-label="উদাহরণ"><span class="math-inline">6x² − 7x − 4 = 0</span> (<span class="math-inline">D = 145</span>, ৪০তম BCS); <span class="math-inline">x² − 4x + 1 = 0</span> (<span class="math-inline">D = 12</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="নিশ্চায়ক"><strong>D = 0</strong></td>
+                <td data-label="মূলের প্রকৃতি">বাস্তব ও সমান: <span class="math-inline">x = -b/2a</span></td>
+                <td data-label="লেখচিত্র">x-অক্ষকে এক বিন্দুতে ছোঁয়</td>
+                <td data-label="উদাহরণ"><span class="math-inline">x² − 4x + 4 = 0</span> (<span class="math-inline">D = 0</span>, মূল <span class="math-inline">2, 2</span>); <span class="math-inline">x² + px + 6 = 0</span> (<span class="math-inline">p² = 24</span>, ১৭তম BCS)</td>
+              </tr>
+              <tr>
+                <td data-label="নিশ্চায়ক"><strong>D &lt; 0 (ঋণাত্মক)</strong></td>
+                <td data-label="মূলের প্রকৃতি">জটিল বা কাল্পনিক (বাস্তব মূল নেই)</td>
+                <td data-label="লেখচিত্র">x-অক্ষ ছোঁয় না</td>
+                <td data-label="উদাহরণ"><span class="math-inline">x² + x + 1 = 0</span> (<span class="math-inline">D = -3</span>); <span class="math-inline">x² − 2x + 5 = 0</span> (<span class="math-inline">D = -16</span>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>মূলদ্বয়ের যোগফল ও গুণফল</h3>
+            <div class="formula-block">
+              α + β = −b / a &nbsp;|&nbsp; αβ = c / a<br>
+              মূল α, β হলে সমীকরণ: x² − (α + β)x + αβ = 0
+            </div>
+            <ul>
+              <li><strong>চিহ্নের সূত্র:</strong> যোগে চিহ্ন উল্টো (<span class="math-inline">-b/a</span>), গুণে সোজা (<span class="math-inline">c/a</span>)। সমীকরণ গড়তে <span class="math-inline">x² − (যোগফল)x + (গুণফল) = 0</span>।</li>
+              <li><strong>উদাহরণ ১:</strong> <span class="math-inline">(3 + 2√2)</span> ও <span class="math-inline">(3 − 2√2)</span> মূলবিশিষ্ট সমীকরণ: যোগফল <span class="math-inline">6</span>, গুণফল <span class="math-inline">9 − 8 = 1</span> ⇒ <span class="math-inline">x² − 6x + 1 = 0</span>।</li>
+              <li><strong>উদাহরণ ২:</strong> <span class="math-inline">(1 + √2)</span> ও <span class="math-inline">(1 − √2)</span> মূলবিশিষ্ট সমীকরণ: যোগফল <span class="math-inline">2</span>, গুণফল <span class="math-inline">-1</span> ⇒ <span class="math-inline">x² − 2x − 1 = 0</span>।</li>
+            </ul>
+          </article>
+
+          <article class="content-card">
+            <h3>সমান মূল ও পূর্ণবর্গের অঙ্ক (D = 0)</h3>
+            <ul>
+              <li><strong>১৭তম BCS:</strong> <span class="math-inline">x² + px + 6 = 0</span>-এর মূল দুটি সমান এবং <span class="math-inline">p &gt; 0</span> হলে <span class="math-inline">D = p² − 24 = 0 ⇒ p = √24 = 2√6</span> (<span class="math-inline">p &gt; 0</span> বলে <span class="math-inline">-√24</span> বাদ)।</li>
+              <li><span class="math-inline">2x² + mx + 6 = 0</span>-এর মূল সমান, <span class="math-inline">m &gt; 0</span> ⇒ <span class="math-inline">m² = 48 ⇒ m = 4√3</span>।</li>
+              <li><span class="math-inline">25x² − 10x + k = 0</span>-এর মূল সমান ও বাস্তব ⇒ <span class="math-inline">100 − 100k = 0 ⇒ k = 1</span>।</li>
+              <li><span class="math-inline">4x² − px + 9 = 0</span> পূর্ণবর্গ ⇒ <span class="math-inline">p² = 144 ⇒ p = ±12</span>।</li>
+              <li><span class="math-inline">ax² − 12x + 9 = 0</span> পূর্ণবর্গ ⇒ <span class="math-inline">144 = 36a ⇒ a = 4</span>।</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="callout-box callout-note">
+          <div class="callout-header">সংশোধন নোট — ৪০তম BCS (<span class="math-inline">6x² − 7x − 4 = 0</span>)</div>
+          <p>এখানে <span class="math-inline">D = (-7)² − 4(6)(-4) = 49 + 96 = 145 &gt; 0</span>। লেকচার-২১ স্লাইডে <span class="math-inline">√145 ≈ √144 = 12</span> আসন্ন মান ধরা হয়েছিল, কিন্তু সঠিক মূলে <span class="math-inline">(7 ± √145)/12</span>-ই থাকবে। প্রকৃতি নির্ণয়ে (<strong>বাস্তব ও অসমান, অমূলদ</strong>) কোনো ভুল নেই।</p>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-sm" id="mark-read-discriminant" onclick="toggleRead('discriminant')">পঠিত হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('word')">পরবর্তী: কথার অঙ্ক →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 6: WORD PROBLEMS & APPLICATIONS -->
+      <section class="tab-panel" id="panel-word" role="tabpanel" aria-labelledby="tab-word">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৬</span>
+            <h2 class="section-title">কথার অঙ্ক: ভাষা থেকে সমীকরণ অনুবাদ</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">কথার অঙ্কে প্রশ্নের প্রতিটি শর্তকে সমীকরণে বদলানোই অর্ধেক সমাধান; শেষ লাইনে কী চেয়েছে ('ছিল' নাকি 'গিয়েছিল', 'ছোট' নাকি 'বড়') এবং একক (টাকা–পয়সা) যাচাই করা বাধ্যতামূলক।</p>
+        </div>
+
+        <!-- Translation Dictionary -->
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>প্রশ্নের ভাষা</th>
+                <th>বীজগাণিতিক রূপ</th>
+                <th>সতর্কতা / প্রয়োগ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="ভাষা">একটি সংখ্যার ১/২ অংশের সঙ্গে ৬ যোগ</td>
+                <td data-label="সমীকরণ"><span class="math-inline">x/2 + 6</span></td>
+                <td data-label="সতর্কতা">২৬তম BCS: <span class="math-inline">x/2 + 6 = 2x/3 ⇒ x = 36</span></td>
+              </tr>
+              <tr>
+                <td data-label="ভাষা">দুই অঙ্কের সংখ্যা: দশকে a, এককে b</td>
+                <td data-label="সমীকরণ"><span class="math-inline">10a + b</span>; স্থান বদলালে <span class="math-inline">10b + a</span></td>
+                <td data-label="সতর্কতা">অন্তর <span class="math-inline">9(b − a)</span>, যোগফল <span class="math-inline">11(a + b)</span></td>
+              </tr>
+              <tr>
+                <td data-label="ভাষা">যতজন, প্রত্যেকে তত টাকা / সহপাঠীর সমান</td>
+                <td data-label="সমীকরণ"><span class="math-inline">x · x = x²</span> অথবা <span class="math-inline">x(x − 1)</span></td>
+                <td data-label="সতর্কতা">'সহপাঠীর সংখ্যা' বললে নিজে বাদ (<span class="math-inline">x − 1</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="ভাষা">মোট দাম T, সংখ্যা x; ১টি বেশি পেলে দাম ১ কম</td>
+                <td data-label="সমীকরণ"><span class="math-inline">T/x − T/(x + 1) = 1</span></td>
+                <td data-label="সতর্কতা">৪৪তম BCS: <span class="math-inline">240/x − 240/(x + 1) = 1 ⇒ x = 15</span></td>
+              </tr>
+              <tr>
+                <td data-label="ভাষা">টাকা ও পয়সা একসঙ্গে (৩৪তম BCS)</td>
+                <td data-label="সমীকরণ">১ টাকা = ১০০ পয়সা</td>
+                <td data-label="সতর্কতা">৭৫ টাকা = ৭৫০০ পয়সা ধরে সমীকরণ সাজাতে হবে</td>
+              </tr>
+              <tr>
+                <td data-label="ভাষা">বেঞ্চের অঙ্ক: ৪ জনে ৩ খালি, ৩ জনে ৬ দাঁড়িয়ে</td>
+                <td data-label="সমীকরণ"><span class="math-inline">x/4 + 3 = (x − 6)/3</span></td>
+                <td data-label="সতর্কতা">দুই শর্তেই বেঞ্চ সংখ্যা সমান ⇒ <span class="math-inline">x = 60</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Digit Swap Explorer -->
+        <div class="explorer-panel">
+          <div class="explorer-controls">
+            <div>
+              <h3 style="margin:0 0 var(--space-xs) 0; font-family:var(--font-headline); color:var(--primary);">ইন্টারেক্টিভ অঙ্কের স্থান বিনিময় (<span class="math-inline">9(b − a)</span> ও <span class="math-inline">11(a + b)</span>)</h3>
+              <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">অঙ্ক উল্টালে পরিবর্তন সবসময় ৯-এর গুণিতক হয়। 'বাড়ে' মানে একক <span class="math-inline">b</span> বড়, 'কমে' মানে দশক <span class="math-inline">a</span> বড়।</p>
+            </div>
+            <div class="chip-group" id="digit-swap-chips">
+              <button type="button" class="btn-chip active" onclick="setDigitSwap(3, 9, this)">৩৭তম BCS (৩৯)</button>
+              <button type="button" class="btn-chip" onclick="setDigitSwap(2, 5, this)">১৪তম BCS (২৫)</button>
+              <button type="button" class="btn-chip" onclick="setDigitSwap(7, 3, this)">কমে ৩৬ (৭৩)</button>
+              <button type="button" class="btn-chip" onclick="setDigitSwap(7, 2, this)">যোগফল ৯৯ (৭২)</button>
+            </div>
+            <div class="control-row">
+              <label class="control-label" for="slider-tens"><span>দশকের অঙ্ক (a):</span><span class="math-inline" id="val-tens">3</span></label>
+              <input type="range" id="slider-tens" min="1" max="9" step="1" value="3" oninput="updateDigitSwap()">
+            </div>
+            <div class="control-row">
+              <label class="control-label" for="slider-ones"><span>এককের অঙ্ক (b):</span><span class="math-inline" id="val-ones">9</span></label>
+              <input type="range" id="slider-ones" min="1" max="9" step="1" value="9" oninput="updateDigitSwap()">
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 340 165" role="img" aria-label="দুই অঙ্কের সংখ্যার স্থান বিনিময়">
+              <rect x="20" y="20" width="125" height="72" rx="8" fill="var(--surface-highlight-teal)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="82" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">মূল সংখ্যা (10a + b)</text>
+              <text id="swap-orig-num" x="82" y="76" text-anchor="middle" font-size="28" font-weight="700" fill="var(--on-surface)">39</text>
+
+              <path d="M 152 56 L 188 56" stroke="var(--secondary)" stroke-width="2.5" marker-end="none"/>
+              <polygon points="184,50 194,56 184,62" fill="var(--secondary)"/>
+
+              <rect x="195" y="20" width="125" height="72" rx="8" fill="var(--surface-highlight-indigo)" stroke="var(--secondary)" stroke-width="2"/>
+              <text x="257" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">উল্টো সংখ্যা (10b + a)</text>
+              <text id="swap-rev-num" x="257" y="76" text-anchor="middle" font-size="28" font-weight="700" fill="var(--on-surface)">93</text>
+
+              <text id="swap-diff-text" x="170" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">উল্টো − মূল = +54 = 9 × (9 − 3)</text>
+              <text id="swap-sum-text" x="170" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">যোগফল = 132 = 11 × (3 + 9)</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="callout-grid">
+          <div class="callout-box callout-trap">
+            <div class="callout-header">অতি গুরুত্বপূর্ণ সতর্কতা: ২৭তম BCS বাস ভাড়া (৫০ বনাম ৬০ জন!)</div>
+            <p>প্রশ্ন: ২৪০০ টাকায় বাস ভাড়া; অতিরিক্ত ১০ জন যাওয়ায় প্রতিজনের ভাড়া ৮ টাকা কমল। সমীকরণ <span class="math-inline">2400/x − 2400/(x + 10) = 8 ⇒ x = 50</span>।</p>
+            <ul>
+              <li>যদি প্রশ্ন করে <strong>"বাসে মোট কতজন গিয়েছিল?"</strong> (২৭তম BCS) ⇒ উত্তর: <span class="math-inline">50 + 10 =</span> <strong>৬০ জন</strong>।</li>
+              <li>যদি প্রশ্ন করে <strong>"প্রথমে কতজন যাওয়ার কথা ছিল?"</strong> (লেকচার ২১) ⇒ উত্তর: <strong>৫০ জন</strong> (স্লাইডে চিহ্নিত ৬০ জন তখন ভুল)।</li>
+            </ul>
+          </div>
+          <div class="callout-box callout-exam">
+            <div class="callout-header">
+              <span class="bcs-tag">পরীক্ষায় আসে</span> ১২তম ও ৩৭তম BCS-এর সূক্ষ্ম ফাঁদ
+            </div>
+            <ul>
+              <li><strong>৩৭তম BCS (৩৯ না ৯৩?):</strong> দুটিই অপশনে থাকে ও দুটিরই অঙ্কের যোগফল ১২। স্থান বদলালে ৫৪ <strong>বাড়ে</strong>, তাই ছোট অঙ্ক দশকে (<strong>৩৯</strong> → ৯৩)।</li>
+              <li><strong>১২তম BCS:</strong> মোট <span class="math-inline">n</span> প্রশ্নের প্রথম ২০টির ১৫টি এবং বাকিগুলোর <span class="math-inline">1/3</span> শুদ্ধ। মোট শুদ্ধ ৫০% হলে <span class="math-inline">n = 50</span>; আর ৭৫% হলে <span class="math-inline">n = 20</span> (যদিও ২০ হলে 'বাকি প্রশ্ন' থাকে না, তবু সমীকরণ মেলায় উত্তর ২০)।</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="margin:0; font-family:var(--font-headline);">কথার অঙ্কের পূর্ণাঙ্গ উদাহরণ (ধাপে ধাপে সমাধান)</h3>
+        <div class="accordion-list">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>চাঁদা, কলম ও চকলেটের অঙ্ক (৩৪তম, ৪৪তম BCS ও লেকচার ২১)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>৩৪তম BCS (চাঁদা):</strong> যতজন ছাত্র–ছাত্রী, প্রত্যেকে তত পয়সার চেয়ে ২৫ পয়সা বেশি দিয়ে মোট ৭৫ টাকা (৭৫০০ পয়সা) উঠলে: <span class="math-inline">x(x + 25) = 7500 ⇒ (x + 100)(x − 75) = 0 ⇒ x = 75</span> জন।</li>
+                <li><strong>৪৪তম BCS (কলম):</strong> ২৪০ টাকায় কলম; ১টি বেশি পেলে প্রতিটি ১ টাকা কম পড়ে: <span class="math-inline">240/x − 240/(x + 1) = 1 ⇒ x(x + 1) = 240 ⇒ x = 15</span>টি।</li>
+                <li><strong>চকলেট:</strong> ২৭০০ চকলেট; প্রত্যেকে শিক্ষার্থীর সংখ্যার ৩ গুণ পেলে: <span class="math-inline">3x² = 2700 ⇒ x² = 900 ⇒ x = 30</span> জন।</li>
+                <li><strong>সহপাঠী চাঁদা:</strong> প্রত্যেকে সহপাঠীর সংখ্যার সমান টাকা দিয়ে মোট ৬০০ টাকা: <span class="math-inline">x(x − 1) = 600 ⇒ x = 25</span> জন।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>বালতি, পাত্র, লঞ্চ ভাড়া ও বেঞ্চের অঙ্ক (লেকচার ২১)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>বালতি:</strong> পানিভর্তি বালতি ১২ কেজি, অর্ধেক পানিভর্তি ৭ কেজি ⇒ অর্ধেক পানি <span class="math-inline">12 − 7 = 5</span> কেজি ⇒ পুরো পানি ১০ কেজি, খালি বালতি <strong>২ কেজি</strong>।</li>
+                <li><strong>তেলপূর্ণ পাত্র:</strong> পূর্ণ ৩০ কেজি, অর্ধেক পূর্ণ ২০ কেজি ⇒ অর্ধেক তেল ১০ কেজি ⇒ পাত্র <strong>১০ কেজি</strong>।</li>
+                <li><strong>লঞ্চ ভাড়া:</strong> মোট যাত্রী ৫০; কেবিন ভাড়া ডেকের দ্বিগুণ (ডেক ১৫, কেবিন ৩০); মোট ভাড়া ১২০০ টাকা ⇒ <span class="math-inline">15x + 30(50 − x) = 1200 ⇒ x = 20</span> (ডেক), কেবিন যাত্রী <strong>৩০ জন</strong>।</li>
+                <li><strong>বেঞ্চ:</strong> প্রতি বেঞ্চে ৪ জনে ৩ খালি, ৩ জনে ৬ দাঁড়িয়ে ⇒ <span class="math-inline">x/4 + 3 = (x − 6)/3 ⇒ x = 60</span> জন। আর ৫ জনে ৫ খালি, ৩ জনে ৭ দাঁড়িয়ে হলে <span class="math-inline">x/5 + 5 = (x − 7)/3 ⇒ x = 55</span> জন।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>মিশ্রণ, ভগ্নাংশ, ক্রিকেট ও গতির অঙ্ক (১১তম BCS)</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>চা মিশ্রণ (১১তম BCS):</strong> ১১০ টাকা কেজির x কেজির সঙ্গে ১০০ টাকা কেজির ২x কেজি মিশিয়ে ১২০ টাকায় বিক্রি করে ২০০০ টাকা লাভ ⇒ <span class="math-inline">120(3x) − (110x + 200x) = 2000 ⇒ 50x = 2000 ⇒ x = 40</span>; দ্বিতীয় প্রকার <strong>২x = ৮০ কেজি</strong>।</li>
+                <li><strong>প্রকৃত ভগ্নাংশ (১১তম BCS):</strong> হর ও লবের অন্তর ২; উভয় থেকে ৩ বাদ দিয়ে ১/৪ যোগ করলে ১ হয় ⇒ <span class="math-inline">(x − 3)/(x − 1) + 1/4 = 1 ⇒ x = 9</span>; ভগ্নাংশটি <strong>৯/১১</strong>।</li>
+                <li><strong>ক্রিকেট (১১তম BCS):</strong> মোট উইকেট ১০; অর্ধেক বোল্ড = ৫; স্ট্যাম্পের ১.৫ গুণ কট ⇒ <span class="math-inline">s + 1.5s + 5 = 10 ⇒ s = 2</span>; কট আউট <strong>৩ জন</strong>।</li>
+                <li><strong>গুলি ও শব্দ (১১তম BCS):</strong> গুলির বেগ ১৫৪০ ফুট/সে, শব্দের বেগ ১১০০ ফুট/সে, ৩ সেকেন্ড পর শব্দ ⇒ <span class="math-inline">d/1540 + d/1100 = 3 ⇒ d = 1925</span> ফুট।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-footer">
+          <button type="button" class="btn btn-sm" id="mark-read-word" onclick="toggleRead('word')">পঠিত হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('shortcuts')">পরবর্তী: শর্টকাট ও সূত্রভান্ডার →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 7: SHORTCUTS & SEARCHABLE FORMULA TABLE -->
+      <section class="tab-panel" id="panel-shortcuts" role="tabpanel" aria-labelledby="tab-shortcuts">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৭</span>
+            <h2 class="section-title">এক পাতার শর্টকাট ও অনুসন্ধানযোগ্য সূত্রভান্ডার</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">পরীক্ষার হলে সময় বাঁচাতে প্রথমে উৎপাদক ও অপশন বসানো দেখুন, প্রকৃতির প্রশ্নে শুধু D বের করুন, আর সংখ্যা-উল্টানো প্রশ্নে ৯ ও ১১ দিয়ে ভাগ কৌশল কাজে লাগান।</p>
+        </div>
+
+        <!-- One-Page Quick Revision Cards -->
+        <div class="card-grid">
+          <article class="content-card">
+            <h3>১. দ্রুত পরীক্ষার কৌশল</h3>
+            <ul>
+              <li><strong>উৎপাদক আগে, সূত্র পরে:</strong> উৎপাদক মিললে সেটাই দ্রুততম।</li>
+              <li><strong>প্রকৃতিতে সমাধান নয়:</strong> শুধু <span class="math-inline">D = b² − 4ac</span> বের করলেই চলে।</li>
+              <li><strong>সমান মূল / পূর্ণবর্গ:</strong> সরাসরি <span class="math-inline">D = 0</span> বা <span class="math-inline">b² = 4ac</span> বসান।</li>
+              <li><strong>অপশন বসানো:</strong> জটিল সমীকরণ বা সহসমীকরণে কঠিন শর্তটিতে আগে অপশন বসিয়ে যাচাই করুন।</li>
+            </ul>
+          </article>
+          <article class="content-card">
+            <h3>২. এক নজরে ৬টি গোল্ডেন শর্টকাট</h3>
+            <ul>
+              <li><span class="math-inline">x = (−b ± √D)/2a</span> যেখানে <span class="math-inline">D = b² − 4ac</span></li>
+              <li>মূলদ্বয়ের যোগফল <span class="math-inline">-b/a</span>, গুণফল <span class="math-inline">c/a</span></li>
+              <li>ব্যস্ত মানের যোগফল: <span class="math-inline">1/x + 1/y = S/P</span></li>
+              <li>অঙ্কের স্থান বদলে পরিবর্তন: <span class="math-inline">৯ × অন্তর</span></li>
+              <li>সংখ্যা + উল্টো সংখ্যা: <span class="math-inline">১১ × যোগফল</span></li>
+              <li>হর শূন্য হওয়া মূল বাতিল হলে সেট: <span class="math-inline">∅</span> বা <span class="math-inline">{}</span></li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Searchable & Filterable Formula Table -->
+        <div class="filter-toolbar">
+          <div class="search-row">
+            <div class="input-group">
+              <label for="formula-search">সূত্র, শর্ত বা বিসিএস প্রশ্ন খুঁজুন</label>
+              <input type="search" id="formula-search" class="text-input" placeholder="যেমন: নিশ্চায়ক, ৪৩তম, স্থান, অভেদ, αβ..." oninput="filterFormulas()">
+            </div>
+            <div style="display:flex; align-items:end; min-height:44px;">
+              <span id="formula-count" class="dossier-meta">মোট ১৮টি মূল তথ্য প্রদর্শিত</span>
+            </div>
+          </div>
+
+          <div class="chip-group" role="group" aria-label="সূত্রের ধরন ফিল্টার">
+            <button type="button" class="btn-chip active" data-cat="all" onclick="setFormulaCategory('all', this)">সবগুলো</button>
+            <button type="button" class="btn-chip" data-cat="quadratic" onclick="setFormulaCategory('quadratic', this)">দ্বিঘাত ও নিশ্চায়ক</button>
+            <button type="button" class="btn-chip" data-cat="simple" onclick="setFormulaCategory('simple', this)">সরল ও ভগ্নাংশ</button>
+            <button type="button" class="btn-chip" data-cat="simultaneous" onclick="setFormulaCategory('simultaneous', this)">সহসমীকরণ ও অভেদ</button>
+            <button type="button" class="btn-chip" data-cat="word" onclick="setFormulaCategory('word', this)">কথার অঙ্ক ও শর্টকাট</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>বিষয় / শিরোনাম</th>
+                <th>সূত্র বা মূল নিয়ম</th>
+                <th>শর্ত ও পরীক্ষার প্রয়োগ</th>
+              </tr>
+            </thead>
+            <tbody id="formula-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="formula-empty" style="display:none; text-align:center; padding:var(--space-lg); background:var(--surface-container); border-radius:var(--rounded);">
+          <p style="margin:0 0 var(--space-sm) 0; font-weight:600;">আপনার খোঁজার সাথে কোনো সূত্র মেলেনি।</p>
+          <button type="button" class="btn btn-sm" onclick="resetFormulaFilter()">সব সূত্র আবার দেখুন</button>
+        </div>
+
+        <div class="section-footer">
+          <span></span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('flashcards')">পরবর্তী: ফ্ল্যাশকার্ড অনুশীলন →</button>
+        </div>
+      </section>
+
+      <!-- PANEL 8: FLIP FLASHCARDS -->
+      <section class="tab-panel" id="panel-flashcards" role="tabpanel" aria-labelledby="tab-flashcards">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৮</span>
+            <h2 class="section-title">রিভিশন ফ্ল্যাশকার্ড (সূত্র, সংজ্ঞা ও মূলের প্রকৃতি)</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">কার্ডে ক্লিক বা ট্যাপ করে উত্তর যাচাই করুন; আয়ত্ত হওয়া কার্ডগুলো চিহ্নিত করে রাখলে অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।</p>
+        </div>
+
+        <div class="flashcard-shell">
+          <div class="chip-group" role="group" aria-label="ফ্ল্যাশকার্ড বিভাগ">
+            <button type="button" class="btn-chip active" onclick="setFlashcardFilter('all', this)">সব কার্ড (২০)</button>
+            <button type="button" class="btn-chip" onclick="setFlashcardFilter('সূত্র', this)">সূত্র</button>
+            <button type="button" class="btn-chip" onclick="setFlashcardFilter('মূলের প্রকৃতি', this)">মূলের প্রকৃতি</button>
+            <button type="button" class="btn-chip" onclick="setFlashcardFilter('শর্টকাট ও ফাঁদ', this)">শর্টকাট ও ফাঁদ</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; width:100%; max-width:680px; font-size:0.88rem; font-weight:600; color:var(--on-surface-variant);">
+            <span id="fc-counter">কার্ড ১ / ২০</span>
+            <span id="fc-mastered-count">আয়ত্ত হয়েছে: ০টি</span>
+          </div>
+
+          <div class="flashcard-stage">
+            <div class="flashcard-inner" id="flashcard-inner" tabindex="0" role="button" aria-label="ফ্ল্যাশকার্ড উল্টাতে চাপুন" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+              <div class="flashcard-face flashcard-front">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                  <span class="dossier-pill" id="fc-cat-badge">সূত্র</span>
+                  <span class="dossier-meta" id="fc-status-tag">অপঠিত</span>
+                </div>
+                <div class="flashcard-question" id="fc-front-text">লোড হচ্ছে...</div>
+                <div style="font-size:0.82rem; color:var(--on-surface-variant); font-weight:600;">উত্তর দেখতে কার্ডে ক্লিক / ট্যাপ করুন (অথবা Space চাপুন)</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+                  <span class="dossier-pill" style="background:var(--secondary); color:var(--on-primary);">উত্তর ও ব্যাখ্যা</span>
+                  <span class="dossier-meta">সোর্স যাচাইকৃত</span>
+                </div>
+                <div class="flashcard-answer" id="fc-back-text">লোড হচ্ছে...</div>
+                <div style="font-size:0.82rem; color:var(--on-surface-variant); font-weight:600;">আবার প্রশ্নে ফিরতে ক্লিক করুন</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flashcard-controls">
+            <button type="button" class="btn" onclick="prevFlashcard()">← পূর্ববর্তী</button>
+            <button type="button" class="btn btn-secondary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+            <button type="button" class="btn" id="fc-master-btn" onclick="toggleMasterFlashcard()">আয়ত্ত হয়েছে ✓</button>
+            <button type="button" class="btn btn-primary" onclick="nextFlashcard()">পরবর্তী →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 9: INTERACTIVE MCQ QUIZ -->
+      <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+        <div class="section-head">
+          <div class="section-title-wrap">
+            <span class="index-badge">০৯</span>
+            <h2 class="section-title">বিসিএস এমসিকিউ প্র্যাকটিস কুইজ (তাৎক্ষণিক ব্যাখ্যাসহ)</h2>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p class="mul-kotha-text">১০ম–৪৫তম বিসিএস এবং উৎস-ভিত্তিক অনুশীলনী থেকে বাছাইকৃত ২০টি প্রশ্ন; প্রতিটি উত্তরের পর বিস্তারিত সমাধান ও ফাঁদের ব্যাখ্যা দেখতে পাবেন।</p>
+        </div>
+
+        <div class="quiz-shell">
+          <div class="quiz-header-bar">
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); align-items:center;">
+              <strong id="quiz-progress-text">উত্তর দেওয়া হয়েছে: ০ / ২০</strong>
+              <span class="math-inline" id="quiz-score-badge">সঠিক: ০</span>
+            </div>
+            <div class="chip-group">
+              <button type="button" class="btn-chip active" onclick="setQuizFilter('all', this)">সব প্রশ্ন (২০)</button>
+              <button type="button" class="btn-chip" onclick="setQuizFilter('সরল ও অভেদ', this)">সরল ও অভেদ</button>
+              <button type="button" class="btn-chip" onclick="setQuizFilter('সহসমীকরণ', this)">সহসমীকরণ</button>
+              <button type="button" class="btn-chip" onclick="setQuizFilter('দ্বিঘাত ও নিশ্চায়ক', this)">দ্বিঘাত ও নিশ্চায়ক</button>
+              <button type="button" class="btn-chip" onclick="setQuizFilter('কথার অঙ্ক', this)">কথার অঙ্ক</button>
+              <button type="button" class="btn btn-sm" id="quiz-retry-btn" onclick="resetQuiz(this)">পুনরায় চেষ্টা করুন</button>
+            </div>
+          </div>
+
+          <div id="quiz-breakdown-box" class="score-breakdown" style="display:none;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <h3 style="margin:0; font-family:var(--font-headline); color:var(--secondary);">কুইজের ফলাফল ও বিষয়ভিত্তিক বিশ্লেষণ</h3>
+              <strong id="quiz-final-percent" style="font-size:1.15rem; color:var(--primary);"></strong>
+            </div>
+            <div class="breakdown-bars" id="quiz-breakdown-bars"></div>
+          </div>
+
+          <div id="quiz-questions-container" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SOURCES ATTRIBUTION FOOTER -->
+    <footer class="source-footer">
+      <strong>উৎস নির্দেশিকা:</strong> এই সহায়িকাটি কেবল প্রদত্ত নোটবুকের উৎসগুলোর ভিত্তিতে সংকলিত—<em>(— সমীকরণ ও সহসমীকরণ টপিক-পাঠ ও সামারি)</em>, <em>নোট ও সারাংশ-শিট (সরল সমীকরণ, দ্বিঘাত সমীকরণ)</em> এবং <em>লেকচার ৭ ও ক্লাস ২১ সারাংশ-শিট</em>। উৎসে থাকা ছাপার ও রেন্ডারিংয়ের ত্রুটি (যেমন <span class="math-inline">D = b² − 4ac</span>, <span class="math-inline">a × c</span> মধ্যপদ নিয়ম, বর্জিত মান ও ২৭তম BCS ৫০/৬০ জন পার্থক্য) মূল যাচাই অনুযায়ী স্পষ্টভাবে উল্লেখ করা হয়েছে।
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA DEFINITIONS (Strictly grounded in sources, backtick template literals)
+    // =========================================================================
+
+    const BALANCE_PRESETS = [
+      {
+        title: `উদাহরণ ১: 5x + 2 = 2x + 14`,
+        steps: [
+          {
+            eq: `ধাপ ১/৪: 5x + 2 = 2x + 14`,
+            desc: `শুরু: দুই পাল্লা সমান (x = ৪ হলে বাঁ পাল্লা ২২, ডান পাল্লা ২২)।`,
+            left: `বাঁ: ২২`,
+            right: `ডান: ২২`,
+            tilt: 0,
+            status: `সমান (সমতা বজায় আছে)`
+          },
+          {
+            eq: `ধাপ ২/৪: 3x + 2 = 14`,
+            desc: `দুই পাল্লা থেকেই 2x সরান—এখন উভয় পাল্লার ওজন ১৪ করে সমান।`,
+            left: `বাঁ: ১৪`,
+            right: `ডান: ১৪`,
+            tilt: 0,
+            status: `সমান (সমতা বজায় আছে)`
+          },
+          {
+            eq: `ধাপ ৩/৪: 3x = 12`,
+            desc: `দুই পাল্লা থেকেই ২ সরান—উভয় পাল্লা ১২ করে সমান।`,
+            left: `বাঁ: ১২`,
+            right: `ডান: ১২`,
+            tilt: 0,
+            status: `সমান (সমতা বজায় আছে)`
+          },
+          {
+            eq: `ধাপ ৪/৪: x = 4`,
+            desc: `দুই পাল্লাকেই ৩ ভাগ করে এক ভাগ রাখুন—উত্তর x = ৪।`,
+            left: `বাঁ: ৪ (x)`,
+            right: `ডান: ৪`,
+            tilt: 0,
+            status: `সমাধান সম্পন্ন: x = ৪`
+          }
+        ],
+        wrongMove: {
+          eq: `ভুল চাল: 5x ≠ 2x + 14`,
+          desc: `শুধু বাঁ পাল্লা থেকে ২ সরালে x = ৪-এ বাঁ পাশ ২০ ও ডান পাশ ২২ হয়ে সমতা ভেঙে যায়!`,
+          left: `বাঁ: ২০`,
+          right: `ডান: ২২`,
+          tilt: 11,
+          status: `সমান নয় — পাল্লা হেলে পড়েছে!`
+        }
+      },
+      {
+        title: `২৬তম BCS: x/2 + 6 = 2x/3`,
+        steps: [
+          {
+            eq: `ধাপ ১/৩: x/2 + 6 = 2x/3`,
+            desc: `শুরু: সংখ্যাটি x (x = ৩৬ হলে বাঁ পাল্লা ২৪, ডান পাল্লা ২৪)।`,
+            left: `বাঁ: ২৪`,
+            right: `ডান: ২৪`,
+            tilt: 0,
+            status: `সমান (সমতা বজায় আছে)`
+          },
+          {
+            eq: `ধাপ ২/৩: 3x + 36 = 4x`,
+            desc: `দুই পাল্লাকেই হর ২ ও ৩-এর ল.সা.গু ৬ দিয়ে গুণ করুন—উভয় পাল্লা ১৪৪।`,
+            left: `বাঁ: ১৪৪`,
+            right: `ডান: ১৪৪`,
+            tilt: 0,
+            status: `সমান (সমতা বজায় আছে)`
+          },
+          {
+            eq: `ধাপ ৩/৩: 36 = x`,
+            desc: `দুই পাল্লা থেকেই 3x সরান—সুতরাং সংখ্যাটি x = ৩৬।`,
+            left: `বাঁ: ৩৬`,
+            right: `ডান: ৩৬ (x)`,
+            tilt: 0,
+            status: `সমাধান সম্পন্ন: x = ৩৬`
+          }
+        ],
+        wrongMove: {
+          eq: `ভুল চাল: 3x + 36 ≠ 2x/3`,
+          desc: `শুধু বাঁ পাল্লাকে ৬ গুণ করলে বাঁ পাশ ১৪৪ ও ডান পাশ ২৪—সমতা ভেঙে যায়!`,
+          left: `বাঁ: ১৪৪`,
+          right: `ডান: ২৪`,
+          tilt: -13,
+          status: `সমান নয় — পাল্লা হেলে পড়েছে!`
+        }
+      }
+    ];
+
+    const QUAD_PRESETS = [
+      { a: 3, b: -5, c: 2 },
+      { a: 6, b: -7, c: -4 },
+      { a: 1, b: -4, c: 4 },
+      { a: 1, b: -2, c: 5 }
+    ];
+
+    const FORMULAS = [
+      { title: `দ্বিঘাত সমীকরণের আদর্শ রূপ`, rule: `ax² + bx + c = 0 (a ≠ 0)`, note: `a = 0 হলে সরল সমীকরণ হয়ে যায়; সর্বোচ্চ মূল ২টি।`, cat: `quadratic` },
+      { title: `শ্রীধর আচার্যের সূত্র`, rule: `x = (−b ± √(b² − 4ac)) / 2a`, note: `উৎপাদক না মিললে সরাসরি মূল নির্ণয়ে ব্যবহৃত হয়।`, cat: `quadratic` },
+      { title: `নিশ্চায়ক (Discriminant)`, rule: `D = b² − 4ac`, note: `b² + 4ac ছাপা হয়েছিল—তা ভুল, সঠিকটি b² − 4ac।`, cat: `quadratic` },
+      { title: `D > 0 এবং পূর্ণবর্গ`, rule: `বাস্তব, অসমান ও মূলদ মূল`, note: `লেখচিত্রে x-অক্ষকে দুই বিন্দুতে ছেদ (যেমন 3x² − 5x + 2, D = 1)।`, cat: `quadratic` },
+      { title: `D > 0 কিন্তু পূর্ণবর্গ নয়`, rule: `বাস্তব, অসমান ও অমূলদ মূল`, note: `৪০তম BCS: 6x² − 7x − 4 = 0-এ D = 145 (অমূলদ)।`, cat: `quadratic` },
+      { title: `D = 0 (সমান মূল / পূর্ণবর্গ)`, rule: `বাস্তব ও সমান মূল: x = −b / 2a`, note: `১৭তম BCS: x² + px + 6 = 0 ⇒ p² = 24; পূর্ণবর্গের শর্তও b² = 4ac।`, cat: `quadratic` },
+      { title: `D < 0 (ঋণাত্মক)`, rule: `জটিল বা কাল্পনিক (বাস্তব মূল নেই)`, note: `x-অক্ষকে ছোঁয় না (যেমন x² − 2x + 5 = 0, D = −16)।`, cat: `quadratic` },
+      { title: `মূলদ্বয়ের যোগফল ও গুণফল`, rule: `α + β = −b/a এবং αβ = c/a`, note: `যোগে চিহ্ন উল্টো, গুণে সোজা।`, cat: `quadratic` },
+      { title: `মূল α, β থেকে সমীকরণ গঠন`, rule: `x² − (α + β)x + αβ = 0`, note: `3 ± 2√2 মূলের সমীকরণ x² − 6x + 1 = 0।`, cat: `quadratic` },
+      { title: `পক্ষান্তর ও আড়গুণন`, rule: `+ ↔ −, × ↔ ÷; a/b = c/d ⇒ ad = bc`, note: `শর্ত b, d ≠ 0; শূন্য দিয়ে ভাগ অসংজ্ঞায়িত।`, cat: `simple` },
+      { title: `ভগ্নাংশের বর্জিত মান ও ফাঁকা সেট`, rule: `হর = ০ হওয়া মান বাতিল; সব বাতিল ⇒ {} বা ∅`, note: `৪৩তম BCS: (x−2)/(x−1) + 1/(x−1) − 2 = 0-এর সেট {} বা ∅।`, cat: `simple` },
+      { title: `বর্গমূলযুক্ত সমীকরণ`, rule: `√(ax + b) = c ⇒ ax + b = c²`, note: `শর্ত: ax + b ≥ 0, c ≥ 0 এবং শেষে মূল সমীকরণে যাচাই বাধ্যতামূলক।`, cat: `simple` },
+      { title: `অভেদ (Identity) বনাম সমীকরণ`, rule: `সব মানে সত্য ⇒ অভেদ; নির্দিষ্ট মানে ⇒ সমীকরণ`, note: `৪৫তম BCS: (x+5)² = x²+bx+c ⇒ b = 10, c = 25।`, cat: `simultaneous` },
+      { title: `দুই রেখার একটিমাত্র ছেদবিন্দু`, rule: `a₁/a₂ ≠ b₁/b₂`, note: `ছেদবিন্দু = সহসমীকরণের সমাধান (১৭তম BCS)।`, cat: `simultaneous` },
+      { title: `যোগফল S ও গুণফল P থেকে দুই সংখ্যা`, rule: `t² − St + P = 0; 1/x + 1/y = S / P`, note: `৩১তম BCS: যোগফল ২০, গুণফল ৯৬ ⇒ ব্যস্ত মানের যোগফল ৫/২৪।`, cat: `simultaneous` },
+      { title: `অঙ্কের স্থান বিনিময় (দুই অঙ্ক)`, rule: `অন্তর = 9(b − a); যোগফল = 11(a + b)`, note: `৩৭তম BCS: ৫৪ ÷ ৯ = ৬; যোগফল ১২ ⇒ সংখ্যা ৩৯।`, cat: `word` },
+      { title: `চাঁদা, কলম ও বাস ভাড়ার সাধারণ রূপ`, rule: `x(x + k) = মোট বা T/x − T/(x + d) = পার্থক্য`, note: `২৭তম BCS: প্রথমে ৫০ জন, অতিরিক্ত ১০ জনে গিয়েছিল ৬০ জন।`, cat: `word` },
+      { title: `বেঞ্চের অঙ্ক`, rule: `বেঞ্চ সংখ্যা প্রথম শর্তে = বেঞ্চ সংখ্যা দ্বিতীয় শর্তে`, note: `৪ জনে ৩ খালি, ৩ জনে ৬ দাঁড়িয়ে ⇒ x/4 + 3 = (x − 6)/3 ⇒ x = 60।`, cat: `word` }
+    ];
+
+    const FLASHCARDS = [
+      { cat: `সূত্র`, q: `দ্বিঘাত সমীকরণের আদর্শ রূপ কী এবং কোন শর্তটি অপরিহার্য?`, a: `ax² + bx + c = 0, যেখানে a ≠ 0 (কারণ a = 0 হলে x²-এর পদ থাকে না, সমীকরণটি সরল হয়ে যায়)।` },
+      { cat: `সূত্র`, q: `শ্রীধর আচার্যের সূত্র ও নিশ্চায়কের সঠিক সূত্র কী?`, a: `x = (−b ± √(b² − 4ac)) / 2a এবং নিশ্চায়ক D = b² − 4ac (b² + 4ac নয়)।` },
+      { cat: `মূলের প্রকৃতি`, q: `D > 0 এবং D পূর্ণবর্গ হলে মূলদ্বয়ের প্রকৃতি কেমন হয়?`, a: `বাস্তব, অসমান ও মূলদ (লেখচিত্রে পরাবৃত্ত x-অক্ষকে দুই বিন্দুতে ছেদ করে)।` },
+      { cat: `মূলের প্রকৃতি`, q: `D > 0 কিন্তু পূর্ণবর্গ না হলে (যেমন ৪০তম BCS: D = 145) মূলদ্বয় কেমন?`, a: `বাস্তব, অসমান ও অমূলদ।` },
+      { cat: `মূলের প্রকৃতি`, q: `D = 0 হলে মূলদ্বয়ের প্রকৃতি ও মান কী হয়?`, a: `বাস্তব ও পরস্পর সমান; তখন প্রতিটি মূল x = −b / 2a (লেখচিত্রে x-অক্ষকে এক বিন্দুতে স্পর্শ করে)।` },
+      { cat: `মূলের প্রকৃতি`, q: `D < 0 (ঋণাত্মক) হলে মূলদ্বয় কেমন হয়?`, a: `বাস্তব মূল নেই (জটিল বা কাল্পনিক); লেখচিত্রে x-অক্ষকে ছোঁয় না।` },
+      { cat: `সূত্র`, q: `ax² + bx + c = 0-এর মূল α, β হলে α + β এবং αβ সমান কত?`, a: `α + β = −b / a (চিহ্ন উল্টো) এবং αβ = c / a (চিহ্ন সোজা)।` },
+      { cat: `সূত্র`, q: `মূল α ও β জানা থাকলে দ্বিঘাত সমীকরণ গঠনের সূত্র কী?`, a: `x² − (α + β)x + αβ = 0; যেমন (1 + √2) ও (1 − √2) মূল হলে x² − 2x − 1 = 0।` },
+      { cat: `সূত্র`, q: `দুটি সংখ্যার যোগফল S ও গুণফল P হলে ব্যস্ত মানের যোগফল (1/x + 1/y) কত?`, a: `1/x + 1/y = S / P (সংখ্যা দুটি বের করারই প্রয়োজন নেই; ৩১তম BCS)।` },
+      { cat: `সূত্র`, q: `দুই অঙ্কের সংখ্যার (10a + b) অঙ্কদ্বয় স্থান বিনিময় করলে পরিবর্তন কত হয়?`, a: `অন্তর = 9(b − a) [৯-এর গুণিতক] এবং সংখ্যা + উল্টো সংখ্যা = 11(a + b) [১১-এর গুণিতক]।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `সমীকরণ বনাম অভেদের (Identity) মূল পার্থক্য কী?`, a: `সমীকরণ চলকের নির্দিষ্ট কিছু মানে সত্য, আর অভেদ চলকের সব বাস্তব মানে সত্য (যেমন (x+5)² = x²+10x+25; ৪৫তম BCS)।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `উৎপাদকে বিশ্লেষণে মধ্যপদ ভাঙার সঠিক নিয়ম কী?`, a: `মধ্যপদের দুটি অংশের গুণফল = প্রথম পদের সহগ (a) × শেষ পদের ধ্রুবক (c) এবং যোগফল = মধ্যপদের সহগ (b)।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `ভগ্নাংশযুক্ত সমীকরণে সব মূল বর্জিত হলে সমাধান সেট কী হয় (৪৩তম BCS)?`, a: `ফাঁকা সেট: {} বা ∅। (যে মানে হর শূন্য হয় তা বর্জিত মান; চাকরির প্রশ্নে {∅} থাকলে সেটিই 'সমাধান নেই' বোঝায়।)` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `x² = 3x-এর উভয় পক্ষকে সরাসরি x দিয়ে ভাগ করলে কী সমস্যা হয়?`, a: `x = 0 মূলটি হারিয়ে যায়! সঠিক পথ: x(x − 3) = 0 ⇒ x = 0, 3।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `বর্গমূলযুক্ত সমীকরণ √(ax + b) = c সমাধানের পর যাচাই করা কেন বাধ্যতামূলক?`, a: `কারণ বর্গ করলে অতিরিক্ত মূল (extraneous root) ঢুকতে পারে; পাশাপাশি ax + b ≥ 0 ও c ≥ 0 হতে হবে।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `দুই চলকের সরল সহসমীকরণে (x, y) সমাধানকে কীভাবে লিখতে হয়?`, a: `ক্রমিক জোড়া (ordered pair) আকারে, যেমন (x, y) = (5, 2); {x, y} সেট আকারে নয়।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `২৭তম BCS বাস ভাড়ার অঙ্কে (x = 50) কখন উত্তর ৫০ আর কখন ৬০ হয়?`, a: `'প্রথমে কতজন যাওয়ার কথা ছিল' চাইলে ৫০ জন; আর 'মোট কতজন গিয়েছিল' (২৭তম BCS) চাইলে ৫০ + ১০ = ৬০ জন।` },
+      { cat: `মূলের প্রকৃতি`, q: `ax² + bx + c পূর্ণবর্গ হওয়ার শর্ত কী?`, a: `নিশ্চায়ক D = b² − 4ac = 0, অর্থাৎ b² = 4ac (যেমন 4x² − px + 9 = 0 পূর্ণবর্গ ⇒ p = ±12)।` },
+      { cat: `সূত্র`, q: `দুটি সরলরেখা কেবল একটি বিন্দুতে ছেদ করার (একটিমাত্র সমাধান) শর্ত কী?`, a: `a₁ / a₂ ≠ b₁ / b₂।` },
+      { cat: `শর্টকাট ও ফাঁদ`, q: `চাঁদার অঙ্কে 'প্রত্যেকে সহপাঠীর সংখ্যার সমান টাকা' বললে সমীকরণ কী হবে?`, a: `x(x − 1) = মোট টাকা (কারণ নিজেকে বাদ দিয়ে সহপাঠীর সংখ্যা x − 1 জন)।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        cat: `সরল ও অভেদ`,
+        tag: `৪৫তম BCS`,
+        q: `(x + 5)² = x² + bx + c সমীকরণে b ও c-এর মান কত হলে সমীকরণটি অভেদ হবে?`,
+        options: [`5, 10`, `10, 25`, `10, 15`, `5, 25`],
+        correct: 1,
+        exp: `(x + 5)² = x² + 10x + 25। অভেদ হওয়ায় উভয় পক্ষের সমজাতীয় সহগ সমান হবে, তাই b = 10 ও c = 25। মধ্যপদ 2 × 5 = 10 এবং ধ্রুবক 5² = 25।`
+      },
+      {
+        cat: `সরল ও অভেদ`,
+        tag: `১০ম BCS`,
+        q: `(x − 5)(a + x) = x² − 25 হলে a-এর মান কত?`,
+        options: [`-5`, `25`, `5`, `10`],
+        correct: 2,
+        exp: `ডান পক্ষ x² − 25 = (x − 5)(x + 5)। উভয় পক্ষ মেলালে (a + x) = (x + 5), সুতরাং a = 5।`
+      },
+      {
+        cat: `সরল ও অভেদ`,
+        tag: `৪৩তম BCS`,
+        q: `(x − 2)/(x − 1) + 1/(x − 1) − 2 = 0 সমীকরণটির সমাধান সেট কোনটি?`,
+        options: [`{1}`, `{0, 1}`, `{} বা ∅`, `{2}`],
+        correct: 2,
+        exp: `লব যোগ করলে (x − 1)/(x − 1) = 2 হয়। আড়গুণনে x = 1 এলেও x = 1 বসালে হর শূন্য হয় (বর্জিত মান)। তাই কোনো বৈধ মূল নেই, সমাধান সেট {} বা ∅।`
+      },
+      {
+        cat: `সরল ও অভেদ`,
+        tag: `৩৫তম BCS`,
+        q: `3/x + 4/(x + 1) = 2 হলে প্রদত্ত অপশনগুলোর মধ্যে x-এর মান কত?`,
+        options: [`1`, `2`, `3`, `4`],
+        correct: 2,
+        exp: `x(x + 1) দিয়ে গুণ করলে 2x² − 5x − 3 = 0 ⇒ (x − 3)(2x + 1) = 0 ⇒ x = 3 বা -1/2। দুটিই বৈধ মূল, তবে অপশনে কেবল 3 থাকায় উত্তর 3।`
+      },
+      {
+        cat: `সরল ও অভেদ`,
+        tag: `১৫তম BCS`,
+        q: `(2 + x) + 3 = 3(x + 2) হলে x-এর মান কত?`,
+        options: [`1/2`, `-1/2`, `1`, `-1`],
+        correct: 1,
+        exp: `x + 5 = 3x + 6 ⇒ -1 = 2x ⇒ x = -1/2।`
+      },
+      {
+        cat: `কথার অঙ্ক`,
+        tag: `২৬তম BCS`,
+        q: `কোনো সংখ্যার ১/২ অংশের সঙ্গে ৬ যোগ করলে সংখ্যাটির ২/৩ অংশ হয়। সংখ্যাটি কত?`,
+        options: [`২৪`, `৩০`, `৩৬`, `৪২`],
+        correct: 2,
+        exp: `x/2 + 6 = 2x/3। উভয় পক্ষকে ৬ দিয়ে গুণ করলে 3x + 36 = 4x ⇒ x = 36।`
+      },
+      {
+        cat: `দ্বিঘাত ও নিশ্চায়ক`,
+        tag: `৪০তম BCS`,
+        q: `6x² − 7x − 4 = 0 সমীকরণে মূলদ্বয়ের প্রকৃতি কোনটি?`,
+        options: [`বাস্তব ও সমান`, `বাস্তব, অসমান ও মূলদ`, `বাস্তব, অসমান ও অমূলদ`, `কোনো বাস্তব মূল নেই`],
+        correct: 2,
+        exp: `নিশ্চায়ক D = (−7)² − 4(6)(−4) = 49 + 96 = 145 > 0, কিন্তু 145 পূর্ণবর্গ নয়। তাই মূলদ্বয় বাস্তব, অসমান ও অমূলদ।`
+      },
+      {
+        cat: `দ্বিঘাত ও নিশ্চায়ক`,
+        tag: `১৭তম BCS`,
+        q: `x² + px + 6 = 0 সমীকরণের মূল দুটি সমান এবং p > 0 হলে p-এর মান কত?`,
+        options: [`12`, `2√6`, `√6`, `4`],
+        correct: 1,
+        exp: `মূল সমান ⇒ D = p² − 4·1·6 = 0 ⇒ p² = 24 ⇒ p = √24 = 2√6 (p > 0 শর্তে −2√6 বাদ)।`
+      },
+      {
+        cat: `দ্বিঘাত ও নিশ্চায়ক`,
+        tag: `১৩তম BCS`,
+        q: `x³ + hx + 10 = 0 সমীকরণের একটি সমাধান 2 হলে h-এর মান কত?`,
+        options: [`9`, `-9`, `-18`, `4`],
+        correct: 1,
+        exp: `x = 2 বসালে 2³ + 2h + 10 = 0 ⇒ 8 + 2h + 10 = 0 ⇒ 2h = −18 ⇒ h = −9।`
+      },
+      {
+        cat: `দ্বিঘাত ও নিশ্চায়ক`,
+        tag: `অনুশীলনী`,
+        q: `x² − 3x − k = 0 সমীকরণের একটি মূল 4 হলে অপর মূলটি কত?`,
+        options: [`1`, `-1`, `4`, `-4`],
+        correct: 1,
+        exp: `মূলদ্বয়ের যোগফল = −(−3)/1 = 3। একটি মূল 4 হলে অপর মূল = 3 − 4 = −1।`
+      },
+      {
+        cat: `দ্বিঘাত ও নিশ্চায়ক`,
+        tag: `অনুশীলনী`,
+        q: `(1 + √2) ও (1 − √2) মূলবিশিষ্ট দ্বিঘাত সমীকরণ কোনটি?`,
+        options: [`x² + 2x − 1 = 0`, `x² − 2x + 1 = 0`, `x² − 2x − 1 = 0`, `x² − x − 2 = 0`],
+        correct: 2,
+        exp: `মূলদ্বয়ের যোগফল = 2, গুণফল = 1 − 2 = −1। তাই সমীকরণ x² − 2x − 1 = 0।`
+      },
+      {
+        cat: `দ্বিঘাত ও নিশ্চায়ক`,
+        tag: `লেকচার ২১`,
+        q: `4x² − px + 9 = 0 রাশিটি পূর্ণবর্গ হলে p-এর ধনাত্মক মান কত?`,
+        options: [`6`, `12`, `24`, `36`],
+        correct: 1,
+        exp: `পূর্ণবর্গ হতে হলে D = (−p)² − 4·4·9 = 0 ⇒ p² = 144 ⇒ p = 12 (ধনাত্মক মান)।`
+      },
+      {
+        cat: `সহসমীকরণ`,
+        tag: `৪১তম BCS`,
+        q: `a + b = 7 এবং ab = 12 হলে 1/a² + 1/b²-এর মান কত?`,
+        options: [`25/144`, `49/144`, `13/12`, `7/12`],
+        correct: 0,
+        exp: `1/a² + 1/b² = (a² + b²)/(ab)² = ((a+b)² − 2ab)/(ab)² = (49 − 24)/144 = 25/144।`
+      },
+      {
+        cat: `সহসমীকরণ`,
+        tag: `৩১তম BCS`,
+        q: `দুটি সংখ্যার যোগফল ৪৮ এবং গুণফল ৪৩২। বড় সংখ্যাটি কত?`,
+        options: [`১২`, `২৪`, `৩৬`, `৪২`],
+        correct: 2,
+        exp: `t² − 48t + 432 = 0 ⇒ (t − 36)(t − 12) = 0। দুটি সংখ্যা ৩৬ ও ১২; বড় সংখ্যাটি ৩৬।`
+      },
+      {
+        cat: `সহসমীকরণ`,
+        tag: `৩১তম BCS`,
+        q: `দুটি সংখ্যার যোগফল ২০ ও গুণফল ৯৬ হলে সংখ্যা দুটির ব্যস্ত (উল্টো) মানের যোগফল কত?`,
+        options: [`৫/২৪`, `২৪/৫`, `১২/৫`, `৫/১২`],
+        correct: 0,
+        exp: `1/x + 1/y = (x + y)/xy = 20/96 = 5/24।`
+      },
+      {
+        cat: `সহসমীকরণ`,
+        tag: `৩৬তম BCS`,
+        q: `x² + y² = 185 এবং x − y = 3-এর একটি সমাধান কোনটি?`,
+        options: [`(7, 4)`, `(9, 6)`, `(10, 7)`, `(11, 8)`],
+        correct: 3,
+        exp: `সব অপশনেই x − y = 3, কিন্তু বর্গের যোগফল 11² + 8² = 121 + 64 = 185 মেলে কেবল (11, 8)-এ।`
+      },
+      {
+        cat: `কথার অঙ্ক`,
+        tag: `৩৭তম BCS`,
+        q: `দুই অঙ্কবিশিষ্ট একটি সংখ্যার অঙ্কদ্বয় স্থান বিনিময় করলে সংখ্যাটি ৫৪ বাড়ে। অঙ্ক দুটির যোগফল ১২ হলে সংখ্যাটি কত?`,
+        options: [`৯৩`, `৩৯`, `৪৮`, `৮৪`],
+        correct: 1,
+        exp: `9(b − a) = 54 ⇒ b − a = 6 এবং a + b = 12 ⇒ a = 3, b = 9। স্থান বদলালে বাড়ে বলে ছোট অঙ্ক দশকে: সংখ্যাটি ৩৯।`
+      },
+      {
+        cat: `কথার অঙ্ক`,
+        tag: `৩৪তম BCS`,
+        q: `একটি শ্রেণিতে যতজন ছাত্র-ছাত্রী, প্রত্যেকে তত পয়সার চেয়ে ২৫ পয়সা বেশি চাঁদা দেওয়ায় মোট ৭৫ টাকা উঠল। ছাত্র-ছাত্রীর সংখ্যা কত?`,
+        options: [`৫০ জন`, `৭৫ জন`, `১০০ জন`, `১২৫ জন`],
+        correct: 1,
+        exp: `৭৫ টাকা = ৭৫০০ পয়সা। x(x + 25) = 7500 ⇒ (x + 100)(x − 75) = 0 ⇒ x = 75 জন।`
+      },
+      {
+        cat: `কথার অঙ্ক`,
+        tag: `৪৪তম BCS`,
+        q: `মামুন ২৪০ টাকায় একই রকম কতগুলো কলম কিনে দেখল, ১টি কলম বেশি পেলে প্রতিটির দাম ১ টাকা কম পড়ত। সে কতগুলো কলম কিনেছিল?`,
+        options: [`১২টি`, `১৫টি`, `১৬টি`, `২০টি`],
+        correct: 1,
+        exp: `240/x − 240/(x + 1) = 1 ⇒ x(x + 1) = 240 ⇒ 15 × 16 = 240 ⇒ x = 15টি।`
+      },
+      {
+        cat: `কথার অঙ্ক`,
+        tag: `২৭তম BCS`,
+        q: `শিক্ষাসফরে ২৪০০ টাকায় বাস ভাড়া করা হলো; অতিরিক্ত ১০ জন যাওয়ায় প্রতিজনের ভাড়া ৮ টাকা কমল। বাসে মোট কতজন গিয়েছিল?`,
+        options: [`৫০ জন`, `৬০ জন`, `৭০ জন`, `৪০ জন`],
+        correct: 1,
+        exp: `2400/x − 2400/(x + 10) = 8 ⇒ x² + 10x − 3000 = 0 ⇒ x = 50 (প্রথমে ঠিক হওয়া সংখ্যা)। বাসে গিয়েছিল 50 + 10 = 60 জন।`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with Gemini Notebook Shim API persistence)
+    // =========================================================================
+    const STUDY_TABS = [`overview`, `simple`, `simultaneous`, `quadratic`, `discriminant`, `word`];
+
+    const appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      readTabs: [],
+      masteredCards: [],
+      quizAnswers: {},
+      balancePreset: 0,
+      balanceStep: 0,
+      formulaCategory: `all`,
+      flashcardFilter: `all`,
+      flashcardIndex: 0,
+      quizFilter: `all`
+    };
+
+    function toBnDigits(input) {
+      const bn = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+      return String(input).replace(/\d/g, function (d) { return bn[Number(d)]; });
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            theme: appState.theme,
+            activeTab: appState.activeTab,
+            readTabs: appState.readTabs,
+            masteredCards: appState.masteredCards,
+            quizAnswers: appState.quizAnswers
+          });
+        }
+      } catch (e) {
+        // Ignore persistence errors silently
+      }
+    }
+
+    // =========================================================================
+    // THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const btn = document.getElementById(`theme-toggle-btn`);
+      const label = document.getElementById(`theme-toggle-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.theme === `dark` ? `true` : `false`);
+      if (label) label.textContent = appState.theme === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      saveState();
+    }
+
+    function switchTab(tabId, skipScroll) {
+      appState.activeTab = tabId;
+      const allTabBtns = document.querySelectorAll(`.tab-btn`);
+      const allPanels = document.querySelectorAll(`.tab-panel`);
+
+      allTabBtns.forEach(function (btn) {
+        const isTarget = btn.id === `tab-${tabId}`;
+        btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+      });
+
+      allPanels.forEach(function (panel) {
+        const isTarget = panel.id === `panel-${tabId}`;
+        panel.classList.toggle(`active`, isTarget);
+      });
+
+      saveState();
+      if (!skipScroll) {
+        const nav = document.querySelector(`.tab-nav-wrap`);
+        if (nav) nav.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function toggleRead(tabId) {
+      const idx = appState.readTabs.indexOf(tabId);
+      if (idx === -1) {
+        appState.readTabs.push(tabId);
+      } else {
+        appState.readTabs.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveState();
+    }
+
+    function updateProgressUI() {
+      const count = appState.readTabs.length;
+      const total = STUDY_TABS.length;
+      const pct = Math.round((count / total) * 100);
+
+      const fill = document.getElementById(`progress-fill`);
+      const role = document.getElementById(`progress-bar-role`);
+      const text = document.getElementById(`progress-percent-text`);
+
+      if (fill) fill.style.width = `${pct}%`;
+      if (role) role.setAttribute(`aria-valuenow`, String(pct));
+      if (text) text.textContent = `${toBnDigits(pct)}% (${toBnDigits(count)}/${toBnDigits(total)} অধ্যায়)`;
+
+      STUDY_TABS.forEach(function (t) {
+        const tabBtn = document.getElementById(`tab-${t}`);
+        const markBtn = document.getElementById(`mark-read-${t}`);
+        const isRead = appState.readTabs.indexOf(t) !== -1;
+        if (tabBtn) tabBtn.classList.toggle(`is-read`, isRead);
+        if (markBtn) {
+          markBtn.textContent = isRead ? `পঠিত ✓ (আবার টগল করুন)` : `পঠিত হিসেবে চিহ্নিত করুন`;
+          markBtn.classList.toggle(`btn-secondary`, isRead);
+        }
+      });
+
+      const fcMini = document.getElementById(`flashcard-mini-stat`);
+      if (fcMini) {
+        fcMini.textContent = `ফ্ল্যাশকার্ড: ${toBnDigits(appState.masteredCards.length)}/${toBnDigits(FLASHCARDS.length)} আয়ত্ত`;
+      }
+
+      const answeredKeys = Object.keys(appState.quizAnswers);
+      let correctCount = 0;
+      answeredKeys.forEach(function (k) {
+        const qIdx = Number(k);
+        if (QUIZ_QUESTIONS[qIdx] && appState.quizAnswers[k] === QUIZ_QUESTIONS[qIdx].correct) {
+          correctCount++;
+        }
+      });
+      const qMini = document.getElementById(`quiz-mini-stat`);
+      if (qMini) {
+        qMini.textContent = answeredKeys.length === 0
+          ? `কুইজ: এখনো শুরু হয়নি`
+          : `কুইজ: ${toBnDigits(correctCount)}/${toBnDigits(answeredKeys.length)} সঠিক`;
+      }
+    }
+
+    // =========================================================================
+    // ACCORDIONS
+    // =========================================================================
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const body = btn.nextElementSibling;
+      if (body) body.classList.toggle(`open`, !expanded);
+    }
+
+    // =========================================================================
+    // BALANCE SCALE EXPLORER
+    // =========================================================================
+    function renderBalance(showWrong) {
+      const preset = BALANCE_PRESETS[appState.balancePreset];
+      if (!preset) return;
+      const state = showWrong ? preset.wrongMove : preset.steps[appState.balanceStep];
+
+      const eqEl = document.getElementById(`bal-eq-display`);
+      const descEl = document.getElementById(`bal-step-desc`);
+      const leftEl = document.getElementById(`bal-left-label`);
+      const rightEl = document.getElementById(`bal-right-label`);
+      const beamEl = document.getElementById(`balance-beam-group`);
+      const statusEl = document.getElementById(`bal-status-text`);
+      const wrongBtn = document.getElementById(`bal-wrong-btn`);
+
+      if (eqEl) eqEl.textContent = state.eq;
+      if (descEl) descEl.textContent = state.desc;
+      if (leftEl) leftEl.textContent = state.left;
+      if (rightEl) rightEl.textContent = state.right;
+      if (beamEl) beamEl.style.transform = `rotate(${state.tilt}deg)`;
+      if (statusEl) {
+        statusEl.textContent = state.status;
+        statusEl.setAttribute(`fill`, showWrong ? `var(--error)` : `var(--positive)`);
+      }
+      if (wrongBtn) {
+        wrongBtn.textContent = showWrong ? `ঠিক পথে ফিরুন` : `ভুল চাল দেখুন (এক পাল্লায়)`;
+        wrongBtn.dataset.showingWrong = showWrong ? `true` : `false`;
+      }
+    }
+
+    function setBalancePreset(idx) {
+      appState.balancePreset = idx;
+      appState.balanceStep = 0;
+      const p1 = document.getElementById(`bal-preset-1`);
+      const p2 = document.getElementById(`bal-preset-2`);
+      if (p1) p1.classList.toggle(`active`, idx === 0);
+      if (p2) p2.classList.toggle(`active`, idx === 1);
+      renderBalance(false);
+    }
+
+    function nextBalanceStep() {
+      const preset = BALANCE_PRESETS[appState.balancePreset];
+      if (!preset) return;
+      if (appState.balanceStep < preset.steps.length - 1) {
+        appState.balanceStep++;
+      }
+      renderBalance(false);
+    }
+
+    function prevBalanceStep() {
+      if (appState.balanceStep > 0) {
+        appState.balanceStep--;
+      }
+      renderBalance(false);
+    }
+
+    function triggerWrongMove() {
+      const wrongBtn = document.getElementById(`bal-wrong-btn`);
+      const showing = wrongBtn && wrongBtn.dataset.showingWrong === `true`;
+      renderBalance(!showing);
+    }
+
+    // =========================================================================
+    // INTERACTIVE PARABOLA & DISCRIMINANT EXPLORER
+    // =========================================================================
+    function setQuadPreset(idx) {
+      const preset = QUAD_PRESETS[idx];
+      if (!preset) return;
+      const sa = document.getElementById(`slider-a`);
+      const sb = document.getElementById(`slider-b`);
+      const sc = document.getElementById(`slider-c`);
+      if (sa) sa.value = String(preset.a);
+      if (sb) sb.value = String(preset.b);
+      if (sc) sc.value = String(preset.c);
+      for (let i = 0; i < 4; i++) {
+        const chip = document.getElementById(`quad-preset-${i}`);
+        if (chip) chip.classList.toggle(`active`, i === idx);
+      }
+      updateQuadFromSlider();
+    }
+
+    function updateQuadFromSlider() {
+      const sa = document.getElementById(`slider-a`);
+      const sb = document.getElementById(`slider-b`);
+      const sc = document.getElementById(`slider-c`);
+      if (!sa || !sb || !sc) return;
+
+      const a = Number(sa.value);
+      const b = Number(sb.value);
+      const c = Number(sc.value);
+
+      const va = document.getElementById(`val-a`);
+      const vb = document.getElementById(`val-b`);
+      const vc = document.getElementById(`val-c`);
+      if (va) va.textContent = String(a);
+      if (vb) vb.textContent = String(b);
+      if (vc) vc.textContent = String(c);
+
+      const summary = document.getElementById(`quad-summary-box`);
+      const badge = document.getElementById(`quad-nature-badge`);
+      const pathEl = document.getElementById(`parabola-path`);
+      const dot1 = document.getElementById(`root-dot-1`);
+      const dot2 = document.getElementById(`root-dot-2`);
+      const lbl1 = document.getElementById(`root-label-1`);
+      const lbl2 = document.getElementById(`root-label-2`);
+
+      if (a === 0) {
+        if (summary) summary.textContent = `a = 0 হলে সমীকরণটি আর দ্বিঘাত থাকে না (${b}x + ${c} = 0 সরল সমীকরণ)!`;
+        if (badge) {
+          badge.className = `callout-box callout-trap`;
+          badge.innerHTML = `<strong>সতর্কতা:</strong> দ্বিঘাত সমীকরণের জন্য অবশ্যই a ≠ 0 হতে হবে।`;
+        }
+        if (pathEl) pathEl.setAttribute(`d`, ``);
+        if (dot1) dot1.style.display = `none`;
+        if (dot2) dot2.style.display = `none`;
+        if (lbl1) lbl1.style.display = `none`;
+        if (lbl2) lbl2.style.display = `none`;
+        return;
+      }
+
+      const D = b * b - 4 * a * c;
+      const sumRoots = (-b / a).toFixed(2);
+      const prodRoots = (c / a).toFixed(2);
+      const bSign = b >= 0 ? `+ ${b}` : `− ${Math.abs(b)}`;
+      const cSign = c >= 0 ? `+ ${c}` : `− ${Math.abs(c)}`;
+
+      if (summary) {
+        summary.textContent = `সমীকরণ: ${a}x² ${bSign}x ${cSign} = 0 | D = ${D} | α + β = ${sumRoots}, αβ = ${prodRoots}`;
+      }
+
+      const isPerfectSquare = D > 0 && Number.isInteger(Math.sqrt(D));
+      if (badge) {
+        if (D > 0 && isPerfectSquare) {
+          badge.className = `callout-box callout-exam`;
+          badge.innerHTML = `<strong>প্রকৃতি (D = ${D}):</strong> D &gt; 0 এবং পূর্ণবর্গ ⇒ বাস্তব, অসমান ও <strong>মূলদ</strong> (x-অক্ষকে দুই বিন্দুতে ছেদ)`;
+        } else if (D > 0) {
+          badge.className = `callout-box callout-note`;
+          badge.innerHTML = `<strong>প্রকৃতি (D = ${D}):</strong> D &gt; 0 কিন্তু পূর্ণবর্গ নয় ⇒ বাস্তব, অসমান ও <strong>অমূলদ</strong> (x-অক্ষকে দুই বিন্দুতে ছেদ)`;
+        } else if (D === 0) {
+          badge.className = `callout-box callout-exam`;
+          badge.innerHTML = `<strong>প্রকৃতি (D = 0):</strong> বাস্তব ও <strong>পরস্পর সমান</strong> মূল x = ${(-b / (2 * a)).toFixed(2)} (x-অক্ষকে এক বিন্দুতে স্পর্শ)`;
+        } else {
+          badge.className = `callout-box callout-trap`;
+          badge.innerHTML = `<strong>প্রকৃতি (D = ${D}):</strong> D &lt; 0 (ঋণাত্মক) ⇒ <strong>কোনো বাস্তব মূল নেই</strong> / জটিল মূল (x-অক্ষ ছোঁয় না)`;
+        }
+      }
+
+      // Map x in [-5, 5] -> [20, 320] (30px per unit, origin x=170)
+      // Map y in [-8, 10] -> [220, 20] (origin y=140, scale ~12px per unit)
+      const originX = 170;
+      const originY = 140;
+      const scaleX = 28;
+      const scaleY = 11;
+
+      let dStr = ``;
+      for (let px = 20; px <= 320; px += 4) {
+        const xVal = (px - originX) / scaleX;
+        const yVal = a * xVal * xVal + b * xVal + c;
+        const py = originY - yVal * scaleY;
+        const clampedPy = Math.max(-40, Math.min(280, py));
+        dStr += (px === 20 ? `M ` : ` L `) + `${px.toFixed(1)} ${clampedPy.toFixed(1)}`;
+      }
+      if (pathEl) pathEl.setAttribute(`d`, dStr);
+
+      if (D >= 0) {
+        const r1 = (-b - Math.sqrt(D)) / (2 * a);
+        const r2 = (-b + Math.sqrt(D)) / (2 * a);
+        const px1 = originX + r1 * scaleX;
+        const px2 = originX + r2 * scaleX;
+
+        if (dot1 && lbl1 && px1 >= 15 && px1 <= 325) {
+          dot1.setAttribute(`cx`, px1.toFixed(1));
+          dot1.style.display = `block`;
+          lbl1.setAttribute(`x`, px1.toFixed(1));
+          lbl1.textContent = r1.toFixed(2);
+          lbl1.style.display = `block`;
+        } else {
+          if (dot1) dot1.style.display = `none`;
+          if (lbl1) lbl1.style.display = `none`;
+        }
+
+        if (D > 0 && dot2 && lbl2 && px2 >= 15 && px2 <= 325) {
+          dot2.setAttribute(`cx`, px2.toFixed(1));
+          dot2.style.display = `block`;
+          lbl2.setAttribute(`x`, px2.toFixed(1));
+          lbl2.textContent = r2.toFixed(2);
+          lbl2.style.display = `block`;
+        } else {
+          if (dot2) dot2.style.display = `none`;
+          if (lbl2) lbl2.style.display = `none`;
+        }
+      } else {
+        if (dot1) dot1.style.display = `none`;
+        if (dot2) dot2.style.display = `none`;
+        if (lbl1) lbl1.style.display = `none`;
+        if (lbl2) lbl2.style.display = `none`;
+      }
+    }
+
+    // =========================================================================
+    // DIGIT SWAP EXPLORER
+    // =========================================================================
+    function setDigitSwap(a, b, btn) {
+      const sa = document.getElementById(`slider-tens`);
+      const sb = document.getElementById(`slider-ones`);
+      if (sa) sa.value = String(a);
+      if (sb) sb.value = String(b);
+      if (btn) {
+        const chips = document.querySelectorAll(`#digit-swap-chips .btn-chip`);
+        chips.forEach(function (c) { c.classList.remove(`active`); });
+        btn.classList.add(`active`);
+      }
+      updateDigitSwap();
+    }
+
+    function updateDigitSwap() {
+      const sa = document.getElementById(`slider-tens`);
+      const sb = document.getElementById(`slider-ones`);
+      if (!sa || !sb) return;
+      const a = Number(sa.value);
+      const b = Number(sb.value);
+
+      const vt = document.getElementById(`val-tens`);
+      const vo = document.getElementById(`val-ones`);
+      if (vt) vt.textContent = String(a);
+      if (vo) vo.textContent = String(b);
+
+      const orig = 10 * a + b;
+      const rev = 10 * b + a;
+      const diff = rev - orig;
+      const sum = orig + rev;
+
+      const origEl = document.getElementById(`swap-orig-num`);
+      const revEl = document.getElementById(`swap-rev-num`);
+      const diffEl = document.getElementById(`swap-diff-text`);
+      const sumEl = document.getElementById(`swap-sum-text`);
+
+      if (origEl) origEl.textContent = String(orig);
+      if (revEl) revEl.textContent = String(rev);
+      if (diffEl) {
+        const sign = diff >= 0 ? `+` : ``;
+        diffEl.textContent = `উল্টো − মূল = ${sign}${diff} = 9 × (${b} − ${a})`;
+      }
+      if (sumEl) {
+        sumEl.textContent = `যোগফল = ${sum} = 11 × (${a} + ${b})`;
+      }
+    }
+
+    // =========================================================================
+    // SEARCHABLE FORMULA TABLE
+    // =========================================================================
+    function setFormulaCategory(cat, btn) {
+      appState.formulaCategory = cat;
+      const chips = document.querySelectorAll(`#panel-shortcuts .btn-chip`);
+      chips.forEach(function (c) { c.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      filterFormulas();
+    }
+
+    function resetFormulaFilter() {
+      const input = document.getElementById(`formula-search`);
+      if (input) input.value = ``;
+      const firstChip = document.querySelector(`#panel-shortcuts .btn-chip[data-cat="all"]`);
+      setFormulaCategory(`all`, firstChip);
+    }
+
+    function filterFormulas() {
+      const input = document.getElementById(`formula-search`);
+      const query = input ? input.value.trim().toLowerCase() : ``;
+      const tbody = document.getElementById(`formula-table-body`);
+      const emptyBox = document.getElementById(`formula-empty`);
+      const countEl = document.getElementById(`formula-count`);
+      if (!tbody) return;
+
+      const filtered = FORMULAS.filter(function (item) {
+        const catOk = appState.formulaCategory === `all` || item.cat === appState.formulaCategory;
+        if (!catOk) return false;
+        if (!query) return true;
+        return (
+          item.title.toLowerCase().includes(query) ||
+          item.rule.toLowerCase().includes(query) ||
+          item.note.toLowerCase().includes(query)
+        );
+      });
+
+      tbody.innerHTML = filtered.map(function (item) {
+        return `<tr>
+          <td data-label="বিষয়"><strong>${item.title}</strong></td>
+          <td data-label="সূত্র বা নিয়ম"><span class="math-inline">${item.rule}</span></td>
+          <td data-label="শর্ত ও প্রয়োগ">${item.note}</td>
+        </tr>`;
+      }).join(``);
+
+      if (emptyBox) emptyBox.style.display = filtered.length === 0 ? `block` : `none`;
+      if (countEl) countEl.textContent = `মোট ${toBnDigits(filtered.length)}টি তথ্য প্রদর্শিত`;
+    }
+
+    // =========================================================================
+    // FLASHCARDS
+    // =========================================================================
+    function getFilteredFlashcards() {
+      if (appState.flashcardFilter === `all`) return FLASHCARDS;
+      return FLASHCARDS.filter(function (c) { return c.cat === appState.flashcardFilter; });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (appState.flashcardIndex >= list.length) appState.flashcardIndex = 0;
+
+      const card = list[appState.flashcardIndex];
+      const globalIdx = FLASHCARDS.indexOf(card);
+      const isMastered = appState.masteredCards.indexOf(globalIdx) !== -1;
+
+      const inner = document.getElementById(`flashcard-inner`);
+      const catBadge = document.getElementById(`fc-cat-badge`);
+      const statusTag = document.getElementById(`fc-status-tag`);
+      const frontText = document.getElementById(`fc-front-text`);
+      const backText = document.getElementById(`fc-back-text`);
+      const counter = document.getElementById(`fc-counter`);
+      const masteredCountEl = document.getElementById(`fc-mastered-count`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+
+      if (inner) inner.classList.remove(`is-flipped`);
+      if (catBadge) catBadge.textContent = card.cat;
+      if (statusTag) statusTag.textContent = isMastered ? `আয়ত্ত ✓` : `অনুশীলন`;
+      if (frontText) frontText.textContent = card.q;
+      if (backText) backText.textContent = card.a;
+      if (counter) counter.textContent = `কার্ড ${toBnDigits(appState.flashcardIndex + 1)} / ${toBnDigits(list.length)}`;
+      if (masteredCountEl) masteredCountEl.textContent = `আয়ত্ত হয়েছে: ${toBnDigits(appState.masteredCards.length)}টি`;
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `আয়ত্ত বাতিল করুন` : `আয়ত্ত হয়েছে ✓`;
+        masterBtn.classList.toggle(`btn-secondary`, isMastered);
+      }
+    }
+
+    function setFlashcardFilter(cat, btn) {
+      appState.flashcardFilter = cat;
+      appState.flashcardIndex = 0;
+      const chips = document.querySelectorAll(`#panel-flashcards .btn-chip`);
+      chips.forEach(function (c) { c.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderFlashcard();
+    }
+
+    function flipFlashcard() {
+      const inner = document.getElementById(`flashcard-inner`);
+      if (inner) inner.classList.toggle(`is-flipped`);
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.flashcardIndex = (appState.flashcardIndex + 1) % list.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.flashcardIndex = (appState.flashcardIndex - 1 + list.length) % list.length;
+      renderFlashcard();
+    }
+
+    function toggleMasterFlashcard() {
+      const list = getFilteredFlashcards();
+      const card = list[appState.flashcardIndex];
+      const globalIdx = FLASHCARDS.indexOf(card);
+      const pos = appState.masteredCards.indexOf(globalIdx);
+      if (pos === -1) {
+        appState.masteredCards.push(globalIdx);
+      } else {
+        appState.masteredCards.splice(pos, 1);
+      }
+      renderFlashcard();
+      updateProgressUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // MCQ QUIZ
+    // =========================================================================
+    function setQuizFilter(cat, btn) {
+      appState.quizFilter = cat;
+      const chips = document.querySelectorAll(`#panel-quiz .chip-group .btn-chip`);
+      chips.forEach(function (c) { c.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderQuiz();
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (appState.quizAnswers[qIdx] !== undefined) return;
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `পুনরায় চেষ্টা করুন`;
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      updateProgressUI();
+      saveState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-questions-container`);
+      const progEl = document.getElementById(`quiz-progress-text`);
+      const scoreEl = document.getElementById(`quiz-score-badge`);
+      const breakdownBox = document.getElementById(`quiz-breakdown-box`);
+      const breakdownBars = document.getElementById(`quiz-breakdown-bars`);
+      const finalPctEl = document.getElementById(`quiz-final-percent`);
+      if (!container) return;
+
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+      let totalAnswered = 0;
+      let totalCorrect = 0;
+
+      const catStats = {};
+      QUIZ_QUESTIONS.forEach(function (item, idx) {
+        if (!catStats[item.cat]) catStats[item.cat] = { total: 0, answered: 0, correct: 0 };
+        catStats[item.cat].total++;
+        const chosen = appState.quizAnswers[idx];
+        if (chosen !== undefined) {
+          totalAnswered++;
+          catStats[item.cat].answered++;
+          if (chosen === item.correct) {
+            totalCorrect++;
+            catStats[item.cat].correct++;
+          }
+        }
+      });
+
+      if (progEl) progEl.textContent = `উত্তর দেওয়া হয়েছে: ${toBnDigits(totalAnswered)} / ${toBnDigits(QUIZ_QUESTIONS.length)}`;
+      if (scoreEl) scoreEl.textContent = `সঠিক: ${toBnDigits(totalCorrect)}`;
+
+      if (breakdownBox && breakdownBars && finalPctEl) {
+        if (totalAnswered > 0) {
+          breakdownBox.style.display = `flex`;
+          const pct = Math.round((totalCorrect / totalAnswered) * 100);
+          finalPctEl.textContent = `সফলতা: ${toBnDigits(pct)}% (${toBnDigits(totalCorrect)}/${toBnDigits(totalAnswered)})`;
+          breakdownBars.innerHTML = Object.keys(catStats).map(function (c) {
+            const st = catStats[c];
+            return `<div class="breakdown-item">
+              <strong style="font-size:0.9rem;">${c}</strong>
+              <span style="font-size:0.85rem; color:var(--on-surface-variant);">সঠিক ${toBnDigits(st.correct)} / উত্তর ${toBnDigits(st.answered)} (মোট ${toBnDigits(st.total)})</span>
+            </div>`;
+          }).join(``);
+        } else {
+          breakdownBox.style.display = `none`;
+        }
+      }
+
+      const filteredItems = QUIZ_QUESTIONS.map(function (item, idx) {
+        return { item: item, idx: idx };
+      }).filter(function (pair) {
+        return appState.quizFilter === `all` || pair.item.cat === appState.quizFilter;
+      });
+
+      container.innerHTML = filteredItems.map(function (pair) {
+        const item = pair.item;
+        const idx = pair.idx;
+        const chosen = appState.quizAnswers[idx];
+        const isAnswered = chosen !== undefined;
+
+        const optionsHtml = item.options.map(function (opt, optIdx) {
+          let cls = `quiz-option-btn`;
+          if (isAnswered) {
+            if (optIdx === item.correct) cls += ` correct`;
+            else if (optIdx === chosen) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption(${idx}, ${optIdx})">
+            <span class="index-badge">${letters[optIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+
+        const expHtml = isAnswered
+          ? `<div class="quiz-explanation">
+              <strong>${chosen === item.correct ? `✓ সঠিক উত্তর!` : `✕ ভুল হয়েছে — সঠিক উত্তর: (${letters[item.correct]}) ${item.options[item.correct]}`}</strong><br>
+              <span>${item.exp}</span>
+            </div>`
+          : ``;
+
+        return `<article class="quiz-question-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="dossier-meta">প্রশ্ন ${toBnDigits(idx + 1)} • ${item.cat}</span>
+            <span class="bcs-tag">${item.tag}</span>
+          </div>
+          <p style="margin:0; font-weight:700; font-size:1.02rem;">${item.q}</p>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${expHtml}
+        </article>`;
+      }).join(``);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.readTabs)) appState.readTabs = saved.readTabs;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        }
+      } catch (e) {
+        // Fallback to defaults
+      }
+
+      applyTheme(appState.theme);
+      renderBalance(false);
+      updateQuadFromSlider();
+      updateDigitSwap();
+      filterFormulas();
+      renderFlashcard();
+      renderQuiz();
+      updateProgressUI();
+
+      if (appState.activeTab && document.getElementById(`tab-${appState.activeTab}`)) {
+        switchTab(appState.activeTab, true);
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

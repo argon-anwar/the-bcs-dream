@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>বহুপদী উৎপাদক ও বিশ্লেষণ — বিসিএস গাণিতিক যুক্তি গাইড</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* ১. Briefing-ভিত্তিক উষ্ণ কাগজসদৃশ পটভূমি ও গভীর পেট্রোল-টিল অ্যাকসেন্ট */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5256;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --soft-highlight: #e5eff2;
+      --warm-highlight: #f7ebd0;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* ডেটা সিরিজ */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* সিমান্টিক ও ফোকাস */
+      --positive: #1d6b4a;
+      --positive-bg: #e7f4ed;
+      --error-bg: #fcebe9;
+      --warning: #785008;
+      --warning-bg: #fbf1d9;
+      --focus: #1f4e5f;
+
+      /* বাংলা + ইংরেজি ফন্ট স্ট্যাক */
+      --font-headline: 'Noto Serif Bengali', 'Source Serif 4', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-mono: 'Geist Mono', 'Noto Sans Bengali', monospace;
+
+      /* আকার ও প্রভাব */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* টাইপ স্কেল (Narrative) */
+      --display-size: clamp(2.1rem, 1.45rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* স্পেসিং স্কেল */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* মোশন */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a2f37;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a6acb5;
+
+      --outline: #e5e1d8;
+      --outline-variant: #2f3540;
+
+      --primary: #63c2d8;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #7cc4e8;
+      --tertiary: #f2b705;
+      --soft-highlight: #1a2d36;
+      --warm-highlight: #2a2415;
+      --error: #f28b82;
+      --on-error: #121417;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #6dd5a3;
+      --data-4: #e88373;
+      --data-context: #3b424d;
+
+      --positive: #6dd5a3;
+      --positive-bg: #152b21;
+      --error-bg: #321b1a;
+      --warning: #f2b705;
+      --warning-bg: #2a2313;
+      --focus: #7cc4e8;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* স্ক্রল প্রগ্রেস ইন্ডিকেটর */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background-color: var(--outline-variant);
+      z-index: 60;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* মূল লেআউট গ্রিড */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* হেডার ও ডসিয়ে বার */
+    .site-header {
+      padding-top: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      max-width: 65ch;
+      margin: 0 0 var(--space-lg) 0;
+      line-height: 1.5;
+    }
+
+    /* কেপিআই কার্ড গ্রিড */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-accent {
+      border-top: 3px solid var(--primary);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+          font-family: var(--font-digits);
+    }
+    .figure-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+
+    /* সেকশন নেভিগেশন / ট্যাব */
+    .section-nav-wrap {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-lg);
+    }
+    .section-nav-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .section-nav-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .view-mode-group {
+      display: inline-flex;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background-color: var(--soft-highlight);
+    }
+    .nav-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      opacity: 0.8;
+    }
+
+    /* কন্টেন্ট সেকশন ও হেডিং */
+    .content-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .content-section.hidden-in-focus {
+      display: none;
+    }
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-bar-top {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--secondary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* কলআউট বক্স: মূল কথা এবং পরীক্ষায় আসে */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .callout {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .callout-core {
+      background-color: var(--soft-highlight);
+      border-left: 4px solid var(--primary);
+    }
+    .callout-exam {
+      background-color: var(--warm-highlight);
+      border-left: 4px solid var(--tertiary);
+    }
+    .callout-warn {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .callout-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .callout-core .callout-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .callout-exam .callout-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .callout-warn .callout-badge {
+      background-color: var(--error);
+      color: var(--on-error);
+    }
+    .callout p {
+      margin: 0;
+      max-width: 65ch;
+    }
+
+    /* অ্যাসিমেট্রিক ২-কলাম লেআউট ও কার্ড গ্রিড */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box h3 {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    /* সূত্র কার্ড */
+    .formula-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .formula-name {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .formula-math {
+      font-size: clamp(1rem, 0.95rem + 0.3vw, 1.15rem);
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .formula-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* বিসিএস চার্ট বার */
+    .chart-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .chart-row-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .chart-bar-track {
+      height: 12px;
+      background-color: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .chart-bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      border-radius: var(--badge-radius);
+    }
+    .chart-bar-fill.gold { background-color: var(--data-2); }
+    .chart-bar-fill.pine { background-color: var(--data-3); }
+    .chart-bar-fill.brick { background-color: var(--data-4); }
+
+    /* অ্যাকর্ডিওন */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-md) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+    }
+    .accordion-panel.open {
+      display: block;
+    }
+    .accordion-panel > *:first-child {
+      margin-top: var(--space-md);
+    }
+
+    /* ইন্টারঅ্যাক্টিভ ল্যাব / টুল বক্স */
+    .interactive-lab {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background-color: var(--soft-highlight);
+    }
+    .chip-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .text-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 500;
+      width: 100%;
+    }
+    .text-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* মধ্যপদ বক্স গ্রিড */
+    .box-method-grid {
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: var(--space-xs);
+      max-width: 340px;
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .box-cell {
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      text-align: center;
+      border: var(--card-border);
+      background-color: var(--surface-container-low);
+    }
+    .box-cell.head {
+      background-color: var(--soft-highlight);
+      color: var(--secondary);
+      border-color: var(--primary);
+    }
+    .box-cell.corner {
+      background: transparent;
+      border: none;
+    }
+
+    /* সিন্থেটিক ডিভিশন ও সারণি */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      max-width: 100%;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+    .data-table th {
+      background-color: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .status-ok {
+      background-color: var(--positive-bg);
+      color: var(--positive);
+    }
+    .status-no {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .status-warn {
+      background-color: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* ফ্ল্যাশকার্ড */
+    .flashcard-shell {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .flashcard-controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .flashcard-stage {
+      perspective: 1000px;
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 240px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 240px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-btn.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .flashcard-face.back {
+      transform: rotateY(180deg);
+      background-color: var(--soft-highlight);
+      border-top-color: var(--positive);
+    }
+    .flashcard-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .flashcard-main {
+      font-family: var(--font-headline);
+      font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.45;
+      overflow-x: auto;
+    }
+    .flashcard-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .flashcard-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* বাটন */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-danger {
+      background-color: var(--error-bg);
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* কুইজ */
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .quiz-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      align-items: baseline;
+    }
+    .quiz-q-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin: 0;
+    }
+    .quiz-exam-tag {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background-color: var(--warm-highlight);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--soft-highlight);
+    }
+    .quiz-opt-btn.correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.ok {
+      background-color: var(--positive-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.bad {
+      background-color: var(--error-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--error);
+    }
+
+    /* চেকলিস্ট */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* সার্চ ও ফিল্টার বার */
+    .search-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-icon {
+      position: absolute;
+      left: var(--space-md);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+    .search-input {
+      padding-left: 2.5rem;
+    }
+
+    /* ফুটার ও উপরে ফেরার বাটন */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-2xl) 0;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: var(--space-xs) 0;
+    }
+
+    /* রেসপন্সিভ (৩৬০px সহ মোবাইল ব্রেকপয়েন্ট) */
+    @media (max-width: 720px) {
+      .split-asymmetric {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .interactive-lab,
+      .quiz-card,
+      .figure-card,
+      .callout,
+      .aside-box {
+        padding: var(--space-md);
+      }
+      .flashcard-face {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .btn-primary {
+        width: 100%;
+      }
+      .table-scroll {
+        overflow-x: visible;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      td {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        text-align: right;
+      }
+      td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        text-align: left;
+      }
+    }
+  
+    html, body {
+      overflow-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" role="progressbar" aria-label="পড়ার অগ্রগতি" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scroll-progressbar">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <div class="page-grid">
+    <!-- হেডার -->
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস গাণিতিক যুক্তি</span>
+          <span class="dossier-meta">বীজগণিত সারাংশ-শিট · ১২তম থেকে ৫০তম বিসিএস</span>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="ডার্ক বা লাইট মোড পরিবর্তন করুন">
+          <i data-lucide="moon" id="theme-icon" aria-hidden="true"></i>
+          <span id="theme-label">ডার্ক মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">বহুপদী উৎপাদক</h1>
+      <p class="hero-standfirst">
+        বীজগাণিতিক রাশির উৎপাদক, বর্গ ও ঘনের সূত্র, মধ্যপদ বিভক্তি, ভাগশেষ ও উৎপাদক উপপাদ্য এবং ল.সা.গু–গ.সা.গু — বিগত বিসিএস প্রশ্নের ব্যাখ্যা ও ইন্টারেক্টিভ অনুশীলনসহ পূর্ণাঙ্গ প্রস্তুতি গাইড।
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card figure-card-accent">
+          <div class="figure-label">বিসিএস পরীক্ষায় উপস্থিতি</div>
+          <div class="figure-value">৯টি প্রশ্ন</div>
+          <div class="figure-caption">১২তম থেকে ৫০তম বিসিএস (৫০তম বিসিএস-এই ২টি)</div>
+        </div>
+        <div class="figure-card figure-card-accent">
+          <div class="figure-label">মূল সমাধান কৌশল</div>
+          <div class="figure-value">৪টি পদ্ধতি</div>
+          <div class="figure-caption">মধ্যপদ, উপপাদ্য, বর্গের অন্তর ও বর্গ পূর্ণ করা</div>
+        </div>
+        <div class="figure-card figure-card-accent">
+          <div class="figure-label">প্রামাণিক কুইজ ব্যাংক</div>
+          <div class="figure-value">২০টি প্রশ্ন</div>
+          <div class="figure-caption">তাৎক্ষণিক ব্যাখ্যা ও স্কোর হিসাবসহ অনুশীলন</div>
+        </div>
+        <div class="figure-card figure-card-accent">
+          <div class="figure-label">দ্রুত রিভিশন কার্ড</div>
+          <div class="figure-value">১৪টি কার্ড</div>
+          <div class="figure-caption">এক ক্লিকে উল্টে সূত্র ও শর্টকাট যাচাই</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- অধ্যায় নেভিগেশন / ট্যাব -->
+    <nav class="section-nav-wrap" aria-label="অধ্যায় নেভিগেশন">
+      <div class="section-nav-header">
+        <span class="section-nav-title">অধ্যায় তালিকা (ক্লিক করে নির্দিষ্ট অংশে যান)</span>
+        <div class="view-mode-group" role="group" aria-label="প্রদর্শন মোড">
+          <button type="button" class="mode-btn active" id="mode-all-btn" onclick="setViewMode('all')">সব অধ্যায় একসাথে</button>
+          <button type="button" class="mode-btn" id="mode-single-btn" onclick="setViewMode('single')">একক অধ্যায় মোড</button>
+        </div>
+      </div>
+      <div class="section-nav" id="section-nav">
+        <button type="button" class="nav-tab active" data-target="sec-intro" onclick="navigateToSection('sec-intro')"><span class="nav-num">০১</span> পরিচিতি ও বিশ্লেষণ</button>
+        <button type="button" class="nav-tab" data-target="sec-formulas" onclick="navigateToSection('sec-formulas')"><span class="nav-num">০২</span> মূল সূত্রসমূহ</button>
+        <button type="button" class="nav-tab" data-target="sec-squares" onclick="navigateToSection('sec-squares')"><span class="nav-num">০৩</span> গ্রুপিং ও বর্গের অন্তর</button>
+        <button type="button" class="nav-tab" data-target="sec-middle-term" onclick="navigateToSection('sec-middle-term')"><span class="nav-num">০৪</span> মধ্যপদ বিভক্তি</button>
+        <button type="button" class="nav-tab" data-target="sec-theorems" onclick="navigateToSection('sec-theorems')"><span class="nav-num">০৫</span> ভাগশেষ ও উৎপাদক উপপাদ্য</button>
+        <button type="button" class="nav-tab" data-target="sec-lcm-hcf" onclick="navigateToSection('sec-lcm-hcf')"><span class="nav-num">০৬</span> ল.সা.গু, গ.সা.গু ও কৌশল</button>
+        <button type="button" class="nav-tab" data-target="sec-flashcards" onclick="navigateToSection('sec-flashcards')"><span class="nav-num">০৭</span> ফ্ল্যাশকার্ড</button>
+        <button type="button" class="nav-tab" data-target="sec-quiz" onclick="navigateToSection('sec-quiz')"><span class="nav-num">০৮</span> বিসিএস কুইজ</button>
+        <button type="button" class="nav-tab" data-target="sec-table" onclick="navigateToSection('sec-table')"><span class="nav-num">০৯</span> সূত্রের সারণি</button>
+      </div>
+    </nav>
+
+    <!-- ০১: পরিচিতি ও বিসিএস বিশ্লেষণ -->
+    <section class="content-section" id="sec-intro">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০১</span>
+          <span class="section-kicker">মৌলিক ধারণা ও পরীক্ষার পরিসংখ্যান</span>
+        </div>
+        <h2 class="section-title">উৎপাদক কী এবং বিসিএস পরীক্ষায় কোন ধরন থেকে প্রশ্ন আসে</h2>
+        <p class="section-sub">গুণের উল্টো প্রক্রিয়াই উৎপাদকে বিশ্লেষণ — বন্ধনী খোলার বদলে রাশিকে আবার সরল গুণনীর গুণফলে ফিরিয়ে আনা।</p>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout callout-core">
+          <span class="callout-badge">মূল কথা</span>
+          <p>
+            কোনো বীজগাণিতিক রাশিকে সম্ভাব্য দুই বা ততোধিক সরল রাশির গুণফল আকারে প্রকাশ করাকে <strong>উৎপাদকে বিশ্লেষণ</strong> বলে এবং গুণফলের প্রতিটি রাশিকে মূল রাশির <strong>উৎপাদক বা গুণনীয়ক</strong> বলে। যেমন: \(x^2 - 5x + 6 = (x - 2)(x - 3)\)।
+          </p>
+        </div>
+        <div class="callout callout-exam">
+          <span class="callout-badge">পরীক্ষায় আসে</span>
+          <p>
+            ১২তম থেকে ৫০তম বিসিএস পর্যন্ত আসা ৯টি প্রশ্নের মধ্যে <strong>মধ্যপদ বিভক্তি (৩টি)</strong>, <strong>ভাগশেষ উপপাদ্য (২টি)</strong> ও <strong>উৎপাদক উপপাদ্য (২টি)</strong> থেকেই ৭টি প্রশ্ন এসেছে। বাকি ২টি এসেছে বর্গের অন্তর ও বর্গ পূর্ণ করা থেকে।
+          </p>
+        </div>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="figure-card">
+          <h3 style="margin-top:0; font-family:var(--font-headline);">বহুপদীর মৌলিক পরিভাষা ও উদাহরণ</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>পরিভাষা</th>
+                  <th>সংজ্ঞা ও বৈশিষ্ট্য</th>
+                  <th>উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>বহুপদী</strong></td>
+                  <td>চলকের অঋণাত্মক পূর্ণসাংখ্যিক ঘাত ও ধ্রুবকের গুণফল পদের যোগফল (এক, দুই বা তিন চলকের হতে পারে)</td>
+                  <td>\(2x^3 - 5x + 6\), \(2x + 3y - 1\)</td>
+                </tr>
+                <tr>
+                  <td><strong>মাত্রা ও মুখ্য পদ</strong></td>
+                  <td>চলকের সর্বোচ্চ ঘাতই মাত্রা; সর্বোচ্চ ঘাতের পদ ও তার সহগকে মুখ্য পদ ও মুখ্য সহগ বলে</td>
+                  <td>\(-x^3 + 2x^5 - 1\)-এর মাত্রা ৫; মুখ্য সহগ ২</td>
+                </tr>
+                <tr>
+                  <td><strong>ধ্রুবপদ</strong></td>
+                  <td>চলকহীন পদ বা \(f(0)\)-এর মান; অশূন্য ধ্রুবকের মাত্রা ০, শূন্য বহুপদীর মাত্রা অসংজ্ঞায়িত</td>
+                  <td>\(2x^3 - 5x + 6\)-এ ধ্রুবপদ ৬</td>
+                </tr>
+                <tr>
+                  <td><strong>মৌলিক রাশি</strong></td>
+                  <td>যে রাশি মূলদ সহগে আর ছোট উৎপাদকে ভাঙে না</td>
+                  <td>\(x+2\), \(x^2+1\), \(x^2+x+1\), \(x^2-2\)</td>
+                </tr>
+                <tr>
+                  <td><strong>চক্রক্রমিক বহুপদী</strong></td>
+                  <td>\(a \to b \to c \to a\) বদলালে রাশি অপরিবর্তিত থাকে; \((a-b)\) উৎপাদক হলে \((b-c)\) ও \((c-a)\)-ও উৎপাদক হয়</td>
+                  <td>\(a^2(b-c)+b^2(c-a)+c^2(a-b)\)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <h3>বিসিএস প্রশ্নের ধরনভিত্তিক বণ্টন (মোট ৯টি)</h3>
+          <div class="chart-list" aria-label="বিসিএস প্রশ্নের বণ্টন">
+            <div class="chart-row">
+              <div class="chart-row-head">
+                <span>মধ্যপদ বিভক্তি (\(ax^2 + bx + c\))</span>
+                <span>৩টি (২৪, ১২, ৫০তম)</span>
+              </div>
+              <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-row-head">
+                <span>ভাগশেষ উপপাদ্য (ভাগশেষ নির্ণয়)</span>
+                <span>২টি (৫০, ৩১তম)</span>
+              </div>
+              <div class="chart-bar-track"><div class="chart-bar-fill gold" style="width: 66.7%;"></div></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-row-head">
+                <span>উৎপাদক উপপাদ্য (সহগ / উৎপাদক)</span>
+                <span>২টি (৪৭, ৩০তম)</span>
+              </div>
+              <div class="chart-bar-track"><div class="chart-bar-fill pine" style="width: 66.7%;"></div></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-row-head">
+                <span>পুনর্বিন্যাস করে বর্গের অন্তর</span>
+                <span>১টি (২৬ / ৩২তম)</span>
+              </div>
+              <div class="chart-bar-track"><div class="chart-bar-fill brick" style="width: 33.3%;"></div></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-row-head">
+                <span>বর্গ পূর্ণ করে (\(a^4 + 4\))</span>
+                <span>১টি (১২তম)</span>
+              </div>
+              <div class="chart-bar-track"><div class="chart-bar-fill brick" style="width: 33.3%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>পাটিগণিত বনাম বীজগণিতের উৎপাদক ও কেন উৎপাদকে ভাঙা হয় (৫টি প্রয়োগ)</span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <p><strong>পাটিগণিতের ক্ষেত্রে:</strong> কোনো সংখ্যাকে যতগুলো সংখ্যা দিয়ে নিঃশেষে ভাগ করা যায়, তাদের প্রত্যেকটিকে ওই সংখ্যার উৎপাদক বলে (যেমন ১৫-এর উৎপাদক ১, ৩, ৫, ১৫; কিন্তু ৬ নয়)। <strong>বীজগণিতের ক্ষেত্রে:</strong> প্রদত্ত রাশিকে যে রাশিগুলো দিয়ে নিঃশেষে ভাগ করা যায়, সেগুলোই তার উৎপাদক।</p>
+            <ul>
+              <li><strong>সমীকরণ সমাধান:</strong> গুণফল শূন্য হলে কোনো একটি উৎপাদক শূন্য, যেমন \((x-2)(x-5)=0 \Rightarrow x=2\) বা \(5\)।</li>
+              <li><strong>ভগ্নাংশ সরলীকরণ:</strong> লব ও হরের সাধারণ উৎপাদক কেটে ছোট করা যায়।</li>
+              <li><strong>গ.সা.গু ও ল.সা.গু:</strong> রাশিকে উৎপাদকে না ভাঙলে সাধারণ অংশ চোখে পড়ে না।</li>
+              <li><strong>সংখ্যাগত হিসাব সহজ করা:</strong> \(999 \times 1001 = (1000-1)(1000+1) = 1000^2 - 1 = 999999\)।</li>
+              <li><strong>অসমতা নির্ণয়:</strong> \((x-2)(x-5) &lt; 0\) হলে \(2 &lt; x &lt; 5\)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০২: মূল সূত্রসমূহ -->
+    <section class="content-section" id="sec-formulas">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০২</span>
+          <span class="section-kicker">বর্গ ও ঘনের অভেদসমূহ</span>
+        </div>
+        <h2 class="section-title">উৎপাদকের মূল সূত্রসমূহ ও বিশেষ অভেদ</h2>
+        <p class="section-sub">সূত্রগুলো ডান দিক থেকে বাঁ দিকে পড়লেই উৎপাদকে বিশ্লেষণ হয়ে যায় — চিহ্ন ও সহগের কাঠামো চিনে নেওয়াই মূল কাজ।</p>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="formula-card">
+          <span class="formula-name">বর্গের অন্তর (সবচেয়ে বেশি ব্যবহৃত)</span>
+          <div class="formula-math">\(a^2 - b^2 = (a + b)(a - b)\)</div>
+          <p class="formula-note">দুটি পূর্ণবর্গের বিয়োগফল পেলেই সরাসরি প্রয়োগ হয় (২৬তম ও ৩২তম বিসিএস)।</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-name">পূর্ণবর্গের সূত্র</span>
+          <div class="formula-math">\(a^2 \pm 2ab + b^2 = (a \pm b)^2\)</div>
+          <p class="formula-note">চার বা পাঁচ পদের রাশিতে ৩টি পদ মিলিয়ে পূর্ণবর্গ তৈরি করতে লাগে।</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-name">দ্বিপদ গুণফলের সূত্র</span>
+          <div class="formula-math">\(x^2 + (a+b)x + ab = (x+a)(x+b)\)</div>
+          <p class="formula-note">ঋণাত্মক মধ্যপদে \(x^2 - (a+b)x + ab = (x-a)(x-b)\) (৫০তম বিসিএস)।</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-name">ঘনের যোগফল</span>
+          <div class="formula-math">\(a^3 + b^3 = (a + b)(a^2 - ab + b^2)\)</div>
+          <p class="formula-note">চিহ্নের নিয়ম: প্রথম বন্ধনীতে একই (\(+\)), দ্বিতীয়তে উল্টো (\(-ab\)), শেষে \(+b^2\)।</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-name">ঘনের বিয়োগফল</span>
+          <div class="formula-math">\(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\)</div>
+          <p class="formula-note">চিহ্নের নিয়ম: প্রথম বন্ধনীতে (\(-\)), মাঝের পদ (\(+ab\)), শেষ পদ সবসময় যোগ।</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-name">সোফি জারমেইনের অভেদ (বর্গ পূর্ণ)</span>
+          <div class="formula-math">\(a^4 + 4b^4 = (a^2 + 2ab + 2b^2)(a^2 - 2ab + 2b^2)\)</div>
+          <p class="formula-note">\(b = 1\) বসালে ১২তম বিসিএসের \(a^4 + 4 = (a^2 + 2a + 2)(a^2 - 2a + 2)\)।</p>
+        </div>
+      </div>
+
+      <div class="callout callout-exam">
+        <span class="callout-badge">পরীক্ষায় আসে · ১২তম বিসিএস ও প্রাথমিক শিক্ষক-২০১৯</span>
+        <p>
+          <strong>১২তম বিসিএস-এর ফাঁদ:</strong> \(a^4 + 4\)-এর উৎপাদক \((a^2 + 2a + 2)(a^2 - 2a + 2)\)। চারটি অপশনই প্রায় একরকম থাকে — শেষের ধ্রুবপদ দুটিতে <strong>+২</strong> থাকে; কোনো অপশনে \(-2\) থাকলে তা ভুল। দ্রুত যাচাই করতে \(a = 1\) বসান: \(1^4 + 4 = 5\), আর \((1+2+2)(1-2+2) = 5 \times 1 = 5\)। একই ছাঁচে \(x^4 + x^2 + 1 = (x^2 + x + 1)(x^2 - x + 1)\)।
+        </p>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>উচ্চতর ও বিশেষ সূত্রসমূহ (তিন ঘন, চক্রক্রমিক, \(x^n \pm a^n\) ও বিপরীত রাশি)</span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>তিন ঘনের সূত্র:</strong> \(a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)\)। যদি \(a + b + c = 0\) হয়, তবে \(a^3 + b^3 + c^3 = 3abc\)।</li>
+              <li><strong>চক্রক্রমিক রাশি:</strong> \(a^2(b-c) + b^2(c-a) + c^2(a-b) = -(a-b)(b-c)(c-a)\)। এখানে \(a = b\) বসালে রাশির মান ০ হয় বলে \((a-b)\) উৎপাদক, আর চক্রক্রমিক হওয়ায় \((b-c)\) ও \((c-a)\)-ও উৎপাদক।</li>
+              <li><strong>\(x^n \pm a^n\)-এর বিভাজ্যতা:</strong> \(x^n - a^n\) সর্বদা \((x - a)\) দ্বারা বিভাজ্য (\(n\) জোড় হলে \((x + a)\) দ্বারাও)। \(x^n + a^n\) কেবল \(n\) বিজোড় হলে \((x + a)\) দ্বারা বিভাজ্য (যেমন \(x^5 + 1\)-এর উৎপাদক \(x + 1\))।</li>
+              <li><strong>বিপরীত রাশি ও বর্গমূল কৌশল:</strong> \(x^4 - \frac{1}{x^4} = \left(x^2 + \frac{1}{x^2}\right)\left(x + \frac{1}{x}\right)\left(x - \frac{1}{x}\right)\); এবং \(x - y = (\sqrt{x} + \sqrt{y})(\sqrt{x} - \sqrt{y})\) (যখন \(x \ge 0, y \ge 0\))।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০৩: গ্রুপিং ও বর্গের অন্তরে সাজানো -->
+    <section class="content-section" id="sec-squares">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৩</span>
+          <span class="section-kicker">সাধারণ উৎপাদক, গ্রুপিং ও বর্গ পূর্ণ করা</span>
+        </div>
+        <h2 class="section-title">অচেনা রাশি চেনার ৪ ধাপ এবং বর্গের অন্তরে সাজানো</h2>
+        <p class="section-sub">যেকোনো রাশির শুরুতে সাধারণ উৎপাদক বের করুন; তারপর ৪ বা ৫ পদের রাশিতে ২ab পদ দেখে পূর্ণবর্গের দল আলাদা করুন।</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="figure-label">ধাপ ০১ · সবার আগে করণীয়</div>
+          <h3 style="margin:0 0 var(--space-xs) 0;">সাধারণ উৎপাদক বের করা</h3>
+          <p style="margin:0;">সংখ্যা সহগের গ.সা.গু ও চলকের ক্ষুদ্রতম ঘাত বের করে নিন। যেমন: \(12x^3 - 32x^2 + 20x = 4x(3x^2 - 8x + 5) = 4x(x - 1)(3x - 5)\)।<br><strong>সতর্কতা:</strong> \(81xa^2 - xb^2 = x(9a+b)(9a-b)\); এখানে \(3x\) উৎপাদক নয়, কারণ দ্বিতীয় পদের সহগ ১।</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">ধাপ ০২ · ৪ বা বেশি পদ</div>
+          <h3 style="margin:0 0 var(--space-xs) 0;">জোড়ায় গ্রুপিং পদ্ধতি</h3>
+          <p style="margin:0;">জোড়ায় সাজিয়ে সাধারণ নিলে একই বন্ধনী বের হয়। যেমন: \(x + xy + 2y + 2y^2 = x(1+y) + 2y(1+y) = (1+y)(x+2y)\)। আবার \(x^2 + 2xy - 2yz - z^2 = (x^2 - z^2) + 2y(x - z) = (x - z)(x + 2y + z)\)।</p>
+        </div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout callout-core">
+          <span class="callout-badge">তুলনামূলক উদাহরণ · ২৬তম ও ৩২তম বিসিএস</span>
+          <p>
+            <strong>\(x^2 - y^2 + 2y - 1\):</strong> এখানে \(2y = 2 \cdot y \cdot 1\), তাই \(y^2\) ও \(1\) এক দলে যাবে।<br>
+            \(= x^2 - (y^2 - 2y + 1) = x^2 - (y - 1)^2 = (x + y - 1)(x - y + 1)\)।<br>
+            <strong>ফাঁদ:</strong> মাঝের চিহ্ন ঋণাত্মক হয়ে \(x^2 - y^2 - 2y - 1\) হলে ফলাফল হবে \(x^2 - (y + 1)^2 = (x + y + 1)(x - y - 1)\)।
+          </p>
+        </div>
+        <div class="callout callout-warn">
+          <span class="callout-badge">সোর্স সংশোধন · ক্লাস-১৯ স্লাইড যাচাই</span>
+          <p>
+            প্রশ্ন: \(x^2 + 2xy - 2y - 1\)-এর উৎপাদক কত? (প্রশাসনিক কর্মকর্তা-২০২২)<br>
+            ক্লাসের স্লাইডে উত্তর \((x+2y+1)(x-y)\) লেখা ছিল, যা গুণ করলে মূল রাশির সাথে মেলে না। <strong>সঠিক হিসাব:</strong><br>
+            \(x^2 + 2xy - 2y - 1 = (x+y)^2 - (y+1)^2 = (x + 2y + 1)(x - 1)\)।
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>বর্গের অন্তর ও বর্গ পূর্ণ করার ৬টি পরীক্ষামুখী উদাহরণ ও সমাধান</span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>\(x^2 - 1 - y(y - 2)\)</strong> [১৬তম প্রভাষক নিবন্ধন-১৯]: \(= x^2 - 1 - y^2 + 2y = x^2 - (y-1)^2 = (x - y + 1)(x + y - 1)\)।</li>
+              <li><strong>\(16 - a^2 + 6ab - 9b^2\)</strong>: \(= 4^2 - (a - 3b)^2 = (4 + a - 3b)(4 - a + 3b)\)।</li>
+              <li><strong>\(a^2 + 6a + 8 - m^2 + 2m\)</strong>: ৮-কে \(9 - 1\) লিখলে \((a^2 + 6a + 9) - (m^2 - 2m + 1) = (a+3)^2 - (m-1)^2 = (a+m+2)(a-m+4)\)।</li>
+              <li><strong>\(x^2 - 2ax + (a+b)(a-b)\)</strong>: \(= x^2 - 2ax + a^2 - b^2 = (x - a)^2 - b^2 = (x - a + b)(x - a - b)\)।</li>
+              <li><strong>\(x^4 + x^2 + 1\)</strong> [প্রাথমিক শিক্ষক-১৯]: \(= (x^2 + 1)^2 - x^2 = (x^2 + x + 1)(x^2 - x + 1)\)।</li>
+              <li><strong>\(4x^2 - 4xy + y^2 - z^2\)</strong>: \(= (2x - y)^2 - z^2 = (2x - y + z)(2x - y - z)\)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০৪: মধ্যপদ বিভক্তি + ইন্টারেক্টিভ স্টেপার -->
+    <section class="content-section" id="sec-middle-term">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৪</span>
+          <span class="section-kicker">দ্বিঘাত রাশি (\(ax^2 + bx + c\))</span>
+        </div>
+        <h2 class="section-title">মধ্যপদ বিভক্তি ও তাৎক্ষণিক বিশ্লেষক</h2>
+        <p class="section-sub">প্রথম সহগ × শেষ পদ \(= ac\); এই গুণফলের এমন দুটি উৎপাদক খুঁজতে হবে যাদের চিহ্নসহ যোগফল মাঝের সহগ \(b\) হয়।</p>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout callout-core">
+          <span class="callout-badge">মূল কথা ও চিহ্নের নিয়ম</span>
+          <p>
+            <strong>১.</strong> \(b^2 - 4ac\) পূর্ণবর্গ হলে তবেই পূর্ণসংখ্যা সহগের দ্বিঘাত রাশি মূলদ সহগে ভাঙে।<br>
+            <strong>২.</strong> \(c\) ধনাত্মক হলে দুটি সংখ্যাই মাঝের পদের চিহ্ন পায়; \(c\) ঋণাত্মক হলে দুটি বিপরীত চিহ্নের হয় এবং বড় সংখ্যাটি মাঝের চিহ্ন পায়।<br>
+            <strong>৩. শর্টকাট (একটি উৎপাদক জানা থাকলে):</strong> অপর উৎপাদক বের করতে প্রথম পদ \(\div\) প্রথম পদ এবং শেষ পদ \(\div\) শেষ পদ করুন। যেমন \(x^2 + 5x - 84\)-এর একটি উৎপাদক \((x - 7)\) হলে অপরটি \(x + (-84 \div -7) = x + 12\)।
+          </p>
+        </div>
+        <div class="callout callout-exam">
+          <span class="callout-badge">পরীক্ষায় আসে · ২৪তম বনাম ১২তম বিসিএস</span>
+          <p>
+            <strong>২৪তম বিসিএস:</strong> \(2x^2 + x - 15\) (\(ac = -30; +6, -5\)) \(\Rightarrow (x + 3)(2x - 5)\)<br>
+            <strong>১২তম বিসিএস:</strong> \(2x^2 - x - 15\) (\(ac = -30; -6, +5\)) \(\Rightarrow (x - 3)(2x + 5)\)<br>
+            <em>লক্ষ করুন:</em> কেবল মাঝের চিহ্ন বদলালে উৎপাদকের ভেতরের সব চিহ্ন উল্টে যায়; ১২তম বিসিএস-এ ২৪তম-এর উত্তর \((x+3)(2x-5)\) ফাঁদ হিসেবে অপশনে ছিল।
+          </p>
+        </div>
+      </div>
+
+      <!-- ইন্টারঅ্যাক্টিভ মধ্যপদ বিভক্তি বিশ্লেষক -->
+      <div class="interactive-lab" id="middle-term-lab">
+        <h3 class="lab-title">ইন্টারেক্টিভ মধ্যপদ বিভক্তি বিশ্লেষক (ধাপে ধাপে সমাধান ও বাক্স পদ্ধতি)</h3>
+        <div>
+          <span class="field-label">বিগত পরীক্ষার উদাহরণ বেছে নিন অথবা নিচে \(a, b, c\) মান পরিবর্তন করুন:</span>
+          <div class="preset-row" style="margin-top: var(--space-xs);">
+            <button type="button" class="chip-btn active" onclick="setQuadPreset(2, 1, -15, this)">\(2x^2 + x - 15\) (২৪তম বিসিএস)</button>
+            <button type="button" class="chip-btn" onclick="setQuadPreset(2, -1, -15, this)">\(2x^2 - x - 15\) (১২তম বিসিএস)</button>
+            <button type="button" class="chip-btn" onclick="setQuadPreset(3, 1, -10, this)">\(3x^2 + x - 10\) (ক্লাস ১৯)</button>
+            <button type="button" class="chip-btn" onclick="setQuadPreset(3, -7, -6, this)">\(3x^2 - 7x - 6\) (বিমান-২৩)</button>
+            <button type="button" class="chip-btn" onclick="setQuadPreset(9, -9, -4, this)">\(9x^2 - 9x - 4\) (পরিবার পরি.-২৩)</button>
+            <button type="button" class="chip-btn" onclick="setQuadPreset(1, 1, 1, this)">\(x^2 + x + 1\) (ভাঙে না)</button>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="field-group">
+            <label class="field-label" for="quad-a">মুখ্য সহগ (a)</label>
+            <input type="number" id="quad-a" class="text-input" value="2" oninput="analyzeQuadratic()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="quad-b">মধ্য সহগ (b)</label>
+            <input type="number" id="quad-b" class="text-input" value="1" oninput="analyzeQuadratic()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="quad-c">ধ্রুবপদ (c)</label>
+            <input type="number" id="quad-c" class="text-input" value="-15" oninput="analyzeQuadratic()">
+          </div>
+        </div>
+
+        <div id="quad-output" class="aside-box" aria-live="polite"></div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>অক্ষর-সহগ ও ঋণাত্মক মুখ্য সহগের বিশেষ সমাধান (৫০তম বিসিএস ও ১৫তম নিবন্ধন)</span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>\(x^2 - (p+q)x + pq = 0\)</strong> [৫০তম বিসিএস]: \(x^2 - px - qx + pq = 0 \Rightarrow (x-p)(x-q)=0\), সমাধান সেট \(\{p, q\}\)।</li>
+              <li><strong>\(-4a^2 + 23a + 6\)</strong> [১৫তম প্রভাষক নিবন্ধন-১৯]: আগে \(-1\) সাধারণ নিলে \(-(4a^2 - 23a - 6) = -(a - 6)(4a + 1) = (6 - a)(4a + 1)\)।</li>
+              <li><strong>\(ax^2 + (a^2 + 1)x + a\)</strong> [পরিবেশ অধিদপ্তর-২১]: \(= ax^2 + a^2x + x + a = ax(x + a) + 1(x + a) = (x + a)(ax + 1)\)।</li>
+              <li><strong>\(x^2 - (a + \frac{1}{a})x + 1\)</strong>: গুণফল \(1 = (-a) \cdot (-\frac{1}{a})\), তাই \(= (x - a)(x - \frac{1}{a})\)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০৫: ভাগশেষ ও উৎপাদক উপপাদ্য + ইন্টারেক্টিভ টেস্টার -->
+    <section class="content-section" id="sec-theorems">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৫</span>
+          <span class="section-kicker">উচ্চ ঘাতের বহুপদী ও ভ্যানিশিং পদ্ধতি</span>
+        </div>
+        <h2 class="section-title">ভাগশেষ উপপাদ্য, উৎপাদক উপপাদ্য ও সিন্থেটিক ডিভিশন</h2>
+        <p class="section-sub">ত্রিঘাত বা চতুর্ঘাত রাশিতে লম্বা ভাগ না করে কেবল মান বসিয়ে এক লাইনে ভাগশেষ ও উৎপাদক নির্ণয়ের পদ্ধতি।</p>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout callout-core">
+          <span class="callout-badge">মূল সূত্র দুটি</span>
+          <p>
+            <strong>ভাগশেষ উপপাদ্য:</strong> কোনো বহুপদী \(f(x)\)-কে \((x - a)\) দিয়ে ভাগ করলে ভাগশেষ হয় <strong>\(f(a)\)</strong>। ভাজক \((x + a)\) হলে \(f(-a)\) এবং \((ax - b)\) হলে \(f(b/a)\) বসাতে হয়।<br>
+            <strong>উৎপাদক উপপাদ্য:</strong> \(f(a) = 0\) হলে \((x - a)\) হলো \(f(x)\)-এর একটি উৎপাদক (এবং উল্টোটাও সত্য)।
+          </p>
+        </div>
+        <div class="callout callout-exam">
+          <span class="callout-badge">২ সেকেন্ডের পরীক্ষা · শর্টকাট</span>
+          <p>
+            <strong>(১) সব সহগের যোগফল \(= 0\)</strong> হলে \((x - 1)\) অবশ্যই উৎপাদক (যেমন \(2x^4 - 5x^3 + 6x^2 - 5x + 2\))।<br>
+            <strong>(২) জোড়-ঘাতের (ধ্রুবপদসহ) সহগের যোগফল \(=\) বিজোড়-ঘাতের সহগের যোগফল</strong> হলে \((x + 1)\) অবশ্যই উৎপাদক (যেমন ৩০তম বিসিএস: \(3x^3 + 2x^2 - 21x - 20\)-এ জোড় \(2-20=-18\), বিজোড় \(3-21=-18\))।
+          </p>
+        </div>
+      </div>
+
+      <!-- ইন্টারেক্টিভ ভাগশেষ ও উৎপাদক যাচাইকারী -->
+      <div class="interactive-lab" id="remainder-lab">
+        <h3 class="lab-title">ইন্টারেক্টিভ ভাগশেষ ও উৎপাদক যাচাইকারী (সিন্থেটিক ডিভিশনসহ)</h3>
+        <div>
+          <span class="field-label">১. বহুপদী রাশি \(f(x)\) নির্বাচন করুন:</span>
+          <div class="preset-row" style="margin-top: var(--space-xs);" id="poly-preset-row">
+            <button type="button" class="chip-btn active" onclick="selectPoly(0, this)">\(x^4 - 2x + 1\) (৫০তম বিসিএস)</button>
+            <button type="button" class="chip-btn" onclick="selectPoly(1, this)">\(x^3 - x^2\) (৩১তম বিসিএস)</button>
+            <button type="button" class="chip-btn" onclick="selectPoly(2, this)">\(3x^3 + 2x^2 - 21x - 20\) (৩০তম বিসিএস)</button>
+            <button type="button" class="chip-btn" onclick="selectPoly(3, this)">\(5x^3 - 2x^2 + x - 120\) (৪৭তম বিসিএস)</button>
+            <button type="button" class="chip-btn" onclick="selectPoly(4, this)">\(x^3 - 21x - 20\) (প্রা. শিক্ষক-১৯)</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="field-label">২. ভাজকের শূন্য মান \(a\) বাছাই করুন — অর্থাৎ \((x - a)\) দিয়ে ভাগ করলে \(f(a)\) পরীক্ষা:</span>
+          <div class="preset-row" style="margin-top: var(--space-xs);" id="a-value-row">
+            <button type="button" class="chip-btn" data-a="-3" onclick="selectA(-3, this)">\(a = -3\) \((x+3)\)</button>
+            <button type="button" class="chip-btn" data-a="-2" onclick="selectA(-2, this)">\(a = -2\) \((x+2)\)</button>
+            <button type="button" class="chip-btn" data-a="-1" onclick="selectA(-1, this)">\(a = -1\) \((x+1)\)</button>
+            <button type="button" class="chip-btn" data-a="0" onclick="selectA(0, this)">\(a = 0\) \((x)\)</button>
+            <button type="button" class="chip-btn" data-a="1" onclick="selectA(1, this)">\(a = 1\) \((x-1)\)</button>
+            <button type="button" class="chip-btn" data-a="2" onclick="selectA(2, this)">\(a = 2\) \((x-2)\)</button>
+            <button type="button" class="chip-btn active" data-a="3" onclick="selectA(3, this)">\(a = 3\) \((x-3)\)</button>
+          </div>
+        </div>
+
+        <div id="remainder-output" class="aside-box" aria-live="polite"></div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>বিসিএস ও চাকরির পরীক্ষায় আসা ভাগশেষ ও উৎপাদক উপপাদ্যের সমাধানসমূহ</span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>৫০তম বিসিএস:</strong> \(f(x) = x^4 - 2x + 1\)-কে \((x - 3)\) দিয়ে ভাগ করলে ভাগশেষ \(= f(3) = 81 - 6 + 1 = 76\) (অপশনে ৮১ ছিল কেবল \(3^4\) নিয়ে থামার ফাঁদ)।</li>
+              <li><strong>৪৭তম বিসিএস:</strong> \(5x^3 - 2x^2 + x + k\)-এর একটি উৎপাদক \((x - 3)\) হলে \(f(3) = 5(27) - 2(9) + 3 + k = 120 + k = 0 \Rightarrow k = -120\)।</li>
+              <li><strong>৩১তম বিসিএস:</strong> \(x^3 - x^2\)-কে \((x - 2)\) দ্বারা ভাগ করলে ভাগশেষ \(= 2^3 - 2^2 = 8 - 4 = 4\)।</li>
+              <li><strong>১৬তম শিক্ষক নিবন্ধন-১৯:</strong> \(x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - 3)\); তাই \((x - 4)\) এর উৎপাদক নয়।</li>
+              <li><strong>প্রার্থী মান নিয়ম:</strong> মুখ্য সহগ ১ হলে পূর্ণসংখ্যা শূন্যগুলো ধ্রুবপদের উৎপাদক থেকে আসে; মুখ্য সহগ অন্য কিছু হলে প্রার্থী \(= \pm \frac{\text{ধ্রুবপদের উৎপাদক}}{\text{মুখ্য সহগের উৎপাদক}}\) (যেমন \(8x^3 - 4x - 1\)-এ \(x = -1/2\) পরীক্ষা করা যায়)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০৬: ল.সা.গু, গ.সা.গু ও পরীক্ষার কৌশল -->
+    <section class="content-section" id="sec-lcm-hcf">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৬</span>
+          <span class="section-kicker">বীজগাণিতিক ল.সা.গু, গ.সা.গু ও পরীক্ষার চেকলিস্ট</span>
+        </div>
+        <h2 class="section-title">ল.সা.গু–গ.সা.গু এবং পরীক্ষার শেষ মুহূর্তের কৌশল</h2>
+        <p class="section-sub">রাশিকে উৎপাদকে ভাঙতে পারলেই গ.সা.গু ও ল.সা.গু এক লাইনের হিসাব — তবে প্রশ্নের শব্দের সূক্ষ্ম ফাঁদ খেয়াল রাখা জরুরি।</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <div class="figure-label">গ.সা.গু নির্ণয়ের নিয়ম</div>
+          <h3 style="margin:0 0 var(--space-xs) 0;">কেবল সাধারণ উৎপাদক (ক্ষুদ্রতম ঘাত)</h3>
+          <p style="margin:0;">প্রতিটি রাশিকে উৎপাদকে ভেঙে যে উৎপাদকগুলো সব রাশিতে আছে, কেবল সেগুলো সবচেয়ে ছোট ঘাতসহ নিতে হয়; সংখ্যা-সহগের ক্ষেত্রে সহগগুলোর গ.সা.গু নিতে হয়।</p>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">ল.সা.গু ও মূল সম্পর্ক</div>
+          <h3 style="margin:0 0 var(--space-xs) 0;">প্রতিটি ভিন্ন উৎপাদক (সর্বোচ্চ ঘাত)</h3>
+          <p style="margin:0;">সব রাশির প্রতিটি ভিন্ন উৎপাদককে তার সর্বোচ্চ ঘাতসহ একবার নিয়ে গুণ করলে ল.সা.গু মেলে। দুটি রাশির ক্ষেত্রে: <strong>ল.সা.গু × গ.সা.গু = রাশি দুটির গুণফল</strong>।</p>
+        </div>
+      </div>
+
+      <div class="callout-grid">
+        <div class="callout callout-warn">
+          <span class="callout-badge">৪৪তম বিসিএস-এর সতর্কতা ফাঁদ</span>
+          <p>
+            রাশি দুটি \(6a^2bc\) ও \(4a^2b^2c^2\)। এদের <strong>গ.সা.গু</strong> হলো \(2a^2bc\)। কিন্তু ৪৪তম বিসিএস-এ চাওয়া হয়েছিল এদের <strong>সংখ্যা-সহগের গ.সা.গু</strong> কত? কেবল সহগ ৬ ও ৪-এর গ.সা.গু ২; অপশনে ২ না থাকায় সঠিক উত্তর ছিল <strong>"কোনোটিই নয়"</strong>।
+          </p>
+        </div>
+        <div class="callout callout-exam">
+          <span class="callout-badge">পরীক্ষায় আসে · ৪৫তম ও নিবন্ধন</span>
+          <p>
+            <strong>৪৫তম বিসিএস:</strong> \(x^2y + xy^2 = xy(x+y)\) ও \(x^2 + xy = x(x+y)\)-এর গ.সা.গু \(x(x+y)\) এবং ল.সা.গু \(xy(x+y)\); গুণফল \(= x^2y(x+y)^2\)।<br>
+            <strong>১৭তম প্রভাষক নিবন্ধন-২২:</strong> \(x^2+5x+6\) ও \(x^2+3x+2\)-এর গ.সা.গু \(12 \Rightarrow x+2 = 12 \Rightarrow x = 10\)।
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>আরও নির্বাচিত ল.সা.গু ও গ.সা.গু উদাহরণ (১৬তম ও ১৫তম নিবন্ধন)</span>
+            <i data-lucide="chevron-down" class="accordion-icon" aria-hidden="true"></i>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>\(4(x+y), 10(x-y), 12(x^2-y^2)\)-এর গ.সা.গু</strong> [১৬তম প্রভাষক নিবন্ধন-১৯]: \((x+y)\) বা \((x-y)\) কোনোটিই তিন রাশিতে সাধারণ নয়; তাই কেবল সহগ ৪, ১০, ১২-এর গ.সা.গু <strong>২</strong>।</li>
+              <li><strong>\(x^2-3x, x^2-9, x^2-4x+3\)-এর গ.সা.গু</strong> [১৬তম প্রভাষক নিবন্ধন-১৯]: যথাক্রমে \(x(x-3)\), \((x+3)(x-3)\), \((x-3)(x-1)\); সাধারণ উৎপাদক <strong>\((x-3)\)</strong>।</li>
+              <li><strong>\(x^2-11x+30\) ও \(x^3-4x^2-2x-15\)-এর গ.সা.গু</strong> [১৬তম প্রভাষক নিবন্ধন-১৯]: প্রথমটি \((x-6)(x-5)\), দ্বিতীয়টিতে \(x=5\) বসালে ০ হয়; তাই গ.সা.গু <strong>\((x-5)\)</strong>।</li>
+              <li><strong>\(x^2-y^2, x^2+xy+y^2, x^3-y^3\)-এর ল.সা.গু</strong> [১৫তম শিক্ষক নিবন্ধন-১৯]: \((x+y)(x-y)(x^2+xy+y^2) = (x^2-y^2)(x^2+xy+y^2)\)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="aside-box">
+        <h3>পরীক্ষার হলে ভুল এড়ানোর ৬ দফা কৌশল চেকলিস্ট (টিক দিয়ে ট্র্যাক করুন)</h3>
+        <div class="checklist" id="strategy-checklist">
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c1" onchange="toggleChecklist()">
+            <span>প্রথমে সব পদ থেকে সাধারণ উৎপাদক (সংখ্যা সহগের গ.সা.গু ও চলকের ক্ষুদ্রতম ঘাত) বের করেছি।</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c2" onchange="toggleChecklist()">
+            <span>দুই চলকের রাশিতে \(2ab\) পদ দেখে পূর্ণবর্গ সাজিয়ে \(A^2 - B^2\) সূত্রে ফেলার চেষ্টা করেছি।</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c3" onchange="toggleChecklist()">
+            <span>দ্বিঘাত রাশিতে \(b^2 - 4ac\) পূর্ণবর্গ কি না এবং \(ac\) গুণফল ও \(b\) যোগফল ঠিক চিহ্নে মিলছে কি না দেখেছি।</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c4" onchange="toggleChecklist()">
+            <span>উচ্চ ঘাতের রাশিতে প্রথমে সহগের যোগফল (১ ও -১ শর্টকাট) এবং ধ্রুবপদের উৎপাদক বসিয়ে \(f(x)=0\) পরীক্ষা করেছি।</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c5" onchange="toggleChecklist()">
+            <span>ভাগশেষের অঙ্কে লম্বা ভাগ না করে ভাজকের শূন্য মান \(f(a)\) বা \(f(-a)\) বসিয়ে উত্তর বের করেছি।</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-check-id="c6" onchange="toggleChecklist()">
+            <span>কাছাকাছি অপশনে \(x = 1\) বা \(x = 2\) বসিয়ে কিংবা উৎপাদকগুলো গুণ করে মূল রাশির সাথে যাচাই করেছি।</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০৭: ইন্টারঅ্যাক্টিভ ফ্ল্যাশকার্ড -->
+    <section class="content-section" id="sec-flashcards">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৭</span>
+          <span class="section-kicker">ক্লিক-টু-ফ্লিপ রিভিশন</span>
+        </div>
+        <h2 class="section-title">দ্রুত রিভিশন ফ্ল্যাশকার্ড (১৪টি কার্ড)</h2>
+        <p class="section-sub">কার্ডে ক্লিক করে সূত্র, বিসিএস প্রশ্ন বা শর্টকাটের উত্তর উল্টে দেখুন এবং আয়ত্ত হওয়া কার্ডগুলো চিহ্নিত করুন।</p>
+      </div>
+
+      <div class="flashcard-shell">
+        <div class="flashcard-controls-top">
+          <div class="dossier-meta" id="fc-counter">কার্ড ১ / ১৪ · আয়ত্ত হয়েছে: ০টি</div>
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary" onclick="shuffleFlashcards()">
+              <i data-lucide="shuffle" aria-hidden="true"></i> এলোমেলো করুন
+            </button>
+            <button type="button" class="btn btn-secondary" id="fc-master-btn" onclick="toggleMasteredCard()">
+              <i data-lucide="check-circle" aria-hidden="true"></i> <span id="fc-master-label">আয়ত্ত হয়েছে</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টে উত্তর দেখুন">
+            <div class="flashcard-inner">
+              <div class="flashcard-face front">
+                <span class="flashcard-tag" id="fc-front-tag"></span>
+                <div class="flashcard-main" id="fc-front-text"></div>
+                <span class="flashcard-hint">
+                  <i data-lucide="rotate-cw" aria-hidden="true"></i> উত্তর দেখতে কার্ডে ক্লিক করুন
+                </span>
+              </div>
+              <div class="flashcard-face back">
+                <span class="flashcard-tag" id="fc-back-tag">উত্তর ও কৌশল</span>
+                <div class="flashcard-main" id="fc-back-text"></div>
+                <span class="flashcard-hint">
+                  <i data-lucide="rotate-cw" aria-hidden="true"></i> প্রশ্নে ফিরতে আবার ক্লিক করুন
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="flashcard-actions">
+          <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">
+            <i data-lucide="arrow-left" aria-hidden="true"></i> পূর্ববর্তী কার্ড
+          </button>
+          <button type="button" class="btn btn-primary" onclick="nextFlashcard()">
+            পরবর্তী কার্ড <i data-lucide="arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ০৮: ইন্টারঅ্যাক্টিভ বিসিএস কুইজ -->
+    <section class="content-section" id="sec-quiz">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৮</span>
+          <span class="section-kicker">তাৎক্ষণিক ফিডব্যাক ও ব্যাখ্যাসহ অনুশীলন</span>
+        </div>
+        <h2 class="section-title">বিসিএস ও চাকরির পরীক্ষা অনুশীলন কুইজ</h2>
+        <p class="section-sub">বিগত বিসিএস ও নিয়োগ পরীক্ষায় আসা ২০টি বাছাইকৃত প্রশ্ন — সঠিক বিকল্প নির্বাচন করলেই তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখাবে।</p>
+      </div>
+
+      <div class="quiz-topbar">
+        <div class="quiz-stats" id="quiz-stats" aria-live="polite">
+          <span>উত্তর দেওয়া হয়েছে: <strong id="q-answered">০</strong> / ২০</span>
+          <span>সঠিক: <strong id="q-correct" style="color:var(--positive);">০</strong></span>
+          <span>ভুল: <strong id="q-wrong" style="color:var(--error);">০</strong></span>
+          <span>নম্বর: <strong id="q-percent">০%</strong></span>
+        </div>
+        <button type="button" class="btn btn-danger" id="quiz-reset-btn" onclick="resetQuiz(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i> কুইজ রিসেট করুন
+        </button>
+      </div>
+
+      <div class="quiz-list" id="quiz-container"></div>
+
+      <div class="callout callout-core" id="quiz-summary-box" style="display:none;" aria-live="polite">
+        <span class="callout-badge">চূড়ান্ত ফলাফল সারসংক্ষেপ</span>
+        <p id="quiz-summary-text"></p>
+      </div>
+    </section>
+
+    <!-- ০৯: অনুসন্ধানযোগ্য সূত্র ও গুরুত্বপূর্ণ তথ্যের সারণি -->
+    <section class="content-section" id="sec-table">
+      <div class="section-header">
+        <div class="section-bar-top">
+          <span class="index-num">০৯</span>
+          <span class="section-kicker">সার্চ ও ক্যাটাগরি ফিল্টার</span>
+        </div>
+        <h2 class="section-title">অনুসন্ধানযোগ্য সূত্র ও গুরুত্বপূর্ণ তথ্যের সারণি</h2>
+        <p class="section-sub">এক নজরে ২০টি গুরুত্বপূর্ণ সূত্র, শর্টকাট ও বিগত বিসিএস প্রশ্ন-উত্তর খুঁজে দেখুন।</p>
+      </div>
+
+      <div class="search-controls">
+        <div class="field-group">
+          <label class="field-label" for="formula-search">সূত্র, রাশি বা পরীক্ষার নাম লিখে খুঁজুন</label>
+          <div class="search-input-wrap">
+            <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+            <input type="text" id="formula-search" class="text-input search-input" placeholder="যেমন: ৫০তম, ভাগশেষ, সোফি, মধ্যপদ, গ.সা.গু…" oninput="filterFormulaTable()">
+          </div>
+        </div>
+        <div class="preset-row" id="table-filter-row">
+          <button type="button" class="chip-btn active" onclick="setTableCategory('সব', this)">সব</button>
+          <button type="button" class="chip-btn" onclick="setTableCategory('সূত্র', this)">সূত্র</button>
+          <button type="button" class="chip-btn" onclick="setTableCategory('বিসিএস প্রশ্ন', this)">বিসিএস প্রশ্ন</button>
+          <button type="button" class="chip-btn" onclick="setTableCategory('ভাগশেষ ও উপপাদ্য', this)">ভাগশেষ ও উপপাদ্য</button>
+          <button type="button" class="chip-btn" onclick="setTableCategory('ল.সা.গু ও গ.সা.গু', this)">ল.সা.গু ও গ.সা.গু</button>
+          <button type="button" class="chip-btn" onclick="setTableCategory('শর্টকাট', this)">শর্টকাট</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>বিভাগ</th>
+              <th>রাশি / প্রশ্ন / শর্ত</th>
+              <th>উৎপাদক / উত্তর</th>
+              <th>কৌশল ও পরীক্ষার সূত্র</th>
+            </tr>
+          </thead>
+          <tbody id="formula-table-body"></tbody>
+        </table>
+      </div>
+      <p id="table-empty-msg" style="display:none; color:var(--on-surface-variant); font-weight:600;">কোনো ফলাফল পাওয়া যায়নি — অন্য কীওয়ার্ড দিয়ে চেষ্টা করুন বা "সব" ফিল্টার নির্বাচন করুন।</p>
+    </section>
+
+    <footer class="site-footer">
+      <strong>উৎস ও তথ্যসূত্র:</strong>
+      <span>উৎপাদক – ক্লাস ১৯ সারাংশ-শিট; লেকচার ৪ (গাণিতিক যুক্তি); বিসিএসম্যাট টপিক-পাঠ ও কুইক রিভিশন সামারি; প্রিলিমিনারি লেকচার ১০; নোট ও লেকচার ৬ সারাংশ-শিট।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // বাংলা সংখ্যা রূপান্তর
+    function toBn(num) {
+      const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, function(d) { return digits[Number(d)]; });
+    }
+
+    // KaTeX নিরাপদ রেন্ডারার
+    function renderMathIn(el) {
+      if (!el) return;
+      if (typeof renderMathInElement === 'function') {
+        try {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {
+          // fallback: সাধারণ টেক্সট থাকবে
+        }
+      }
+    }
+
+    // অ্যাপ স্টেট
+    let appState = {
+      theme: 'light',
+      viewMode: 'all',
+      activeSection: 'sec-intro',
+      quizAnswers: {},
+      masteredCards: [],
+      checklist: []
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // ignore
+        }
+      }
+    }
+
+    // থিম টগল
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', theme);
+      const labelEl = document.getElementById('theme-label');
+      const iconEl = document.getElementById('theme-icon');
+      if (labelEl) {
+        labelEl.textContent = theme === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
+      }
+      if (iconEl) {
+        iconEl.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      persistState();
+    }
+
+    // স্ক্রল প্রগ্রেস ও অ্যাক্টিভ সেকশন
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+      const fill = document.getElementById('scroll-progress-fill');
+      const bar = document.getElementById('scroll-progressbar');
+      if (fill) fill.style.width = pct + '%';
+      if (bar) bar.setAttribute('aria-valuenow', String(pct));
+    }
+
+    function setActiveNavTab(targetId) {
+      const tabs = document.querySelectorAll('#section-nav .nav-tab');
+      tabs.forEach(function(tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-target') === targetId);
+      });
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      const allBtn = document.getElementById('mode-all-btn');
+      const singleBtn = document.getElementById('mode-single-btn');
+      if (allBtn) allBtn.classList.toggle('active', mode === 'all');
+      if (singleBtn) singleBtn.classList.toggle('active', mode === 'single');
+
+      const sections = document.querySelectorAll('.content-section');
+      sections.forEach(function(sec) {
+        if (mode === 'all') {
+          sec.classList.remove('hidden-in-focus');
+        } else {
+          sec.classList.toggle('hidden-in-focus', sec.id !== appState.activeSection);
+        }
+      });
+    }
+
+    function navigateToSection(targetId) {
+      appState.activeSection = targetId;
+      setActiveNavTab(targetId);
+      if (appState.viewMode === 'single') {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(function(sec) {
+          sec.classList.toggle('hidden-in-focus', sec.id !== targetId);
+        });
+      }
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // অ্যাকর্ডিওন
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        panel.classList.toggle('open', !expanded);
+      }
+    }
+
+    // ======= অধ্যায় ০৪: মধ্যপদ বিভক্তি বিশ্লেষক =======
+    function formatPolyTerm(coef, varStr, isFirst) {
+      if (coef === 0) return '';
+      const absC = Math.abs(coef);
+      const sign = coef < 0 ? (isFirst ? '-' : ' - ') : (isFirst ? '' : ' + ');
+      const coefStr = (absC === 1 && varStr !== '') ? '' : String(absC);
+      return sign + coefStr + varStr;
+    }
+
+    function formatQuadratic(a, b, c) {
+      let s = '';
+      if (a !== 0) s += formatPolyTerm(a, 'x^2', true);
+      if (b !== 0) s += formatPolyTerm(b, 'x', s === '');
+      if (c !== 0) s += formatPolyTerm(c, '', s === '');
+      return s || '0';
+    }
+
+    function gcd(x, y) {
+      x = Math.abs(x);
+      y = Math.abs(y);
+      while (y) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x || 1;
+    }
+
+    function setQuadPreset(a, b, c, btn) {
+      const row = btn ? btn.parentElement : null;
+      if (row) {
+        row.querySelectorAll('.chip-btn').forEach(function(bItem) {
+          bItem.classList.remove('active');
+        });
+      }
+      if (btn) btn.classList.add('active');
+      const ia = document.getElementById('quad-a');
+      const ib = document.getElementById('quad-b');
+      const ic = document.getElementById('quad-c');
+      if (ia) ia.value = a;
+      if (ib) ib.value = b;
+      if (ic) ic.value = c;
+      analyzeQuadratic();
+    }
+
+    function analyzeQuadratic() {
+      const ia = document.getElementById('quad-a');
+      const ib = document.getElementById('quad-b');
+      const ic = document.getElementById('quad-c');
+      const out = document.getElementById('quad-output');
+      if (!ia || !ib || !ic || !out) return;
+
+      const a = parseInt(ia.value, 10);
+      const b = parseInt(ib.value, 10);
+      const c = parseInt(ic.value, 10);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) {
+        out.innerHTML = `<p style="color:var(--error); margin:0;">অনুগ্রহ করে \\(a \\neq 0\\) এবং পূর্ণসংখ্যা \\(a, b, c\\) দিন।</p>`;
+        renderMathIn(out);
+        return;
+      }
+
+      const expr = formatQuadratic(a, b, c);
+      const ac = a * c;
+      const disc = b * b - 4 * ac;
+      const sqrtD = disc >= 0 ? Math.round(Math.sqrt(disc)) : -1;
+      const isPerfectSq = disc >= 0 && sqrtD * sqrtD === disc;
+
+      let html = `<p style="margin-top:0;"><strong>রাশি:</strong> \\(${expr}\\) &nbsp;|&nbsp; <strong>গুণফল \\(ac\\):</strong> \\(${ac}\\) &nbsp;|&nbsp; <strong>যোগফল \\(b\\):</strong> \\(${b}\\)</p>`;
+      html += `<p><strong>বিভেদক পরীক্ষা (\\(b^2 - 4ac\\)):</strong> \\((${b})^2 - 4(${a})(${c}) = ${disc}\\) — `;
+
+      if (!isPerfectSq) {
+        html += `<span class="status-badge status-warn">পূর্ণবর্গ নয়</span></p>`;
+        html += `<p style="margin-bottom:0;">\\(b^2 - 4ac = ${disc}\\) পূর্ণবর্গ সংখ্যা না হওয়ায় এই রাশিটি মূলদ সহগে মধ্যপদ ভেঙে উৎপাদকে বিশ্লেষিত হয় না।</p>`;
+        out.innerHTML = html;
+        renderMathIn(out);
+        return;
+      }
+
+      html += `<span class="status-badge status-ok">পূর্ণবর্গ (\\(${sqrtD}^2\\)), তাই ভাঙে</span></p>`;
+
+      // ভাঙার দুটি সংখ্যা p, q খুঁজি যেখানে p * q = ac এবং p + q = b
+      const p = (b + sqrtD) / 2;
+      const q = (b - sqrtD) / 2;
+
+      // সাধারণ উৎপাদক বের করা
+      const gAll = gcd(gcd(a, b), c) * (a < 0 ? -1 : 1);
+      const a0 = a / gAll;
+      const p0 = p / gAll;
+      const q0 = q / gAll;
+      const c0 = c / gAll;
+
+      const row1Gcd = gcd(a0, p0);
+      const col1 = a0 / row1Gcd;
+      const col2 = p0 / row1Gcd;
+      const row2 = q0 / col1;
+
+      const f1 = formatPolyTerm(row1Gcd, 'x', true) + formatPolyTerm(row2, '', false);
+      const f2 = formatPolyTerm(col1, 'x', true) + formatPolyTerm(col2, '', false);
+      const prefix = gAll === 1 ? '' : (gAll === -1 ? '-' : String(gAll));
+
+      const splitMid = formatPolyTerm(a, 'x^2', true) + formatPolyTerm(p, 'x', false) + formatPolyTerm(q, 'x', false) + formatPolyTerm(c, '', false);
+
+      html += `<p><strong>১. ভাঙার দুটি সংখ্যা:</strong> \\(${p}\\) ও \\(${q}\\) (কারণ \\((${p}) \\times (${q}) = ${ac}\\) এবং \\((${p}) + (${q}) = ${b}\\))।</p>`;
+      html += `<p><strong>২. মধ্যপদ ভেঙে লেখা:</strong> \\(${splitMid}\\)</p>`;
+      html += `<div style="margin: var(--space-sm) 0;"><strong>৩. ২×২ বাক্স চিত্র (কোনাকুনি গুণফল সমান):</strong></div>`;
+      html += `<div class="box-method-grid">
+        <div class="box-cell corner"></div>
+        <div class="box-cell head">\\(${formatPolyTerm(col1, 'x', true)}\\)</div>
+        <div class="box-cell head">\\(${formatPolyTerm(col2, '', true)}\\)</div>
+        <div class="box-cell head">\\(${formatPolyTerm(row1Gcd, 'x', true)}\\)</div>
+        <div class="box-cell">\\(${formatPolyTerm(a0, 'x^2', true)}\\)</div>
+        <div class="box-cell">\\(${formatPolyTerm(p0, 'x', true)}\\)</div>
+        <div class="box-cell head">\\(${formatPolyTerm(row2, '', true)}\\)</div>
+        <div class="box-cell">\\(${formatPolyTerm(q0, 'x', true)}\\)</div>
+        <div class="box-cell">\\(${formatPolyTerm(c0, '', true)}\\)</div>
+      </div>`;
+      html += `<p style="margin-bottom:0; margin-top: var(--space-md);"><strong>চূড়ান্ত উৎপাদক:</strong> <span class="status-badge status-ok">\\(${prefix}(${f1})(${f2})\\)</span></p>`;
+
+      out.innerHTML = html;
+      renderMathIn(out);
+    }
+
+    // ======= অধ্যায় ০৫: ভাগশেষ ও উৎপাদক যাচাইকারী =======
+    const polyPresets = [
+      {
+        title: `x^4 - 2x + 1`,
+        exam: `৫০তম বিসিএস`,
+        coeffs: [1, 0, 0, -2, 1],
+        defaultA: 3
+      },
+      {
+        title: `x^3 - x^2`,
+        exam: `৩১তম বিসিএস`,
+        coeffs: [1, -1, 0, 0],
+        defaultA: 2
+      },
+      {
+        title: `3x^3 + 2x^2 - 21x - 20`,
+        exam: `৩০তম বিসিএস`,
+        coeffs: [3, 2, -21, -20],
+        defaultA: -1
+      },
+      {
+        title: `5x^3 - 2x^2 + x - 120`,
+        exam: `৪৭তম বিসিএস (k = -120)`,
+        coeffs: [5, -2, 1, -120],
+        defaultA: 3
+      },
+      {
+        title: `x^3 - 21x - 20`,
+        exam: `প্রাথমিক শিক্ষক-২০১৯`,
+        coeffs: [1, 0, -21, -20],
+        defaultA: -1
+      }
+    ];
+
+    let selectedPolyIdx = 0;
+    let selectedAVal = 3;
+
+    function formatPolyFromCoeffs(coeffs) {
+      const deg = coeffs.length - 1;
+      let s = '';
+      for (let i = 0; i < coeffs.length; i++) {
+        const c = coeffs[i];
+        const p = deg - i;
+        if (c === 0) continue;
+        const varPart = p === 0 ? '' : (p === 1 ? 'x' : 'x^' + p);
+        s += formatPolyTerm(c, varPart, s === '');
+      }
+      return s || '0';
+    }
+
+    function selectPoly(idx, btn) {
+      selectedPolyIdx = idx;
+      const row = document.getElementById('poly-preset-row');
+      if (row) {
+        row.querySelectorAll('.chip-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btn) btn.classList.add('active');
+
+      // ডিফল্ট a বাছাই
+      const defA = polyPresets[idx].defaultA;
+      selectedAVal = defA;
+      const aRow = document.getElementById('a-value-row');
+      if (aRow) {
+        aRow.querySelectorAll('.chip-btn').forEach(function(b) {
+          b.classList.toggle('active', Number(b.getAttribute('data-a')) === defA);
+        });
+      }
+      renderSyntheticDivision();
+    }
+
+    function selectA(val, btn) {
+      selectedAVal = val;
+      const aRow = document.getElementById('a-value-row');
+      if (aRow) {
+        aRow.querySelectorAll('.chip-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btn) btn.classList.add('active');
+      renderSyntheticDivision();
+    }
+
+    function renderSyntheticDivision() {
+      const out = document.getElementById('remainder-output');
+      if (!out) return;
+      const poly = polyPresets[selectedPolyIdx];
+      const a = selectedAVal;
+      const coeffs = poly.coeffs;
+
+      const multRow = [''];
+      const sumRow = [coeffs[0]];
+      for (let i = 1; i < coeffs.length; i++) {
+        const m = sumRow[i - 1] * a;
+        multRow.push(m);
+        sumRow.push(coeffs[i] + m);
+      }
+      const remainder = sumRow[sumRow.length - 1];
+      const quotientCoeffs = sumRow.slice(0, -1);
+      const quotientStr = formatPolyFromCoeffs(quotientCoeffs);
+      const divisorStr = a === 0 ? 'x' : (a > 0 ? `(x - ${a})` : `(x + ${Math.abs(a)})`);
+
+      let html = `<p style="margin-top:0;"><strong>বহুপদী:</strong> \\(f(x) = ${poly.title}\\) (${poly.exam}) &nbsp;|&nbsp; <strong>ভাজক:</strong> \\(${divisorStr}\\)</p>`;
+      html += `<div class="table-scroll" style="margin-bottom: var(--space-sm);"><table class="data-table"><thead><tr><th>ধাপ</th>`;
+      for (let i = 0; i < coeffs.length; i++) {
+        const deg = coeffs.length - 1 - i;
+        html += `<th>\\(${deg === 0 ? 'ধ্রুবক' : (deg === 1 ? 'x' : 'x^' + deg)}\\)</th>`;
+      }
+      html += `</tr></thead><tbody>`;
+      html += `<tr><td><strong>মূল সহগ</strong></td>` + coeffs.map(function(c) { return `<td>\\(${c}\\)</td>`; }).join('') + `</tr>`;
+      html += `<tr><td><strong>গুণ (× ${a})</strong></td>` + multRow.map(function(m) { return `<td>${m === '' ? '—' : '\\(' + m + '\\)'}</td>`; }).join('') + `</tr>`;
+      html += `<tr><td><strong>যোগফল</strong></td>` + sumRow.map(function(s, idx) {
+        const isLast = idx === sumRow.length - 1;
+        return `<td${isLast ? ' style="font-weight:700;"' : ''}>\\(${s}\\)</td>`;
+      }).join('') + `</tr></tbody></table></div>`;
+
+      if (remainder === 0) {
+        html += `<p style="margin-bottom:0;"><span class="status-badge status-ok">ভাগশেষ = ০ · তাই \\(${divisorStr}\\) একটি উৎপাদক</span> &nbsp; <strong>পূর্ণ রূপ:</strong> \\(f(x) = ${divisorStr}(${quotientStr})\\)</p>`;
+      } else {
+        html += `<p style="margin-bottom:0;"><span class="status-badge status-no">ভাগশেষ = ${remainder} (শূন্য নয়) · তাই \\(${divisorStr}\\) উৎপাদক নয়</span> &nbsp; <strong>ভাগফল ও ভাগশেষ:</strong> \\(f(${a}) = ${remainder}\\)</p>`;
+      }
+
+      out.innerHTML = html;
+      renderMathIn(out);
+    }
+
+    // ======= অধ্যায় ০৬: চেকলিস্ট =======
+    function toggleChecklist() {
+      const checks = document.querySelectorAll('#strategy-checklist input[type="checkbox"]');
+      const checkedIds = [];
+      checks.forEach(function(ch) {
+        if (ch.checked) checkedIds.push(ch.getAttribute('data-check-id'));
+      });
+      appState.checklist = checkedIds;
+      persistState();
+    }
+
+    function restoreChecklist() {
+      const checks = document.querySelectorAll('#strategy-checklist input[type="checkbox"]');
+      checks.forEach(function(ch) {
+        const id = ch.getAttribute('data-check-id');
+        ch.checked = Array.isArray(appState.checklist) && appState.checklist.indexOf(id) !== -1;
+      });
+    }
+
+    // ======= অধ্যায় ০৭: ফ্ল্যাশকার্ড =======
+    const flashcardsData = [
+      {
+        id: 0,
+        tag: `মূল সূত্র · বর্গের অন্তর`,
+        front: `\\(a^2 - b^2\\) এবং \\(x^2 - y^2 + 2y - 1\\)-এর উৎপাদক কী? [২৬/৩২তম বিসিএস]`,
+        back: `\\((a+b)(a-b)\\) এবং \\(x^2 - (y-1)^2 = (x+y-1)(x-y+1)\\)`
+      },
+      {
+        id: 1,
+        tag: `বর্গ পূর্ণ করা · ১২তম বিসিএস`,
+        front: `\\(a^4 + 4\\)-এর উৎপাদক কী কী?`,
+        back: `\\((a^2+2)^2 - (2a)^2 = (a^2 + 2a + 2)(a^2 - 2a + 2)\\)`
+      },
+      {
+        id: 2,
+        tag: `বর্গ পূর্ণ করা · প্রাথমিক শিক্ষক-১৯`,
+        front: `\\(x^4 + x^2 + 1\\)-এর একটি উৎপাদক \\(x^2 + x + 1\\) হলে অপরটি কত?`,
+        back: `\\(x^2 - x + 1\\) (কারণ \\((x^2+1)^2 - x^2\\))`
+      },
+      {
+        id: 3,
+        tag: `ঘনের সূত্র · চিহ্নের নিয়ম`,
+        front: `\\(a^3 + b^3\\) ও \\(a^3 - b^3\\)-এর সূত্রের চিহ্ন কীভাবে মনে রাখবেন?`,
+        back: `একই, উল্টো, সবসময় যোগ: \\(a^3 \\pm b^3 = (a \\pm b)(a^2 \\mp ab + b^2)\\)`
+      },
+      {
+        id: 4,
+        tag: `বিভেদক শর্ত · মধ্যপদ`,
+        front: `পূর্ণসংখ্যা সহগের \\(ax^2 + bx + c\\) কখন মূলদ সহগে উৎপাদকে ভাঙে?`,
+        back: `যখন \\(b^2 - 4ac\\) একটি পূর্ণবর্গ সংখ্যা হয়। (যেমন \\(x^2+x+1\\)-এ \\(-3\\), ভাঙে না)`
+      },
+      {
+        id: 5,
+        tag: `ভাগশেষ উপপাদ্য · ৫০তম বিসিএস`,
+        front: `\\(f(x)\\)-কে \\((x-a)\\) ও \\((ax-b)\\) দিয়ে ভাগ করলে ভাগশেষ কত?`,
+        back: `যথাক্রমে \\(f(a)\\) এবং \\(f(b/a)\\)। (যেমন ৫০তম বিসিএস: \\(f(3) = 76\\))`
+      },
+      {
+        id: 6,
+        tag: `২ সেকেন্ডের শর্টকাট · সহগ পরীক্ষা`,
+        front: `কখন \\((x - 1)\\) এবং কখন \\((x + 1)\\) কোনো বহুপদীর উৎপাদক হয়?`,
+        back: `সব সহগের যোগফল \\(= 0\\) হলে \\((x-1)\\); জোড় ও বিজোড় ঘাতের সহগের যোগফল সমান হলে \\((x+1)\\)।`
+      },
+      {
+        id: 7,
+        tag: `দ্বিঘাত তুলনা · ২৪তম বনাম ১২তম বিসিএস`,
+        front: `\\(2x^2 + x - 15\\) এবং \\(2x^2 - x - 15\\)-এর উৎপাদক কী কী?`,
+        back: `প্রথমটি \\((x+3)(2x-5)\\) [২৪তম]; দ্বিতীয়টি \\((x-3)(2x+5)\\) [১২তম]।`
+      },
+      {
+        id: 8,
+        tag: `একটি উৎপাদক জানা থাকলে`,
+        front: `\\(x^2 + 5x - 84\\)-এর একটি উৎপাদক \\((x - 7)\\) হলে অপরটি কত?`,
+        back: `প্রথম ও শেষ পদ ভাগ: \\(x + (-84 \\div -7) = x + 12\\)`
+      },
+      {
+        id: 9,
+        tag: `গ.সা.গু ফাঁদ · ৪৪তম বিসিএস`,
+        front: `\\(6a^2bc\\) ও \\(4a^2b^2c^2\\)-এর গ.সা.গু এবং সংখ্যা-সহগের গ.সা.গু কত?`,
+        back: `রাশি দুটির গ.সা.গু \\(2a^2bc\\); কিন্তু কেবল সংখ্যা-সহগের গ.সা.গু \\(2\\)।`
+      },
+      {
+        id: 10,
+        tag: `ল.সা.গু ও গ.সা.গু · ৪৫তম বিসিএস`,
+        front: `\\(x^2y + xy^2\\) ও \\(x^2 + xy\\)-এর ল.সা.গু ও গ.সা.গু-এর গুণফল কত?`,
+        back: `\\(x(x+y) \\times xy(x+y) = x^2y(x+y)^2\\)`
+      },
+      {
+        id: 11,
+        tag: `তিন ঘনের সূত্র · বিশেষ শর্ত`,
+        front: `\\(a + b + c = 0\\) হলে \\(a^3 + b^3 + c^3\\)-এর মান কত?`,
+        back: `\\(3abc\\) (কারণ \\(a^3+b^3+c^3-3abc = (a+b+c)(\\dots)\\))`
+      },
+      {
+        id: 12,
+        tag: `মৌলিক ধারণা · উৎপাদকের সংজ্ঞা`,
+        front: `উৎপাদকে বিশ্লেষণ কাকে বলে? উদাহরণসহ বলুন।`,
+        back: `কোনো বীজগাণিতিক রাশিকে দুই বা ততোধিক সরল রাশির গুণফল আকারে প্রকাশ করাকে উৎপাদকে বিশ্লেষণ বলে; গুণফলের প্রতিটি রাশিকে মূল রাশির উৎপাদক বলে। যেমন \\(x^2 - 5x + 6 = (x - 2)(x - 3)\\)।`
+      },
+      {
+        id: 13,
+        tag: `পরীক্ষার পরিসংখ্যান · ৯টি প্রশ্ন`,
+        front: `১২তম থেকে ৫০তম বিসিএসে বহুপদী উৎপাদক থেকে কতটি প্রশ্ন এসেছে এবং কোন ধরন থেকে সর্বাধিক প্রশ্ন এসেছে?`,
+        back: `মোট ৯টি প্রশ্ন; মধ্যপদ বিভক্তি থেকে ৩টি, ভাগশেষ উপপাদ্য থেকে ২টি ও উৎপাদক উপপাদ্য থেকে ২টি — এই ৩ ধরন থেকেই ৭টি প্রশ্ন এসেছে।`
+      }
+    ];
+
+    let fcOrder = flashcardsData.map(function(_, idx) { return idx; });
+    let fcPos = 0;
+
+    function renderFlashcard() {
+      const item = flashcardsData[fcOrder[fcPos]];
+      const btn = document.getElementById('flashcard-btn');
+      const frontTag = document.getElementById('fc-front-tag');
+      const frontText = document.getElementById('fc-front-text');
+      const backText = document.getElementById('fc-back-text');
+      const counter = document.getElementById('fc-counter');
+      const masterBtn = document.getElementById('fc-master-btn');
+      const masterLabel = document.getElementById('fc-master-label');
+
+      if (!item || !btn) return;
+      btn.classList.remove('flipped');
+      if (frontTag) frontTag.textContent = item.tag;
+      if (frontText) frontText.innerHTML = item.front;
+      if (backText) backText.innerHTML = item.back;
+
+      const masteredCount = Array.isArray(appState.masteredCards) ? appState.masteredCards.length : 0;
+      if (counter) {
+        counter.textContent = `কার্ড ${toBn(fcPos + 1)} / ${toBn(fcOrder.length)} · আয়ত্ত হয়েছে: ${toBn(masteredCount)}টি`;
+      }
+
+      const isMastered = Array.isArray(appState.masteredCards) && appState.masteredCards.indexOf(item.id) !== -1;
+      if (masterBtn && masterLabel) {
+        masterBtn.classList.toggle('btn-primary', isMastered);
+        masterBtn.classList.toggle('btn-secondary', !isMastered);
+        masterLabel.textContent = isMastered ? 'আয়ত্ত করা হয়েছে' : 'আয়ত্ত হয়েছে চিহ্নিত করুন';
+      }
+
+      renderMathIn(btn);
+    }
+
+    function flipFlashcard() {
+      const btn = document.getElementById('flashcard-btn');
+      if (btn) btn.classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      fcPos = (fcPos + 1) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcPos = (fcPos - 1 + fcOrder.length) % fcOrder.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = fcOrder[i];
+        fcOrder[i] = fcOrder[j];
+        fcOrder[j] = tmp;
+      }
+      fcPos = 0;
+      renderFlashcard();
+    }
+
+    function toggleMasteredCard() {
+      const item = flashcardsData[fcOrder[fcPos]];
+      if (!item) return;
+      if (!Array.isArray(appState.masteredCards)) appState.masteredCards = [];
+      const idx = appState.masteredCards.indexOf(item.id);
+      if (idx === -1) {
+        appState.masteredCards.push(item.id);
+      } else {
+        appState.masteredCards.splice(idx, 1);
+      }
+      persistState();
+      renderFlashcard();
+    }
+
+    // ======= অধ্যায় ০৮: বিসিএস কুইজ =======
+    const quizData = [
+      {
+        exam: `৫০তম বিসিএস`,
+        q: `\\(x^4 - 2x + 1\\)-কে \\((x - 3)\\) দিয়ে ভাগ করলে ভাগশেষ কত হবে?`,
+        options: [`৮১`, `৭৬`, `০`, `১৩`],
+        correct: 1,
+        explanation: `ভাগশেষ উপপাদ্য অনুসারে \\(x = 3\\) বসালে ভাগশেষ \\(= f(3) = 3^4 - 2(3) + 1 = 81 - 6 + 1 = 76\\)।`
+      },
+      {
+        exam: `৫০তম বিসিএস`,
+        q: `\\(x^2 - (p + q)x + pq = 0\\)-এর সমাধান সেট নিচের কোনটি?`,
+        options: [`\\(\\{-p, -q\\}\\)`, `\\(\\{p, -q\\}\\)`, `\\(\\{p, q\\}\\)`, `\\(\\{p + q\\}\\)`],
+        correct: 2,
+        explanation: `\\(x^2 - px - qx + pq = 0 \\Rightarrow (x - p)(x - q) = 0\\); তাই \\(x = p\\) অথবা \\(q\\), সমাধান সেট \\(\\{p, q\\}\\)।`
+      },
+      {
+        exam: `৪৭তম বিসিএস`,
+        q: `\\(5x^3 - 2x^2 + x + k\\)-এর একটি উৎপাদক \\((x - 3)\\) হলে \\(k\\)-এর মান কত?`,
+        options: [`১২০`, `-১২০`, `১১৪`, `-১১৪`],
+        correct: 1,
+        explanation: `উৎপাদক উপপাদ্য অনুযায়ী \\(f(3) = 0\\)। তাই \\(5(27) - 2(9) + 3 + k = 0 \\Rightarrow 135 - 18 + 3 + k = 0 \\Rightarrow k = -120\\)।`
+      },
+      {
+        exam: `৪৫তম বিসিএস`,
+        q: `\\(x^2y + xy^2\\) এবং \\(x^2 + xy\\) রাশিদ্বয়ের ল.সা.গু এবং গ.সা.গু-এর গুণফল কত?`,
+        options: [`\\(x^2y^2(x+y)\\)`, `\\(xy(x^2+y^2)\\)`, `\\(x^2y(x+y)^2\\)`, `\\(xy^2(x^2+y)\\)`],
+        correct: 2,
+        explanation: `\\(xy(x+y)\\) ও \\(x(x+y)\\)-এর গ.সা.গু \\(= x(x+y)\\) এবং ল.সা.গু \\(= xy(x+y)\\); গুণফল \\(= x^2y(x+y)^2\\)।`
+      },
+      {
+        exam: `৪৪তম বিসিএস`,
+        q: `\\(6a^2bc\\) এবং \\(4a^2b^2c^2\\)-এর সংখ্যা-সহগের গ.সা.গু নিচের কোনটি?`,
+        options: [`\\(a^2bc\\)`, `\\(2a^2bc\\)`, `\\(2a^2b^2c^2\\)`, `কোনোটিই নয়`],
+        correct: 3,
+        explanation: `রাশি দুটির গ.সা.গু \\(2a^2bc\\), কিন্তু প্রশ্নে কেবল সংখ্যা-সহগের গ.সা.গু চাওয়া হয়েছে। ৬ ও ৪-এর গ.সা.গু ২, যা অপশনে না থাকায় উত্তর "কোনোটিই নয়"।`
+      },
+      {
+        exam: `৩২তম ও ২৬তম বিসিএস`,
+        q: `\\(x^2 - y^2 + 2y - 1\\)-এর একটি উৎপাদক কোনটি?`,
+        options: [`\\(x + y + 1\\)`, `\\(x - y\\)`, `\\(x + y - 1\\)`, `\\(x - y - 1\\)`],
+        correct: 2,
+        explanation: `\\(x^2 - (y^2 - 2y + 1) = x^2 - (y - 1)^2 = (x + y - 1)(x - y + 1)\\); তাই একটি উৎপাদক \\(x + y - 1\\)।`
+      },
+      {
+        exam: `৩১তম বিসিএস`,
+        q: `\\(x^3 - x^2\\)-কে \\((x - 2)\\) দ্বারা ভাগ করলে ভাগশেষ কত থাকবে?`,
+        options: [`২`, `৪`, `৬`, `৮`],
+        correct: 1,
+        explanation: `ভাগশেষ \\(= f(2) = 2^3 - 2^2 = 8 - 4 = 4\\)।`
+      },
+      {
+        exam: `৩০তম ও ১১তম বিসিএস`,
+        q: `\\(3x^3 + 2x^2 - 21x - 20\\) রাশিটির একটি উৎপাদক হচ্ছে—`,
+        options: [`\\(x + 2\\)`, `\\(x - 2\\)`, `\\(x + 1\\)`, `\\(x - 1\\)`],
+        correct: 2,
+        explanation: `জোড় ঘাতের সহগ \\(2 + (-20) = -18\\) ও বিজোড় ঘাতের সহগ \\(3 + (-21) = -18\\) সমান; তাই \\(f(-1) = 0\\) এবং \\((x + 1)\\) একটি উৎপাদক।`
+      },
+      {
+        exam: `২৪তম বিসিএস`,
+        q: `\\(2x^2 + x - 15\\)-এর উৎপাদক কোনটি?`,
+        options: [`\\((x + 3)(2x - 5)\\)`, `\\((x - 3)(2x - 5)\\)`, `\\((x + 3)(2x + 5)\\)`, `\\((2x + 5)(x - 3)\\)`],
+        correct: 0,
+        explanation: `\\(ac = -30, b = +1\\): সংখ্যা দুটি \\(+6\\) ও \\(-5\\)। তাই \\(2x^2 + 6x - 5x - 15 = (x + 3)(2x - 5)\\)।`
+      },
+      {
+        exam: `১২তম বিসিএস`,
+        q: `\\(2x^2 - x - 15\\)-এর উৎপাদক হবে—`,
+        options: [`\\((x + 6)(x - 5)\\)`, `\\((x - 5)(x - 6)\\)`, `\\((x + 3)(2x - 5)\\)`, `\\((2x + 5)(x - 3)\\)`],
+        correct: 3,
+        explanation: `\\(ac = -30, b = -1\\): সংখ্যা দুটি \\(-6\\) ও \\(+5\\)। তাই \\(2x^2 - 6x + 5x - 15 = (2x + 5)(x - 3)\\)।`
+      },
+      {
+        exam: `১২তম বিসিএস`,
+        q: `\\(a^4 + 4\\)-এর উৎপাদক কী কী?`,
+        options: [
+          `\\((a^2+2a+2)(a^2-2a-2)\\)`,
+          `\\((a^2+2a+2)(a^2-2a+2)\\)`,
+          `\\((a^2-2a+2)(a^2+2a-2)\\)`,
+          `\\((a^2-2a-2)(a^2-2a+2)\\)`
+        ],
+        correct: 1,
+        explanation: `বর্গ পূর্ণ করে: \\((a^2+2)^2 - (2a)^2 = (a^2 + 2a + 2)(a^2 - 2a + 2)\\)। \\(a=1\\) বসালে \\(5 = 5 \\times 1\\) মেলে।`
+      },
+      {
+        exam: `১৫তম প্রভাষক নিবন্ধন-১৯`,
+        q: `\\(-4a^2 + 23a + 6\\)-এর উৎপাদক কোনটি?`,
+        options: [`\\((6 - a)(4a - 1)\\)`, `\\((a - 6)(4a + 1)\\)`, `\\((a - 6)(4a - 1)\\)`, `\\((6 - a)(4a + 1)\\)`],
+        correct: 3,
+        explanation: `\\(-4a^2 + 24a - a + 6 = -4a(a - 6) - 1(a - 6) = -(a - 6)(4a + 1) = (6 - a)(4a + 1)\\)।`
+      },
+      {
+        exam: `পাঠ্য উদাহরণ`,
+        q: `\\(x^2 - 5x + 6\\)-এর উৎপাদক কোনটি?`,
+        options: [`\\((x - 2)(x - 3)\\)`, `\\((x + 2)(x + 3)\\)`, `\\((x - 2)(x + 3)\\)`, `\\((x + 2)(x - 3)\\)`],
+        correct: 0,
+        explanation: `গুণ করে যাচাই করুন: \\((x - 2)(x - 3) = x^2 - 5x + 6\\)।`
+      },
+      {
+        exam: `পাঠ্য উদাহরণ`,
+        q: `\\(-x^3 + 2x^5 - 1\\)-এর মাত্রা কত?`,
+        options: [`৩`, `৫`, `২`, `১`],
+        correct: 1,
+        explanation: `মাত্রা হলো চলকের সর্বোচ্চ ঘাত; এখানে সর্বোচ্চ ঘাত ৫।`
+      },
+      {
+        exam: `পাঠ্য উদাহরণ`,
+        q: `\\(2x^3 - 5x + 6\\) রাশিতে ধ্রুবপদ কত?`,
+        options: [`২`, `-৫`, `৬`, `৩`],
+        correct: 2,
+        explanation: `ধ্রুবপদ হলো চলকহীন পদ; এখানে ধ্রুবপদ ৬।`
+      },
+      {
+        exam: `পাঠ্য সূত্র`,
+        q: `\\(a^3 + b^3\\)-এর উৎপাদকে বিশ্লেষিত রূপ কোনটি?`,
+        options: [`\\((a + b)(a^2 - ab + b^2)\\)`, `\\((a - b)(a^2 + ab + b^2)\\)`, `\\((a + b)(a^2 + ab + b^2)\\)`, `\\((a - b)(a^2 - ab + b^2)\\)`],
+        correct: 0,
+        explanation: `ঘনের যোগফলের সূত্র: \\(a^3 + b^3 = (a + b)(a^2 - ab + b^2)\\)।`
+      },
+      {
+        exam: `১৬তম শিক্ষক নিবন্ধন-১৯`,
+        q: `\\(x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - 3)\\) হলে নিচের কোনটি এর উৎপাদক হতে পারে না?`,
+        options: [`\\((x - 1)\\)`, `\\((x - 2)\\)`, `\\((x - 3)\\)`, `\\((x - 4)\\)`],
+        correct: 3,
+        explanation: `রাশিটি \\((x - 1)(x - 2)(x - 3)\\) আকারে ভাঙে; তাই \\((x - 4)\\) এর উৎপাদক হতে পারে না।`
+      },
+      {
+        exam: `১৬তম প্রভাষক নিবন্ধন-১৯`,
+        q: `\\(x^2 - 3x\\), \\(x^2 - 9\\) ও \\(x^2 - 4x + 3\\)-এর গ.সা.গু কত?`,
+        options: [`\\((x + 3)\\)`, `\\((x - 3)\\)`, `\\((x - 1)\\)`, `\\(x\\)`],
+        correct: 1,
+        explanation: `তিনটি রাশি ভাঙলে: \\(x(x - 3)\\), \\((x + 3)(x - 3)\\), \\((x - 3)(x - 1)\\); সাধারণ উৎপাদক \\((x - 3)\\)।`
+      },
+      {
+        exam: `পাঠ্য সূত্র`,
+        q: `\\(x^n - a^n\\) সর্বদা কোন রাশি দ্বারা বিভাজ্য?`,
+        options: [`\\((x + a)\\)`, `\\((x - a)\\)`, `\\((x^2 - a^2)\\)`, `উপরের কোনোটিই না`],
+        correct: 1,
+        explanation: `সূত্র অনুসারে \\(x^n - a^n\\) সর্বদা \\((x - a)\\) দ্বারা বিভাজ্য।`
+      },
+      {
+        exam: `পাঠ্য উদাহরণ`,
+        q: `\\(999 \\times 1001\\)-এর মান কত?`,
+        options: [`৯৯৯৯৯৯`, `৯৯৯৯৯`, `১০০০০০১`, `৯৯৯০০৯`],
+        correct: 0,
+        explanation: `বর্গের অন্তর: \\(999 \\times 1001 = (1000 - 1)(1000 + 1) = 1000^2 - 1 = 999999\\)।`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+      const letters = ['ক', 'খ', 'গ', 'ঘ'];
+      let html = '';
+
+      quizData.forEach(function(item, qIdx) {
+        const chosen = appState.quizAnswers && appState.quizAnswers[qIdx] !== undefined ? Number(appState.quizAnswers[qIdx]) : null;
+        const isAnswered = chosen !== null;
+
+        html += `<article class="quiz-card" id="quiz-card-${qIdx}">`;
+        html += `<div class="quiz-q-head"><p class="quiz-q-title">${toBn(qIdx + 1)}। ${item.q}</p><span class="quiz-exam-tag">${item.exam}</span></div>`;
+        html += `<div class="quiz-options">`;
+
+        item.options.forEach(function(opt, oIdx) {
+          let cls = 'quiz-opt-btn';
+          if (isAnswered) {
+            if (oIdx === item.correct) cls += ' correct';
+            else if (oIdx === chosen) cls += ' wrong';
+          }
+          html += `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuiz(${qIdx}, ${oIdx})"><strong>${letters[oIdx]}.</strong> <span>${opt}</span></button>`;
+        });
+
+        html += `</div>`;
+        if (isAnswered) {
+          const ok = chosen === item.correct;
+          html += `<div class="quiz-feedback show ${ok ? 'ok' : 'bad'}"><strong>${ok ? 'সঠিক উত্তর!' : 'ভুল উত্তর।'}</strong> ${item.explanation}</div>`;
+        }
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+      updateQuizStats();
+      renderMathIn(container);
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (!appState.quizAnswers) appState.quizAnswers = {};
+      if (appState.quizAnswers[qIdx] !== undefined) return;
+      appState.quizAnswers[qIdx] = oIdx;
+      persistState();
+      renderQuiz();
+    }
+
+    function updateQuizStats() {
+      const answers = appState.quizAnswers || {};
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      for (let i = 0; i < quizData.length; i++) {
+        if (answers[i] !== undefined) {
+          answered++;
+          if (Number(answers[i]) === quizData[i].correct) correct++;
+          else wrong++;
+        }
+      }
+      const pct = answered > 0 ? Math.round((correct / quizData.length) * 100) : 0;
+
+      const elAns = document.getElementById('q-answered');
+      const elCor = document.getElementById('q-correct');
+      const elWrg = document.getElementById('q-wrong');
+      const elPct = document.getElementById('q-percent');
+      if (elAns) elAns.textContent = toBn(answered);
+      if (elCor) elCor.textContent = toBn(correct);
+      if (elWrg) elWrg.textContent = toBn(wrong);
+      if (elPct) elPct.textContent = toBn(pct) + '%';
+
+      const sumBox = document.getElementById('quiz-summary-box');
+      const sumTxt = document.getElementById('quiz-summary-text');
+      if (sumBox && sumTxt) {
+        if (answered === quizData.length) {
+          sumBox.style.display = 'block';
+          sumTxt.textContent = `অভিনন্দন! আপনি সবগুলো (${toBn(quizData.length)}টি) প্রশ্নের উত্তর দিয়েছেন। মোট সঠিক: ${toBn(correct)}টি, ভুল: ${toBn(wrong)}টি, চূড়ান্ত স্কোর: ${toBn(pct)}%।`;
+        } else {
+          sumBox.style.display = 'none';
+        }
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'নিশ্চিত করতে আবার ক্লিক করুন';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i> কুইজ রিসেট করুন`;
+      appState.quizAnswers = {};
+      persistState();
+      renderQuiz();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // ======= অধ্যায় ০৯: অনুসন্ধানযোগ্য সূত্র ও তথ্যের সারণি =======
+    const formulaTableData = [
+      { cat: `সূত্র`, expr: `\\(a^2 - b^2\\)`, res: `\\((a+b)(a-b)\\)`, note: `বর্গের অন্তর (২৬/৩২তম বিসিএস-এর ভিত্তি)` },
+      { cat: `সূত্র`, expr: `\\(a^3 + b^3\\)`, res: `\\((a+b)(a^2-ab+b^2)\\)`, note: `ঘনের যোগফল: একই, উল্টো, সবসময় যোগ` },
+      { cat: `সূত্র`, expr: `\\(a^3 - b^3\\)`, res: `\\((a-b)(a^2+ab+b^2)\\)`, note: `ঘনের বিয়োগফল: প্রথম বন্ধনীতে (-), মাঝে (+ab)` },
+      { cat: `সূত্র`, expr: `\\(a^4 + 4b^4\\) (সোফি জারমেইন)`, res: `\\((a^2+2ab+2b^2)(a^2-2ab+2b^2)\\)`, note: `\\(b=1\\) হলে ১২তম বিসিএসের \\(a^4+4\\)` },
+      { cat: `সূত্র`, expr: `\\(a^4 + a^2b^2 + b^4\\)`, res: `\\((a^2+ab+b^2)(a^2-ab+b^2)\\)`, note: `\\(b=1\\) হলে \\(x^4+x^2+1\\)` },
+      { cat: `সূত্র`, expr: `\\(a+b+c=0\\) হলে \\(a^3+b^3+c^3\\)`, res: `\\(3abc\\)`, note: `তিন ঘনের অভেদ থেকে প্রাপ্ত শর্ত` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(x^4 - 2x + 1 \\div (x - 3)\\)`, res: `ভাগশেষ ৭৬`, note: `৫০তম বিসিএস · \\(f(3) = 81 - 6 + 1\\)` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(x^2 - (p+q)x + pq = 0\\)`, res: `সমাধান সেট \\(\\{p, q\\}\\)`, note: `৫০তম বিসিএস · মধ্যপদ বিভক্তি` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(5x^3 - 2x^2 + x + k\\); উৎপাদক \\(x-3\\)`, res: `\\(k = -120\\)`, note: `৪৭তম বিসিএস · \\(f(3) = 120 + k = 0\\)` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(x^3 - x^2 \\div (x - 2)\\)`, res: `ভাগশেষ ৪`, note: `৩১তম বিসিএস · \\(f(2) = 8 - 4\\)` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(3x^3 + 2x^2 - 21x - 20\\)`, res: `উৎপাদক \\(x + 1\\)`, note: `৩০তম ও ১১তম বিসিএস · জোড়=বিজোড় সহগ` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(x^2 - y^2 + 2y - 1\\)`, res: `\\((x+y-1)(x-y+1)\\)`, note: `৩২তম ও ২৬তম বিসিএস · \\(x^2-(y-1)^2\\)` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(2x^2 + x - 15\\)`, res: `\\((x+3)(2x-5)\\)`, note: `২৪তম বিসিএস · গুণফল -৩০, যোগফল +১` },
+      { cat: `বিসিএস প্রশ্ন`, expr: `\\(2x^2 - x - 15\\)`, res: `\\((2x+5)(x-3)\\)`, note: `১২তম বিসিএস · গুণফল -৩০, যোগফল -১` },
+      { cat: `ভাগশেষ ও উপপাদ্য`, expr: `\\(f(x)\\)-কে \\((x + a)\\) দিয়ে ভাগ`, res: `ভাগশেষ \\(f(-a)\\)`, note: `যোগ চিহ্নের ভাজকে উল্টো চিহ্ন বসে` },
+      { cat: `ভাগশেষ ও উপপাদ্য`, expr: `\\(f(x)\\)-কে \\((ax - b)\\) দিয়ে ভাগ`, res: `ভাগশেষ \\(f(b/a)\\)`, note: `\\(2x-1\\) হলে \\(f(1/2)\\); \\(3x+2\\) হলে \\(f(-2/3)\\)` },
+      { cat: `ভাগশেষ ও উপপাদ্য`, expr: `\\(f(a) = 0\\)`, res: `\\((x - a)\\) একটি উৎপাদক`, note: `উৎপাদক উপপাদ্য` },
+      { cat: `শর্টকাট`, expr: `সব সহগের যোগফল \\(= 0\\)`, res: `\\((x - 1)\\) উৎপাদক`, note: `২ সেকেন্ডের পরীক্ষা (\\(2x^4-5x^3+6x^2-5x+2\\))` },
+      { cat: `শর্টকাট`, expr: `জোড় সহগ = বিজোড় সহগ`, res: `\\((x + 1)\\) উৎপাদক`, note: `২ সেকেন্ডের পরীক্ষা (৩০তম বিসিএস)` },
+      { cat: `শর্টকাট`, expr: `\\(b^2 - 4ac\\) পূর্ণবর্গ`, res: `মূলদ সহগে ভাঙে`, note: `পূর্ণবর্গ না হলে মধ্যপদে ভাঙবে না` },
+      { cat: `ল.সা.গু ও গ.সা.গু`, expr: `\\(6a^2bc\\) ও \\(4a^2b^2c^2\\)`, res: `গ.সা.গু \\(2a^2bc\\); সহগের গ.সা.গু ২`, note: `৪৪তম বিসিএস-এর দুটি আলাদা প্রশ্ন` },
+      { cat: `ল.সা.গু ও গ.সা.গু`, expr: `\\(x^2y+xy^2\\) ও \\(x^2+xy\\)`, res: `ল.সা.গু × গ.সা.গু \\(= x^2y(x+y)^2\\)`, note: `৪৫তম বিসিএস · দুটি রাশির গুণফল সূত্র` }
+    ];
+
+    let activeTableCat = 'সব';
+
+
+    function labelTableCells() {
+      document.querySelectorAll('table').forEach(function(tbl) {
+        const heads = Array.from(tbl.querySelectorAll('thead th')).map(function(th) { return th.textContent.trim(); });
+        if (!heads.length) return;
+        tbl.querySelectorAll('tbody tr').forEach(function(tr) {
+          Array.from(tr.children).forEach(function(td, idx) {
+            if (heads[idx]) td.setAttribute('data-label', heads[idx]);
+          });
+        });
+      });
+    }
+
+    function setTableCategory(cat, btn) {
+      activeTableCat = cat;
+      const row = document.getElementById('table-filter-row');
+      if (row) {
+        row.querySelectorAll('.chip-btn').forEach(function(b) { b.classList.remove('active'); });
+      }
+      if (btn) btn.classList.add('active');
+      filterFormulaTable();
+    }
+
+    function filterFormulaTable() {
+      const input = document.getElementById('formula-search');
+      const tbody = document.getElementById('formula-table-body');
+      const emptyMsg = document.getElementById('table-empty-msg');
+      if (!tbody) return;
+
+      const query = input ? input.value.trim().toLowerCase() : '';
+      const filtered = formulaTableData.filter(function(row) {
+        const matchCat = activeTableCat === 'সব' || row.cat === activeTableCat;
+        if (!matchCat) return false;
+        if (!query) return true;
+        const combined = (row.cat + ' ' + row.expr + ' ' + row.res + ' ' + row.note).toLowerCase();
+        return combined.indexOf(query) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        if (emptyMsg) emptyMsg.style.display = 'block';
+        return;
+      }
+
+      if (emptyMsg) emptyMsg.style.display = 'none';
+      tbody.innerHTML = filtered.map(function(row) {
+        return `<tr>
+          <td><span class="status-badge status-no">${row.cat}</span></td>
+          <td><strong>${row.expr}</strong></td>
+          <td>${row.res}</td>
+          <td style="color:var(--on-surface-variant);">${row.note}</td>
+        </tr>`;
+      }).join('');
+
+      renderMathIn(tbody);
+      labelTableCells();
+    }
+
+    // স্ক্রল-স্পাই সেকশন হাইলাইট
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('.content-section');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        if (appState.viewMode !== 'all') return;
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            appState.activeSection = entry.target.id;
+            setActiveNavTab(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.01 });
+
+      sections.forEach(function(sec) { observer.observe(sec); });
+    }
+
+    // অ্যাপ শুরু (Initialization)
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme === 'dark' || saved.theme === 'light') appState.theme = saved.theme;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (Array.isArray(saved.checklist)) appState.checklist = saved.checklist;
+          }
+        } catch (e) {
+          // ডিফল্ট স্টেট রাখি
+        }
+      }
+
+      applyTheme(appState.theme);
+      restoreChecklist();
+      analyzeQuadratic();
+      renderSyntheticDivision();
+      renderFlashcard();
+      renderQuiz();
+      filterFormulaTable();
+      renderMathIn(document.body);
+      initScrollSpy();
+      updateScrollProgress();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
