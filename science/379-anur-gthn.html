@@ -1306,15 +1306,15 @@ table.data-table tbody tr:hover {
   <nav class="chip-nav" aria-label="দ্রুত অধ্যায় নেভিগেশন">
     <div class="chip-nav-inner">
       <span class="chip-nav-label">দ্রুত যান:</span>
-      <button type="button" class="jump-chip is-active" data-chip="overview" onclick="jumpToSection('overview')">সারসংক্ষেপ</button>
-      <button type="button" class="jump-chip" data-chip="sec1" onclick="jumpToSection('sec1')">পরমাণু ও কণিকা</button>
-      <button type="button" class="jump-chip" data-chip="sec2" onclick="jumpToSection('sec2')">সংখ্যা ও আপেক্ষিক ভর</button>
-      <button type="button" class="jump-chip" data-chip="sec3" onclick="jumpToSection('sec3')">আইসোটোপ পরিবার</button>
-      <button type="button" class="jump-chip" data-chip="sec4" onclick="jumpToSection('sec4')">ইলেকট্রন ও পর্যায় সারণি</button>
-      <button type="button" class="jump-chip" data-chip="sec5" onclick="jumpToSection('sec5')">যোজনী ও সংকেত</button>
-      <button type="button" class="jump-chip" data-chip="timeline" onclick="jumpToSection('timeline')">কালপঞ্জি</button>
-      <button type="button" class="jump-chip" data-chip="flashcards" onclick="jumpToSection('flashcards')">ফ্ল্যাশকার্ড</button>
-      <button type="button" class="jump-chip" data-chip="quiz" onclick="jumpToSection('quiz')">২০ প্রশ্নের পরীক্ষা</button>
+      <button type="button" data-spy-target="overview" class="jump-chip is-active" data-chip="overview" onclick="jumpToSection('overview')">সারসংক্ষেপ</button>
+      <button type="button" data-spy-target="sec1" class="jump-chip" data-chip="sec1" onclick="jumpToSection('sec1')">পরমাণু ও কণিকা</button>
+      <button type="button" data-spy-target="sec2" class="jump-chip" data-chip="sec2" onclick="jumpToSection('sec2')">সংখ্যা ও আপেক্ষিক ভর</button>
+      <button type="button" data-spy-target="sec3" class="jump-chip" data-chip="sec3" onclick="jumpToSection('sec3')">আইসোটোপ পরিবার</button>
+      <button type="button" data-spy-target="sec4" class="jump-chip" data-chip="sec4" onclick="jumpToSection('sec4')">ইলেকট্রন ও পর্যায় সারণি</button>
+      <button type="button" data-spy-target="sec5" class="jump-chip" data-chip="sec5" onclick="jumpToSection('sec5')">যোজনী ও সংকেত</button>
+      <button type="button" data-spy-target="timeline" class="jump-chip" data-chip="timeline" onclick="jumpToSection('timeline')">কালপঞ্জি</button>
+      <button type="button" data-spy-target="flashcards" class="jump-chip" data-chip="flashcards" onclick="jumpToSection('flashcards')">ফ্ল্যাশকার্ড</button>
+      <button type="button" data-spy-target="quiz" class="jump-chip" data-chip="quiz" onclick="jumpToSection('quiz')">২০ প্রশ্নের পরীক্ষা</button>
     </div>
   </nav>
 
@@ -3292,5 +3292,28 @@ window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
   }
 })();
 </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.chip-nav button.jump-chip');
+  var targets = document.querySelectorAll('.tab-panel');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^panel-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

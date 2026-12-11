@@ -825,20 +825,20 @@
 
     <nav class="sticky-nav" aria-label="অধ্যায় ও অনুশীলন নেভিগেশন">
       <div class="nav-chips" id="nav-tabs" role="tablist">
-        <button type="button" class="nav-chip active" data-tab="overview" onclick="switchTab('overview')">সারসংক্ষেপ</button>
-        <button type="button" class="nav-chip" data-tab="sec1" onclick="switchTab('sec1')">১. কোয়ান্টাম</button>
-        <button type="button" class="nav-chip" data-tab="sec2" onclick="switchTab('sec2')">২. আপেক্ষিকতা</button>
-        <button type="button" class="nav-chip" data-tab="sec3" onclick="switchTab('sec3')">৩. ফটোইলেকট্রিক</button>
-        <button type="button" class="nav-chip" data-tab="sec4" onclick="switchTab('sec4')">৪. এক্স-রে</button>
-        <button type="button" class="nav-chip" data-tab="sec5" onclick="switchTab('sec5')">৫. তেজস্ক্রিয়তা</button>
-        <button type="button" class="nav-chip" data-tab="sec6" onclick="switchTab('sec6')">৬. কাজ ও শক্তি</button>
-        <button type="button" class="nav-chip" data-tab="sec7" onclick="switchTab('sec7')">৭. শক্তির উৎস</button>
-        <button type="button" class="nav-chip" data-tab="sec8" onclick="switchTab('sec8')">৮. পারমাণবিক চুল্লি</button>
-        <button type="button" class="nav-chip" data-tab="sec9" onclick="switchTab('sec9')">৯. জীবাশ্ম জ্বালানি</button>
-        <button type="button" class="nav-chip" data-tab="sec10" onclick="switchTab('sec10')">১০. বাঙালি বিজ্ঞানী</button>
-        <button type="button" class="nav-chip highlight-chip" data-tab="flashcards" onclick="switchTab('flashcards')">ফ্ল্যাশকার্ড</button>
-        <button type="button" class="nav-chip highlight-chip" data-tab="quiz" onclick="switchTab('quiz')">কুইজ (২০ প্রশ্ন)</button>
-        <button type="button" class="nav-chip" data-tab="all" onclick="switchTab('all')">সব একসাথে</button>
+        <button type="button" data-spy-target="overview" class="nav-chip active" data-tab="overview" onclick="switchTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" data-spy-target="sec1" class="nav-chip" data-tab="sec1" onclick="switchTab('sec1')">১. কোয়ান্টাম</button>
+        <button type="button" data-spy-target="sec2" class="nav-chip" data-tab="sec2" onclick="switchTab('sec2')">২. আপেক্ষিকতা</button>
+        <button type="button" data-spy-target="sec3" class="nav-chip" data-tab="sec3" onclick="switchTab('sec3')">৩. ফটোইলেকট্রিক</button>
+        <button type="button" data-spy-target="sec4" class="nav-chip" data-tab="sec4" onclick="switchTab('sec4')">৪. এক্স-রে</button>
+        <button type="button" data-spy-target="sec5" class="nav-chip" data-tab="sec5" onclick="switchTab('sec5')">৫. তেজস্ক্রিয়তা</button>
+        <button type="button" data-spy-target="sec6" class="nav-chip" data-tab="sec6" onclick="switchTab('sec6')">৬. কাজ ও শক্তি</button>
+        <button type="button" data-spy-target="sec7" class="nav-chip" data-tab="sec7" onclick="switchTab('sec7')">৭. শক্তির উৎস</button>
+        <button type="button" data-spy-target="sec8" class="nav-chip" data-tab="sec8" onclick="switchTab('sec8')">৮. পারমাণবিক চুল্লি</button>
+        <button type="button" data-spy-target="sec9" class="nav-chip" data-tab="sec9" onclick="switchTab('sec9')">৯. জীবাশ্ম জ্বালানি</button>
+        <button type="button" data-spy-target="sec10" class="nav-chip" data-tab="sec10" onclick="switchTab('sec10')">১০. বাঙালি বিজ্ঞানী</button>
+        <button type="button" data-spy-target="flashcards" class="nav-chip highlight-chip" data-tab="flashcards" onclick="switchTab('flashcards')">ফ্ল্যাশকার্ড</button>
+        <button type="button" data-spy-target="quiz" class="nav-chip highlight-chip" data-tab="quiz" onclick="switchTab('quiz')">কুইজ (২০ প্রশ্ন)</button>
+        <button type="button" data-spy-target="all" class="nav-chip" data-tab="all" onclick="switchTab('all')">সব একসাথে</button>
       </div>
     </nav>
 
@@ -2274,5 +2274,28 @@ function renderQuiz() {
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-nav button.nav-chip');
+  var targets = document.querySelectorAll('.tab-panel');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^panel-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

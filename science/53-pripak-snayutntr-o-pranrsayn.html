@@ -1107,7 +1107,13 @@
         scroll-behavior: auto !important;
       }
     }
-  </style>
+  
+.nav-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+</style>
 </head>
 <body>
   <div class="scroll-progress-wrap" aria-hidden="true">
@@ -1158,12 +1164,12 @@
       <!-- Sticky Navigation Chips -->
       <nav class="sticky-nav" aria-label="অধ্যায়ভিত্তিক নেভিগেশন">
         <div class="nav-chips-wrap" role="tablist" aria-label="বিষয়সমূহ">
-          <button type="button" class="nav-chip" id="tab-btn-summary" role="tab" aria-selected="true" aria-controls="panel-summary" onclick="switchTab('summary')">সারসংক্ষেপ</button>
-          <button type="button" class="nav-chip" id="tab-btn-digestive" role="tab" aria-selected="false" aria-controls="panel-digestive" onclick="switchTab('digestive')">পরিপাকতন্ত্র ও পরিপাক প্রক্রিয়া</button>
-          <button type="button" class="nav-chip" id="tab-btn-nervous" role="tab" aria-selected="false" aria-controls="panel-nervous" onclick="switchTab('nervous')">স্নায়ুতন্ত্র ও মস্তিষ্ক</button>
-          <button type="button" class="nav-chip" id="tab-btn-hormone" role="tab" aria-selected="false" aria-controls="panel-hormone" onclick="switchTab('hormone')">হরমোন ও অন্তঃক্ষরা গ্রন্থি</button>
-          <button type="button" class="nav-chip" id="tab-btn-biochem" role="tab" aria-selected="false" aria-controls="panel-biochem" onclick="switchTab('biochem')">প্রাণরসায়ন ও এনজাইম</button>
-          <button type="button" class="nav-chip nav-chip-quiz" onclick="jumpToQuiz()">এমসিকিউ কুইজ (২০টি)</button>
+          <button type="button" data-spy-target="summary" class="nav-chip" id="tab-btn-summary" role="tab" aria-selected="true" aria-controls="panel-summary" onclick="switchTab('summary')">সারসংক্ষেপ</button>
+          <button type="button" data-spy-target="digestive" class="nav-chip" id="tab-btn-digestive" role="tab" aria-selected="false" aria-controls="panel-digestive" onclick="switchTab('digestive')">পরিপাকতন্ত্র ও পরিপাক প্রক্রিয়া</button>
+          <button type="button" data-spy-target="nervous" class="nav-chip" id="tab-btn-nervous" role="tab" aria-selected="false" aria-controls="panel-nervous" onclick="switchTab('nervous')">স্নায়ুতন্ত্র ও মস্তিষ্ক</button>
+          <button type="button" data-spy-target="hormone" class="nav-chip" id="tab-btn-hormone" role="tab" aria-selected="false" aria-controls="panel-hormone" onclick="switchTab('hormone')">হরমোন ও অন্তঃক্ষরা গ্রন্থি</button>
+          <button type="button" data-spy-target="biochem" class="nav-chip" id="tab-btn-biochem" role="tab" aria-selected="false" aria-controls="panel-biochem" onclick="switchTab('biochem')">প্রাণরসায়ন ও এনজাইম</button>
+          <button type="button" data-spy-target="quiz-studio" class="nav-chip nav-chip-quiz" onclick="jumpToQuiz()">এমসিকিউ কুইজ (২০টি)</button>
         </div>
       </nav>
 
@@ -2856,5 +2862,28 @@
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-nav button.nav-chip');
+  var targets = document.querySelectorAll('.tab-panel, #quiz-studio');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^panel-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

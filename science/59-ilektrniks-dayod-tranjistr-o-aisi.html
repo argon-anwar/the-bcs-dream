@@ -1113,25 +1113,25 @@ button, input, select, textarea {
   <!-- Sticky Navigation Chips -->
   <nav class="sticky-chips-wrap" aria-label="দ্রুত নেভিগেশন চিপস">
     <div class="chips-row" id="sticky-chips">
-      <button type="button" class="nav-chip is-active" data-target-tab="tab-overview" onclick="switchTab('tab-overview', true)">
+      <button type="button" data-spy-target="tab-overview" class="nav-chip is-active" data-target-tab="tab-overview" onclick="switchTab('tab-overview', true)">
         <span class="chip-num">০১</span> সারসংক্ষেপ ও পরিবাহিতা
       </button>
-      <button type="button" class="nav-chip" data-target-tab="tab-diode" onclick="switchTab('tab-diode', true)">
+      <button type="button" data-spy-target="tab-diode" class="nav-chip" data-target-tab="tab-diode" onclick="switchTab('tab-diode', true)">
         <span class="chip-num">০২</span> ডায়োড ও ডোপিং
       </button>
-      <button type="button" class="nav-chip" data-target-tab="tab-transistor" onclick="switchTab('tab-transistor', true)">
+      <button type="button" data-spy-target="tab-transistor" class="nav-chip" data-target-tab="tab-transistor" onclick="switchTab('tab-transistor', true)">
         <span class="chip-num">০৩</span> ট্রানজিস্টর ও অ্যামপ্লিফায়ার
       </button>
-      <button type="button" class="nav-chip" data-target-tab="tab-ic" onclick="switchTab('tab-ic', true)">
+      <button type="button" data-spy-target="tab-ic" class="nav-chip" data-target-tab="tab-ic" onclick="switchTab('tab-ic', true)">
         <span class="chip-num">০৪</span> আইসি ও মাইক্রোপ্রসেসর
       </button>
-      <button type="button" class="nav-chip" data-target-tab="tab-power" onclick="switchTab('tab-power', true)">
+      <button type="button" data-spy-target="tab-power" class="nav-chip" data-target-tab="tab-power" onclick="switchTab('tab-power', true)">
         <span class="chip-num">০৫</span> পাওয়ার, যন্ত্র ও বিসিএস প্রশ্ন
       </button>
-      <button type="button" class="nav-chip" data-target-tab="tab-flashcards" onclick="switchTab('tab-flashcards', true)">
+      <button type="button" data-spy-target="tab-flashcards" class="nav-chip" data-target-tab="tab-flashcards" onclick="switchTab('tab-flashcards', true)">
         <span class="chip-num"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg></span> ফ্ল্যাশকার্ড (<span class="bn-num">১৫</span>)
       </button>
-      <button type="button" class="nav-chip" data-target-tab="tab-quiz" onclick="switchTab('tab-quiz', true)">
+      <button type="button" data-spy-target="tab-quiz" class="nav-chip" data-target-tab="tab-quiz" onclick="switchTab('tab-quiz', true)">
         <span class="chip-num"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span> কুইজ (<span class="bn-num">২০</span>)
       </button>
     </div>
@@ -2686,5 +2686,28 @@ function updateHeaderStats() {
 // Start app
 document.addEventListener(`DOMContentLoaded`, initApp);
 </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-chips-wrap button.nav-chip');
+  var targets = document.querySelectorAll('.tab-panel');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

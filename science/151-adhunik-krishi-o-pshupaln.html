@@ -1172,14 +1172,14 @@
     </header>
   <nav class="sticky-chips-wrap" aria-label="দ্রুত নেভিগেশন চিপস">
     <div class="chips-row" id="sticky-chips">
-      <button type="button" class="tab-btn is-active" data-tab="summary" onclick="switchTab('summary')">এক নজরে ও সারসংক্ষেপ</button>
-      <button type="button" class="tab-btn" data-tab="crops" onclick="switchTab('crops')">শস্য, মাটি ও সার</button>
-      <button type="button" class="tab-btn" data-tab="tech" onclick="switchTab('tech')">প্রযুক্তি, সেচ ও বালাই</button>
-      <button type="button" class="tab-btn" data-tab="cultures" onclick="switchTab('cultures')">বিভিন্ন কালচার ও পোকা</button>
-      <button type="button" class="tab-btn" data-tab="fisheries" onclick="switchTab('fisheries')">মৎস্য চাষ ও আইন</button>
-      <button type="button" class="tab-btn" data-tab="livestock" onclick="switchTab('livestock')">পশুপালন, দুগ্ধ ও রোগ</button>
-      <button type="button" class="tab-btn" data-tab="reference" onclick="switchTab('reference')">প্রতিষ্ঠান ও তথ্যভান্ডার</button>
-      <button type="button" class="tab-btn" data-tab="practice" onclick="switchTab('practice')">ফ্ল্যাশকার্ড ও কুইজ ২০</button>
+      <button type="button" data-spy-target="summary" class="tab-btn is-active" data-tab="summary" onclick="switchTab('summary')">এক নজরে ও সারসংক্ষেপ</button>
+      <button type="button" data-spy-target="crops" class="tab-btn" data-tab="crops" onclick="switchTab('crops')">শস্য, মাটি ও সার</button>
+      <button type="button" data-spy-target="tech" class="tab-btn" data-tab="tech" onclick="switchTab('tech')">প্রযুক্তি, সেচ ও বালাই</button>
+      <button type="button" data-spy-target="cultures" class="tab-btn" data-tab="cultures" onclick="switchTab('cultures')">বিভিন্ন কালচার ও পোকা</button>
+      <button type="button" data-spy-target="fisheries" class="tab-btn" data-tab="fisheries" onclick="switchTab('fisheries')">মৎস্য চাষ ও আইন</button>
+      <button type="button" data-spy-target="livestock" class="tab-btn" data-tab="livestock" onclick="switchTab('livestock')">পশুপালন, দুগ্ধ ও রোগ</button>
+      <button type="button" data-spy-target="reference" class="tab-btn" data-tab="reference" onclick="switchTab('reference')">প্রতিষ্ঠান ও তথ্যভান্ডার</button>
+      <button type="button" data-spy-target="practice" class="tab-btn" data-tab="practice" onclick="switchTab('practice')">ফ্ল্যাশকার্ড ও কুইজ ২০</button>
     </div>
   </nav>
 
@@ -3094,5 +3094,28 @@
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-chips-wrap button.tab-btn');
+  var targets = document.querySelectorAll('.tab-panel');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^panel-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

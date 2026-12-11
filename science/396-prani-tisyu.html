@@ -1093,17 +1093,17 @@
     <!-- (8) Sticky section chips to jump anywhere -->
     <nav class="sticky-chips-nav" aria-label="দ্রুত বিভাগ ও অনুশীলন নেভিগেশন">
       <div class="chips-row" id="sticky-chips-row">
-        <button type="button" class="chip-btn is-active" data-chip-tab="overview" onclick="jumpToSection('overview')">সারসংক্ষেপ</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec1" onclick="jumpToSection('sec1')">১. টিস্যু কী</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec2" onclick="jumpToSection('sec2')">২. আবরণী</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec3" onclick="jumpToSection('sec3')">৩. যোজক</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec4" onclick="jumpToSection('sec4')">৪. পেশি</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec5" onclick="jumpToSection('sec5')">৫. স্নায়ু</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec6" onclick="jumpToSection('sec6')">৬. তুলনা</button>
-        <button type="button" class="chip-btn" data-chip-tab="sec7" onclick="jumpToSection('sec7')">৭. বিসিএস</button>
-        <a href="#search-section" class="chip-btn is-tool">তথ্য অনুসন্ধান</a>
-        <a href="#flashcard-section" class="chip-btn is-tool">ফ্ল্যাশকার্ড</a>
-        <a href="#mcq-section" class="chip-btn is-tool">মডেল টেস্ট</a>
+        <button type="button" data-spy-target="overview" class="chip-btn is-active" data-chip-tab="overview" onclick="jumpToSection('overview')">সারসংক্ষেপ</button>
+        <button type="button" data-spy-target="sec1" class="chip-btn" data-chip-tab="sec1" onclick="jumpToSection('sec1')">১. টিস্যু কী</button>
+        <button type="button" data-spy-target="sec2" class="chip-btn" data-chip-tab="sec2" onclick="jumpToSection('sec2')">২. আবরণী</button>
+        <button type="button" data-spy-target="sec3" class="chip-btn" data-chip-tab="sec3" onclick="jumpToSection('sec3')">৩. যোজক</button>
+        <button type="button" data-spy-target="sec4" class="chip-btn" data-chip-tab="sec4" onclick="jumpToSection('sec4')">৪. পেশি</button>
+        <button type="button" data-spy-target="sec5" class="chip-btn" data-chip-tab="sec5" onclick="jumpToSection('sec5')">৫. স্নায়ু</button>
+        <button type="button" data-spy-target="sec6" class="chip-btn" data-chip-tab="sec6" onclick="jumpToSection('sec6')">৬. তুলনা</button>
+        <button type="button" data-spy-target="sec7" class="chip-btn" data-chip-tab="sec7" onclick="jumpToSection('sec7')">৭. বিসিএস</button>
+        <a data-spy-target="search-section" href="#search-section" class="chip-btn is-tool">তথ্য অনুসন্ধান</a>
+        <a data-spy-target="flashcard-section" href="#flashcard-section" class="chip-btn is-tool">ফ্ল্যাশকার্ড</a>
+        <a data-spy-target="mcq-section" href="#mcq-section" class="chip-btn is-tool">মডেল টেস্ট</a>
       </div>
     </nav>
 
@@ -2709,5 +2709,28 @@
 
     initApp();
   </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-chips-nav .chip-btn');
+  var targets = document.querySelectorAll('#tab-panel-container, #search-section, #flashcard-section, #mcq-section');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = (el.id === 'tab-panel-container' && typeof appState !== 'undefined') ? appState.activeTab : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

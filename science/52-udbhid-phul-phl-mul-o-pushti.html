@@ -1110,15 +1110,15 @@
   <nav class="sticky-nav-shell" aria-label="অধ্যায় নেভিগেশন">
     <div class="sticky-nav-inner">
       <div class="chips-row" role="tablist" aria-label="অধ্যায় ট্যাবসমূহ">
-        <button type="button" class="nav-chip is-active" role="tab" aria-selected="true" data-tab="overview" onclick="selectTab('overview')">সারসংক্ষেপ</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-root" onclick="selectTab('sec-root')">১. মূল, কাণ্ড ও পাতা</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-flower" onclick="selectTab('sec-flower')">২. ফুল ও পরাগায়ন</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-fruit" onclick="selectTab('sec-fruit')">৩. ফল ও বীজবাহী উদ্ভিদ</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-water" onclick="selectTab('sec-water')">৪. পানি ও প্রস্বেদন</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-phys" onclick="selectTab('sec-phys')">৫. সালোকসংশ্লেষণ ও হরমোন</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-nutr" onclick="selectTab('sec-nutr')">৬. উদ্ভিদের পুষ্টি ও সার</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-cards" onclick="selectTab('sec-cards')">ফ্ল্যাশকার্ড (<span class="bn-num">১৮</span>)</button>
-        <button type="button" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-quiz" onclick="selectTab('sec-quiz')">মডেল কুইজ (<span class="bn-num">২০</span>)</button>
+        <button type="button" data-spy-target="overview" class="nav-chip is-active" role="tab" aria-selected="true" data-tab="overview" onclick="selectTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" data-spy-target="sec-root" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-root" onclick="selectTab('sec-root')">১. মূল, কাণ্ড ও পাতা</button>
+        <button type="button" data-spy-target="sec-flower" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-flower" onclick="selectTab('sec-flower')">২. ফুল ও পরাগায়ন</button>
+        <button type="button" data-spy-target="sec-fruit" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-fruit" onclick="selectTab('sec-fruit')">৩. ফল ও বীজবাহী উদ্ভিদ</button>
+        <button type="button" data-spy-target="sec-water" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-water" onclick="selectTab('sec-water')">৪. পানি ও প্রস্বেদন</button>
+        <button type="button" data-spy-target="sec-phys" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-phys" onclick="selectTab('sec-phys')">৫. সালোকসংশ্লেষণ ও হরমোন</button>
+        <button type="button" data-spy-target="sec-nutr" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-nutr" onclick="selectTab('sec-nutr')">৬. উদ্ভিদের পুষ্টি ও সার</button>
+        <button type="button" data-spy-target="sec-cards" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-cards" onclick="selectTab('sec-cards')">ফ্ল্যাশকার্ড (<span class="bn-num">১৮</span>)</button>
+        <button type="button" data-spy-target="sec-quiz" class="nav-chip" role="tab" aria-selected="false" data-tab="sec-quiz" onclick="selectTab('sec-quiz')">মডেল কুইজ (<span class="bn-num">২০</span>)</button>
       </div>
     </div>
   </nav>
@@ -3099,5 +3099,28 @@ function renderQuizQuestion() {
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-nav-shell button.nav-chip');
+  var targets = document.querySelectorAll('.tab-panel');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^tab-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>

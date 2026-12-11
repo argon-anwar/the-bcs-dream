@@ -923,16 +923,16 @@
     <div class="chips-wrapper">
         <div class="chips-container">
             <span style="font-weight: 600; color: var(--text-muted); font-size: 0.85rem;">দ্রুত ঝাঁপ দিন:</span>
-            <button class="chip active" onclick="switchTab(0)"> সারসংক্ষেপ</button>
-            <button class="chip" onclick="switchTab(1)"> ১. চুম্বকত্ব</button>
-            <button class="chip" onclick="switchTab(2)"> ২. ডোমেইন ও কুরি</button>
-            <button class="chip" onclick="switchTab(3)"> ৩. তড়িৎ চুম্বক ক্রিয়া</button>
-            <button class="chip" onclick="switchTab(4)"> ৪. ভূ-চৌম্বকত্ব</button>
-            <button class="chip" onclick="switchTab(5)"> ৫. তরঙ্গ ও স্পেকট্রাম</button>
-            <button class="chip" onclick="switchTab(6)"> ৬. শব্দের বেগ</button>
-            <button class="chip" onclick="switchTab(7)"> ৭. প্রতিধ্বনি</button>
-            <button class="chip" onclick="switchTab(8)"> ৮. শ্রাব্যতা ও শব্দদূষণ</button>
-            <button class="chip" onclick="scrollToQuiz()" style="background: var(--accent-soft); color: var(--accent-soft-text); font-weight: 600;"> MCQ কুইজ (২০টি)</button>
+            <button data-spy-target="0" class="chip active" onclick="switchTab(0)"> সারসংক্ষেপ</button>
+            <button data-spy-target="1" class="chip" onclick="switchTab(1)"> ১. চুম্বকত্ব</button>
+            <button data-spy-target="2" class="chip" onclick="switchTab(2)"> ২. ডোমেইন ও কুরি</button>
+            <button data-spy-target="3" class="chip" onclick="switchTab(3)"> ৩. তড়িৎ চুম্বক ক্রিয়া</button>
+            <button data-spy-target="4" class="chip" onclick="switchTab(4)"> ৪. ভূ-চৌম্বকত্ব</button>
+            <button data-spy-target="5" class="chip" onclick="switchTab(5)"> ৫. তরঙ্গ ও স্পেকট্রাম</button>
+            <button data-spy-target="6" class="chip" onclick="switchTab(6)"> ৬. শব্দের বেগ</button>
+            <button data-spy-target="7" class="chip" onclick="switchTab(7)"> ৭. প্রতিধ্বনি</button>
+            <button data-spy-target="8" class="chip" onclick="switchTab(8)"> ৮. শ্রাব্যতা ও শব্দদূষণ</button>
+            <button class="chip" data-spy-target="quiz-section" onclick="scrollToQuiz()" style="background: var(--accent-soft); color: var(--accent-soft-text); font-weight: 600;"> MCQ কুইজ (২০টি)</button>
         </div>
     </div>
 
@@ -2591,5 +2591,28 @@
         renderPageMath();
         window.addEventListener("load", renderPageMath);
     </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.chips-wrapper button.chip');
+  var targets = document.querySelectorAll('.tab-panel, #quiz-section');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^tab-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
 </body>
 </html>
