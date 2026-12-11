@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>যৌক্তিক সংখ্যা নির্ণয়</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing palette: warm stone-white paper + deep petrol teal + soft highlight */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #4c4f54;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f5e6c4;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --highlight-fill: #f2b705;
+      --on-highlight: #17181a;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fdecec;
+      --positive: #1f6b4a;
+      --on-positive: #ffffff;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5300;
+      --warning-soft: #fdf3dc;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus */
+      --focus: #1f4e5f;
+
+      /* Typography */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2.2vw, 2.85rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-pill: 9999px;
+      --badge-radius: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-subtle: 0 2px 10px rgba(23, 24, 26, 0.05);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #14171c;
+      --surface-container-low: #1c2026;
+      --surface-container: #232830;
+      --surface-container-high: #2d333d;
+
+      --on-surface: #f0eee6;
+      --on-surface-variant: #b4bac4;
+
+      --outline: #d5d0c3;
+      --outline-variant: #343b46;
+
+      --primary: #7cc4e8;
+      --on-primary: #14171c;
+      --primary-container: #293842;
+      --on-primary-container: #f0eee6;
+      --secondary: #7cc4e8;
+      --tertiary: #f2b705;
+      --highlight-fill: #f2b705;
+      --on-highlight: #14171c;
+      --error: #f98e86;
+      --on-error: #14171c;
+      --error-soft: #3a2022;
+      --positive: #6ed2a4;
+      --on-positive: #14171c;
+      --positive-soft: #1c342a;
+      --warning: #f5c25c;
+      --warning-soft: #352b18;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #6ed2a4;
+      --data-4: #f08a7e;
+      --data-context: #4a5260;
+
+      --focus: #7cc4e8;
+      --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Fixed top scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 60;
+      pointer-events: none;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 80ms linear;
+    }
+
+    /* Page container */
+    .page-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Typography roles */
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+    h3, h4 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+    p {
+      font-family: var(--font-body);
+      margin: 0;
+      max-width: 68ch;
+      line-height: 1.68;
+    }
+    .num {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+    .ui-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+    }
+
+    /* Header dossier block */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--highlight-fill);
+      color: var(--on-highlight);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+    }
+    .hero-intro {
+      color: var(--on-surface-variant);
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+    }
+    .hero-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .stat-tile-value {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .stat-tile-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sticky Navigation Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-pill);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .nav-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    /* Section wrapper */
+    .content-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: 5.5rem;
+    }
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    /* Source Section Tabs */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: grid;
+    }
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards and Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-subtle);
+      align-content: start;
+    }
+    .figure-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* "পরীক্ষায় আসে" Callout Box */
+    .exam-callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .exam-callout {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 4px solid var(--highlight-fill);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background: var(--highlight-fill);
+      color: var(--on-highlight);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* "মূল কথা" One-line Summary Strip */
+    .mul-kotha-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: transparent;
+      color: var(--on-surface);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+      color: var(--primary);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      gap: var(--space-sm);
+    }
+    .accordion-panel.is-open {
+      display: grid;
+      padding-top: var(--space-md);
+    }
+
+    /* Visual SVG Puzzle Panels */
+    .diagram-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Searchable Key-Facts Table */
+    .table-module {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .search-field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .search-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .search-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .search-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .facts-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    .facts-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    .facts-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    .table-empty-msg {
+      display: none;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      text-align: center;
+    }
+
+    /* Confusing / Clarifying Info Section */
+    .conflict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .conflict-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--warning);
+      border-top: 4px solid var(--warning);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .conflict-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .source-cite {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+
+    /* Flashcards */
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-pill);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .pill-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard-btn {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-subtle);
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .flashcard-btn.is-flipped {
+      background: var(--primary-container);
+      border-top-color: var(--highlight-fill);
+    }
+    .flashcard-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .flashcard-body {
+      font-family: var(--font-subhead);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      align-self: center;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Quiz Module */
+    .quiz-shell {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-option-btn.is-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container);
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-visible {
+      display: grid;
+    }
+    .quiz-feedback.is-positive {
+      background: var(--positive-soft);
+      border-left-color: var(--positive);
+    }
+    .quiz-feedback.is-error {
+      background: var(--error-soft);
+      border-left-color: var(--error);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+
+    .quiz-summary-panel {
+      display: none;
+      gap: var(--space-lg);
+    }
+    .quiz-summary-panel.is-visible {
+      display: grid;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .breakdown-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding: var(--space-lg) 0 var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile-first responsiveness (tested for 360px width) */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .hero-header, .figure-card, .quiz-shell {
+        padding: var(--space-md);
+      }
+      .sticky-nav {
+        padding: var(--space-sm);
+      }
+      .nav-chips {
+        width: 100%;
+      }
+      .nav-chip {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .theme-toggle-btn {
+        width: 100%;
+      }
+      .tab-btn {
+        flex: 1 1 100%;
+        justify-content: flex-start;
+      }
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+      /* Stack tables into cards */
+      .facts-table thead {
+        display: none;
+      }
+      .facts-table, .facts-table tbody, .facts-table tr, .facts-table td {
+        display: block;
+        width: 100%;
+      }
+      .facts-table tr {
+        background: var(--surface-container);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+      }
+      .facts-table td {
+        border-bottom: 1px solid var(--outline-variant);
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .facts-table td:last-child {
+        border-bottom: 0;
+      }
+      .facts-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--secondary);
+        margin-bottom: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="hero-header" id="top">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            বিসিএস প্রিলি প্রস্তুতি
+          </span>
+          <span class="dossier-meta">গাণিতিক যুক্তি ও মানসিক দক্ষতা • লেকচার ২০ ও ক্লাস ০৮</span>
+        </div>
+        <span class="dossier-meta num" id="header-progress-text">পঠন অগ্রগতি: ০%</span>
+      </div>
+
+      <h1 class="hero-title">যৌক্তিক সংখ্যা নির্ণয়</h1>
+      <p class="hero-intro">
+        বিসিএস প্রিলিমিনারি পরীক্ষার জন্য যৌক্তিক ও অযৌক্তিক সংখ্যার মৌলিক ধারণা, জ্যামিতিক সংখ্যা-ধাঁধা সমাধানের কৌশল এবং সংখ্যার ধারা সম্পর্কিত গুরুত্বপূর্ণ প্রশ্নের পূর্ণাঙ্গ পাঠ। প্রতিটি সূত্র ও প্রশ্ন সরাসরি নির্ধারিত পাঠ-নথি থেকে যাচাইকৃত।
+      </p>
+
+      <div class="hero-stats-strip">
+        <div class="stat-tile">
+          <span class="stat-tile-value num">৪টি</span>
+          <span class="stat-tile-label">মূল পাঠ ও বিশ্লেষণ অধ্যায়</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-value num">১২টি</span>
+          <span class="stat-tile-label">বিসিএস অনুশীলন ফ্ল্যাশকার্ড</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-value num">২০টি</span>
+          <span class="stat-tile-label">সমবণ্টিত মডেল এমসিকিউ</span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-value num">৪টি</span>
+          <span class="stat-tile-label">উৎস-সংশোধন ও সতর্কতা বক্স</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Navigation Chips + Dark Mode Toggle -->
+    <nav class="sticky-nav" aria-label="অধ্যায় নেভিগেশন">
+      <div class="nav-chips">
+        <a class="nav-chip is-active" href="#panel-summary" onclick="jumpToStudyTab('summary')">সারসংক্ষেপ</a>
+        <a class="nav-chip" href="#panel-rational" onclick="jumpToStudyTab('rational')">যৌক্তিক সংখ্যা</a>
+        <a class="nav-chip" href="#panel-puzzles" onclick="jumpToStudyTab('puzzles')">সংখ্যা-ধাঁধা</a>
+        <a class="nav-chip" href="#panel-series" onclick="jumpToStudyTab('series')">ধারা ও প্রিলি</a>
+        <a class="nav-chip" href="#confusing-section">সংশোধন ও সতর্কতা</a>
+        <a class="nav-chip" href="#flashcards-section">ফ্ল্যাশকার্ড</a>
+        <a class="nav-chip" href="#quiz-section">অনুশীলনী কুইজ</a>
+      </div>
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()">
+        <svg id="theme-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="theme-toggle-label">রাতের মোড</span>
+      </button>
+    </nav>
+
+    <!-- Section 1: Tabbed Source Study Modules -->
+    <section class="content-section" id="study-tabs">
+      <div class="section-header">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          অধ্যায়ভিত্তিক পাঠ ও বিশ্লেষণ
+        </span>
+        <h2 class="section-title">উৎসভিত্তিক অধ্যায় ট্যাব</h2>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="পাঠ অধ্যায়সমূহ">
+        <button type="button" class="tab-btn" id="tab-btn-summary" role="tab" aria-selected="true" aria-controls="panel-summary" onclick="switchStudyTab('summary')">
+          সমন্বিত সারসংক্ষেপ
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-rational" role="tab" aria-selected="false" aria-controls="panel-rational" onclick="switchStudyTab('rational')">
+          ১. যৌক্তিক ও অযৌক্তিক সংখ্যা
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-puzzles" role="tab" aria-selected="false" aria-controls="panel-puzzles" onclick="switchStudyTab('puzzles')">
+          ২. সংখ্যা-ধাঁধা ও জ্যামিতিক ছক
+        </button>
+        <button type="button" class="tab-btn" id="tab-btn-series" role="tab" aria-selected="false" aria-controls="panel-series" onclick="switchStudyTab('series')">
+          ৩. যৌগিক সংখ্যা, ধারা ও বিসিএস প্রিলি
+        </button>
+      </div>
+
+      <!-- TAB 0: SUMMARY -->
+      <div class="tab-panel study-section is-active" id="panel-summary" role="tabpanel" aria-labelledby="tab-btn-summary">
+        <div class="card-grid">
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>যৌক্তিক সংখ্যা চেনার মানদণ্ড</h3>
+              <span class="index-badge">০১</span>
+            </div>
+            <p>যে সংখ্যাকে p/q আকারে লেখা যায় (p, q পূর্ণসংখ্যা এবং q ≠ ০), সেটিই যৌক্তিক সংখ্যা।</p>
+            <p>সকল পূর্ণসংখ্যা, সমাপ্ত দশমিক ও আবৃত্ত দশমিক এর অন্তর্ভুক্ত।</p>
+          </article>
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>সংখ্যা-ধাঁধা সমাধানের ক্রম</h3>
+              <span class="index-badge">০২</span>
+            </div>
+            <p>বৃত্ত, ত্রিভুজ বা ছকের ভেতরের সংখ্যাগুলোর নির্দিষ্ট গাণিতিক সম্পর্ক খুঁজে বের করতে হয়।</p>
+            <p>প্রথমে দেওয়া দুটি উদাহরণে নিয়ম যাচাই করে তৃতীয় চিত্রে প্রয়োগ করাই সঠিক পদ্ধতি।</p>
+          </article>
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>ধারা ও অবস্থান সম্পর্ক</h3>
+              <span class="index-badge">০৩</span>
+            </div>
+            <p>জোড়-বিজোড়, গুণিতক-গুণনীয়ক, অর্ধেক হওয়া এবং ক্রমবর্ধমান পার্থক্য দিয়ে ধারা গঠিত হয়।</p>
+            <p>৪৫তম বিসিএস প্রিলিতে অর্ধেক হওয়ার ধারা ও পার্থক্য বৃদ্ধির ধারা উভয়ই এসেছে।</p>
+          </article>
+        </div>
+
+        <div class="exam-callout-grid">
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>সব সমাপ্ত দশমিক (যেমন ০.৫, ২.৭৫) এবং আবৃত্ত দশমিক (যেমন ০.৩৩৩..., ১.২৭২৭...) যৌক্তিক সংখ্যা।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>৮, ৪, ২, ১, ১/২, ১/৪ ধারায় প্রতিটি পদ আগেরটির অর্ধেক; পরের পদ ১/৮ (৪৫তম বিসিএস প্রিলি)।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>১, ২, ৪, ৭, ১১, ? ধারায় পার্থক্য ১, ২, ৩, ৪, ৫ হিসেবে বাড়ায় পরের পদ ১৬ (৪৫তম বিসিএস প্রিলি)।</p>
+          </div>
+        </div>
+
+        <!-- Master Searchable Table -->
+        <div class="table-module">
+          <div class="search-field-group">
+            <label class="search-label" for="search-summary">সমন্বিত তথ্যসারণিতে খুঁজুন (অধ্যায়, নিয়ম বা উত্তর লিখুন)</label>
+            <div class="search-input-row">
+              <input type="search" class="search-input" id="search-summary" placeholder="যেমন: ৩২, আবৃত্ত, ৪৫তম, গুণফল..." oninput="filterTable('search-summary', 'table-summary', 'empty-summary', 'count-summary')">
+              <span class="search-count num" id="count-summary">মোট ১২টি তথ্য</span>
+            </div>
+          </div>
+          <table class="facts-table" id="table-summary">
+            <thead>
+              <tr>
+                <th>বিষয় / প্রশ্ন</th>
+                <th>গাণিতিক নিয়ম বা সংজ্ঞা</th>
+                <th>সঠিক মান / উত্তর</th>
+                <th>উৎস</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">যৌক্তিক সংখ্যা</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">p/q আকার (p, q পূর্ণসংখ্যা, q ≠ ০); পূর্ণসংখ্যা, সমাপ্ত ও আবৃত্ত দশমিক</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">০.৫, ২.৭৫, ০.৩৩৩...</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">অযৌক্তিক সংখ্যা</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">দশমিক বিস্তার শেষ হয় না ও পুনরাবৃত্ত হয় না; p/q আকার অসম্ভব</td>
+                <td data-label="সঠিক মান / উত্তর">√২, √৩, √৫, π (পাঠে ১২, ১৩, ১৫, π)</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">প্রশ্ন ১২ (২য় বৃত্ত)</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">বাইরের সংখ্যার ভাগফলের বিয়োগফল: ৩৬ ÷ ৩ – ২৭ ÷ ৯</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">৯ (ক)</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">প্রশ্ন ১৩ (ত্রিভুজ)</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">তিন বাহুর গুণফল ÷ ১০: (৪ × ৮ × ১০) ÷ ১০</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">৩২ (খ)</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">প্রশ্ন ১৪ (সম্পর্ক)</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">প্রথম সংখ্যা + (প্রথম – দ্বিতীয়): ২৫ + (২৫ – ১৯)</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">৩১ (গ)</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">প্রশ্ন ১৫ (তিন সংখ্যা)</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">তিন সংখ্যার গুণফল: ৮ × ৫ × ? = ৩২০</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">৮ (খ)</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">প্রশ্ন ১৬ (বৃত্ত প্যাটার্ন)</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">প্রতিটি সংখ্যা অর্ধেক হয়, তারপর ৪ গুণ: ৫০ → ২৫ → ১০০</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">১০০ (ঘ)</td>
+                <td data-label="উৎস">লেকচার ২০</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">অর্ধেক ধারা [৪৫তম প্রিলি]</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">৮, ৪, ২, ১, ১/২, ১/৪ — প্রতিটি পদ আগেরটির অর্ধেক</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">১/৮</td>
+                <td data-label="উৎস">ক্লাস ০৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">পার্থক্য ধারা [৪৫তম প্রিলি]</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">১, ২, ৪, ৭, ১১, ? — পার্থক্য ১, ২, ৩, ৪, ৫</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">১৬</td>
+                <td data-label="উৎস">ক্লাস ০৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">চিত্র ১ ধারা [৪৫তম, ৪০তম]</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">১/A, ৩/C, ৫/E — বিজোড় লব ও বর্ণমালার অবস্থান হর</td>
+                <td data-label="সঠিক মান / উত্তর">৭/G (সারণিতে Q/G)</td>
+                <td data-label="উৎস">ক্লাস ০৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">চিত্রনির্ভর [৪৪তম ও ৪১তম]</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">পিডিএফের উত্তর-চাবিভিত্তিক (মূল চিত্রে যাচাইযোগ্য)</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">৬৮</td>
+                <td data-label="উৎস">ক্লাস ০৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">চিত্রনির্ভর [৪৩, ৩৭, ৩৮তম]</td>
+                <td data-label="গাণিতিক নিয়ম বা সংজ্ঞা">পিডিএফের উত্তর-চাবি অনুযায়ী যথাক্রমে</td>
+                <td data-label="সঠিক মান / উত্তর" class="num">২৬, ৯, ১৬৪ (এবং ১২১)</td>
+                <td data-label="উৎস">ক্লাস ০৮</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-summary">আপনার অনুসন্ধানের সাথে মিলে এমন কোনো তথ্য পাওয়া যায়নি। অনুগ্রহ করে অন্য শব্দ দিয়ে খুঁজুন।</div>
+        </div>
+
+        <div class="mul-kotha-box">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p>সংজ্ঞা যাচাই, প্রথম দুটি উদাহরণে ধাঁধার নিয়ম পরীক্ষা এবং ধারার পার্থক্য বা অনুপাত নির্ণয়ই যৌক্তিক সংখ্যা অংশে পূর্ণ নম্বর পাওয়ার মূল চাবিকাঠি।</p>
+        </div>
+      </div>
+
+      <!-- TAB 1: RATIONAL & IRRATIONAL NUMBERS -->
+      <div class="tab-panel study-section" id="panel-rational" role="tabpanel" aria-labelledby="tab-btn-rational">
+        <div class="card-grid">
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>যৌক্তিক সংখ্যার সংজ্ঞা</h3>
+              <span class="index-badge">সংজ্ঞা</span>
+            </div>
+            <p>যে সংখ্যাকে p/q আকারে লেখা যায়, যেখানে p ও q পূর্ণসংখ্যা এবং q ≠ ০, তাকে যৌক্তিক সংখ্যা বলে।</p>
+            <p>হরে শূন্য (q = ০) হতে পারবে না, কারণ শূন্য দিয়ে ভাগ অসংজ্ঞায়িত।</p>
+          </article>
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>যৌক্তিক সংখ্যার ৩টি শ্রেণি</h3>
+              <span class="index-badge">শ্রেণি</span>
+            </div>
+            <p>সব পূর্ণসংখ্যা, সব সমাপ্ত দশমিক (০.৫, ২.৭৫) এবং সব আবৃত্ত দশমিক (০.৩৩৩..., ১.২৭২৭...) যৌক্তিক সংখ্যা।</p>
+            <p>দশমিকের পর অঙ্ক থেমে গেলে বা একই ধারা পুনরাবৃত্ত হলে তা p/q আকারে প্রকাশযোগ্য।</p>
+          </article>
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>অযৌক্তিক সংখ্যার পরিচয়</h3>
+              <span class="index-badge">বৈশিষ্ট্য</span>
+            </div>
+            <p>যেসব সংখ্যার দশমিক বিস্তার কখনো শেষ হয় না এবং কখনো একই ধারায় পুনরাবৃত্ত হয় না, সেগুলো অযৌক্তিক।</p>
+            <p>এদের কখনোই p/q আকারে লেখা যায় না; যেমন: π এবং অপূর্ণবর্গ সংখ্যার বর্গমূল (√২, √৩, √৫)।</p>
+          </article>
+        </div>
+
+        <div class="exam-callout-grid">
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>যৌক্তিক সংখ্যার মূল শর্ত: p ও q অবশ্যই পূর্ণসংখ্যা হতে হবে এবং q ≠ ০ হতে হবে।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>০.৫ এবং ২.৭৫ হলো সমাপ্ত দশমিক—তাই এগুলো নিশ্চিতভাবে যৌক্তিক সংখ্যা।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>০.৩৩৩... এবং ১.২৭২৭... আবৃত্ত দশমিক হওয়ায় এগুলোও যৌক্তিক সংখ্যার উদাহরণ।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>π-এর দশমিক বিস্তার অসীম ও অনাবৃত্ত—তাই π একটি অযৌক্তিক সংখ্যা।</p>
+          </div>
+        </div>
+
+        <!-- Accordions (First expanded by default) -->
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>দশমিকের ধরন দেখে যৌক্তিক ও অযৌক্তিক চেনার সহজ কৌশল</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p>১. সমাপ্ত দশমিক (যেমন ০.৫ = ১/২, ২.৭৫ = ১১/৪): দশমিকের পর অঙ্ক নির্দিষ্ট স্থানে শেষ হয় বলে সহজেই p/q আকারে লেখা যায়।</p>
+              <p>২. আবৃত্ত দশমিক (যেমন ০.৩৩৩... = ১/৩, ১.২৭২৭...): অঙ্ক অসীম হলেও একই অঙ্ক বা অঙ্কগুচ্ছ বারবার আসে, তাই এটিও যৌক্তিক।</p>
+              <p>৩. অসীম অনাবৃত্ত দশমিক (যেমন π, √২, √৩, √৫): কোনো নির্দিষ্ট পুনরাবৃত্তি নেই ও শেষও হয় না—তাই এগুলো অযৌক্তিক।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>উৎস পাঠে অযৌক্তিক সংখ্যার মুদ্রণ রূপ (১২, ১৩, ১৫, π) প্রসঙ্গ</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <p>লেকচার ২০ সারাংশ-শিটের উদ্ধৃত লেখায় অযৌক্তিক সংখ্যার উদাহরণ হিসেবে '১২, ১৩, ১৫, π' মুদ্রিত হয়েছে।</p>
+              <p>এখানে বর্গমূল চিহ্ন (√) বাদ পড়ে গিয়ে √২, √৩, √৫ যথাক্রমে ১২, ১৩, ১৫ রূপে এসেছে; প্রকৃত পূর্ণসংখ্যা ১২, ১৩, ১৫ যৌক্তিক সংখ্যা।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Table with Live Search -->
+        <div class="table-module">
+          <div class="search-field-group">
+            <label class="search-label" for="search-rational">যৌক্তিক ও অযৌক্তিক সংখ্যার তথ্য খুঁজুন</label>
+            <div class="search-input-row">
+              <input type="search" class="search-input" id="search-rational" placeholder="যেমন: আবৃত্ত, পূর্ণসংখ্যা, π..." oninput="filterTable('search-rational', 'table-rational', 'empty-rational', 'count-rational')">
+              <span class="search-count num" id="count-rational">মোট ৪টি তথ্য</span>
+            </div>
+          </div>
+          <table class="facts-table" id="table-rational">
+            <thead>
+              <tr>
+                <th>শ্রেণি</th>
+                <th>শর্ত / বৈশিষ্ট্য</th>
+                <th>উৎসে প্রদত্ত উদাহরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="শ্রেণি">সব পূর্ণসংখ্যা</td>
+                <td data-label="শর্ত / বৈশিষ্ট্য">হরে ১ ধরে p/q আকারে লেখা যায় (q ≠ ০)</td>
+                <td data-label="উৎসে প্রদত্ত উদাহরণ">পূর্ণসংখ্যা শ্রেণি (যৌক্তিক)</td>
+              </tr>
+              <tr>
+                <td data-label="শ্রেণি">সমাপ্ত দশমিক</td>
+                <td data-label="শর্ত / বৈশিষ্ট্য">দশমিক বিস্তার নির্দিষ্ট স্থানে শেষ হয়</td>
+                <td data-label="উৎসে প্রদত্ত উদাহরণ" class="num">০.৫, ২.৭৫ (যৌক্তিক)</td>
+              </tr>
+              <tr>
+                <td data-label="শ্রেণি">আবৃত্ত দশমিক</td>
+                <td data-label="শর্ত / বৈশিষ্ট্য">অসীম হলেও একই ধারায় অঙ্ক পুনরাবৃত্ত হয়</td>
+                <td data-label="উৎসে প্রদত্ত উদাহরণ" class="num">০.৩৩৩..., ১.২৭২৭... (যৌক্তিক)</td>
+              </tr>
+              <tr>
+                <td data-label="শ্রেণি">অযৌক্তিক সংখ্যা</td>
+                <td data-label="শর্ত / বৈশিষ্ট্য">দশমিক বিস্তার শেষ হয় না ও পুনরাবৃত্ত হয় না; p/q অসম্ভব</td>
+                <td data-label="উৎসে প্রদত্ত উদাহরণ">√২, √৩, √৫, π (পাঠে ১২, ১৩, ১৫, π)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-rational">কোনো তথ্য খুঁজে পাওয়া যায়নি।</div>
+        </div>
+
+        <div class="mul-kotha-box">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p>যদি সংখ্যাটিকে p/q (q ≠ ০) আকারে লেখা যায়—অর্থাৎ পূর্ণসংখ্যা, সমাপ্ত বা আবৃত্ত দশমিক হয়—তবে তা যৌক্তিক; অন্যথায় অসীম অনাবৃত্ত হলে তা অযৌক্তিক।</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: NUMBER PUZZLES & GEOMETRIC GRIDS -->
+      <div class="tab-panel study-section" id="panel-puzzles" role="tabpanel" aria-labelledby="tab-btn-puzzles">
+        <div class="card-grid">
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>ধাঁধা সমাধানের স্বর্ণসূত্র</h3>
+              <span class="index-badge">পদ্ধতি</span>
+            </div>
+            <p>বৃত্ত, ত্রিভুজ বা ছকের ভেতরের সংখ্যাগুলোর মধ্যে একটি নির্দিষ্ট গাণিতিক সম্পর্ক কাজ করে।</p>
+            <p>প্রথমে দেওয়া দুটি উদাহরণে সম্পর্কটি যাচাই করে নিতে হয়, তারপর তৃতীয়টিতে প্রয়োগ করতে হয়।</p>
+          </article>
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>প্রচলিত গাণিতিক সম্পর্কসমূহ</h3>
+              <span class="index-badge">সূত্র</span>
+            </div>
+            <p>বাইরের সংখ্যাগুলোর ভাগফলের বিয়োগফল, তিন বাহুর গুণফলকে ১০ দিয়ে ভাগ বা পার্থক্য যোগ হতে পারে।</p>
+            <p>পাশাপাশি সব সংখ্যার গুণফল বা অর্ধেক করে ৪ গুণ করার প্যাটার্নও পরীক্ষায় আসে।</p>
+          </article>
+        </div>
+
+        <!-- Inline SVG Diagrams for Q12, Q13, Q16 -->
+        <div class="card-grid">
+          <div class="diagram-card">
+            <h4>চিত্র: প্রশ্ন ১২ — বৃত্তের ভাগফলের বিয়োগফল</h4>
+            <svg class="diagram-svg" viewBox="0 0 360 130" role="img" aria-label="প্রশ্ন ১২-এর তিনটি বৃত্তের সংখ্যা বিন্যাস">
+              <!-- Circle 1 -->
+              <circle cx="60" cy="65" r="44" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></circle>
+              <circle cx="60" cy="65" r="15" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+              <text x="60" y="70" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">১</text>
+              <text x="60" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৫৬</text>
+              <text x="60" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৭</text>
+              <text x="28" y="69" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">৮১</text>
+              <text x="92" y="69" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">৯</text>
+
+              <!-- Circle 2 -->
+              <circle cx="180" cy="65" r="44" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></circle>
+              <circle cx="180" cy="65" r="15" fill="var(--highlight-fill)" stroke="var(--outline)" stroke-width="1.5"></circle>
+              <text x="180" y="70" text-anchor="middle" fill="var(--on-highlight)" font-size="13" font-weight="700">৯</text>
+              <text x="180" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৩৬</text>
+              <text x="180" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৩</text>
+              <text x="148" y="69" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">২৭</text>
+              <text x="212" y="69" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">৯</text>
+
+              <!-- Circle 3 -->
+              <circle cx="300" cy="65" r="44" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></circle>
+              <circle cx="300" cy="65" r="15" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></circle>
+              <text x="300" y="70" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">১</text>
+              <text x="300" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৩৬</text>
+              <text x="300" y="102" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৯</text>
+              <text x="268" y="69" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">২৭</text>
+              <text x="332" y="69" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">৯</text>
+            </svg>
+            <p class="diagram-caption">২য় বৃত্তে: ৩৬ ÷ ৩ – ২৭ ÷ ৯ = ১২ – ৩ = ৯ (উত্তর: ক)।</p>
+          </div>
+
+          <div class="diagram-card">
+            <h4>চিত্র: প্রশ্ন ১৩ — ত্রিভুজের তিন বাহুর গুণফল ÷ ১০</h4>
+            <svg class="diagram-svg" viewBox="0 0 360 130" role="img" aria-label="প্রশ্ন ১৩-এর তিনটি ত্রিভুজের সংখ্যা বিন্যাস">
+              <!-- Triangle 1 -->
+              <polygon points="60,24 18,104 102,104" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></polygon>
+              <text x="60" y="84" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">১২</text>
+              <text x="28" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৫</text>
+              <text x="92" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৬</text>
+              <text x="60" y="120" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৪</text>
+
+              <!-- Triangle 2 -->
+              <polygon points="180,24 138,104 222,104" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="2"></polygon>
+              <text x="180" y="84" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="700">২১</text>
+              <text x="148" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৬</text>
+              <text x="212" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৭</text>
+              <text x="180" y="120" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৫</text>
+
+              <!-- Triangle 3 -->
+              <polygon points="300,24 258,104 342,104" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"></polygon>
+              <text x="300" y="84" text-anchor="middle" fill="var(--on-primary-container)" font-size="14" font-weight="700">৩২</text>
+              <text x="268" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৪</text>
+              <text x="332" y="58" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">৮</text>
+              <text x="300" y="120" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">১০</text>
+            </svg>
+            <p class="diagram-caption">৩য় ত্রিভুজে: (৪ × ৮ × ১০) ÷ ১০ = ৩২০ ÷ ১০ = ৩২ (উত্তর: খ)।</p>
+          </div>
+        </div>
+
+        <div class="diagram-card">
+          <h4>চিত্র ৩ (লেকচার ২০): হারানো সংখ্যা — বৃত্তের সংখ্যার প্যাটার্নে উত্তর ১০০</h4>
+          <svg class="diagram-svg" viewBox="0 0 480 120" role="img" aria-label="প্রশ্ন ১৬ বৃত্তের অর্ধেক ও চার গুণ প্যাটার্ন">
+            <!-- Group 1 -->
+            <rect x="12" y="16" width="124" height="86" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+            <circle cx="42" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="42" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">১৬</text>
+            <circle cx="76" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="76" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">৫০</text>
+            <circle cx="110" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="110" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">২৬</text>
+
+            <!-- Arrow 1 -->
+            <path d="M142 59 H170" stroke="var(--secondary)" stroke-width="2" marker-end="none"></path>
+            <text x="156" y="48" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">÷ ২</text>
+
+            <!-- Group 2 -->
+            <rect x="176" y="16" width="124" height="86" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+            <circle cx="206" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="206" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">৮</text>
+            <circle cx="240" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="240" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">২৫</text>
+            <circle cx="274" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="274" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">১৩</text>
+
+            <!-- Arrow 2 -->
+            <path d="M306 59 H334" stroke="var(--secondary)" stroke-width="2"></path>
+            <text x="320" y="48" text-anchor="middle" fill="var(--secondary)" font-size="11" font-weight="700">× ৪</text>
+
+            <!-- Group 3 -->
+            <rect x="340" y="16" width="128" height="86" rx="8" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"></rect>
+            <circle cx="370" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="370" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">৩২</text>
+            <circle cx="404" cy="59" r="17" fill="var(--highlight-fill)" stroke="var(--outline)"></circle>
+            <text x="404" y="64" text-anchor="middle" fill="var(--on-highlight)" font-size="12" font-weight="700">১০০</text>
+            <circle cx="438" cy="59" r="17" fill="var(--surface-container)" stroke="var(--primary)"></circle>
+            <text x="438" y="64" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="700">৫২</text>
+          </svg>
+          <p class="diagram-caption">প্রতিটি বৃত্তে সংখ্যাগুলো প্রথমে অর্ধেক হয় (৫০ → ২৫), তারপর ৪ গুণ হয় (২৫ × ৪ = ১০০)। উত্তর: ঘ) ১০০।</p>
+        </div>
+
+        <div class="exam-callout-grid">
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>প্রশ্ন ১২: ২য় বৃত্তে (২৭, ৩, ৩৬, ৯) মাঝের সঠিক সংখ্যা ৯।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>প্রশ্ন ১৩: ত্রিভুজের (৪, ৮, ১০) ভেতরের সংখ্যা ৩২ (গুণফল ÷ ১০)।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>প্রশ্ন ১৪: প্রথম + (প্রথম – দ্বিতীয়) সূত্রে ২৫, ১৯ থেকে প্রাপ্ত সংখ্যা ৩১।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>প্রশ্ন ১৫: তিন সংখ্যার গুণফল ৮ × ৫ × ? = ৩২০ থেকে অজানা সংখ্যা ৮।</p>
+          </div>
+        </div>
+
+        <!-- Accordions -->
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>প্রশ্ন ১২ ও প্রশ্ন ১৩-এর ধাপভিত্তিক সমাধান ব্যাখ্যা</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p>প্রশ্ন ১২: ১ম বৃত্তে ৮১ ÷ ৯ – ৫৬ ÷ ৭ = ৯ – ৮ = ১ এবং ৩য় বৃত্তে ৩৬ ÷ ৯ – ২৭ ÷ ৯ = ৪ – ৩ = ১। তাই ২য় বৃত্তে ৩৬ ÷ ৩ – ২৭ ÷ ৯ = ১২ – ৩ = ৯ (উত্তর ক)।</p>
+              <p>প্রশ্ন ১৩: ১ম ত্রিভুজে (৫ × ৬ × ৪) ÷ ১০ = ১২; ২য় ত্রিভুজে (৬ × ৭ × ৫) ÷ ১০ = ২১; ৩য় ত্রিভুজে (৪ × ৮ × ১০) ÷ ১০ = ৩২ (উত্তর খ)।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>প্রশ্ন ১৪, ১৫ ও ১৬-এর গাণিতিক বিশ্লেষণ</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <p>প্রশ্ন ১৪: ৩০ + (৩০ – ১৫) = ৪৫ এবং ২৮ + (২৮ – ২১) = ৩৫। অনুরূপে ২৫ + (২৫ – ১৯) = ২৫ + ৬ = ৩১ (উত্তর গ)।</p>
+              <p>প্রশ্ন ১৫: ৬ × ৫ × ৪ = ১২০ এবং ৬ × ৭ × ৩ = ১২৬। একইভাবে ৮ × ৫ × ? = ৩২০ বা ৪০ × ? = ৩২০, সুতরাং ? = ৮ (উত্তর খ)।</p>
+              <p>প্রশ্ন ১৬: (১৬, ৫০, ২৬) থেকে অর্ধেক হয়ে (৮, ২৫, ১৩), এবং এরপর ৪ গুণ হয়ে (৩২, ১০০, ৫২)। তাই হারানো সংখ্যা ১০০ (উত্তর ঘ)।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable Table -->
+        <div class="table-module">
+          <div class="search-field-group">
+            <label class="search-label" for="search-puzzles">সংখ্যা-ধাঁধার প্রশ্ন ও সূত্র খুঁজুন</label>
+            <div class="search-input-row">
+              <input type="search" class="search-input" id="search-puzzles" placeholder="যেমন: ত্রিভুজ, ৩১, বৃত্ত..." oninput="filterTable('search-puzzles', 'table-puzzles', 'empty-puzzles', 'count-puzzles')">
+              <span class="search-count num" id="count-puzzles">মোট ৫টি তথ্য</span>
+            </div>
+          </div>
+          <table class="facts-table" id="table-puzzles">
+            <thead>
+              <tr>
+                <th>প্রশ্ন নং</th>
+                <th>প্রদত্ত সংখ্যা বিন্যাস</th>
+                <th>গাণিতিক নিয়ম</th>
+                <th>সঠিক উত্তর</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="প্রশ্ন নং" class="num">প্রশ্ন ১২</td>
+                <td data-label="প্রদত্ত সংখ্যা বিন্যাস" class="num">(৫৬, ৯, ৮১, ৭ → ১); (২৭, ৩, ৩৬, ৯ → ?); (২৭, ৯, ৩৬, ৯ → ১)</td>
+                <td data-label="গাণিতিক নিয়ম">৩৬ ÷ ৩ – ২৭ ÷ ৯</td>
+                <td data-label="সঠিক উত্তর" class="num">ক) ৯</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন নং" class="num">প্রশ্ন ১৩</td>
+                <td data-label="প্রদত্ত সংখ্যা বিন্যাস" class="num">(৫, ৬, ৪ → ১২); (৬, ৭, ৫ → ২১); (৪, ৮, ১০ → ?)</td>
+                <td data-label="গাণিতিক নিয়ম">তিন বাহুর গুণফল ÷ ১০</td>
+                <td data-label="সঠিক উত্তর" class="num">খ) ৩২</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন নং" class="num">প্রশ্ন ১৪</td>
+                <td data-label="প্রদত্ত সংখ্যা বিন্যাস" class="num">(৩০, ১৫ → ৪৫); (২৫, ১৯ → ?); (২৮, ২১ → ৩৫)</td>
+                <td data-label="গাণিতিক নিয়ম">প্রথম + (প্রথম – দ্বিতীয়)</td>
+                <td data-label="সঠিক উত্তর" class="num">গ) ৩১</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন নং" class="num">প্রশ্ন ১৫</td>
+                <td data-label="প্রদত্ত সংখ্যা বিন্যাস" class="num">(৬, ৫, ৪ → ১২০); (৬, ৭, ৩ → ১২৬); (৮, ৫, ? → ৩২০)</td>
+                <td data-label="গাণিতিক নিয়ম">তিন সংখ্যার গুণফল = ৩২০</td>
+                <td data-label="সঠিক উত্তর" class="num">খ) ৮</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্ন নং" class="num">প্রশ্ন ১৬</td>
+                <td data-label="প্রদত্ত সংখ্যা বিন্যাস" class="num">(১৬, ৫০, ২৬); (৮, ২৫, ১৩); (৩২, ?, ৫২)</td>
+                <td data-label="গাণিতিক নিয়ম">অর্ধেক হয়ে ৪ গুণ (৫০ → ২৫ → ১০০)</td>
+                <td data-label="সঠিক উত্তর" class="num">ঘ) ১০০</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-puzzles">কোনো ধাঁধা খুঁজে পাওয়া যায়নি।</div>
+        </div>
+
+        <div class="mul-kotha-box">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p>প্রতিটি জ্যামিতিক ধাঁধায় আগে প্রদত্ত দুটি উদাহরণে ভাগফল, গুণফল বা পার্থক্যের নিয়ম যাচাই করে তবেই তৃতীয়টির উত্তর বের করতে হবে।</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: SERIES & BCS PRELI -->
+      <div class="tab-panel study-section" id="panel-series" role="tabpanel" aria-labelledby="tab-btn-series">
+        <div class="card-grid">
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>অবস্থান ও সম্পর্কের ভিত্তি</h3>
+              <span class="index-badge">ধারণা</span>
+            </div>
+            <p>যৌগিক সংখ্যা ও অবস্থান সম্পর্কিত সমস্যায় জোড়-বিজোড়, গুণিতক-গুণনীয়ক এবং যোগ-বিয়োগের সম্পর্ক দেখা হয়।</p>
+            <p>ক্লাস ০৮-এর সারাংশ-শিটে লেখা থেকে যাচাইযোগ্য ধারা এবং চিত্রনির্ভর বিসিএস প্রিলির উত্তর-চাবি সংকলিত আছে।</p>
+          </article>
+          <article class="figure-card">
+            <div class="figure-card-head">
+              <h3>৪৫তম বিসিএস প্রিলির দুটি ধারা</h3>
+              <span class="index-badge">যাচাইকৃত</span>
+            </div>
+            <p>১) ৮, ৪, ২, ১, ১/২, ১/৪, ... ধারায় প্রতিটি পদ আগেরটির অর্ধেক, তাই পরের পদ ১/৮।</p>
+            <p>২) ১, ২, ৪, ৭, ১১, ? ধারায় পার্থক্য ১, ২, ৩, ৪, ৫ হিসেবে বাড়ায় উত্তর ১৬।</p>
+          </article>
+        </div>
+
+        <!-- Inline SVG Diagram for Figure 1: 1/A, 3/C, 5/E -->
+        <div class="diagram-card">
+          <h4>চিত্র ১ (ক্লাস ০৮): ১/A, ৩/C, ৫/E, ... ধারার পরের পদ নির্ণয়</h4>
+          <svg class="diagram-svg" viewBox="0 0 460 110" role="img" aria-label="১/A, ৩/C, ৫/E থেকে ৭/G ধারা">
+            <rect x="16" y="18" width="84" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"></rect>
+            <text x="58" y="46" text-anchor="middle" fill="var(--on-surface)" font-size="16" font-weight="700">১</text>
+            <line x1="36" y1="54" x2="80" y2="54" stroke="var(--outline)" stroke-width="1.5"></line>
+            <text x="58" y="76" text-anchor="middle" fill="var(--secondary)" font-size="16" font-weight="700">A</text>
+
+            <rect x="128" y="18" width="84" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"></rect>
+            <text x="170" y="46" text-anchor="middle" fill="var(--on-surface)" font-size="16" font-weight="700">৩</text>
+            <line x1="150" y1="54" x2="194" y2="54" stroke="var(--outline)" stroke-width="1.5"></line>
+            <text x="170" y="76" text-anchor="middle" fill="var(--secondary)" font-size="16" font-weight="700">C</text>
+
+            <rect x="240" y="18" width="84" height="72" rx="6" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"></rect>
+            <text x="282" y="46" text-anchor="middle" fill="var(--on-surface)" font-size="16" font-weight="700">৫</text>
+            <line x1="262" y1="54" x2="306" y2="54" stroke="var(--outline)" stroke-width="1.5"></line>
+            <text x="282" y="76" text-anchor="middle" fill="var(--secondary)" font-size="16" font-weight="700">E</text>
+
+            <rect x="352" y="18" width="92" height="72" rx="6" fill="var(--primary-container)" stroke="var(--highlight-fill)" stroke-width="2"></rect>
+            <text x="398" y="46" text-anchor="middle" fill="var(--on-primary-container)" font-size="16" font-weight="700">৭ (Q?)</text>
+            <line x1="370" y1="54" x2="426" y2="54" stroke="var(--outline)" stroke-width="1.5"></line>
+            <text x="398" y="76" text-anchor="middle" fill="var(--secondary)" font-size="16" font-weight="700">G</text>
+          </svg>
+          <p class="diagram-caption">লবে ১, ৩, ৫ এরপর ৭ (১ম, ৩য়, ৫ম ও ৭ম বর্ণ যথাক্রমে A, C, E, G)। পিডিএফের সারণিতে [৪৫তম, ৪০তম প্রিলি] উত্তর Q/G মুদ্রিত আছে।</p>
+        </div>
+
+        <div class="exam-callout-grid">
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>৪৫তম প্রিলি: ৮, ৪, ২, ১, ১/২, ১/৪ ধারায় পরের পদ ১/৮ (অর্ধেক হওয়ার নিয়ম)।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>৪৫তম প্রিলি: ১, ২, ৪, ৭, ১১, ? ধারায় পরের সংখ্যা ১৬ (পার্থক্য ১, ২, ৩, ৪, ৫)।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>৪৪তম ও ৪১তম বিসিএস প্রিলির চিত্রনির্ভর প্রশ্নের উত্তর-চাবি মান ৬৮।</p>
+          </div>
+          <div class="exam-callout">
+            <span class="exam-badge">পরীক্ষায় আসে</span>
+            <p>৪৩তম (২৬), ৩৭তম (৯) এবং ৩৮তম (১৬৪) বিসিএস প্রিলির চিত্রনির্ভর উত্তর-চাবি।</p>
+          </div>
+        </div>
+
+        <!-- Accordions -->
+        <div class="accordion-group">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>লেখা থেকে যাচাইকৃত ধারাসমূহের ধাপভিত্তিক বিশ্লেষণ</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel is-open">
+              <p>১) ৮ ÷ ২ = ৪, ৪ ÷ ২ = ২, ২ ÷ ২ = ১, ১ ÷ ২ = ১/২, (১/২) ÷ ২ = ১/৪ এবং (১/৪) ÷ ২ = ১/৮।</p>
+              <p>২) ১ + ১ = ২, ২ + ২ = ৪, ৪ + ৩ = ৭, ৭ + ৪ = ১১ এবং ১১ + ৫ = ১৬।</p>
+              <p>৩) ১/A, ৩/C, ৫/E-তে লব প্রতি ধাপে +২ বাড়ে (১ → ৩ → ৫ → ৭) এবং বর্ণমালার অবস্থান (১→A, ৩→C, ৫→E, ৭→G) অনুসরণ করে।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>চিত্রনির্ভর ৭টি প্রশ্নের উত্তর-চাবি তালিকা ও সতর্কতা</span>
+              <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="accordion-panel">
+              <p>ক্লাস ০৮ সারাংশ-শিটের এই অংশে ৭টি প্রশ্নের চিত্র (সংখ্যার ছক/বিন্যাস) লেখায় পাওয়া যায়নি, তাই সেগুলোর উত্তর সরাসরি পিডিএফের উত্তর-চাবি থেকে দেওয়া হয়েছে।</p>
+              <p>তালিকা: [৪৫তম, ৪০তম প্রিলি] → Q/G; [৪৪তম] → ৬৮; [৪৩তম] → ২৬; [৪১তম] → ৬৮; [৩৭তম] → ৯; [৩৮তম] → ১৬৪; (উৎসহীন চিত্রনির্ভর) → ১২১।</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Searchable Table -->
+        <div class="table-module">
+          <div class="search-field-group">
+            <label class="search-label" for="search-series">ধারা ও বিসিএস প্রিলির প্রশ্ন খুঁজুন</label>
+            <div class="search-input-row">
+              <input type="search" class="search-input" id="search-series" placeholder="যেমন: ৪৫তম, ৬৮, ১৬৪, ১/৮..." oninput="filterTable('search-series', 'table-series', 'empty-series', 'count-series')">
+              <span class="search-count num" id="count-series">মোট ৯টি তথ্য</span>
+            </div>
+          </div>
+          <table class="facts-table" id="table-series">
+            <thead>
+              <tr>
+                <th>বিসিএস / প্রশ্ন ধরন</th>
+                <th>যাচাই অবস্থা ও বিবরণ</th>
+                <th>উত্তর</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৪৫তম বিসিএস প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">লেখা থেকে যাচাইকৃত: ৮, ৪, ২, ১, ১/২, ১/৪, ... (প্রতি পদ অর্ধেক)</td>
+                <td data-label="উত্তর" class="num">১/৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৪৫তম বিসিএস প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">লেখা থেকে যাচাইকৃত: ১, ২, ৪, ৭, ১১, ? (পার্থক্য ১, ২, ৩, ৪, ৫)</td>
+                <td data-label="উত্তর" class="num">১৬</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৪৫তম, ৪০তম প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (চিত্র ১: ১/A, ৩/C, ৫/E, ... ধারা; চাবিতে মুদ্রিত Q/G)</td>
+                <td data-label="উত্তর">Q/G (৭/G)</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৪৪তম প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (পিডিএফের উত্তর-চাবি থেকে সংগৃহীত)</td>
+                <td data-label="উত্তর" class="num">৬৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৪৩তম প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (পিডিএফের উত্তর-চাবি থেকে সংগৃহীত)</td>
+                <td data-label="উত্তর" class="num">২৬</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৪১তম প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (পিডিএফের উত্তর-চাবি থেকে সংগৃহীত)</td>
+                <td data-label="উত্তর" class="num">৬৮</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৩৭তম প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (পিডিএফের উত্তর-চাবি থেকে সংগৃহীত)</td>
+                <td data-label="উত্তর" class="num">৯</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">[৩৮তম প্রিলি]</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (পিডিএফের উত্তর-চাবি থেকে সংগৃহীত)</td>
+                <td data-label="উত্তর" class="num">১৬৪</td>
+              </tr>
+              <tr>
+                <td data-label="বিসিএস / প্রশ্ন ধরন">চিত্রনির্ভর প্রশ্ন (৭ম)</td>
+                <td data-label="যাচাই অবস্থা ও বিবরণ">চিত্রনির্ভর (পিডিএফের উত্তর-চাবি থেকে সংগৃহীত)</td>
+                <td data-label="উত্তর" class="num">১২১</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-empty-msg" id="empty-series">কোনো বিসিএস প্রশ্ন খুঁজে পাওয়া যায়নি।</div>
+        </div>
+
+        <div class="mul-kotha-box">
+          <span class="mul-kotha-tag">মূল কথা</span>
+          <p>ধারা সমাধানে পদগুলোর অনুপাত ও ক্রমিক পার্থক্য দেখা অপরিহার্য; আর চিত্রনির্ভর উত্তরগুলো মূল পিডিএফের ছক দেখে মিলিয়ে নেওয়া উচিত।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Confusing / Conflicting Information -->
+    <section class="study-section content-section" id="confusing-section">
+      <div class="section-header">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          বিভ্রান্তি নিরসন ও উৎস-সংশোধন
+        </span>
+        <div class="mv-visual" id="mv-142-venn" style="margin:26px 0;padding:20px 18px;border:1.5px solid #8a7b2d;border-radius:14px;"><h3 style="font-family:'Noto Serif Bengali',serif;font-size:1.25rem;margin:0 0 6px;">যৌক্তিক / অযৌক্তিক সংখ্যার শ্রেণি-চিত্র</h3><p style="font-family:'Hind Siliguri',sans-serif;font-size:.95rem;margin:0 0 14px;">সেটের ভেতরে সেট — পূর্ণসংখ্যা যৌক্তিকের ভেতরে, অযৌক্তিক তার বাইরে।</p><svg width="640" height="330" viewBox="0 0 640 330" style="max-width:100%;height:auto;display:block;margin:0 auto;"><rect x="20" y="15" width="600" height="300" rx="12" fill="#fdfdfd" stroke="#333" stroke-width="2"/><text x="40" y="42" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#111">বাস্তব সংখ্যা</text><ellipse cx="250" cy="180" rx="190" ry="115" fill="#1a5fb4" fill-opacity="0.14" stroke="#1a5fb4" stroke-width="2.5"/><text x="250" y="92" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#1a5fb4">যৌক্তিক সংখ্যা (p/q, q ≠ ০)</text><ellipse cx="250" cy="195" rx="105" ry="68" fill="#1e8449" fill-opacity="0.20" stroke="#1e8449" stroke-width="2.5"/><text x="250" y="190" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="14" font-weight="700" fill="#1e8449">পূর্ণসংখ্যা</text><text x="250" y="212" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="13" fill="#111">… −২, −১, ০, ১, ২ …</text><text x="180" y="150" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="14" fill="#111">০.৫ = ১/২</text><text x="330" y="150" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="14" fill="#111">২.৭৫ = ১১/৪</text><text x="250" y="265" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="14" fill="#111">০.৩৩৩… , ১.২৭২৭… (আবৃত্ত দশমিক)</text><ellipse cx="480" cy="180" rx="95" ry="80" fill="#b03a2e" fill-opacity="0.14" stroke="#b03a2e" stroke-width="2.5"/><text x="480" y="150" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="14" font-weight="700" fill="#b03a2e">অযৌক্তিক সংখ্যা</text><text x="480" y="178" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="14" fill="#111">π, √২, √৩, √৫</text><text x="480" y="200" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="12" fill="#111">p/q আকারে লেখা যায় না</text></svg><p style="font-family:'Hind Siliguri',sans-serif;font-size:.9rem;margin:12px 0 0;">যৌক্তিক সংখ্যা: p ও q পূর্ণসংখ্যা, q ≠ ০। সব পূর্ণসংখ্যা, সব সমাপ্ত দশমিক (০.৫, ২.৭৫) ও সব আবৃত্ত দশমিক (০.৩৩৩…, ১.২৭২৭…) যৌক্তিক। অযৌক্তিক: দশমিক কখনো শেষ হয় না, কখনো একই ধারায় পুনরাবৃত্ত হয় না — যেমন π, √২, √৩, √৫।</p></div>
+<h2 class="section-title">
+<!-- mv-visual: mv-142-decimals -->
+<div class="mv-fig" id="mv-142-decimals" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">আবৃত্ত বনাম অনাবৃত্ত দশমিক: যৌক্তিক না অযৌক্তিক</h3>
+<div style="display:grid;gap:16px;"><div><p style="text-align:center;font-weight:700;margin:0 0 6px;">১/৩ = ০.৩৩৩… — যৌক্তিক (আবৃত্ত দশমিক)</p><div style="display:flex;flex-wrap:wrap;gap:2px;justify-content:center;"><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">০</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">.</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">৩</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">৩</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">৩</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">৩</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">৩</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">৩</span><span style="background:#1a5fb4;color:#fff;font-weight:700;" style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;background:#1a5fb4;color:#fff;font-weight:700;">…</span></div><p style="text-align:center;font-size:.9rem;margin:6px 0 0;">৩ বারবার আসে — তাই ১/৩ যৌক্তিক সংখ্যা।</p></div><div><p style="text-align:center;font-weight:700;margin:0 0 6px;">π ≈ ৩.১৪১৫৯২৬৫৩৫… — অযৌক্তিক (অনাবৃত্ত দশমিক)</p><div style="display:flex;flex-wrap:wrap;gap:2px;justify-content:center;"><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৩</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">.</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">১</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৪</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">১</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৫</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৯</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">২</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৬</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৫</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৩</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">৫</span><span style="display:inline-block;min-width:26px;text-align:center;border:1px solid #666;padding:4px 2px;font-family:'Noto Sans Bengali',sans-serif;font-size:1.05rem;">…</span></div><p style="text-align:center;font-size:.9rem;margin:6px 0 0;">কোনো অঙ্কই নিয়মিতভাবে ফিরে আসে না — তাই π অযৌক্তিক সংখ্যা।</p></div></div>
+<p class="mv-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">যৌক্তিক সংখ্যার দশমিক হয় সমাপ্ত (০.৫, ২.৭৫) নয় আবৃত্ত (০.৩৩৩…, ১.২৭২৭…)। অযৌক্তিক সংখ্যার দশমিক কখনো শেষ হয় না, কখনো একই ধারায় পুনরাবৃত্ত হয় না — যেমন π, √২, √৩, √৫।</p></div>
+
+বিভ্রান্তিকর বা অসঙ্গত তথ্য ও সঠিক ব্যাখ্যা</h2>
+      </div>
+
+      <div class="conflict-grid">
+        <article class="conflict-card">
+          <span class="conflict-badge">সংশোধন — প্রশ্ন ১৩</span>
+          <h3>স্লাইডের হাতের লেখায় ১২ দিয়ে ভাগ দেখানো</h3>
+          <p>স্লাইডের হাতের লেখায় প্রথম দুটি ত্রিভুজের গুণফলকে ১২ দিয়ে ভাগ করে ১০ দেখানো হয়েছে, যা ১২ ও ২১-এর সাথে মেলে না।</p>
+          <p>সঠিক নিয়ম হলো তিন বাহুর গুণফল ÷ ১০—যাতে প্রথম ত্রিভুজে ১২, দ্বিতীয়টিতে ২১ এবং তৃতীয়টিতে ৩২ তিনটিই সম্পূর্ণ মেলে।</p>
+          <div class="source-cite">সূত্র: বর্গমূল, দিক ও দূরত্ব নির্ণয় ও যৌক্তিক সংখ্যা (লেকচার ২০ সারাংশ-শিট | গণিত)</div>
+        </article>
+
+        <article class="conflict-card">
+          <span class="conflict-badge">সতর্কতা — চিত্রনির্ভর ৭ প্রশ্ন</span>
+          <h3>লেখা থেকে যাচাই না হওয়া উত্তর-চাবি</h3>
+          <p>দ্বিতীয় উৎসের ৭টি চিত্রনির্ভর প্রশ্নের (Q/G, ৬৮, ২৬, ৬৮, ৯, ১৬৪, ১২১) সংখ্যার ছক বা বিন্যাস পিডিএফের লেখায় পাওয়া যায়নি।</p>
+          <p>ফলে এগুলোর সমাধান পদ্ধতি লেখায় যাচাই করা যায়নি; কেবল পিডিএফের উত্তর-চাবি অনুসরণ করা হয়েছে—মূল পিডিএফের চিত্র দেখে মিলিয়ে নিতে হবে।</p>
+          <div class="source-cite">সূত্র: সংখ্যাগত দক্ষতা: সংখ্যার ধারণা, বিভিন্ন সিরিজ (ক্লাস ০৮ সারাংশ-শিট | মানসিক দক্ষতা)</div>
+        </article>
+
+        <article class="conflict-card">
+          <span class="conflict-badge">মুদ্রণ অসঙ্গতি — Q/G বনাম ৭/G</span>
+          <h3>১/A, ৩/C, ৫/E ধারায় উত্তর মুদ্রণ</h3>
+          <p>চিত্র ১-এ ধারাটি ১/A, ৩/C, ৫/E হওয়ায় লবে বিজোড় সংখ্যা ৭ এবং হরে সপ্তম বর্ণ G (অর্থাৎ ৭/G) আসা স্বাভাবিক।</p>
+          <p>তবে উত্তর-চাবির সারণিতে [৪৫তম, ৪০তম প্রিলি]-এর উত্তর 'Q/G' হিসেবে মুদ্রিত হয়েছে—পরীক্ষার্থীদের এ মুদ্রণ রূপ সম্পর্কে সচেতন থাকতে হবে।</p>
+          <div class="source-cite">সূত্র: সংখ্যাগত দক্ষতা (ক্লাস ০৮ সারাংশ-শিট | মানসিক দক্ষতা)</div>
+        </article>
+
+        <article class="conflict-card">
+          <span class="conflict-badge">মুদ্রণ অসঙ্গতি — বর্গমূল চিহ্ন</span>
+          <h3>অযৌক্তিক সংখ্যায় '১২, ১৩, ১৫, π'</h3>
+          <p>প্রথম উৎসের অযৌক্তিক সংখ্যার তালিকায় '১২, ১৩, ১৫, π' মুদ্রিত হয়েছে, যা বর্গমূল চিহ্ন বাদ পড়ার কারণে হয়েছে (প্রকৃতপক্ষে √২, √৩, √৫)।</p>
+          <p>মনে রাখতে হবে, সাধারণ পূর্ণসংখ্যা ১২, ১৩, ১৫ হলো যৌক্তিক সংখ্যা; কেবল অপূর্ণবর্গ সংখ্যার বর্গমূল ও π অযৌক্তিক সংখ্যা।</p>
+          <div class="source-cite">সূত্র: বর্গমূল, দিক ও দূরত্ব নির্ণয় ও যৌক্তিক সংখ্যা (লেকচার ২০ সারাংশ-শিট | গণিত)</div>
+        </article>
+      </div>
+
+      <div class="mul-kotha-box">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <p>প্রশ্ন ১৩-এ গুণফল ÷ ১০ নিয়মটিই সঠিক; পাশাপাশি চিত্রনির্ভর উত্তরগুলো মূল পিডিএফের ছবির সাথে মিলিয়ে নিশ্চিত হওয়া জরুরি।</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Flashcards -->
+    <section class="study-section content-section" id="flashcards-section">
+      <div class="section-header">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="M7 8h10"></path>
+            <path d="M7 12h6"></path>
+          </svg>
+          দ্রুত পুনরাবৃত্তি ও স্মরণ অনুশীলন
+        </span>
+        <h2 class="section-title">ইন্টারঅ্যাক্টিভ ফ্ল্যাশকার্ড (ক্লিক করে উল্টান)</h2>
+      </div>
+
+      <div class="flashcard-controls">
+        <div class="filter-pills" role="group" aria-label="ফ্ল্যাশকার্ড বিভাগ ফিল্টার">
+          <button type="button" class="pill-btn is-active" onclick="filterFlashcards('all', this)">সবগুলো (১২)</button>
+          <button type="button" class="pill-btn" onclick="filterFlashcards('summary', this)">সারসংক্ষেপ (২)</button>
+          <button type="button" class="pill-btn" onclick="filterFlashcards('rational', this)">যৌক্তিক সংখ্যা (২)</button>
+          <button type="button" class="pill-btn" onclick="filterFlashcards('puzzles', this)">সংখ্যা-ধাঁধা (৩)</button>
+          <button type="button" class="pill-btn" onclick="filterFlashcards('series', this)">ধারা ও প্রিলি (৩)</button>
+          <button type="button" class="pill-btn" onclick="filterFlashcards('conflict', this)">সংশোধন ও চাবি (২)</button>
+        </div>
+        <button type="button" class="btn-secondary" onclick="resetAllFlashcards()">সব কার্ড সোজা করুন</button>
+      </div>
+
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </section>
+
+    <!-- Section 4: Interactive 20-Question MCQ Quiz -->
+    <section class="study-section content-section" id="quiz-section">
+      <div class="section-header">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          বিসিএস মডেল পরীক্ষা (২০টি প্রশ্ন)
+        </span>
+        <h2 class="section-title">স্বয়ংক্রিয় মূল্যায়ন কুইজ</h2>
+      </div>
+
+      <div class="quiz-shell" id="quiz-active-panel">
+        <div class="quiz-topbar">
+          <span class="ui-label num" id="quiz-counter">প্রশ্ন ১ / ২০</span>
+          <span class="index-badge" id="quiz-category-badge">বিভাগ: যৌক্তিক সংখ্যা</span>
+          <span class="ui-label num" id="quiz-live-score">বর্তমান স্কোর: ০</span>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-question-text" id="quiz-question-text"></div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" aria-live="polite">
+          <strong id="quiz-feedback-title"></strong>
+          <p id="quiz-feedback-body"></p>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-secondary" id="quiz-restart-inline-btn" onclick="restartQuiz(this)">নতুন করে শুরু</button>
+          <button type="button" class="btn-secondary" id="quiz-prev-btn" onclick="prevQuizQuestion()">আগের প্রশ্ন</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <div class="quiz-shell quiz-summary-panel" id="quiz-summary-panel">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">মূল্যায়ন ফলাফল</span>
+            <span class="dossier-meta">সকল বিভাগের পূর্ণাঙ্গ বিশ্লেষণ</span>
+          </div>
+          <span class="stat-tile-value num" id="quiz-final-score">০ / ২০</span>
+        </div>
+
+        <p id="quiz-final-verdict"></p>
+
+        <div class="breakdown-grid" id="quiz-breakdown-grid"></div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-primary" onclick="restartQuizNow()">পুনরায় পরীক্ষা দিন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="source-footer">
+      <strong>উৎস নির্দেশনা (পঠিত নথিসমূহ):</strong>
+      <span>১. বর্গমূল, দিক ও দূরত্ব নির্ণয় ও যৌক্তিক সংখ্যা (যৌক্তিক সংখ্যা অংশ) — লেকচার ২০ সারাংশ-শিট | গণিত।</span>
+      <span>২. সংখ্যাগত দক্ষতা: সংখ্যার ধারণা, বিভিন্ন সিরিজ (যৌগিক সংখ্যা অংশ) — ক্লাস ০৮ সারাংশ-শিট | মানসিক দক্ষতা।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(num) {
+      return String(num).replace(/\d/g, function(d) {
+        return BN_DIGITS[Number(d)];
+      });
+    }
+
+    const SECTION_LABELS = {
+      rational: `যৌক্তিক ও অযৌক্তিক সংখ্যা`,
+      puzzles: `সংখ্যা-ধাঁধা ও জ্যামিতিক ছক`,
+      series: `ধারা ও বিসিএস প্রিলি`,
+      conflict: `সংশোধন ও উত্তর-চাবি`,
+      summary: `সমন্বিত সারসংক্ষেপ`,
+    };
+
+    const FLASHCARDS_DATA = [
+      {
+        id: `fc-1`,
+        category: `rational`,
+        front: `যৌক্তিক সংখ্যার মূল গাণিতিক সংজ্ঞা ও ৩টি প্রধান উদাহরণ কী?`,
+        back: `যে সংখ্যাকে p/q আকারে লেখা যায় (p ও q পূর্ণসংখ্যা এবং q ≠ ০), তাকে যৌক্তিক সংখ্যা বলে। সব পূর্ণসংখ্যা, সমাপ্ত দশমিক (০.৫, ২.৭৫) এবং আবৃত্ত দশমিক (০.৩৩৩..., ১.২৭২৭...) যৌক্তিক সংখ্যা।`
+      },
+      {
+        id: `fc-2`,
+        category: `rational`,
+        front: `অযৌক্তিক সংখ্যা চেনার ২টি প্রধান বৈশিষ্ট্য কী?`,
+        back: `১) এদের দশমিক বিস্তার কখনো শেষ হয় না এবং একই ধারায় পুনরাবৃত্তও হয় না। ২) এদের কখনোই p/q আকারে লেখা যায় না (যেমন: √২, √৩, √৫, π)।`
+      },
+      {
+        id: `fc-3`,
+        category: `puzzles`,
+        front: `প্রশ্ন ১২: বৃত্তে (৫৬, ৯, ৮১, ৭ → ১) এবং (২৭, ৯, ৩৬, ৯ → ১) হলে (২৭, ৩, ৩৬, ৯)-এর মাঝের সংখ্যা কত?`,
+        back: `সঠিক উত্তর: ৯। নিয়ম: বাইরের সংখ্যাগুলোর ভাগফলের বিয়োগফল— ৩৬ ÷ ৩ – ২৭ ÷ ৯ = ১২ – ৩ = ৯।`
+      },
+      {
+        id: `fc-4`,
+        category: `puzzles`,
+        front: `প্রশ্ন ১৩ ও ১৪: (৪, ৮, ১০) ত্রিভুজ এবং (২৫, ১৯) জোড়ার নির্ণয়যোগ্য মান কত?`,
+        back: `প্রশ্ন ১৩-এ ত্রিভুজের তিন বাহুর গুণফল ÷ ১০ = (৪ × ৮ × ১০) ÷ ১০ = ৩২। প্রশ্ন ১৪-এ প্রথম + (প্রথম – দ্বিতীয়) = ২৫ + (২৫ – ১৯) = ৩১।`
+      },
+      {
+        id: `fc-5`,
+        category: `puzzles`,
+        front: `প্রশ্ন ১৬ (চিত্র ৩): (১৬, ৫০, ২৬), (৮, ২৫, ১৩), (৩২, ?, ৫২) বৃত্তে '?' চিহ্নিত সংখ্যাটি কত?`,
+        back: `সঠিক উত্তর: ১০০। প্রতিটি বৃত্তে সংখ্যাগুলো প্রথমে অর্ধেক হয় (৫০ → ২৫), তারপর ৪ গুণ হয় (২৫ × ৪ = ১০০)।`
+      },
+      {
+        id: `fc-6`,
+        category: `series`,
+        front: `[৪৫তম বিসিএস প্রিলি] ৮, ৪, ২, ১, ১/২, ১/৪, ... ধারার পরের পদটি কত এবং কেন?`,
+        back: `উত্তর: ১/৮। এই ধারায় প্রতিটি পদ আগের পদের ঠিক অর্ধেক; তাই (১/৪) ÷ ২ = ১/৮।`
+      },
+      {
+        id: `fc-7`,
+        category: `series`,
+        front: `[৪৫তম বিসিএস প্রিলি] ১, ২, ৪, ৭, ১১, ? ধারায় প্রশ্নবোধক স্থানে কী বসবে?`,
+        back: `উত্তর: ১৬। কারণ পদগুলোর পার্থক্য যথাক্রমে ১, ২, ৩, ৪, ৫ করে বাড়ছে; তাই ১১ + ৫ = ১৬।`
+      },
+      {
+        id: `fc-8`,
+        category: `series`,
+        front: `চিত্র ১: ১/A, ৩/C, ৫/E, ... ধারায় লব ও হরের নিয়ম কী?`,
+        back: `লবে বিজোড় সংখ্যা (১, ৩, ৫ → ৭) এবং হরে বর্ণমালার অবস্থান অনুযায়ী বর্ণ (A=১ম, C=৩য়, E=৫ম → G=৭ম)। তবে উত্তর-চাবির সারণিতে Q/G মুদ্রিত আছে।`
+      },
+      {
+        id: `fc-9`,
+        category: `conflict`,
+        front: `প্রশ্ন ১৩-এর ক্ষেত্রে লেকচার ২০-এ কী সংশোধন উল্লেখ করা হয়েছে?`,
+        back: `স্লাইডের হাতের লেখায় প্রথম দুটি ত্রিভুজে ১২ দিয়ে ভাগ করে ১০ দেখানো হয়েছিল, যা ১২ ও ২১-এর সাথে মেলে না। সঠিক নিয়ম গুণফল ÷ ১০, যাতে ১২, ২১ ও ৩২ মেলে।`
+      },
+      {
+        id: `fc-10`,
+        category: `conflict`,
+        front: `ক্লাস ০৮-এর চিত্রনির্ভর ৭টি বিসিএস প্রশ্নের উত্তর-চাবি কী কী?`,
+        back: `[৪৫তম, ৪০তম] Q/G; [৪৪তম] ৬৮; [৪৩তম] ২৬; [৪১তম] ৬৮; [৩৭তম] ৯; [৩৮তম] ১৬৪ এবং অপরটি ১২১। মূল পিডিএফের চিত্র দেখে মিলিয়ে নিতে হবে।`
+      },
+      {
+        id: `fc-11`,
+        category: `summary`,
+        front: `যৌক্তিক সংখ্যা চেনার মানদণ্ড কী?`,
+        back: `যে সংখ্যাকে p/q আকারে লেখা যায় (p, q পূর্ণসংখ্যা এবং q ≠ ০), সেটিই যৌক্তিক সংখ্যা। সকল পূর্ণসংখ্যা, সমাপ্ত দশমিক ও আবৃত্ত দশমিক এর অন্তর্ভুক্ত।`
+      },
+      {
+        id: `fc-12`,
+        category: `summary`,
+        front: `৮, ৪, ২, ১, ১/২, ১/৪ ধারার পরের পদ কত?`,
+        back: `৮, ৪, ২, ১, ১/২, ১/৪ ধারায় প্রতিটি পদ আগেরটির অর্ধেক; পরের পদ ১/৮ (৪৫তম বিসিএস প্রিলি)।`
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // Section 1: Rational & Irrational (5 questions)
+      {
+        category: `rational`,
+        question: `যে সংখ্যাকে p/q আকারে লেখা যায়, যেখানে p ও q পূর্ণসংখ্যা এবং q ≠ ০, তাকে কী বলে?`,
+        options: [`যৌক্তিক সংখ্যা`, `অযৌক্তিক সংখ্যা`, `মৌলিক সংখ্যা`, `অবাস্তব সংখ্যা`],
+        correct: 0,
+        explanation: `সংজ্ঞা অনুযায়ী, p ও q পূর্ণসংখ্যা এবং q ≠ ০ হলে p/q আকারের সংখ্যাকে যৌক্তিক সংখ্যা বলে (লেকচার ২০)।`
+      },
+      {
+        category: `rational`,
+        question: `নিচের কোনটি অযৌক্তিক সংখ্যার সঠিক বৈশিষ্ট্য?`,
+        options: [
+          `দশমিক বিস্তার নির্দিষ্ট স্থানে শেষ হয়`,
+          `দশমিক বিস্তার কখনো শেষ হয় না এবং একই ধারায় পুনরাবৃত্ত হয় না`,
+          `সহজেই p/q আকারে লেখা যায়`,
+          `সব পূর্ণসংখ্যাই অযৌক্তিক সংখ্যা`
+        ],
+        correct: 1,
+        explanation: `অযৌক্তিক সংখ্যার দশমিক বিস্তার অসীম ও অনাবৃত্ত—অর্থাৎ কখনো শেষ হয় না ও একই ধারায় পুনরাবৃত্ত হয় না (লেকচার ২০)।`
+      },
+      {
+        category: `rational`,
+        question: `০.৩৩৩... এবং ১.২৭২৭... কোন ধরনের সংখ্যা?`,
+        options: [
+          `অযৌক্তিক সংখ্যা`,
+          `আবৃত্ত দশমিক হওয়ায় যৌক্তিক সংখ্যা`,
+          `কেবল ধনাত্মক অযৌক্তিক`,
+          `মৌলিক সংখ্যা`
+        ],
+        correct: 1,
+        explanation: `সব আবৃত্ত দশমিক (যেমন ০.৩৩৩..., ১.২৭২৭...) যৌক্তিক সংখ্যার অন্তর্ভুক্ত (লেকচার ২০)।`
+      },
+      {
+        category: `rational`,
+        question: `০.৫ এবং ২.৭৫ কেন যৌক্তিক সংখ্যা?`,
+        options: [
+          `এগুলোর দশমিক বিস্তার অসীম`,
+          `এগুলো পূর্ণবর্গ সংখ্যা`,
+          `সব সমাপ্ত দশমিক যৌক্তিক সংখ্যা`,
+          `এগুলো π-এর গুণিতক`
+        ],
+        correct: 2,
+        explanation: `সব পূর্ণসংখ্যা ও সব সমাপ্ত দশমিক (যেমন ০.৫, ২.৭৫) যৌক্তিক সংখ্যা (লেকচার ২০)।`
+      },
+      {
+        category: `rational`,
+        question: `নিচের কোন সংখ্যাটি অযৌক্তিক এবং এর দশমিক বিস্তার অসীম ও অনাবৃত্ত?`,
+        options: [`০.৫`, `২.৭৫`, `১.২৭২৭...`, `π`],
+        correct: 3,
+        explanation: `উৎস অনুযায়ী π (এবং √২, √৩, √৫) হলো অযৌক্তিক সংখ্যা, যাকে p/q আকারে লেখা যায় না।`
+      },
+
+      // Section 2: Number Puzzles (5 questions)
+      {
+        category: `puzzles`,
+        question: `প্রশ্ন ১২: ১ম বৃত্তে (৫৬, ৯, ৮১, ৭ → ১) ও ৩য় বৃত্তে (২৭, ৯, ৩৬, ৯ → ১) হলে ২য় বৃত্তে (২৭, ৩, ৩৬, ৯)-এর মাঝের সংখ্যাটি কত?`,
+        options: [`৯`, `১২`, `৩`, `১`],
+        correct: 0,
+        explanation: `বাইরের সংখ্যাগুলোর ভাগফলের বিয়োগফল নিয়ম অনুযায়ী: ৩৬ ÷ ৩ – ২৭ ÷ ৯ = ১২ – ৩ = ৯ (উত্তর: ক)।`
+      },
+      {
+        category: `puzzles`,
+        question: `প্রশ্ন ১৩: ত্রিভুজের তিন বাহুর সংখ্যা (৫, ৬, ৪ → ১২) ও (৬, ৭, ৫ → ২১) হলে (৪, ৮, ১০)-এর ভেতরের সংখ্যাটি কত?`,
+        options: [`২৬`, `৩২`, `৪০`, `১০`],
+        correct: 1,
+        explanation: `সঠিক নিয়ম তিন বাহুর গুণফল ÷ ১০: (৪ × ৮ × ১০) ÷ ১০ = ৩২০ ÷ ১০ = ৩২ (উত্তর: খ)।`
+      },
+      {
+        category: `puzzles`,
+        question: `প্রশ্ন ১৪: (৩০, ১৫ → ৪৫) এবং (২৮, ২১ → ৩৫) হলে (২৫, ১৯)-এর প্রশ্নবোধক স্থানে কী বসবে?`,
+        options: [`১৯`, `২৫`, `৩১`, `৪৪`],
+        correct: 2,
+        explanation: `নিয়ম: প্রথম সংখ্যা + (প্রথম – দ্বিতীয়) = ২৫ + (২৫ – ১৯) = ২৫ + ৬ = ৩১ (উত্তর: গ)।`
+      },
+      {
+        category: `puzzles`,
+        question: `প্রশ্ন ১৫: (৬, ৫, ৪ → ১২০) এবং (৬, ৭, ৩ → ১২৬) হলে (৮, ৫, ? → ৩২০)-এ প্রশ্নবোধক স্থানে কোন সংখ্যাটি বসবে?`,
+        options: [`৬`, `৮`, `১০`, `১২`],
+        correct: 1,
+        explanation: `তিন সংখ্যার গুণফল নিয়ম অনুযায়ী: ৮ × ৫ × ? = ৩২০ বা ৪০ × ? = ৩২০, তাই ? = ৮ (উত্তর: খ)।`
+      },
+      {
+        category: `puzzles`,
+        question: `প্রশ্ন ১৬: (১৬, ৫০, ২৬), (৮, ২৫, ১৩) ও (৩২, ?, ৫২) বৃত্তের প্যাটার্নে হারানো সংখ্যাটি কত?`,
+        options: [`৫০`, `৭৫`, `৮০`, `১০০`],
+        correct: 3,
+        explanation: `প্রতিটি বৃত্তে সংখ্যাগুলো অর্ধেক হয়, তারপর ৪ গুণ: ৫০ → ২৫ → ১০০ (উত্তর: ঘ)।`
+      },
+
+      // Section 3: Series & BCS Preli (5 questions)
+      {
+        category: `series`,
+        question: `[৪৫তম বিসিএস প্রিলি] ৮, ৪, ২, ১, ১/২, ১/৪, ... ধারায় পরের পদটি কত?`,
+        options: [`১/৬`, `১/৮`, `১/১৬`, `০`],
+        correct: 1,
+        explanation: `ধারায় প্রতিটি পদ আগেরটির অর্ধেক; তাই ১/৪-এর অর্ধেক হবে ১/৮।`
+      },
+      {
+        category: `series`,
+        question: `[৪৫তম বিসিএস প্রিলি] ১, ২, ৪, ৭, ১১, ? ধারায় প্রশ্নবোধক স্থানে কোন সংখ্যা বসবে?`,
+        options: [`১৪`, `১৫`, `১৬`, `১৭`],
+        correct: 2,
+        explanation: `ধারায় পার্থক্য ১, ২, ৩, ৪, ৫ হিসেবে বাড়ছে; তাই ১১ + ৫ = ১৬।`
+      },
+      {
+        category: `series`,
+        question: `১, ২, ৪, ৭, ১১, ১৬ ধারায় পরপর দুটি পদের পার্থক্যের ক্রম কোনটি?`,
+        options: [`১, ২, ৩, ৪, ৫`, `১, ২, ৪, ৮, ১৬`, `২, ২, ৩, ৩, ৪`, `১, ৩, ৫, ৭, ৯`],
+        correct: 0,
+        explanation: `২–১=১, ৪–২=২, ৭–৪=৩, ১১–৭=৪ এবং ১৬–১১=৫; অর্থাৎ পার্থক্য ১, ২, ৩, ৪, ৫।`
+      },
+      {
+        category: `series`,
+        question: `চিত্র ১: ১/A, ৩/C, ৫/E, ... ধারায় গাণিতিক যুক্তি অনুযায়ী চতুর্থ পদটির লব ও হর কেমন হবে?`,
+        options: [
+          `লবে বিজোড় সংখ্যা ৭ ও হরে ৭ম বর্ণ G`,
+          `লবে জোড় সংখ্যা ৬ ও হরে ৬ষ্ঠ বর্ণ F`,
+          `লবে ৯ ও হরে H`,
+          `লবে ৮ ও হরে G`
+        ],
+        correct: 0,
+        explanation: `লবে বিজোড় সংখ্যা ১, ৩, ৫-এর পর ৭ এবং বর্ণমালার ১ম (A), ৩য় (C), ৫ম (E)-এর পর ৭ম বর্ণ G আসে (যদিও উত্তর-চাবির সারণিতে Q/G মুদ্রিত)।`
+      },
+      {
+        category: `series`,
+        question: `ক্লাস ০৮-এর সারাংশ-শিট অনুযায়ী [৪৪তম প্রিলি] ও [৪১তম প্রিলি] উভয় চিত্রনির্ভর প্রশ্নের উত্তর-চাবি কত?`,
+        options: [`২৬`, `৬৮`, `১৬৪`, `১২১`],
+        correct: 1,
+        explanation: `পিডিএফের উত্তর-চাবি অনুযায়ী ৪৪তম প্রিলি ও ৪১তম প্রিলি উভয় চিত্রনির্ভর প্রশ্নের উত্তর ৬৮।`
+      },
+
+      // Section 4: Corrections & Key-Chart (5 questions)
+      {
+        category: `conflict`,
+        question: `প্রশ্ন ১৩-এর স্লাইড সংশোধন অনুযায়ী ত্রিভুজের ভেতরের সংখ্যা বের করার সঠিক নিয়ম কী?`,
+        options: [
+          `তিন বাহুর গুণফল ÷ ১২`,
+          `তিন বাহুর গুণফল ÷ ১০`,
+          `তিন বাহুর যোগফল × ২`,
+          `দুই বাহুর বিয়োগফল × ১০`
+        ],
+        correct: 1,
+        explanation: `স্লাইডের হাতের লেখায় ভুলবশত ১২ দিয়ে ভাগ দেখানো হয়েছিল; সঠিক নিয়ম গুণফল ÷ ১০, যাতে ১২, ২১ ও ৩২ মেলে (লেকচার ২০ সংশোধন)।`
+      },
+      {
+        category: `conflict`,
+        question: `পিডিএফের উত্তর-চাবি অনুযায়ী [৪৩তম প্রিলি] চিত্রনির্ভর প্রশ্নের উত্তর কত?`,
+        options: [`৯`, `২৬`, `৬৮`, `১২১`],
+        correct: 1,
+        explanation: `ক্লাস ০৮ সারাংশ-শিটের সারণি অনুযায়ী ৪৩তম প্রিলির চিত্রনির্ভর প্রশ্নের উত্তর ২৬।`
+      },
+      {
+        category: `conflict`,
+        question: `পিডিএফের উত্তর-চাবি অনুযায়ী [৩৭তম প্রিলি] ও [৩৮তম প্রিলি] চিত্রনির্ভর প্রশ্নের উত্তর যথাক্রমে কত?`,
+        options: [`৯ এবং ১৬৪`, `২৬ এবং ৬৮`, `১৬৪ এবং ১২১`, `৯ এবং ২৬`],
+        correct: 0,
+        explanation: `ক্লাস ০৮ সারণিতে ৩৭তম প্রিলির উত্তর ৯ এবং ৩৮তম প্রিলির উত্তর ১৬৪ দেওয়া আছে।`
+      },
+      {
+        category: `conflict`,
+        question: `সংখ্যা-ধাঁধা সমাধানের ক্ষেত্রে উৎস-পাঠে প্রদত্ত সঠিক কৌশল কোনটি?`,
+        options: [
+          `সরাসরি তৃতীয় চিত্রে অনুমান বসিয়ে দেওয়া`,
+          `প্রথমে দেওয়া দুটি উদাহরণে সম্পর্কটি যাচাই করে তারপর তৃতীয়টিতে প্রয়োগ করা`,
+          `কেবল বড় সংখ্যাগুলো যোগ করা`,
+          `উত্তর-চাবি মুখস্থ করা`
+        ],
+        correct: 1,
+        explanation: `ধাঁধা সমাধানে প্রথমে দেওয়া দুটি উদাহরণে সম্পর্কটি যাচাই করে নিতে হয়, তারপর তৃতীয়টিতে প্রয়োগ করতে হয় (লেকচার ২০)।`
+      },
+      {
+        category: `conflict`,
+        question: `ক্লাস ০৮-এর চিত্রনির্ভর ৭টি প্রশ্নের উত্তর প্রসঙ্গে সারাংশ-শিটে কী পরামর্শ দেওয়া হয়েছে?`,
+        options: [
+          `এগুলো পরীক্ষায় আর আসবে না`,
+          `মূল পিডিএফের চিত্র দেখে মিলিয়ে নেওয়া উচিত, কারণ লেখায় চিত্র পাওয়া যায়নি`,
+          `সব প্রশ্নের উত্তর একই সূত্র দিয়ে বের করা হয়েছে`,
+          `কোনো উত্তর-চাবি দেওয়া হয়নি`
+        ],
+        correct: 1,
+        explanation: `৭টি প্রশ্নের চিত্র লেখায় পাওয়া যায়নি বলে উত্তর-চাবি থেকে নেওয়া হয়েছে এবং মূল পিডিএফের চিত্র দেখে মিলিয়ে নেওয়ার পরামর্শ দেওয়া হয়েছে।`
+      }
+    ];
+
+    let appState = {
+      theme: `light`,
+      activeTab: `summary`,
+      flashcardFilter: `all`,
+      flippedCards: {},
+      quizIndex: 0,
+      quizAnswers: [],
+      quizCompleted: false
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState(appState).catch(function() {});
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = document.getElementById(`theme-toggle-label`);
+      const icon = document.getElementById(`theme-icon-svg`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `দিনের মোড` : `রাতের মোড`;
+      }
+      if (icon) {
+        if (appState.theme === `dark`) {
+          icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+        } else {
+          icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        }
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      persistState();
+    }
+
+    function switchStudyTab(tabId) {
+      const validTabs = [`summary`, `rational`, `puzzles`, `series`];
+      if (validTabs.indexOf(tabId) === -1) tabId = `summary`;
+      appState.activeTab = tabId;
+
+      validTabs.forEach(function(id) {
+        const btn = document.getElementById(`tab-btn-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isCurrent = id === tabId;
+        if (btn) btn.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
+        if (panel) {
+          if (isCurrent) {
+            panel.classList.add(`is-active`);
+          } else {
+            panel.classList.remove(`is-active`);
+          }
+        }
+      });
+
+      const navChips = document.querySelectorAll(`.nav-chip`);
+      navChips.forEach(function(chip) {
+        const href = chip.getAttribute(`href`);
+        const onClickVal = chip.getAttribute(`onclick`) || ``;
+        if (href === `#study-tabs`) {
+          if (onClickVal.indexOf(`'${tabId}'`) !== -1) {
+            chip.classList.add(`is-active`);
+          } else {
+            chip.classList.remove(`is-active`);
+          }
+        }
+      });
+
+      persistState();
+    }
+
+    function jumpToStudyTab(tabId) {
+      switchStudyTab(tabId);
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        if (expanded) {
+          panel.classList.remove(`is-open`);
+        } else {
+          panel.classList.add(`is-open`);
+        }
+      }
+    }
+
+    function filterTable(inputId, tableId, emptyId, countId) {
+      const input = document.getElementById(inputId);
+      const table = document.getElementById(tableId);
+      const emptyBox = document.getElementById(emptyId);
+      const countEl = document.getElementById(countId);
+      if (!input || !table) return;
+
+      const query = input.value.trim().toLowerCase();
+      const rows = table.querySelectorAll(`tbody tr`);
+      let visibleCount = 0;
+
+      rows.forEach(function(row) {
+        const text = row.textContent.toLowerCase();
+        const match = !query || text.indexOf(query) !== -1;
+        row.style.display = match ? `` : `none`;
+        if (match) visibleCount += 1;
+      });
+
+      if (emptyBox) {
+        emptyBox.style.display = visibleCount === 0 ? `block` : `none`;
+      }
+      if (countEl) {
+        countEl.textContent = `মোট ${toBn(visibleCount)}টি তথ্য`;
+      }
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcard-grid`);
+      if (!grid) return;
+
+      const filtered = FLASHCARDS_DATA.filter(function(card) {
+        return appState.flashcardFilter === `all` || card.category === appState.flashcardFilter;
+      });
+
+      grid.innerHTML = filtered.map(function(card, index) {
+        const isFlipped = Boolean(appState.flippedCards[card.id]);
+        const catLabel = SECTION_LABELS[card.category] || ``;
+        const bodyText = isFlipped ? card.back : card.front;
+        const sideLabel = isFlipped ? `উত্তর ও ব্যাখ্যা` : `প্রশ্ন / ধারণা`;
+        const hintText = isFlipped ? `প্রশ্ন দেখতে আবার ক্লিক করুন` : `উত্তর দেখতে ক্লিক করুন`;
+
+        return `<button type="button" class="flashcard-btn${isFlipped ? ` is-flipped` : ``}" aria-pressed="${isFlipped ? `true` : `false`}" onclick="toggleFlashcard('${card.id}')">
+          <div class="flashcard-meta">
+            <span>${catLabel}</span>
+            <span class="num">${sideLabel} • ${toBn(index + 1)}</span>
+          </div>
+          <div class="flashcard-body">${bodyText}</div>
+          <div class="flashcard-hint">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            ${hintText}
+          </div>
+        </button>`;
+      }).join(``);
+    }
+
+    function toggleFlashcard(cardId) {
+      appState.flippedCards[cardId] = !appState.flippedCards[cardId];
+      renderFlashcards();
+      persistState();
+    }
+
+    function filterFlashcards(category, btnEl) {
+      appState.flashcardFilter = category;
+      const pills = document.querySelectorAll(`.filter-pills .pill-btn`);
+      pills.forEach(function(p) { p.classList.remove(`is-active`); });
+      if (btnEl) btnEl.classList.add(`is-active`);
+      renderFlashcards();
+      persistState();
+    }
+
+    function resetAllFlashcards() {
+      appState.flippedCards = {};
+      renderFlashcards();
+      persistState();
+    }
+
+    function computeQuizScore() {
+      let total = 0;
+      QUIZ_QUESTIONS.forEach(function(q, idx) {
+        if (appState.quizAnswers[idx] === q.correct) total += 1;
+      });
+      return total;
+    }
+
+
+function setupScrollSpy() {
+  var sections = document.querySelectorAll('.study-section');
+  var chips = document.querySelectorAll('.nav-chip');
+  if (!sections.length || !chips.length || typeof IntersectionObserver === 'undefined') return;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var targetId = '#' + entry.target.id;
+        chips.forEach(function(chip) {
+          if (chip.getAttribute('href') === targetId) {
+            chip.classList.add('is-active');
+          } else {
+            chip.classList.remove('is-active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+  sections.forEach(function(sec) {
+    observer.observe(sec);
+  });
+}
+    function renderQuiz() {
+      const activePanel = document.getElementById(`quiz-active-panel`);
+      const summaryPanel = document.getElementById(`quiz-summary-panel`);
+      if (!activePanel || !summaryPanel) return;
+
+      if (appState.quizCompleted) {
+        activePanel.style.display = `none`;
+        summaryPanel.classList.add(`is-visible`);
+        renderQuizSummary();
+        return;
+      }
+
+      activePanel.style.display = `grid`;
+      summaryPanel.classList.remove(`is-visible`);
+
+      const idx = Math.max(0, Math.min(appState.quizIndex, QUIZ_QUESTIONS.length - 1));
+      appState.quizIndex = idx;
+      const q = QUIZ_QUESTIONS[idx];
+      const chosen = appState.quizAnswers[idx];
+      const isAnswered = typeof chosen === `number`;
+
+      const counterEl = document.getElementById(`quiz-counter`);
+      const badgeEl = document.getElementById(`quiz-category-badge`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const progressEl = document.getElementById(`quiz-progress-fill`);
+      const questionEl = document.getElementById(`quiz-question-text`);
+      const optionsEl = document.getElementById(`quiz-options`);
+      const feedbackEl = document.getElementById(`quiz-feedback`);
+      const feedbackTitleEl = document.getElementById(`quiz-feedback-title`);
+      const feedbackBodyEl = document.getElementById(`quiz-feedback-body`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (counterEl) counterEl.textContent = `প্রশ্ন ${toBn(idx + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+      if (badgeEl) badgeEl.textContent = `বিভাগ: ${SECTION_LABELS[q.category]}`;
+      if (scoreEl) scoreEl.textContent = `বর্তমান স্কোর: ${toBn(computeQuizScore())}`;
+      if (progressEl) {
+        const pct = Math.round(((idx + (isAnswered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100);
+        progressEl.style.width = `${pct}%`;
+      }
+      if (questionEl) questionEl.textContent = `${toBn(idx + 1)}. ${q.question}`;
+
+      const optionKeys = [`ক`, `খ`, `গ`, `ঘ`];
+      if (optionsEl) {
+        optionsEl.innerHTML = q.options.map(function(opt, optIdx) {
+          let cls = `quiz-option-btn`;
+          if (isAnswered) {
+            if (optIdx === q.correct) cls += ` is-correct`;
+            else if (optIdx === chosen) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption(${optIdx})">
+            <span class="quiz-option-key">${optionKeys[optIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (feedbackEl && feedbackTitleEl && feedbackBodyEl) {
+        feedbackEl.classList.remove(`is-visible`, `is-positive`, `is-error`);
+        if (isAnswered) {
+          const isRight = chosen === q.correct;
+          feedbackEl.classList.add(`is-visible`, isRight ? `is-positive` : `is-error`);
+          feedbackTitleEl.textContent = isRight ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর (${optionKeys[q.correct]}): ${q.options[q.correct]}`;
+          feedbackBodyEl.textContent = q.explanation;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !isAnswered;
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      const prevBtn = document.getElementById(`quiz-prev-btn`);
+      if (prevBtn) prevBtn.disabled = idx === 0;
+    }
+
+    function selectQuizOption(optIdx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+        renderQuiz();
+      }
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizCompleted = true;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function renderQuizSummary() {
+      const total = computeQuizScore();
+      const maxTotal = QUIZ_QUESTIONS.length;
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const verdictEl = document.getElementById(`quiz-final-verdict`);
+      const breakdownEl = document.getElementById(`quiz-breakdown-grid`);
+
+      if (scoreEl) scoreEl.textContent = `${toBn(total)} / ${toBn(maxTotal)}`;
+      if (verdictEl) {
+        if (total >= 17) {
+          verdictEl.textContent = `অসাধারণ প্রস্তুতি! আপনি যৌক্তিক সংখ্যা, জ্যামিতিক ধাঁধা, ধারা এবং উৎস-সংশোধনের সূক্ষ্ম বিষয়গুলোতে অত্যন্ত দৃঢ় দক্ষতা অর্জন করেছেন।`;
+        } else if (total >= 12) {
+          verdictEl.textContent = `ভালো অগ্রগতি হয়েছে। যে অধ্যায়গুলোতে নম্বর কম এসেছে, সেই অধ্যায়ের 'পরীক্ষায় আসে' অংশ ও ফ্ল্যাশকার্ড পুনরায় অনুশীলন করুন।`;
+        } else {
+          verdictEl.textContent = `আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের মূল সূত্র এবং বিভ্রান্তি সংশোধন অংশটি ভালোভাবে পড়ে আবার পরীক্ষা দিন।`;
+        }
+      }
+
+      if (breakdownEl) {
+        const categories = [`rational`, `puzzles`, `series`, `conflict`];
+        breakdownEl.innerHTML = categories.map(function(cat) {
+          let catTotal = 0;
+          let catRight = 0;
+          QUIZ_QUESTIONS.forEach(function(q, idx) {
+            if (q.category === cat) {
+              catTotal += 1;
+              if (appState.quizAnswers[idx] === q.correct) catRight += 1;
+            }
+          });
+          return `<div class="breakdown-card">
+            <span class="ui-label">${SECTION_LABELS[cat]}</span>
+            <span class="stat-tile-value num">${toBn(catRight)} / ${toBn(catTotal)}</span>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function restartQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `নতুন করে শুরু`;
+      }
+      restartQuizNow();
+    }
+
+    function restartQuizNow() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      appState.quizCompleted = false;
+      const inlineBtn = document.getElementById(`quiz-restart-inline-btn`);
+      if (inlineBtn) {
+        inlineBtn.dataset.armed = `false`;
+        inlineBtn.textContent = `নতুন করে শুরু`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function updateScrollProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))) : 0;
+      const fill = document.getElementById(`scroll-progress-fill`);
+      const text = document.getElementById(`header-progress-text`);
+      if (fill) fill.style.width = `${pct}%`;
+      if (text) text.textContent = `পঠন অগ্রগতি: ${toBn(pct)}%`;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.flashcardFilter) appState.flashcardFilter = saved.flashcardFilter;
+            if (saved.flippedCards && typeof saved.flippedCards === `object`) appState.flippedCards = saved.flippedCards;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers)) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizCompleted === `boolean`) appState.quizCompleted = saved.quizCompleted;
+          }
+        }
+      } catch (e) {}
+
+      applyTheme(appState.theme);
+      switchStudyTab(appState.activeTab);
+
+      const filterBtns = document.querySelectorAll(`.filter-pills .pill-btn`);
+      filterBtns.forEach(function(btn) {
+        const oc = btn.getAttribute(`onclick`) || ``;
+        if (oc.indexOf(`'${appState.flashcardFilter}'`) !== -1) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      renderFlashcards();
+      renderQuiz();
+      setupScrollSpy();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+      window.addEventListener(`resize`, updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

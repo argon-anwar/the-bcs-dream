@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভিন্ন শব্দ সনাক্তকরণ</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+
+    <style>
+        :root {
+            --bg-body: #fdfbf7;
+            --bg-card: #ffffff;
+            --bg-subtle: #f4efe6;
+            --text-main: #2c3e50;
+            --text-muted: #607d8b;
+            --primary: #006666;
+            --primary-light: #e6f2f2;
+            --accent: #d97706;
+            --accent-light: #fef3c7;
+            --border-color: #e2d9cc;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --font-heading: 'Noto Serif Bengali', serif;
+            --font-subheading: 'SolaimanLipi', sans-serif;
+            --font-body: 'Kalpurush', sans-serif;
+            --font-ui: 'Hind Siliguri', sans-serif;
+            --font-digits: 'Noto Sans Bengali', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #161b22;
+            --bg-card: #21262d;
+            --bg-subtle: #2d333b;
+            --text-main: #ecf2f8;
+            --text-muted: #8b949e;
+            --primary: #37a89c;
+            --primary-light: #1c3d3a;
+            --accent: #f59e0b;
+            --accent-light: #3a2e19;
+            --border-color: #30363d;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.75;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+            word-wrap: break-word;
+        }
+
+        .digit {
+            font-family: var(--font-digits);
+        }
+
+        /* Scroll Progress Bar */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: transparent;
+            z-index: 1000;
+        }
+        #progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 0 30px 0;
+            margin-bottom: 25px;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .badge-exam {
+            background-color: var(--accent-light);
+            color: var(--accent);
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 50px;
+            border: 1px solid var(--accent);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .theme-toggle-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            padding: 8px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+        .theme-toggle-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+        .header-intro {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 800px;
+        }
+
+        /* Sticky Chips Nav */
+        .sticky-nav {
+            position: sticky;
+            top: 5px;
+            z-index: 900;
+            background: var(--bg-body);
+            padding: 10px 0;
+            margin-bottom: 25px;
+            backdrop-filter: blur(8px);
+        }
+        .chip-btn.nav-chip.is-active {
+            background: #1a5fb4;
+            color: #fff;
+            border-color: #1a5fb4;
+        }
+        .chips-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: flex-start;
+        }
+        .chip-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 8px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+        }
+        .chip-btn:hover, .chip-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Main Tabs */
+        .tabs-container {
+            margin-bottom: 30px;
+        }
+        .tabs-header {
+            display: flex;
+            border-bottom: 2px solid var(--border-color);
+            gap: 5px;
+            overflow-x: auto;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 12px 22px;
+            font-family: var(--font-ui);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        .tab-content {
+            display: none;
+            padding-top: 25px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Section Cards & Elements */
+        .section-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-family: var(--font-subheading);
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin: 22px 0 12px 0;
+        }
+
+        /* Callout Box */
+        .exam-callout {
+            background-color: var(--accent-light);
+            border-left: 5px solid var(--accent);
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin: 20px 0;
+        }
+        .exam-callout-header {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin-top: 25px;
+        }
+        .summary-header {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        /* Conflict Note Box */
+        .conflict-box {
+            background-color: var(--bg-subtle);
+            border: 1px dashed var(--accent);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+            margin: 22px 0;
+        }
+        .conflict-title {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Grid Cards */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 20px 0;
+        }
+        .item-card {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 18px;
+        }
+        .item-card-title {
+            font-family: var(--font-subheading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        /* Tables & Search */
+        .search-container {
+            margin-bottom: 18px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 18px;
+            font-family: var(--font-ui);
+            font-size: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 50px;
+            background: var(--bg-body);
+            color: var(--text-main);
+            outline: none;
+        }
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.98rem;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        th {
+            background: var(--bg-subtle);
+            font-family: var(--font-ui);
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: var(--bg-card);
+        }
+        .accordion-header {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--bg-subtle);
+            border: none;
+            text-align: left;
+            font-family: var(--font-subheading);
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .acc-icon { width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid currentColor; transition: transform 0.2s ease; flex: none; }
+        .accordion-item.open .acc-icon { transform: rotate(180deg); }
+        .accordion-header:hover {
+            color: var(--primary);
+        }
+        .accordion-body {
+            padding: 20px;
+            display: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        /* Flashcards */
+        .flashcards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .flashcard {
+            height: 190px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+            box-shadow: var(--shadow-sm);
+            border-radius: var(--radius-md);
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: var(--radius-md);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--border-color);
+        }
+        .flashcard-front {
+            background: var(--bg-card);
+            color: var(--primary);
+        }
+        .flashcard-back {
+            background: var(--primary);
+            color: #ffffff;
+            transform: rotateY(180deg);
+        }
+        .flashcard-label {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-bottom: 8px;
+        }
+
+        /* Quiz Component */
+        .quiz-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: var(--shadow-md);
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .quiz-step {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .quiz-question {
+            font-family: var(--font-subheading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+        .option-btn {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 14px 20px;
+            font-family: var(--font-ui);
+            font-size: 1.05rem;
+            text-align: left;
+            cursor: pointer;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .option-btn:hover:not([disabled]) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .option-btn.correct {
+            background: #d1e7dd !important;
+            border-color: #0f5132 !important;
+            color: #0f5132 !important;
+            font-weight: 700;
+        }
+        .option-btn.incorrect {
+            background: #f8d7da !important;
+            border-color: #842029 !important;
+            color: #842029 !important;
+        }
+        .quiz-feedback {
+            display: none;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            margin-top: 15px;
+            font-size: 0.98rem;
+        }
+        .quiz-feedback.show {
+            display: block;
+        }
+        .quiz-feedback.correct-fb {
+            background-color: #d1e7dd;
+            color: #0f5132;
+            border-left: 4px solid #0f5132;
+        }
+        .quiz-feedback.incorrect-fb {
+            background-color: #f8d7da;
+            color: #842029;
+            border-left: 4px solid #842029;
+        }
+        .quiz-nav-btns {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Result Box */
+        .result-box {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        .result-score {
+            font-family: var(--font-digits);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        /* SVG Icon Helpers */
+        .icon {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            vertical-align: middle;
+        }
+
+        /* Responsive Mobile Styles */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.35rem; }
+            .section-card { padding: 20px; }
+            .quiz-wrapper { padding: 20px; }
+            .chips-wrapper { flex-wrap: wrap; }
+            .btn-primary { width: 100%; justify-content: center; }
+            
+            /* Stacked tables for mobile */
+            .table-responsive table, 
+            .table-responsive thead, 
+            .table-responsive tbody, 
+            .table-responsive th, 
+            .table-responsive td, 
+            .table-responsive tr {
+                display: block;
+            }
+            .table-responsive thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+            .table-responsive tr {
+                border: 1px solid var(--border-color);
+                border-radius: var(--radius-sm);
+                margin-bottom: 15px;
+                background: var(--bg-card);
+                padding: 10px;
+            }
+            .table-responsive td {
+                border: none;
+                position: relative;
+                padding-left: 45%;
+                text-align: right;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .table-responsive td:last-child {
+                border-bottom: none;
+            }
+            .table-responsive td:before {
+                position: absolute;
+                top: 12px;
+                left: 12px;
+                width: 40%;
+                padding-right: 10px;
+                white-space: nowrap;
+                text-align: left;
+                font-family: var(--font-ui);
+                font-weight: 700;
+                color: var(--primary);
+                content: attr(data-label);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <span class="badge-exam">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+                    BCS মানসিক দক্ষতা বিশেষ প্রস্তুতি
+                </span>
+                <button class="theme-toggle-btn" id="theme-toggle">
+                    <svg class="icon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z"/></svg>
+                    <span id="theme-text">ডার্ক মোড</span>
+                </button>
+            </div>
+            <h1>ভিন্ন শব্দ সনাক্তকরণ</h1>
+            <p class="header-intro">
+                বিসিএস প্রিলিমিনারি মানসিক দক্ষতা অংশে "ভিন্ন শব্দ" এবং "ভিন্ন চিত্র" সনাক্তকরণ অত্যন্ত গুরুত্বপূর্ণ এবং নম্বর নিশ্চিত করার মতো একটি বিষয়। উৎসের সকল নিয়মাবলী, শ্রেণীবিন্যাস এবং বিগত বছরের প্রশ্ন একত্রিত করে এই ইন্টারেক্টিভ গাইডটি প্রস্তুত করা হয়েছে।
+            </p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Sticky Navigation Chips -->
+        <div class="sticky-nav">
+            <div class="chips-wrapper">
+                <button class="chip-btn nav-chip active" href="#overview" onclick="switchSection('overview')">সারসংক্ষেপ</button>
+                <button class="chip-btn nav-chip" href="#word-rules" onclick="switchSection('word-rules')">শব্দ সংক্রান্ত নিয়ম</button>
+                <button class="chip-btn nav-chip" href="#figure-rules" onclick="switchSection('figure-rules')">ভিন্ন চিত্র সনাক্তকরণ</button>
+                <button class="chip-btn nav-chip" href="#flashcards-sec" onclick="switchSection('flashcards-sec')">ফ্ল্যাশকার্ড</button>
+                <button class="chip-btn nav-chip" href="#quiz-sec" onclick="switchSection('quiz-sec')">অনুশীলন কুইজ (২০টি)</button>
+            </div>
+        </div>
+
+        <!-- Section 1: Overview Tab -->
+        <div id="overview" class="tab-content study-section active">
+            <div class="section-card">
+                <h2>উৎসভিত্তিক অধ্যায় পরিচিতি</h2>
+                <p>
+                    মানসিক দক্ষতার এই অংশে মূলত দেওয়া বিকল্পগুলোর মধ্য থেকে যে বিষয়টি অন্যগুলোর সাথে অমিল বা অসঙ্গতিপূর্ণ, সেটি চিহ্নিত করতে হয়। এই নোটে যুক্ত উৎসের প্রধান দুই অংশ:
+                </p>
+                <div class="grid-cards">
+                    <div class="item-card">
+                        <div class="item-card-title">১. শব্দ সংক্রান্ত সমস্যা</div>
+                        <p class="card-text">সাধারণ জ্ঞান, খেলার ধরন, ভৌগোলিক অবস্থান, এককের বৈচিত্র্য, ইংরেজি বর্ণমালা ও গাণিতিক জোড়ের ভিত্তি অনুযায়ী অসামঞ্জস্যপূর্ণ শব্দ বা নাম নির্বাচন।</p>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">২. বিমূর্ত যুক্তি (ভিন্ন চিত্র)</div>
+                        <p class="card-text">চারটি চিত্রের মধ্যে তিনটি চিত্রে নির্দিষ্ট গাণিতিক বা জ্যামিতিক বৈশিষ্ট্য থাকে। যে চিত্রে সেই বৈশিষ্ট্য অনুপস্থিত, সেটিই উত্তর।</p>
+                    </div>
+                </div>
+
+                <div class="exam-callout">
+                    <div class="exam-callout-header">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        পরীক্ষায় আসে: ৩টি গোল্ডেন টিপস
+                    </div>
+                    <ul>
+                        <li>সবসময় অপশনগুলোর মধ্যে ৩টি সাধারণ মিল আগে খুঁজবেন। যেটি বাদ পড়বে সেটিই উত্তর।</li>
+                        <li>একক বা পরিমাপের ক্ষেত্রে মাত্রা (Dimension/2D vs 3D) খেয়াল রাখুন।</li>
+                        <li>চিত্রের ক্ষেত্রে ঘূর্ণনের দিক (Clockwise vs Anticlockwise) ও রেখার সংখ্যা মিলিয়ে দেখুন।</li>
+                    </ul>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-header">মূল কথা</div>
+                    অসামঞ্জস্যপূর্ণ উপাদান খুঁজে বের করার মূল চাবিকাঠি হলো বাকি ৩টি উপাদানের মধ্যকার সাধারণ একক সমগোত্রীয় বৈশিষ্ট্য চিহ্নিত করা।
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Word Problems Tab -->
+        <div id="word-rules" class="tab-content study-section">
+            <div class="section-card">
+                <h2>শব্দ সংক্রান্ত সমস্যা ও শ্রেণীবিন্যাস</h2>
+                <p>
+                    শব্দ সংক্রান্ত প্রশ্নে সাধারণ জ্ঞান, বিজ্ঞান, খেলাধুলা, স্থান, নাম এবং ইংরেজি অক্ষর বা সংখ্যার প্যাটার্ন থেকে ভিন্ন শব্দটি বের করতে বলা হয়।
+                </p>
+
+                <h3>প্রধান ক্যাটাগরি ও উদাহরণ</h3>
+                <div class="grid-cards">
+                    <div class="item-card">
+                        <div class="item-card-title">১. খেলার ধরন (ইনডোর বনাম আউটডোর)</div>
+                        <p>টেনিস, ফুটবল, ক্রিকেট এবং টেবিল টেনিস — এর মধ্যে <strong>টেবিল টেনিস</strong> ভিন্ন (ইনডোর খেলা)।</p>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">২. মহাজাগতিক বস্তু (গ্রহ বনাম উপগ্রহ)</div>
+                        <p>চাঁদ, প্লুটো, মঙ্গল, পৃথিবী — এর মধ্যে <strong>চাঁদ</strong> ভিন্ন, কারণ এটি উপগ্রহ।</p>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">৩. পরিমাপের একক (দৈর্ঘ্য বনাম ভর)</div>
+                        <p>কিলোমিটার, কিলোগ্রাম, মাইল, গজ — এর মধ্যে <strong>কিলোগ্রাম</strong> ভরের একক, অন্যগুলো দৈর্ঘ্যের।</p>
+                    </div>
+                    <div class="item-card">
+                        <div class="item-card-title">৪. জ্যামিতিক আকৃতি (2D বনাম 3D)</div>
+                        <p>Cube, Sphere, Pyramid, Circle — এর মধ্যে <strong>Circle (বৃত্ত)</strong> দ্বিমাত্রিক (2D)।</p>
+                    </div>
+                </div>
+
+                <!-- Confusing Info Box -->
+                <div class="conflict-box">
+                    <div class="conflict-title">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                        সংশয় ও সমাধান (উৎস বিশ্লেষণ)
+                    </div>
+                    <p><strong>১. প্রাণীর শ্রেণীবিভাগ (প্রশ্ন ২৪):</strong> ঘোড়া, গাধা, জেব্রা, নীলগাই — উৎসের সারণিতে উত্তর 'ঘোড়া' দেওয়া হলেও কার্যকারণ অনুযায়ী 'নীলগাই' বন্য প্রাণী আর অন্যগুলো গৃহপালিত/একই বর্গীয়। পরীক্ষার অপশন সতর্কভাবে বিশ্লেষণ আবশ্যক। (সূত্র: উৎস প্রশ্ন সারণি ২৪)</p>
+                    <p><strong>২. ঐতিহাসিক স্থান (প্রশ্ন ২৬):</strong> মুজিবনগর, রেসকোর্স ময়দান, কেন্দ্রীয় শহীদ মিনার, থিয়েটার রোড — কেন্দ্রীয় শহীদ মিনার ভাষা আন্দোলনের সাথে যুক্ত, বাকি ৩টি ১৯৭১ এর সরাসরি মুজিবনগর সরকারের কেন্দ্র। (সূত্র: উৎস প্রশ্ন সারণি ২৬)</p>
+                    <p><strong>৩. মুজিবনগর সরকার নেতা (প্রশ্ন ২৭):</strong> সৈয়দ নজরুল ইসলাম, তাজউদ্দীন আহমেদ, এ এইচ এম কামারুজ্জামান এবং আব্দুস সামাদ আজাদ — এখানে 'আব্দুস সামাদ আজাদ' চার জাতীয় নেতার অন্তর্ভুক্ত নন। (সূত্র: উৎস প্রশ্ন সারণি ২৭)</p>
+                </div>
+
+                <h3>শব্দ সম্পর্কিত সকল তথ্যের অনুসন্ধান সারণি</h3>
+                <div class="search-container">
+                    <input type="text" id="wordSearch" class="search-input" onkeyup="filterTable('wordSearch', 'wordTable')" placeholder="শব্দ বা ক্যাটাগরি দিয়ে খুঁজুন (যেমন: কিলোগ্রাম, স্থান, সংখ্যা)...">
+                </div>
+                <div class="table-responsive">
+                    <table id="wordTable">
+                        <thead>
+                            <tr>
+                                <th>ক্র.িক</th>
+                                <th>প্রশ্ন / অপশনসমূহ</th>
+                                <th>ভিন্ন উপাদান (উত্তর)</th>
+                                <th>কারণ ও যুক্তি</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">১</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">টেনিস, ফুটবল, ক্রিকেট, টেবিল টেনিস</td>
+                                <td data-label="ভিন্ন উপাদান">টেবিল টেনিস</td>
+                                <td data-label="কারণ ও যুক্তি">টেবিল টেনিস ইনডোর গেম, বাকিগুলো বড় মাঠে খেলা হয়।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">২</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">চাঁদ, প্লুটো, মঙ্গল, পৃথিবী</td>
+                                <td data-label="ভিন্ন উপাদান">চাঁদ</td>
+                                <td data-label="কারণ ও যুক্তি">চাঁদ পৃথিবীর একমাত্র প্রাকৃতিক উপগ্রহ, অন্যগুলো গ্রহ।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৩</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">মুজিবনগর, রেসকোর্স ময়দান, শহীদ মিনার, থিয়েটার রোড</td>
+                                <td data-label="ভিন্ন উপাদান">কেন্দ্রীয় শহীদ মিনার</td>
+                                <td data-label="কারণ ও যুক্তি">শহীদ মিনার ভাষা আন্দোলনের, অন্য তিনটি ১৯৭১ এর মুক্তিযুদ্ধের স্থান।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৪</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">সৈয়দ নজরুল ইসলাম, আব্দুস সামাদ আজাদ, তাজউদ্দীন, কামারুজ্জামান</td>
+                                <td data-label="ভিন্ন উপাদান">আব্দুস সামাদ আজাদ</td>
+                                <td data-label="কারণ ও যুক্তি">তিনি মুজিবনগর সরকারের চার জাতীয় নেতার অন্যতম নন।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৫</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">কিলোমিটার, কিলোগ্রাম, মাইল, গজ</td>
+                                <td data-label="ভিন্ন উপাদান">কিলোগ্রাম</td>
+                                <td data-label="কারণ ও যুক্তি">কিলোগ্রাম ভরের একক, বাকি তিনটি দৈর্ঘ্যের একক।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৬</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">Aeroplane, Car, Scooter, Truck</td>
+                                <td data-label="ভিন্ন উপাদান">Aeroplane</td>
+                                <td data-label="কারণ ও যুক্তি">এয়ারপ্লেন আকাশপথের যানবাহন, বাকিগুলো স্থলপথের।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৭</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">ABDE, GHIJ, MNPQ, STVW</td>
+                                <td data-label="ভিন্ন উপাদান">GHIJ</td>
+                                <td data-label="কারণ ও যুক্তি">GHIJ তে পরপর অক্ষর উপস্থিত, অন্যগুলোতে অক্ষর বাদ রয়েছে।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৮</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">Cube, Sphere, Pyramid, Circle</td>
+                                <td data-label="ভিন্ন উপাদান">Circle</td>
+                                <td data-label="কারণ ও যুক্তি">Circle দ্বিমাত্রিক (2D) চিত্র, অন্যগুলো ত্রিমাত্রিক (3D) বস্তুর।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">৯</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">BEAR, SNAKE, COW, DOG, TIGER</td>
+                                <td data-label="ভিন্ন উপাদান">Snake</td>
+                                <td data-label="কারণ ও যুক্তি">Snake (সাপ) সরীসৃপ প্রাণী, বাকিগুলো স্তন্যপায়ী।</td>
+                            </tr>
+                            <tr>
+                                <td data-label="ক্র.িক" class="digit">১০</td>
+                                <td data-label="প্রশ্ন / অপশনসমূহ">Electricity, Coal, Wood, Gas</td>
+                                <td data-label="ভিন্ন উপাদান">Electricity</td>
+                                <td data-label="কারণ ও যুক্তি">Electricity শক্তির রূপ, অন্যগুলো প্রাকৃতিক জ্বালানি বস্তু।</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-header">মূল কথা</div>
+                    শব্দের অসামঞ্জস্য বের করতে বিজ্ঞান, ব্যাকরণ, ভূগোল এবং যৌক্তিক প্যাটার্ন সমানভাবে পর্যবেক্ষণ করতে হয়।
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Abstract Reasoning (Figure Rules) Tab -->
+        <div id="figure-rules" class="tab-content study-section">
+            <div class="section-card">
+                <h2>বিমূর্ত যুক্তি: চিত্রভিত্তিক বিন্যাস ও ভিন্ন চিত্র</h2>
+                <p>
+                    বিমূর্ত মানসিক দক্ষতায় ৪টি চিত্র দেওয়া থাকে। এর মধ্যে ৩টি চিত্রে একটি বিশেষ সাধারণ জ্যামিতিক ধর্ম বা নিয়ম বজায় থাকে। যে চিত্রটিতে সেই নিয়ম থাকে না, সেটিই ভিন্ন চিত্র।
+                </p>
+
+                <div class="exam-callout">
+                    <div class="exam-callout-header">
+                        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        পরীক্ষায় আসে: চিত্র ভিন্ন হওয়ার ৭টি প্রধান নিয়ম
+                    </div>
+                    <p>উৎস অনুসারে নিচের ৭টি বৈশিষ্ট্যের যেকোনো একটিতে অমিল থাকে:</p>
+                </div>
+
+                <!-- Accordion for Figure Rules -->
+                <div class="accordion-item open">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        ১. আকৃতির সংখ্যা ও রেখার সংখ্যা
+                        <span class="acc-icon"></span>
+                    </button>
+                    <div class="accordion-body">
+                        <p>চিত্রের ভেতরের মোট আকৃতি সংখ্যা (যেমন ৩টি ত্রিভুজ বনাম ৪টি ত্রিভুজ) অথবা রেখার সংখ্যা (৩টি বাহু বনাম ৪টি বাহু) সমান বা অসমান হতে পারে।</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        ২. উপাদানের দিক ও ঘূর্ণন (Clockwise / Anticlockwise)
+                        <span class="acc-icon"></span>
+                    </button>
+                    <div class="accordion-body">
+                        <p>উপাদানসমূহ উপরে/নিচে বা বামে/ডানে মুখ করে থাকে। ঘূর্ণনের ক্ষেত্রে তিনটি চিত্র ঘড়ির কাটার দিকে (Clockwise) এবং ভিন্ন চিত্রটি ঘড়ির কাটার বিপরীতে ঘোরে।</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        ৩. ছায়াযুক্ত অংশ ও ভেতরের/বাইরের অবস্থান
+                        <span class="acc-icon"></span>
+                    </button>
+                    <div class="accordion-body">
+                        <p>কোনো উপাদানের শেড বা কালো অংশ নির্দিষ্ট স্থানে থাকে অথবা ছোট বৃত্ত/বিন্দু বড় আকৃতির ভেতরে নাকি বাইরে অবস্থান করছে তা পর্যবেক্ষণ করতে হয়।</p>
+                    </div>
+                </div>
+
+                
+<!-- mv-visual: mv-143-pic -->
+<div class="mv-fig" id="mv-143-pic" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">ভিন্ন চিত্রের নমুনা-সেট: ভেতরের আকৃতি</h3>
+<img class="photo-img" loading="lazy" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAKmBLADASIAAhEBAxEB/8QAHQABAAICAwEBAAAAAAAAAAAAAAgJBgcBBAUDAv/EAF0QAAEDAgMFAwQMBwsKBQMFAAABAgMEBQYHEQgSITFBUWFxExQigRgyQlJWYnKCkZKh0hUjlKKxssEWJDM1Q0ZjdZOz0xc2N0RTVXN0o9ElNFRl8CbCw0Vkg4Th/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAH/xAAWEQEBAQAAAAAAAAAAAAAAAAAAEQH/2gAMAwEAAhEDEQA/AJUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAIAAKAAAAAgAAoAAAAAAAAAAAACAACgAAAAIAAKAAAAAAAAAAAAAAAAAAIAAKAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAKAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAKAAIAAKAAAAAAACAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAoAAgAAoAAAAAAAIAAAAAoAAAAAAAAAAAAAAAAAAAAAAAIAAAAAoAAAAAAAAAAgAAoAAAAAAAAAAAACAACgAAAAAAAgAAAAAAAKAAAAAgAAoAAgAAoAAAAAAAAAAgAAAACgAAAAIAAAAAAACgAAAAAAAAACAAAAAKAAAAAgAAoAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAACgAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAAAAAIAAKAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAACAAAAAKAAAAAAAAAAAAAAAAAAAAAAACAAAAAKAAAAAAAAAAIAAKAAAAAAAAAAIAAAAAAACgAAAAAAAgAAoAAAAAAAAAAgAAoAAAAAAAAAAgAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAKAAAAAAAAAAAAAAAAAAAAAgAAAAAAAKAAAAAAACAAAAAKAAAAAAACAACgACAACgAAAAAAAgAAoAAAAAAAAAAgAAoAAAAAAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAACAAAAAKAAAAAAACAAAAAKAAAAAAACAAAAAKAAAAAAAAAAAAAAAAAAIAAAAAoAAAAAAAIAAKAAAAAAAAAAAAAgAAAACgAAAAAAAAACAACgAAAAAAAAACAACgAAAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACgAAAAAAAAACAAAAAKAAAAAAACAAAAAKAAAAAAAAAAAAAAAAAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAoAAAAAAAAAAgAAoAAAAAAAAAAAAAAAAAAAAAAAIAAAAAoAAAAAAAIAAAAAoAAAAAAAAAAAACAACgAAAAAAAgAAAAAAAKAAAAAgAAoAAgAAoAAAAAAAAAAgAAoAAAAAAAIAAAAAAACgAAAAAAAgAAAACgAAAAAAAgAAAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAoAAAAAAAAAAgAAAACgAAAAAAAgAAAACgAAAAAAAAAAAAIAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAACgAAAAIAAAAAAACgAAAAIAAAAAoAAAAAAAAAAgAAAACgAAAAAAAlAAFAAAAAAAAAAAAAAABAABQAAAAAAAQAAAABQAAAAAAAAABAAAAAFAAAAAAAAAAEAAFAAAAAAABAAAAAAAAUAAAABAABQABAABQAAAAAAAQAAUAAAABAABQAAAAAAAAAAAAAAAAAAAAAAAAAwvMLN7CGWVKsl/ubG1Tm70VDB+MqJfBick73aJ3gZoeTiHFtgwnTec368UFsi01R1VM1m94Iq6r6iH2YG19i/ETpaXDEMeHaFdUSRuktU5O96po35qap2ml3y3rFl13nuuF4uVQvXfnmkX7VUCZ2Jtr7LyzK+O2fhK+SouiLTQeTjX50mi/Qimt7xtuXmVzks2EqCmb7l1ZUvmX6Go39Jg2GNljMvEjWSz2ynssD/AHdym3HafIajnJ60Q2ZZNiKJGo++Ywe5esdDSIiJ856r+qBgFXtfZm1DlWKWz0qLySKi10+s5TortX5rKvC+UqdyW+H7pv8AodjnLilYiTzX2rd1WSra3X1NYh302ScrkT+Lrivf5/IBHmn2t80IV1kr7ZP3SULE/V0Pftm2njSnVEuNisVY3qsbZYXL695yfYbeqNj/AC0nRUjbeqde2Ot10+s1TGbvsS2GZrltGK7pSu9ylVBHOn5u4oH0w9tr4dq3MZfsN3K3qvBZKWVtQ1O/Rd1dPpNt4RznwFjhzIrLiSikqX8qaZywza9iMfoq+rUitifY/wAwLMj5bTJbb7Eiao2CXyUq/Nk0T6HKaixDhLEOEarze+2e4WuVF9FKmFzEd8lV4L4ooFnSLqclfGBdoXMLAnkoaW8vuFCzT953HWaPTsaqrvN9SkmMs9qzCOM3xUF9RMOXN+jUSok3qaV3xZeG74O08VA3eDhr2vajmuRzVTVFReCocgAAAAAAAAAAAAAAAAAAAAAAABAamo80NpbB2Xay0NPL+HLwzgtHRvTcid2SScUb4JqvcRcx3tJ5hY4dJD+FHWegfqiUltVYtU7HP9u76dO4KmxivM7BuCGu/dBiK30MifyLpd6ZfCNurvsNQYk20MIW9zo7HZrpd3pykk3aaNfBV1d+ahEuw4YxFjCtdBZLTcLrUOX0/N4nSKir1c7p4qptzDOyBmDeUZJdX22xxKmqtqJvKyp82PVPpcgHrXTbXxdUK5LZh2yUbV5eXWSZyetFan2GO1O11mhOqrHWWun7oqFq/rKptS07Edhia1bviu51LvdJSwMhT87eUyem2PctIERJEvdQvbJWomv1WoBHv2WGa2v8eUnh5hD907lLte5nU6osk9oqu6WiRNfqqhIL2JOVumn4NuPj5/IefX7HGXNU1fN577Ru6LHVNcifWYoGsrZttYmiVqXPC9oqkTn5vLJCq/TvIbFwvtkYJuz2xXyguVje7TWRWpUQp4uZ6X5pjN42IaVzXOsuMJ43dGVlIj0XxcxyfoNa4o2U8ycOI+SloKW9wN93b5tX6fIfuu+jUCamG8aYcxhTec2C9UFzj01XzeZHOb8pvNvrQ9krBkjveE7qiSMuFnuUC8NUfBNGv2Kht7Am1tjjDCxU998liOhboi+c+hUIndKicV+Ui+IE4AYFlnnXhHNKBEs9asNwa3elt1VoydnaqJyene1V79DPQAAAAAAAAgAAAACgAAAAAAAAAAAGD5iZzYOyxhX8OXNrq1W7zKCm0kqH9no6+ine5UQDODx8RYxw9hKn84v16oLZHpqi1M7WK7wReK+pCH2YO1xjDE7pKTDbG4coF1RHxKklU9O+RU0b81Ne80wkd5xVddGJcLvcp15JvzzSL9rlAmTijbDwFZnPis8FxvsqLojoY/IxL85+i/Q1TWV322MU1DnJacN2ejYvtfOHyTuT6Fan2GI4X2Vcy8RoySottPZYHL7e4zbjtPkN3nfSiG0LFsRUjWo6/YunkXrHQ0qMRPnPVf1QNcVW1xmhOqrHW2um16RULV0+sqnT9lZmxrr+6Cn8PwfB90kJSbHmW1O1EldfKlU5rJWImv1WodxNkrK1E42y4L418n/cCPNLtbZowORZLhbanuloWIn5uhk1r218VQI1LphuzViJzWB8kCr9KuT7DbNTshZZTtVI4LvTqvWOtVVT6yKYpetiOxTNetmxXcqV3uW1cDJk+lu4oHew/tqYSrXNjvViutscvN8KsqGJ+q77FNuYSzXwTjndbYMR0FXM5E0p1f5Ob+zdo77CJmJtj7MKzNfLa322+RImqNp5vJSr82TRPocpqS/YWxBhCtSnvdpuFqqGrq1KmJ0arp1aq8F8UUCzvUaEBsv9pXH2BXR08tf+HLazRFpLi5Xq1PiSe2b9Kp3EosudpPA+P0jppKxLHdXcPM69yNRy/Ek9q7w4L3AbXARUcmqLqigAAAAAAAAAAAgAAoAAAAAAAAAOQAamnszdpzBuAFloaCVL/d2atWmpJE8lE7skl4ongmq9yEXMebRGYGPHyxT3Z9soHrworcqws07HORd53rXTuAmpi7N3A2Bt5l8xJQU87edOx/lZv7Nmrvp0NRYh21MMUTnx2LD9zubk5SVD207F8PbO+xCKmHcI4ixhVLT2GzV90mVfS82hc9G97nck8VU27hvY8x/d2tlus9rskapqrJpVmlT5rEVPzgPTuW2ti+ZHJbsPWOkReSzLLMqfnNT7DHqja5zPmVVjrLXT90dC1dPrKptO0bElkia1bxiy41TvdJSU7IU+lyvUyml2QMs6dqJJHeale2Wt01+q1AI8+yuzX11/DtL4fg+H7p3qPa9zNplRZZrRV901EifqOQkCuyXlaqaJa7gi9qV8n/c8+s2OsuKlqpBNfaR3RY6trtPrMUDWtp22sQxK1LrhW1VTeq0s8kKr9bfQ2JhzbHwJdHNjvFHdbLIumr3xpPEnzmel+aYxetiOlVjnWPGE8bk9rHW0qPRfFzFT9BrLE+ynmXh9HyU1vpb1C33dvnRXafIfuu+hFAmjhnHOGsZQeWw/fLfcm6aqlPMjnt+U32yetD3SsCopL1hW6I2ohuFouMK6oj2vgmYvanJUNuYC2r8dYVdHT3mSPElA3gratd2oRPiypxVflI4CcYNdZcZ9YKzKSOnt9w8yujk426t0jmVfidH/ADVVe5DYuqKAAAAAAAAEAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPxPPFSwyTzysiijar3ve5Gta1OKqqryRO0693u9BYLZU3S6VcNHRUrFkmnldo1jU6r/wDOJCLPXaHueZdTNZrK+agwyx2iR+1krdOTpOxvVGetdV5Bn+c21u5j57Hl49vDWOW8Pbrr0XyLV/XX1JyUjTS0d+xrfPJU0VfebtWv3lRqOmmld1VV4qvipnWT2RGIM2a1J40db7FE/dqLjIzVFVObI09277E6r0WbWAMscMZaWtKDD1vZCrkRJql/pT1C9r3818E0ROiAR4yy2N56hsVwx9XLTtXR34Monor/AAkl5J4N18UJK4VwLhrBFIlJh2y0Vtj00csMab7/AJT19J3rVT3QAAAAAAAAAOvX26iutK+kr6Snq6d/B0M8aSMd4tXgdgAaKzB2SMHYmZLVYcV2HK9dVRsSK+mevfGq+j81U07FIr5h5RYvyyqlZfrY9KRXbsVdB6dPL4O6L3O0XuLHT4V9BSXSjmoq6mhqqWdqslhmYj2Pb2Ki8FQCB2Uu0ZinLJ0VvqHuvFhRURaKd/pQt6+SevFvyV1b3JzJoZf5jYfzKsrbth+tSeNFRs0L/Rlp3+9e3ovfyXoqkec6Nk11Mye/ZexPkYmr5rOrt5zU6rAq8V+QvHsXoaCwTjfEOWeI2Xay1D6WqhVY5oZEXcmai8Y5G9U+1F5aKBZWDAsos4LJm1Y/O6FUprlToiVlA92r4XL1T3zF6O9S6KZ6AAAAAAAAAAAAAAAAAAMRzMzOsOVuHn3a8zK6R+rKWkjVPK1UmntWp0TtcvBE9SKHr4qxbZMFWae83+4Q0NFDzfIvFy9GtROLnL0ROJDnODakv2OXT2nDKz2OxuVWue12lTVN+O5PaNX3rV8VXka5zLzQxDmjfX3O9VGkTFVKajjVUhpWdjU7e1y8V+hE2tkpsr3DFjYL9jRs9ttD0SSGiT0KiqTorusbF+svTTmBqTA2W2KMx7j5jhy1y1W6uks7vRhgTte9eCeHNeiKSpy42QsLYcZHWYsl/dDcE4rDxZSxr8nm/wAXcF96bwsdhteGrZDa7NQU9BRQJpHBAxGtTv717VXip3wOrbrXQWikZR26jp6Kmj4Nhp42xsb4IiIh2gAAAAAAAAAPHxLg7D+MaJaLEFnorlAqaI2ojRyt72u5tXvRUI75h7GVLM2WtwLdHU8nFyW+vcrmL3Ml5p85F8SUAArNveHMT5dX5tNdKOust0pnb8T9VY7VPdxvTgqd7VJAZSbXdTSOgs+YLXVMHBjbtCz8YxP6Vie2T4zePaikl8XYKsGO7RJacQ22CupXa7qPTR0bvfMcnFru9CGWdmzbectfLXqzOluuHEXV0un46kTslRObfjpw7UTqE37Zc6K80EFwt1VDV0lQxJIp4Xo5kjV6oqczslfeTGel8ymuTYdZK+wTP1qbe53tdeb4tfav+x3XoqTswni2zY3sVNfLFWx1dFUJ6L28Fa7q1yc2uTqigewAAAAAAAAAAAAAAAAAAB1bndKGy0E9xuVXDSUdOxZJZ5no1kbU6qq8jp4qxXaMFWKqvl8rGUlDTN1c93Ny9GtTm5y8kROZBLOfPK+Zs3J0OslBYIX601va722nJ8qp7Z/2N5J1VQ2Zm/tdVVes9my+36Sm4sfdpW6SyJ/RNX2ifGX0uxEI/wBjw7iXMG+OpbTRV15udQ7fkVNXuVV5ue9eSfGcpsfJbZxvmZskV0uflbThzXXzlW/japOyJF6fHXgnTXkTSwbgfD+ArQy04etsNDTN0V26mr5Xe+e5eLl71AjxlzsZxsSKux5c1kdwd+Dre/Rqdz5ea+DUT5RIrC+CcOYLo/NMPWaitsWmjvIRojn/ACne2cviqntgAAAAAAAAAdO6We3XyifQ3Shpa6lkTR0NTE2RjvUqaHcAEe8xNj/Dd8bJWYPqVsNauq+bSayUr17PfM9WqdxFrHWW+KMurh5liO1y0u8ukU6elDP8h6cF8OadULKTo3qx2zEdtmtl3oKevop00kgnYj2u9S9e/mgEEMqNoPFeWlXBTyVUt2saKiSW+pkV263+icvFi93LtQnBgvG1jx/YYL3YaxtTSypoqcnxP6se33Lk7PWmqEU88tlupwnFPiHBTJ660MRXz0C6vmpE6uavN7E+snemqpqbLPNDEGVl+bdLLPvRP0bVUcir5KqYnRydF7HJxTw1RQsiBimW2ZNjzPw5FerLN2MqKZ6p5Wmk04scn6F5KnFDKwAAAAAAAAAAAAAAAAABh2Z+adhyrsK3O8SrJPJq2loo1TytS9OidiJ1cvBPHRFD2MW4vsuB7HPer9XR0dHAnFzuLnu6Na3m5y9EQhZnBtMYkzDkmttnfNZLAvo+QifpNUp2yvTovvE4dupheZWaGIs074txvVQvkmKqUtFEqpDTNXo1Oqr1cvFfoQ25ktso1mImwX7HTJ6C2uRHw21PQnqE6LIvONq9ntl+KBpzAGV+K8y6/wA0w7bHzsYuktVJ6EEHynrw9SaqvYSsy52RsKYaZHV4pkXEVwTisTkVlKxe5nN/i5dO43dZrJbcPW2C22mhp6GigbuxwQMRrGp4J17+andA69vttFaaRlHb6Ono6aNNGQwRpGxvg1ERDsAAAAAAAAAAeXiDC1jxXROor7aaK5U6p7SpiR+73oq8UXvTQj5mRscW6sZLXYErloJ+LvwdWPV8Lu5kntmeveTvQkuAKycT4SxDgW7rbr9baq2Vsa7zUkTRHae6Y5ODk72qbsyd2rbpht0Fmxu6a62tNGMr09Kpp0+N/tG/nJ2ryJYYtwZYcc2iS04htsFfSv10SRPSjX3zHJxa7vRSGedezbect3T3my+WuuHEXeWXTWajTslRObfjpw7UTqE2bLerbiK2U90tNbBW0VQ3finhdvNcn/zmnNDuld+Uuc+IMprsktDItXapnItXbpHfi5U9833j9OTk9eqE7ME5gWLH1hpb1ZqnylNUJorX8HxPT20b06OTs9acFAyQHCLryOQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAfKsq4KClmq6qaOCCBjpJJJHbrWNRNVcq9EREPqRM2s86XVVTLl7YalUghVPwrNGv8I/mkCL2JwV3fonRQNf5/57VmaN4dbbZLJBhmjk/ERcWrVOTh5Z6fqt6J3qp29n7Z+qszapt7vbZaXDMD9FVNWvrnJzYxejU9071Jx1VPIyCyZnzXxKr61JYrBb3NfWzN4LIvNIWr753VeiceehPW2W2js9BBb7fTRUtJTRpFDDE3dbG1E0RETsAWu10Vkt9PbrbSw0lHTMSOGCFqNZG1OiIdoAAAAAAAAAAAAgAAoAABobaC2dKbHcM+JcMQR0+I2JvzQpo1lwROi9Ek7HdeS9FTfIArOwzii/Zc4niutrlloLnQyKx8cjVTXRdHxyNXmi6aKi/pQn5lLmja81sKxXih0hqo1SKto1dq6nl05d7V5tXqneioag2qcjmXeinx7h6l0r6Zm9c4I2/wDmIk/lkT3zU59rU15pxjzlDmfcMqsXwXim35qKTSKupUXhPDrx0+MnNq9vcqgWNA6NkvNDiK00l2tlQypoqyJs0MrOTmqmqeC9qdFO8AAAAAAAAAAAQAPlV1UFDSzVVTKyGCFjpJJHro1jUTVVVeiIiBXgZg49s+W+GKrEF5l3YYU3Y4mr6dRIvtY2J2r9iaqvBCvzMTMK+ZoYnmvV3kV0j18nT00eqsp49fRjYn7earxMiz3zdqs18WPlgfJHY6FXRW+BeGresrk987RPBNE7Ta2ytkY2pWDMDElLvRtXetNNI3g5U/1hydie4+t2Ae1s+bM0NmjpcW42pWy3FdJaO2yt1bS9UfInWTqjeTevHlJVE05AAAAEAAFAAEAAFAAAAAA/E0MdRE+KWNkkb2q1zHpqjkXgqKnVD9gCHG0Rs4LhNajFuEKZz7Kqq+soWJqtF2vZ2xdqe58OWusl83rplNiRlTG6Sos9U5ra+iReEjfftTo9vRevJeClhUkbJo3RyNa9jkVrmuTVFReaKhB/aVyV/wAnF7bfLJTqmHblIu6xqcKOZeKx/JXirfBU6JqE1bLeaDENqpbta6mOqoquNssM0a6o9q//ADl0Xgd0hhsq5ySYWvzMF3ip/wDB7pJpSPkdwpaleSJ2NevD5Wi9VJnovAAAAAAAAAAAAAACB0L/AH63YYs9XeLtVR0tDRxrLNK9eDUT9KryRE4qqoh31IR7T+cz8c4hfhiz1K/gG1yq17mO9GrqE4K/va3ijfWvVNCsQznzkuubWIVnkWSms1K5UoaHXgxvv39Feqc16ck79n7PezT+H2U2Lsa0yttq6S0VtkTRapOaSSJ0j7G+65rw5+Jsx5HJjq5pirEFNvWGgl0hheno1sydF7Y29e1dE7SazWo1EREREQDiKKOCJkUTGxxsajWsamiNROSInRD9AAAAAAAAABAABQAAAAAIubRWzU2dKrGOCKNGyprLX2uFvB/VZIkTr1Vic+aceCyjAFbuWWZN4yuxNDerU9XM4MqqVztGVUWvFjuxeqL0X1otg2CsZWnHuG6O/wBln8rSVLddF9vE9PbMenRyLwVPXyVCMW1PkWyzSS48w1Soyimfrc6WJvCB7l/hmonJrl9snRV16rpgWztnBLlhittLcJnfueub2x1bVXhA/k2ZE7uTu1vggE9gfmORsrGyMc17HIitc1dUVO1FP0AAAAAAAAAAAQAPhX19Na6KeurZ46elp43SyyyLo1jGpqrlXsRECsbzMzGtGWGFqi/XV2/u/i6emauj6mVU9Fjf0qvREVSvzG+Or5mRiWe93qd09TOu7FEzXchZr6MbG9ET6VXiuqqZHnnmzV5sYukrGOkjs1Gqw26ndw3Wa8ZHJ792mq9iaJ0NvbK2RSS+b5gYkpkVqLv2mllbzX/1DkX8z63vQMg2d9m+PDsdPi3GVI2S7ORJKOglTVKNOj3p1k7E9z48pGhAAAAAABAABQAAAAAAAA4kjZKx0cjWvY5FRzXJqiovRTkARC2jdnBuH46nGODaVUtqayV1ujTXzbtkjT/Z9rfc804ctPZX5o3fLK+NrKJzp6GVzUq6JXaMmanVOx6dHeriiqhY6+NsjFY9qOa5NFRU1RUIQ7S+SCZe3pMQ2KnVuHrlIqLG1OFFOvHc7mO4q3s4p0TUJiYQxNbcY4dob5aahJ6KsiSSN3JU6K1ydHIuqKnRUPbIRbL+cC4FxImGrvUKliu0qNa56+jS1C8Gv7mu4Nd6l6KTdAAAAAAAACAAAAAKAAAAAAAAAAAAAAAAAAAAAgAArXWe+ZzMr8B1Vxge38K1etLb2Lx/Gqnt9Oxiau8dE6kDMOWG7Y8xTSWihR9VcrnUbqOeqqqucurnuXsRNXKvYimwtpjMV2Pcx6mnppt+12beoqVGr6L3Iv4yT1uTTXsahuHY7yxbbrNUY7uEP76r96noN5PaQIuj3p3ucmng3vA3jl7gW2ZdYUocO2tn4qnbrJKqaOnlX20ju9V+hNE6GSAAAAEAAFAAAI8Zg7XdvwljCosVpsH4XpqGXyNTV+deTRz0XR7Y0Rq66LqmqrxVF6cTMtorNVMs8Dytopkbe7ojqahRF4x8PTl+ai8PjK0gPvK5yucqqqrqqrxVQLOMKYnt2MsO0F/tMqyUVdEksarwVva1U6KioqKnainqkRdkLNP8F3SXAV0m0pq5yz25zl4Mn09OPwciap3ovviXQAABAAAAABw9jXtVjkRzVTRUVNUVCB20dlF/k0xh53boVbYLs50tLupwp383w+rXVvxV7lJ5GGZvZfwZl4DuNhe1qVSs8tRSO/k6hqKrF8F4tXucoVoPY+zRWmqpsv7nP+Km3qm2K5fav5yRJ4p6ad6O7SV5WHbbjccJ3+nr6dX0lytlSkjUdwWOVjuSp4poqeJZBgjFdHjjCdrxFQ/wFfA2Xd118m7k5i97XIqeoD3AAAAAAABAABQjJtf5sPt1JFgC1T7s1WxJ7k9i8WxL7SL52m8vcidFJFYjvtHhiw196uD9ykoIH1Eq9d1qa6J3ryTvUrXxZiKvxrii432u3n1dxqHSq1OO7qvosTuRNGp4IBnOz9lQ7NPGbYqxjvwJbt2or3pw3019GJF7Xqi/NR3cT8p6eKlgjggjZFFE1GMYxNGtaiaIiJ0RENf5EZbsyzy+obdLE1tzqkSrr3acfLORPQ8Gpo31KvU2JxAAAAAAgAAB07zd6OwWmsu1wmSGko4XzzSL7ljUVVX7DuEW9r/NlGRsy8tM/pP3J7o9i8k9tHD6+D1+b2qFenhbbKt17xdT2u44cdbbVVTJBHWuqt98SuXRrpG7qIiaqmui8O/QkinIqyRV06cScuzFmymP8HpZrlPvXyysbFKrl9Kog5Ml719y7vRF90BugAAAAEAAAPIxbha2Y1w7XWC7w+Wo62JY3p1avNHNXo5q6Ki9qHrgKrQx5g25Zd4ur8PXDVKiil9CVqaJKxeLJG9ypovcuqdCb2zvmf8A5S8AwS1kyPvFtVKSu1Xi9UT0Jfnt/ORxhe17lol/wtDjKhh1rrMm5VbqcZKVy81+Q5dfBzjQ+zrmIuXeY1I6pm3LXdFShrdfatRy+hIvyXacexXAT9AQAAAAAAAABAA/M0rIInyyvayNjVc5zl0RqJxVVCtLbUObLsAYPSzWyfyd7vTXRRuavpU8HJ8ncq67re9VXoRGysy9rszsaUWHqRXRxSL5SqnRNfIQN03n+PJE7VVD7ZwY+mzIx/dL657lpXSeRo2L7inZwYnr4uXvcpK3ZQy2TCGBExBWQ7tzvyNn1cnGOmT+Db6+L1+UnYBuKwWO34Zs1HZ7VTtpqKiibDDE33LU/Sq81Xqqqp3wAAAAAAIAAK/MkjIY3SSPaxjEVznOXREROaqRtrttOz0+KloqfDk9RYmS+TdXpUaSubrosjY93TTqiKuqp2cj2trDNRMJ4UTCltn3bre2KkysX0oaXk5e5Xr6Kd28QrQC0iirILhSQ1lLKyannjbLFIxdWvY5NUVF7FRUU+xGjZDzXW42+TAN2n1qaNqzW1714yQ83xeLV4p8VV96SXAAAIAAKAAD411FTXKjnoqyFk9NURuilikTVr2OTRWqnYqKV7525XzZV42qLWxHvtlSi1Fvmdx3oVX2qr75q+ivqXqWHGq9o7LVuYmXlStLDv3e0o6solRPSfonpx/OanLtRoGKbJman7qcMSYRudQr7nZmItO56+lNS8k8VYvo+CtN/laGX2NK3L7GNtxHQqqvo5UWSPXRJol4PYvi1VTx0XoWR2a60l8tNHdKGVJaSshZPC9PdMciKi/QoHcAAAABAAAAAFCMG2Dmo6lghy/tc6o+dram5uYvFGa6xxL46byp2I3tJD4wxPRYMwxc8QXBdKaggdM5NdFeqcmp3uXRE71K3MQ3y5YyxJW3iuV09fcqhZXI1NdXOXg1qdicGonYiAZ7s+5UOzRxsxlbE5bJbd2or3dJE19CLXtcqLr8VHE+4YY6eJkMMbI4o2o1jGJo1qImiIidEQwXJLLeHLHANDaXRt/CMyec18ic3TuRNU17Gpo1PDXqZ6AAAAH4nnjpoZJ5XI2ONqvc5eiImqqRPvu2zcW3SdtjwvROt7XKkL6uZ/lHt6OVG6ImvPTjp2gSzBD1NtrE/XC9m/tZf+5z7NrEvwWs39tKBMEEP022cS/Baz/20o9mziX4LWf+2lAmACH/ALNnEvwWs/8AbSj2bOJvgvZv7aUCYAIf+zaxL1wvZv7aU5TbaxH8FbR/bygS/BED2beI+mFbR/bymR5e7YVRiHFtvs1/w/S0lNcJmUzKikle5YpHqiNVzXc26qiLppprrxAk4AnEBA8vFGGrbjCwV1iu9Ok9FWxLFIzqnY5F6ORdFReioh6gCq18xsDV2XWMLhhyvVXupn6xTaaJPE7ix6eKc+xUVOhMvZozPXMLAUdLXz+UvFm3aWqVy+lKzT8XKviiKi97V7TGNr/Llt+wlBjCih1rrL6FRupxfSuXjr8hyovg5xoDZ1zAXAOZ1vlnm8nbrkvmFZqvBGvVN16/Jfurr2agWBgIuoCAACgACAACgAAAAAAAAAAAAAAAAAAAAAAABhGdONFwFlpe71E/cq2weQpV6+Wk9Bqp4a73zTNyL+2ziZzKHDuGInqiTSSV87UXo1Nxn2uf9AEZcKYeq8YYotlho9XVFxqWQI7nu7y8XL4Jqq+BZZY7PSYfs1FaKCNIqSigZTwsToxqIifoIfbG2Em3XHtwxBNHvR2ek3Y1VOU0urUX6iP+kmegAAAAAAAAA+NbWU9uo56yrmZBT08bpZZXro1jGpqrlXsREU+xHHa9zRSz2KLA1tn0rbm1Ja5Wrxjp0Xgzxe5PqtXtAjrnHmVUZo44rL09z20LPxFBC7+Sgaq6cO13Fy969xv7JHZ4oLplFcpsQwblxxPAjqeRzfTo4kXehcnYquRHr2ponaaUyByudmfjynpamJy2eg0qrg7o5iL6Mfi9eHgjl6FgccbIo2xsa1jGojWtamiIidEQCsy62274HxPPQVO/RXa01W6rmLoscjF1RzV7OSovVFQn5k1mTTZoYHo7y1zG1zE8hXwt/k52om9w7HcHJ3L3GnNsDK1aukhzAtcGstM1tNc2sTi6PXSOVfkqu6vcrew0/s75pLlpjuJtbOrLJdFbTVyKvox8fQl+aq8fiq4CfgPyxyPajkVFReKKi8z9BAAAAAFAABBnaxwM3CmZb7rTRIyjv0fnaaJwSZF3ZU9a7rvnmzdivGS1VmvOEaiTV9FIldTNX/Zv9F6J3I5Gr88yra5wkl/yuddo496pslQypRU5+Sd6D0+1rvmkZ9nbFC4TzdsM7pNyCtl/B8+vJWy+imvg/cX1AWDgAAAAAACAACo8bZON1tGDKDC1PLuz3ibyk6Iv8hEqLovi9W/VU0bsy4H/AHbZpUMlTF5SgtCfhCo3k1RVaqJG31vVq6djVPrtS4mdiXN65wskV0FpYy3xprwRWpvP/Pc5PUb02N8IttOX1ZiCWPSe81a7jtOKwxatb+esgEgAAAAAAAAAABimaOP6LLXBdwxDV7r3wt3KaFV08vO7gxn08V7ERVK75ZLvjbErnu8rcLvdqrpxdNNI7l9K+o2ptR5qpjvGi2W2z79msjnQsVq+jPUcpJO9E03U8FXqZtse5V+cVE2YN0p9Y4VdT2xr05v5SSp4e0Re1XdgHs5o7OlNbckLdBaYWzXzDkbqqeWNvpVaP4zp2rpoit7madSOOWmPazLbGlvxFR7z2wP3KiFF4TwO4PZ604p2KiKWSuajmqmiaKQJ2kMqVy2xq+poIdyx3dXVFJup6ML9fTh+aq6p8VU7FAnVZ7vR3610l0t87aijrIWzwyt5PY5NUU7pFbY/zX1STL26z8U3p7W56+uSH9L0+d3EqQAAAAAAAAPhcKGnudDUUNZE2amqY3Qyxu5PY5NFRfFFUrazDwnPgPGl3w5OrlWhqHRxvXm+JeLHetqtUssIf7auFkosTWTEsMejbhTOpZnJ1kiXVqr3q1+nzQJA5E4zXHWV1kuk0m/VxxeaVSrzWWP0VVe9URrvnGfkVdiTFK64hwrK/h6Fxgbr/wDxyf8A4yVQAAAAAAAAA1NtO42XB2VNwjgl8nWXdUt0Oi8UR6Ksi/URyeKobZIc7aOKHV+MrRhyJ6rFbaRaiRNeHlZV/Y1jfrAahyqwW7MDMCzYe0XyNTOjqhye5gYm9Iv1UVE71QshggjpoY4YWNjijajGMamiNaiaIieoilsU4SSSrv2LJo0XyTW26ncqcldo+T7EYnrUlgAAAAAAAAAPMxLiGgwpYa6+XSZIaKhhdNK7ronRO1VXRETqqoemRE2v810udxjwBap9aaic2a5OYvB82mrIvBqLqvxlTq0DRWPcbXDMDF1xxFclVJauRVZHrqkMacGRp3Nbon0r1JLYP2aYa/IaopK6lZHii6IlygkkTR9O9rV8lEq9EVqqjk7Xr2Iay2Xcp0x7jBb3c4PKWWyubI9rk9GoqObI+9E9s7wROpOdE0TQCsezXi6YLxJTXOjV9Jc7ZUo9qPTRWSNXRWuT6WqnYqoWLZfY1oMwsI27EdvVEjq4kV8WuqwyJwfGvejkVO9NF6kWdrzKxbDiCPG9sg0oLq/ydajE4RVOntl7Eeia/KavadTZJzS/ctil+EblPu2y9PTzdXL6MNXpo366ej4o0CaYA6gAAAAAALxAAr32gcBpgLM+6UUEfk6GsXz+kRE0RI5FVVanyXI5vgiElNkLGC3/AC3ksk8ivqLHULCmq8fIv1ez6F309SHg7aeFUqsNWTE8Uf42hqXUczk5+TlTVuvcjmfnGtdj/FC2fM+S0PfpDeaN8SNVeCyx/jGr9CPT1gTcAAAAAAAAAAEattHGa0dhs+EaeRUfXyrWVKJ/so+DEXuV6qvzDVOytgFMYZlxXKqiR9BYmpWv1TVHTa6RN+tq75h5G0jip2Kc3729r0dBb3tt0PHVESLg789XqSV2SMKNsOVcV0fHu1N6qH1TnLz8m1dxieHouX5wG7U4AAIAAK87Ef8Am/c/+Um/UUrCp4lnnii3tN9zW69mq6Fn2IU1sNxT/wDay/qKVjW5f3/Tf8Vn6yASwZsQ2bdTexjcFXuo2J/9xz7CKyfDC5fkkf8A3JLt9qhyBGj2Edk+F9y/JY/+5z7COyfC+5fksf8A3JLACNHsI7L8L7l+SR/9zj2EVm+GFx/JI/vEmABGj2EVk64vuX5LH/3CbEVj+F9z/JY/+5JcARUxZseWXDmFrxeY8U3KaS30U1U2N1PGiPVjFciLx5LoR2wI3dxvh13/ALnSr/1Wlh2Z/wDo3xV/VFX/AHLivDBS7uMLAvZcKVf+q0CzVAEAAAAda526lu9uqrdWxJLS1UT4Jo15OY5FRyfQqlamNcL1GDMXXbD9Qq+Ut1U+FHr7pqL6LvW1Wr6yzQhrtl4VS2Y6tuIYo9I7vSeTkXTnLCqIv5jmfQBJHJPGf7vMtLJeJJEkq/IpT1fb5aP0XKvjojvnGckVtifE7vKYiwvI/Vukdwgbry/k5P8A8ZKkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIEFdrO9rdM4qyl395ltpKelanZq3yi/bITqXkVyZ21y3HNzFk6u3tLnNGi9zHbifY0KlFscWNtvyyqrorfxlzuEjt7tZGiMT7Uf9Jvk11s80CW3JnC0KNRu/SeXXvWR7n6/nGxQAAAAAAAAPGxliu3YIwzcMQ3STcpaGJZHIi8XryaxO9yqiJ3qVx4mxFdsf4trLxWo+ouNzqNUjYiu4qujI2p2ImjUTuQ3VtcZrfuixCzBNrn1t1ofvVjmLwmqtNN3vRiKqfKV3Yh+9kXKpb/f343ucGtBan7lE16cJanT23ejEXX5Sp2ASGyNyxhyuwLS26RjFutVpU3CROOsqp7RF96xPRTwVepsIJwQAdW522lu9uqbdXQMnpaqJ0M0T+T2OTRUX1KVy5q5f1mWmN7hh6o33wxO8pSTOT+GgdxY7x04L3opZIaX2oMq/3e4KW8W6DfvVka6aNGp6U8HOSPvXRN5O9FTqB8dlfNBMa4JbYbhPv3extbCu8vpTU/KN/fp7RfBF6m7itnLfHdflvjCgxFb1V6wO3Z4UXRKiFfbsXxTl2KiL0LGLDe6HElmorxbZkno62Fs8MidWuTVNexeip2gd4AAAAEAAFeNjSysxHhG9Wd7UcldQzU+ne5ion26FaFHUzW6tgq4lVs1NI2Vq9Uc1df0oWkKVlY3oPwTjO/W1E3UprjUwonckjkT7ALK7VXMudspK6PTcqYWTN07HNRf2naMOycr3XLKrCdS9d5zrXTtVe9rEb+wzEAAAAACB+J5WQQvlkdusY1XOXsROKn7MdzGr/wAF4AxJWouiwWypkRe9InafaFVx4hu0l9v9zu0iq6Stqpalyr1V71d+0sYyysLcMZfYetDW7q0tBC16fHVqK5frKpXJh6i/CV+tlDpr5zVQw6du89E/aWfsRGtRrU0ROCJ2AfoAAAAAAAQNQ7Suan+TrA76O3z7l7vCOpqXdX0oWafjJfUi6J8Zydhtevrqe2UU9bWTMgpqeN0ssj10RjGpqrl7kRFK6s3MxqrM7HNdfZnPbSa+RooXL/A07VXdTxXi5e9yhXSy3wHX5j4yt+HaLeatS/enmRNUghTi96+Ccu1VROpY1YrHQ4bs9HZ7ZAkFFRQthhjT3LWponivVV6qqmm9lPK39x2EFxLcYNy7XxjXtRyelDS82N7ld7dfm9hvMAYXm7lzSZn4IrrFMjGVWnlqKdyfwM7UXdXwXi1e5ymaACsaCW7YLxGyWNJbfdrVVa6LwdDNG7kvgqessOyvx/RZlYMoMQ0e6x8zdyphRdVgnbwexfXxTtRUUjvtgZWeZ1kOP7XBpDUq2nubWJwbJppHKvykTdVe1G9ph2yxmguCccpYq+fctF9c2B28voxVHKN/drruL4p2ATkARdU1AAABAAADSe11YW3bKSWuRmslqrYalHJzRrlWN3q9NPoN2GE52W9LplLiymVNf/DJpUTvY3fT7WhUPdmK9LZM5bIiu0jrklon8ee+xVb+c1pPhORWpltcXW3MTDNY1dPJXWleq93lW6/YpZWgAABAABQAAF5Fduet8/dFm5iisR++xla6mYvxYkSNP1SxGRyMY5y8mpqpV5eax1wu9dWPVVdPUSyqvarnKv7QJ27L9iSyZNWVyt3Za9Za2Tv33qjfzWtNrmP5fW5lpwLh6gY3dSnttNHp3pG3X7TIAAAAAAAAcOXdTVeSAYNnNmVT5XYHq7yqsfXyfveghd/KTuRdFVPetTVy9yadSv8AoLddsaYjho6dJa663Sp3UVy6ulle7VXOXxVVVenE2BtG5prmRj2WOimV9ltKupaPRfRkXX05fnKnD4rWm3Nj/KzzemlzBukH4ydHU9sa5Pas10kl9apup3I7tA3rlngKhy2wbQYdod16wN3p5kTRZ5ncXvXxXl2IiJ0MpAA8bGGFLdjbDVww/dY9+kroljdpzYvNr2/GaqIqd6Fc+LcL3PAOKq6xV+9FW26fdSRmrd5ObJG9ypo5PEsxI67XmVyXvD8WOLbBrXWpqR1qMTjJTKvB3ixy/VcvYBsTIfM1mZ+BKaunkat2o9KW4MTn5VE4P07Hp6XjqnQ2MV85A5ovyxx7T1NTMrbPX6Utwb0Rir6MnixePhvJ1LBI5Gysa9jkc1yao5q6oqdqAfoBAAAAQAAGvtoCyJf8nsUUu5vvio1qmdqOiVJOH1VILZY3t2HMxcN3VHbrae4wOevxFejXfmqpY3f6BLrY7jb3Jq2qppYFTtRzFb+0q/R0lNUIqatkidr4Ki//AOBVpzTk6loq0r7XR1iLqk8Ecuvymov7TthAAAAAFDr3KsZbrfU1sntKeJ8rvBrVX9h2DEc3bg615X4rq2ro5lqqUavesatT9IFctwq5rpX1NbMqumqpXzPXqrnOVV+1SyzA1kZhzBtjs7G7qUVDBAqd7WIi/bqVyYKt/wCFsY2K3K3eSquFPCqdqOkailm6AAAAAAHQv38R3D/lpf1FKxLdxuFL/wAVn6yFnl+/iS4f8tL+opWJbP4xpf8AjM/WQC0hvJDkJyAAAAAAEAAFY1mZ/o5xT/VFX/cuK7cGL/8AV1i/rCm/vWliWZv+jjFP9UVf9y4rswVxxjYU/wDcab+9aBZwgCAAAABozbBsDbnlYy5ozWW1V0Uu92MfrG5Ppc36DeZgWfNAlyyexZArd7dt75kTvjVHp+qBEfZcvS2fOazsVVbHXxzUb+/eYrm/nMaT1K2sqbittzOwrV66Iy7U2vgsiIv2KWSoAAAAAAAAEAAFAAAAAAAAAAAAAAAAAAAAABStDMlVfmHihy8VW7Vf984svK1s0IFgzJxXEqaK271af9VwE/MpIUgyvwmxE0RLRS/3TTLTDsnKlKvKrCUqLrraaZPWkaJ+wzEAAAgAABrvPXM6PK/AlTcIXs/CtXrTW+NeOsqp7fTsYnpL36J1NhSSMijdJI5rGNRVc5y6IiJzVVK/s/s0nZn47nqKWVy2e360tA3o5iL6Uvi9U18EanQKw3C+Gbrj3FdFZaHenr7lUbvlHqq6arq+Ry9iJq5V7ixzBuFLfgjDNuw9a2btLQwpG1VTi9ebnr3uVVVe9TR2yPlV+ArHJji5waV11Z5Oia9OMVNrxf3K9U+qidpIoAAAAVNUAAghtM5Wf5O8burrdB5Oy3lXVFOjU9GGTX8ZF3Iiqjk7nadDYux3mkutRl/c5/fVVsV6+uSJP10T5ZvTOHLmmzPwNXWKTcZVonl6KZ38lO1F3V8F1Vq9zlK+aGru+CMTRVUPlKG7Wmq1RHJ6UUrHcWqniioqdeIFnmoMWyzx5Q5kYNoMRUOjPLt3Z4UXVYJm8HsXwXl2oqL1MpAAAAAABXHnXGkebmLmtTRPwrOv0u1LHCt/OCpbW5q4tmYvordqlE9Uip+wCb2z65XZNYUVf/RIn57jYRgWQ0K0+T2E2L1t8b/rKrv2megAAAAAAwrOpVblLi5U/wB1VH6imamH5xQOqMqsWxtTVVtNSv0Rqv7AID5Y06T5lYViVODrvSJ/1Wlk6JoVqZb1aUmYmGKly+jHdaVy+HlWlliAAAAAAQAPDxti634FwtccRXN+lNRRK/dRdFkdyaxO9zlRE8QrRG1/mn+CrPFgO2T6Vdwak1wcxeMcGvox+L1TVfit+MaS2eMqnZm45iSsiV1ktitqa5VThImvoRfPVOPxUcYXiK+XbHuKau7Vm/VXK6VO9uMTVVc5URrGp2JwaidiIT3yTy0hyvwJR2hWsW4zfvmvlb7udyJqmvY1NGp4a9QM8YxI2o1qIjUTRERNEQ5AAAADzcR2CgxTYq6yXSFJqKuhdDKzroqc07FTgqL0VEK4se4MuGXuMLjh6u3vLUUujJUTRJY14skTxbovcuqdCy80FtYZVLinDLcXWyDeulljXy7WN1dPS83eti6uTuV3cBkuzpmw3MvBjIK6ZFvtqRsFairxlTT0JvnInH4yL2obYK58osxKjLHHFDfo1e6k18hWxNX+Fp3Km8ninByd7ULEqGtp7lRwVtJMyemqI2yxSsXVr2OTVHJ3KioB9gAEAAFDwcwI0lwJiONU1R1rqk/6Tj3jHcxqhtLl9iad66NjtVU7/pOArfw/IsV+tsjeCsqoXJ6noWhIVg4ZgWpxFaoWpqslZAxE8XtQs+QAAAgAAAACurdHKy21bk5pC9fzVKuU1cvHrzLSLixZaCpYnN0T0+lqlXLmKxXIvNuqfQBaJa2JHbaRicmwsRPqodo6FgnSqsdvnRdUkponovixFO+AAAAABA0ltS5qpgfBrrBbp9y9Xtjomq1fSgp+Ukncq+1TxVeht6/Xygw1Zq283OdIKKihdPNIvRrU14dq9ETqqoVz5j46rsxsYXDEdeqsWofpDDrqkELeDGJ4Jz7VVV6hX2yoy6rMzcbUNgp99kDneVrJ2p/AQNVN93jyRO9ULFrVbKSy26lttBAynpKWJsMMTE4MY1NERPUhqjZkyu/cBgZlyr4Ny9XpG1E+8npQxafi4u7gu8ve7TobiAAAAfGspIK+kmpKqJk0E7HRSRvTVr2uTRUVOxUXQ+wArnzly1qcsMdVtlVHuoXr5xQSu/lIHKu7x7W8Wr3p3knNk7NJcV4VdhS5z711sjESFXr6U1LyaverF9Fe7dMl2jcrUzIwNLLQw797tKOqaPRPSlTT04vnInD4zWkKcD4xuOX+LLfiK2uVJ6OTedGq6JMxeD43dzk1Tu59ALLQeVhbElvxhh6gv1ql8rR10LZo16przavYqLqip2op6oAAAAAAUrAxHA2nv90hbyjq5mJ6nuQs/XkVgYgnSqvlznbxSSqmenre5QLIsAuV+BcOOXm610qr/ZNPdPDwLGsWCcPxrwVltpmr6omnuBAAAAAFDXm0G9Y8mcVqnWj0+l7U/abDNf5/wrPk3ixic0oXP+q5q/sAhLknE2XN3CTXJqn4Ugd9Dtf2FjSFbuUNWlDmrhOdy8G3amRfXIiftLIkAAAIAAK6V8/iWv8A+Wl/UUrEtf8AGVJ/xo/1kLOr7wstf/y0v6ilYtr/AIypP+NH+sgFpCAAAAAAAAAADGszf9HGKf6oq/7lxXbgj/POwf1jTf3rSxLM3/Rxin+qKv8AuXFd2B/89MP/ANY0v960CzZAEAAAADHMyIkny8xRE5NUdaatP+i4yMxvMqdtNl3iiV3Jtpq1/wCi4CunB7ljxZZHpzbX06p/aNLOkKyMERLPjOwQomqyXGmanrlaWboAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXkV35+UC27OTFcKt03q5Z/VI1r//ALixAhLtiWFbZmjDc0b+LulBFJvdr41WNU+hGfSBIfZkurbrkth/jq+lSWlf3KyV2n2KhtMjZsUYkbU4av8Ah58n4yjq2VcbV95I3dXTwdH9pJMAAAAB5mJ8RUGEsP199ukvkqOhhdNK7qqJyRO1VXRETtVANJbWma/7lcMtwha5926XmNfOHMXjDS8l9b11b4I7uI15JZZT5pY5pbU5r222D98XCVvDchRfaovvnLo1PFV6Hh44xZcswsW3DEFfvOqa6bVsTdXeTbyZG3uRNETt9ZOLZ9ytZlhgSCCqhRt5uO7VXB3VrlT0YvBiLp4q5eoGyqanho6aKmp42RQwsSNkbE0axqJoiInYiH0AAAAAAAhzIk7X2VSW+4w4+tdPpT1jmwXJrE4Ml00ZL85E3V70TtJbHn4gsNvxRZK2y3WBKiirYnQzRr1avZ2KnNF6KiBUKtmDNVcBYySy3Gfcst7e2KRXL6ME/KOTuRfar3Ki+5Jyla+Y2CK3LrGNxw5XaudSyaxTaaJPEvFj08U59ioqdCZOzTmsmY2CWUNwn375Z0bT1O8vpTR6aRy9+qJove1V6oBt8AEAAFH4mlZBE+WRd1jGq5y9iJxUrAv1yW73u43FedXUy1C/Perv2lh+cuIEwvlbia57yNeygkijXX+UkTybftchX3guwSYnxfZbJG1XLXVsNOunvXPRFX1JqoFi+X1u/BOBMO0G7urTW2miVOxUibr9pkBxGxsbGsYiNa1NEROiHIAAAAAAPMxPb/wthu627TXzujmg0+UxU/aemFAq1oqqS3V8FSxFbJTytkTtRWqi/sLQrdWR3Chp6yJdY6iJkrV7nIip+krczLsLsN5hYitCt3W01wnYxPiK9Vb+aqE6cgcRJibKPDdWsm/LDSpRy680fEqx8fU1F9YGwgAAAAAhjtb5rLiTErcGWyfW22d+9VKxeE1VpoqeDEXT5Su7EJFZ7Zmx5YYDqrhDIz8K1etLb415rKqe307GJq7xRE6kC8L4bu2PcVUdloEfUXC4z7u+9VXRVXV0jl7ETVyr3KBvPZEysW/X2THFzh1obU/ydE16cJanTi/wYi/WcnYTFPEwVhS34HwvbsPWxm7TUMKRo5U0WR3Nz173OVVXxPbAAAAAABxIxsjHMe1HNcmitVNUVOxTkcwK+9oHLF2WOPKinpYXNs9w1qre7o1ir6UevaxeHgrV6m79j/NP8KWqbAdzn1qqBqz29zl4vg19KPxYq6p3O7Gm0c9MsIs0cC1NujY38K0mtTb5F4aSontFX3r09FfUvQgdhu+XXAuJ6O80CuprjbajfRj0VPSaujmOTsVNWqneoFmoPDwRi6346wtbsRWx+tNWxI/d11WN3JzF72uRUXwPcIAAKBrnaHurbRk1iiZzt1ZaVKZvesj2s0/OU2MR620MQpQYCtdkY5EkuVf5Rya844mqq/nOYBGHKG2reM0cK0aJqj7pTudp71r0cv2NUsjTkQT2TLCt3zho6pY1dHa6WercvRF3fJt+2T7CdicAAAAAAAAAC8UKxMW0DrRii8W1zVa6krZ4NOzdkcn7CzteXAr92lbAthzlv7Wt0irXsro105+UYiuX628BNXKW6NvOWWFq1Ha+UtdOjl+M1iNX7UUy00psjX/8L5Rw0LpN6W1Vc1KqLzRqr5Rv66p6jdYAAAADE80sf0eWmCrhiGq3XyRN8nSwqv8ADzu4MZ4a8V7kVQI+bYWanl54cvrXP+LiVtTc3NXm7nHEvhweverewwTZkylXMPF6Xa5Qb1isz2yzI5PRqJubIu9PdO7kRPdGsooLzj3FbYmeUr7xeKvmvOWWR3FV7E1XXuRO4sPy1wHQZb4Ot+HaHR3m7N6ebTRZ5l4vevivLsREToBlCcAFAAAAAAAIR7U2VH7icWfujtkG7Zr3I56o1PRp6nm9ncjuLk+cnQm4Y3mJgigzEwhccOXBEayqj/FS6arBKnFkieC6eKap1AjPshZpparrNgO5z6U1e5Z7e568GT6elH89E1TvRffEvE48SsS62+74HxPPQ1HlKK62qq3VcxdFjkY7VHNX1IqL2aFgeTmZFNmhgaivbFY2tankK6Fv8lO1E3uHYvBydzu4DOAAAAAHmYnuDbThu63F7t1tJRzTqvZusVf2FY9LDJW1kVOzV0k8jWJ3q5dP2k+9pbESYdycvrkduy1zGUEfHmsjkR35iPIZZLYfdibNXDFuRiuYtfHNInxI18o77GKBYrb6VtDRU9K32sMTY08GoifsOwE5AAAAAAAGN5l21bvl5iWgRN509rqWNTtd5N2n2mSH5ljbLG6N7UcxyK1yLyVF5gVfWKvW03u33FFVFpamKdFTpuvR37C0CGRk0TJY3bzHojmr2ovFCsvGFgkw1iu8WSRqtdQVk1Nx7GvVEX6NFLBsncQNxPlhhq6I7efJQRRyLrr+MYm4/wDOaoGYgAAAAOjfv4juH/LS/qKVi2z+MKX/AI0f6yFnN/8A4juP/LS/qKVi21f3/Tf8Vn6yAWkpyBw3khyAAAAAAAABjOZ66Zb4qX/2ir/uXFeGB/8APTD/APWVL/etLDs0P9G2Kv6oq/7lxXlgb/PTD39ZUv8AetAs0QBAAAAA11tD3RLTk1iibe3VlpPNk71ke1n6HKbFI/bZuIm2/L23WVrkSW517XK3XnHE1XL+crAIzZL25LpmzhOnRN5PwnDIqdzHb6/Y0saTkQY2RrEt2zdgrVZvR2ujmqVVeSOciRt/XX6Cc4AABAABQAAAAAAAAAAAAAAAAAAAAAAAAAACPm2XhJ11wJb8RQx70lnqt2VUTlDLo1V9T0Z9JIM8rFeHaXFuG7nYa1Nae4Uz6d66a7u8miOTvRdFTwAg5sxYyTCGbFuZNJuUl2atum1XgivVFjX66NT1qT4KvrpQV+F79U0FRvU9fbal0T1TgrJI3aap601LEsqMdQ5iYCtOIGOb5aeJGVTE9xO30ZE+lNU7lQDLwAA5EQ9r7Nf8JXKPANqn1pqJzZrk5q8Hzaasj8Gouq/GVPekvCD+aGzhmImOrzV2uyzXmhrauWqhqoZWaubI9XaORzkVHJrovDoBjWQVTgi144ivmOLrHR0lsRJqWF8L5PL1Gvoqu61dEZ7bj13e8lr7JnKdP52xfks/3CInseM00/mZcPrx/eOF2e80/gZcfrR/eAl0u07lMn862L4Uc/3D8+ygym+FKfkc/wBwiMuz1mn8DLl9aP7xx7HnNP4GXH60f3gJdJtQZTr/ADpT8jn+4fr2TuU6/wA62fkc/wBwiH7HrNJOeDLl9Mf3h7H3NL4GXP8AM+8BL32TmU3wsj/JJ/uHPsmspvhbF+ST/cIhex9zS+Blz+ln3jn2PuaXwMuf0x/eAl57JnKf4Wxfkk/3Dn2TGU/wuh/JZ/uEQvY+5p/Ay5fTH94ex7zS+Bly+mP7wGz9pzF+WWZNkpLvh7ElNPiC3O8mkSQSsWpgcvFuqsRNWr6SaryV3aaeyfzFqcsMdUN9Yr3UmvkK2Fv8rA5U3k8U0Ryd7UPS9j1mmv8AMy4/Wj+8fSn2cs055mRpg6tYrnIm9JLE1qd6qr+CAWAW+vprpQ09dRzMnpqmNssUrF1bIxyao5O5UVDsGL5Y4VqcEYBseHayobUVNBStjlkaqq1XaqqomvRFXRO5DKAAAcqNRVVURE6qBHDbQxe2hwvaMLQyJ5a41C1UzU5pFFyRfF7k+oax2QcKfhvM594kjR0FlpXzIqpqiSyegxPoV6+ow3PjHv8AlEzKudzgk36Cnd5nRceCwxqqbyfKdvO+cSk2TsDuwtljHdKiPcrL7J547VOKQom7En0au+eBusAAAAAAAAAAQo2wcKOs+ZUN7jj3YL1SNerkTgs0XoOT6vk19Zm2xVjBH0l9whPJ6cT23Gmaq82u0ZIieCoxfnKZ/tT4Hdi7K+praaLyldZH+fx6JxWNE0lb9Vd75iEP8psdSZd5gWnEOrlp4ZfJ1TW+7gf6L07+C6p3ogFkQPlS1MNbTRVNPK2aGZjZI5Grqj2qmqKi9iop9QB+ZJGQxukke1jGIrnOcuiIic1VT9HkYwscmJsKXiyRVC0z7hRTUrZk9wr2K1F+0CCGfmaL8z8eVFVTSq6z0GtLb29FYi+lJp2vXj4bqdDPtmPFWWmXlLXX7E+IIKa+1SrTwwup5XrTwJoqrq1ipq9efc1O1TAKvZvzUpKmSD9yVVNuOVvlIZYnMfp1Rd7kfNNnrNRP5m3H68f3gJeLtMZT/C6H8ln+4PZMZT/C6H8ln+4RCXZ6zT+Btx+tH9449jzmn8Dbj9aP7wEv/ZL5T/C+D8ln+4PZL5T/AAvg/JZ/uEQPY9Zp/A24/Wj+8E2fM0/gZcvpj+8BL/2S+U/wvg/JZ/uHKbSuU6/zwp/yaf7hD/2PuafXBly+ln3jj2P2aXwMuf5n3gJg+yVynT+eFP8Ak0/3Dj2S+U6fzug/JZ/uEP8A2PmaXwMuf0s+8PY95pfAy5fSz7wEv02l8p14fuug/JZ/uEUtoapwVd8aOxHgm801fT3RFkq4I43sWGoT2ztHNTg/gvDrvdp53ses0/gZcfrR/eHses0/gZcfrR/eA2BskZrLh3Ej8F3Ofdt14fvUiuXhFVaaadyPRNPlI3tUmai6kFsvNmrMasxbbJLjZ5rLR01RHPNWTyMRWNa5HegjXKqu4cOHPmpOhOQHIQABqQf2uMXNxFmetqgejqex07aVdF4eWd6cn0atb80mLjbFVJgnCl0xFWqnkaCndNuqum+7k1id7nKiesrYray4Ylvk9XNv1NwuNS6R2iarJLI7XRPFVAlTsU4VWnst/wATzMVFq5mUMCr72NN56p3K57U+aSZMWyvwbHgDAVmw61G+UpKdPLub7qZ3pSL9ZV9WhlIAAAAAAAAQIrba2ElSSw4uhj9FUdbahyJy5vj/APyJ9BKkwvOPBP8AlAy5vNijYjqqSHytLr0nZ6TPDVU3fByhUa9jXGjbVjK5YYqJN2K7wJLAir/LRaronixXfVQmQVh4Zvtfg7E9vvdGjmVduqWTNavDVWrxavcvFF8SynDN/osU2C33y3SeUpK+Bk8S9URya6L3pyXvQD0wAAVUamq8EQgjtLZuJmNjD8HWyffsVnc6KnVq+jUS8ny96cN1vcmvuicF+tzrxZLhbWTOgdWU0tOkrecavYrd5PDXUgXX7NeadDWS0yYVnqUjcrUmp5onRyJ75F3kXRe9EUDJNmK9YAwdeK3FGL79S0dfE3zegp3xSPcxHJ6cvotVEVU0ani4kiu0plOn88Kb1U0/3CIXsds1PgbX/wBpF98ex1zV+Btf/axffAl57JbKf4Xwfk0/3B7JbKf4Xwfk0/3CIXsds1PgbX/2kX3x7HbNT4G3D+0i++BL5NpXKdf54U/5NP8AcOfZJ5T/AAwpvyef7hD9NnnNRP5m3D68f3j9Js9ZqfA24fXi++BL72SmU/wwpvyaf7hwu0rlOn876f8AJp/uEQ/Y85qfA24f2kX3x7HjNT4G3D+0i++BLv2S+U/wug/JZ/uHHsl8p1/ndB+Sz/cIiex3zU+Btf8A2kX3x7HjNRP5m3D+0i++Bme07e8u8cVlDijCWIKaruq6U1bTshkY6ViJ6EnpNRNW6bq8dVRW9hjmzxmy7K/GbWVsqpYrorYK5uvCJdfQm+aqrr8VV7jz/Y85qfAy4fXi++fuHZzzVmkaxMHVjd5dNXyxNRPFVeBYMx7ZGI9jkc1yaoqLqiocni4KstThzB9ls1ZUecVNDQw00suuu+5jERV8NUPaAAHXuFfTWugqK6smbDTU0TppZHLojGNTVVXwRFAi1tq4xjlnseEIJEV0W9cKlEXkqorI0Xv0319aHk7F+ElrsW3fE0sarFbaZKaJy/7WVeKp4Mav1jSmY2MajHuNrviOfeTz2oV0THfycScGN9TURCcGzpgR+Asr7dTVUXk7hcNa+qaqaK10iJutXvRiNTx1A2cAAAAAAAAAAIQbXOFVsGaC3aONG097pmVCKnLyrPQenjwYvzjZuxfjNK3Dl3wnPJ+Nt8yVlO1eaxScHIncj01+eZPtZYHXFOWT7rTRb9ZYpfPE0TisKpuyp9GjvmEU8k8fLlxmNa71K9UoXO82rUTrA/g5fmro75oFi4PxFI2WNr2Oa9jk3muauqKnRUP2AAAHQxB/EVx/5WX9RSsS38K6mX+lZ+lCzu/tV1juDWoqqtNKiInX0FKv4pHRSMkbpqxUcmvagFpzPap4HJCdNszMJERPwdhzgn/ppf8AEOfZmZh/7vw5+TSf4gE1wQoTbLzD/wB3Yc/Jpf8AEOfZl5h/7uw5+Ty/4gE1gQqTbLzC/wB3Yc/J5f8AEOfZl5hf7uw5+Ty/4gE1AQr9mXmF/u3Dn5PL/iH5XbKzDX/9Pw4n/wDWk/xAJW5qO3cs8Vr2Wir/ALpxXngX/PbD39ZUv9602XiTasx7iaxXCy1dNYo6avp300roaZ6PRj0VF0VXrouimtcBsc7HGHWtRXKtzpURE6/jWgWaIDhOpyAAAAg7tb4vTEeaC2qCRH01jp20vDl5Z3pyL48Wt+aTEx1i2kwNhK6YirdPJUEDpUaq6eUfyYxO9zlRPWVu1FTccU3+SeRH1VyudUrlROKyzSP6eLnASv2LcJrQ4XvOJpo9H3GpbSwqv+ziTVVTuV7lT5pJEx7L3CcOBsFWfDsO7+8aZscjm8nyc3u9blcvrMhAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAhxtg5aus2J6fGlFCvmV20hqlanCOpa3gq/Lan0tXtOpskZntwvimXCFxm3LdenotO5y8IqpE0RPnp6PijSWePcG2/H+E7jhy5J+JrIla2RE1WGROLHp3tciL9hXRiXDd1wLiasstzY6muNvm3VcxVTlxa9q9ipo5F70CrNgaq2fc4IM0cKNhrZmJiC2tbHWx66LKnJszU7Hdex2vahtUANAAGidiDROxAAGidiDROxAAhonYg0TsQAKaJ2INE7EAAaJ2INE7EAAaJ2INE7AAAACBp3adzPbgLAcltopty8XtrqWDdX0ootPxknqRd1O93cbSxBfbfhizVl5utS2moaOJZppXe5anZ2qvJE6qqIV3Zr5jV2aONKy/1SOigX8VR06rr5vAirut8eKqveqhX5ytwJU5j44tmHoEckU0m/VSN/koG8Xu+jgneqFj1JSw0NLDSU0bYoIGNjjjamiMa1NERPBENIbKeVjsGYQdiO5QLHdr4xr2temjoabmxvcrvbL83sN6AAAAAAAABAABX4nhjqInxSsbJG9qtcxyao5F4Ki9xXhnblpLljj6ttTGO/Bs6+dW+RfdQuVdG69rV1avgi9SxI1XtEZVJmZgiRaGFHXu171TQqicZOHpxfOROHxkaBiGyRmgzEOGHYMuE+txszNaZXLxmpVXgid7FXd8FaSDKzcH4rumAsUUN/tj1jrKGXe3Haoj05OjcnYqaopYngTGlszBwtQ4htMmtPVM1dGq+lC9ODo3d7V4fbyUD3wAA0TsGidgADROxBonYgADROxBonYgADROxBonYgADROwaJ2ABDROxBonYgAU0AAABTX+dWatHlTg+a5OdHJc6hFht9MvOSXT2yp7xuuq+pOaoBozbDzQZW1lNgG2z70dK5tVclavBZNPxcS+CLvL3q3sMX2TstXYrxx+6Ssh3rbYVSRquThJUr/Bp83i9e9G9pp2lgvGNcSMhiSa4Xe61Oia8XzSvdxVV8V1VehYhlZgCjy0wVQYepVbJJE3ylVO1P4ed3F7/DXgnciAZanAAAAAEAAAAAUAAEFdqPLdcEZhS3Wkh3LVfVdVRK1PRjm1/Gs+lUcnc/uNhbHmaTWpPl9c59FVXVVsVy8+skSfronyjeGcmW1Pmjgassjtxlaz98UMzv5OdqLu6r2Kiq1e53cV9QTXfBeI2SsWa3Xe1VOvFNHwzMdyXwVPWBZ7qDB8oMz7fmphCnvFOrIqyPSKupUXjBMicfmrzavZ3opnAAaJ2AANE7EGidgAQ0TsGidgAU0TsQaJ2AANE7EGidiAANE7BonYgADROxBonYAAAAAjltfZnpZ7DDga3TaVt0ak1arV4x0yLwave9yfQ1e03Xj/HFry7wrW4huz9IaZvoRIujp5F9rG3vVfoTVeSFdmKMS3XHmKay93Bz6i4XGfe3WIq6a8GsanYiaNRO5AM22dMt1zDzGpG1MO/arXpW1qqnouRq+hGvynacOxHE/wBE0NaZAZXJlfgWGlq2N/DFeqVVe5PcvVPRj17GJw8VcvU2WAAAAAAAAEAAFfKqpYa2lmpaiJssEzHRyRuTVHtVNFRe5UUrnzay9ny0x3cbBI160zH+Wo5HfytO7VWL3qnFq97VLHTTu0tlKuY2EPwjbIN++2drpadrU9Koi5vi714at7006gedspZoNxfg39zVfPvXaxsbG3eX0pqXkx3fu+0Xwb2m8ytXL/G1xy6xbQ4itq6y0r9JIVXRJ4l4Pjd3Kn0LovQsSwhiy1Y3w7RX+zVCT0dXHvtX3TF90xydHNXVFTuA9gAAFTVNDRmJ9kHAeILzUXOnq7taUqHrI+mpHx+Sa5V1XdRzVVqd2uidNDeYAjv7CjBnwhxD9aH7g9hRg74RYh+mH7hIgAR29hRg/wCEeIP+j9wJsU4P+EeIPph+4SJAEd/YVYO+EWIfph+4c+wqwd8IsQ/TD9wkOAI7+wpwd8IsQ/TD9wJsU4O+EWIfph+4SIAEeU2KsFpzxBiFfnQ/4ZkuANl7BWAcQQ36Ke5XOspl36ZK17FZC/36Na1NXJ015c+ZuEANNAAEADA85s0qLKrB091kVktxn1ht9Mq/ws2nNU963mvqTmqBWgdsTM38I3SmwHbZ9YKFUqbgrV4OmVPQjX5LV3l73J2Hg7JGWzsT41dimthVbdYlR0SuThJVKnoJ81NXdy7vaago6S846xQynhSW4Xi7VXN3F0sr3aq5V7NVVVXomvYWHZZ4Dost8GW/DtHuvWnZvTzImnl5ncXvXxXl2IiJ0AykAAAAAAAQAAUAAAAAAAAAAAAAAAEAAFAAAAAAAADSG0vkouYVjTEFkp0diG2Rr6DU41kCcVj73JxVvrTqmm7wBWfgrGV3y8xPSX60SrDV0r9HMdruys91G9OrV5L2c+aFgmWeZVlzRw1DerRJuu4MqaV66yUsunFjv0ovJU9aJonaW2dpK2Sqxxg+kV866y3K3xN4yds0aJ7rq5vXmnHXWPuWmZd6yuxHHebNJvIqIyppZFXyVVHr7V36UXmi+tFCyQGG5Z5rYdzTsqXCy1O7PGiJVUUqok1M5ejk6p2OTgvjwMyAAAAAAAAAAAAAAAACB+Zpo6eJ800jY42NVznvXRGonFVVV5IfG4XCktVFNXV9TDS0sDFklmmejWRtTmqqvBEIabQG0dNjxZsNYWllpsPIu7PUcWyV+ndzbH3c3dewK6e0nnquYty/c7YJ3Jhyik1dK3h59Knu/kJ7lOvtuzT5bNOSb8wr+2/3mmX9zttlRVa9OFZMnFI07WpwV3qTrwx7JTJa6Zt31E0kpLFSvTz2u09fk49eb1T1NTivRFnrYLDbcMWeks9opI6ShpI0jhhYnBqJ+lVXiqrxVVVQO+1qNRERNETsOQAAAAAAAAAAAAAACIG1Vkk6x102PLBTf+HVcmtygjThTzOX+FRPevXn2OX43DB9nzOuXKvELqS4ufJh64vRKticVp38kmandycnVO9EJ4V1DTXOinoq2COopqiN0UsUjd5sjFTRUVOqKhBLP3IqsyrvC19uZLUYarJF83mX0lpnLx8jIvb71eqd6KBO2irae40kNZSTx1FPOxskUsbkc2RqpqjkVOaKh9yDeQe0RWZaTR2K/LNWYakfw09KShVV4uYnVnVWetOOqLNm03agvttp7nbKuGsoqliSQzwu3mPavVFA7YAAAAAAAAAAAAIAAKAGPY4x5YcvLFNer/WtpqaPgxicZJ39GMb7py/ZzXRAOxi/F1owNh+rv17qm09HSt1VfdPd0Y1OrlXgiFe2aWZF1zSxXUXy5KscX8HSUqO1ZTQovBqdq9VXqqr3HpZv5yXrNy++cVaupLVTuVKK3sdq2JPfO989U5r6k0Q2Zs0bP7sTVNPjTFNJpZ4XI+hpJW/+cei8JHJ/s0Xknul7k4hmuypklJhyjbjnEFKrLlWR6W+CRvpU8Lk4yKnRz05djflcJHhE0AAAAAAAAAAAAAAAIy7V2Sb7tE/H2HqXeqoGaXSCNvGWNE4TInVWpwd8VEXopJo4c1HIrXIiovBUUCubKPNC55U4sivFGjp6STSKtpN7RKiLXl3OTm1ei9yqWCYUxVacaWKlvlkq2VVFVN3mPTgrV6tcnRyLwVOhEraQ2fX4PqqjF+F6VXWKd2/V0sbdfMHqvtkT/ZKv1V4ctNNf5PZz3jKS9+Wg3qu01Lk89t7naJInLfZ716JyXryXuCwsHh4MxtY8fWKC92CtZVUsqaKnJ8TurHt5tcnZ601Tie4AAAAAAAAEAAAAAUAAA6t1utFZLdU3K5VUVJR0sayzTSu0bG1Oaqp+L1e7bh22VF0u1bBRUVMxXyzzO3WtT/v2JzXoQgz7z9rc0qxbTafLUeGad+rIncH1jk5SSJ0T3renNePIPJz4znq82cSaUyywWChc5tDTu4K/osr0987s9ynDtVdmbJ+Si11TFmBf6ZUpoHL+CoJE/hZE4LOqdjeKN7V1XomuEbP2Q1XmddmXa7RSQYYpJPxr+LVrHp/JMXs985OXJOK8J0UlJBQ0sVLSwxwQQsbHHHG3daxqJoiIickRAPqgAAAAAAAAAAAAAAAIZ7VGS7sK3eTGtjptLPcZdayKNvClqHL7bTox6/Q7VOqGLbPud8+VV9WiuT5JcOXB6edRpqq07+STMTuTg5Oqd6ITrulror1bqm23GmiqqOqjdFNDK3VsjVTRUVCCGfORVflTdlraFstVhurkXzapXi6By8fJSL29i+6Tv1QCeNBX0tzo4K2iqIqimqGJLFLE5HNkaqaoqKnNFOwQUyG2h63LKZlkvSTV2GpX67jeMlEqrxdH2t6qz1px11m7ZL3bcR2unutprYa2iqWb8U8LtWuT9i9qLxReYHeAAAAAAAAAAAAAAAAAPAxtjmw5fWOW84grmUtMzgxvOSZ/RjG83OXs9a6JxA+2L8XWjA+H6u/XyqbTUdM3VV5ue7oxqdXKvBEK+c1szbrmpiua9V+sNO3WKjpEdq2mi14N73LzcvVe5ERPTzhzkvObd7Soqd6ktNM5fMre12rYk9+5fdPVOa9OScOezNmzZ5kv9RS40xZSbtqjVJaCilbxq3Jykei/yac0T3XhzDN9lTJd+GLamNr9TKy618WlFDI30qaB3u1To96fQ35SkiQiaAIAAAAAoAAAAAAAAAAAAAAAAAAAACAACgAAAAIAAKAAARnz92X0vUlVirAtO1le7WWrtbNEbULzV8XRH9reS9NF4LJgAVjYdxFf8CYgZcrRV1NsudI9WKqJuqiovpMe1eacNFaqEx8n9qGwY4jgtWJXwWS+qiNRXu0pqp3xHL7VV9671Kp7+bmz3hnNGKWtaxtqv276FwgZ/CL0SVvu07/bJ29CGuYmUuLcsaxYb9bXNpXO3Yq6HV9PN4O6L8V2i9wFjqKi8gQEy12kMa5ctiolqUvNpZwSirnKqxp2Rye2Z4cU7iTWB9qbL7F7Y4a2tdh+udwWG4aNjVfiyp6Onju+AG4QfGlrKaugZUUs8U8L01bJE9HNcncqcFPsAAAAAAAFciJqq8E6mv8AGee+X2BmvZcsQU09Uz/VKJfLza9io3g35yoBsAwbMvOXCWVtGr71XJJXObrDb6dUfPL2ej7lvxnaJ4ka8xdsPEV/bJQ4Ro/wDSO1atVIqSVTk7vcs9Wq95pS2Wq/46vnm1BTV15utW7ecjdZZJF6uc5enaqroBlmbOeuJ82KpYauTzCzMfvQ2yBy7iKnJz15vd3rwToiHtZIbPd4zRqo7ncUmtuGmO9OqVNH1Wi8WRIvPsV/JO9eBtnKfZBo7asN2x/JHXVKaOZaoXawsX+kent1+Kmje9SStPTw0kEdPTxRwwxNRjI42o1rGpwREROCInYB0cOYbtWErNTWay0UVFQ0zd2OKNOCdqqvNVXmqrxVT0gAAACAACgAAAAAAAgAAodO82a34htdTarrRw1lDVMWOaCVurXtX/5wXmi8UO4AIOZ47N11y6knvdhbNcsN6q5ztN6aiTsk05t+P9OnNcUyoztxLlPXf+Hy+eWqV29UW2dy+Sf8Zq+4f3pz6opYbJGyVjmPajmORUVrk1RU7FI15w7JNLeZZ71gFYaGreqvktUi7sEi9Vid7hfir6PyQNs5Z504SzSpGraK1ILi1us1uqVRs8faqJye34zde/QzzXsKxbnaL/gi9+bXClrrPdKV281HI6KRipyc1U+xUXQ3llttgX2wsioMZUjr5SN0alZEqMqmJ8ZPayevRe9QJkAwbBuduAsdNY204ipEqnJ/5SqXyEyL2brtNfm6mc6pz1AAAIAAKAHzqKmGlhfPPLHFExN50kjka1qdqqvBAPoDUWONqDLzB6SQ09ydfK1mqeQtqI9qL3yr6CepVXuI4Zi7U+NsbslobdI3D1sfq1YqN6+Wkb2Ol4L6mo31gSSzZ2jMLZasmoKaRl5vzUVqUVO/0YXf0r04N+Smru5OZC3HuYOIsyr267YgrHTy8WwwsTdip26+0jb0T7V6qowZgLE2Ydy8xw7aqivl1/GyomkUWvV714N9a6r3kvsnNmOx5fPgvF+dDer+z0mOVv73pXf0bV9s5Pfu9SIBrDIbZcnu7qbE2O6V8FBwkprVIitfUdUdKnNrPi8166Jzl1DDHBEyKJjY42NRrWNTRGonBERE5IfsBAABQAAAAAAAAAAAAAAAH4mhjqYZIZ42SxSNVj2Paitc1U0VFReaKnQh7nzswVeH56nEuCKWSqtK6yVFujRXS0nVVjTm6Pu5t705TFGgFbGXuY+Issr0264frFicujZ6eTV0NS1Pcvb17l5p0UmllNtD4VzNjionyttF9VER1BUPTSR39E/gj07uDu7qeRm7swYex+6e7WJYrHfX6uc5jP3vUu/pGJyVffN49qKRAxrl/ifLm6+Y4gtk9DKjtYZk4xTae6jenBf0p1RALKwQTy92p8cYKZFR3KVuIrazRqRVrl8sxvY2VOP1t4kZgnaky8xa2OKrr32GtdwWG4ojWKvdKno6eOngBuBQfCkraavp2VFJURVED01bLE9HscncqcFPuAAQAAAABwrmtarlVEROKr0Q1vjjaFy+wK2SKqvUdwrmf6nbtJ5NexVRd1vrVANkmu8z89MI5XU747hVpWXXd1jtlK5HTL2K/pGne71IpGbMbaxxhi1JaLDyJhu3u1bvQP3qp6d8nufmoi95qjDOD8TZg3laKyW6rutdI7ekc3VUbqvtpHrwane5QPdzRzlxNmvcUlu06U9vicq01ugVUhh719874y+rROBn+RmzRcsdugv2KI57dh/VHxxLqyauT4vVka++5r07U2rk/sn2jCb4LzjF0F5urFR8dI1NaWnd3ov8I5O9N3uXmSDRERNETQDq2u10Vlt9PbrbSw0lHTMSOGCJu6yNqckRDtAAAAAAAAAAAAAAAQAAA6V7sluxHaqm03akirKGqYsc0Mqate1f0L1RU4ovFDugKgtnhs43bLaee82Zs1yw0q73ldNZaPX3MqJzb2PTh26dcWyszlxNlRcFktU6VFumci1FuncvkZe9PeO090nr1QsQliZNG6KRjXseitc1yao5F5oqdUI35vbJFDeVnvGAlht9Y7Vz7XIu7Tyr18m7+TXuX0fkgbUywzrwpmnRtW11SU1ya3Wa21DkSZnarfft+M316GfFYVztd+wVe1pK+mrrRdKR+8jXIscka9HNVPsVFN1ZdbX2KsOJFRYpp24hom6N8vqkdUxPle1f85Ne8CaYNfYJz5y/x2yNluv0FNVv/wBTrlSCZF7ER3B3zVU2AioqaovBeoHIAAAAAAfOoqYaSF89RLHDExNXSSORrWp2qq8APoNdDU2N9pvLvBzZIorot7rWap5vbESVEXvk9on0qvcRqzK2osaY7bLRW6RMPWp+rVgo3r5aRvY+Xgvqbup4gSRza2kcLZbMmt9HIy9X5NWpRwP9CB39K9Pa/JTV3hzIY46zBxFmReluuIK59TNxbFC3hFA1V9pGzon2r1VT84Hy5xRmPcvMcO2uarci/jZ19GGHve9eCeHNeiKTFyf2ZcO5dLBdbusV7v7PSSaRn4imX+iYvVPfu49iIBrXIHZgkrXU2KseUjo6ZFSWktMrdHS9UfMnRvYzmvXhwWWLGNjajGNRrWpoiImiIhzyAAAAAAAAAAABAABQAAAAAAAAAAAAAAAAAAAAEAAAAAUAAAAAD4V9vpLpRy0VfSwVVLM3dkhmYj2PTsVF4KfcAR4zC2O8N310tbhGtdYap3peayIstK5e73TPVqncR0xjkLmFgh71uGHqmppW/wCt0CLURKnbq3i35yIWJDQCsiwYvxLhCoV9kvVytciL6Taed0aKve3kvrQ2TZtrHM+0tayouFBdGt/9ZSN1VPlM3VJmYky7wji9qpfcOWyvcv8AKSwN8ong9NHJ9JrW8bIeWlzc51LDdbWq8kpatXNT1SI4DVFNttYoYiec4Yssq9VjklZr9Kqd1m3BdNPSwXRKvdXPT/7D36vYisb3L5pi+5Qt6JLSxyL9KK06S7DtPrwxzLp/Vqf4gHjVO25f3tXzXCVrid0WWpken0IjTGLtteZmXJHNpJbTbEXktNR7zk9ciu/QbLpNiCzsci1eMbhM3qkNGyNfpVzjNcObJ+WdiVr6mgrbzI3rX1Kq3X5LN1Pp1Ah5iHM/G2L9Y7zie7VrH8FgWdWxr8xujfsP1hnKjG+MpWssmGLnUMcqJ5Z0Kxwp4yP0b9pYbZ8HYcw9E2K0WK10DWpoiU9Kxn2omp7GgEVMBbFq6x1eN71onBVoLb+h0rk/VT1kjsI4Fw3gS3+YYctFLboV031ib6ci9r3r6Tl8VPdAAABAAAAAFAAAAAAABAAAAAFAAAAAHhYuwNhzHVuW34jtFNcIOO75Rvpxr2senpNXwUjbj7YxqYnSVeB7w2ZnFUoLiu65O5sqJovzkTxJXgCtLFeWuMcESObiDD1woWNX+GdErol8JG6tX6T7YbzYx1hJGts2KbrTRN5Q+WWSJPmO1b9hZK+NkrHMe1rmOTRWqmqKngYRiHI/LnFDnvuWEbYsr+ctPH5u9V7VdGrdfWBFi0bYmY9vRrayOy3NE5unpVY5fXG5qfYZJTbbl+an75wjbJF/o6mRn6UU2LdNjfLyt1dR1N8tzl5JFUtkanqe1V+08Co2I7K5f3vjC5Rp/SUkb/0KgHhLtv3HThgmk1/rB3+GdCs22sTPRfM8L2aBeizSyyfoVpkS7D9Hr/nxUaf1c3/EOxT7EVka5POsX3KVvVIqSNi/aqgaqvG1pmfdGOZT19vtiO4fvOjbqnrfvKa3xHjrFOL5N6/X+5XLjqjKioc5ieDOSepCY1m2P8trbuurGXe6KnNKmr3Gr6o0b+k2Nh7KzBGFFa6zYWtNJI3lKlO10ifPdq77QIG4QyVx9jhzFtGG63zd/wDrVS3yEKJ27z9NfVqSFy82M7Vbnx1uN7kt0lTRfMKNXRwIvY5/BzvVu+sktoAOjZbFa8OW+K3We30tvo4k0ZBTxoxid+ide/md4AAAAgAAoAAAAAAAAAAAAAAAAAAB0b1YrXiO3y268W+mr6OVNHwVEaPavfovXv5neAEaswtjS1XF0lZgm5ra5V1XzGsVZIF7mv8AbN9e8R/xbkXmHgtZHXLDVZJTs/1mjb5xFp2qrNdE8UQsVGgFZOHsZ4lwfULJYb3cbZJr6TaeZzEVfjN5L60NlWba2zOtTWNqa23XRreH78pGoqp4x7qkx8SZaYNxfqt9w1a66RecskDUk+umjvtNa3rY/wAtrm5zqNt3tSrxRtNVbzU9UiO/SBq2l228SNRPOcK2iVevkppWfp3juezeuen+ZdFr2+fv+4e9U7EVkcq+a4vuUSdPK0sb/wBCtOqmw/S73HHM+7/Vqa/3gHgVW21iVyL5rhazxL/SzSyfo3TF7rtdZm3BHJTVNrtqLy82o0VU9ciuNp0uxJY2KnnWL7nKnVIqaNn6VcZLa9j7Lag3Vq0vFyVOaT1e4i+qNrf0gRDxJmbjTFyK2+YmulbGvOJ86ti+o3Rv2Hdwhk9jvHCsWy4brpady/8AmZm+RgTv336Ivq1J3YcyewBhR7ZLRhS1wTN9rM+LysieD36qn0mYo1E5JyAjDl/sZUlMsVZji7+duTRVoLeqtj8HSr6S/NRPEkXh7DFlwnbWW2xWylt1GzlFTxo1FXtXqq966qemAAAAAAAAAAAAAAIAAAAAoAAAAAAADH8YYAwzj2g8xxHZ6W4Roi7jpG6SRd7Hpo5vqUjnjvYulY6SqwTe2vZxclDcuCp3NlanH5zU8SVgAraxblhjPA73Nv8AhuvpI2qv4/yflIV8JG6t+0+OHsz8a4U3W2XE92o428omVDnR/Udq37CypzGvarXIiovBUXkphWI8lMvMVOfJdMJWx8z/AG00MfkJF71dHuqvrAidadrzMy3I1tVNarmicFWpo0aq+uNWmT0223iJqJ51hS0yr18lPIz9O8bJu2xvl5Xauoqm+W13RIqlsjU9T2qv2mOVOxBaXqvm2M66JOiS0TH/AKHIB4ns37npwwXR6/8APv8AuHRrdtrFL2qlHhiywL0WWSWTT6Fae+3Ydg19LHMundbU/wAQ7tLsRWNqp53i+5zJ18lSxx/pVwGpbztYZo3VjmQ3SjtrXc0o6RiL9L95TXV9xliXFs+9fL3c7o9y8G1FQ56a9zddE9SEx7PsgZa21zXVbLvdFTmlTV7rV9UaN/SbKw3lpg7CGi2LDdroJE/lY4EWT666u+0CDGDMg8w8cOY6gw/PR0jv9buCLTxInam96TvmopIPAexvhyzrFV4uuEt8qG6OWlh1hpkXsX3b/pb4EidAB07TZrdYKCK32qhpqGjhTRkFPGjGN8EQ7gAAAAAAAAAAAAAAEAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAFAAAAAAAAAAAAAQAAUAAAAAAAEAAAAAUAAAAAAAAAAAAAAAAAAAAAAAAAAQAAUAAAAAAAAAAQAAUAAAAAAAAAAAABAABQAAAAAAAQAAUAAAAAAAAAAAABAAAAAFAAAAAAAAAAEAAAAAUAAAAAAAAAAQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAABQAAAAAAAQAAUAAAABAAAAAFAAAAAAAAAAEAAFAAAAAAAAAAEAAAAAUAAAAAAAEAAFAAAAAAAAAAEAAFAAAAAAAAAAAAAQAAAABQAAAAAAAQAAUAAAAAAAAAAQAAAABQAAAAAAAAABAABQAAAAAAAAABAAAAAFAAAAAAAAAAEAAFAAAAAAAAAAAAAQAAUAAAABAABQABAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAFAAAAAAABAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAFAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAABQAAAAAAAQAAAABQAAAAAAAAABAABQAAAAAAAAAAAAAAAAAAAAEAAAAAAABQAAAAAAAQAAUAAAAAAAAAAAABAAAAAFAAAAAQAAAAAAAFAAAAAAAAAAEAAFAAAAAAAAAAEAAFAAAAAAAAAAAAAQAAUAAAAAAAEAAAAAUAAAAAAAEAAAAAAABQAAAAAAAAAAAAAAAAABAABQAAAAAAAAABAAAAAAAAUAAAABAAAAAFAAAAAAAAAAEAAAAAUAAAAAAAEAAAAAUAAAAAAAAAAQAAAABQAAAAAAAAABAABQAAAAAAAQAAAABQAAAAAAAAABAAAAAFAAAAAAABAABQAAAAAAAAAAAAEAAFAAAAAAAAAAAAAQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAABQAAAAAAAAABAABQAAAAEAAAAAAABQAAAAAAAAABAAAAAFAAAAAAAAAAEAAAAAUAAAAAAAAAAAAAAAAAAQAAAABQAAAAAAAAAAAAEAAFAAAAAAABAABQABAABQAAAAAAAAAAAAAAAAAAAAAAAAABAABQAAAAAAAAABAABQAAAAAAAAABAAAAAFAAAAAQAAUAAQAAUAAAAAAAAAAAAAAAEAAAAAAAAAAFAAAAAQAAAABQAAAAAAAAABAABQAAAAAAAAABAABQAAAAAAAAABAAAAAFAAAAAAAAAAAAAAAAAAAAAAABAAAAAFAAAAAAABAAAAAFAAAAAAABAAAAAFAAAAAAAAAAEAAFAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAUAAAABAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAFAAAAAAABAAAAAFAAAAAAABKAAAAAAACgAAAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAKAAAAAAACAAAAAKAAAAAAACAAAAAKAAAAAAACAACgAAAAAAAAACAACgAAAAAAAAAAAAIAAKAAAAAAAAAAAAAgAAoAAAAAAAAAAgAAoAAAAAAAIAAAAAoAAAAAAAAAAgAAAACgAAAAAAAAAAAAAAAAAAAAAAAgAAoAAAAAAAAAAAACAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAAAoAAgAAAACgACUAAAAAAAFAAEAAAAAAAAAAAAAUAAAABAAAAAFAAEAAAAAUAAQAAAAAAAFAAEAAAAAUAAAAAAAAAAQAAUAAAAAAAAAAAAAAAAAAAABAAAAAFAAEAAFAAAAAAAAAAAAAAAAAAEAAAAAAAAAAFAAAAAAABAAAAAFAAAAAQAAUAAAABAABQABAAAAAAAAAABQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFAAEAAAAAUAAQAAAAAAAAAAUAAQAAAAAAAAAAUAAAABAABQABAAAAAFAAAAAQAAUAAQAAAABQABAAAAAFAAEAAAAAAABQAAAAEAAAAAAAAAACAAAAAAAAAAAAAAAAoAAAACAAAAAAAAoAAAACAAAAAAAAAAAAAKAAAAAgAAAAAAAAAAAAAAAGAACgAAAAAAAAACAACgACAAAAAKAAAAAAACAACgAAAAAAAAACAACgAAAAAAAAAAAAAAAgAAoAAAACAACgAAAAAAAAAAAAAAAgAAoAAgAAoAAAAAAAAAAAAAAAAAAAAAAAAAAgAAoAAgAAoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAACgAAAAAAAP/2Q==" alt="তিনটি বৃত্তে ত্রিভুজ ও একটিতে চতুর্ভুজ আঁকা ভিন্ন-চিত্রের নমুনা" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border-radius:8px;">
+<p class="mv-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">তিনটি বৃত্তের ভেতরে ত্রিভুজ, একটিতে চতুর্ভুজ — ভেতরের আকৃতিই ভিন্নতার কারণ।</p></div>
+
+<!-- mv-visual: mv-143-lines -->
+<div class="mv-fig" id="mv-143-lines" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">ভিন্ন চিত্রের নমুনা-সেট: রেখার সংখ্যা</h3>
+<div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;"><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ক</div><svg width="120" height="120" viewBox="0 0 120 120"><polygon points="60,28 89,79 31,79" fill="none" stroke="#1a5fb4" stroke-width="3"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">৩টি রেখা</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">খ</div><svg width="120" height="120" viewBox="0 0 120 120"><polygon points="60,28 89,79 31,79" fill="none" stroke="#1a5fb4" stroke-width="3"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">৩টি রেখা</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">গ</div><svg width="120" height="120" viewBox="0 0 120 120"><polygon points="60,28 89,79 31,79" fill="none" stroke="#1a5fb4" stroke-width="3"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">৩টি রেখা</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ঘ</div><svg width="120" height="120" viewBox="0 0 120 120"><rect x="36.0" y="38.0" width="48" height="48" fill="none" stroke="#b03a2e" stroke-width="3"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">৪টি রেখা — ভিন্ন</div></div></div>
+<p class="mv-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">তিনটি চিত্রে ৩টি রেখা (ত্রিভুজ), একটিতে ৪টি রেখা (চতুর্ভুজ) — রেখা গুনলেই ভিন্নটি ধরা পড়ে।</p></div>
+
+<!-- mv-visual: mv-143-shade -->
+<div class="mv-fig" id="mv-143-shade" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">ভিন্ন চিত্রের নমুনা-সেট: ছায়াযুক্ত অংশের অবস্থান</h3>
+<div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;"><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ক</div><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 16 60 A 44 44 0 0 1 104 60 Z" fill="#1a5fb4"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">ছায়া ওপরে</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">খ</div><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 16 60 A 44 44 0 0 1 104 60 Z" fill="#1a5fb4"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">ছায়া ওপরে</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">গ</div><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 16 60 A 44 44 0 0 1 104 60 Z" fill="#1a5fb4"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">ছায়া ওপরে</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ঘ</div><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 16 60 A 44 44 0 0 0 104 60 Z" fill="#b03a2e"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">ছায়া নিচে — ভিন্ন</div></div></div>
+<p class="mv-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">তিনটি বৃত্তে ছায়া ওপরের অর্ধেকে, একটিতে নিচের অর্ধেকে — ছায়ার অবস্থানই নিয়ম।</p></div>
+
+<!-- mv-visual: mv-143-inout -->
+<div class="mv-fig" id="mv-143-inout" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">ভিন্ন চিত্রের নমুনা-সেট: ভেতর বনাম বাইরে</h3>
+<div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;"><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ক</div><svg width="120" height="120" viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="60" cy="60" r="8" fill="#1a5fb4"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">বিন্দু ভেতরে</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">খ</div><svg width="120" height="120" viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="60" cy="60" r="8" fill="#1a5fb4"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">বিন্দু ভেতরে</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">গ</div><svg width="120" height="120" viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="60" cy="60" r="8" fill="#1a5fb4"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">বিন্দু ভেতরে</div></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ঘ</div><svg width="120" height="120" viewBox="0 0 120 120"><rect x="22" y="22" width="76" height="76" fill="#fff" stroke="#333" stroke-width="2"/><circle cx="102" cy="22" r="8" fill="#b03a2e"/></svg><div style="font-family:'Hind Siliguri',sans-serif;font-size:12px;color:#333;margin-top:4px;">বিন্দু বাইরে — ভিন্ন</div></div></div>
+<p class="mv-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">তিনটি চিত্রে ছোট বিন্দু বড় আকৃতির ভেতরে, একটিতে বাইরে — অবস্থানই ভিন্নতার কারণ।</p></div>
+<h3>বিসিএস প্রিলিমিনারি বিগত বছরের ভিন্ন চিত্র প্রশ্ন সারণি</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>বিসিএস প্রিলিমিনারি পরীক্ষা</th>
+                                <th>প্রশ্নের বিষয়বস্তু</th>
+                                <th>সঠিক ভিন্ন চিত্র উত্তর (উৎস অনুসারে)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td data-label="বিসিএস প্রিলিমিনারি পরীক্ষা">৪৫তম বিসিএস প্রিলি</td>
+                                <td data-label="প্রশ্নের বিষয়বস্তু">ভিন্ন চিত্র খুঁজে বের করা</td>
+                                <td data-label="সঠিক ভিন্ন চিত্র উত্তর">ঘ (অপশন ঘ)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="বিসিএস প্রিলিমিনারি পরীক্ষা">৪৩তম ও ৩৫তম বিসিএস প্রিলি</td>
+                                <td data-label="প্রশ্নের বিষয়বস্তু">ভিন্ন চিত্র খুঁজে বের করা</td>
+                                <td data-label="সঠিক ভিন্ন চিত্র উত্তর">ঘ (অপশন ঘ)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="বিসিএস প্রিলিমিনারি পরীক্ষা">৪৩তম বিসিএস প্রিলি (সেট ২)</td>
+                                <td data-label="প্রশ্নের বিষয়বস্তু">রেখার বৈচিত্র্য ও দিক</td>
+                                <td data-label="সঠিক ভিন্ন চিত্র উত্তর">ক (অপশন ক)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="বিসিএস প্রিলিমিনারি পরীক্ষা">৪৩তম বিসিএস প্রিলি (সেট ৩)</td>
+                                <td data-label="প্রশ্নের বিষয়বস্তু">উপাদানের দিক ও ঘূর্ণন</td>
+                                <td data-label="সঠিক ভিন্ন চিত্র উত্তর">গ (অপশন গ)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="বিসিএস প্রিলিমিনারি পরীক্ষা">৩৭তম বিসিএস প্রিলি</td>
+                                <td data-label="প্রশ্নের বিষয়বস্তু">চিত্র ১, চিত্র ২, চিত্র ৩, চিত্র ৪</td>
+                                <td data-label="সঠিক ভিন্ন চিত্র উত্তর">ঘ (চিত্র ৪) / খ (চিত্র ২) / গ (চিত্র ৩)</td>
+                            </tr>
+                            <tr>
+                                <td data-label="বিসিএস প্রিলিমিনারি পরীক্ষা">২৭তম বিসিএস প্রিলি</td>
+                                <td data-label="প্রশ্নের বিষয়বস্তু">বিমূর্ত ভিন্ন চিত্র</td>
+                                <td data-label="সঠিক ভিন্ন চিত্র উত্তর">ঘ (অপশন ঘ)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-header">মূল কথা</div>
+                    চিত্র ভিত্তিক প্রশ্নে ঘূর্ণনের দিক, রেখার সামঞ্জস্য এবং ছায়াযুক্ত অংশের অবস্থানই ভিন্ন চিত্র নির্ণয়ের দ্রুততম উপায়।
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: Flashcards Tab -->
+        <div id="flashcards-sec" class="tab-content study-section">
+            <div class="section-card">
+                <div class="mv-visual" id="mv-143-odd" style="margin:26px 0;padding:20px 18px;border:1.5px solid #8a7b2d;border-radius:14px;"><h3 style="font-family:'Noto Serif Bengali',serif;font-size:1.25rem;margin:0 0 6px;">ভিন্ন চিত্রের নমুনা-সেট: ঘূর্ণনের দিক</h3><p style="font-family:'Hind Siliguri',sans-serif;font-size:.95rem;margin:0 0 14px;">৪টি চিত্র দেওয়া থাকে, ৩টিতে একটি বিশেষ সাধারণ জ্যামিতিক ধর্ম থাকে — যেটিতে নেই, সেটিই উত্তর।</p><div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;"><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ক</div><svg width="120" height="120" viewBox="0 0 120 120" style="display:block;margin:0 auto;"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 60 22 A 38 38 0 1 1 26 42" fill="none" stroke="#1a5fb4" stroke-width="4"/><polygon points="18,34 30,52 40,32" fill="#1a5fb4"/><text x="60" y="112" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="11" fill="#111">ঘড়ির কাঁটার দিকে</text></svg></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">খ</div><svg width="120" height="120" viewBox="0 0 120 120" style="display:block;margin:0 auto;"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 60 22 A 38 38 0 1 1 26 42" fill="none" stroke="#1a5fb4" stroke-width="4"/><polygon points="18,34 30,52 40,32" fill="#1a5fb4"/><text x="60" y="112" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="11" fill="#111">ঘড়ির কাঁটার দিকে</text></svg></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">গ</div><svg width="120" height="120" viewBox="0 0 120 120" style="display:block;margin:0 auto;"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 60 22 A 38 38 0 1 1 26 42" fill="none" stroke="#1a5fb4" stroke-width="4"/><polygon points="18,34 30,52 40,32" fill="#1a5fb4"/><text x="60" y="112" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="11" fill="#111">ঘড়ির কাঁটার দিকে</text></svg></div><div style="text-align:center;"><div style="font-family:'Noto Sans Bengali',sans-serif;font-weight:700;font-size:1.05rem;">ঘ</div><svg width="120" height="120" viewBox="0 0 120 120" style="display:block;margin:0 auto;"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#333" stroke-width="2"/><path d="M 60 22 A 38 38 0 1 0 94 42" fill="none" stroke="#b03a2e" stroke-width="4"/><polygon points="102,34 90,52 80,32" fill="#b03a2e"/><text x="60" y="112" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="11" fill="#111">ঘড়ির কাঁটার উল্টো দিকে</text></svg></div></div><p style="font-family:'Hind Siliguri',sans-serif;font-size:.9rem;margin:12px 0 0;">নিয়ম: চারটি চিত্রের মধ্যে তিনটিতে তির ঘড়ির কাঁটার দিকে ঘোরে; ঘ নম্বর চিত্রে তির উল্টো দিকে ঘোরে — তাই ঘ-ই ভিন্ন চিত্র। পেজের নিয়ম: “চিত্রের ক্ষেত্রে ঘূর্ণনের দিক (Clockwise vs Anticlockwise) ও রেখার সংখ্যা মিলিয়ে দেখুন।”</p></div>
+<div class="mv-visual" id="mv-143-2d3d" style="margin:26px 0;padding:20px 18px;border:1.5px solid #8a7b2d;border-radius:14px;"><h3 style="font-family:'Noto Serif Bengali',serif;font-size:1.25rem;margin:0 0 6px;">2D বনাম 3D আকৃতির তুলনা</h3><p style="font-family:'Hind Siliguri',sans-serif;font-size:.95rem;margin:0 0 14px;">একক বা পরিমাপের ক্ষেত্রে মাত্রা (Dimension / 2D vs 3D) খেয়াল রাখুন।</p><div style="display:flex;flex-wrap:wrap;gap:18px;justify-content:center;"><div style="text-align:center;"><svg width="120" height="120" viewBox="0 0 120 120"><g stroke="#1a5fb4" stroke-width="2.5" fill="#1a5fb4" fill-opacity="0.18"><polygon points="30,55 70,55 70,95 30,95"/><polygon points="30,55 45,40 85,40 70,55"/><polygon points="70,55 85,40 85,80 70,95"/></g><text x="60" y="114" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="13" fill="#111">Cube (ঘনক)</text></svg></div><div style="text-align:center;"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="55" r="36" fill="#1e8449" fill-opacity="0.25" stroke="#1e8449" stroke-width="2.5"/><ellipse cx="60" cy="55" rx="16" ry="36" fill="none" stroke="#1e8449" stroke-width="1.5"/><text x="60" y="114" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="13" fill="#111">Sphere (গোলক)</text></svg></div><div style="text-align:center;"><svg width="120" height="120" viewBox="0 0 120 120"><g stroke="#7d3c98" stroke-width="2.5" fill="#7d3c98" fill-opacity="0.18"><polygon points="60,18 20,92 100,92"/><line x1="60" y1="18" x2="60" y2="92"/></g><text x="60" y="114" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="13" fill="#111">Pyramid (পিরামিড)</text></svg></div><div style="text-align:center;"><svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="55" r="36" fill="#b03a2e" fill-opacity="0.25" stroke="#b03a2e" stroke-width="3"/><text x="60" y="114" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="13" font-weight="700" fill="#b03a2e">Circle (বৃত্ত) — 2D</text></svg></div></div><p style="font-family:'Hind Siliguri',sans-serif;font-size:.9rem;margin:12px 0 0;">Cube, Sphere, Pyramid — এই তিনটি ত্রিমাত্রিক (3D); Circle (বৃত্ত) দ্বিমাত্রিক (2D) — তাই বৃত্তই ভিন্ন। পেজের উদাহরণ: “Cube, Sphere, Pyramid, Circle — এর মধ্যে Circle (বৃত্ত) দ্বিমাত্রিক (2D)।”</p></div>
+<h2>স্মৃতি রিভিশন ফ্ল্যাশকার্ড (কার্ডে ক্লিক করে উত্তর দেখুন)</h2>
+                <p>দ্রুত রিভিশনের জন্য নিচের ফ্ল্যাশকার্ডগুলোতে ক্লিক করে উল্টে সঠিক উত্তর ও ব্যাখ্যার সামারি দেখে নিন:</p>
+                
+                <div class="flashcards-grid">
+                    <!-- Flashcard 1 -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">শব্দ প্রশ্ন ১</span>
+                                <h3>চাঁদ, প্লুটো, মঙ্গল, পৃথিবী</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>চাঁদ</h3>
+                                <p>চাঁদ উপগ্রহ, বাকি তিনটি গ্রহ।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcard 2 -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">শব্দ প্রশ্ন ২</span>
+                                <h3>কিলোমিটার, কিলোগ্রাম, মাইল, গজ</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>কিলোগ্রাম</h3>
+                                <p>কিলোগ্রাম ভরের একক, অন্য ৩টি দৈর্ঘ্যের।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcard 3 -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">চিত্র নিয়ম</span>
+                                <h3>ঘূর্ণনের দিক (Rotation)</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>Clockwise / Anticlockwise</h3>
+                                <p>৩টি চিত্র ঘড়ির কাটার দিকে ঘুরলে ভিন্ন চিত্রটি উল্টো দিকে ঘোরে।</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flashcard 4 -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">শব্দ প্রশ্ন ৩</span>
+                                <h3>Cube, Sphere, Pyramid, Circle</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>Circle</h3>
+                                <p>Circle দ্বিমাত্রিক (2D), অন্যগুলো ত্রিমাত্রিক (3D)।</p>
+                            </div>
+                        </div>
+                    </div>
+                                    <!-- Flashcard added -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">চিত্র নিয়ম ২</span>
+                                <h3>আকৃতির সংখ্যা ও রেখার সংখ্যা</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>সংখ্যার অমিল</h3>
+                                <p>৩টি ত্রিভুজ বনাম ৪টি ত্রিভুজ, বা ৩টি বাহু বনাম ৪টি বাহু — আকৃতি বা রেখার সংখ্যার অমিলেই ভিন্ন চিত্র ধরা পড়ে।</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Flashcard added -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">চিত্র নিয়ম ৩</span>
+                                <h3>ছায়াযুক্ত অংশ ও ভেতরের/বাইরের অবস্থান</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>শেড ও অবস্থান</h3>
+                                <p>শেড বা কালো অংশের অবস্থান এবং ছোট বৃত্ত/বিন্দু বড় আকৃতির ভেতরে নাকি বাইরে — তা দেখেই ভিন্ন চিত্র চেনা যায়।</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Flashcard added -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">সারসংক্ষেপ ১</span>
+                                <h3>ভিন্ন শব্দ সনাক্তকরণের মূল কৌশল কী?</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>৩টি মিল খুঁজুন</h3>
+                                <p>অপশনগুলোর মধ্যে ৩টি সাধারণ মিল আগে খুঁজুন — যেটি বাদ পড়বে সেটিই উত্তর।</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Flashcard added -->
+                    <div class="flashcard" onclick="flipCard(this)">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <span class="flashcard-label">সারসংক্ষেপ ২</span>
+                                <h3>ভিন্ন চিত্র সনাক্তকরণের নিয়ম কী?</h3>
+                                <p style="font-size:0.85rem; color:var(--text-muted); margin-top:8px;">(ক্লিক করে উল্টান)</p>
+                            </div>
+                            <div class="flashcard-back">
+                                <span class="flashcard-label">উত্তর ও ব্যাখ্যা</span>
+                                <h3>অনুপস্থিত বৈশিষ্ট্য</h3>
+                                <p>৪টি চিত্রের মধ্যে ৩টিতে নির্দিষ্ট বৈশিষ্ট্য থাকে — যে চিত্রে তা অনুপস্থিত, সেটিই উত্তর।</p>
+                            </div>
+                        </div>
+                    </div>
+</div>
+            </div>
+        </div>
+
+        <!-- Section 5: Quiz Tab -->
+        <div id="quiz-sec" class="tab-content study-section">
+            <div class="quiz-wrapper">
+                <div id="quiz-box">
+                    <div class="quiz-header">
+                        <span class="quiz-step" id="quiz-progress">প্রশ্ন ১ / ২০</span>
+                        <span class="badge-exam" id="quiz-category">শব্দ সংক্রান্ত</span>
+                    </div>
+                    <div class="quiz-question" id="quiz-q-text">প্রশ্ন লোড হচ্ছে...</div>
+                    <div class="quiz-options" id="quiz-options"></div>
+                    <div class="quiz-feedback" id="quiz-feedback"></div>
+                    <div class="quiz-nav-btns">
+                        <button class="btn-primary" id="quiz-prev-btn" onclick="prevQuestion()" style="display:none;">আগের প্রশ্ন</button>
+                        <button class="btn-primary" id="quiz-next-btn" onclick="nextQuestion()" style="display:none;">পরবর্তী প্রশ্ন </button>
+                    </div>
+                </div>
+
+                <!-- Result -->
+                <div class="result-box" id="result-box">
+                    <h2>অনুশীলন সম্পন্ন হয়েছে!</h2>
+                    <p>আপনার অর্জিত মোট নম্বর:</p>
+                    <div class="result-score" id="result-score-text">০ / ২০</div>
+                    <p id="result-breakdown" style="margin-bottom:20px; color:var(--text-muted);"></p>
+                    <button class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Scroll Progress Bar
+        window.onscroll = function() {
+            var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            var scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        const themeText = document.getElementById('theme-text');
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                themeText.textContent = 'ডার্ক মোড';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeText.textContent = 'লাইট মোড';
+            }
+        });
+
+        // Tab Switching
+        
+function setupScrollSpy() {
+  var sections = document.querySelectorAll('.study-section');
+  var chips = document.querySelectorAll('.nav-chip');
+  if (!sections.length || !chips.length || typeof IntersectionObserver === 'undefined') return;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var targetId = '#' + entry.target.id;
+        chips.forEach(function(chip) {
+          if (chip.getAttribute('href') === targetId) {
+            chip.classList.add('is-active');
+          } else {
+            chip.classList.remove('is-active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+  sections.forEach(function(sec) {
+    observer.observe(sec);
+  });
+}
+function switchSection(sectionId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.chip-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Highlight chip
+            const activeChip = Array.from(document.querySelectorAll('.chip-btn')).find(btn => btn.getAttribute('onclick').includes(sectionId));
+            if(activeChip) activeChip.classList.add('active');
+        }
+
+        // Accordion Toggle
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            item.classList.toggle('open');
+        }
+
+        // Flashcard Flip
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Live Table Filter
+        function filterTable(inputId, tableId) {
+            var input = document.getElementById(inputId);
+            var filter = input.value.toUpperCase();
+            var table = document.getElementById(tableId);
+            var tr = table.getElementsByTagName("tr");
+            for (var i = 1; i < tr.length; i++) {
+                var tdText = tr[i].textContent || tr[i].innerText;
+                if (tdText.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                } else {
+                    tr[i].style.display = "none";
+                }
+            }
+        }
+
+        // 20 Questions MCQ Data
+        const quizQuestions = [
+            // Word Section Questions (10)
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "নিচের নামগুলোর কোনটি ভিন্ন ধরনের? (ক. টেনিস, খ. ফুটবল, গ. ক্রিকেট, ঘ. টেবিল টেনিস)",
+                options: ["ফুটবল", "ক্রিকেট", "টেবিল টেনিস", "টেনিস"],
+                ans: 2,
+                exp: "টেবিল টেনিস একটি ইনডোর গেম, অন্য খেলাগুলো আউটডোর মাঠে খেলা হয়। (উৎস উত্তর: ঘ)"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "নিচের কোন শব্দটি অন্যগুলো থেকে ভিন্ন? (চাঁদ, প্লুটো, মঙ্গল, পৃথিবী)",
+                options: ["চাঁদ", "প্লুটো", "মঙ্গল", "পৃথিবী"],
+                ans: 0,
+                exp: "চাঁদ একমাত্র প্রাকৃতিক উপগ্রহ, অন্য ৩টি হলো সৌরজগতের গ্রহ।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "নিচের কোন স্থানটি অন্য স্থান হতে আলাদা? (মুজিবনগর, রেসকোর্স ময়দান, কেন্দ্রীয় শহীদ মিনার, থিয়েটার রোড)",
+                options: ["মুজিবনগর", "রেসকোর্স ময়দান", "কেন্দ্রীয় শহীদ মিনার", "থিয়েটার রোড"],
+                ans: 2,
+                exp: "কেন্দ্রীয় শহীদ মিনার ভাষা আন্দোলনের স্মারক; বাকি ৩টি ১৯৭১ সালের ঐতিহাসিক মুজিবনগর সরকারের সাথে যুক্ত।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "নিচের কোন ব্যক্তি চার জাতীয় নেতার অন্তর্ভুক্ত নন? (সৈয়দ নজরুল ইসলাম, আব্দুস সামাদ আজাদ, তাজউদ্দীন আহমেদ, এ এইচ এম কামারুজ্জামান)",
+                options: ["সৈয়দ নজরুল ইসলাম", "আব্দুস সামাদ আজাদ", "তাজউদ্দীন আহমেদ", "এ এইচ এম কামারুজ্জামান"],
+                ans: 1,
+                exp: "আব্দুস সামাদ আজাদ চার জাতীয় নেতার অন্তর্ভুক্ত নন। চার নেতা: সৈয়দ নজরুল, তাজউদ্দীন, কামারুজ্জামান ও মনসুর আলী।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "নিচের শব্দগুলোর মধ্যে কোনটি অসামঞ্জস্যপূর্ণ? (কিলোমিটার, কিলোগ্রাম, মাইল, গজ)",
+                options: ["কিলোমিটার", "কিলোগ্রাম", "মাইল", "গজ"],
+                ans: 1,
+                exp: "কিলোগ্রাম হলো ভরের একক, অন্য তিনটি দৈর্ঘ্যের পরিমাপের একক।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "নিচের কোন শব্দটি সমগোত্রীয় নয়? (Aeroplane, Car, Scooter, Truck)",
+                options: ["Aeroplane", "Car", "Scooter", "Truck"],
+                ans: 0,
+                exp: "Aeroplane আকাশপথের বাহন, বাকিগুলো স্থলপথের যান।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "Which letter group is different from the rest? (ABDE, GHIJ, MNPQ, STVW)",
+                options: ["ABDE", "GHIJ", "MNPQ", "STVW"],
+                ans: 1,
+                exp: "GHIJ তে পরপর অক্ষর কোন বিরতি ছাড়া সাজানো, অন্য গ্রুপগুলোতে বর্ণ বাদ রয়েছে।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "Which shape is least like the others? (Cube, Sphere, Pyramid, Circle)",
+                options: ["Cube", "Sphere", "Pyramid", "Circle"],
+                ans: 3,
+                exp: "Circle বা বৃত্ত একটি দ্বিমাত্রিক (2D) জ্যামিতিক চিত্র, অন্যগুলো ত্রিমাত্রিক (3D) ঘনবস্তু।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "Unscramble the odd word: (LAFOLBOT, RTCEIKC, ETBLA, OLFG)",
+                options: ["LAFOLBOT (FOOTBALL)", "RTCEIKC (CRICKET)", "ETBLA (TABLE)", "OLFG (GOLF)"],
+                ans: 2,
+                exp: "ETBLA কে সাজালে TABLE (টেবিল - আসবাবপত্র) পাওয়া যায়, অন্য তিনটি খেলার নাম।"
+            },
+            {
+                category: "শব্দ সংক্রান্ত",
+                q: "Which energy source is odd? (Electricity, Coal, Wood, Gas)",
+                options: ["Electricity", "Coal", "Wood", "Gas"],
+                ans: 0,
+                exp: "Electricity পরোক্ষ শক্তি বা শক্তির রূপ, অন্য তিনটি সরাসরি বস্তুগত প্রাকৃতিক জ্বালানি।"
+            },
+
+            // Figure & Pattern Section Questions (10)
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "৪৫তম বিসিএস প্রিলিমিনারিতে আসা ভিন্ন চিত্র চিহ্নিতকরণ প্রশ্নে সঠিক উত্তর কোনটি ছিল?",
+                options: ["অপশন ক", "অপশন খ", "অপশন গ", "অপশন ঘ"],
+                ans: 3,
+                exp: "উৎস সারণি অনুযায়ী ৪৫তম বিসিএস প্রিলি ভিন্ন চিত্র প্রশ্নের সঠিক উত্তর ছিল (ঘ)।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "৪৩তম ও ৩৫তম বিসিএস প্রিলিমিনারির ভিন্ন চিত্র প্রশ্নের সঠিক উত্তর কোনটি ছিল?",
+                options: ["অপশন ক", "অপশন খ", "অপশন গ", "অপশন ঘ"],
+                ans: 3,
+                exp: "উৎস সারণি অনুযায়ী ৪৩তম ও ৩৫তম বিসিএসে আসা প্রশ্নটির সঠিক উত্তর ছিল (ঘ)।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "ভিন্ন চিত্র নির্ণয়ে ৩টি চিত্রের সাধারণ বৈশিষ্ট্য বলতে কী বোঝায়?",
+                options: ["আকৃতির রঙ লাল হওয়া", "তিনটি চিত্রে সমান রেখা বা নির্দিষ্ট ঘূর্ণন থাকা", "সবগুলো চিত্র বড় হওয়া", "চিত্রগুলো বৃত্তাকার হওয়া"],
+                ans: 1,
+                exp: "তিনটি চিত্রে রেখার সংখ্যা, আকৃতি সংখ্যা বা ঘূর্ণনের দিকে নির্দিষ্ট মিল থাকে।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "তিনটি চিত্র ঘড়ির কাটার দিকে ঘুরলে, ভিন্ন চিত্রটি কীভাবে ঘোরে?",
+                options: ["ঘড়ির কাটার দিকেই ঘোরে", "ঘড়ির কাটার বিপরীত দিকে ঘোরে", "একদম ঘোরে না", "উপরে উঠে যায়"],
+                ans: 1,
+                exp: "ঘূর্ণনের নিয়ম অনুযায়ী ৩টি সমগোত্রীয় চিত্র একমুখী হলে ভিন্নটি বিপরীত মুখী (Anticlockwise) ঘোরে।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "৩৭তম বিসিএস প্রিলিমিনারিতে একটি ভিন্ন চিত্র প্রশ্নের উত্তর কোনটি ছিল?",
+                options: ["চিত্র ১ (ক)", "চিত্র ২ (খ)", "চিত্র ৩ (গ)", "চিত্র ৪ (ঘ)"],
+                ans: 0,
+                exp: "উৎস সারণি অনুযায়ী ৩৭তম বিসিএস প্রিলির অন্যতম একটি ভিন্ন চিত্র প্রশ্নের উত্তর ছিল (ক)।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "২৭তম বিসিএস প্রিলিমিনারির ভিন্ন চিত্র প্রশ্নের উত্তর উৎস অনুযায়ী কী ছিল?",
+                options: ["অপশন ক", "অপশন খ", "অপশন গ", "অপশন ঘ"],
+                ans: 3,
+                exp: "উৎস সারণি সারণি অনুযায়ী ২৭তম বিসিএস প্রিলি প্রশ্নের উত্তর ছিল (ঘ)।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "চিত্রের রেখার সংখ্যা ভিত্তিক অমিল বলতে কী বোঝানো হয়?",
+                options: ["বাহুর রঙের তফাৎ", "রেখার সংখ্যা সমান না থাকা (যেমন তিনটি চতুর্ভুজ, ১টি ত্রিভুজ)", "চিত্র কেটে ফেলা", "ছায়া দেওয়া"],
+                ans: 1,
+                exp: "তিনটি চিত্রে বাহু/রেখার সংখ্যা সমান থাকে, ভিন্নটিতে কম বা বেশি থাকে।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "উপাদানের অবস্থান (Inside vs Outside) বলতে কী বোঝায়?",
+                options: ["উপাদান চিত্রের ভেতরে বা বাইরে থাকা", "কাগজের বাইরে লেখা", "ছবির নাম না থাকা", "কোনোটিই নয়"],
+                ans: 0,
+                exp: "তিনটি চিত্রে বিন্দু/চিহ্ন প্রধান আকৃতির ভেতরে থাকলে ভিন্নটিতে বাইরে অবস্থান করে।"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "Find the odd pair of numbers: (15, 12), (45, 27), (20, 10), (39, 18)",
+                options: ["(15, 12)", "(45, 27)", "(20, 10)", "(39, 18)"],
+                ans: 2,
+                exp: "(20, 10) এর বিয়োগফল 10, অন্য জোড়াগুলোর পার্থক্যের মান ৩ এর গুণিতক (3, 18, 21)। (উৎস উত্তর: গ)"
+            },
+            {
+                category: "বিমূর্ত যুক্তি",
+                q: "BEAR, SNAKE, COW, DOG, TIGER — এদের মধ্যে কোনটি ভিন্ন প্রকৃতির?",
+                options: ["BEAR", "SNAKE", "DOG", "TIGER"],
+                ans: 1,
+                exp: "SNAKE বা সাপ একটি সরীসৃপ প্রাণী, অন্য চারটি স্তন্যপায়ী প্রাণী।"
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+        let wordScore = 0;
+        let figureScore = 0;
+        let userAnswers = new Array(quizQuestions.length).fill(null);
+
+        function loadQuestion() {
+            const qData = quizQuestions[currentQ];
+            document.getElementById('quiz-progress').textContent = `প্রশ্ন ${currentQ + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-category').textContent = qData.category;
+            document.getElementById('quiz-q-text').textContent = qData.q;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            const feedbackBox = document.getElementById('quiz-feedback');
+            feedbackBox.className = 'quiz-feedback';
+            feedbackBox.style.display = 'none';
+            
+            document.getElementById('quiz-next-btn').style.display = 'none';
+            document.getElementById('quiz-prev-btn').style.display = currentQ > 0 ? 'inline-flex' : 'none';
+
+            qData.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerHTML = `<span>${optText}</span>`;
+                btn.onclick = () => selectOption(idx);
+                optionsContainer.appendChild(btn);
+            });
+
+            const prevAns = userAnswers[currentQ];
+            if (prevAns !== null && prevAns !== undefined) {
+                const buttons = document.querySelectorAll('.option-btn');
+                buttons.forEach(btn => btn.disabled = true);
+                if (prevAns === qData.ans) {
+                    buttons[prevAns].classList.add('correct');
+                    feedbackBox.className = 'quiz-feedback show correct-fb';
+                } else {
+                    buttons[prevAns].classList.add('incorrect');
+                    buttons[qData.ans].classList.add('correct');
+                    feedbackBox.className = 'quiz-feedback show incorrect-fb';
+                }
+                feedbackBox.innerHTML = `<strong>${prevAns === qData.ans ? 'সঠিক উত্তর! ' : 'ভুল উত্তর! '}</strong><br>${qData.exp}`;
+                feedbackBox.style.display = 'block';
+                document.getElementById('quiz-next-btn').style.display = 'inline-flex';
+            }
+        }
+
+        function selectOption(selectedIdx) {
+            const qData = quizQuestions[currentQ];
+            if (userAnswers[currentQ] !== null && userAnswers[currentQ] !== undefined) return;
+            userAnswers[currentQ] = selectedIdx;
+            const buttons = document.querySelectorAll('.option-btn');
+            
+            buttons.forEach(btn => btn.disabled = true);
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            
+            if (selectedIdx === qData.ans) {
+                buttons[selectedIdx].classList.add('correct');
+                feedbackBox.className = 'quiz-feedback show correct-fb';
+                feedbackBox.innerHTML = `<strong>সঠিক উত্তর! </strong><br>${qData.exp}`;
+                score++;
+                if(qData.category === "শব্দ সংক্রান্ত") wordScore++; else figureScore++;
+            } else {
+                buttons[selectedIdx].classList.add('incorrect');
+                buttons[qData.ans].classList.add('correct');
+                feedbackBox.className = 'quiz-feedback show incorrect-fb';
+                feedbackBox.innerHTML = `<strong>ভুল উত্তর! </strong><br>${qData.exp}`;
+            }
+
+            feedbackBox.style.display = 'block';
+            document.getElementById('quiz-next-btn').style.display = 'inline-flex';
+        }
+
+        function nextQuestion() {
+            currentQ++;
+            if (currentQ < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQ > 0) {
+                currentQ--;
+                loadQuestion();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-box').style.display = 'none';
+            const resultBox = document.getElementById('result-box');
+            resultBox.style.display = 'block';
+            
+            document.getElementById('result-score-text').textContent = `${score} / ${quizQuestions.length}`;
+            document.getElementById('result-breakdown').innerHTML = `
+                শব্দ সংক্রান্ত প্রশ্ন: ${wordScore} / ১০<br>
+                বিমূর্ত যুক্তি ও চিত্র প্রশ্ন: ${figureScore} / ১০
+            `;
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            score = 0;
+            wordScore = 0;
+            figureScore = 0;
+            userAnswers = new Array(quizQuestions.length).fill(null);
+            document.getElementById('result-box').style.display = 'none';
+            document.getElementById('quiz-box').style.display = 'block';
+            loadQuestion();
+        }
+
+        // Initialize Quiz on load
+        loadQuestion();
+        setupScrollSpy();
+    </script>
+</body>
+</html>

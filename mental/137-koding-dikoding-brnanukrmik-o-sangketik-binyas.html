@@ -1,0 +1,2823 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>কোডিং-ডিকোডিং: বর্ণানুক্রমিক ও সাংকেতিক বিন্যাস — বিসিএস প্রস্তুতি</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm paper-like stone white (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents: deep teal & dossier signal gold */
+      --primary: #174e5a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e6f0f2;
+      --tertiary: #785008;
+      --tertiary-soft: #fbf3db;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1f6b4a;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5a00;
+      --warning-soft: #fef6df;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* User-requested Bengali font families */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Shape: subtle rounded corners */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 0.25rem;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --card-shadow: 0 1px 2px rgba(23, 24, 26, 0.04);
+
+      /* Type scale (Dashboard / Study Explorer) */
+      --display-size: clamp(1.65rem, 1.3rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.96875rem, 0.94rem + 0.15vw, 1.03125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a3038;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a6adb6;
+
+      --outline: #f2f0ea;
+      --outline-variant: #2e343d;
+
+      --primary: #5bb3c8;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --secondary-soft: #1b2e38;
+      --tertiary: #f2b705;
+      --tertiary-soft: #2e2614;
+      --error: #f27c72;
+      --error-soft: #361c1b;
+      --on-error: #121417;
+
+      --positive: #56c292;
+      --positive-soft: #173025;
+      --warning: #f2b705;
+      --warning-soft: #2e2614;
+      --focus: #7cc4e8;
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #56c292;
+      --data-4: #f27c72;
+      --data-context: #474f5c;
+      --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    *:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Main container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Digits utility */
+    .num {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Dossier bar & Header */
+    .site-header {
+      padding-top: var(--space-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+      line-height: 1.5;
+    }
+
+    /* Top KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-digits);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .figure-note {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sticky quick-jump navigation chips */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 50;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover,
+    .nav-chip.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-progress-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--secondary-soft);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: 84px;
+    }
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-subhead);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-badge {
+      font-family: var(--font-digits);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--secondary-soft);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .section-subtitle {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Topic Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-md);
+      animation: fadeIn var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Content Cards & Grid */
+    .content-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .panel-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .panel-card h3 {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .panel-card p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+    .source-tag {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Visual letter mapping chips */
+    .mapping-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .map-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-width: 58px;
+      text-align: center;
+    }
+    .map-chip .from {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .map-chip .step {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .map-chip .to {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* 'পরীক্ষায় আসে' soft callout */
+    .exam-callout {
+      background-color: var(--warning-soft);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .exam-callout-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .exam-callout p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Accordions (<details>) */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    details.concept-accordion {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.concept-accordion summary {
+      min-height: 44px;
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+    }
+    details.concept-accordion summary::-webkit-details-marker { display: none; }
+    details.concept-accordion summary::after {
+      content: '▾';
+      font-size: 1rem;
+      color: var(--secondary);
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+    details.concept-accordion[open] summary::after {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* One-line 'মূল কথা' summary */
+    .mul-kotha {
+      background-color: var(--secondary-soft);
+      border: 1px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-badge {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .mul-kotha-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Mini Decoder / Lookup Tool inside Tabs */
+    .mini-tool-box {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tool-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: flex-end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 200px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .text-input:focus, .select-input:focus {
+      border-color: var(--primary);
+    }
+    .tool-output-strip {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Alphabet Reference Chips Grid */
+    .alpha-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: var(--space-xs);
+    }
+    .alpha-cell {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .alpha-cell.highlight {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .alpha-char {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .alpha-idx {
+      font-family: var(--font-digits);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .alpha-cell.highlight .alpha-idx {
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+      box-shadow: var(--card-shadow);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    table.data-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      white-space: nowrap;
+    }
+    table.data-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.data-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+    .ans-badge {
+      display: inline-block;
+      background-color: var(--positive-soft);
+      color: var(--positive);
+      font-family: var(--font-digits);
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-secondary.active-filter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Flashcards */
+    .filter-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .flashcard-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .flashcard-card {
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      min-height: 220px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      box-shadow: var(--card-shadow);
+      transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard-card:hover {
+      border-color: var(--primary);
+    }
+    .flashcard-card.is-flipped {
+      background-color: var(--secondary-soft);
+      border-color: var(--secondary);
+    }
+    .flashcard-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .flashcard-side-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+    .flashcard-card.is-flipped .flashcard-side-label {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .flashcard-content {
+      font-family: var(--font-subhead);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .flashcard-nav-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* MCQ Practice */
+    .mcq-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mcq-summary-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .breakdown-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .breakdown-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .progress-track {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .mcq-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .mcq-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .mcq-question {
+      font-family: var(--font-subhead);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mcq-option-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .mcq-option-btn:disabled {
+      cursor: default;
+    }
+    .mcq-option-btn.opt-correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .mcq-option-btn.opt-wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .mcq-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mcq-feedback.fb-correct {
+      background-color: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .mcq-feedback.fb-wrong {
+      background-color: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .panel-card, .mcq-card, .mini-tool-box, .mcq-summary-card {
+        padding: var(--space-md);
+      }
+      .sticky-nav {
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .nav-chip {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.78rem;
+      }
+      .tabs-bar {
+        gap: var(--space-xs);
+      }
+      .tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      table.data-table, table.data-table thead, table.data-table tbody, table.data-table tr, table.data-table th, table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table thead {
+        display: none;
+      }
+      table.data-table tr {
+        margin-bottom: var(--space-sm);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        overflow: hidden;
+      }
+      table.data-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        text-align: left;
+        border-bottom: var(--card-border);
+      }
+      table.data-table td:last-child {
+        border-bottom: none;
+      }
+      table.data-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: var(--secondary);
+        flex: 0 0 auto;
+      }
+      .table-wrap {
+        overflow-x: visible;
+      }
+      .flashcard-nav-btns .btn-primary, .flashcard-nav-btns .btn-secondary, #mcq-retry-btn, #mcq-wrong-filter-btn {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <div class="page-grid">
+    <!-- 1. Header -->
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস মানসিক দক্ষতা</span>
+          <span class="dossier-meta">সারাংশ-শিট ও অনুশীলন ডসিয়ার · ২৮তম–৪৪তম বিসিএস</span>
+        </div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="রাতের মোড ও দিনের মোড পরিবর্তন করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">কোডিং-ডিকোডিং / বর্ণানুক্রমিক ও সাংকেতিক বিন্যাস</h1>
+      <p class="hero-standfirst">
+        বর্ণের স্থানে অন্য বর্ণ, পারস্পরিক অবস্থান পরিবর্তন, উল্টো বর্ণমালা, বাংলা ও ইংরেজি বর্ণমালার সংখ্যামান, অক্ষর-সংখ্যা প্রতিস্থাপন এবং বর্ণ ধারা নির্ণয়ের বিসিএস পরীক্ষানির্ভর পূর্ণাঙ্গ অধ্যয়ন নির্দেশিকা।
+      </p>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">মূল কোডিং কৌশল</span>
+          <span class="figure-value num">০৫টি ধরন</span>
+          <span class="figure-note">বিপরীত বর্ণমালা, স্থান বদল, সংখ্যা প্রতিস্থাপন, বর্ণমান ও ধারা</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">বিসিএস প্রশ্ন বিশ্লেষণ</span>
+          <span class="figure-value num">১৫+ উদাহরণ</span>
+          <span class="figure-note">২৮তম থেকে ৪৪তম বিসিএস প্রিলি ও লিখিত প্রশ্ন</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">বর্ণের সংখ্যামান</span>
+          <span class="figure-value num">৫০ বাংলা + ২৬ ইংরেজি</span>
+          <span class="figure-note">১১ স্বরবর্ণ, ৩৯ ব্যঞ্জনবর্ণ ও A–Z ক্রমিক সারণি</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">অনুশীলন ব্যাংক</span>
+          <span class="figure-value num">১৪ কার্ড · ২০ এমসিকিউ</span>
+          <span class="figure-note">তাৎক্ষণিক ব্যাখ্যা ও বিষয়ভিত্তিক স্কোর বিশ্লেষণ</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 7. Sticky Quick-Jump Navigation Chips -->
+    <nav class="sticky-nav" aria-label="দ্রুত নেভিগেশন">
+      <div class="nav-chips">
+        <a href="#topics-workspace" class="nav-chip active" onclick="setActiveNavChip(this)">বিষয়ভিত্তিক পাঠ</a>
+        <a href="#key-facts-section" class="nav-chip" onclick="setActiveNavChip(this)">সার্চযোগ্য সারণি</a>
+        <a href="#flashcards-section" class="nav-chip" onclick="setActiveNavChip(this)">ফ্ল্যাশকার্ড</a>
+        <a href="#mcq-section" class="nav-chip" onclick="setActiveNavChip(this)">এমসিকিউ অনুশীলন</a>
+      </div>
+      <div class="nav-progress-pill" id="overall-progress-pill">
+        <span class="num" id="nav-mcq-summary">স্কোর: ০/২০</span>
+        <span>·</span>
+        <span class="num" id="nav-card-summary">কার্ড: ০/১৪</span>
+      </div>
+    </nav>
+
+    <!-- 2 & 3. Topic Tabs & Content -->
+    <section id="topics-workspace" class="section-block study-section">
+      <div class="section-header-bar">
+        <h2 class="section-title">
+          <span class="index-badge num">০১</span>
+          বিষয়ভিত্তিক বিশ্লেষণ ও উদাহরণ
+        </h2>
+        <span class="dossier-meta">প্রতিটি অধ্যায়ের নিয়ম, উদাহরণ ও 'মূল কথা'</span>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="সাংকেতিক বিন্যাসের অধ্যায়সমূহ">
+        <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="overview" onclick="switchTopicTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="reverse" onclick="switchTopicTab('reverse')">বিপরীত বর্ণমালা</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="shift" onclick="switchTopicTab('shift')">স্থান বদল ও অবস্থান</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="substitution" onclick="switchTopicTab('substitution')">সংখ্যা ও অক্ষর প্রতিস্থাপন</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="alphabet-math" onclick="switchTopicTab('alphabet-math')">বর্ণমালা ও গাণিতিক বিন্যাস</button>
+        <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="series" onclick="switchTopicTab('series')">বর্ণ ও জোড় ধারা</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="panel-overview" class="tab-panel active" role="tabpanel">
+        <div class="content-grid-2">
+          <div class="panel-card">
+            <span class="source-tag">মূল ধারণা</span>
+            <h3>সাংকেতিক বিন্যাস ও পুনর্বিন্যাস কী?</h3>
+            <p>
+              এই অংশে পরীক্ষার্থীদের একটি বর্ণের স্থানে অন্য একটি বর্ণ ব্যবহার করে, পারস্পরিক অবস্থান পরিবর্তন করে, গাণিতিক চিহ্নের বিকল্প ব্যবহার করে, বর্ণের ক্রম ব্যবহার করে অথবা বর্ণের সমষ্টিগত সংখ্যা ব্যবহার করে এনকোড করতে হয়। শব্দ গঠনের ক্ষেত্রে এলোমেলো শব্দ গুচ্ছ থেকে প্রদত্ত নিয়ম অনুযায়ী অর্থবোধক শব্দ গঠন করতে হয়।
+            </p>
+          </div>
+          <div class="panel-card">
+            <span class="source-tag">সমাধানের সাধারণ কৌশল</span>
+            <h3>৩ ধাপে কোডিং প্রশ্ন সমাধান</h3>
+            <p>
+              <strong>১ম ধাপ:</strong> প্রদত্ত উদাহরণের দুটি দিকের অক্ষরগুলোর মধ্যে সম্পর্ক খুঁজুন (কত ঘর এগিয়েছে বা পিছিয়েছে, উল্টো বর্ণমালা কি না, সংখ্যা যোগ বা গুণ হয়েছে কি না)।<br>
+              <strong>২য় ধাপ:</strong> জোড় ও বিজোড় স্থানের নিয়ম আলাদা কি না বা সরাসরি অক্ষর-সংখ্যা প্রতিস্থাপন হয়েছে কি না তা যাচাই করুন।<br>
+              <strong>৩য় ধাপ:</strong> ঠিক সেই নিয়মটি প্রশ্নের প্রদত্ত শব্দ বা সংখ্যার ক্ষেত্রে প্রয়োগ করুন।
+            </p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <span class="exam-callout-title">পরীক্ষায় আসে — দ্রুত শনাক্তকরণ সূত্র</span>
+          <p>
+            প্রশ্নে যদি দুটি উদাহরণ শব্দ এবং তাদের কোড দেওয়া থাকে (যেমন: <strong>ROSE = 6821</strong>, <strong>CHAIR = 73456</strong>, <strong>PREACH = 961473</strong>), তবে প্রথমেই দেখুন নতুন শব্দের সব অক্ষর ওই উদাহরণগুলোর মধ্যেই আছে কি না। থাকলে এটি সরাসরি প্রতিস্থাপন কোড! আর একটি উদাহরণ থাকলে বর্ণের ক্রমিক সংখ্যা বা বিপরীত বর্ণমালা পরীক্ষা করুন।
+          </p>
+        </div>
+
+        <div class="mini-tool-box">
+          <div>
+            <h3 style="margin:0; font-family: var(--font-subhead);">ইন্টারেক্টিভ কোড ও বর্ণমান পরীক্ষক</h3>
+            <p style="margin: var(--space-xs) 0 0 0; color: var(--on-surface-variant); font-size: 0.92rem;">
+              যেকোনো ইংরেজি শব্দ লিখে বিপরীত বর্ণমালা (A↔Z), ক্রমিক সংখ্যা (A=1..Z=26), এবং LOYAL→JOWAJ ধরনের বিজোড়-স্থান ২ ঘর পিছানোর নিয়ম তাৎক্ষণিক দেখুন।
+            </p>
+          </div>
+          <div class="tool-controls-row">
+            <div class="field-group">
+              <label for="decoder-input" class="field-label">ইংরেজি শব্দ লিখুন (যেমন: GIVV, PRONE, LOVE)</label>
+              <input type="text" id="decoder-input" class="text-input" value="PRONE" maxlength="16" oninput="updateMiniDecoder()">
+            </div>
+            <div class="field-group">
+              <label for="decoder-mode" class="field-label">কোডিং ধরন বেছে নিন</label>
+              <select id="decoder-mode" class="select-input" onchange="updateMiniDecoder()">
+                <option value="shift_odd">বিজোড় অবস্থান -২, জোড় অপরিবর্তিত (৩৭তম বিসিএস)</option>
+                <option value="reverse">বিপরীত বর্ণমালা A↔Z (৪০তম বিসিএস)</option>
+                <option value="index">অক্ষরের ক্রমিক সংখ্যা A=1..Z=26 (৩৮ ও ৪৪তম বিসিএস)</option>
+              </select>
+            </div>
+          </div>
+          <div class="tool-output-strip">
+            <div>
+              <span class="figure-label">ফলাফল কোড:</span>
+              <div id="decoder-result" class="figure-value num" style="margin-top: 2px;">NRMNC</div>
+            </div>
+            <div id="decoder-steps" class="mapping-row"></div>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <details class="concept-accordion" open>
+            <summary>
+<!-- mv-visual: mv-137-loyal -->
+<div class="mv-fig" id="mv-137-loyal" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">LOYAL → JOWAJ: বিজোড় স্থান ২ ঘর পেছায় (৩৭তম বিসিএস)</h3>
+<svg width="740" height="240" viewBox="0 0 740 240" style="display:block;margin:0 auto;max-width:100%;"><rect x="55" y="20" width="70" height="60" rx="8" fill="#0e5a61" fill-opacity="0.12" stroke="#0e5a61" stroke-width="2"/><text x="90" y="62" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">L</text><text x="90" y="108" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="12" fill="#666">১ম স্থান</text><rect x="195" y="20" width="70" height="60" rx="8" fill="#0e5a61" fill-opacity="0.12" stroke="#0e5a61" stroke-width="2"/><text x="230" y="62" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">O</text><text x="230" y="108" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="12" fill="#666">২য় স্থান</text><rect x="335" y="20" width="70" height="60" rx="8" fill="#0e5a61" fill-opacity="0.12" stroke="#0e5a61" stroke-width="2"/><text x="370" y="62" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">Y</text><text x="370" y="108" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="12" fill="#666">৩য় স্থান</text><rect x="475" y="20" width="70" height="60" rx="8" fill="#0e5a61" fill-opacity="0.12" stroke="#0e5a61" stroke-width="2"/><text x="510" y="62" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">A</text><text x="510" y="108" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="12" fill="#666">৪র্থ স্থান</text><rect x="615" y="20" width="70" height="60" rx="8" fill="#0e5a61" fill-opacity="0.12" stroke="#0e5a61" stroke-width="2"/><text x="650" y="62" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">L</text><text x="650" y="108" text-anchor="middle" font-family="'Hind Siliguri',sans-serif" font-size="12" fill="#666">৫ম স্থান</text><line x1="90" y1="116" x2="90" y2="138" stroke="#8a7b2d" stroke-width="2.5" marker-end="url(#arr137)"/><text x="104" y="132" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#8a7b2d">−২</text><line x1="230" y1="116" x2="230" y2="138" stroke="#8a7b2d" stroke-width="2.5" marker-end="url(#arr137)"/><text x="244" y="132" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#8a7b2d">একই</text><line x1="370" y1="116" x2="370" y2="138" stroke="#8a7b2d" stroke-width="2.5" marker-end="url(#arr137)"/><text x="384" y="132" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#8a7b2d">−২</text><line x1="510" y1="116" x2="510" y2="138" stroke="#8a7b2d" stroke-width="2.5" marker-end="url(#arr137)"/><text x="524" y="132" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#8a7b2d">একই</text><line x1="650" y1="116" x2="650" y2="138" stroke="#8a7b2d" stroke-width="2.5" marker-end="url(#arr137)"/><text x="664" y="132" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="700" fill="#8a7b2d">−২</text><rect x="55" y="146" width="70" height="60" rx="8" fill="#b03a2e" fill-opacity="0.12" stroke="#b03a2e" stroke-width="2"/><text x="90" y="188" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">J</text><rect x="195" y="146" width="70" height="60" rx="8" fill="#b03a2e" fill-opacity="0.12" stroke="#b03a2e" stroke-width="2"/><text x="230" y="188" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">O</text><rect x="335" y="146" width="70" height="60" rx="8" fill="#b03a2e" fill-opacity="0.12" stroke="#b03a2e" stroke-width="2"/><text x="370" y="188" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">W</text><rect x="475" y="146" width="70" height="60" rx="8" fill="#b03a2e" fill-opacity="0.12" stroke="#b03a2e" stroke-width="2"/><text x="510" y="188" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">A</text><rect x="615" y="146" width="70" height="60" rx="8" fill="#b03a2e" fill-opacity="0.12" stroke="#b03a2e" stroke-width="2"/><text x="650" y="188" text-anchor="middle" font-family="'Noto Sans Bengali',sans-serif" font-size="30" font-weight="700" fill="#111">J</text><defs><marker id="arr137" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8a7b2d"/></marker></defs></svg>
+<p class="mv-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">বিজোড় স্থানের বর্ণ ২ ঘর পেছায়, জোড় স্থান অপরিবর্তিত থাকে। L(১২)→J(১০), O→O, Y(২৫)→W(২৩), A→A, L→J।</p></div>
+
+৫ ধরনের কোডিং প্রশ্নের একনজর তুলনা</summary>
+            <div class="accordion-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ধরন</th>
+                      <th>শনাক্ত করার চিহ্ন</th>
+                      <th>বিসিএস উদাহরণ</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="ধরন">১. বিপরীত বর্ণমালা</td>
+                      <td data-label="শনাক্ত করার চিহ্ন">A↔Z, B↔Y, C↔X সম্পর্ক</td>
+                      <td data-label="বিসিএস উদাহরণ">ABC = ZYX → GIVV = TREE (৪০তম)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="ধরন">২. স্থান বদল / ঘর পেছানো</td>
+                      <td data-label="শনাক্ত করার চিহ্ন">নির্দিষ্ট স্থানের অক্ষর + বা - হয়, বা অক্ষর অদলবদল</td>
+                      <td data-label="বিসিএস উদাহরণ">LOYAL → JOWAJ; PRONE → NRMNC (৩৭তম)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="ধরন">৩. সংখ্যা-অক্ষর প্রতিস্থাপন</td>
+                      <td data-label="শনাক্ত করার চিহ্ন">অক্ষরের বদলে ক্রমিক সংখ্যা বা নির্দিষ্ট অঙ্ক</td>
+                      <td data-label="বিসিএস উদাহরণ">FACE = 6135 → BHAI = 2819 (৩৮তম)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="ধরন">৪. বাংলা-ইংরেজি বর্ণমান ও গণিত</td>
+                      <td data-label="শনাক্ত করার চিহ্ন">বাংলা ও ইংরেজি বর্ণের ক্রম বা গুণ-সম্পর্ক</td>
+                      <td data-label="বিসিএস উদাহরণ">চ × G = ৪২ → J × ট = ১১০ (৪০তম)</td>
+                    </tr>
+                    <tr>
+                      <td data-label="ধরন">৫. বর্ণ ও জোড় ধারা</td>
+                      <td data-label="শনাক্ত করার চিহ্ন">নির্দিষ্ট ব্যবধানে পরের অক্ষর বা জোড়া নির্ণয়</td>
+                      <td data-label="বিসিএস উদাহরণ">ঙ, ঞ, ণ → ন (৩৬তম); JD-KF-?-PM-TR → MI (৪৩তম)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">সাংকেতিক প্রশ্নে প্রথমে উদাহরণের দুই পাশের সম্পর্ক (বিপরীত, ক্রম, ব্যবধান বা সরাসরি প্রতিস্থাপন) চিহ্নিত করে হুবহু প্রশ্নে প্রয়োগ করাই সফলতার চাবিকাঠি।</span>
+        </div>
+      </div>
+
+      <!-- TAB 2: REVERSE ALPHABET -->
+      <div id="panel-reverse" class="tab-panel" role="tabpanel">
+        <div class="content-grid-2">
+          <div class="panel-card">
+            <span class="source-tag">৪০তম বিসিএস প্রিলি</span>
+            <h3>বিপরীত বর্ণমালা (Reverse Alphabet)</h3>
+            <p>
+              ইংরেজি বর্ণমালাকে উল্টো দিক থেকে মেলালে প্রথম অক্ষরের সাথে শেষ অক্ষর, দ্বিতীয়টির সাথে শেষ থেকে দ্বিতীয়টি যুক্ত হয়: <strong>A ↔ Z, B ↔ Y, C ↔ X</strong>।
+            </p>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>ABC = ZYX</strong> হয়, তবে <strong>GIVV = ?</strong>
+            </p>
+            <div class="mapping-row">
+              <div class="map-chip"><span class="from">G (৭)</span><span class="step">↔</span><span class="to">T (২০)</span></div>
+              <div class="map-chip"><span class="from">I (৯)</span><span class="step">↔</span><span class="to">R (১৮)</span></div>
+              <div class="map-chip"><span class="from">V (২২)</span><span class="step">↔</span><span class="to">E (৫)</span></div>
+              <div class="map-chip"><span class="from">V (২২)</span><span class="step">↔</span><span class="to">E (৫)</span></div>
+            </div>
+            <p style="margin-top: var(--space-sm);">সঠিক উত্তর: <span class="ans-badge">TREE</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">গাণিতিক সূত্র</span>
+            <h3>যোগফল ২৭ সূত্র (Sum = 27)</h3>
+            <p>
+              যেকোনো বিপরীত বর্ণমালার জোড়ার স্বাভাবিক ক্রমিক সংখ্যার যোগফল সর্বদা <strong>২৭</strong> হয়। যেমন:
+            </p>
+            <p>
+              • A (১) + Z (২৬) = ২৭<br>
+              • G (৭) + T (২০) = ২৭<br>
+              • I (৯) + R (১৮) = ২৭<br>
+              • V (২২) + E (৫) = ২৭
+            </p>
+            <p style="color: var(--on-surface-variant);">
+              সুতরাং, ২৭ থেকে যেকোনো বর্ণের অবস্থান বিয়োগ করলেই তার বিপরীত বর্ণের অবস্থান পাওয়া যায়।
+            </p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <span class="exam-callout-title">পরীক্ষায় আসে</span>
+          <p>
+            <strong>ABC = ZYX</strong> দেখে সহজেই বোঝা যায় এটি বিপরীত বর্ণমালা। পরীক্ষায় <strong>GIVV = TREE</strong>-এর মতো অর্থবোধক শব্দ উত্তর হিসেবে তৈরি হয়—ফলে অপশন যাচাইয়েও আত্মবিশ্বাস পাওয়া যায়।
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <details class="concept-accordion">
+            <summary>সম্পূর্ণ ১৩টি বিপরীত জোড় (A–M বনাম Z–N)</summary>
+            <div class="accordion-body">
+              <div class="alpha-grid" id="reverse-pairs-grid"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">বিপরীত বর্ণমালায় প্রতিটি জোড় অক্ষরের ক্রমিক সংখ্যার যোগফল ২৭ (যেমন G=৭ ও T=২০, I=৯ ও R=১৮, V=২২ ও E=৫)।</span>
+        </div>
+      </div>
+
+      <!-- TAB 3: POSITION SHIFT & SWAP -->
+      <div id="panel-shift" class="tab-panel" role="tabpanel">
+        <div class="content-grid-2">
+          <div class="panel-card">
+            <span class="source-tag">৩৭তম বিসিএস প্রিলি</span>
+            <h3>বিজোড় স্থানে ঘর পেছানো (LOYAL → JOWAJ)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> If <strong>LOYAL</strong> is coded as <strong>JOWAJ</strong>, then <strong>PRONE</strong> is coded as —
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> ১ম, ৩য় ও ৫ম (বিজোড় স্থানের) অক্ষর ২ ঘর করে পিছিয়েছে (L→J, Y→W, L→J) এবং ২য় ও ৪র্থ (জোড় স্থানের) অক্ষর একই আছে (O→O, A→A)।
+            </p>
+            <div class="mapping-row">
+              <div class="map-chip"><span class="from">P (১ম)</span><span class="step">-২ ঘর</span><span class="to">N</span></div>
+              <div class="map-chip"><span class="from">R (২য়)</span><span class="step">একই</span><span class="to">R</span></div>
+              <div class="map-chip"><span class="from">O (৩য়)</span><span class="step">-২ ঘর</span><span class="to">M</span></div>
+              <div class="map-chip"><span class="from">N (৪র্থ)</span><span class="step">একই</span><span class="to">N</span></div>
+              <div class="map-chip"><span class="from">E (৫ম)</span><span class="step">-২ ঘর</span><span class="to">C</span></div>
+            </div>
+            <p style="margin-top: var(--space-sm);">সঠিক উত্তর: <span class="ans-badge">NRMNC</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৩২তম ও ৩৪তম বিসিএস লিখিত</span>
+            <h3>অক্ষরের অবস্থান অদলবদল (TRAIN → TARIN)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>TRAIN = ৯৮৭২৬</strong> হয়, তবে <strong>TARIN =</strong> কত হবে?
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> এখানে অক্ষরের সংখ্যামান পরিবর্তন হয়নি, বরং শব্দের ভেতরের অক্ষরগুলোর অবস্থান বদল করা হয়েছে (২য় ও ৩য় অক্ষর পরস্পর স্থান বিনিময় করেছে)।
+            </p>
+            <div class="mapping-row">
+              <div class="map-chip"><span class="from">T</span><span class="step">১ম</span><span class="to">৯</span></div>
+              <div class="map-chip"><span class="from">A</span><span class="step">২য় (বদল)</span><span class="to">৭</span></div>
+              <div class="map-chip"><span class="from">R</span><span class="step">৩য় (বদল)</span><span class="to">৮</span></div>
+              <div class="map-chip"><span class="from">I</span><span class="step">৪র্থ</span><span class="to">২</span></div>
+              <div class="map-chip"><span class="from">N</span><span class="step">৫ম</span><span class="to">৬</span></div>
+            </div>
+            <p style="margin-top: var(--space-sm);">সঠিক উত্তর: <span class="ans-badge">৯৭৮২৬</span></p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <span class="exam-callout-title">পরীক্ষায় আসে</span>
+          <p>
+            <strong>LOYAL → JOWAJ</strong>-এ মাঝখানের দুটি অক্ষর <strong>O</strong> ও <strong>A</strong> অপরিবর্তিত থাকা দেখে প্রথমেই বুঝতে হবে সব অক্ষরে একই নিয়ম খাটছে না—শুধু বিজোড় স্থানগুলো ২ ঘর পিছিয়েছে। আর <strong>TRAIN</strong> থেকে <strong>TARIN</strong> হলো একই বর্ণগুচ্ছের পুনর্বিন্যাস।
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <details class="concept-accordion">
+            <summary>লিখিত ও প্রিলিমিনারি পরীক্ষার পার্থক্য ও সতর্কতা</summary>
+            <div class="accordion-body">
+              <p>
+                <strong>১. স্থান বদল পরীক্ষা:</strong> নতুন শব্দটি পুরনো শব্দেরই অক্ষর দিয়ে গঠিত কি না তা আগে দেখুন (যেমন TRAIN ও TARIN-এ একই ৫টি অক্ষর রয়েছে)।<br>
+                <strong>২. বিকল্প অবস্থান নিয়ম:</strong> যদি কিছু অক্ষর অপরিবর্তিত থাকে (O→O, A→A), তবে জোর-বিজোড় অবস্থান বা স্বরবর্ণ-ব্যঞ্জনবর্ণ আলাদা নিয়মে বদলেছে কি না যাচাই করুন।
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">অবস্থানভিত্তিক কোডে বিজোড় ও জোড় স্থানের পরিবর্তন আলাদা হতে পারে, অথবা একই অক্ষরের কোড অবস্থান বদলে নতুন সংখ্যা গঠিত হয়।</span>
+        </div>
+      </div>
+
+      <!-- TAB 4: NUMBER & LETTER SUBSTITUTION -->
+      <div id="panel-substitution" class="tab-panel" role="tabpanel">
+        <div class="content-grid-2">
+          <div class="panel-card">
+            <span class="source-tag">৩৮তম বিসিএস প্রিলি ও লিখিত</span>
+            <h3>বর্ণের ক্রমিক সংখ্যা কোড (FACE → BHAI)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>FACE = 6135</strong> হয়, তবে <strong>BHAI = ?</strong>
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> ইংরেজি বর্ণমালায় অক্ষরের সাধারণ ক্রমিক সংখ্যা বসানো হয়েছে: F=6, A=1, C=3, E=5। একইভাবে B=2, H=8, A=1, I=9।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">2819 (২৮১৯)</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৪৪তম বিসিএস প্রিলি</span>
+            <h3>সংখ্যা থেকে শব্দ উদ্ধার (165135 → 1215225)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> <strong>165135</strong> যদি <strong>Peace</strong> হয়, তবে <strong>1215225 = ?</strong>
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> ১৬=P, ৫=E, ১=A, ৩=C, ৫=E → PEACE। সেই অনুযায়ী ১২=L, ১৫=O, ২২=V, ৫=E → LOVE।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">Love</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৪৪তম বিসিএস প্রিলি</span>
+            <h3>দুই শব্দের যৌথ প্রতিস্থাপন (PLAY ও RHYME → MALE)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>PLAY</strong>-এর কোড <strong>৮১২৩</strong> এবং <strong>RHYME</strong>-এর কোড <strong>৪৯৩৬৭</strong> হয়, তাহলে <strong>MALE</strong>-এর কোড হবে?
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> প্রদত্ত কোড থেকে প্রতিটি অক্ষরের মান: P=৮, L=১, A=২, Y=৩, R=৪, H=৯, M=৬, E=৭ (লক্ষ্য করুন উভয় স্থানেই Y=৩)। তাই M=৬, A=২, L=১, E=৭।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">৬২১৭</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৪৩তম বিসিএস প্রিলি</span>
+            <h3>তিন শব্দের প্রতিস্থাপন (ROSE, CHAIR, PREACH → SEARCH)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>ROSE = 6821</strong>, <strong>CHAIR = 73456</strong> এবং <strong>PREACH = 961473</strong> হয়, তবে <strong>SEARCH = ?</strong>
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> সরাসরি অক্ষরের মান: R=6, O=8, S=2, E=1, C=7, H=3, A=4, I=5, P=9। তাই S=2, E=1, A=4, R=6, C=7, H=3।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">214673</span></p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <span class="exam-callout-title">পরীক্ষায় আসে</span>
+          <p>
+            <strong>1215225</strong>-এর মতো সংখ্যায় দুই অঙ্কের সংখ্যা (১২, ১৫, ২২) ও এক অঙ্কের সংখ্যা (৫) একসাথে মিশে থাকে। ১ থেকে ২৬ পর্যন্ত সীমার ভেতর রেখে সংখ্যাটিকে ভাগ করতে হবে (যেমন ১২-১৫-২২-৫, কারণ ২২৫ বা ১২১ বর্ণের ক্রম হতে পারে না)।
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <details class="concept-accordion">
+            <summary>ইংরেজি ২৬টি বর্ণের ক্রমিক সংখ্যামান (A=1 থেকে Z=26)</summary>
+            <div class="accordion-body">
+              <div class="alpha-grid" id="english-alpha-grid"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">অক্ষরের বদলে সংখ্যা থাকলে হয় তা A=১..Z=২৬ ক্রমিক মান, নয়তো প্রদত্ত উদাহরণ শব্দগুলো থেকে নেওয়া সরাসরি প্রতিস্থাপন কোড।</span>
+        </div>
+      </div>
+
+      <!-- TAB 5: ALPHABET ORDER & MATH -->
+      <div id="panel-alphabet-math" class="tab-panel" role="tabpanel">
+        <div class="content-grid-2">
+          <div class="panel-card">
+            <span class="source-tag">৪০তম বিসিএস প্রিলি</span>
+            <h3>বাংলা ও ইংরেজি বর্ণের গুণফল (চ × G = ৪২)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>চ × G = ৪২</strong> হয়, তবে <strong>J × ট = ?</strong>
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> বাংলা ব্যঞ্জনবর্ণে <strong>চ</strong> = ৬ষ্ঠ অক্ষর এবং ইংরেজি বর্ণমালায় <strong>G</strong> = ৭ম অক্ষর (৬ × ৭ = ৪২)। একইভাবে <strong>J</strong> = ১০ম ইংরেজি অক্ষর এবং <strong>ট</strong> = ১১তম বাংলা ব্যঞ্জনবর্ণ। সুতরাং, ১০ × ১১ = ১১০।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">১১০</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৩৯তম বিসিএস</span>
+            <h3>সংখ্যার সাংকেতিক গুণ ও পাশাপাশি স্থাপন</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> যদি <strong>2 × 3 = 812</strong>, <strong>4 × 5 = 1620</strong> হয়, তবে <strong>6 × 7 = ?</strong>
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> প্রতিটি সংখ্যাকে ৪ দিয়ে গুণ করে গুণফল দুটি পাশাপাশি বসানো হয়েছে: ২×৪=৮ ও ৩×৪=১২ → ৮১২; ৪×৪=১৬ ও ৫×৪=২০ → ১৬২০; তাই ৬×৪=২৪ ও ৭×৪=২৮ → ২৪২৮।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">2428</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৪০তম ও ৩৬তম বিসিএস</span>
+            <h3>বর্ণমালার বামে-ডানে অবস্থান নির্ণয়</h3>
+            <p>
+              <strong>১) বাংলা ব্যঞ্জনবর্ণমালায় 'ম'-এর পূর্বের ৫ম অক্ষর (৪০তম):</strong><br>
+              'ম' (২৫তম)-এর আগে উল্টো দিকে গুনলে: ভ (১ম), ব (২য়), ফ (৩য়), প (৪র্থ), <strong>ন (৫ম)</strong>। উত্তর: <span class="ans-badge">ন</span>
+            </p>
+            <p>
+              <strong>২) ইংরেজি ১৮তম অক্ষরের বামদিকে ১০ম অক্ষর (৩৬তম):</strong><br>
+              ১৮তম অক্ষর <strong>R</strong>; তার বামদিকে ১০ম = ১৮ − ১০ = ৮ম অক্ষর। উত্তর: <span class="ans-badge">H</span>
+            </p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">২৮তম বিসিএস</span>
+            <h3>বাক্য থেকে ব্যঞ্জনবর্ণ গণনা</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> "<strong>The fifth consonant from the beginning of this sentence is the letter—</strong>"
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> বাক্যটির শুরু থেকে ব্যঞ্জনবর্ণ (consonant) গুনতে হবে (স্বরবর্ণ a, e, i, o, u বাদ দিয়ে):<br>
+              <strong>T</strong> (১ম), <strong>h</strong> (২য়), [e স্বরবর্ণ বাদ], <strong>f</strong> (৩য়), [i বাদ], <strong>f</strong> (৪র্থ), <strong>t</strong> (৫ম)।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">t</span></p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <span class="exam-callout-title">পরীক্ষায় আসে — বাংলা স্বর ও ব্যঞ্জনবর্ণের সঠিক ক্রম</span>
+          <p>
+            'ম'-এর আগের বর্ণ বা 'ট'-এর ক্রমিক মান নির্ণয়ের সময় তাড়াহুড়োতে বর্গের অক্ষর বাদ পড়ে যায়। নিচের পূর্ণাঙ্গ বাংলা স্বরবর্ণ (১১টি) ও ব্যঞ্জনবর্ণ (৩৯টি) সংখ্যামান চার্টটি ভালোভাবে আয়ত্ত করুন।
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <details class="concept-accordion">
+            <summary>বাংলা স্বরবর্ণ (১–১১) ও ব্যঞ্জনবর্ণ (১–৩৯) পূর্ণাঙ্গ সংখ্যামান সারণি</summary>
+            <div class="accordion-body">
+              <p style="margin:0; font-weight:700; font-family: var(--font-label); color: var(--secondary);">বাংলা স্বরবর্ণ (১১টি):</p>
+              <div class="alpha-grid" id="bangla-vowel-grid"></div>
+              <p style="margin: var(--space-sm) 0 0 0; font-weight:700; font-family: var(--font-label); color: var(--secondary);">বাংলা ব্যঞ্জনবর্ণ (৩৯টি):</p>
+              <div class="alpha-grid" id="bangla-consonant-grid"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">বাংলা বর্ণমালার ১১ স্বরবর্ণ ও ৩৯ ব্যঞ্জনবর্ণের আলাদা ক্রমিক মান (যেমন চ=৬, ট=১১, ন=২০, ম=২৫) মনে রাখলে মিশ্র গণিত ও অবস্থান প্রশ্ন দ্রুত সমাধান হয়।</span>
+        </div>
+      </div>
+
+      <!-- TAB 6: LETTER & PAIR SERIES -->
+      <div id="panel-series" class="tab-panel" role="tabpanel">
+        <div class="content-grid-2">
+          <div class="panel-card">
+            <span class="source-tag">৩৬তম বিসিএস</span>
+            <h3>বাংলা বর্ণ ধারা (ঙ, ঞ, ণ, —)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> ধারার পরবর্তী অক্ষরটি কী হবে? <strong>ঙ, ঞ, ণ, —</strong>
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> বাংলা ব্যঞ্জনবর্ণে প্রতি ধাপে ৫ ঘর এগিয়ে (প্রতিটি বর্গের ৫ম বর্ণ) ধারাটি গঠিত:
+            </p>
+            <div class="mapping-row">
+              <div class="map-chip"><span class="from">ঙ</span><span class="step">৫ম</span><span class="to">+৫</span></div>
+              <div class="map-chip"><span class="from">ঞ</span><span class="step">১০ম</span><span class="to">+৫</span></div>
+              <div class="map-chip"><span class="from">ণ</span><span class="step">১৫তম</span><span class="to">+৫</span></div>
+              <div class="map-chip"><span class="from">?</span><span class="step">২০তম</span><span class="to">ন</span></div>
+            </div>
+            <p style="margin-top: var(--space-sm);">সঠিক উত্তর: <span class="ans-badge">ন</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৪৩তম বিসিএস</span>
+            <h3>জোড় অক্ষরের ধারা (DC DE FE ?? HG HI)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> <strong>DC DE FE ?? HG HI</strong> সিরিজের প্রশ্নবোধক চিহ্নের স্থানে কোন বিকল্পটি বসবে?
+            </p>
+            <p>
+              <strong>নিয়ম:</strong> জোড়াগুলোর ১ম অক্ষরগুলো লক্ষ্য করুন: <strong>D, D, F, F, H, H</strong> (জোড়ায় জোড়ায় ২ করে বাড়ে)। ২য় অক্ষরগুলো: <strong>C, E, E, G, G, I</strong> (একইভাবে ২ করে বাড়ে)। তাই ৪র্থ জোড়ার ১ম অক্ষর <strong>F</strong> এবং ২য় অক্ষর <strong>G</strong>।
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">FG</span></p>
+          </div>
+
+          <div class="panel-card">
+            <span class="source-tag">৪৩তম বিসিএস</span>
+            <h3>ক্রমবর্ধমান ব্যবধানের ধারা (JD - KF - ? - PM - TR)</h3>
+            <p>
+              <strong>প্রশ্ন:</strong> <strong>JD - KF - ? - PM - TR</strong> সিরিজের প্রশ্নবোধক চিহ্নের স্থানে কোন বিকল্পটি বসবে?
+            </p>
+            <p>
+              <strong>নিয়ম:</strong><br>
+              • প্রথম অক্ষর (+১, +২, +৩, +৪): <strong>J (+১)→ K (+২)→ M (+৩)→ P (+৪)→ T</strong><br>
+              • দ্বিতীয় অক্ষর (+২, +৩, +৪, +৫): <strong>D (+২)→ F (+৩)→ I (+৪)→ M (+৫)→ R</strong>
+            </p>
+            <p>সঠিক উত্তর: <span class="ans-badge">MI</span></p>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <span class="exam-callout-title">পরীক্ষায় আসে</span>
+          <p>
+            দুই অক্ষরের ধারার ক্ষেত্রে (যেমন <strong>JD - KF - ? - PM - TR</strong>) পুরো জোড়া একসাথে ভাবলে জটিল মনে হয়। সবসময় ১ম অক্ষরগুলোর ধারা আলাদা এবং ২য় অক্ষরগুলোর ধারা আলাদাভাবে বের করলে কয়েক সেকেন্ডেই উত্তর মিলে যায়।
+          </p>
+        </div>
+
+        <div class="accordion-group">
+          <details class="concept-accordion">
+            <summary>৩৪তম বিসিএস ধারার তথ্যনোট</summary>
+            <div class="accordion-body">
+              <p>
+                উৎস স্লাইডের তালিকা অনুযায়ী ৩৪তম বিসিএস-এর একটি ধারার প্রশ্নের উত্তর ছিল <strong>E, Y</strong> (বিকল্প ক), যদিও মূল স্লাইডের টেক্সটে প্রশ্নটি পাওয়া যায়নি।
+              </p>
+            </div>
+          </details>
+        </div>
+
+        <div class="mul-kotha">
+          <span class="mul-kotha-badge">মূল কথা</span>
+          <span class="mul-kotha-text">অক্ষর ধারার প্রশ্ন সমাধানে জোড়ার প্রথম ও দ্বিতীয় বর্ণের ব্যবধান আলাদাভাবে হিসাব করে ধাপের বৃদ্ধি (+১, +২, +৩...) যাচাই করুন।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Key Facts & Searchable Table -->
+    <section id="key-facts-section" class="section-block study-section">
+      <div class="section-header-bar">
+        <div class="mv-visual" id="mv-137-strip" style="margin:26px 0;padding:20px 18px;border:1.5px solid #8a7b2d;border-radius:14px;"><h3 style="font-family:'Noto Serif Bengali',serif;font-size:1.25rem;margin:0 0 6px;">বর্ণমালার অবস্থান-সংখ্যা স্ট্রিপ (A = ১ … Z = ২৬)</h3><p style="font-family:'Hind Siliguri',sans-serif;font-size:.95rem;margin:0 0 14px;">ইংরেজি বর্ণমালাকে উল্টো দিক থেকে মেলালে প্রথম অক্ষরের সাথে শেষ অক্ষর যুক্ত হয়।</p><div style="display:flex;flex-wrap:wrap;gap:0;"><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">A</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">B</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">C</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৩</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">D</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৪</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">E</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৫</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">F</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৬</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">G</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৭</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">H</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৮</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">I</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">৯</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">J</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১০</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">K</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১১</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">L</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১২</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">M</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৩</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">N</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৪</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">O</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৫</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">P</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৬</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">Q</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৭</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">R</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৮</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">S</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">১৯</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">T</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২০</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">U</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২১</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">V</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২২</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">W</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২৩</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">X</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২৪</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">Y</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২৫</div></div><div style="flex:1;min-width:26px;text-align:center;border:1px solid #666;padding:6px 0;"><div style="font-family:sans-serif;font-weight:700;">Z</div><div style="font-family:'Noto Sans Bengali',sans-serif;font-size:.85rem;">২৬</div></div></div><p style="font-family:'Hind Siliguri',sans-serif;margin:14px 0 8px;">বিপরীত জোড়া (যোগফল ২৭):</p><div style="display:flex;flex-wrap:wrap;gap:10px;"><div style="border:1px solid #999;border-radius:8px;padding:8px 14px;text-align:center;"><span style="font-family:sans-serif;font-weight:700;">A ↔ Z</span><br/><span style="font-family:'Noto Sans Bengali',sans-serif;">১ + ২৬ = ২৭</span></div><div style="border:1px solid #999;border-radius:8px;padding:8px 14px;text-align:center;"><span style="font-family:sans-serif;font-weight:700;">B ↔ Y</span><br/><span style="font-family:'Noto Sans Bengali',sans-serif;">২ + ২৫ = ২৭</span></div><div style="border:1px solid #999;border-radius:8px;padding:8px 14px;text-align:center;"><span style="font-family:sans-serif;font-weight:700;">G ↔ T</span><br/><span style="font-family:'Noto Sans Bengali',sans-serif;">৭ + ২০ = ২৭</span></div><div style="border:1px solid #999;border-radius:8px;padding:8px 14px;text-align:center;"><span style="font-family:sans-serif;font-weight:700;">I ↔ R</span><br/><span style="font-family:'Noto Sans Bengali',sans-serif;">৯ + ১৮ = ২৭</span></div><div style="border:1px solid #999;border-radius:8px;padding:8px 14px;text-align:center;"><span style="font-family:sans-serif;font-weight:700;">V ↔ E</span><br/><span style="font-family:'Noto Sans Bengali',sans-serif;">২২ + ৫ = ২৭</span></div></div><p style="font-family:'Hind Siliguri',sans-serif;font-size:.9rem;margin:12px 0 0;">ABC = ZYX হলে GIVV = ? — G(৭) ↔ T(২০), I(৯) ↔ R(১৮), V(২২) ↔ E(৫) → উত্তর: TREE। ২৭ থেকে যেকোনো বর্ণের অবস্থান বিয়োগ করলেই তার বিপরীত বর্ণের অবস্থান পাওয়া যায়।</p></div>
+<h2 class="section-title">
+          <span class="index-badge num">০২</span>
+          বিগত বিসিএস প্রশ্ন ও মূল নিয়মের সার্চযোগ্য সারণি
+        </h2>
+        <span class="dossier-meta num" id="table-count-label">মোট ১৫টির মধ্যে ১৫টি প্রদর্শিত হচ্ছে</span>
+      </div>
+
+      <div class="mini-tool-box">
+        <div class="tool-controls-row">
+          <div class="field-group">
+            <label for="facts-search-input" class="field-label">প্রশ্ন, বিসিএস তম, উত্তর বা নিয়ম লিখে খুঁজুন</label>
+            <input type="search" id="facts-search-input" class="text-input" placeholder="যেমন: ৩৭তম, LOYAL, ১১০, বিপরীত, ৪৪তম..." oninput="filterFactsTable()">
+          </div>
+          <div class="field-group" style="flex: 0 1 240px;">
+            <label for="facts-category-select" class="field-label">ধরন অনুযায়ী ফিল্টার</label>
+            <select id="facts-category-select" class="select-input" onchange="filterFactsTable()">
+              <option value="all">সব ধরন (১৫টি)</option>
+              <option value="বিপরীত বর্ণমালা">বিপরীত বর্ণমালা</option>
+              <option value="স্থান বদল">স্থান বদল ও অবস্থান</option>
+              <option value="সংখ্যা প্রতিস্থাপন">সংখ্যা ও অক্ষর প্রতিস্থাপন</option>
+              <option value="বর্ণমালা ও গণিত">বর্ণমালা ও গাণিতিক বিন্যাস</option>
+              <option value="ধারা">বর্ণ ও জোড় ধারা</option>
+            </select>
+          </div>
+          <button type="button" class="btn-secondary" onclick="resetFactsFilter()">ফিল্টার মুছুন</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ক্রম</th>
+              <th>উৎস (বিসিএস)</th>
+              <th>ধরন</th>
+              <th>প্রশ্ন</th>
+              <th>সঠিক উত্তর</th>
+              <th>নিয়ম ও ব্যাখ্যা</th>
+            </tr>
+          </thead>
+          <tbody id="facts-table-body"></tbody>
+        </table>
+      </div>
+      <div id="facts-empty-state" class="panel-card" style="display:none; text-align:center;">
+        <p style="margin:0 auto;">আপনার অনুসন্ধানের সাথে মিলে যায় এমন কোনো প্রশ্ন পাওয়া যায়নি।</p>
+        <div style="margin-top: var(--space-sm);">
+          <button type="button" class="btn-secondary" onclick="resetFactsFilter()">সব প্রশ্ন আবার দেখুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Flashcards -->
+    <section id="flashcards-section" class="section-block study-section">
+      <div class="section-header-bar">
+        <h2 class="section-title">
+          <span class="index-badge num">০৩</span>
+          ইন্টারেক্টিভ ফ্ল্যাশকার্ড অনুশীলন
+        </h2>
+        <span class="dossier-meta">প্রতিটি অধ্যায় থেকে কমপক্ষে ২টি করে মোট ১৪টি ফ্ল্যাশকার্ড</span>
+      </div>
+
+      <div class="filter-pills-row" id="flashcard-category-pills">
+        <button type="button" class="btn-secondary active-filter" data-fc-cat="all" onclick="setFlashcardCategory('all')">সব কার্ড (১৪)</button>
+        <button type="button" class="btn-secondary" data-fc-cat="সারসংক্ষেপ" onclick="setFlashcardCategory('সারসংক্ষেপ')">সারসংক্ষেপ ও কৌশল</button>
+        <button type="button" class="btn-secondary" data-fc-cat="বিপরীত বর্ণমালা" onclick="setFlashcardCategory('বিপরীত বর্ণমালা')">বিপরীত বর্ণমালা</button>
+        <button type="button" class="btn-secondary" data-fc-cat="স্থান বদল" onclick="setFlashcardCategory('স্থান বদল')">স্থান বদল</button>
+        <button type="button" class="btn-secondary" data-fc-cat="সংখ্যা প্রতিস্থাপন" onclick="setFlashcardCategory('সংখ্যা প্রতিস্থাপন')">সংখ্যা প্রতিস্থাপন</button>
+        <button type="button" class="btn-secondary" data-fc-cat="বর্ণমালা ও গণিত" onclick="setFlashcardCategory('বর্ণমালা ও গণিত')">বর্ণমালা ও গণিত</button>
+        <button type="button" class="btn-secondary" data-fc-cat="ধারা" onclick="setFlashcardCategory('ধারা')">বর্ণ ধারা</button>
+      </div>
+
+      <div class="flashcard-stage">
+        <div id="flashcard-card" class="flashcard-card" tabindex="0" role="button" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন বা এন্টার চাপুন" onclick="flipFlashcard()" onkeydown="handleFlashcardKey(event)">
+          <div class="flashcard-top">
+            <span class="flashcard-side-label" id="fc-side-badge">সম্মুখ দিক · প্রশ্ন</span>
+            <span class="source-tag" id="fc-cat-badge">বিপরীত বর্ণমালা</span>
+          </div>
+          <div class="flashcard-content" id="fc-text">লোড হচ্ছে...</div>
+          <div class="flashcard-hint">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span id="fc-hint-text">উত্তর ও নিয়ম দেখতে কার্ডে ক্লিক করুন</span>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <div class="flashcard-nav-btns">
+            <button type="button" class="btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী</button>
+            <button type="button" class="btn-primary" onclick="flipFlashcard()">কার্ড উল্টান</button>
+            <button type="button" class="btn-secondary" onclick="nextFlashcard()">পরবর্তী</button>
+          </div>
+          <div class="flashcard-nav-btns" style="align-items:center;">
+            <span class="dossier-meta num" id="fc-counter">কার্ড ১ / ১৪</span>
+            <button type="button" id="fc-master-btn" class="btn-secondary" onclick="toggleMasteredCard()">আয়ত্ত করেছি</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Interactive MCQ Practice -->
+    <section id="mcq-section" class="section-block study-section">
+      <div class="section-header-bar">
+        <h2 class="section-title">
+          <span class="index-badge num">০৪</span>
+          বিসিএস এমসিকিউ অনুশীলন ও স্কোর বিশ্লেষণ
+        </h2>
+        <span class="dossier-meta">উৎসভিত্তিক ২০টি বহুনির্বাচনি প্রশ্ন · তাৎক্ষণিক ব্যাখ্যা</span>
+      </div>
+
+      <div class="mcq-dashboard">
+        <div class="mcq-summary-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: var(--space-sm);">
+            <div>
+              <span class="figure-label">মোট ফলাফল</span>
+              <div class="figure-value num" id="mcq-score-display">০ / ২০</div>
+            </div>
+            <div>
+              <span class="figure-label">সম্পন্ন হয়েছে</span>
+              <div class="figure-value num" id="mcq-attempted-display">০ / ২০</div>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="mcq-overall-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap: var(--space-sm);">
+            <button type="button" id="mcq-retry-btn" class="btn-secondary" onclick="retryMcqQuiz(this)">আবার চেষ্টা করি</button>
+            <button type="button" id="mcq-wrong-filter-btn" class="btn-secondary" onclick="toggleWrongOnlyFilter()">শুধু ভুল প্রশ্ন দেখুন</button>
+          </div>
+        </div>
+
+        <div class="mcq-summary-card">
+          <span class="figure-label">বিষয়ভিত্তিক স্কোর বিশ্লেষণ</span>
+          <div class="breakdown-list" id="mcq-section-breakdown"></div>
+        </div>
+      </div>
+
+      <div class="mcq-list" id="mcq-list-container"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>উৎস: ভাষাগত যৌক্তিক বিচার, সাংকেতিক বিন্যাস ও পুনর্বিন্যাস এবং স্থানাঙ্ক সম্পর্ক, বিন্যাস ও পুনর্বিন্যাস সারাংশ-শিট (মানসিক দক্ষতা)।</span>
+      <span>সকল প্রশ্ন ও সংখ্যামান প্রদত্ত বিসিএস প্রস্তুতি উৎস থেকে সংকলিত।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const TO_BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    function toBn(num) {
+      return String(num).replace(/[0-9]/g, function(d) { return TO_BN_DIGITS[Number(d)]; });
+    }
+
+    const ENGLISH_ALPHABET = [
+      'A','B','C','D','E','F','G','H','I','J','K','L','M',
+      'N','O','P','Q','R','S','T','U','V','W','X','Y','Z'
+    ];
+
+    const BANGLA_VOWELS = ['অ','আ','ই','ঈ','উ','ঊ','ঋ','এ','ঐ','ও','ঔ'];
+    const BANGLA_CONSONANTS = [
+      'ক','খ','গ','ঘ','ঙ','চ','ছ','জ','ঝ','ঞ',
+      'ট','ঠ','ড','ঢ','ণ','ত','থ','দ','ধ','ন',
+      'প','ফ','ব','ভ','ম','য','র','ল','শ','ষ',
+      'স','হ','ড়','ঢ়','য়','ৎ','ং','ঃ','ঁ'
+    ];
+
+    const KEY_FACTS_DATA = [
+      {
+        id: 1,
+        source: `৩৭তম বিসিএস প্রিলি`,
+        category: `স্থান বদল`,
+        question: `If LOYAL is coded as JOWAJ, then PRONE is coded as—`,
+        answer: `NRMNC`,
+        rule: `বিজোড় স্থানের (১ম, ৩য় ও ৫ম) অক্ষর ২ ঘর পিছিয়ে যায় (L→J, Y→W, L→J) এবং জোড় স্থানের (২য় ও ৪র্থ) অক্ষর অপরিবর্তিত থাকে (O→O, A→A)। তাই P→N, R→R, O→M, N→N, E→C।`
+      },
+      {
+        id: 2,
+        source: `৪০তম বিসিএস প্রিলি`,
+        category: `বিপরীত বর্ণমালা`,
+        question: `যদি ABC = ZYX হয়, তবে GIVV = ?`,
+        answer: `TREE`,
+        rule: `উল্টো বা বিপরীত বর্ণমালা: A↔Z, B↔Y, C↔X। সেই অনুযায়ী G→T, I→R, V→E, V→E অর্থাৎ TREE।`
+      },
+      {
+        id: 3,
+        source: `৪০তম বিসিএস প্রিলি`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `যদি চ × G = ৪২ হয়, তবে J × ট = ?`,
+        answer: `১১০`,
+        rule: `বাংলা ব্যঞ্জনবর্ণে চ = ৬ এবং ইংরেজি বর্ণমালায় G = ৭ (৬ × ৭ = ৪২)। একইভাবে J = ১০ এবং ট = ১১, তাই ১০ × ১১ = ১১০।`
+      },
+      {
+        id: 4,
+        source: `৩৯তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `যদি 2 × 3 = 812, 4 × 5 = 1620 হয়, তবে 6 × 7 = ?`,
+        answer: `2428`,
+        rule: `প্রতিটি সংখ্যাকে ৪ দিয়ে গুণ করে পাশাপাশি বসানো হয়েছে: ২×৪=৮, ৩×৪=১২ → ৮১২; ৬×৪=২৪, ৭×৪=২৮ → ২৪২৮।`
+      },
+      {
+        id: 5,
+        source: `৩৮তম বিসিএস প্রিলি ও লিখিত`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `যদি FACE = 6135 হয়, তবে BHAI = ?`,
+        answer: `2819 (২৮১৯)`,
+        rule: `অক্ষরের ক্রমিক সংখ্যা: F=6, A=1, C=3, E=5। তাই B=2, H=8, A=1, I=9 → 2819।`
+      },
+      {
+        id: 6,
+        source: `৪০তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `বাংলা ব্যঞ্জনবর্ণমালায় 'ম' অক্ষরটির পূর্বের ৫ম অক্ষরটি কী?`,
+        answer: `ন`,
+        rule: `'ম' (২৫তম)-এর আগে উল্টো দিকে গুনলে: ভ (১ম), ব (২য়), ফ (৩য়), প (৪র্থ), ন (৫ম)।`
+      },
+      {
+        id: 7,
+        source: `৩৬তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `ইংরেজি বর্ণমালার সাধারণ ক্রমে ১৮তম অক্ষরের বামদিকে ১০ম অক্ষর কোনটি?`,
+        answer: `H`,
+        rule: `১৮তম অক্ষর R; তার বামদিকে ১০ম অক্ষর = ১৮ - ১০ = ৮ম অক্ষর H।`
+      },
+      {
+        id: 8,
+        source: `২৮তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `The fifth consonant from the beginning of this sentence is the letter—`,
+        answer: `t`,
+        rule: `বাক্যটির প্রথম দিকের ব্যঞ্জনবর্ণগুলো হলো: T (১ম), h (২য়), f (৩য়), f (৪র্থ), t (৫ম)।`
+      },
+      {
+        id: 9,
+        source: `৩৬তম বিসিএস`,
+        category: `ধারা`,
+        question: `ধারার পরবর্তী অক্ষরটি কী হবে? ঙ, ঞ, ণ, —`,
+        answer: `ন`,
+        rule: `বাংলা ব্যঞ্জনবর্ণে প্রতি ধাপে ৫ ঘর এগিয়ে: ঙ (৫ম), ঞ (১০ম), ণ (১৫তম), ন (২০তম)।`
+      },
+      {
+        id: 10,
+        source: `৪৩তম বিসিএস`,
+        category: `ধারা`,
+        question: `DC DE FE ?? HG HI সিরিজের প্রশ্নবোধক চিহ্নের স্থানে কী বসবে?`,
+        answer: `FG`,
+        rule: `১ম অক্ষর: D, D, F, F, H, H (জোড়ায় জোড়ায় ২ করে বাড়ে); ২য় অক্ষর: C, E, E, G, G, I (২ করে বাড়ে)।`
+      },
+      {
+        id: 11,
+        source: `৪৩তম বিসিএস`,
+        category: `ধারা`,
+        question: `JD - KF - ? - PM - TR সিরিজের প্রশ্নবোধক চিহ্নের স্থানে কী বসবে?`,
+        answer: `MI`,
+        rule: `১ম অক্ষর +১, +২, +৩, +৪ করে বাড়ে (J, K, M, P, T); ২য় অক্ষর +২, +৩, +৪, +৫ করে বাড়ে (D, F, I, M, R)।`
+      },
+      {
+        id: 12,
+        source: `৪৪তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `165135 যদি Peace হয়, তবে 1215225 = ?`,
+        answer: `Love`,
+        rule: `অক্ষরের ক্রমিক সংখ্যা: ১৬=P, ৫=E, ১=A, ৩=C, ৫=E → PEACE; ১২=L, ১৫=O, ২২=V, ৫=E → LOVE।`
+      },
+      {
+        id: 13,
+        source: `৪৩তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `ROSE = 6821, CHAIR = 73456 এবং PREACH = 961473 হলে, SEARCH = ?`,
+        answer: `214673`,
+        rule: `সরাসরি প্রতিস্থাপন: S=2, E=1, A=4, R=6, C=7, H=3 → 214673।`
+      },
+      {
+        id: 14,
+        source: `৪৪তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `PLAY = ৮১২৩ এবং RHYME = ৪৯৩৬৭ হলে, MALE-এর কোড কত?`,
+        answer: `৬২১৭`,
+        rule: `সরাসরি মান বসিয়ে: P=৮, L=১, A=২, Y=৩, R=৪, H=৯, M=৬, E=৭; তাই M=৬, A=২, L=১, E=৭ → ৬২১৭।`
+      },
+      {
+        id: 15,
+        source: `৩২তম ও ৩৪তম বিসিএস লিখিত`,
+        category: `স্থান বদল`,
+        question: `যদি TRAIN = ৯৮৭২৬ হয়, তবে TARIN = কত হবে?`,
+        answer: `৯৭৮২৬`,
+        rule: `অক্ষরগুলোর অবস্থান বদল: T=৯, R=৮, A=৭, I=২, N=৬; TARIN-এ ২য় ও ৩য় অক্ষর বদল হয়ে ৯৭৮২৬ হয়েছে।`
+      }
+    ];
+
+    const FLASHCARDS_DATA = [
+      {
+        id: `fc1`,
+        category: `সারসংক্ষেপ`,
+        front: `সাংকেতিক বিন্যাসের প্রশ্ন সমাধানের প্রথম ও প্রধান কৌশল কী?`,
+        back: `প্রথমে দেওয়া উদাহরণের দুই দিকের অক্ষরগুলোর মধ্যে সম্পর্ক (কত ঘর এগিয়েছে বা পিছিয়েছে, উল্টো বর্ণমালা কি না, সংখ্যা যোগ হয়েছে কি না) বের করে সেই নিয়ম প্রশ্নে প্রয়োগ করা।`
+      },
+      {
+        id: `fc2`,
+        category: `সারসংক্ষেপ`,
+        front: `কোডিং ও ডিকোডিং প্রশ্নে কী কী উপায়ে এনকোড করা হয়ে থাকে?`,
+        back: `১) একটি বর্ণের স্থানে অন্য বর্ণ, ২) পারস্পরিক অবস্থান পরিবর্তন, ৩) গাণিতিক চিহ্নের বিকল্প ব্যবহার, ৪) বর্ণের ক্রম বা ৫) সমষ্টিগত সংখ্যা ব্যবহার করে।`
+      },
+      {
+        id: `fc3`,
+        category: `বিপরীত বর্ণমালা`,
+        front: `যদি ABC = ZYX হয়, তবে GIVV = ? (৪০তম বিসিএস প্রিলি)`,
+        back: `উত্তর: TREE। নিয়ম: উল্টো বর্ণমালা অনুযায়ী A↔Z, B↔Y, C↔X; তাই G→T, I→R, V→E, V→E।`
+      },
+      {
+        id: `fc4`,
+        category: `বিপরীত বর্ণমালা`,
+        front: `বিপরীত বর্ণমালায় প্রতিটি জোড় অক্ষরের ক্রমিক সংখ্যার যোগফল কত?`,
+        back: `২৭। যেমন: G (৭) + T (২০) = ২৭, I (৯) + R (১৮) = ২৭ এবং V (২২) + E (৫) = ২৭।`
+      },
+      {
+        id: `fc5`,
+        category: `স্থান বদল`,
+        front: `LOYAL-কে JOWAJ লেখা হলে PRONE-কে কী লেখা হবে? (৩৭তম বিসিএস)`,
+        back: `উত্তর: NRMNC। বিজোড় স্থানের অক্ষর (১ম, ৩য়, ৫ম) ২ ঘর পিছিয়েছে এবং জোড় স্থানের অক্ষর (২য়, ৪র্থ) অপরিবর্তিত রয়েছে।`
+      },
+      {
+        id: `fc6`,
+        category: `স্থান বদল`,
+        front: `যদি TRAIN = ৯৮৭২৬ হয়, তবে TARIN = কত হবে? (৩২তম ও ৩৪তম লিখিত)`,
+        back: `উত্তর: ৯৭৮২৬। T=৯, R=৮, A=৭, I=২, N=৬; TARIN শব্দে ২য় ও ৩য় অক্ষর (R ও A) স্থান বদল করেছে।`
+      },
+      {
+        id: `fc7`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        front: `165135 যদি Peace হয়, তবে 1215225 = ? (৪৪তম বিসিএস প্রিলি)`,
+        back: `উত্তর: Love। বর্ণমালার ক্রম অনুসারে ১২=L, ১৫=O, ২২=V, ৫=E।`
+      },
+      {
+        id: `fc8`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        front: `PLAY = ৮১২৩ এবং RHYME = ৪৯৩৬৭ হলে MALE-এর কোড কত? (৪৪তম বিসিএস)`,
+        back: `উত্তর: ৬২১৭। সরাসরি প্রতিস্থাপন অনুযায়ী M=৬, A=২, L=১, E=৭।`
+      },
+      {
+        id: `fc9`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        front: `ROSE = 6821, CHAIR = 73456 ও PREACH = 961473 হলে SEARCH = ? (৪৩তম বিসিএস)`,
+        back: `উত্তর: 214673। সরাসরি অক্ষরের মান বসিয়ে S=2, E=1, A=4, R=6, C=7, H=3।`
+      },
+      {
+        id: `fc10`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        front: `যদি FACE = 6135 হয়, তবে BHAI = ? (৩৮তম বিসিএস)`,
+        back: `উত্তর: 2819 (২৮১৯)। বর্ণমালার ক্রমিক সংখ্যা অনুসারে B=২, H=৮, A=১, I=৯।`
+      },
+      {
+        id: `fc11`,
+        category: `বর্ণমালা ও গণিত`,
+        front: `যদি চ × G = ৪২ হয়, তবে J × ট = ? (৪০তম বিসিএস প্রিলি)`,
+        back: `উত্তর: ১১০। বাংলা ব্যঞ্জনবর্ণে চ=৬ ও ইংরেজিতে G=৭ (৬×৭=৪২); আর J=১০ ও ট=১১ (১০×১১=১১০)।`
+      },
+      {
+        id: `fc12`,
+        category: `বর্ণমালা ও গণিত`,
+        front: `বাংলা ব্যঞ্জনবর্ণমালায় 'ম' অক্ষরটির পূর্বের ৫ম অক্ষর কোনটি? (৪০তম বিসিএস)`,
+        back: `উত্তর: ন। 'ম'-এর আগে গুনলে: ভ (১ম), ব (২য়), ফ (৩য়), প (৪র্থ), ন (৫ম)।`
+      },
+      {
+        id: `fc13`,
+        category: `ধারা`,
+        front: `ঙ, ঞ, ণ, — ধারার পরবর্তী অক্ষরটি কী হবে? (৩৬তম বিসিএস)`,
+        back: `উত্তর: ন। প্রতি ধাপে ৫ ঘর এগিয়ে বর্গের শেষ বর্ণ বসানো হয়েছে: ঙ (৫ম), ঞ (১০ম), ণ (১৫তম), ন (২০তম)।`
+      },
+      {
+        id: `fc14`,
+        category: `ধারা`,
+        front: `JD - KF - ? - PM - TR সিরিজের শূন্যস্থানে কী বসবে? (৪৩তম বিসিএস)`,
+        back: `উত্তর: MI। প্রথম অক্ষর +১, +২, +৩, +৪ করে বাড়ে (J, K, M, P, T) এবং দ্বিতীয় অক্ষর +২, +৩, +৪, +৫ করে বাড়ে (D, F, I, M, R)।`
+      }
+    ];
+
+    const MCQ_DATA = [
+      {
+        id: `q1`,
+        source: `৩৭তম বিসিএস প্রিলি`,
+        category: `স্থান বদল`,
+        question: `If LOYAL is coded as JOWAJ, then PRONE is coded as—`,
+        options: [`NRMNE`, `NRMND`, `MRMNC`, `NRMNC`],
+        correctIndex: 3,
+        explanation: `বিজোড় স্থানের অক্ষর (১ম, ৩য় ও ৫ম) ২ ঘর করে পিছিয়ে যায় (L→J, Y→W, L→J) এবং জোড় স্থানের অক্ষর অপরিবর্তিত থাকে (O→O, A→A)। তাই P→N, R→R, O→M, N→N, E→C → NRMNC।`
+      },
+      {
+        id: `q2`,
+        source: `৪০তম বিসিএস প্রিলি`,
+        category: `বিপরীত বর্ণমালা`,
+        question: `যদি ABC = ZYX হয়, তবে GIVV = ?`,
+        options: [`TREF`, `SREE`, `TREE`, `FREE`],
+        correctIndex: 2,
+        explanation: `উল্টো বর্ণমালা অনুযায়ী A↔Z, B↔Y, C↔X। একইভাবে G→T, I→R, V→E, V→E → TREE।`
+      },
+      {
+        id: `q3`,
+        source: `৪০তম বিসিএস প্রিলি`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `যদি চ × G = ৪২ হয়, তবে J × ট = ?`,
+        options: [`৯৯`, `১০০`, `১২০`, `১১০`],
+        correctIndex: 3,
+        explanation: `বাংলা ব্যঞ্জনবর্ণে চ = ৬ এবং ইংরেজি বর্ণমালায় G = ৭ (৬ × ৭ = ৪২)। তাই J = ১০ এবং ট = ১১; ১০ × ১১ = ১১০।`
+      },
+      {
+        id: `q4`,
+        source: `৩৯তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `যদি 2 × 3 = 812, 4 × 5 = 1620 হয়, তবে 6 × 7 = ?`,
+        options: [`2428`, `1821`, `2824`, `1214`],
+        correctIndex: 0,
+        explanation: `প্রতিটি সংখ্যাকে ৪ দিয়ে গুণ করে পাশাপাশি বসানো হয়েছে: ৬×৪ = ২৪ এবং ৭×৪ = ২৮, পাশাপাশি বসিয়ে ২৪২৮।`
+      },
+      {
+        id: `q5`,
+        source: `৩৮তম বিসিএস`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `যদি FACE = 6135 হয়, তবে BHAI = ?`,
+        options: [`2819`, `2918`, `2818`, `3819`],
+        correctIndex: 0,
+        explanation: `অক্ষরের ক্রমিক সংখ্যা: F=6, A=1, C=3, E=5। তাই B=2, H=8, A=1, I=9 → 2819।`
+      },
+      {
+        id: `q6`,
+        source: `৪০তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `বাংলা ব্যঞ্জনবর্ণমালায় 'ম' অক্ষরটির পূর্বের ৫ম অক্ষরটি কী?`,
+        options: [`ন`, `প`, `ধ`, `ব`],
+        correctIndex: 0,
+        explanation: `'ম'-এর আগে গুনলে: ভ (১ম), ব (২য়), ফ (৩য়), প (৪র্থ), ন (৫ম)। অর্থাৎ 'ন' (২০তম ব্যঞ্জনবর্ণ)।`
+      },
+      {
+        id: `q7`,
+        source: `৩৬তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `ইংরেজি বর্ণমালার সাধারণ ক্রমে ১৮তম অক্ষরের বামদিকে ১০ম অক্ষর কোনটি?`,
+        options: [`H`, `I`, `G`, `J`],
+        correctIndex: 0,
+        explanation: `১৮তম অক্ষর R; তার বামদিকে ১০ম অক্ষর = ১৮ - ১০ = ৮তম অক্ষর H।`
+      },
+      {
+        id: `q8`,
+        source: `২৮তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `"The fifth consonant from the beginning of this sentence is the letter—" শূন্যস্থানে কোনটি বসবে?`,
+        options: [`h`, `f`, `s`, `t`],
+        correctIndex: 3,
+        explanation: `বাক্যটির শুরু থেকে ব্যঞ্জনবর্ণগুলো হলো: T (১ম), h (২য়), f (৩য়), f (৪র্থ), t (৫ম)। তাই ৫ম ব্যঞ্জনবর্ণ t।`
+      },
+      {
+        id: `q9`,
+        source: `৩৬তম বিসিএস`,
+        category: `ধারা`,
+        question: `ঙ, ঞ, ণ, — ধারার পরবর্তী অক্ষরটি কী হবে?`,
+        options: [`ন`, `ম`, `প`, `ত`],
+        correctIndex: 0,
+        explanation: `বাংলা ব্যঞ্জনবর্ণে প্রতি ধাপে ৫ ঘর এগিয়ে: ঙ (৫ম), ঞ (১০ম), ণ (১৫তম), ন (২০তম)।`
+      },
+      {
+        id: `q10`,
+        source: `৪৩তম বিসিএস`,
+        category: `ধারা`,
+        question: `DC DE FE ?? HG HI সিরিজের প্রশ্নবোধক চিহ্নের স্থানে কোন বিকল্পটি বসবে?`,
+        options: [`EF`, `GF`, `FG`, `GH`],
+        correctIndex: 2,
+        explanation: `প্রথম অক্ষর D, D, F, F, H, H (জোড়ায় জোড়ায় ২ করে বাড়ে); দ্বিতীয় অক্ষর C, E, E, G, G, I (২ করে বাড়ে)। তাই ?? = FG।`
+      },
+      {
+        id: `q11`,
+        source: `৪৩তম বিসিএস`,
+        category: `ধারা`,
+        question: `JD - KF - ? - PM - TR সিরিজের প্রশ্নবোধক চিহ্নের স্থানে কোন বিকল্পটি বসবে?`,
+        options: [`MI`, `MJ`, `NI`, `LH`],
+        correctIndex: 0,
+        explanation: `প্রথম অক্ষর +১, +২, +৩, +৪ করে বাড়ে (J, K, M, P, T); দ্বিতীয় অক্ষর +২, +৩, +৪, +৫ করে বাড়ে (D, F, I, M, R)। তাই ? = MI।`
+      },
+      {
+        id: `q12`,
+        source: `৪৪তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `165135 যদি Peace হয়, তবে 1215225 = ?`,
+        options: [`Love`, `Live`, `Like`, `Life`],
+        correctIndex: 0,
+        explanation: `অক্ষরের ক্রমিক সংখ্যা: ১৬=P, ৫=E, ১=A, ৩=C, ৫=E → PEACE; একইভাবে ১২=L, ১৫=O, ২২=V, ৫=E → LOVE।`
+      },
+      {
+        id: `q13`,
+        source: `৪৩তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `যদি ROSE-কে লেখা হয় 6821, CHAIR-কে লেখা হয় 73456 এবং PREACH-কে লেখা হয় 961473, তবে SEARCH = ?`,
+        options: [`241673`, `216473`, `214673`, `214763`],
+        correctIndex: 2,
+        explanation: `সরাসরি প্রতিস্থাপনে S=2, E=1, A=4, R=6, C=7, H=3। তাই SEARCH = 214673।`
+      },
+      {
+        id: `q14`,
+        source: `৪৪তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `যদি PLAY-এর কোড ৮১২৩ এবং RHYME-এর কোড ৪৯৩৬৭ হয়, তাহলে MALE-এর কোড হবে?`,
+        options: [`৬১২৭`, `৬২১৭`, `৬২৭১`, `৬৭২১`],
+        correctIndex: 1,
+        explanation: `প্রদত্ত মান থেকে M=৬, A=২, L=১, E=৭; সুতরাং MALE-এর কোড ৬২১৭।`
+      },
+      {
+        id: `q15`,
+        source: `৩২তম ও ৩৪তম বিসিএস লিখিত`,
+        category: `স্থান বদল`,
+        question: `যদি TRAIN = ৯৮৭২৬ হয়, তবে TARIN = কত হবে?`,
+        options: [`৯৮৭২৬`, `৯৭৮২৬`, `৯৮২৭৬`, `৭৯৮২৬`],
+        correctIndex: 1,
+        explanation: `TRAIN-এ T=৯, R=৮, A=৭, I=২, N=৬। TARIN-এ ২য় ও ৩য় অক্ষর (R ও A) স্থান বদল করায় কোড হবে ৯৭৮২৬।`
+      },
+      {
+        id: `q16`,
+        source: `৪০তম বিসিএস প্রিলি`,
+        category: `বিপরীত বর্ণমালা`,
+        question: `বিপরীত বর্ণমালায় K অক্ষরের বিপরীত অক্ষর কোনটি?`,
+        options: [`M`, `N`, `O`, `P`],
+        correctIndex: 3,
+        explanation: `যোগফল ২৭ সূত্র অনুযায়ী K = ১১, তাই বিপরীত অক্ষরের ক্রমিক সংখ্যা ২৭ − ১১ = ১৬, অর্থাৎ P।`
+      },
+      {
+        id: `q17`,
+        source: `৪০তম বিসিএস প্রিলি`,
+        category: `বিপরীত বর্ণমালা`,
+        question: `বিপরীত বর্ণমালার ক্ষেত্রে নিচের কোন জোড়াটি সঠিক?`,
+        options: [`A ↔ Z`, `B ↔ X`, `C ↔ Y`, `D ↔ Z`],
+        correctIndex: 0,
+        explanation: `বিপরীত বর্ণমালায় A ↔ Z, B ↔ Y, C ↔ X। তাই শুধু A ↔ Z জোড়াটি সঠিক।`
+      },
+      {
+        id: `q18`,
+        source: `৩৭তম বিসিএস প্রিলি`,
+        category: `স্থান বদল`,
+        question: `LOYAL-কে JOWAJ লেখার নিয়মে (বিজোড় স্থান ২ ঘর পিছিয়ে, জোড় স্থান অপরিবর্তিত) LOVE-কে কী লেখা হবে?`,
+        options: [`JOTE`, `KPVE`, `JOTF`, `LOTE`],
+        correctIndex: 0,
+        explanation: `বিজোড় স্থানের L → J ও V → T (২ ঘর পিছিয়ে), জোড় স্থানের O → O ও E → E অপরিবর্তিত থাকে। তাই LOVE → JOTE।`
+      },
+      {
+        id: `q19`,
+        source: `৩৬তম বিসিএস`,
+        category: `বর্ণমালা ও গণিত`,
+        question: `বাংলা ব্যঞ্জনবর্ণমালায় ণ কততম বর্ণ?`,
+        options: [`১০তম`, `১২তম`, `১৫তম`, `২০তম`],
+        correctIndex: 2,
+        explanation: `বর্ণ ধারার চার্ট অনুযায়ী ঙ = ৫ম, ঞ = ১০ম, ণ = ১৫তম, ন = ২০তম।`
+      },
+      {
+        id: `q20`,
+        source: `৩৮তম বিসিএস প্রিলি`,
+        category: `সংখ্যা প্রতিস্থাপন`,
+        question: `ইংরেজি বর্ণমালার ক্রমিক সংখ্যা (A = 1..Z = 26) অনুযায়ী CAT = ?`,
+        options: [`৩১২০`, `৩১১৯`, `৩২১০`, `৩১২১`],
+        correctIndex: 0,
+        explanation: `C = ৩, A = ১, T = ২০; তাই CAT = ৩১২০।`
+      }
+    ];
+
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      fcCategory: `all`,
+      fcIndex: 0,
+      fcFlipped: false,
+      masteredCards: [],
+      mcqAnswers: {},
+      mcqIndex: 0,
+      showWrongOnly: false
+    };
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      if (appState.theme === `dark`) {
+        document.documentElement.setAttribute(`data-theme`, `dark`);
+      } else {
+        document.documentElement.removeAttribute(`data-theme`);
+      }
+      const lbl = document.getElementById(`theme-label`);
+      if (lbl) {
+        lbl.textContent = appState.theme === `dark` ? `দিনের মোড` : `রাতের মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      persistState();
+    }
+
+    function setActiveNavChip(el) {
+      const chips = document.querySelectorAll(`.nav-chip`);
+      chips.forEach(function(c) { c.classList.remove(`active`); });
+      if (el) el.classList.add(`active`);
+    }
+
+    function switchTopicTab(tabKey) {
+      appState.activeTab = tabKey;
+      const btns = document.querySelectorAll(`.tab-btn`);
+      btns.forEach(function(btn) {
+        const isMatch = btn.getAttribute(`data-tab`) === tabKey;
+        btn.classList.toggle(`active`, isMatch);
+        btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+      });
+      const panels = document.querySelectorAll(`.tab-panel`);
+      panels.forEach(function(panel) {
+        const isMatch = panel.id === `panel-` + tabKey;
+        panel.classList.toggle(`active`, isMatch);
+      });
+      persistState();
+    }
+
+    function updateMiniDecoder() {
+      const inputEl = document.getElementById(`decoder-input`);
+      const modeEl = document.getElementById(`decoder-mode`);
+      const resEl = document.getElementById(`decoder-result`);
+      const stepsEl = document.getElementById(`decoder-steps`);
+      if (!inputEl || !modeEl || !resEl || !stepsEl) return;
+
+      const raw = inputEl.value.toUpperCase().replace(/[^A-Z]/g, ``);
+      const mode = modeEl.value;
+      if (!raw) {
+        resEl.textContent = `—`;
+        stepsEl.innerHTML = `<span style="color: var(--on-surface-variant);">ইংরেজি বর্ণ লিখুন...</span>`;
+        return;
+      }
+
+      let outParts = [];
+      let chipHtml = ``;
+      for (let i = 0; i < raw.length; i++) {
+        const ch = raw[i];
+        const idx = ch.charCodeAt(0) - 65; // 0..25
+        let mapped = ``;
+        let stepTxt = ``;
+        if (mode === `reverse`) {
+          const revIdx = 25 - idx;
+          mapped = String.fromCharCode(65 + revIdx);
+          stepTxt = `↔ (${toBn(idx + 1)}+${toBn(revIdx + 1)}=২৭)`;
+        } else if (mode === `index`) {
+          mapped = String(idx + 1);
+          stepTxt = `ক্রম`;
+        } else {
+          // shift_odd: 1-based odd positions (i % 2 === 0) shift -2, even stay same
+          if (i % 2 === 0) {
+            const shifted = (idx - 2 + 26) % 26;
+            mapped = String.fromCharCode(65 + shifted);
+            stepTxt = `-২ ঘর`;
+          } else {
+            mapped = ch;
+            stepTxt = `একই`;
+          }
+        }
+        outParts.push(mapped);
+        chipHtml += `<div class="map-chip"><span class="from">${ch}</span><span class="step">${stepTxt}</span><span class="to">${mapped}</span></div>`;
+      }
+
+      resEl.textContent = mode === `index` ? outParts.join(` `) : outParts.join(``);
+      stepsEl.innerHTML = chipHtml;
+    }
+
+    function renderAlphabetReferences() {
+      const revGrid = document.getElementById(`reverse-pairs-grid`);
+      if (revGrid) {
+        let html = ``;
+        for (let i = 0; i < 13; i++) {
+          const left = ENGLISH_ALPHABET[i];
+          const right = ENGLISH_ALPHABET[25 - i];
+          const isHighlight = (left === `A` || left === `B` || left === `C` || left === `G` || left === `I` || right === `V`);
+          html += `<div class="alpha-cell ${isHighlight ? `highlight` : ``}">
+            <span class="alpha-char">${left} ↔ ${right}</span>
+            <span class="alpha-idx num">${toBn(i + 1)} + ${toBn(26 - i)}</span>
+          </div>`;
+        }
+        revGrid.innerHTML = html;
+      }
+
+      const engGrid = document.getElementById(`english-alpha-grid`);
+      if (engGrid) {
+        let html = ``;
+        ENGLISH_ALPHABET.forEach(function(ch, idx) {
+          html += `<div class="alpha-cell">
+            <span class="alpha-char">${ch}</span>
+            <span class="alpha-idx num">${toBn(idx + 1)} (${idx + 1})</span>
+          </div>`;
+        });
+        engGrid.innerHTML = html;
+      }
+
+      const vGrid = document.getElementById(`bangla-vowel-grid`);
+      if (vGrid) {
+        let html = ``;
+        BANGLA_VOWELS.forEach(function(ch, idx) {
+          html += `<div class="alpha-cell">
+            <span class="alpha-char">${ch}</span>
+            <span class="alpha-idx num">${toBn(idx + 1)}</span>
+          </div>`;
+        });
+        vGrid.innerHTML = html;
+      }
+
+      const cGrid = document.getElementById(`bangla-consonant-grid`);
+      if (cGrid) {
+        let html = ``;
+        BANGLA_CONSONANTS.forEach(function(ch, idx) {
+          const isHighlight = (ch === `চ` || ch === `ট` || ch === `ন` || ch === `ম` || ch === `ঙ` || ch === `ঞ` || ch === `ণ`);
+          html += `<div class="alpha-cell ${isHighlight ? `highlight` : ``}">
+            <span class="alpha-char">${ch}</span>
+            <span class="alpha-idx num">${toBn(idx + 1)}</span>
+          </div>`;
+        });
+        cGrid.innerHTML = html;
+      }
+    }
+
+    function filterFactsTable() {
+      const searchEl = document.getElementById(`facts-search-input`);
+      const catEl = document.getElementById(`facts-category-select`);
+      const tbody = document.getElementById(`facts-table-body`);
+      const countLbl = document.getElementById(`table-count-label`);
+      const emptyBox = document.getElementById(`facts-empty-state`);
+      if (!searchEl || !catEl || !tbody || !countLbl || !emptyBox) return;
+
+      const q = searchEl.value.trim().toLowerCase();
+      const cat = catEl.value;
+
+      const filtered = KEY_FACTS_DATA.filter(function(item) {
+        const matchCat = cat === `all` || item.category === cat;
+        if (!matchCat) return false;
+        if (!q) return true;
+        const hay = `${item.source} ${item.category} ${item.question} ${item.answer} ${item.rule}`.toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      countLbl.textContent = `মোট ${toBn(KEY_FACTS_DATA.length)}টির মধ্যে ${toBn(filtered.length)}টি প্রদর্শিত হচ্ছে`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = ``;
+        emptyBox.style.display = `block`;
+        return;
+      }
+
+      emptyBox.style.display = `none`;
+      let html = ``;
+      filtered.forEach(function(item, idx) {
+        html += `<tr>
+          <td class="num" data-label="ক্রম">${toBn(idx + 1)}</td>
+          <td data-label="উৎস (বিসিএস)"><span class="source-tag">${item.source}</span></td>
+          <td data-label="ধরন">${item.category}</td>
+          <td data-label="প্রশ্ন">${item.question}</td>
+          <td data-label="সঠিক উত্তর"><span class="ans-badge">${item.answer}</span></td>
+          <td data-label="নিয়ম ও ব্যাখ্যা">${item.rule}</td>
+        </tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function resetFactsFilter() {
+      const searchEl = document.getElementById(`facts-search-input`);
+      const catEl = document.getElementById(`facts-category-select`);
+      if (searchEl) searchEl.value = ``;
+      if (catEl) catEl.value = `all`;
+      filterFactsTable();
+    }
+
+    function getFilteredFlashcards() {
+      if (appState.fcCategory === `all`) return FLASHCARDS_DATA;
+      return FLASHCARDS_DATA.filter(function(c) { return c.category === appState.fcCategory; });
+    }
+
+    function setFlashcardCategory(cat) {
+      appState.fcCategory = cat;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      const btns = document.querySelectorAll(`[data-fc-cat]`);
+      btns.forEach(function(b) {
+        b.classList.toggle(`active-filter`, b.getAttribute(`data-fc-cat`) === cat);
+      });
+      renderFlashcard();
+      persistState();
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      const cardEl = document.getElementById(`flashcard-card`);
+      const sideBadge = document.getElementById(`fc-side-badge`);
+      const catBadge = document.getElementById(`fc-cat-badge`);
+      const textEl = document.getElementById(`fc-text`);
+      const hintEl = document.getElementById(`fc-hint-text`);
+      const counterEl = document.getElementById(`fc-counter`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+      if (!cardEl || !sideBadge || !catBadge || !textEl || !hintEl || !counterEl || !masterBtn) return;
+
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      if (appState.fcIndex < 0) appState.fcIndex = list.length - 1;
+
+      const card = list[appState.fcIndex];
+      cardEl.classList.toggle(`is-flipped`, appState.fcFlipped);
+      sideBadge.textContent = appState.fcFlipped ? `পেছনের দিক · উত্তর ও নিয়ম` : `সম্মুখ দিক · প্রশ্ন`;
+      catBadge.textContent = card.category;
+      textEl.textContent = appState.fcFlipped ? card.back : card.front;
+      hintEl.textContent = appState.fcFlipped ? `প্রশ্নে ফিরে যেতে ক্লিক করুন` : `উত্তর ও নিয়ম দেখতে কার্ডে ক্লিক করুন`;
+      counterEl.textContent = `কার্ড ${toBn(appState.fcIndex + 1)} / ${toBn(list.length)}`;
+
+      const isMastered = appState.masteredCards.indexOf(card.id) !== -1;
+      masterBtn.textContent = isMastered ? `আয়ত্ত হয়েছে ✓` : `আয়ত্ত করেছি`;
+      masterBtn.classList.toggle(`active-filter`, isMastered);
+
+      updateHeaderProgressPills();
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+      persistState();
+    }
+
+    function handleFlashcardKey(e) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        flipFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      persistState();
+    }
+
+    function toggleMasteredCard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      const card = list[appState.fcIndex];
+      const idx = appState.masteredCards.indexOf(card.id);
+      if (idx === -1) {
+        appState.masteredCards.push(card.id);
+      } else {
+        appState.masteredCards.splice(idx, 1);
+      }
+      renderFlashcard();
+      persistState();
+    }
+
+    function selectMcqOption(qId, optIdx) {
+      if (typeof appState.mcqAnswers[qId] === `number`) return;
+      appState.mcqAnswers[qId] = optIdx;
+      renderMcqList();
+      renderMcqSummary();
+      persistState();
+    }
+
+    function toggleWrongOnlyFilter() {
+      appState.showWrongOnly = !appState.showWrongOnly;
+      appState.mcqIndex = 0;
+      const btn = document.getElementById(`mcq-wrong-filter-btn`);
+      if (btn) {
+        btn.classList.toggle(`active-filter`, appState.showWrongOnly);
+        btn.textContent = appState.showWrongOnly ? `সব প্রশ্ন দেখুন` : `শুধু ভুল প্রশ্ন দেখুন`;
+      }
+      renderMcqList();
+    }
+
+    function retryMcqQuiz(btn) {
+      const answeredCount = Object.keys(appState.mcqAnswers).length;
+      if (answeredCount > 0 && btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `আবার চেষ্টা করি`;
+      }
+      appState.mcqAnswers = {};
+      appState.mcqIndex = 0;
+      appState.showWrongOnly = false;
+      const wrongBtn = document.getElementById(`mcq-wrong-filter-btn`);
+      if (wrongBtn) {
+        wrongBtn.classList.remove(`active-filter`);
+        wrongBtn.textContent = `শুধু ভুল প্রশ্ন দেখুন`;
+      }
+      renderMcqList();
+      renderMcqSummary();
+      persistState();
+    }
+
+
+function setupScrollSpy() {
+  var sections = document.querySelectorAll('.study-section');
+  var chips = document.querySelectorAll('.nav-chip');
+  if (!sections.length || !chips.length || typeof IntersectionObserver === 'undefined') return;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var targetId = '#' + entry.target.id;
+        chips.forEach(function(chip) {
+          if (chip.getAttribute('href') === targetId) {
+            chip.classList.add('is-active');
+          } else {
+            chip.classList.remove('is-active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+  sections.forEach(function(sec) {
+    observer.observe(sec);
+  });
+}
+    function visibleMcqList() {
+      if (appState.showWrongOnly) {
+        return MCQ_DATA.filter(function(q) {
+          const chosen = appState.mcqAnswers[q.id];
+          return typeof chosen === `number` && chosen !== q.correctIndex;
+        });
+      }
+      return MCQ_DATA;
+    }
+
+    function renderMcqList() {
+      const container = document.getElementById(`mcq-list-container`);
+      if (!container) return;
+
+      const optLabels = [`ক`, `খ`, `গ`, `ঘ`];
+      const visibleQuestions = visibleMcqList();
+
+      if (visibleQuestions.length === 0 && appState.showWrongOnly) {
+        container.innerHTML = `<div class="panel-card" style="text-align:center;">
+          <p style="margin:0 auto;">এখনো কোনো ভুল উত্তর চিহ্নিত নেই। অনুশীলন চালিয়ে যান অথবা সব প্রশ্ন দেখুন।</p>
+        </div>`;
+        return;
+      }
+
+      if (typeof appState.mcqIndex !== `number` || appState.mcqIndex < 0) appState.mcqIndex = 0;
+      if (appState.mcqIndex >= visibleQuestions.length) appState.mcqIndex = visibleQuestions.length - 1;
+      const idx = appState.mcqIndex;
+      const q = visibleQuestions[idx];
+      const qNum = MCQ_DATA.indexOf(q) + 1;
+      const chosen = appState.mcqAnswers[q.id];
+      const isAnswered = typeof chosen === `number`;
+      const isCorrect = isAnswered && chosen === q.correctIndex;
+
+      let optionsHtml = ``;
+      q.options.forEach(function(opt, oIdx) {
+        let cls = `mcq-option-btn`;
+        if (isAnswered) {
+          if (oIdx === q.correctIndex) cls += ` opt-correct`;
+          else if (oIdx === chosen) cls += ` opt-wrong`;
+        }
+        optionsHtml += `<button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectMcqOption('${q.id}', ${oIdx})">
+          <span class="index-badge num">${optLabels[oIdx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      });
+
+      let feedbackHtml = ``;
+      if (isAnswered) {
+        feedbackHtml = `<div class="mcq-feedback ${isCorrect ? `fb-correct` : `fb-wrong`}">
+          <strong style="color: ${isCorrect ? `var(--positive)` : `var(--error)`};">
+            ${isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক বিকল্প: (${optLabels[q.correctIndex]}) ${q.options[q.correctIndex]}`}
+          </strong>
+          <span>${q.explanation}</span>
+        </div>`;
+      }
+
+      container.innerHTML = `<article class="mcq-card">
+        <div class="mcq-meta">
+          <span class="index-badge num" id="mcq-progress-label">প্রশ্ন ${toBn(qNum)} / ${toBn(MCQ_DATA.length)}</span>
+          <div style="display:flex; gap: var(--space-xs); flex-wrap:wrap;">
+            <span class="source-tag">${q.source}</span>
+            <span class="flashcard-side-label">${q.category}</span>
+          </div>
+        </div>
+        <h3 class="mcq-question">${q.question}</h3>
+        <div class="mcq-options">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="mcq-pager" style="display:flex;gap:8px;justify-content:space-between;margin-top:12px;">
+          <button type="button" class="btn btn--secondary" id="mcq-prev-btn" onclick="prevMcqQuestion()" ${idx === 0 ? `disabled` : ``}>আগের প্রশ্ন</button>
+          <button type="button" class="btn" id="mcq-next-btn" onclick="nextMcqQuestion()">${idx === visibleQuestions.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`}</button>
+        </div>
+      </article>`;
+    }
+
+    function prevMcqQuestion() {
+      if (appState.mcqIndex > 0) {
+        appState.mcqIndex--;
+        renderMcqList();
+      }
+    }
+
+    function nextMcqQuestion() {
+      const list = visibleMcqList();
+      if (appState.mcqIndex < list.length - 1) {
+        appState.mcqIndex++;
+        renderMcqList();
+      } else {
+        const sum = document.getElementById(`mcq-summary`);
+        if (sum) sum.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderMcqSummary() {
+      const scoreEl = document.getElementById(`mcq-score-display`);
+      const attEl = document.getElementById(`mcq-attempted-display`);
+      const barEl = document.getElementById(`mcq-overall-bar`);
+      const breakdownEl = document.getElementById(`mcq-section-breakdown`);
+      if (!scoreEl || !attEl || !barEl || !breakdownEl) return;
+
+      let totalCorrect = 0;
+      let totalAttempted = 0;
+      const catStats = {};
+
+      MCQ_DATA.forEach(function(q) {
+        if (!catStats[q.category]) {
+          catStats[q.category] = { total: 0, correct: 0, attempted: 0 };
+        }
+        catStats[q.category].total += 1;
+        const chosen = appState.mcqAnswers[q.id];
+        if (typeof chosen === `number`) {
+          totalAttempted += 1;
+          catStats[q.category].attempted += 1;
+          if (chosen === q.correctIndex) {
+            totalCorrect += 1;
+            catStats[q.category].correct += 1;
+          }
+        }
+      });
+
+      scoreEl.textContent = `${toBn(totalCorrect)} / ${toBn(MCQ_DATA.length)}`;
+      attEl.textContent = `${toBn(totalAttempted)} / ${toBn(MCQ_DATA.length)}`;
+      const pct = Math.round((totalAttempted / MCQ_DATA.length) * 100);
+      barEl.style.width = `${pct}%`;
+
+      let bdHtml = ``;
+      Object.keys(catStats).forEach(function(catName) {
+        const st = catStats[catName];
+        const catPct = st.total > 0 ? Math.round((st.correct / st.total) * 100) : 0;
+        bdHtml += `<div class="breakdown-item">
+          <div class="breakdown-head">
+            <span>${catName}</span>
+            <span class="num">${toBn(st.correct)} / ${toBn(st.total)} সঠিক</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${catPct}%;"></div>
+          </div>
+        </div>`;
+      });
+      breakdownEl.innerHTML = bdHtml;
+
+      updateHeaderProgressPills(totalCorrect);
+    }
+
+    function updateHeaderProgressPills(scoreOverride) {
+      const mcqLbl = document.getElementById(`nav-mcq-summary`);
+      const cardLbl = document.getElementById(`nav-card-summary`);
+      let correctCount = 0;
+      if (typeof scoreOverride === `number`) {
+        correctCount = scoreOverride;
+      } else {
+        MCQ_DATA.forEach(function(q) {
+          if (appState.mcqAnswers[q.id] === q.correctIndex) correctCount += 1;
+        });
+      }
+      if (mcqLbl) mcqLbl.textContent = `স্কোর: ${toBn(correctCount)}/${toBn(MCQ_DATA.length)}`;
+      if (cardLbl) cardLbl.textContent = `কার্ড: ${toBn(appState.masteredCards.length)}/${toBn(FLASHCARDS_DATA.length)}`;
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress-bar`);
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Silent fallback in preview environments without host shim
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              theme: saved.theme || `light`,
+              activeTab: saved.activeTab || `overview`,
+              fcCategory: saved.fcCategory || `all`,
+              fcIndex: typeof saved.fcIndex === `number` ? saved.fcIndex : 0,
+              fcFlipped: Boolean(saved.fcFlipped),
+              masteredCards: Array.isArray(saved.masteredCards) ? saved.masteredCards : [],
+              mcqAnswers: saved.mcqAnswers && typeof saved.mcqAnswers === `object` ? saved.mcqAnswers : {},
+              showWrongOnly: false
+            };
+          }
+        }
+      } catch (err) {
+        // Continue with defaults
+      }
+
+      applyTheme(appState.theme);
+      switchTopicTab(appState.activeTab);
+      renderAlphabetReferences();
+      updateMiniDecoder();
+      filterFactsTable();
+
+      const fcBtns = document.querySelectorAll(`[data-fc-cat]`);
+      fcBtns.forEach(function(b) {
+        b.classList.toggle(`active-filter`, b.getAttribute(`data-fc-cat`) === appState.fcCategory);
+      });
+      renderFlashcard();
+      renderMcqList();
+      renderMcqSummary();
+      setupScrollSpy();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        // Ignore if shim is unavailable
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
