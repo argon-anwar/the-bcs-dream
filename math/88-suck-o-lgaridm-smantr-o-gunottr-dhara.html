@@ -1251,15 +1251,15 @@
     <!-- 8. STICKY SECTION CHIPS -->
     <nav class="chips-nav" aria-label="বিভাগ নেভিগেশন">
       <div class="chips-list" id="sticky-chips">
-        <button type="button" class="chip-btn is-active" data-chip-target="tab:overview" onclick="jumpToSection('tab:overview')">সারসংক্ষেপ</button>
-        <button type="button" class="chip-btn" data-chip-target="tab:indices" onclick="jumpToSection('tab:indices')">সূচক</button>
-        <button type="button" class="chip-btn" data-chip-target="tab:logarithm" onclick="jumpToSection('tab:logarithm')">লগারিদম</button>
-        <button type="button" class="chip-btn" data-chip-target="tab:arithmetic" onclick="jumpToSection('tab:arithmetic')">সমান্তর ধারা</button>
-        <button type="button" class="chip-btn" data-chip-target="tab:geometric" onclick="jumpToSection('tab:geometric')">গুণোত্তর ধারা</button>
-        <button type="button" class="chip-btn" data-chip-target="tab:infinite" onclick="jumpToSection('tab:infinite')">অসীম ধারা</button>
-        <button type="button" class="chip-btn" data-chip-target="scroll:search-section" onclick="jumpToSection('scroll:search-section')">সূত্র অনুসন্ধান</button>
-        <button type="button" class="chip-btn" data-chip-target="scroll:flashcards-section" onclick="jumpToSection('scroll:flashcards-section')">ফ্ল্যাশকার্ড</button>
-        <button type="button" class="chip-btn" data-chip-target="scroll:quiz-section" onclick="jumpToSection('scroll:quiz-section')">এমসিকিউ কুইজ</button>
+        <button type="button" class="chip-btn is-active" data-chip-target="tab:overview" data-target="panel-overview" onclick="jumpToSection('tab:overview')">সারসংক্ষেপ</button>
+        <button type="button" class="chip-btn" data-chip-target="tab:indices" data-target="panel-indices" onclick="jumpToSection('tab:indices')">সূচক</button>
+        <button type="button" class="chip-btn" data-chip-target="tab:logarithm" data-target="panel-logarithm" onclick="jumpToSection('tab:logarithm')">লগারিদম</button>
+        <button type="button" class="chip-btn" data-chip-target="tab:arithmetic" data-target="panel-arithmetic" onclick="jumpToSection('tab:arithmetic')">সমান্তর ধারা</button>
+        <button type="button" class="chip-btn" data-chip-target="tab:geometric" data-target="panel-geometric" onclick="jumpToSection('tab:geometric')">গুণোত্তর ধারা</button>
+        <button type="button" class="chip-btn" data-chip-target="tab:infinite" data-target="panel-infinite" onclick="jumpToSection('tab:infinite')">অসীম ধারা</button>
+        <button type="button" class="chip-btn" data-chip-target="scroll:search-section" data-target="search-section" onclick="jumpToSection('scroll:search-section')">সূত্র অনুসন্ধান</button>
+        <button type="button" class="chip-btn" data-chip-target="scroll:flashcards-section" data-target="flashcards-section" onclick="jumpToSection('scroll:flashcards-section')">ফ্ল্যাশকার্ড</button>
+        <button type="button" class="chip-btn" data-chip-target="scroll:quiz-section" data-target="quiz-section" onclick="jumpToSection('scroll:quiz-section')">এমসিকিউ কুইজ</button>
       </div>
     </nav>
 
@@ -2939,5 +2939,61 @@
 
     document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.chips-nav");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
 </body>
 </html>
