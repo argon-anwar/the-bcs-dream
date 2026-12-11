@@ -1,0 +1,3294 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>পদার্থের গঠন ও পরিমাপ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing palette — warm paper-like light surfaces + deep petrol-teal + warm amber highlight */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --surface-highlight: #f7ecd1;
+      --surface-teal-tint: #e8f1f3;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #52565b;
+
+      /* Rules & borders */
+      --outline: #17181a;
+      --outline-variant: #dcd7cb;
+
+      /* Accents */
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic tokens */
+      --positive: #1f6b4a;
+      --positive-bg: #e7f4ee;
+      --warning: #8f5800;
+      --error-bg: #fceceb;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Bengali hierarchy) */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.08rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09rem);
+      --label-size: 0.84rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & effects */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-sm: 0 1px 3px rgba(23, 24, 26, 0.06);
+      --shadow-md: 0 6px 18px rgba(23, 24, 26, 0.08);
+      --badge-radius: 0.3rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #14181d;
+      --surface-container-low: #1b2027;
+      --surface-container: #222831;
+      --surface-container-high: #2b323d;
+      --surface-highlight: #2a2417;
+      --surface-teal-tint: #182b33;
+
+      --on-surface: #f0ede5;
+      --on-surface-variant: #b3b9c2;
+
+      --outline: #d9d4c7;
+      --outline-variant: #323945;
+
+      --primary: #63b8cf;
+      --on-primary: #10161b;
+      --primary-container: #f2b705;
+      --on-primary-container: #14181d;
+      --secondary: #7cc4d9;
+      --tertiary: #f2c34f;
+      --error: #f07b72;
+      --on-error: #14181d;
+
+      --positive: #62c493;
+      --positive-bg: #162e23;
+      --warning: #f2c34f;
+      --error-bg: #361c1b;
+      --focus: #63b8cf;
+
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.36);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    .digit {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container-high);
+      z-index: 120;
+      pointer-events: none;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Main container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .site-header {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background-color: var(--surface-container-high);
+    }
+    .theme-toggle:active {
+      transform: scale(0.98);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-intro {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .stat-num {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Section Tabs */
+    .tabs-nav {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--shadow-sm);
+    }
+    .tabs-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-index {
+      font-family: var(--font-digit);
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* Sticky quick-navigation section chips */
+    .sticky-chips-bar {
+      position: sticky;
+      top: 4px;
+      z-index: 50;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .chips-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-right: var(--space-xs);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background-color: var(--surface-teal-tint);
+      color: var(--secondary);
+    }
+    .nav-chip.quiz-shortcut {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      border-color: transparent;
+    }
+    .nav-chip.quiz-shortcut:hover {
+      filter: brightness(0.95);
+    }
+
+    /* Section Panels */
+    .section-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .section-panel.active {
+      display: flex;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      background-color: var(--surface-teal-tint);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+
+    .subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+      line-height: 1.35;
+    }
+
+    .prose-short {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    /* Rhythm blocks */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .mini-card {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mini-card-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .mini-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* Callout: পরীক্ষায় আসে */
+    .exam-callout {
+      background-color: var(--surface-highlight);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .exam-callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .exam-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .exam-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .exam-list li {
+      color: var(--on-surface);
+    }
+    .exam-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.78rem;
+      background-color: var(--surface-container-low);
+      color: var(--tertiary);
+      border: var(--card-border);
+      padding: 0.05rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin-left: var(--space-xs);
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      background-color: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+      perspective: 1000px;
+      width: 100%;
+    }
+    .flashcard-inner {
+      display: grid;
+      position: relative;
+      width: 100%;
+      min-height: 200px;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: var(--card-border);
+      box-shadow: var(--shadow-sm);
+    }
+    .flashcard-front {
+      background-color: var(--surface-container-low);
+      border-top: 3px solid var(--primary);
+    }
+    .flashcard-back {
+      background-color: var(--surface-teal-tint);
+      border-top: 3px solid var(--tertiary);
+      transform: rotateY(180deg);
+    }
+    .fc-kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .fc-question {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+      margin: var(--space-sm) 0;
+    }
+    .fc-answer {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+      margin: var(--space-xs) 0;
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Live Search + Key-Facts Table */
+    .search-box-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .search-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-sm);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input-row:focus-within {
+      border-color: var(--primary);
+    }
+    .search-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      min-height: 42px;
+      outline: none;
+    }
+    .search-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .table-wrap {
+      width: 100%;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container-low);
+    }
+    table.facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    table.facts-table thead {
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+    }
+    table.facts-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: 0.75rem 0.9rem;
+    }
+    table.facts-table td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: var(--card-border);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    table.facts-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.facts-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+    .empty-table-note {
+      padding: var(--space-md);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      display: none;
+    }
+
+    /* Accordions */
+    .accordion-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.85rem var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: none;
+      text-align: left;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md);
+      border-top: var(--card-border);
+      color: var(--on-surface);
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+    .accordion-body p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .accordion-body p:last-child {
+      margin-bottom: 0;
+    }
+    .accordion-body ul {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Timeline */
+    .timeline-list {
+      position: relative;
+      display: grid;
+      gap: var(--space-md);
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--primary);
+      margin-left: var(--space-sm);
+    }
+    .timeline-item {
+      position: relative;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -1.98rem;
+      top: 1.1rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--primary-container);
+      border: 2px solid var(--primary);
+    }
+    .timeline-year {
+      display: inline-block;
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 0.85rem;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+    .timeline-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .timeline-desc {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    /* One-line summary bar: মূল কথা */
+    .mul-kotha {
+      background-color: var(--surface-teal-tint);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .mul-kotha-text {
+      margin: 0;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    /* Filter chips for BCS archive */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .filter-chip {
+      min-height: 40px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: var(--card-border);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Quiz Module */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 5%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.15rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: 1rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-btn.correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-opt-btn.wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-letter {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--secondary);
+    }
+
+    .quiz-feedback {
+      display: none;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--card-border);
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .quiz-feedback-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.65rem 1.25rem;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.96rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.65rem 1.15rem;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .quiz-summary {
+      display: none;
+      gap: var(--space-md);
+    }
+    .quiz-summary.show {
+      display: grid;
+    }
+    .score-hero {
+      background-color: var(--surface-teal-tint);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+    .score-big {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--secondary);
+      line-height: 1.15;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .breakdown-card {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .breakdown-bar {
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .breakdown-fill {
+      height: 100%;
+      background-color: var(--primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile rules: <= 640px (tested for 360px) */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .site-header,
+      .section-card {
+        padding: var(--space-md);
+      }
+      .tabs-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .tab-btn {
+        width: 100%;
+        justify-content: flex-start;
+        font-size: 0.85rem;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .tab-btn.quiz-tab-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+      }
+      .sticky-chips-bar {
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+      .quiz-actions {
+        flex-direction: column;
+      }
+      .theme-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Stacked card transformation for tables on mobile */
+      table.facts-table,
+      table.facts-table thead,
+      table.facts-table tbody,
+      table.facts-table th,
+      table.facts-table td,
+      table.facts-table tr {
+        display: block;
+        width: 100%;
+      }
+      table.facts-table thead {
+        display: none;
+      }
+      table.facts-table tbody tr {
+        border-bottom: 2px solid var(--outline-variant);
+        padding: var(--space-sm);
+        background-color: var(--surface-container-low);
+      }
+      table.facts-table tbody tr:nth-child(even) {
+        background-color: var(--surface-container);
+      }
+      table.facts-table td {
+        border-bottom: none;
+        padding: 0.3rem 0.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+      table.facts-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--secondary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+.nav-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+</style>
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <div class="page-grid">
+    <!-- Static Header -->
+    <header class="site-header" id="topHeader">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস প্রিলিমিনারি · সাধারণ বিজ্ঞান</span>
+          <span class="dossier-meta">ভৌত বিজ্ঞান · অধ্যায়ভিত্তিক পূর্ণাঙ্গ সহায়িকা</span>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="রঙের মোড পরিবর্তন করুন">
+          <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeToggleText">ডার্ক মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">পদার্থের গঠন ও পরিমাপ</h1>
+      <p class="hero-intro">
+        সাধারণ বিজ্ঞানের মধ্যে পদার্থবিজ্ঞানই প্রিলিমিনারিতে সবচেয়ে বেশি প্রশ্ন দেয়। ১০ম থেকে ৫০তম বিসিএস পর্যন্ত বাস্তব প্রশ্ন, মৌলিক ও লব্ধ রাশি, একক-মাত্রা, সূচক রূপান্তর, পরিমাপক যন্ত্র এবং বিজ্ঞানীদের অবদান এক জায়গায় সাজানো হয়েছে।
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-tile">
+          <div class="stat-num digit">১৩৮টি</div>
+          <div class="stat-label">বাস্তব বিসিএস প্রশ্ন (১০ম–৫০তম)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num digit">৫টি</div>
+          <div class="stat-label">৫০তম বিসিএস-এ এই টপিক থেকে</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num digit">৭টি মৌলিক</div>
+          <div class="stat-label">এসআই (SI) একক ও ২টি সম্পূরক একক</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-num digit">৬০ মিনিট</div>
+          <div class="stat-label">পূর্ণাঙ্গ পাঠ ও কুইজ অনুশীলন</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section Tabs -->
+    <nav class="tabs-nav" aria-label="অধ্যায় ট্যাব নেভিগেশন">
+      <div class="tabs-list" role="tablist">
+        <button type="button" role="tab" class="tab-btn active" id="tab-btn-summary" aria-selected="true" onclick="switchSection('summary')">
+          <span class="tab-index digit">০১</span> সারসংক্ষেপ
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-quantities" aria-selected="false" onclick="switchSection('quantities')">
+          <span class="tab-index digit">০২</span> ভৌত রাশি ও একক
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-conversions" aria-selected="false" onclick="switchSection('conversions')">
+          <span class="tab-index digit">০৩</span> রূপান্তর ও সূচক
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-instruments" aria-selected="false" onclick="switchSection('instruments')">
+          <span class="tab-index digit">০৪</span> পরিমাপক যন্ত্র
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-scientists" aria-selected="false" onclick="switchSection('scientists')">
+          <span class="tab-index digit">০৫</span> বিজ্ঞানী ও আবিষ্কার
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-bcs" aria-selected="false" onclick="switchSection('bcs')">
+          <span class="tab-index digit">০৬</span> বিগত বিসিএস প্রশ্ন
+        </button>
+        <button type="button" role="tab" class="tab-btn quiz-tab-btn" id="tab-btn-quiz" aria-selected="false" onclick="switchSection('quiz')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          মডেল কুইজ (২০ প্রশ্ন)
+        </button>
+      </div>
+    </nav>
+
+    <!-- Sticky Section Chips for Quick Navigation -->
+    <div class="sticky-chips-bar" id="stickyChipsBar" aria-label="দ্রুত নেভিগেশন চিপস">
+      <div class="chips-group" id="quickChipsContainer">
+        <span class="chips-title">দ্রুত যান:</span>
+        <button type="button" data-spy-target="exam-box" class="nav-chip" onclick="jumpToBlock('exam-box')">পরীক্ষায় আসে</button>
+        <button type="button" data-spy-target="flashcards" class="nav-chip" onclick="jumpToBlock('flashcards')">ফ্ল্যাশকার্ড</button>
+        <button type="button" data-spy-target="table-box" class="nav-chip" onclick="jumpToBlock('table-box')">তথ্য সারণি</button>
+        <button type="button" data-spy-target="accordion-box" class="nav-chip" onclick="jumpToBlock('accordion-box')">বিস্তারিত নোট</button>
+        <button type="button" data-spy-target="summary-line" class="nav-chip" onclick="jumpToBlock('summary-line')">মূল কথা</button>
+      </div>
+      <button type="button" class="nav-chip quiz-shortcut" onclick="switchSection('quiz')">
+        ২০ প্রশ্নের কুইজ শুরু করি
+      </button>
+    </div>
+
+    <!-- ==================== TAB 1: সারসংক্ষেপ ==================== -->
+    <section class="section-panel active" id="panel-summary" aria-labelledby="tab-btn-summary">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">এক নজরে: পরীক্ষার কাঠামো ও প্রস্তুতি কৌশল</h2>
+          <span class="section-badge">অংশ ০১ · সারসংক্ষেপ</span>
+        </div>
+        <p class="prose-short">
+          ১০ম থেকে ৫০তম বিসিএস পর্যন্ত ১৩৮টি প্রশ্ন মূলত তিন ধাঁচের হয়: “কেন হয়” (যেমন—প্রেসার কুকারে রান্না তাড়াতাড়ি কেন, আকাশ নীল কেন, পাখি বিদ্যুতের তারে মরে না কেন), “কোন যন্ত্র, কোন রশ্মি, কোন একক”, আর এক লাইনের হিসাব (৬০ ওয়াট বাল্বের রোধ, দোলকের দোলনকাল)।
+        </p>
+
+        <div class="two-col-grid">
+          <div class="mini-card">
+            <h3 class="mini-card-title">প্রশ্নের বণ্টন ও পুনরাবৃত্তি</h3>
+            <p>৩৩তম বিসিএস প্রিলিমিনারি থেকে সব পরীক্ষায় নিয়মিত প্রশ্ন এসেছে। একক ও পরিমাপক যন্ত্র উপ-বিষয় থেকেই সরাসরি ৬টি প্রশ্ন ও বহু বিকল্প এসেছে।</p>
+          </div>
+          <div class="mini-card">
+            <h3 class="mini-card-title">অন্যান্য টপিকের সঙ্গে যোগসূত্র</h3>
+            <p>মহাকাশ, ভূগোল ও পরিবেশ (১৫৮টি প্রশ্নে দুটোই আছে), রসায়ন (৬৩টি) এবং রোগজীবাণু ও আধুনিক চিকিৎসা (৫২টি) অধ্যায়ের সঙ্গে একক ও যন্ত্রের সরাসরি যোগ রয়েছে।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout" data-block="exam-box">
+        <div class="exam-callout-head">
+          <span class="exam-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            পরীক্ষায় আসে
+          </span>
+          <span class="dossier-meta">সারসংক্ষেপের সবচেয়ে গুরুত্বপূর্ণ ৪টি তথ্য</span>
+        </div>
+        <ul class="exam-list">
+          <li><strong>উড়োজাহাজের গতি নির্ণায়ক যন্ত্র:</strong> ট্যাকোমিটার (ইঞ্জিনের ঘূর্ণন গতি RPM মাপে)। <span class="exam-tag">৪৫তম, ২৩তম, ২২তম, ১০ম বিসিএস</span></li>
+          <li><strong>পরম শূন্য তাপমাত্রা:</strong> ০ কেলভিন (<span class="digit">০ K</span>)। <span class="exam-tag">৪৪তম বিসিএস</span></li>
+          <li><strong>আলোকবর্ষ দিয়ে কী মাপা হয়:</strong> দূরত্ব (সময় নয়; এক বছরে আলো যতদূর যায়)। <span class="exam-tag">৪১তম বিসিএস</span></li>
+          <li><strong>তাপমাত্রার স্কেল রূপান্তর সূত্র:</strong> <span class="digit">C/৫ = (F - ৩২)/৯ = (K - ২৭৩)/৫</span> এবং এক পাতার রিভিশনে <span class="digit">১ HP = ৭৪৬ W</span>। <span class="exam-tag">সূত্র ও একক</span></li>
+        </ul>
+      </div>
+
+      <div class="section-card" data-block="flashcards">
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (কার্ডে ক্লিক করে উত্তর দেখুন)</h3>
+        <div class="flashcard-grid" id="fc-summary"></div>
+      </div>
+
+      <div class="section-card" data-block="table-box">
+        <h3 class="subhead">এক পাতার রিভিশন: মৌলিক তথ্য ও দ্রুত সূত্র সারণি</h3>
+        <div class="search-box-wrap">
+          <label class="search-label" for="search-summary">সারণিতে খুঁজুন (বিষয়, সূত্র বা তথ্য লিখুন):</label>
+          <div class="search-input-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="text" class="search-input" id="search-summary" placeholder="যেমন: কেলভিন, আলোকবর্ষ, নির্ভুলতা..." oninput="filterTable('summary')">
+            <span class="search-count digit" id="count-summary">৭টি সারি</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="facts-table" id="table-summary">
+            <thead>
+              <tr>
+                <th>বিষয় / প্রশ্ন</th>
+                <th>সঠিক তথ্য / মান</th>
+                <th>প্রাসঙ্গিক টীকা</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">বাস্তব বিসিএস প্রশ্ন সংখ্যা</td>
+                <td data-label="সঠিক তথ্য / মান"><span class="digit">১৩৮টি (১০ম–৫০তম)</span></td>
+                <td data-label="প্রাসঙ্গিক টীকা">৫০তম বিসিএস-এ এই টপিক থেকে <span class="digit">৫টি</span> প্রশ্ন এসেছে</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">৭টি মৌলিক একক মনে রাখার কৌশল</td>
+                <td data-label="সঠিক তথ্য / মান">মিঠু কিনে সেমাই, অমল কেনে মোয়া-ক্যান্ডি</td>
+                <td data-label="প্রাসঙ্গিক টীকা">মিটার, কিলোগ্রাম, সেকেন্ড, অ্যাম্পিয়ার, কেলভিন, মোল, ক্যান্ডেলা</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">তাপমাত্রার স্কেল রূপান্তর সূত্র</td>
+                <td data-label="সঠিক তথ্য / মান"><span class="digit">C/৫ = (F-৩২)/৯ = (K-২৭৩)/৫</span></td>
+                <td data-label="প্রাসঙ্গিক টীকা">পরম শূন্য তাপমাত্রা = <span class="digit">০ K</span> (৪৪তম বিসিএস)</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">ক্ষমতা ও বৈদ্যুতিক শক্তির প্রচলিত রূপান্তর</td>
+                <td data-label="সঠিক তথ্য / মান"><span class="digit">১ HP = ৭৪৬ W</span>; <span class="digit">১ kWh = ৩.৬×১০⁶ J</span></td>
+                <td data-label="প্রাসঙ্গিক টীকা"><span class="digit">১ kWh = ৩,৬০০,০০০ J</span></td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">নির্ভুলতা (Accuracy) বনাম সূক্ষ্মতা (Precision)</td>
+                <td data-label="সঠিক তথ্য / মান">নির্ভুলতা = প্রকৃত মানের কাছাকাছি; সূক্ষ্মতা = বারবার একই মান পাওয়া</td>
+                <td data-label="প্রাসঙ্গিক টীকা">পরিমাপের ত্রুটির ধারণা থেকে প্রশ্ন হয়</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">পরিমাপের ত্রুটির ধরন</td>
+                <td data-label="সঠিক তথ্য / মান">যান্ত্রিক, পর্যবেক্ষণগত, ব্যক্তিগত, দৈব (random), পদ্ধতিগত (systematic)</td>
+                <td data-label="প্রাসঙ্গিক টীকা">তালিকায় জুল, নিউটন, ওয়াট দেখলেই ওরা লব্ধ রাশি</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / প্রশ্ন">Science Expert Book সূচনা</td>
+                <td data-label="সঠিক তথ্য / মান">পদার্থবিজ্ঞান: অধ্যায় ১–১৩; রসায়ন: ১৪–২৫; জীববিজ্ঞান: ২৬–৩৮; আধুনিক বিজ্ঞান: ৩৯–৪২</td>
+                <td data-label="প্রাসঙ্গিক টীকা">অধ্যায় ১ পদার্থবিজ্ঞানের ধারণা ও অধ্যায় ২ ভৌত রাশি ও পরিমাপ</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty-table-note" id="empty-summary">আপনার অনুসন্ধানের সঙ্গে মিল পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন।</div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="accordion-box">
+        <h3 class="subhead">বিস্তারিত আলোচনা</h3>
+        <div class="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. পদার্থবিজ্ঞানের প্রধান শাখাসমূহ ও আধুনিক পদার্থবিজ্ঞান</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>পদার্থবিজ্ঞানের উল্লেখযোগ্য শাখাগুলোর মধ্যে রয়েছে: <strong>বলবিজ্ঞান</strong> (গতিবিদ্যা ও বলের প্রভাব), <strong>তাপবিজ্ঞান</strong> (তাপ ও তাপীয় শক্তির ব্যবহার), <strong>শব্দবিজ্ঞান</strong> (শব্দের গঠন, গতি ও প্রভাব), <strong>আলোকবিজ্ঞান</strong> (আলোকীয় ঘটনা ও প্রতিফলন), <strong>চুম্বকবিজ্ঞান</strong> (চুম্বকের গঠন ও ব্যবহার), <strong>তড়িৎবিজ্ঞান</strong> (তড়িৎ প্রবাহ ও এর প্রভাব), <strong>কোয়ান্টাম পদার্থবিজ্ঞান</strong> (অণু-পরমাণু স্তরের আচরণ) এবং <strong>নিউক্লীয় পদার্থবিজ্ঞান</strong> (পরমাণুর কেন্দ্রীয় ঘটনা)।</p>
+              <p>আধুনিক পদার্থবিজ্ঞানে আলোচ্য প্রধান বিষয়সমূহ: এক্স-রে (X-ray), রেডিওঅ্যাকটিভিটি (Radioactivity), আপেক্ষিকতা তত্ত্ব (Theory of Relativity), কোয়ান্টাম বলবিদ্যা, পারমাণবিক ও নিউক্লীয় পদার্থবিজ্ঞান, কণা পদার্থবিজ্ঞান, জ্যোতির্পদার্থবিজ্ঞান, মহাবিশ্ববিজ্ঞান, কোয়ান্টাম ক্ষেত্র তত্ত্ব, কনডেন্সড ম্যাটার ফিজিক্স ও স্ট্রিং তত্ত্ব।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. পরিমাপের ত্রুটি, নির্ভুলতা ও সূক্ষ্মতার পার্থক্য</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>ত্রুটির ৫টি ধরন:</strong> যান্ত্রিক ত্রুটি, পর্যবেক্ষণগত ত্রুটি, ব্যক্তিগত ত্রুটি, দৈব ত্রুটি (random error) এবং পদ্ধতিগত ত্রুটি (systematic error)।</li>
+                <li><strong>নির্ভুলতা (Accuracy):</strong> পরিমাপকৃত মান প্রকৃত মানের কতটা কাছাকাছি তা বোঝায়।</li>
+                <li><strong>সূক্ষ্মতা (Precision):</strong> বারবার পরিমাপ করে পরস্পরের কতটা কাছাকাছি বা একই মান পাওয়া যায় তা বোঝায়।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. প্রস্তুতির দ্রুত কৌশল: মৌলিক বনাম লব্ধ চেনার উপায়</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>৭টি মৌলিক একক মনে রাখার কৌশল: <strong>“মিঠু কিনে সেমাই, অমল কেনে মোয়া-ক্যান্ডি”</strong> — মিঠু = মিটার, কিনে = কিলোগ্রাম, সেমাই = সেকেন্ড, অমল = অ্যাম্পিয়ার, কেনে = কেলভিন, মোয়া = মোল, ক্যান্ডি = ক্যান্ডেলা। তালিকায় জুল, নিউটন বা ওয়াট দেখলেই বুঝবেন এগুলো মৌলিক নয়, বরং লব্ধ একক।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">বিসিএস পদার্থবিজ্ঞানে ভালো করতে হলে ৭টি মৌলিক একক, লব্ধ একক-মাত্রা, রূপান্তর সূত্র ও পরিমাপক যন্ত্রের নাম নির্ভুলভাবে আয়ত্ত করতে হবে।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: ভৌত রাশি ও একক ==================== -->
+    <section class="section-panel" id="panel-quantities" aria-labelledby="tab-btn-quantities">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">ভৌত রাশি, মৌলিক-লব্ধ একক, মাত্রা ও স্কেলার-ভেক্টর</h2>
+          <span class="section-badge">অংশ ০২ · ভৌত রাশি</span>
+        </div>
+        <p class="prose-short">
+          ভৌত জগতে যা কিছু প্রত্যক্ষ বা পরোক্ষভাবে সংখ্যা দিয়ে পরিমাপ করা যায়, তাকে ভৌত রাশি বলে। গঠন বা উৎসের ভিত্তিতে রাশি ২ প্রকার (মৌলিক ও লব্ধ) এবং দিক বিবেচনায় ২ প্রকার (স্কেলার ও ভেক্টর)।
+        </p>
+        <div class="two-col-grid">
+          <div class="mini-card">
+            <h3 class="mini-card-title">স্কেলার রাশি (শুধু মান)</h3>
+            <p>ভর, দৈর্ঘ্য, দূরত্ব, সময়, দ্রুতি, কাজ, শক্তি, ক্ষমতা, তাপমাত্রা এবং তড়িৎপ্রবাহ (দিক থাকলেও ভেক্টর যোগ মেনে চলে না)।</p>
+          </div>
+          <div class="mini-card">
+            <h3 class="mini-card-title">ভেক্টর রাশি (মান + দিক)</h3>
+            <p>সরণ, বেগ, ত্বরণ, বল, ওজন, ভরবেগ, তড়িৎ প্রাবল্য। ভেক্টরকে উপাংশে ভাগ করা যায় এবং এর যোগ সাধারণ বীজগণিত মেনে চলে না।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout" data-block="exam-box">
+        <div class="exam-callout-head">
+          <span class="exam-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            পরীক্ষায় আসে
+          </span>
+          <span class="dossier-meta">ভৌত রাশি ও মাত্রা থেকে পরীক্ষায় আসার মতো তথ্য</span>
+        </div>
+        <ul class="exam-list">
+          <li><strong>MKS পদ্ধতিতে ভরের একক:</strong> কিলোগ্রাম (kg); CGS পদ্ধতিতে গ্রাম (g) এবং FPS পদ্ধতিতে পাউন্ড (lb)। <span class="exam-tag">৩৩তম বিসিএস</span></li>
+          <li><strong>SI পদ্ধতি (১৯৬০ সালে গৃহীত):</strong> ৭টি মৌলিক একক + ২টি সম্পূরক একক (কোণের একক রেডিয়ান ও ঘনকোণের একক স্টেরেডিয়ান)। <span class="exam-tag">গুরুত্বপূর্ণ</span></li>
+          <li><strong>মাত্রাহীন রাশি:</strong> কোণ (রেডিয়ান), ঘনকোণ (স্টেরেডিয়ান) ও আপেক্ষিক ঘনত্ব — এদের মাত্রা <span class="digit">[M⁰L⁰T⁰]</span>। <span class="exam-tag">সূত্র সতর্কতা</span></li>
+          <li><strong>তড়িৎপ্রবাহ ও নাল ভেক্টর:</strong> তড়িৎপ্রবাহের দিক থাকলেও এটি স্কেলার রাশি; কোনো ভেক্টরের শীর্ষবিন্দু ও পাদবিন্দু একই হলে তাকে নাল ভেক্টর বলে। <span class="exam-tag">ধারণাগত প্রশ্ন</span></li>
+        </ul>
+      </div>
+
+      <div class="section-card" data-block="flashcards">
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        <div class="flashcard-grid" id="fc-quantities"></div>
+      </div>
+
+      <div class="section-card" data-block="table-box">
+        <h3 class="subhead">৭টি মৌলিক রাশি এবং গুরুত্বপূর্ণ লব্ধ রাশির একক ও মাত্রা</h3>
+        <div class="search-box-wrap">
+          <label class="search-label" for="search-quantities">রাশি, একক বা মাত্রা দিয়ে খুঁজুন:</label>
+          <div class="search-input-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="text" class="search-input" id="search-quantities" placeholder="যেমন: ক্যান্ডেলা, নিউটন, টেসলা, [MLT⁻²]..." oninput="filterTable('quantities')">
+            <span class="search-count digit" id="count-quantities">২৫টি সারি</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="facts-table" id="table-quantities">
+            <thead>
+              <tr>
+                <th>রাশির নাম (ধরন)</th>
+                <th>SI একক ও প্রতীক</th>
+                <th>মাত্রা / CGS-FPS</th>
+                <th>সংজ্ঞা ও বিশেষ টীকা</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="রাশির নাম">দৈর্ঘ্য (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">মিটার (m)</td>
+                <td data-label="মাত্রা / CGS-FPS">[L] · CGS: cm · FPS: ft</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">আলো <span class="digit">১/২৯৯৭৯২৪৫৮</span> সেকেন্ডে যতদূর যায়</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">ভর (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">কিলোগ্রাম (kg)</td>
+                <td data-label="মাত্রা / CGS-FPS">[M] · CGS: g · FPS: lb</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">MKS ও SI দুই পদ্ধতিতেই ভরের একক (৩৩তম বিসিএস)</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">সময় (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">সেকেন্ড (s)</td>
+                <td data-label="মাত্রা / CGS-FPS">[T] · CGS ও FPS: s</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">সিজিয়াম-<span class="digit">১৩৩</span> পরমাণুর কম্পনের ভিত্তিতে সংজ্ঞায়িত</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">তড়িৎপ্রবাহ (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">অ্যাম্পিয়ার (A)</td>
+                <td data-label="মাত্রা / CGS-FPS">[I] · CGS: ab-amp</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">দিক থাকলেও ভেক্টর যোগ না মানায় এটি স্কেলার রাশি</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">তাপমাত্রা (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">কেলভিন (K)</td>
+                <td data-label="মাত্রা / CGS-FPS">[Θ] · CGS: °C</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">০ K</span> = পরম শূন্য তাপমাত্রা (৪৪তম বিসিএস)</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">পদার্থের পরিমাণ (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">মোল (mol)</td>
+                <td data-label="মাত্রা / CGS-FPS">[N] · CGS: mol</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">৬.০২২×১০²³</span> টি কণা (অ্যাভোগাড্রো সংখ্যা)</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">দীপন তীব্রতা (মৌলিক)</td>
+                <td data-label="SI একক ও প্রতীক">ক্যান্ডেলা (cd)</td>
+                <td data-label="মাত্রা / CGS-FPS">[J] · CGS: স্টিলব/ক্যান্ডেলা</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">আলোর উৎসের ঔজ্জ্বল্য বোঝায়</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">বল (লব্ধ · ভেক্টর)</td>
+                <td data-label="SI একক ও প্রতীক">নিউটন (N)</td>
+                <td data-label="মাত্রা / CGS-FPS">[MLT⁻²] · CGS: ডাইন · FPS: পাউন্ডাল</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">১ N = ১০⁵ ডাইন</span>; ওজনের এককও নিউটন</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">কাজ / শক্তি / তাপ / টর্ক (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">জুল (J) · টর্ক: N·m</td>
+                <td data-label="মাত্রা / CGS-FPS">[ML²T⁻²] · CGS: আর্গ</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">১ J = ১০⁷ আর্গ</span>; <span class="digit">১ cal = ৪.২ J</span> (৪.১৮৪ J)</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">ক্ষমতা (লব্ধ · স্কেলার)</td>
+                <td data-label="SI একক ও প্রতীক">ওয়াট (W)</td>
+                <td data-label="মাত্রা / CGS-FPS">[ML²T⁻³]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">১ অশ্বক্ষমতা (HP) = ৭৪৬ W</span>; ক্ষমতা = বল × বেগ</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">চাপ (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">প্যাসকেল (Pa = N/m²)</td>
+                <td data-label="মাত্রা / CGS-FPS">[ML⁻¹T⁻²]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">১ atm = ১.০১৩×১০⁵ Pa</span>; <span class="digit">১ bar = ১০⁵ Pa</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">বেগ / দ্রুতি (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">মিটার/সেকেন্ড (m/s)</td>
+                <td data-label="মাত্রা / CGS-FPS">[LT⁻¹]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">বেগ ভেক্টর রাশি; দ্রুতি স্কেলার রাশি</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">ত্বরণ (লব্ধ · ভেক্টর)</td>
+                <td data-label="SI একক ও প্রতীক">মিটার/সেকেন্ড² (m/s²)</td>
+                <td data-label="মাত্রা / CGS-FPS">[LT⁻²]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">g = ৯.৮১ m/s² = ৯৮০ cm/s² = ৩২ ft/s²</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">ঘনত্ব (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">kg/m³</td>
+                <td data-label="মাত্রা / CGS-FPS">[ML⁻³]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">পানির ঘনত্ব <span class="digit">১০০০ kg/m³</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">ভরবেগ ও বলের ঘাত (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">kg·m/s</td>
+                <td data-label="মাত্রা / CGS-FPS">[MLT⁻¹]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">ভরবেগ <span class="digit">p = mv</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">কম্পাঙ্ক (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">হার্জ (Hz / s⁻¹)</td>
+                <td data-label="মাত্রা / CGS-FPS">[T⁻¹]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">প্রতি সেকেন্ডে কম্পন সংখ্যা</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">তড়িৎ আধান / চার্জ (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">কুলম্ব (C)</td>
+                <td data-label="মাত্রা / CGS-FPS">[IT] বা [AT]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">Q = It</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">বিভব ও তড়িচ্চালক বল (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">ভোল্ট (V)</td>
+                <td data-label="মাত্রা / CGS-FPS">[ML²T⁻³I⁻¹]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">V = W/Q</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">রোধ / তড়িৎ পরিবাহিতা (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">ওহম (Ω) / সিমেন্স (S)</td>
+                <td data-label="মাত্রা / CGS-FPS">রোধ: [ML²T⁻³I⁻²]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">পরিবাহিতা = ১/রোধ; পুরনো নাম <span class="digit">mho</span></td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">তড়িৎ ধারকত্ব / আবেশ (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">ফ্যারাড (F) / হেনরি (H)</td>
+                <td data-label="মাত্রা / CGS-FPS">লব্ধ তড়িৎ একক</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">ধারকত্ব = ফ্যারাড; তড়িৎ আবেশ = হেনরি</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">চৌম্বক ফ্লাক্স / চৌম্বক আবেশ</td>
+                <td data-label="SI একক ও প্রতীক">ওয়েবার (Wb) / টেসলা (T)</td>
+                <td data-label="মাত্রা / CGS-FPS">CGS (ক্ষেত্র): গাউস</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">ওয়েবার = চৌম্বক ফ্লাক্স; টেসলা = চৌম্বক আবেশ/ক্ষেত্র</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">আলোক প্রবাহ / আলোকসজ্জা</td>
+                <td data-label="SI একক ও প্রতীক">লুমেন (lm) / লাক্স (lx)</td>
+                <td data-label="মাত্রা / CGS-FPS">লুমেন বনাম লাক্স</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">লুমেন = আলোক ফ্লাক্স/প্রবাহ; লাক্স = আলোকসজ্জা (Illuminance)</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">লেন্সের ক্ষমতা (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">ডায়প্টার (D / m⁻¹)</td>
+                <td data-label="মাত্রা / CGS-FPS">[L⁻¹]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা"><span class="digit">P = ১/f</span> (ফোকাস দূরত্ব মিটারে)</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">তেজস্ক্রিয়তা ও এক্স-রে (লব্ধ)</td>
+                <td data-label="SI একক ও প্রতীক">বেকেরেল (Bq) · এক্স-রে: রন্টজেন</td>
+                <td data-label="মাত্রা / CGS-FPS">তেজস্ক্রিয়তার পুরনো একক কুরি (Ci)</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">শব্দের তীব্রতা: <span class="digit">W/m²</span>; লেভেল: ডেসিবেল (dB) [বেল-এর ১/১০]</td>
+              </tr>
+              <tr>
+                <td data-label="রাশির নাম">আপেক্ষিক তাপ / সুপ্ত তাপ / সান্দ্রতা</td>
+                <td data-label="SI একক ও প্রতীক"><span class="digit">J·kg⁻¹·K⁻¹</span> / <span class="digit">J·kg⁻¹</span> / পয়েজ</td>
+                <td data-label="মাত্রা / CGS-FPS">[L²T⁻²Θ⁻¹] / [L²T⁻²]</td>
+                <td data-label="সংজ্ঞা ও বিশেষ টীকা">সান্দ্রতা (Viscosity)-এর প্রচলিত একক Poise</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty-table-note" id="empty-quantities">কোনো রাশি বা একক খুঁজে পাওয়া যায়নি।</div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="accordion-box">
+        <h3 class="subhead">বিস্তারিত নোট ও সূত্রের সতর্কতা</h3>
+        <div class="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. নোটের দুটি গুরুত্বপূর্ণ লেবেল ও মাত্রা সংশোধন</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>চৌম্বক ফ্লাক্স:</strong> কোনো নোটে “ত্বরিত চৌম্বক ফ্লাক্স” লেখা থাকলেও “ত্বরিত” শব্দটি অপ্রাসঙ্গিক; সঠিক নাম <strong>চৌম্বক ফ্লাক্স (Magnetic Flux)</strong>, যার একক ওয়েবার (Wb)।</li>
+                <li><strong>আলোকসজ্জা বনাম দীপন তীব্রতা:</strong> লাক্স (lx) হলো <strong>আলোকসজ্জা বা প্রদীপ্তি (Illuminance)</strong>-এর একক; আর “দীপন তীব্রতা” (Luminous Intensity)-এর মৌলিক SI একক হলো <strong>ক্যান্ডেলা (cd)</strong>।</li>
+                <li><strong>মাত্রাহীন রাশি সতর্কতা:</strong> কোণ ও আপেক্ষিক ঘনত্ব প্রকৃত অর্থেই মাত্রাহীন (<span class="digit">[M⁰L⁰T⁰]</span>); কোনো কোনো ছাপানো নোটে “আপেক্ষিক রোধ” লেখা থাকলেও তা প্রমিত মাত্রাহীন রাশি নয় (সম্ভবত আপেক্ষিক গুরুত্ব-এর জট পাকানো রূপ)।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. সম্পূরক একক: রেডিয়ান ও স্টেরেডিয়ান (১৯৯৫ সালের পরিবর্তন)</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>১৯৬০ সালে গৃহীত SI পদ্ধতিতে ৭টি মৌলিক এককের পাশাপাশি ২টি সম্পূরক একক ছিল: দ্বিমাত্রিক কোণের একক <strong>রেডিয়ান (rad)</strong> এবং ত্রিমাত্রিক ঘনকোণের একক <strong>স্টেরেডিয়ান (sr)</strong>। ১৯৯৫ সাল থেকে এগুলোকে “সম্পূরক” শ্রেণিতে না রেখে মাত্রাহীন লব্ধ একক হিসেবে শ্রেণিবদ্ধ করা হয়েছে; তবে বিসিএস পরীক্ষায় এখনো “সম্পূরক একক ২টি” হিসেবেই প্রশ্ন আসে।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. ভেক্টরের লব্ধি, উপাংশ ও ভেক্টরসংক্রান্ত পরীক্ষিত তথ্য</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>দুই বা ততোধিক ভেক্টর রাশি যোগ করলে যে ভেক্টর পাওয়া যায় তাকে <strong>লব্ধি</strong> বলে, আর যেসব ভেক্টর যোগ করে লব্ধি পাওয়া যায় সেগুলোকে <strong>উপাংশ</strong> বলে। মনে রাখবেন: ভেক্টরকে উপাংশে ভাগ করা যায় না — এই উক্তিটি ভুল; এবং ভেক্টরের যোগ-বিয়োগ সাধারণ বীজগণিত মেনে চলে না।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">SI পদ্ধতিতে মৌলিক রাশি ৭টি এবং বাকি সব রাশি লব্ধ; তড়িৎপ্রবাহের দিক থাকলেও তা স্কেলার রাশি, আর কোণ ও আপেক্ষিক ঘনত্ব মাত্রাহীন রাশি।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: রূপান্তর ও সূচক ==================== -->
+    <section class="section-panel" id="panel-conversions" aria-labelledby="tab-btn-conversions">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">একক পদ্ধতি, দশের সূচক (Prefix) এবং ক্ষুদ্র-বৃহৎ রূপান্তর</h2>
+          <span class="section-badge">অংশ ০৩ · রূপান্তর ও সূচক</span>
+        </div>
+        <p class="prose-short">
+          রাশি পরিমাপের প্রচলিত পদ্ধতি তিনটি: CGS (সেন্টিমিটার-গ্রাম-সেকেন্ড), FPS বা ব্রিটিশ (ফুট-পাউন্ড-সেকেন্ড) এবং MKS বা SI (মিটার-কিলোগ্রাম-সেকেন্ড)। বিসিএস পরীক্ষায় এক পদ্ধতি থেকে অন্য পদ্ধতিতে রূপান্তর ও জ্যোতির্বিদ্যার বৃহৎ একক বারবার আসে।
+        </p>
+
+        <div class="two-col-grid">
+          <div class="mini-card">
+            <h3 class="mini-card-title">তিন পদ্ধতির তুলনা (বল ও কাজ)</h3>
+            <p><strong>MKS/SI:</strong> বল = নিউটন, কাজ = জুল।<br><strong>CGS:</strong> বল = ডাইন, কাজ = আর্গ।<br><strong>FPS:</strong> বল = পাউন্ডাল, ভর = পাউন্ড।</p>
+          </div>
+          <div class="mini-card">
+            <h3 class="mini-card-title">বিদ্যুৎ ও পরমাণু জগতের একক</h3>
+            <p><span class="digit">১ eV = ১.৬×১০⁻¹⁹ J</span>; <span class="digit">১ kWh = ৩.৬×১০⁶ J</span>; <span class="digit">১ amu = ১.৬৬×১০⁻²⁷ kg</span> (<span class="digit">১.৬৬×১০⁻²⁴ g</span>); আলোর গতি <span class="digit">৩×১০⁸ m/s</span>।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout" data-block="exam-box">
+        <div class="exam-callout-head">
+          <span class="exam-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            পরীক্ষায় আসে
+          </span>
+          <span class="dossier-meta">সবচেয়ে বেশি আসা রূপান্তর ও সূচক</span>
+        </div>
+        <ul class="exam-list">
+          <li><strong>দূরত্বের সবচেয়ে বড় একক:</strong> পারসেক (<span class="digit">১ পারসেক = ৩.২৬ আলোকবর্ষ = ৩.০৮৩×১০¹³ km</span>); <span class="digit">১ আলোকবর্ষ ≈ ৯.৪৬×১০¹⁵ m</span>। <span class="exam-tag">৪১তম বিসিএস</span></li>
+          <li><strong>১ মিটার সমান কত ইঞ্চি:</strong> <span class="digit">৩৯.৩৭ ইঞ্চি</span> (প্রায়); এবং <span class="digit">১ বর্গ ইঞ্চি = ৬.৪৫ বর্গ সে.মি.</span> (প্রায়)। <span class="exam-tag">১১, ২৫ ও ১৫তম বিসিএস</span></li>
+          <li><strong>১ কুইন্টাল ও মেট্রিক টন:</strong> <span class="digit">১ কুইন্টাল = ১০০ কেজি</span>; <span class="digit">১ মেট্রিক টন = ১০০০ কেজি</span>; <span class="digit">১ মণ = ৩৭.৩২ কেজি</span>। <span class="exam-tag">১৪তম বিসিএস</span></li>
+          <li><strong>তালিকার সবচেয়ে ছোট একক:</strong> অ্যাটোমিটার (<span class="digit">১০⁻¹⁸ m</span>); পরমাণুর আকার ও X-রে তরঙ্গদৈর্ঘ্য মাপা হয় অ্যাংস্ট্রমে (<span class="digit">১ Å = ১০⁻¹⁰ m</span>)। <span class="exam-tag">অতি গুরুত্বপূর্ণ</span></li>
+        </ul>
+      </div>
+
+      <div class="section-card" data-block="flashcards">
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        <div class="flashcard-grid" id="fc-conversions"></div>
+      </div>
+
+      <div class="section-card" data-block="table-box">
+        <h3 class="subhead">দশের সূচক (Prefix), ক্ষুদ্র-বৃহৎ একক এবং ব্যবহারিক রূপান্তর</h3>
+        <div class="search-box-wrap">
+          <label class="search-label" for="search-conversions">সূচক বা এককের নাম লিখে খুঁজুন:</label>
+          <div class="search-input-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="text" class="search-input" id="search-conversions" placeholder="যেমন: ফেমটো, গিগা, নটিক্যাল, একর, পারসেক..." oninput="filterTable('conversions')">
+            <span class="search-count digit" id="count-conversions">২১টি সারি</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="facts-table" id="table-conversions">
+            <thead>
+              <tr>
+                <th>উপসর্গ / একক</th>
+                <th>মান / উৎপাদক</th>
+                <th>ব্যবহার / তুল্য সম্পর্ক</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="উপসর্গ / একক">অ্যাটো (atto, a)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻¹⁸</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">অ্যাটোমিটার (<span class="digit">১০⁻¹⁸ m</span>) তালিকার সবচেয়ে ছোট একক</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">ফেমটো / ফার্মি (femto, f)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻¹⁵</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">নিউক্লিয়াসের আকার পরিমাপ (<span class="digit">১ fm = ১০⁻¹⁵ m</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">পিকো (pico, p)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻¹²</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">যেমন: <span class="digit">১ pF = ১০⁻¹² F</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">অ্যাংস্ট্রম (Å)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻¹⁰ m</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">পরমাণুর আকার ও X-রে তরঙ্গদৈর্ঘ্য পরিমাপ</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">ন্যানো / মিলিমাইক্রন (nano, n)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻⁹</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">দৃশ্যমান আলো <span class="digit">৪০০–৭০০ nm</span>; <span class="digit">১ ns = ১০⁻⁹ s</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">মাইক্রো / মাইক্রন (micro, µ)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻⁶</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">ব্যাকটেরিয়ার আকার পরিমাপ (<span class="digit">১ µm = ১০⁻⁶ m</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">মিলি (m) / সেন্টি (c) / ডেসি (d)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁻³</span> / <span class="digit">১০⁻²</span> / <span class="digit">১০⁻¹</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ m = ১০০ cm = ১০০০ mm</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">ডেকা (da) / হেক্টো (h) / কিলো (k)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০¹</span> / <span class="digit">১০²</span> / <span class="digit">১০³</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ kg = ১০³ g</span>; <span class="digit">১ hPa = ১০² Pa</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">মেগা (M) / গিগা (G) / টেরা (T)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০⁶</span> / <span class="digit">১০⁹</span> / <span class="digit">১০¹²</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ MW = ১০⁶ W</span>; <span class="digit">১ GJ = ১০⁹ J</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">পেটা (P) / এক্সা (E)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১০¹⁵</span> / <span class="digit">১০¹⁸</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ Pm = ১০¹⁵ m</span>; <span class="digit">১ Em = ১০¹⁸ m</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">অ্যাস্ট্রোনমিক্যাল ইউনিট (AU)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">≈ ১.৫×১০¹¹ m</span> (<span class="digit">১.৪৯৫×১০⁸ km</span>)</td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">সূর্য ও পৃথিবীর গড় দূরত্ব</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">আলোকবর্ষ (light-year)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">≈ ৯.৪৬×১০¹⁵ m</span> (<span class="digit">৯.৪৬১×১০¹² km</span>)</td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">দূরত্বের একক (সময়ের নয়); এক বছরে আলো যতদূর যায়</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">পারসেক (pc)</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">৩.২৬ আলোকবর্ষ</span> (<span class="digit">৩.০৮৩×১০¹³ km</span>)</td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">দূরত্বের সবচেয়ে বড় জ্যোতির্বিদ্যার একক</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">দৈর্ঘ্যের ব্রিটিশ ও মেট্রিক সম্পর্ক</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ ফুট = ১২ ইঞ্চি</span>; <span class="digit">১ ইঞ্চি = ২.৫৪ সে.মি.</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ গজ = ৩ ফুট = ০.৯১৪৪ মি.</span>; <span class="digit">১ মিটার = ৩৯.৩৭ ইঞ্চি</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">মাইল, ফার্লং ও নটিক্যাল মাইল</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ মাইল = ১.৬১ কি.মি.</span>; <span class="digit">১ কি.মি. = ০.৬২ মাইল</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ মাইল = ১৭৬০ গজ = ৮ ফার্লং</span> (<span class="digit">১ ফার্লং = ২২০ গজ</span>); <span class="digit">১ নটিক্যাল মাইল = ৬০৮০ ফুট = ১৮৫৩.১৮ মি.</span> (<span class="digit">১.৮৫৩ কি.মি.</span>)</td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">ভরের ব্যবহারিক একক</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ কেজি = ২.২০ পাউন্ড</span>; <span class="digit">১ পাউন্ড = ০.৪৫৪৫ কেজি</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ কুইন্টাল = ১০০ কেজি</span>; <span class="digit">১ মেট্রিক টন = ১০০০ কেজি</span>; <span class="digit">১ সের = ০.৯৩ কেজি</span>; <span class="digit">১ মণ = ৩৭.৩২ কেজি</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">ক্ষেত্রফলের একক</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ হেক্টর = ১০,০০০ বর্গমি. = ২.৪৭ একর</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ একর = ৪৩,৫৬০ বর্গফুট</span>; <span class="digit">১ কাঠা = ৭২০ বর্গফুট</span>; <span class="digit">১ বর্গ ইঞ্চি = ৬.৪৫ বর্গ সে.মি.</span>; <span class="digit">১ বর্গ গজ = ০.৮৪ বর্গ মিটার</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">আয়তনের একক</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ m³ = ১০০০ dm³ = ১০০০ লিটার</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ ঘন সে.মি. (cc) = ১ মিলিলিটার</span>; <span class="digit">১ গ্যালন = ৪.৫৫ লিটার</span>; <span class="digit">১ লিটার = ১০⁻³ m³</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">চাপের এককের সম্পর্ক</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ atm = ১০১৩২৫ Pa</span> (<span class="digit">১.০১৩×১০⁵ Pa</span>)</td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">৭৬ cm Hg = ৭৬০ mm Hg = ০.৭৬ m Hg</span>; <span class="digit">১ bar = ১০⁵ Pa</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">বল ও কাজের একক রূপান্তর</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ N = ১০⁵ ডাইন</span>; <span class="digit">১ J = ১০⁷ আর্গ</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক"><span class="digit">১ cal = ৪.২ J</span> (সঠিক <span class="digit">৪.১৮৪ J</span>); <span class="digit">১ eV = ১.৬×১০⁻¹⁹ J</span></td>
+              </tr>
+              <tr>
+                <td data-label="উপসর্গ / একক">ক্ষমতা ও বৈদ্যুতিক শক্তির রূপান্তর</td>
+                <td data-label="মান / উৎপাদক"><span class="digit">১ HP = ৭৪৬ W</span>; <span class="digit">১ kWh = ৩.৬×১০⁶ J</span></td>
+                <td data-label="ব্যবহার / তুল্য সম্পর্ক">শক্তির একক kWh (কিলোওয়াট-ঘণ্টা), ক্ষমতার একক ওয়াট বা অশ্বক্ষমতা</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="empty-table-note" id="empty-conversions">আপনার খোঁজা একক বা সূচক পাওয়া যায়নি।</div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="accordion-box">
+        <h3 class="subhead">বিস্তারিত নোট</h3>
+        <div class="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. ক্ষুদ্র থেকে বৃহৎ দূরত্বের ক্রম ও জ্যোতির্বিদ্যায় ব্যবহার</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>ক্ষুদ্রতম থেকে বৃহত্তম ক্রম: <strong>অ্যাটোমিটার (<span class="digit">১০⁻¹⁸ m</span>) &lt; ফেমটোমিটার/ফার্মি (<span class="digit">১০⁻¹⁵ m</span>) &lt; পিকোমিটার (<span class="digit">১০⁻¹² m</span>) &lt; অ্যাংস্ট্রম (<span class="digit">১০⁻¹⁰ m</span>) &lt; ন্যানোমিটার (<span class="digit">১০⁻⁹ m</span>) &lt; মাইক্রন (<span class="digit">১০⁻⁶ m</span>)</strong>।</p>
+              <p>মহাজাগতিক দূরত্বের ক্রম: <strong>অ্যাস্ট্রোনমিক্যাল ইউনিট (AU) &lt; আলোকবর্ষ (ly) &lt; পারসেক (pc)</strong>। ১ পারসেক সমান ৩.২৬ আলোকবর্ষ।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. তাপমাত্রার স্কেল রূপান্তর: সেলসিয়াস, ফারেনহাইট ও কেলভিন</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>তিন স্কেলের সম্পর্ক: <strong><span class="digit">C/৫ = (F - ৩২)/৯ = (K - ২৭৩)/৫</span></strong>। SI পদ্ধতিতে তাপমাত্রার একক কেলভিন (K) এবং CGS পদ্ধতিতে ডিগ্রি সেলসিয়াস (°C)।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">দশের সূচকে অ্যাটো (<span class="digit">১০⁻¹⁸</span>) থেকে এক্সা (<span class="digit">১০¹⁸</span>) পর্যন্ত গুণিতক এবং পারসেক, আলোকবর্ষ, HP, kWh ও ১ মিটার = ৩৯.৩৭ ইঞ্চি রূপান্তর পরীক্ষায় বারবার আসে।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: পরিমাপক যন্ত্রপাতি ==================== -->
+    <section class="section-panel" id="panel-instruments" aria-labelledby="tab-btn-instruments">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">পরিমাপক যন্ত্রপাতি, স্লাইড ক্যালিপার্স ও স্ক্রু-গজ</h2>
+          <span class="section-badge">অংশ ০৪ · পরিমাপক যন্ত্র</span>
+        </div>
+        <p class="prose-short">
+          “কোন যন্ত্র কী মাপে” — এটি বিসিএস সাধারণ বিজ্ঞানের সবচেয়ে উচ্চ-ফলনশীল অংশ। এখানে সূক্ষ্ম দৈর্ঘ্য পরিমাপক যন্ত্রের সূত্রসহ উৎসগুলোতে থাকা সকল যন্ত্রের তালিকা ও বিভ্রান্তিকর জোড়ার সতর্কতা দেওয়া হলো।
+        </p>
+
+        <div class="two-col-grid">
+          <div class="mini-card">
+            <h3 class="mini-card-title">স্লাইড ক্যালিপার্স (ভার্নিয়ার স্কেল)</h3>
+            <p>ফরাসি গণিতবিদ পিয়ের ভার্নিয়ার আবিষ্কার করেন। দৈর্ঘ্য, বাইরের/ভেতরের ব্যাস ও গভীরতা মাপে। ভার্নিয়ার ধ্রুবক <span class="digit">VC = s/n</span> (সাধারণত <span class="digit">০.০১ cm</span> বা <span class="digit">০.১ mm</span>; সর্বনিম্ন মিলিমিটার স্কেলের ক্ষুদ্রতম ভাগ পরিমাপ করে)।</p>
+          </div>
+          <div class="mini-card">
+            <h3 class="mini-card-title">স্ক্রু-গজ ও স্প্রিং নিক্তি</h3>
+            <p>স্ক্রু-গজ তারের ব্যাস ও পাতের পুরুত্ব মাপে; লঘিষ্ঠ গণন <span class="digit">LC = পিচ / বৃত্তাকার স্কেলের মোট ঘর সংখ্যা</span> (সাধারণত <span class="digit">০.০১ mm</span>)। স্প্রিং নিক্তি স্প্রিংয়ের প্রসারণ ওজনের সমানুপাতিক নীতিতে বস্তুর ওজন মাপে।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-callout" data-block="exam-box">
+        <div class="exam-callout-head">
+          <span class="exam-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            পরীক্ষায় আসে
+          </span>
+          <span class="dossier-meta">সর্বাধিক পুনরাবৃত্তি হওয়া ৫টি যন্ত্র</span>
+        </div>
+        <ul class="exam-list">
+          <li><strong>ট্যাকোমিটার:</strong> উড়োজাহাজের গতি (মূলত ইঞ্জিনের ঘূর্ণন গতি RPM) নির্ণায়ক যন্ত্র। <span class="exam-tag">৪৫, ২৩, ২২, ১০ম বিসিএস</span></li>
+          <li><strong>হাইগ্রোমিটার বনাম হাইড্রোমিটার:</strong> হাইগ্রোমিটার বাতাসের আর্দ্রতা মাপে; হাইড্রোমিটার তরলের আপেক্ষিক গুরুত্ব বা ঘনত্ব মাপে। <span class="exam-tag">৪০তম বিসিএস</span></li>
+          <li><strong>তড়িৎবীক্ষণ যন্ত্র বনাম অক্সানোমিটার:</strong> তড়িৎবীক্ষণ যন্ত্র বস্তুতে আধানের অস্তিত্ব নির্ণয় করে; অক্সানোমিটার (ও ক্রেসকোগ্রাফ) উদ্ভিদের বৃদ্ধি নির্ণয় করে। <span class="exam-tag">৩৫ ও ৩২তম বিসিএস</span></li>
+          <li><strong>ফ্যাদোমিটার বনাম সিসমোগ্রাফ:</strong> ফ্যাদোমিটার প্রতিধ্বনি দিয়ে সমুদ্রের গভীরতা মাপে; সিসমোগ্রাফ ভূমিকম্প তরঙ্গ নির্ণয় করে (রিখটার স্কেল মাত্রা মাপে)। <span class="exam-tag">২০ ও ২২তম বিসিএস</span></li>
+        </ul>
+      </div>
+
+      <div class="section-card" data-block="flashcards">
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        <div class="flashcard-grid" id="fc-instruments"></div>
+      </div>
+
+      <div class="section-card" data-block="table-box">
+        <h3 class="subhead">সকল পরিমাপক যন্ত্র ও কাজের সম্পূর্ণ সারণি</h3>
+        <div class="search-box-wrap">
+          <label class="search-label" for="search-instruments">যন্ত্রের নাম বা কী মাপে লিখে খুঁজুন:</label>
+          <div class="search-input-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="text" class="search-input" id="search-instruments" placeholder="যেমন: দুধ, ভূমিকম্প, পৃষ্ঠটান, অক্সিজেন, গভীরতা..." oninput="filterTable('instruments')">
+            <span class="search-count digit" id="count-instruments">৩৬টি সারি</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="facts-table" id="table-instruments">
+            <thead>
+              <tr>
+                <th>যন্ত্রের নাম</th>
+                <th>কী পরিমাপ করে / কাজ</th>
+                <th>বিসিএস / বিশেষ তথ্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="যন্ত্রের নাম">ট্যাকোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">ইঞ্জিনের ঘূর্ণন গতি (RPM); বিসিএস-এ উত্তর: উড়োজাহাজের গতি</td><td data-label="বিসিএস / বিশেষ তথ্য">৪৫, ২৩, ২২, ১০ম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">অডিওমিটার</td><td data-label="কী পরিমাপ করে / কাজ">শব্দের তীব্রতা / শ্রবণশক্তি নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">২৬, ৪৫তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">অডিওফোন</td><td data-label="কী পরিমাপ করে / কাজ">কানে শোনার যন্ত্র (শ্রবণ সহায়ক)</td><td data-label="বিসিএস / বিশেষ তথ্য">অডিওমিটার-এর সাথে গুলিয়ে ফেলবেন না</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">অল্টিমিটার / অ্যালটিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">উচ্চতা (বিমানের উচ্চতা) পরিমাপক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">৩৩তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">হাইগ্রোমিটার / সাইক্রোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">বাতাসের আর্দ্রতা পরিমাপক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">৪০তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">হাইড্রোমিটার / ডেনসিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">তরল পদার্থের ঘনত্ব ও আপেক্ষিক গুরুত্ব নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">হাইগ্রোমিটারের সাথে পার্থক্য মনে রাখুন</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ল্যাক্টোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">দুধের বিশুদ্ধতা, আপেক্ষিক গুরুত্ব ও ঘনত্ব নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">অতি গুরুত্বপূর্ণ</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">তড়িৎবীক্ষণ যন্ত্র</td><td data-label="কী পরিমাপ করে / কাজ">কোনো বস্তুতে আধানের অস্তিত্ব ও প্রকৃতি নির্ণয়</td><td data-label="বিসিএস / বিশেষ তথ্য">৩৫তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">অক্সানোমিটার / ক্রেসকোগ্রাফ</td><td data-label="কী পরিমাপ করে / কাজ">উদ্ভিদের বৃদ্ধি নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">৩২তম বিসিএস (অক্সানোমিটার)</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">সেক্সট্যান্ট</td><td data-label="কী পরিমাপ করে / কাজ">উচ্চতা / দুই বস্তুর মধ্যবর্তী কোণ / গ্রহ-নক্ষত্রের উন্নতি কোণ; বিসিএস-এ উত্তর: সমুদ্রের দ্রাঘিমাংশ</td><td data-label="বিসিএস / বিশেষ তথ্য">৩১তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ফ্যাদোমিটার / ইকো সাউন্ডার</td><td data-label="কী পরিমাপ করে / কাজ">সমুদ্রের গভীরতা নির্ণায়ক (প্রতিধ্বনি দিয়ে)</td><td data-label="বিসিএস / বিশেষ তথ্য">২০তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">সিসমোগ্রাফ / সিসমোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">ভূমিকম্পের তরঙ্গ, দিক ও তীব্রতা নির্ণয়/লিপিবদ্ধকরণ</td><td data-label="বিসিএস / বিশেষ তথ্য">২২তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">রিখটার স্কেল</td><td data-label="কী পরিমাপ করে / কাজ">ভূমিকম্পের মাত্রা বা তীব্রতা পরিমাপক স্কেল</td><td data-label="বিসিএস / বিশেষ তথ্য">সিসমোগ্রাফ তরঙ্গ লিপিবদ্ধ করে</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ব্যারোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">বায়ুমণ্ডলের চাপ নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">আবিষ্কারক: টরেসেলি</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ম্যানোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">আবদ্ধ গ্যাসের চাপ বা চাপের পার্থক্য নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">পৃষ্ঠটান নয় (সতর্কতা দেখুন)</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">টেনসিওমিটার</td><td data-label="কী পরিমাপ করে / কাজ">তরলের পৃষ্ঠটান (surface tension) নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">মানক ব্যবহার</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ওডোমিটার / ট্যাক্সিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">গাড়ির অতিক্রান্ত দূরত্ব (কোনো গাইডে মোটরগাড়ির গতি হিসেবেও আছে)</td><td data-label="বিসিএস / বিশেষ তথ্য">দ্রুতি মাপে স্পিডোমিটার</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">স্পিডোমিটার / ভেলাটোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">গাড়ির দ্রুতি বা বেগ পরিমাপক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">ত্বরণ মাপে অ্যাক্সিলেরোমিটার</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">অ্যানিমোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">বায়ুপ্রবাহের গতিবেগ ও শক্তি নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">আর্দ্রতা নয়, বেগ</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">রেইন গেজ</td><td data-label="কী পরিমাপ করে / কাজ">বৃষ্টি পরিমাপক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">আবহাওয়া পর্যবেক্ষণ</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">হাইড্রোফোন</td><td data-label="কী পরিমাপ করে / কাজ">পানির তলায় শব্দ নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">গুরুত্বপূর্ণ প্রশ্ন</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">স্ফিগমোম্যানোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">মানবদেহের রক্তচাপ মাপার যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">২৩তম বিসিএস</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">পালস অক্সিমিটার / অক্সিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">রক্তে অক্সিজেনের মাত্রা ও হৃদস্পন্দনের হার পরিমাপক</td><td data-label="বিসিএস / বিশেষ তথ্য">একই সাথে দুটি মাপে</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">কার্ডিওগ্রাফ</td><td data-label="কী পরিমাপ করে / কাজ">হৃৎপিণ্ডের গতি নির্ণায়ক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">চিকিৎসা যন্ত্র</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">অ্যামিটার / গ্যালভানোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">অ্যামিটার: তড়িৎ প্রবাহ (A); গ্যালভানোমিটার: বিদ্যুতের উপস্থিতি</td><td data-label="বিসিএস / বিশেষ তথ্য">কারেন্ট ও চার্জ</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ভোল্টমিটার / পটেনশিওমিটার</td><td data-label="কী পরিমাপ করে / কাজ">বৈদ্যুতিক বিভব ও বিভব-পার্থক্য পরিমাপক</td><td data-label="বিসিএস / বিশেষ তথ্য">ভোল্ট এককে মাপে</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ওহমমিটার / ওয়াটমিটার / মাল্টিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">ওহমমিটার: রোধ; ওয়াটমিটার: বিদ্যুৎ শক্তি খরচ; মাল্টিমিটার: বিভব, রোধ ও প্রবাহ</td><td data-label="বিসিএস / বিশেষ তথ্য">সার্কিট পরিমাপ</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ভিসকোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">তরল বা গ্যাস (প্রবাহী)-এর সান্দ্রতা পরিমাপক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">সান্দ্রতার একক Poise</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">পাইরোমিটার / থার্মোমিটার / থার্মোস্ট্যাট</td><td data-label="কী পরিমাপ করে / কাজ">পাইরোমিটার: উচ্চ তাপমাত্রা (বিকিরণে নক্ষত্রের পৃষ্ঠ); থার্মোমিটার: তাপমাত্রা; থার্মোস্ট্যাট: স্থির তাপমাত্রা (ফ্রিজ, ওভেন)</td><td data-label="বিসিএস / বিশেষ তথ্য">ক্যালরিমিটার তাপ শক্তি মাপে</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">গাইগার-মুলার কাউন্টার / ডোসিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">গাইগার-মুলার: রেডিওঅ্যাকটিভ মৌল অনুসন্ধান; ডোসিমিটার: তেজস্ক্রিয় দূষণ পরিমাপ</td><td data-label="বিসিএস / বিশেষ তথ্য">তেজস্ক্রিয়তা</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">ক্রোনোমিটার / স্টপওয়াচ</td><td data-label="কী পরিমাপ করে / কাজ">সূক্ষ্ম সময় পরিমাপক যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">নৌ-চলাচলেও ব্যবহৃত</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">স্ফেরোমিটার / প্লেনিমিটার</td><td data-label="কী পরিমাপ করে / কাজ">স্ফেরোমিটার: তল/লেন্সের বক্রতার ব্যাসার্ধ ও পুরুত্ব; প্লেনিমিটার: ক্ষেত্রফল</td><td data-label="বিসিএস / বিশেষ তথ্য">সূক্ষ্ম জ্যামিতিক মাপ</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">সনোমিটার / বোলোমিটার / ফটোমিটার</td><td data-label="কী পরিমাপ করে / কাজ">সনোমিটার: কম্পাঙ্ক; বোলোমিটার: বিকিরণ; ফটোমিটার: আলোক উৎসের ঔজ্জ্বল্য</td><td data-label="বিসিএস / বিশেষ তথ্য">পরীক্ষার গুরুত্বপূর্ণ জোড়া</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">পেরিস্কোপ / জাইরো কম্পাস</td><td data-label="কী পরিমাপ করে / কাজ">পেরিস্কোপ: সাবমেরিন থেকে উপরের জাহাজ দেখা; জাইরো কম্পাস: জাহাজের দিক নির্ণয়</td><td data-label="বিসিএস / বিশেষ তথ্য">নৌ ও প্রতিরক্ষা</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">RADAR / পলিগ্রাফ</td><td data-label="কী পরিমাপ করে / কাজ">RADAR: রেডিও তরঙ্গে উড্ডীয়মান বস্তুর অবস্থান; পলিগ্রাফ: মিথ্যা ধরার যন্ত্র</td><td data-label="বিসিএস / বিশেষ তথ্য">পলিগ্রাফ আবিষ্কার: জন এ লারসন</td></tr>
+              <tr><td data-label="যন্ত্রের নাম">pH মিটার / ডিফ্র্যাক্টোমিটার / ইনকিউবেটর</td><td data-label="কী পরিমাপ করে / কাজ">pH মিটার: অম্লত্ব ও ক্ষারত্ব; ডিফ্র্যাক্টোমিটার: স্ফটিকের গঠন; ইনকিউবেটর: ডিম থেকে বাচ্চা ফোটানো</td><td data-label="বিসিএস / বিশেষ তথ্য">বিবিধ যন্ত্র</td></tr>
+            </tbody>
+          </table>
+          <div class="empty-table-note" id="empty-instruments">আপনার খোঁজা যন্ত্রটি পাওয়া যায়নি।</div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="accordion-box">
+        <h3 class="subhead">বিস্তারিত নোট ও যন্ত্রসংক্রান্ত সতর্কতা</h3>
+        <div class="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. ম্যানোমিটার বনাম টেনসিওমিটার ও ওডোমিটার বনাম স্পিডোমিটার</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>একটি মূল উৎসে ছাপার সারির বিভ্রাটে “ম্যানোমিটার - তরলের পৃষ্ঠটান” হিসেবে পড়া গেলেও মানক ব্যবহার হলো: <strong>টেনসিওমিটার</strong> তরলের পৃষ্ঠটান মাপে এবং <strong>ম্যানোমিটার</strong> আবদ্ধ গ্যাসের চাপ বা চাপের পার্থক্য মাপে।</p>
+              <p>তেমনি <strong>ওডোমিটার</strong> মূলত গাড়ির অতিক্রান্ত দূরত্ব মাপে (যদিও কোনো কোনো প্রশ্নপত্রে মোটরগাড়ির গতি নির্ণায়ক যন্ত্র হিসেবেও ওডোমিটার এসেছে), আর <strong>স্পিডোমিটার</strong> গাড়ির দ্রুতি বা বেগ মাপে।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. স্লাইড ক্যালিপার্স ও স্ক্রু-গজের গাণিতিক সূত্র</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>ভার্নিয়ার ধ্রুবক (VC):</strong> <span class="digit">s / n</span> — যেখানে <span class="digit">s</span> = প্রধান স্কেলের ক্ষুদ্রতম এক ঘরের মান এবং <span class="digit">n</span> = ভার্নিয়ার স্কেলের মোট ঘর সংখ্যা।</li>
+                <li><strong>লঘিষ্ঠ গণন (LC):</strong> পিচ (বৃত্তাকার স্কেল একবার ঘুরালে রৈখিক সরণ) / বৃত্তাকার স্কেলের মোট ঘর সংখ্যা।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">হাইগ্রো বনাম হাইড্রো, অডিওমিটার বনাম অডিওফোন, সিসমোগ্রাফ বনাম রিখটার এবং টেনসিওমিটার বনাম ম্যানোমিটারের পার্থক্য পরিষ্কার রাখলে যন্ত্র থেকে নম্বর নিশ্চিত।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: বিজ্ঞানী ও আবিষ্কার ==================== -->
+    
+<!-- sci-visual: fig-vernier-381 -->
+<div class="sci-fig" id="fig-vernier-381" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: স্লাইড ক্যালিপার্স (ভার্নিয়ার স্কেল)</h3>
+<svg viewBox="0 0 680 340" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="স্লাইড ক্যালিপার্সের (ভার্নিয়ার স্কেল) চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <!-- main scale -->
+  <rect x="40" y="90" width="560" height="26" rx="4" fill="#f4f6f7" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <g stroke="var(--on-surface,#17181a)" stroke-width="1.5">
+    <line x1="60" y1="90" x2="60" y2="106"/><line x1="110" y1="90" x2="110" y2="106"/><line x1="160" y1="90" x2="160" y2="106"/>
+    <line x1="210" y1="90" x2="210" y2="106"/><line x1="260" y1="90" x2="260" y2="106"/><line x1="310" y1="90" x2="310" y2="106"/>
+    <line x1="360" y1="90" x2="360" y2="106"/><line x1="410" y1="90" x2="410" y2="106"/><line x1="460" y1="90" x2="460" y2="106"/>
+    <line x1="510" y1="90" x2="510" y2="106"/><line x1="560" y1="90" x2="560" y2="106"/>
+  </g>
+  <g fill="var(--on-surface,#17181a)" font-size="11" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>
+    <text x="60" y="82" text-anchor="middle">0</text><text x="110" y="82" text-anchor="middle">1</text>
+    <text x="160" y="82" text-anchor="middle">2</text><text x="210" y="82" text-anchor="middle">3</text>
+    <text x="260" y="82" text-anchor="middle">4</text><text x="310" y="82" text-anchor="middle">5</text>
+    <text x="360" y="82" text-anchor="middle">6</text><text x="410" y="82" text-anchor="middle">7</text>
+    <text x="460" y="82" text-anchor="middle">8</text><text x="510" y="82" text-anchor="middle">9</text>
+    <text x="560" y="82" text-anchor="middle">10</text>
+  </g>
+  <text x="320" y="66" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>প্রধান স্কেল (মিলিমিটার স্কেল)</text>
+  <!-- jaws -->
+  <path d="M 40 116 V 190 H 90 V 116" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="3"/>
+  <path d="M 300 116 V 190 H 250 V 116" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="3"/>
+  <text x="65" y="212" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>স্থির চোয়াল</text>
+  <text x="275" y="212" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>চলমান চোয়াল</text>
+  <!-- vernier scale -->
+  <rect x="180" y="130" width="200" height="22" rx="4" fill="#dceef2" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <g stroke="var(--data-1,#1f4e5f)" stroke-width="1.5">
+    <line x1="200" y1="130" x2="200" y2="142"/><line x1="220" y1="130" x2="220" y2="142"/><line x1="240" y1="130" x2="240" y2="142"/>
+    <line x1="260" y1="130" x2="260" y2="142"/><line x1="280" y1="130" x2="280" y2="142"/><line x1="300" y1="130" x2="300" y2="142"/>
+    <line x1="320" y1="130" x2="320" y2="142"/><line x1="340" y1="130" x2="340" y2="142"/><line x1="360" y1="130" x2="360" y2="142"/>
+  </g>
+  <text x="280" y="172" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ভার্নিয়ার স্কেল (চলমান স্কেল)</text>
+  <!-- measured object -->
+  <rect x="90" y="160" width="160" height="26" rx="13" fill="#fdebd0" stroke="var(--data-2,#d99000)" stroke-width="2"/>
+  <text x="170" y="178" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মাপার বস্তু</text>
+  <text x="340" y="240" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ভার্নিয়ার ধ্রুবক VC = s / n — সাধারণত ০.০১ cm বা ০.১ mm</text>
+  <text x="340" y="264" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>দৈর্ঘ্য, বাইরের/ভেতরের ব্যাস ও গভীরতা মাপে</text>
+  <text x="340" y="288" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>আবিষ্কারক: ফরাসি গণিতবিদ পিয়ের ভার্নিয়ার · VC = মিলিমিটার স্কেলের ক্ষুদ্রতম ভাগ / ভার্নিয়ার ভাগ সংখ্যা</text>
+  <text x="340" y="312" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মোট পাঠ = প্রধান স্কেলের পাঠ + (ভার্নিয়ার সমপাতন × VC)</text>
+</svg>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">প্রধান স্কেলের ক্ষুদ্রতম ভাগের চেয়ে ছোট দৈর্ঘ্য মাপতে ভার্নিয়ার স্কেল ব্যবহৃত হয়</p></div>
+
+
+<!-- sci-visual: fig-screw-spring-381 -->
+<div class="sci-fig" id="fig-screw-spring-381" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: স্ক্রু-গজ ও স্প্রিং নিক্তি</h3>
+<svg viewBox="0 0 680 360" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="স্ক্রু-গজ ও স্প্রিং নিক্তির চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <!-- screw gauge -->
+  <rect x="14" y="14" width="322" height="300" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="175" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>স্ক্রু-গজ</text>
+  <rect x="60" y="90" width="120" height="46" rx="6" fill="#dceef2" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <text x="120" y="118" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ফ্রেম (U-আকৃতি)</text>
+  <line x1="180" y1="113" x2="260" y2="113" stroke="var(--on-surface,#17181a)" stroke-width="4"/>
+  <rect x="260" y="86" width="60" height="54" rx="8" fill="#fdebd0" stroke="var(--data-2,#d99000)" stroke-width="2"/>
+  <text x="290" y="108" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>থিম্বল</text>
+  <text x="290" y="126" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বৃত্তাকার স্কেল</text>
+  <line x1="120" y1="136" x2="120" y2="170" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <line x1="180" y1="136" x2="180" y2="170" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="150" cy="176" r="14" fill="#f4f6f7" stroke="var(--data-2,#d99000)" stroke-width="2"/>
+  <text x="150" y="180" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="10.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>তার</text>
+  <text x="175" y="220" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>লঘিষ্ঠ গণন LC = পিচ / বৃত্তাকার স্কেলের মোট ঘর</text>
+  <text x="175" y="242" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>সাধারণত LC = ০.০১ mm</text>
+  <text x="175" y="266" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>তারের ব্যাস ও পাতের পুরুত্ব মাপে</text>
+  <!-- spring balance -->
+  <rect x="344" y="14" width="322" height="300" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="505" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>স্প্রিং নিক্তি</text>
+  <circle cx="505" cy="70" r="8" fill="none" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <path d="M 505 78 L 505 92 M 495 92 Q 515 102 495 112 Q 515 122 495 132 Q 515 142 495 152 Q 515 162 495 172" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="2.5"/>
+  <line x1="505" y1="172" x2="505" y2="186" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <rect x="480" y="186" width="50" height="34" rx="6" fill="#fdebd0" stroke="var(--data-2,#d99000)" stroke-width="2"/>
+  <text x="505" y="208" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বস্তু</text>
+  <text x="505" y="248" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>স্প্রিংয়ের প্রসারণ ওজনের সমানুপাতিক</text>
+  <text x="505" y="270" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>প্রসারণ দেখে বস্তুর ওজন মাপা যায়</text>
+  <text x="340" y="344" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>স্ক্রু-গজ: সূক্ষ্ম পুরুত্ব/ব্যাস · স্প্রিং নিক্তি: ওজন — দুটোই সূক্ষ্ম পরিমাপের যন্ত্র</text>
+</svg>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">স্ক্রু-গজের পিচ: স্ক্রু এক পাক ঘুরলে যতটুকু এগোয়; লঘিষ্ঠ গণনই যন্ত্রের ক্ষুদ্রতম মাপ</p></div>
+
+<section class="section-panel" id="panel-scientists" aria-labelledby="tab-btn-scientists">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">বিখ্যাত পদার্থবিজ্ঞানী, আবিষ্কার ও কালানুক্রমিক সময়রেখা</h2>
+          <span class="section-badge">অংশ ০৫ · বিজ্ঞানী ও আবিষ্কার</span>
+        </div>
+        <p class="prose-short">
+          আধুনিক পদার্থবিজ্ঞানের ভিত্তি গড়া বিজ্ঞানীদের জন্ম-মৃত্যু, নোবেল পুরস্কার, গুরুত্বপূর্ণ আবিষ্কার এবং কালক্রম বিসিএস প্রিলিমিনারিতে সরাসরি আসে। উৎসগুলোতে উল্লিখিত সকল সন ও আবিষ্কার নিচে সাজানো হয়েছে।
+        </p>
+      </div>
+
+      <div class="exam-callout" data-block="exam-box">
+        <div class="exam-callout-head">
+          <span class="exam-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            পরীক্ষায় আসে
+          </span>
+          <span class="dossier-meta">বিজ্ঞানী ও আবিষ্কারের ৪টি পরীক্ষিত প্রশ্ন</span>
+        </div>
+        <ul class="exam-list">
+          <li><strong>আইনস্টাইন নোবেল পুরস্কার পান:</strong> ১৯২১ সালে, আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য (আপেক্ষিকতা তত্ত্বের জন্য নয়)। <span class="exam-tag">৪১তম বিসিএস</span></li>
+          <li><strong>লেজার (LASER) আবিষ্কারক:</strong> থিওডোর মাইম্যান, ১৯৬০ সালে। <span class="exam-tag">২৪তম বিসিএস</span></li>
+          <li><strong>নিউট্রন ও পারমাণবিক বোমা:</strong> নিউট্রন আবিষ্কার করেন চ্যাডউইক; পারমাণবিক বোমার আবিষ্কারক ওপেনহাইমার (নিউক্লীয় ফিশন: অটো হ্যান ও ফ্রিৎজ স্ট্রাসম্যান)। <span class="exam-tag">২২ ও ১৩তম বিসিএস</span></li>
+          <li><strong>ফনোগ্রাফ ও বিদ্যুৎ ব্যবহারে অবদান:</strong> টমাস আলভা এডিসন (বৈদ্যুতিক বাতি ও ফনোগ্রাফ)। <span class="exam-tag">২৩ ও ১৮তম বিসিএস</span></li>
+        </ul>
+      </div>
+
+      <!-- Timeline of dated contributions from sources -->
+      <div class="section-card" data-block="timeline-box">
+        <h3 class="subhead">উৎস-ভিত্তিক কালানুক্রমিক সময়রেখা (১৫৬৪–১৯৯৫)</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৫৬৪ – ১৬৪২</span>
+            <h4 class="timeline-title">গ্যালিলিও গ্যালিলি — আধুনিক পদার্থবিজ্ঞান ও গতিবিদ্যার জনক</h4>
+            <p class="timeline-desc">পড়ন্ত বস্তুর সূত্রাবলি প্রদান, দূরবীক্ষণ যন্ত্রের উন্নতি ও জ্যোতির্বিজ্ঞানে পর্যবেক্ষণ।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৬৪৩ – ১৭২৭</span>
+            <h4 class="timeline-title">আইজ্যাক নিউটন — গতি ও মহাকর্ষ সূত্র</h4>
+            <p class="timeline-desc">গতির তিনটি সূত্র, মহাকর্ষ সূত্র, ক্যালকুলাস (লাইবনিজের সাথে) এবং প্রতিফলন দূরবীণ উদ্ভাবন।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৮৭৮ / ১৮৭৯</span>
+            <h4 class="timeline-title">টমাস আলভা এডিসন — বৈদ্যুতিক বাতি ও ফনোগ্রাফ</h4>
+            <p class="timeline-desc">বিদ্যুৎকে সাধারণ মানুষের কাজে লাগাতে সর্বাধিক অবদান (১৮তম ও ২৩তম বিসিএস; লেকচার শীটে ১৮৭৮/১৮৭৯ সাল)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৮৭৯ – ১৯৫৫</span>
+            <h4 class="timeline-title">আলবার্ট আইনস্টাইন — আপেক্ষিকতা তত্ত্ব ও E = mc²</h4>
+            <p class="timeline-desc">আপেক্ষিকতার বিশেষ ও সাধারণ তত্ত্ব প্রণয়ন এবং কোয়ান্টাম তত্ত্বের সাহায্যে ফটোতড়িৎ ক্রিয়ার ব্যাখ্যা প্রদান।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৮৯৫</span>
+            <h4 class="timeline-title">উইলহেম রন্টগেন — এক্স-রশ্মি (X-ray) আবিষ্কার</h4>
+            <p class="timeline-desc">জার্মান বিজ্ঞানী উইলহেম রন্টগেন ১৮৯৫ সালে এক্স-রশ্মি আবিষ্কার করেন।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৮৯৭</span>
+            <h4 class="timeline-title">জে. জে. থমসন — ইলেকট্রন আবিষ্কার</h4>
+            <p class="timeline-desc">১৮৯৭ সালে ইলেকট্রন আবিষ্কার করেন (পরবর্তীতে রবার্ট মিলিকান তেল-ফোঁটা পরীক্ষায় ইলেকট্রনের আধান পরিমাপ করেন)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৯২১</span>
+            <h4 class="timeline-title">আলবার্ট আইনস্টাইনের নোবেল পুরস্কার লাভ</h4>
+            <p class="timeline-desc">তাত্ত্বিক পদার্থবিজ্ঞানে বিশেষ অবদানের জন্য — আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য নোবেল পুরস্কার পান (৪১তম বিসিএস)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৯৬০</span>
+            <h4 class="timeline-title">SI একক পদ্ধতি গ্রহণ ও থিওডোর মাইম্যানের LASER আবিষ্কার</h4>
+            <p class="timeline-desc">১৯৬০ সালে আন্তর্জাতিক একক পদ্ধতি (SI) গৃহীত হয় এবং একই বছর থিওডোর মাইম্যান লেজার রশ্মি আবিষ্কার করেন (২৪তম বিসিএস)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="timeline-year digit">১৯৯৫</span>
+            <h4 class="timeline-title">রেডিয়ান ও স্টেরেডিয়ানের নতুন শ্রেণিবিন্যাস</h4>
+            <p class="timeline-desc">১৯৯৫ সাল থেকে রেডিয়ান ও স্টেরেডিয়ানকে “সম্পূরক” শ্রেণির পরিবর্তে মাত্রাহীন লব্ধ একক হিসেবে শ্রেণিবদ্ধ করা হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="flashcards">
+        <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন</h3>
+        <div class="flashcard-grid" id="fc-scientists"></div>
+      </div>
+
+      <div class="section-card" data-block="table-box">
+        <h3 class="subhead">বিজ্ঞানী, আবিষ্কার ও গুরুত্বপূর্ণ অবদান সারণি</h3>
+        <div class="search-box-wrap">
+          <label class="search-label" for="search-scientists">বিজ্ঞানী বা আবিষ্কারের নাম লিখে খুঁজুন:</label>
+          <div class="search-input-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="text" class="search-input" id="search-scientists" placeholder="যেমন: মাদাম কুরি, রাদারফোর্ড, পলিগ্রাফ, রেডিও..." oninput="filterTable('scientists')">
+            <span class="search-count digit" id="count-scientists">২৪টি সারি</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="facts-table" id="table-scientists">
+            <thead>
+              <tr>
+                <th>বিজ্ঞানী / উদ্ভাবক</th>
+                <th>অবদান / আবিষ্কার</th>
+                <th>দেশ / সাল / অতিরিক্ত তথ্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">আইজ্যাক নিউটন</td><td data-label="অবদান / আবিষ্কার">গতির তিনটি সূত্র, মহাকর্ষ সূত্র, ক্যালকুলাস (লাইবনিজের সাথে), প্রতিফলন দূরবীণ</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">১৬৪৩–১৭২৭</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">আলবার্ট আইনস্টাইন</td><td data-label="অবদান / আবিষ্কার">আপেক্ষিকতার বিশেষ ও সাধারণ তত্ত্ব, <span class="digit">E=mc²</span>, আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">১৮৭৯–১৯৫৫; নোবেল ১৯২১</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">গ্যালিলিও গ্যালিলি</td><td data-label="অবদান / আবিষ্কার">পড়ন্ত বস্তুর সূত্র, দূরবীক্ষণ যন্ত্রের উন্নতি, আধুনিক পদার্থবিজ্ঞান ও গতিবিদ্যার জনক</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">১৫৬৪–১৬৪২</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">মেরি (মাদাম) ও পিয়েরে কুরি</td><td data-label="অবদান / আবিষ্কার">রেডিয়াম ও পোলোনিয়াম আবিষ্কার, তেজস্ক্রিয়তা গবেষণা (কৃত্রিম তেজস্ক্রিয় মৌল: জুলিও কুরি)</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">পোল্যান্ড; মেরি কুরি দুই ক্ষেত্রে নোবেলজয়ী</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">জেমস ক্লার্ক ম্যাক্সওয়েল ও হেনরিক হার্জ</td><td data-label="অবদান / আবিষ্কার">ম্যাক্সওয়েল: তড়িৎচুম্বকীয় তত্ত্ব ও আলো তড়িৎচুম্বকীয় তরঙ্গ; হার্জ: পরীক্ষামূলক প্রমাণ</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">কম্পাঙ্কের একক হার্জ</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">মাইকেল ফ্যারাডে</td><td data-label="অবদান / আবিষ্কার">ডায়নামো, তড়িৎচুম্বকীয় আবেশ ও তড়িৎবিশ্লেষণ সূত্র</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">তড়িৎ ও চৌম্বক</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">জে. জে. থমসন / রাদারফোর্ড / চ্যাডউইক / বোর</td><td data-label="অবদান / আবিষ্কার">থমসন: ইলেকট্রন (১৮৯৭); রাদারফোর্ড: প্রোটন ও নিউক্লিয়াস; চ্যাডউইক: নিউট্রন; বোর: পরমাণু মডেল</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">মিলিকান: তেল-ফোঁটা পরীক্ষায় আধান মাপেন</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">উইলহেম রন্টগেন / অঁরি বেকেরেল</td><td data-label="অবদান / আবিষ্কার">রন্টগেন: এক্স-রশ্মি (১৮৯৫); বেকেরেল: তেজস্ক্রিয়তা</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">রন্টগেন জার্মানির নাগরিক</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">জর্জ সাইমন ওহম / কুলম্ব</td><td data-label="অবদান / আবিষ্কার">ওহম: ওহমের সূত্র (<span class="digit">V = IR</span>); কুলম্ব: কুলম্বের সূত্র</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">রোধ (Ω) ও আধান (C)</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">টমাস আলভা এডিসন</td><td data-label="অবদান / আবিষ্কার">বৈদ্যুতিক বাতি (১৮৭৮/১৮৭৯), ফনোগ্রাফ, ভ্যাকুয়াম টিউব (প্রাথমিক প্রশ্ন)</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">১৮তম ও ২৩তম বিসিএস</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">আলেকজান্ডার গ্রাহাম বেল / মার্কনি</td><td data-label="অবদান / আবিষ্কার">গ্রাহাম বেল: টেলিফোন; মার্কনি: রেডিও / বেতার যন্ত্র</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">জগদীশচন্দ্র বসুরও বেতার গবেষণা রয়েছে</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">থিওডোর মাইম্যান</td><td data-label="অবদান / আবিষ্কার">লেজার (LASER) রশ্মি আবিষ্কার</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">১৯৬০ (২৪তম বিসিএস)</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">অটো হ্যান ও ফ্রিৎজ স্ট্রাসম্যান / ওপেনহাইমার</td><td data-label="অবদান / আবিষ্কার">হ্যান ও স্ট্রাসম্যান: নিউক্লীয় ফিশন বিক্রিয়া; ওপেনহাইমার: পারমাণবিক বোমা</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">১৩তম বিসিএস</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">জেমস ওয়াট / জর্জ স্টিফেনসন</td><td data-label="অবদান / আবিষ্কার">জেমস ওয়াট: বাষ্পচালিত ইঞ্জিন; স্টিফেনসন: রেলওয়ে ইঞ্জিন</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">ক্ষমতার একক ওয়াট</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">লিউয়েনহুক / রাইট ভ্রাতৃদ্বয় / সিকরস্কি</td><td data-label="অবদান / আবিষ্কার">লিউয়েনহুক: অণুবীক্ষণ যন্ত্র; রাইট ভ্রাতৃদ্বয়: উড়োজাহাজ (যুক্তরাষ্ট্র); ইগর সিকরস্কি: হেলিকপ্টার</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">পরিবহন ও জীববিজ্ঞান যন্ত্র</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">জে. এস. কিলবি / জন এ লারসন / টেইলর ও ইয়ং</td><td data-label="অবদান / আবিষ্কার">কিলবি: ইন্টিগ্রেটেড সার্কিট (IC); লারসন: পলিগ্রাফ (মিথ্যা ধরার যন্ত্র); টেইলর ও ইয়ং: RADAR</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">আধুনিক ইলেকট্রনিক্স</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">লুই ব্রেইল / স্টিফেন হকিং</td><td data-label="অবদান / আবিষ্কার">লুই ব্রেইল: অন্ধদের লেখনী পদ্ধতি; স্টিফেন হকিং: বিখ্যাত পদার্থবিদ (ব্ল্যাকহোলের আধুনিক তত্ত্ব)</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">২৯তম ও ৩৮তম বিসিএস</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">আর্কিমিডিস / পিথাগোরাস / কোপারনিকাস / হাইগেন</td><td data-label="অবদান / আবিষ্কার">আর্কিমিডিস: প্লবতা সূত্র; পিথাগোরাস: সংগীত ও বাদ্যযন্ত্র স্কেল; কোপারনিকাস: সৌরকেন্দ্রিক তত্ত্ব; হাইগেন: আলোর তরঙ্গ তত্ত্ব</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">চিরায়ত বিজ্ঞান</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">আলফ্রেড নোবেল / টরেসেলি / ভন গুয়েরিক</td><td data-label="অবদান / আবিষ্কার">আলফ্রেড নোবেল: ডিনামাইট (১৮তম বিসিএস); টরেসেলি: ব্যারোমিটার; ভন গুয়েরিক: বায়ু পাম্প</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">নোবেল পুরস্কারের প্রবর্তক</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">জেমস হ্যারিসন / গুটেনবার্গ / লাইবনিৎস</td><td data-label="অবদান / আবিষ্কার">হ্যারিসন: রেফ্রিজারেটর; জোহাননেস গুটেনবার্গ: ছাপার যন্ত্র; লাইবনিৎস: প্রথম যান্ত্রিক ক্যালকুলেটর</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">উদ্ভাবন</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">ফ্লেমিং / প্রিস্টলি / ক্যাভেন্ডিস / ভোলার</td><td data-label="অবদান / আবিষ্কার">ফ্লেমিং: পেনিসিলিন; প্রিস্টলি: অক্সিজেন; ক্যাভেন্ডিস: হাইড্রোজেন; ফ্রেডরিখ ভোলার: ইউরিয়া</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">রসায়ন ও চিকিৎসা</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">হেলমন্ট / ব্রান্ট / ফিলিপস / রামজে / টিনান্ট</td><td data-label="অবদান / আবিষ্কার">হেলমন্ট: CO₂; ব্রান্ট: ফসফরাস; ফিলিপস: H₂SO₄; রামজে: নিষ্ক্রিয় গ্যাস; টিনান্ট: ব্লিচিং পাউডার</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">রসায়ন আবিষ্কার</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">মোসলে / সডি / ডেভি / বার্জেলিয়াস / ডর্ন</td><td data-label="অবদান / আবিষ্কার">মোসলে: পারমাণবিক সংখ্যা; সডি: আইসোটোপ; ডেভি: সোডিয়াম; বার্জেলিয়াস: সিলিকন; ডর্ন: রেডন</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">মৌল ও পরমাণু</td></tr>
+              <tr><td data-label="বিজ্ঞানী / উদ্ভাবক">স্মরণীয় ভারতীয় ও আন্তর্জাতিক পদার্থবিদ</td><td data-label="অবদান / আবিষ্কার">সি. ভি. রামন, সত্যেন্দ্রনাথ বসু, জগদীশচন্দ্র বসু, এস. চন্দ্রশেখর, আবদুস সালাম, ম্যাক্স প্ল্যাঙ্ক, শ্রোডিঙ্গার, হাইজেনবার্গ, এনরিকো ফার্মি, কেপলার, জেমস প্রেসকট জুল</td><td data-label="দেশ / সাল / অতিরিক্ত তথ্য">আধুনিক ও চিরায়ত বিজ্ঞান</td></tr>
+            </tbody>
+          </table>
+          <div class="empty-table-note" id="empty-scientists">কোনো বিজ্ঞানী বা আবিষ্কার পাওয়া যায়নি।</div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="accordion-box">
+        <h3 class="subhead">বিস্তারিত নোট</h3>
+        <div class="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. আপেক্ষিক তত্ত্ব ও আলোক-তড়িৎ ক্রিয়া থেকে সম্ভাব্য প্রশ্ন</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>আপেক্ষিক তত্ত্ব অনুযায়ী: (ক) চলমান অবস্থায় কোনো বস্তুর দৈর্ঘ্য এর নিশ্চল দৈর্ঘ্য অপেক্ষা ছোট হয়, এবং (খ) গতিশীল কোনো বস্তুর ভর এর নিশ্চল ভর অপেক্ষা বেশি হয়। আইনস্টাইন ১৯২১ সালে কোয়ান্টাম তত্ত্বের সাহায্যে আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য নোবেল পুরস্কার পান।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. বল, কাজ ও অভিকর্ষজ ত্বরণের বিশেষ ধারণা</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <ul>
+                <li><strong>আদর্শ অভিকর্ষজ ত্বরণ:</strong> পৃথিবীর <span class="digit">৪৫°</span> অক্ষাংশে অভিকর্ষজ ত্বরণকে আদর্শ মান ধরা হয় (<span class="digit">৯.৮১ m/s²</span>)।</li>
+                <li><strong>অসংরক্ষণশীল বল:</strong> ঘর্ষণ বল হলো অসংরক্ষণশীল বল (স্প্রিং বল, অভিকর্ষ বল ও স্থিতিস্থাপক বল সংরক্ষণশীল)।</li>
+                <li><strong>ধনাত্মক কাজ ও ক্ষমতা:</strong> ধনাত্মক কাজের ক্ষেত্রে বস্তুর গতিশক্তি বৃদ্ধি পায় এবং ত্বরণ হয়; বল ও বেগের গুণফল ক্ষমতা নির্দেশ করে।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">আইনস্টাইনের ১৯২১ সালের নোবেল (আলোক-তড়িৎ ক্রিয়া), মাইম্যানের লেজার (১৯৬০), রন্টগেনের এক্স-রে (১৮৯৫) ও থমসনের ইলেকট্রন (১৮৯৭) সর্বাধিক পরীক্ষিত তথ্য।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: বিগত বিসিএস প্রশ্নোত্তর ==================== -->
+    <section class="section-panel" id="panel-bcs" aria-labelledby="tab-btn-bcs">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">বিগত বিসিএস ও চাকরির পরীক্ষার প্রশ্নোত্তর আর্কাইভ</h2>
+          <span class="section-badge">অংশ ০৬ · বিগত প্রশ্ন</span>
+        </div>
+        <p class="prose-short">
+          ১০ম থেকে ৪৫তম বিসিএস এবং বিভিন্ন সরকারি চাকরির পরীক্ষায় আসা বাস্তব প্রশ্নগুলো নিচে শ্রেণিবদ্ধ করা হয়েছে। বিভাগ অনুযায়ী ফিল্টার বা সরাসরি অনুসন্ধান করে দ্রুত ঝালিয়ে নিন।
+        </p>
+      </div>
+
+      <div class="exam-callout" data-block="exam-box">
+        <div class="exam-callout-head">
+          <span class="exam-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path></svg>
+            পরীক্ষায় আসে
+          </span>
+          <span class="dossier-meta">সতর্কতা ও ছাপার ভুল সংশোধন</span>
+        </div>
+        <ul class="exam-list">
+          <li><strong>৩১তম বিসিএস প্রশ্নের ছাপার ভুল:</strong> কোনো বইয়ে “কাজ ও শক্তির একক যথাক্রমে” ছাপা হয়ে “জুল ও ডাইন” উত্তর থাকলেও সঠিক প্রশ্নটি “কাজ ও <strong>বলের</strong> একক যথাক্রমে” — কারণ কাজ ও শক্তি উভয়ের SI একক জুল, আর ডাইন বলের CGS একক। <span class="exam-tag">৩১তম বিসিএস</span></li>
+          <li><strong>৪৫তম বিসিএসের চার্লসের সূত্র:</strong> <span class="digit">V ∝ T</span> (স্থির চাপে গ্যাসের আয়তন পরম তাপমাত্রার সমানুপাতিক)। <span class="exam-tag">৪৫তম বিসিএস</span></li>
+          <li><strong>ভার্নিয়ার স্কেল দিয়ে সর্বনিম্ন পরিমাপ:</strong> মিলিমিটার (তালিকাভুক্ত এককের মধ্যে ক্ষুদ্রতম ভাগের ভগ্নাংশ)। <span class="exam-tag">অনুশীলন প্রশ্ন</span></li>
+        </ul>
+      </div>
+
+      <div class="section-card" data-block="flashcards">
+        <h3 class="subhead">বিগত প্রশ্নের ফ্ল্যাশকার্ড</h3>
+        <div class="flashcard-grid" id="fc-bcs"></div>
+      </div>
+
+      <div class="section-card" data-block="table-box">
+        <h3 class="subhead">বিগত পরীক্ষার প্রশ্নোত্তর সারণি</h3>
+        <div class="filter-row" role="group" aria-label="বিসিএস প্রশ্ন বিভাগ ফিল্টার">
+          <button type="button" class="filter-chip active" onclick="setBcsCategory('সব', this)">সবগুলো (<span class="digit">২৫</span>)</button>
+          <button type="button" class="filter-chip" onclick="setBcsCategory('যন্ত্র', this)">পরিমাপক যন্ত্র</button>
+          <button type="button" class="filter-chip" onclick="setBcsCategory('একক', this)">একক ও পরিমাপ</button>
+          <button type="button" class="filter-chip" onclick="setBcsCategory('বিজ্ঞানী', this)">বিজ্ঞানী ও আবিষ্কার</button>
+        </div>
+
+        <div class="search-box-wrap">
+          <label class="search-label" for="search-bcs">প্রশ্ন, উত্তর বা বিসিএস তম লিখে খুঁজুন:</label>
+          <div class="search-input-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="text" class="search-input" id="search-bcs" placeholder="যেমন: ৪১তম, আইনস্টাইন, ট্যাকোমিটার, কুইন্টাল..." oninput="filterTable('bcs')">
+            <span class="search-count digit" id="count-bcs">২৫টি সারি</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="facts-table" id="table-bcs">
+            <thead>
+              <tr>
+                <th>বিসিএস / পরীক্ষা</th>
+                <th>প্রশ্ন</th>
+                <th>সঠিক উত্তর</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">৪৫, ২৩, ২২, ১০ম বিসিএস ও বিভিন্ন নিয়োগ</td><td data-label="প্রশ্ন">উড়োজাহাজের গতি নির্ণয় করে কোন যন্ত্র?</td><td data-label="সঠিক উত্তর">ট্যাকোমিটার</td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">৪৫তম বিসিএস</td><td data-label="প্রশ্ন">নিচের কোনটি চার্লসের সূত্র?</td><td data-label="সঠিক উত্তর"><span class="digit">V ∝ T</span></td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">৪৪তম বিসিএস</td><td data-label="প্রশ্ন">পরম শূন্য তাপমাত্রা কত?</td><td data-label="সঠিক উত্তর"><span class="digit">০ কেলভিন</span></td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">৪১তম বিসিএস</td><td data-label="প্রশ্ন">আলোকবর্ষ দিয়ে কী মাপা হয়?</td><td data-label="সঠিক উত্তর">দূরত্ব</td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">৪১তম বিসিএস</td><td data-label="প্রশ্ন">আইনস্টাইন নোবেল পুরস্কার পান কীসের জন্য?</td><td data-label="সঠিক উত্তর">আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">৪০তম বিসিএস ও অন্যান্য</td><td data-label="প্রশ্ন">বাতাসের আর্দ্রতা মাপার যন্ত্রের নাম কী?</td><td data-label="সঠিক উত্তর">হাইগ্রোমিটার</td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">৩৮তম বিসিএস, নেসকো ও পরিসংখ্যান ব্যুরো</td><td data-label="প্রশ্ন">স্টিফেন হকিং বিশ্বের একজন খুব বিখ্যাত—</td><td data-label="সঠিক উত্তর">পদার্থবিজ্ঞানী</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">৩৫তম বিসিএস</td><td data-label="প্রশ্ন">কোনো বস্তুতে আধানের অস্তিত্ব নির্ণয়ের যন্ত্র হলো—</td><td data-label="সঠিক উত্তর">তড়িৎবীক্ষণ যন্ত্র</td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">৩৩তম বিসিএস</td><td data-label="প্রশ্ন">MKS পদ্ধতিতে ভরের একক কী?</td><td data-label="সঠিক উত্তর">কিলোগ্রাম</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">৩৩তম বিসিএস</td><td data-label="প্রশ্ন">অল্টিমিটার কী?</td><td data-label="সঠিক উত্তর">উচ্চতা পরিমাপক যন্ত্র</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">৩২তম বিসিএস ও বার্ড</td><td data-label="প্রশ্ন">উদ্ভিদের বৃদ্ধি নির্ণায়ক যন্ত্র কোনটি?</td><td data-label="সঠিক উত্তর">অক্সানোমিটার (ও ক্রেসকোগ্রাফ)</td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">৩১তম বিসিএস</td><td data-label="প্রশ্ন">কাজ ও বলের একক যথাক্রমে—</td><td data-label="সঠিক উত্তর">জুল ও ডাইন (কাজের SI, বলের CGS)</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">৩১তম বিসিএস</td><td data-label="প্রশ্ন">সমুদ্রের দ্রাঘিমাংশ নির্ণয় করে যন্ত্রের নাম—</td><td data-label="সঠিক উত্তর">সেক্সট্যান্ট</td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">২৯তম বিসিএস</td><td data-label="প্রশ্ন">অন্ধদের জন্য লেখনী পদ্ধতির উদ্ভাবক কে?</td><td data-label="সঠিক উত্তর">লুই ব্রেইল</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">২৬তম বিসিএস ও অন্যান্য</td><td data-label="প্রশ্ন">শব্দের তীব্রতা নির্ণায়ক যন্ত্র—</td><td data-label="সঠিক উত্তর">অডিওমিটার</td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">১১ ও ২৫তম বিসিএস</td><td data-label="প্রশ্ন">১ মিটার সমান কত ইঞ্চি?</td><td data-label="সঠিক উত্তর"><span class="digit">৩৯.৩৭ ইঞ্চি</span></td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">২৪তম বিসিএস</td><td data-label="প্রশ্ন">লেজার রশ্মি কে ও কত সালে আবিষ্কার করেন?</td><td data-label="সঠিক উত্তর">থিওডোর মাইম্যান, ১৯৬০</td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">২৩তম বিসিএস</td><td data-label="প্রশ্ন">ফনোগ্রাফ কে আবিষ্কার করেন?</td><td data-label="সঠিক উত্তর">টমাস আলভা এডিসন</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">২৩তম বিসিএস</td><td data-label="প্রশ্ন">মানবদেহের রক্তচাপ মাপার যন্ত্র—</td><td data-label="সঠিক উত্তর">স্ফিগমোম্যানোমিটার</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">২২তম বিসিএস ও এনএসআই</td><td data-label="প্রশ্ন">ভূমিকম্প নির্ণায়ক যন্ত্র—</td><td data-label="সঠিক উত্তর">সিসমোগ্রাফ</td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">২২তম বিসিএস</td><td data-label="প্রশ্ন">নিউট্রন আবিষ্কার করেন—</td><td data-label="সঠিক উত্তর">চ্যাডউইক</td></tr>
+              <tr data-cat="যন্ত্র"><td data-label="বিসিএস / পরীক্ষা">২০তম বিসিএস</td><td data-label="প্রশ্ন">সমুদ্রের গভীরতা মাপা হয় কোন যন্ত্র দিয়ে?</td><td data-label="সঠিক উত্তর">ফ্যাদোমিটার</td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">১৮তম বিসিএস</td><td data-label="প্রশ্ন">বিদ্যুৎকে সাধারণ মানুষের কাজে লাগানোর ও ডিনামাইট/নোবেল সংক্রান্ত প্রশ্ন</td><td data-label="সঠিক উত্তর">টমাস এডিসন; আলফ্রেড নোবেল (বিস্ফোরক)</td></tr>
+              <tr data-cat="একক"><td data-label="বিসিএস / পরীক্ষা">১৫ ও ১৪তম বিসিএস</td><td data-label="প্রশ্ন">১ বর্গ ইঞ্চি কত বর্গ সে.মি. ও ১ কুইন্টালে কত কেজি?</td><td data-label="সঠিক উত্তর"><span class="digit">৬.৪৫ বর্গ সে.মি.</span> ও <span class="digit">১০০ কেজি</span></td></tr>
+              <tr data-cat="বিজ্ঞানী"><td data-label="বিসিএস / পরীক্ষা">১৩তম বিসিএস</td><td data-label="প্রশ্ন">পারমাণবিক বোমার আবিষ্কারক কে?</td><td data-label="সঠিক উত্তর">ওপেনহাইমার</td></tr>
+            </tbody>
+          </table>
+          <div class="empty-table-note" id="empty-bcs">এই ক্যাটাগরিতে কোনো প্রশ্ন পাওয়া যায়নি।</div>
+        </div>
+      </div>
+
+      <div class="section-card" data-block="accordion-box">
+        <h3 class="subhead">বিগত প্রশ্নের বিশ্লেষণ</h3>
+        <div class="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. যে প্রশ্নগুলো একাধিক বিসিএস-এ ঘুরে ফিরে এসেছে</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>ট্যাকোমিটার</strong> (৪৫, ২৩, ২২, ১০ম বিসিএস), <strong>১ মিটার = ৩৯.৩৭ ইঞ্চি</strong> (২৫ ও ১১তম বিসিএস), <strong>হাইগ্রোমিটার</strong> (৪০তম বিসিএস ও অডিটর/প্রাথমিক), <strong>সিসমোগ্রাফ</strong> (২২তম বিসিএস ও এনএসআই), <strong>ফ্যাদোমিটার</strong> (২০তম বিসিএস ও প্রাথমিক) — এগুলো বারবার পুনরাবৃত্তি হওয়া প্রশ্ন।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. ভৌত জগতের উপাদান ও গ্যালভানোমিটার/তড়িৎবীক্ষণ পার্থক্য</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </button>
+            <div class="accordion-body">
+              <p>অনুশীলন প্রশ্ন অনুযায়ী: <strong>ভর ও স্থান</strong> ভৌত জগতের উপাদান; কোনো বস্তুতে <strong>আধানের অস্তিত্ব</strong> নির্ণয়ের যন্ত্র হলো <strong>তড়িৎবীক্ষণ যন্ত্র</strong> (৩৫তম বিসিএস), আর সার্কিটে বিদ্যুতের উপস্থিতি ধরে <strong>গ্যালভানোমিটার</strong>।</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">বিগত বিসিএস প্রশ্ন বিশ্লেষণে দেখা যায়, একক রূপান্তর, যন্ত্রের নাম ও বিজ্ঞানীর অবদান থেকে সরাসরি এবং পুনরাবৃত্ত প্রশ্নই বেশি আসে।</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 7: ২০ প্রশ্নের মডেল কুইজ ==================== -->
+    <section class="section-panel" id="panel-quiz" aria-labelledby="tab-btn-quiz">
+      <div class="section-card">
+        <div class="section-header-bar">
+          <h2 class="section-heading">পূর্ণাঙ্গ মূল্যায়ন কুইজ (২০টি প্রশ্ন)</h2>
+          <span class="section-badge digit">৫টি অধ্যায় × ৪টি প্রশ্ন = ২০</span>
+        </div>
+        <p class="prose-short">
+          প্রতিটি অধ্যায় থেকে সমানভাবে ৪টি করে মোট ২০টি প্রশ্ন সাজানো হয়েছে। একসঙ্গে একটি করে প্রশ্ন আসবে, উত্তর দেওয়ার সাথে সাথেই তাৎক্ষণিক ব্যাখ্যা দেখতে পাবেন এবং শেষে অধ্যায়ভিত্তিক ফলাফল পাবেন।
+        </p>
+
+        <!-- Active Quiz Container -->
+        <div class="quiz-shell" id="quizActiveContainer">
+          <div class="quiz-topbar">
+            <span class="section-badge" id="quizSectionLabel">বিভাগ: সারসংক্ষেপ ও মৌলিক ধারণা</span>
+            <span class="dossier-meta digit" id="quizCounterLabel">প্রশ্ন ১ / ২০ · স্কোর: ০</span>
+          </div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quizProgressFill"></div>
+          </div>
+
+          <h3 class="quiz-question-text" id="quizQuestionText">লোড হচ্ছে…</h3>
+
+          <div class="quiz-options" id="quizOptionsContainer"></div>
+
+          <div class="quiz-feedback" id="quizFeedbackBox" aria-live="polite">
+            <p class="quiz-feedback-title" id="quizFeedbackTitle"></p>
+            <p id="quizFeedbackExp" style="margin:0;"></p>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn-secondary" id="quizRestartInlineBtn" onclick="restartQuiz()">নতুন করে শুরু করি</button>
+            <button type="button" id="quizPrevBtn" class="btn-secondary" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn-primary" id="quizNextBtn" onclick="nextQuizQuestion()" style="display:none;">পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+
+        <!-- Final Score Summary Container -->
+        <div class="quiz-summary" id="quizSummaryContainer">
+          <div class="score-hero">
+            <div class="dossier-meta">চূড়ান্ত মূল্যায়ন ফলাফল</div>
+            <div class="score-big digit" id="quizFinalScore">০ / ২০</div>
+            <p id="quizFinalVerdict" style="margin:0.5rem 0 0 0; color:var(--on-surface-variant);"></p>
+          </div>
+
+          <div>
+            <h3 class="subhead">অধ্যায়ভিত্তিক দক্ষতা বিশ্লেষণ</h3>
+            <div class="breakdown-grid" id="quizBreakdownGrid"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button type="button" class="btn-secondary" onclick="switchSection('summary')">অধ্যায় রিভিশনে ফিরে যাই</button>
+            <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha" data-block="summary-line">
+        <span class="mul-kotha-label">মূল কথা:</span>
+        <p class="mul-kotha-text">যে বিভাগে নম্বর কম এসেছে, ওপরের ট্যাব থেকে সেই অধ্যায়ের ফ্ল্যাশকার্ড ও ‘পরীক্ষায় আসে’ অংশটি আবার পড়ে নিন।</p>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>তথ্যসূত্র: নোটবুকে সংযুক্ত পদার্থবিজ্ঞান (সামারি), পদার্থের গঠন ও পরিমাপ, পদার্থবিজ্ঞানের ধারণা ও পরিমাপ, লেকচার এবং নোট।</span>
+      <span>সকল তথ্য মূল নোটবুকের উৎস থেকে যাচাইকৃত।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    function toBn(val) {
+      return String(val).replace(/\d/g, function(d) {
+        return BN_DIGITS[Number(d)];
+      });
+    }
+
+    const FLASHCARDS_DATA = {
+      summary: [
+        {
+          tag: `বিসিএস পরিসংখ্যান`,
+          q: `১০ম থেকে ৫০তম বিসিএস পর্যন্ত পদার্থবিজ্ঞান থেকে কয়টি বাস্তব প্রশ্ন এসেছে এবং ৫০তম বিসিএস-এ এই টপিক থেকে কয়টি এসেছে?`,
+          a: `মোট ১৩৮টি বাস্তব প্রশ্ন (৩৩তম থেকে সব প্রিলিমিনারিতে); ৫০তম বিসিএস-এ এই টপিক থেকে ৫টি প্রশ্ন এসেছে।`
+        },
+        {
+          tag: `মৌলিক একক ট্রিক`,
+          q: `৭টি মৌলিক একক মনে রাখার ছন্দটি কী এবং তালিকায় কোন একক দেখলে বুঝবেন তা লব্ধ?`,
+          a: `“মিঠু কিনে সেমাই, অমল কেনে মোয়া-ক্যান্ডি” (মিটার, কেজি, সেকেন্ড, অ্যাম্পিয়ার, কেলভিন, মোল, ক্যান্ডেলা)। জুল, নিউটন বা ওয়াট দেখলেই তা লব্ধ একক।`
+        },
+        {
+          tag: `সূত্র ও স্কেল`,
+          q: `তাপমাত্রার সেলসিয়াস, ফারেনহাইট ও কেলভিন স্কেলের রূপান্তর সূত্র এবং পরম শূন্য তাপমাত্রা কত?`,
+          a: `সূত্র: C/৫ = (F - ৩২)/৯ = (K - ২৭৩)/৫। পরম শূন্য তাপমাত্রা = ০ কেলভিন (৪৪তম বিসিএস)।`
+        }
+      ],
+      quantities: [
+        {
+          tag: `স্কেলার বনাম ভেক্টর`,
+          q: `তড়িৎপ্রবাহের দিক থাকা সত্ত্বেও এটি ভেক্টর রাশি নয় কেন?`,
+          a: `কারণ তড়িৎপ্রবাহ ভেক্টর যোগের নিয়ম মেনে চলে না; তাই এটি একটি স্কেলার রাশি।`
+        },
+        {
+          tag: `একক ও মাত্রা`,
+          q: `বল, কাজ এবং ক্ষমতার SI একক ও মাত্রা সমীকরণ কী কী?`,
+          a: `বল: নিউটন [MLT⁻²]; কাজ/শক্তি: জুল [ML²T⁻²]; ক্ষমতা: ওয়াট [ML²T⁻³]।`
+        },
+        {
+          tag: `সম্পূরক ও মাত্রাহীন`,
+          q: `SI পদ্ধতির ২টি সম্পূরক একক কী কী এবং মাত্রাহীন রাশির উদাহরণ কী?`,
+          a: `রেডিয়ান (দ্বিমাত্রিক কোণ) ও স্টেরেডিয়ান (ত্রিমাত্রিক ঘনকোণ)। কোণ ও আপেক্ষিক ঘনত্বের মাত্রা [M⁰L⁰T⁰]।`
+        }
+      ],
+      conversions: [
+        {
+          tag: `জ্যোতির্বিদ্যা`,
+          q: `আলোকবর্ষ কীসের একক? ১ পারসেক সমান কত আলোকবর্ষ?`,
+          a: `আলোকবর্ষ দূরত্বের একক (সময়ের নয়), মান ≈ ৯.৪৬×১০¹⁵ m। দূরত্বের সবচেয়ে বড় একক পারসেক; ১ পারসেক = ৩.২৬ আলোকবর্ষ।`
+        },
+        {
+          tag: `ব্যবহারিক রূপান্তর`,
+          q: `১ HP সমান কত ওয়াট, ১ kWh সমান কত জুল এবং ১ মিটার সমান কত ইঞ্চি?`,
+          a: `১ HP = ৭৪৬ W; ১ kWh = ৩.৬×১০⁶ J (৩,৬০০,০০০ J); ১ মিটার = ৩৯.৩৭ ইঞ্চি (প্রায়)।`
+        },
+        {
+          tag: `ক্ষুদ্র ও বৃহৎ সূচক`,
+          q: `অ্যাটোমিটার, ফার্মি (ফেমটোমিটার) ও অ্যাংস্ট্রমের মান কত?`,
+          a: `অ্যাটোমিটার = ১০⁻¹⁸ m (সবচেয়ে ছোট); ফার্মি = ১০⁻¹⁵ m (নিউক্লিয়াস); অ্যাংস্ট্রম = ১০⁻¹⁰ m (পরমাণু/এক্স-রে)।`
+        }
+      ],
+      instruments: [
+        {
+          tag: `গতি ও উচ্চতা`,
+          q: `উড়োজাহাজের গতি, উচ্চতা এবং গাড়ির দ্রুতি কোন কোন যন্ত্রে মাপা হয়?`,
+          a: `উড়োজাহাজের গতি: ট্যাকোমিটার (RPM); উচ্চতা: অল্টিমিটার; গাড়ির দ্রুতি: স্পিডোমিটার (অতিক্রান্ত দূরত্ব ওডোমিটার)।`
+        },
+        {
+          tag: `আর্দ্রতা বনাম ঘনত্ব`,
+          q: `হাইগ্রোমিটার, হাইড্রোমিটার এবং ল্যাক্টোমিটারের মধ্যে পার্থক্য কী?`,
+          a: `হাইগ্রোমিটার: বাতাসের আর্দ্রতা; হাইড্রোমিটার: তরলের আপেক্ষিক গুরুত্ব/ঘনত্ব; ল্যাক্টোমিটার: দুধের বিশুদ্ধতা ও ঘনত্ব।`
+        },
+        {
+          tag: `চাপ ও পৃষ্ঠটান`,
+          q: `ব্যারোমিটার, ম্যানোমিটার ও টেনসিওমিটার কী কী পরিমাপ করে?`,
+          a: `ব্যারোমিটার: বায়ুমণ্ডলের চাপ; ম্যানোমিটার: আবদ্ধ গ্যাসের চাপ; টেনসিওমিটার: তরলের পৃষ্ঠটান।`
+        }
+      ],
+      scientists: [
+        {
+          tag: `নোবেল পুরস্কার`,
+          q: `আলবার্ট আইনস্টাইন কত সালে এবং কীসের জন্য নোবেল পুরস্কার পান?`,
+          a: `১৯২১ সালে, কোয়ান্টাম তত্ত্বের সাহায্যে আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য (৪১তম বিসিএস)।`
+        },
+        {
+          tag: `আধুনিক আবিষ্কার`,
+          q: `লেজার রশ্মি, এক্স-রশ্মি এবং ইলেকট্রন কে ও কত সালে আবিষ্কার করেন?`,
+          a: `লেজার: থিওডোর মাইম্যান (১৯৬০); এক্স-রশ্মি: উইলহেম রন্টগেন (১৮৯৫); ইলেকট্রন: জে. জে. থমসন (১৮৯৭)।`
+        },
+        {
+          tag: `প্রযুক্তি ও নিউক্লিয়াস`,
+          q: `নিউট্রন, নিউক্লীয় ফিশন ও পারমাণবিক বোমার সাথে কোন বিজ্ঞানীরা যুক্ত?`,
+          a: `নিউট্রন: চ্যাডউইক; নিউক্লীয় ফিশন: অটো হ্যান ও ফ্রিৎজ স্ট্রাসম্যান; পারমাণবিক বোমা: ওপেনহাইমার।`
+        }
+      ],
+      bcs: [
+        {
+          tag: `৩১ ও ৪৪তম বিসিএস`,
+          q: `কাজ ও বলের একক (জুল ও ডাইন) কোন কোন পদ্ধতির এবং পরম শূন্য তাপমাত্রা কত?`,
+          a: `জুল হলো SI (MKS) পদ্ধতিতে কাজের একক, ডাইন হলো CGS পদ্ধতিতে বলের একক। পরম শূন্য তাপমাত্রা = ০ কেলভিন।`
+        },
+        {
+          tag: `৩৫ ও ৩২তম বিসিএস`,
+          q: `আধানের অস্তিত্ব নির্ণয় এবং উদ্ভিদের বৃদ্ধি নির্ণয়ের যন্ত্রের নাম কী?`,
+          a: `আধানের অস্তিত্ব নির্ণয়: তড়িৎবীক্ষণ যন্ত্র (৩৫তম বিসিএস); উদ্ভিদের বৃদ্ধি নির্ণয়: অক্সানোমিটার / ক্রেসকোগ্রাফ (৩২তম বিসিএস)।`
+        },
+        {
+          tag: `২৬ ও ২০তম বিসিএস`,
+          q: `শব্দের তীব্রতা এবং সমুদ্রের গভীরতা কোন কোন যন্ত্র দিয়ে মাপা হয়?`,
+          a: `শব্দের তীব্রতা: অডিওমিটার (২৬তম বিসিএস); সমুদ্রের গভীরতা: ফ্যাদোমিটার বা ইকো সাউন্ডার (২০তম বিসিএস)।`
+        }
+      ]
+    };
+
+    const QUIZ_QUESTIONS = [
+      /* বিভাগ ১: সারসংক্ষেপ ও মৌলিক ধারণা (৪টি) */
+      {
+        section: `সারসংক্ষেপ ও মৌলিক ধারণা`,
+        q: `১০ম থেকে ৫০তম বিসিএস প্রিলিমিনারিতে পদার্থবিজ্ঞান থেকে মোট কয়টি বাস্তব প্রশ্ন এসেছে?`,
+        options: [`১১৮টি`, `১২৮টি`, `১৩৮টি`, `১৫৮টি`],
+        correct: 2,
+        exp: `উৎস অনুযায়ী ১০ম থেকে ৫০তম বিসিএস পর্যন্ত পদার্থবিজ্ঞান থেকে মোট ১৩৮টি বাস্তব প্রশ্ন এসেছে (৫০তম বিসিএস-এ এই টপিক থেকে ৫টি প্রশ্ন এসেছে)।`
+      },
+      {
+        section: `সারসংক্ষেপ ও মৌলিক ধারণা`,
+        q: `তাপমাত্রার সেলসিয়াস, ফারেনহাইট ও কেলভিন স্কেলের মধ্যে সঠিক রূপান্তর সূত্র কোনটি?`,
+        options: [
+          `C/৫ = (F - ৩২)/৯ = (K - ২৭৩)/৫`,
+          `C/৯ = (F - ৩২)/৫ = (K - ২৭৩)/৫`,
+          `C/৫ = (F + ৩২)/৯ = (K - ২৭৩)/৫`,
+          `C/৫ = (F - ৩২)/৯ = (K + ২৭৩)/৫`
+        ],
+        correct: 0,
+        exp: `তাপমাত্রার স্কেল রূপান্তরের সঠিক সূত্র হলো C/৫ = (F - ৩২)/৯ = (K - ২৭৩)/৫।`
+      },
+      {
+        section: `সারসংক্ষেপ ও মৌলিক ধারণা`,
+        q: `পরম শূন্য তাপমাত্রা কত? (৪৪তম বিসিএস)`,
+        options: [`০ ডিগ্রি সেলসিয়াস`, `০ কেলভিন`, `১০০ কেলভিন`, `২৭৩ কেলভিন`],
+        correct: 1,
+        exp: `৪৪তম বিসিএস অনুযায়ী পরম শূন্য তাপমাত্রা হলো ০ কেলভিন (০ K)।`
+      },
+      {
+        section: `সারসংক্ষেপ ও মৌলিক ধারণা`,
+        q: `পরিমাপে 'নির্ভুলতা' (Accuracy) ও 'সূক্ষ্মতা' (Precision)-এর মধ্যে সঠিক কোনটি?`,
+        options: [
+          `নির্ভুলতা মানে বারবার একই মান পাওয়া`,
+          `সূক্ষ্মতা মানে প্রকৃত মানের কাছাকাছি হওয়া`,
+          `নির্ভুলতা মানে প্রকৃত মানের কাছাকাছি হওয়া, আর সূক্ষ্মতা মানে বারবার একই মান পাওয়া`,
+          `দুটোই একই অর্থ বোঝায়`
+        ],
+        correct: 2,
+        exp: `পরিমাপের প্রকৃত মানের কাছাকাছি হওয়া হলো নির্ভুলতা (Accuracy), আর বারবার পরিমাপে একই মান পাওয়া হলো সূক্ষ্মতা (Precision)।`
+      },
+
+      /* বিভাগ ২: ভৌত রাশি ও একক (৪টি) */
+      {
+        section: `ভৌত রাশি ও একক`,
+        q: `MKS ও SI পদ্ধতিতে ভরের একক কোনটি? (৩৩তম বিসিএস)`,
+        options: [`গ্রাম`, `পাউন্ড`, `কিলোগ্রাম`, `টন`],
+        correct: 2,
+        exp: `MKS এবং আন্তর্জাতিক SI — উভয় পদ্ধতিতেই ভরের একক কিলোগ্রাম (kg)। CGS পদ্ধতিতে গ্রাম এবং FPS পদ্ধতিতে পাউন্ড।`
+      },
+      {
+        section: `ভৌত রাশি ও একক`,
+        q: `নিচের কোন রাশিটির দিক থাকা সত্ত্বেও এটি ভেক্টর যোগ মেনে না চলায় একটি স্কেলার রাশি?`,
+        options: [`সরণ`, `তড়িৎপ্রবাহ`, `ভরবেগ`, `তড়িৎ প্রাবল্য`],
+        correct: 1,
+        exp: `তড়িৎপ্রবাহের দিক থাকলেও এটি ভেক্টর যোগের নিয়ম মেনে চলে না; তাই তড়িৎপ্রবাহ একটি স্কেলার রাশি।`
+      },
+      {
+        section: `ভৌত রাশি ও একক`,
+        q: `SI পদ্ধতিতে ৭টি মৌলিক এককের পাশাপাশি ২টি সম্পূরক একক কী কী?`,
+        options: [
+          `নিউটন ও জুল`,
+          `রেডিয়ান ও স্টেরেডিয়ান`,
+          `ক্যান্ডেলা ও মোল`,
+          `ওয়েবার ও টেসলা`
+        ],
+        correct: 1,
+        exp: `১৯৬০ সালে গৃহীত SI পদ্ধতিতে ৭টি মৌলিক এককের সাথে কোণের একক রেডিয়ান (rad) ও ঘনকোণের একক স্টেরেডিয়ান (sr) — এই ২টি সম্পূরক একক রয়েছে (১৯৯৫ সাল থেকে এগুলো মাত্রাহীন লব্ধ একক হিসেবেও শ্রেণিবদ্ধ)।`
+      },
+      {
+        section: `ভৌত রাশি ও একক`,
+        q: `বল, কাজ এবং ক্ষমতার মাত্রা সমীকরণ যথাক্রমে কোনটি?`,
+        options: [
+          `[MLT⁻²], [ML²T⁻²], [ML²T⁻³]`,
+          `[ML²T⁻²], [MLT⁻²], [ML²T⁻³]`,
+          `[MLT⁻¹], [ML²T⁻²], [ML⁻¹T⁻²]`,
+          `[MLT⁻²], [ML⁻¹T⁻²], [ML²T⁻³]`
+        ],
+        correct: 0,
+        exp: `বলের মাত্রা [MLT⁻²], কাজ/শক্তির মাত্রা [ML²T⁻²] এবং ক্ষমতার মাত্রা [ML²T⁻³]।`
+      },
+
+      /* বিভাগ ৩: একক রূপান্তর ও সূচক (৪টি) */
+      {
+        section: `একক রূপান্তর ও সূচক`,
+        q: `আলোকবর্ষ দিয়ে কী মাপা হয় এবং ১ পারসেক সমান কত আলোকবর্ষ? (৪১তম বিসিএস)`,
+        options: [
+          `সময়; ৩.২৬ আলোকবর্ষ`,
+          `দূরত্ব; ৩.২৬ আলোকবর্ষ`,
+          `আলোর বেগ; ২.৫৪ আলোকবর্ষ`,
+          `দূরত্ব; ৯.৪৬ আলোকবর্ষ`
+        ],
+        correct: 1,
+        exp: `আলোকবর্ষ দূরত্বের একক (এক বছরে আলো যতদূর যায়, ≈ ৯.৪৬×১০¹⁵ মিটার) এবং দূরত্বের সবচেয়ে বড় একক ১ পারসেক = ৩.২৬ আলোকবর্ষ।`
+      },
+      {
+        section: `একক রূপান্তর ও সূচক`,
+        q: `১ অশ্বক্ষমতা (HP) এবং ১ কিলোওয়াট-ঘণ্টা (kWh) সমান যথাক্রমে কত?`,
+        options: [
+          `৭৪৬ ওয়াট এবং ৩.৬ × ১০⁶ জুল`,
+          `৭৬৪ ওয়াট এবং ৩.৬ × ১০⁵ জুল`,
+          `৭৪৬ ওয়াট এবং ১.৬ × ১০⁻¹⁹ জুল`,
+          `১০০০ ওয়াট এবং ৪.২ জুল`
+        ],
+        correct: 0,
+        exp: `১ অশ্বক্ষমতা (HP) = ৭৪৬ ওয়াট (W) এবং বৈদ্যুতিক শক্তির প্রচলিত একক ১ kWh = ৩,৬০০,০০০ জুল = ৩.৬ × ১০⁶ J।`
+      },
+      {
+        section: `একক রূপান্তর ও সূচক`,
+        q: `১ নিউটন (N) সমান কত ডাইন এবং ১ জুল (J) সমান কত আর্গ?`,
+        options: [
+          `১০⁷ ডাইন এবং ১০⁵ আর্গ`,
+          `১০³ ডাইন এবং ১০⁵ আর্গ`,
+          `১০⁵ ডাইন এবং ১০⁷ আর্গ`,
+          `১০⁶ ডাইন এবং ১০⁸ আর্গ`
+        ],
+        correct: 2,
+        exp: `১ নিউটন = ১০⁵ ডাইন (CGS পদ্ধতিতে বলের একক) এবং ১ জুল = ১০⁷ আর্গ (CGS পদ্ধতিতে কাজের একক)।`
+      },
+      {
+        section: `একক রূপান্তর ও সূচক`,
+        q: `দশের সূচক (Prefix) অনুযায়ী 'অ্যাটো' (atto) ও 'ন্যানো' (nano)-এর গুণিতক যথাক্রমে কত?`,
+        options: [
+          `১০⁻¹⁵ এবং ১০⁻⁶`,
+          `১০⁻¹⁸ এবং ১০⁻⁹`,
+          `১০⁻¹² এবং ১০⁻⁹`,
+          `১০⁻¹⁸ এবং ১০⁻¹⁰`
+        ],
+        correct: 1,
+        exp: `অ্যাটো (atto) = ১০⁻¹⁸ (অ্যাটোমিটার তালিকার সবচেয়ে ছোট একক) এবং ন্যানো (nano) = ১০⁻⁹।`
+      },
+
+      /* বিভাগ ৪: পরিমাপক যন্ত্রপাতি (৪টি) */
+      {
+        section: `পরিমাপক যন্ত্রপাতি`,
+        q: `উড়োজাহাজের গতি নির্ণায়ক যন্ত্রের নাম কী? (৪৫তম, ২৩তম, ২২তম ও ১০ম বিসিএস)`,
+        options: [`অল্টিমিটার`, `অ্যানিমোমিটার`, `ট্যাকোমিটার`, `স্পিডোমিটার`],
+        correct: 2,
+        exp: `ট্যাকোমিটার ইঞ্জিনের ঘূর্ণন গতি (RPM) মাপে; বিসিএস-এ এর প্রচলিত উত্তর হলো উড়োজাহাজের গতি নির্ণায়ক যন্ত্র। উচ্চতা মাপে অল্টিমিটার।`
+      },
+      {
+        section: `পরিমাপক যন্ত্রপাতি`,
+        q: `বাতাসের আর্দ্রতা এবং সমুদ্রের গভীরতা মাপার যন্ত্র যথাক্রমে কোনটি? (৪০তম ও ২০তম বিসিএস)`,
+        options: [
+          `হাইড্রোমিটার ও ব্যারোমিটার`,
+          `হাইগ্রোমিটার ও ফ্যাদোমিটার`,
+          `অ্যানিমোমিটার ও সিসমোগ্রাফ`,
+          `হাইগ্রোমিটার ও হাইড্রোফোন`
+        ],
+        correct: 1,
+        exp: `বাতাসের আর্দ্রতা মাপার যন্ত্র হাইগ্রোমিটার (৪০তম বিসিএস) এবং প্রতিধ্বনির সাহায্যে সমুদ্রের গভীরতা মাপার যন্ত্র ফ্যাদোমিটার (২০তম বিসিএস)।`
+      },
+      {
+        section: `পরিমাপক যন্ত্রপাতি`,
+        q: `কোনো বস্তুতে আধানের অস্তিত্ব নির্ণয় এবং উদ্ভিদের বৃদ্ধি নির্ণয়ের যন্ত্র যথাক্রমে কোনটি?`,
+        options: [
+          `অ্যামিটার ও ক্যালরিমিটার`,
+          `গ্যালভানোমিটার ও ল্যাক্টোমিটার`,
+          `তড়িৎবীক্ষণ যন্ত্র ও অক্সানোমিটার`,
+          `ভোল্টমিটার ও অক্সিমিটার`
+        ],
+        correct: 2,
+        exp: `বস্তুতে আধানের অস্তিত্ব নির্ণয়ের যন্ত্র তড়িৎবীক্ষণ যন্ত্র (৩৫তম বিসিএস) এবং উদ্ভিদের বৃদ্ধি নির্ণায়ক যন্ত্র অক্সানোমিটার (৩২তম বিসিএস; ক্রেসকোগ্রাফও উদ্ভিদের বৃদ্ধি মাপে)।`
+      },
+      {
+        section: `পরিমাপক যন্ত্রপাতি`,
+        q: `তরলের পৃষ্ঠটান এবং আবদ্ধ গ্যাসের চাপ নির্ণায়ক যন্ত্র যথাক্রমে কোনটি?`,
+        options: [
+          `ভিসকোমিটার ও ব্যারোমিটার`,
+          `টেনসিওমিটার ও ম্যানোমিটার`,
+          `ম্যানোমিটার ও টেনসিওমিটার`,
+          `হাইড্রোমিটার ও স্ফেরোমিটার`
+        ],
+        correct: 1,
+        exp: `তরলের পৃষ্ঠটান মাপে টেনসিওমিটার এবং আবদ্ধ গ্যাসের চাপ বা চাপের পার্থক্য মাপে ম্যানোমিটার।`
+      },
+
+      /* বিভাগ ৫: বিজ্ঞানী, আবিষ্কার ও বিগত বিসিএস (৪টি) */
+      {
+        section: `বিজ্ঞানী ও বিগত বিসিএস`,
+        q: `আলবার্ট আইনস্টাইন কত সালে এবং কীসের ব্যাখ্যা প্রদানের জন্য নোবেল পুরস্কার লাভ করেন? (৪১তম বিসিএস)`,
+        options: [
+          `১৯১৯ সালে, আপেক্ষিকতা তত্ত্বের জন্য`,
+          `১৯২১ সালে, আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য`,
+          `১৯২৩ সালে, E = mc² সূত্রের জন্য`,
+          `১৯২১ সালে, মহাকর্ষীয় ধ্রুবক আবিষ্কারের জন্য`
+        ],
+        correct: 1,
+        exp: `আইনস্টাইন ১৯২১ সালে কোয়ান্টাম তত্ত্বের সাহায্যে আলোক-তড়িৎ ক্রিয়ার ব্যাখ্যা প্রদানের জন্য নোবেল পুরস্কার পান (৪১তম বিসিএস)।`
+      },
+      {
+        section: `বিজ্ঞানী ও বিগত বিসিএস`,
+        q: `লেজার (LASER) রশ্মি কে ও কত সালে আবিষ্কার করেন? (২৪তম বিসিএস)`,
+        options: [
+          `নিলস বোর, ১৯৬৩`,
+          `আর্নেস্ট রাদারফোর্ড, ১৯১৯`,
+          `থিওডোর মাইম্যান, ১৯৬০`,
+          `হাইগেন, ১৯৬১`
+        ],
+        correct: 2,
+        exp: `২৪তম বিসিএস অনুযায়ী থিওডোর মাইম্যান ১৯৬০ সালে লেজার রশ্মি আবিষ্কার করেন।`
+      },
+      {
+        section: `বিজ্ঞানী ও বিগত বিসিএস`,
+        q: `এক্স-রশ্মি (১৮৯৫) ও ইলেকট্রন (১৮৯৭) আবিষ্কার করেন যথাক্রমে কোন বিজ্ঞানীরা?`,
+        options: [
+          `অঁরি বেকেরেল ও রাদারফোর্ড`,
+          `উইলহেম রন্টগেন ও জে. জে. থমসন`,
+          `উইলহেম রন্টগেন ও চ্যাডউইক`,
+          `মাদাম কুরি ও রবার্ট মিলিকান`
+        ],
+        correct: 1,
+        exp: `জার্মান বিজ্ঞানী উইলহেম রন্টগেন ১৮৯৫ সালে এক্স-রশ্মি এবং জে. জে. থমসন ১৮৯৭ সালে ইলেকট্রন আবিষ্কার করেন।`
+      },
+      {
+        section: `বিজ্ঞানী ও বিগত বিসিএস`,
+        q: `নিউট্রন আবিষ্কারক কে (২২তম বিসিএস) এবং ৩১তম বিসিএস অনুযায়ী কাজ ও বলের একক (জুল ও ডাইন) যথাক্রমে কোন পদ্ধতির?`,
+        options: [
+          `রাদারফোর্ড; জুল CGS ও ডাইন SI`,
+          `চ্যাডউইক; জুল SI ও ডাইন CGS`,
+          `থমসন; দুটোই SI পদ্ধতি`,
+          `ওপেনহাইমার; জুল FPS ও ডাইন CGS`
+        ],
+        correct: 1,
+        exp: `নিউট্রন আবিষ্কার করেন চ্যাডউইক (২২তম বিসিএস)। আর ৩১তম বিসিএস-এ আসা কাজ ও বলের একক জুল (SI/MKS পদ্ধতি) ও ডাইন (CGS পদ্ধতি)।`
+      }
+    ];
+
+    let appState = {
+      activeTab: `summary`,
+      theme: `light`,
+      flippedCards: {},
+      bcsCategory: `সব`,
+      quizIndex: 0,
+      quizAnswers: [],
+      quizFinished: false
+    };
+
+    let saveTimeout = null;
+
+    function scheduleSaveState() {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async function() {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+            await window.notebookAppApi.setAppState(appState);
+          }
+        } catch (err) {
+          /* Ignore transient host save error */
+        }
+      }, 120);
+    }
+
+    function applyTheme(themeName) {
+      const root = document.documentElement;
+      const sunIcon = document.getElementById(`themeIconSun`);
+      const moonIcon = document.getElementById(`themeIconMoon`);
+      const toggleText = document.getElementById(`themeToggleText`);
+
+      appState.theme = themeName === `dark` ? `dark` : `light`;
+      root.setAttribute(`data-theme`, appState.theme);
+
+      if (appState.theme === `dark`) {
+        if (sunIcon) sunIcon.style.display = `inline`;
+        if (moonIcon) moonIcon.style.display = `none`;
+        if (toggleText) toggleText.textContent = `লাইট মোড`;
+      } else {
+        if (sunIcon) sunIcon.style.display = `none`;
+        if (moonIcon) moonIcon.style.display = `inline`;
+        if (toggleText) toggleText.textContent = `ডার্ক মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      const nextTheme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(nextTheme);
+      scheduleSaveState();
+    }
+
+    function switchSection(sectionId) {
+      const validIds = [`summary`, `quantities`, `conversions`, `instruments`, `scientists`, `bcs`, `quiz`];
+      const targetId = validIds.indexOf(sectionId) !== -1 ? sectionId : `summary`;
+      appState.activeTab = targetId;
+
+      const panels = document.querySelectorAll(`.section-panel`);
+      for (let i = 0; i < panels.length; i++) {
+        panels[i].classList.remove(`active`);
+      }
+      const targetPanel = document.getElementById(`panel-` + targetId);
+      if (targetPanel) targetPanel.classList.add(`active`);
+
+      const tabs = document.querySelectorAll(`.tab-btn`);
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove(`active`);
+        tabs[i].setAttribute(`aria-selected`, `false`);
+      }
+      const targetTab = document.getElementById(`tab-btn-` + targetId);
+      if (targetTab) {
+        targetTab.classList.add(`active`);
+        targetTab.setAttribute(`aria-selected`, `true`);
+      }
+
+      updateQuickChipsVisibility(targetId);
+      updateScrollProgress();
+      scheduleSaveState();
+    }
+
+    function updateQuickChipsVisibility(activeId) {
+      const chipsWrap = document.getElementById(`quickChipsContainer`);
+      if (!chipsWrap) return;
+      if (activeId === `quiz`) {
+        chipsWrap.style.display = `none`;
+      } else {
+        chipsWrap.style.display = `flex`;
+      }
+    }
+
+    function jumpToBlock(blockName) {
+      const activePanel = document.querySelector(`.section-panel.active`);
+      if (!activePanel) return;
+      const target = activePanel.querySelector(`[data-block="` + blockName + `"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function renderAllFlashcards() {
+      const keys = Object.keys(FLASHCARDS_DATA);
+      for (let k = 0; k < keys.length; k++) {
+        const secKey = keys[k];
+        const container = document.getElementById(`fc-` + secKey);
+        if (!container) continue;
+
+        const list = FLASHCARDS_DATA[secKey];
+        let html = ``;
+        for (let i = 0; i < list.length; i++) {
+          const cardId = secKey + `-` + i;
+          const isFlipped = Boolean(appState.flippedCards[cardId]);
+          const item = list[i];
+          html += `
+            <button type="button" class="flashcard ${isFlipped ? `flipped` : ``}" data-card-id="${cardId}" onclick="toggleFlashcard('${cardId}', this)" aria-pressed="${isFlipped ? `true` : `false`}">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker">
+                    <span>${item.tag}</span>
+                    <span class="digit">${toBn(i + 1)} / ${toBn(list.length)}</span>
+                  </div>
+                  <div class="fc-question">${item.q}</div>
+                  <div class="fc-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    <span>উত্তর দেখতে ক্লিক করুন</span>
+                  </div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker">
+                    <span>সঠিক উত্তর</span>
+                    <span>${item.tag}</span>
+                  </div>
+                  <div class="fc-answer">${item.a}</div>
+                  <div class="fc-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    <span>প্রশ্নে ফিরতে ক্লিক করুন</span>
+                  </div>
+                </div>
+              </div>
+            </button>
+          `;
+        }
+        container.innerHTML = html;
+      }
+    }
+
+    function toggleFlashcard(cardId, btn) {
+      if (!btn) return;
+      const nowFlipped = !btn.classList.contains(`flipped`);
+      if (nowFlipped) {
+        btn.classList.add(`flipped`);
+        btn.setAttribute(`aria-pressed`, `true`);
+        appState.flippedCards[cardId] = true;
+      } else {
+        btn.classList.remove(`flipped`);
+        btn.setAttribute(`aria-pressed`, `false`);
+        delete appState.flippedCards[cardId];
+      }
+      scheduleSaveState();
+    }
+
+    function filterTable(sectionKey) {
+      const input = document.getElementById(`search-` + sectionKey);
+      const table = document.getElementById(`table-` + sectionKey);
+      const countEl = document.getElementById(`count-` + sectionKey);
+      const emptyEl = document.getElementById(`empty-` + sectionKey);
+      if (!table) return;
+
+      const query = input ? input.value.trim().toLowerCase() : ``;
+      const rows = table.querySelectorAll(`tbody tr`);
+      let visibleCount = 0;
+
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        const text = row.textContent.toLowerCase();
+        const catMatch = sectionKey !== `bcs` || appState.bcsCategory === `সব` || row.getAttribute(`data-cat`) === appState.bcsCategory;
+        const textMatch = query === `` || text.indexOf(query) !== -1;
+
+        if (catMatch && textMatch) {
+          row.style.display = ``;
+          visibleCount++;
+        } else {
+          row.style.display = `none`;
+        }
+      }
+
+      if (countEl) countEl.textContent = toBn(visibleCount) + `টি সারি`;
+      if (emptyEl) emptyEl.style.display = visibleCount === 0 ? `block` : `none`;
+    }
+
+    function setBcsCategory(cat, btn) {
+      appState.bcsCategory = cat;
+      const chips = document.querySelectorAll(`.filter-chip`);
+      for (let i = 0; i < chips.length; i++) {
+        chips[i].classList.remove(`active`);
+      }
+      if (btn) btn.classList.add(`active`);
+      filterTable(`bcs`);
+      scheduleSaveState();
+    }
+
+    function toggleAccordion(triggerBtn) {
+      if (!triggerBtn) return;
+      const item = triggerBtn.parentElement;
+      if (!item) return;
+      const isOpen = item.classList.contains(`open`);
+      if (isOpen) {
+        item.classList.remove(`open`);
+        triggerBtn.setAttribute(`aria-expanded`, `false`);
+      } else {
+        item.classList.add(`open`);
+        triggerBtn.setAttribute(`aria-expanded`, `true`);
+      }
+    }
+
+    function computeQuizScore() {
+      let score = 0;
+      for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+          score++;
+        }
+      }
+      return score;
+    }
+
+    function renderQuiz() {
+      const activeBox = document.getElementById(`quizActiveContainer`);
+      const summaryBox = document.getElementById(`quizSummaryContainer`);
+      if (!activeBox || !summaryBox) return;
+
+      if (appState.quizFinished) {
+        activeBox.style.display = `none`;
+        summaryBox.classList.add(`show`);
+        renderQuizSummary();
+        return;
+      }
+
+      activeBox.style.display = `grid`;
+      summaryBox.classList.remove(`show`);
+
+      const idx = Math.min(Math.max(0, appState.quizIndex), QUIZ_QUESTIONS.length - 1);
+      const qObj = QUIZ_QUESTIONS[idx];
+      const userChoice = typeof appState.quizAnswers[idx] === `number` ? appState.quizAnswers[idx] : null;
+      const currentScore = computeQuizScore();
+
+      const secLabel = document.getElementById(`quizSectionLabel`);
+      const cntLabel = document.getElementById(`quizCounterLabel`);
+      const progFill = document.getElementById(`quizProgressFill`);
+      const qText = document.getElementById(`quizQuestionText`);
+      const optBox = document.getElementById(`quizOptionsContainer`);
+      const fbBox = document.getElementById(`quizFeedbackBox`);
+      const fbTitle = document.getElementById(`quizFeedbackTitle`);
+      const fbExp = document.getElementById(`quizFeedbackExp`);
+      const nextBtn = document.getElementById(`quizNextBtn`);
+      var sciPrevBtn = document.getElementById('quizPrevBtn');
+      if (sciPrevBtn) sciPrevBtn.disabled = (appState.quizIndex === 0);
+
+      if (secLabel) secLabel.textContent = `বিভাগ: ` + qObj.section;
+      if (cntLabel) cntLabel.textContent = `প্রশ্ন ` + toBn(idx + 1) + ` / ২০ · স্কোর: ` + toBn(currentScore);
+      if (progFill) progFill.style.width = (((idx + 1) / QUIZ_QUESTIONS.length) * 100) + `%`;
+      if (qText) qText.textContent = toBn(idx + 1) + `. ` + qObj.q;
+
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+      if (optBox) {
+        let optHtml = ``;
+        for (let i = 0; i < qObj.options.length; i++) {
+          let stateClass = ``;
+          if (userChoice !== null) {
+            if (i === qObj.correct) stateClass = `correct`;
+            else if (i === userChoice) stateClass = `wrong`;
+          }
+          optHtml += `
+            <button type="button" class="quiz-opt-btn ${stateClass}" ${userChoice !== null ? `disabled` : ``} onclick="selectQuizOption(${i})">
+              <span class="opt-letter">${letters[i]}</span>
+              <span>${qObj.options[i]}</span>
+            </button>
+          `;
+        }
+        optBox.innerHTML = optHtml;
+      }
+
+      if (fbBox && fbTitle && fbExp && nextBtn) {
+        if (userChoice !== null) {
+          const isCorrect = userChoice === qObj.correct;
+          fbBox.className = `quiz-feedback show ` + (isCorrect ? `is-correct` : `is-wrong`);
+          fbTitle.innerHTML = isCorrect
+            ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>সঠিক উত্তর!</span>`
+            : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg><span>সঠিক নয় — সঠিক বিকল্প (${letters[qObj.correct]}): ${qObj.options[qObj.correct]}</span>`;
+          fbExp.textContent = qObj.exp;
+          nextBtn.style.display = `inline-flex`;
+          nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `চূড়ান্ত ফলাফল দেখি` : `পরবর্তী প্রশ্ন`;
+        } else {
+          fbBox.className = `quiz-feedback`;
+          fbTitle.textContent = ``;
+          fbExp.textContent = ``;
+          nextBtn.style.display = `none`;
+        }
+      }
+    }
+
+    function selectQuizOption(optionIdx) {
+      const idx = appState.quizIndex;
+      if (typeof appState.quizAnswers[idx] === `number`) return;
+      appState.quizAnswers[idx] = optionIdx;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex++;
+      } else {
+        appState.quizFinished = true;
+      }
+      renderQuiz();
+      scheduleSaveState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizFinished) { appState.quizFinished = false; }
+      else if (appState.quizIndex >= QUIZ_QUESTIONS.length) { appState.quizIndex = QUIZ_QUESTIONS.length - 1; }
+      else if (appState.quizIndex > 0) { appState.quizIndex--; }
+      else { return; }
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+
+    function renderQuizSummary() {
+      const score = computeQuizScore();
+      const total = QUIZ_QUESTIONS.length;
+      const pct = Math.round((score / total) * 100);
+
+      const finalScoreEl = document.getElementById(`quizFinalScore`);
+      const finalVerdictEl = document.getElementById(`quizFinalVerdict`);
+      const breakdownEl = document.getElementById(`quizBreakdownGrid`);
+
+      if (finalScoreEl) finalScoreEl.textContent = toBn(score) + ` / ২০ (` + toBn(pct) + `%)`;
+
+      if (finalVerdictEl) {
+        if (score >= 17) {
+          finalVerdictEl.textContent = `অসাধারণ প্রস্তুতি! আপনার মৌলিক ধারণা, রূপান্তর ও পরিমাপক যন্ত্রের দখল অত্যন্ত শক্তিশালী।`;
+        } else if (score >= 12) {
+          finalVerdictEl.textContent = `ভালো ফলাফল! যে অধ্যায়গুলোতে ভুল হয়েছে, সেগুলোর ‘পরীক্ষায় আসে’ ও সারণি আরেকবার দেখে নিন।`;
+        } else {
+          finalVerdictEl.textContent = `আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের ফ্ল্যাশকার্ড ও সারণি পড়ে আবার চেষ্টা করুন।`;
+        }
+      }
+
+      const sectionOrder = [
+        `সারসংক্ষেপ ও মৌলিক ধারণা`,
+        `ভৌত রাশি ও একক`,
+        `একক রূপান্তর ও সূচক`,
+        `পরিমাপক যন্ত্রপাতি`,
+        `বিজ্ঞানী ও বিগত বিসিএস`
+      ];
+
+      if (breakdownEl) {
+        let html = ``;
+        for (let s = 0; s < sectionOrder.length; s++) {
+          const secName = sectionOrder[s];
+          let secTotal = 0;
+          let secCorrect = 0;
+          for (let i = 0; i < QUIZ_QUESTIONS.length; i++) {
+            if (QUIZ_QUESTIONS[i].section === secName) {
+              secTotal++;
+              if (appState.quizAnswers[i] === QUIZ_QUESTIONS[i].correct) {
+                secCorrect++;
+              }
+            }
+          }
+          const barPct = secTotal > 0 ? (secCorrect / secTotal) * 100 : 0;
+          html += `
+            <div class="breakdown-card">
+              <div style="font-family:var(--font-label); font-weight:600; font-size:0.9rem; color:var(--on-surface);">${secName}</div>
+              <div class="digit" style="font-weight:700; font-size:1.15rem; color:var(--secondary); margin-top:0.2rem;">${toBn(secCorrect)} / ${toBn(secTotal)} সঠিক</div>
+              <div class="breakdown-bar"><div class="breakdown-fill" style="width:${barPct}%;"></div></div>
+            </div>
+          `;
+        }
+        breakdownEl.innerHTML = html;
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      appState.quizFinished = false;
+      renderQuiz();
+      scheduleSaveState();
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scrollProgressBar`);
+      if (!bar) return;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+      bar.style.width = pct + `%`;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (saved.flippedCards && typeof saved.flippedCards === `object`) appState.flippedCards = saved.flippedCards;
+            if (saved.bcsCategory) appState.bcsCategory = saved.bcsCategory;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers)) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizFinished === `boolean`) appState.quizFinished = saved.quizFinished;
+          }
+        }
+      } catch (err) {
+        /* Fallback to fresh default state */
+      }
+
+      applyTheme(appState.theme);
+      renderAllFlashcards();
+
+      /* Restore BCS category active chip if saved */
+      const bcsChips = document.querySelectorAll(`.filter-chip`);
+      for (let i = 0; i < bcsChips.length; i++) {
+        bcsChips[i].classList.remove(`active`);
+        if (bcsChips[i].textContent.indexOf(appState.bcsCategory) !== -1) {
+          bcsChips[i].classList.add(`active`);
+        }
+      }
+      filterTable(`bcs`);
+      filterTable(`summary`);
+      filterTable(`quantities`);
+      filterTable(`conversions`);
+      filterTable(`instruments`);
+      filterTable(`scientists`);
+
+      switchSection(appState.activeTab);
+      renderQuiz();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (err) {
+        /* Ignore if shim is unavailable */
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>
+/* Science lane scrollspy (added 2026-12-11): active chip follows scroll. */
+function setupScrollSpy() {
+  var chips = document.querySelectorAll('.sticky-chips-bar button.nav-chip');
+  var sections = document.querySelectorAll('[data-block]');
+  if (!chips.length || !sections.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.getAttribute('data-block');
+      chips.forEach(function(chip) {
+        var t = chip.getAttribute('data-spy-target');
+        chip.classList.toggle('is-active', t === id);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  sections.forEach(function(sec) { observer.observe(sec); });
+}
+setupScrollSpy();
+</script>
+
+</body>
+</html>

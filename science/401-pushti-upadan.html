@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>পুষ্টি উপাদান</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+      --on-surface: #17181a;
+      --on-surface-variant: #4f5258;
+      --outline: #1f4e5f;
+      --outline-variant: #dedad0;
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --highlight-soft: #fdf3d1;
+      --positive: #1f6b4a;
+      --positive-bg: #e4f3eb;
+      --warning: #8a5300;
+      --warning-bg: #fdf1d6;
+      --error: #b42318;
+      --error-bg: #fdebe9;
+      --on-error: #ffffff;
+      --focus: #1f4e5f;
+
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', sans-serif;
+      --font-digit: 'Noto Sans Bengali', sans-serif;
+
+      --display-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: 0.84rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+      --card-shadow: 0 2px 8px rgba(23, 24, 26, 0.05);
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-short: 200ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #171a1e;
+      --surface-container-low: #1f242a;
+      --surface-container: #262c34;
+      --surface-container-high: #303742;
+      --on-surface: #f0eee8;
+      --on-surface-variant: #b8bec6;
+      --outline: #5ea8bf;
+      --outline-variant: #363e49;
+      --primary: #5ea8bf;
+      --on-primary: #14171a;
+      --primary-container: #e3ac16;
+      --on-primary-container: #14171a;
+      --secondary: #7ac4dc;
+      --tertiary: #f0c24b;
+      --highlight-soft: #2e2a1d;
+      --positive: #6ed3a4;
+      --positive-bg: #1b3227;
+      --warning: #f2be5c;
+      --warning-bg: #322818;
+      --error: #f28b82;
+      --error-bg: #381e1d;
+      --focus: #7ac4dc;
+      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select { font-family: inherit; }
+
+    .digit {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 80ms linear;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+    }
+
+    /* Header */
+    .hero-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .theme-btn:hover { background: var(--surface-container-high); }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-intro {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sticky jump chips */
+    .sticky-nav-shell {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--background);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+      margin-bottom: var(--space-lg);
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.75rem;
+      min-height: 38px;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--surface-container);
+      color: var(--primary);
+    }
+    .jump-chip.active-chip {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Tabs */
+    .tabs-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--card-shadow);
+      margin-bottom: var(--space-xl);
+    }
+    .tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .tab-btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 0.9rem;
+      min-height: 44px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container-high); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-content { display: none; }
+    .tab-content.active {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography inside content */
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    h3 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: var(--space-lg) 0 var(--space-sm);
+      color: var(--secondary);
+    }
+    .short-para {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    /* Grid cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .info-card h4 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .info-card p, .info-card ul {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+    .info-card ul { padding-left: 1.2rem; }
+    .info-card li { margin-bottom: 0.25rem; }
+
+    /* Stat strip */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .stat-num {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: 0.2rem;
+    }
+
+    /* Callouts */
+    .exam-callout {
+      background: var(--highlight-soft);
+      border: 1px solid var(--primary-container);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .exam-callout-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: var(--space-xs);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .exam-callout li { margin-bottom: 0.3rem; }
+
+    .note-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.94rem;
+    }
+    .note-box strong { color: var(--warning); }
+
+    .summary-bar {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: 0.75rem var(--space-md);
+      margin-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      margin: var(--space-md) 0 var(--space-lg);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .data-table thead {
+      background: var(--surface-container);
+      border-bottom: 2px solid var(--outline);
+    }
+    .data-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      color: var(--on-surface);
+    }
+    .data-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+      overflow-wrap: anywhere;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive Section Shells */
+    .module-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      margin-bottom: var(--space-xl);
+    }
+    .section-head-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Search & Filter Controls */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group { display: flex; flex-direction: column; gap: 0.3rem; }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.85rem;
+      min-height: 44px;
+      font-size: 0.96rem;
+      width: 100%;
+    }
+    .select-input { padding-right: 2rem; }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1000px;
+      max-width: 620px;
+      margin: var(--space-md) auto;
+    }
+    .flashcard-btn {
+      width: 100%;
+      min-height: 220px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 420ms var(--ease-out);
+    }
+    .flashcard-btn.flipped { transform: rotateY(180deg); }
+    .flash-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--background);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+    }
+    .flash-back {
+      transform: rotateY(180deg);
+      background: var(--surface-container);
+      border-color: var(--tertiary);
+    }
+    .flash-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+      align-self: flex-start;
+    }
+    .flash-text {
+      font-family: var(--font-subhead);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-md) 0;
+    }
+    .flash-hint {
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .btn-primary, .btn-secondary {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.94rem;
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-primary:disabled, .btn-secondary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    /* MCQ Quiz */
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question {
+      font-family: var(--font-subhead);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      min-height: 46px;
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--positive-bg); border-left: 4px solid var(--positive); }
+    .quiz-feedback.bad { background: var(--error-bg); border-left: 4px solid var(--error); }
+
+    /* Accordions */
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: none;
+      padding: 0.85rem 1rem;
+      min-height: 48px;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .accordion-trigger:hover { background: var(--surface-container-high); }
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .accordion-panel.open { display: block; }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: var(--space-md);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 8px);
+      top: 0.35rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--primary-container);
+      border: 2px solid var(--primary);
+    }
+    .timeline-year {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    /* CSS Food Pyramid mini visual */
+    .pyramid-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin: var(--space-md) auto;
+      max-width: 440px;
+    }
+    .pyr-tier {
+      text-align: center;
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .pyr-1 { width: 46%; background: var(--warning-bg); }
+    .pyr-2 { width: 62%; background: var(--highlight-soft); }
+    .pyr-3 { width: 78%; background: var(--positive-bg); }
+    .pyr-4 { width: 96%; background: var(--primary); color: var(--on-primary); }
+
+    .site-footer {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    /* Mobile 360px rules */
+    @media (max-width: 640px) {
+      .container { padding: var(--space-md) var(--space-sm) var(--space-xl); }
+      .hero-header, .tabs-panel, .module-section { padding: var(--space-md); }
+      .controls-row { grid-template-columns: 1fr; }
+      .tab-btn { flex: 1 1 calc(50% - 0.25rem); text-align: center; }
+      .btn-primary, .btn-secondary { width: 100%; }
+      .theme-btn { width: 100%; justify-content: center; }
+
+      /* Tables become stacked cards on mobile */
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table tr {
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+        background: var(--background);
+      }
+      .data-table td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: 0.45rem 0.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+      .data-table td:last-child { border-bottom: none; }
+      .data-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--secondary);
+      }
+      .pyr-1 { width: 64%; }
+      .pyr-2 { width: 78%; }
+      .pyr-3 { width: 90%; }
+      .pyr-4 { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+  </div>
+
+  <main class="container">
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            বিসিএস সাধারণ বিজ্ঞান
+          </span>
+          <span class="dossier-meta">জীববিজ্ঞান · <span class="digit">৮</span>টি অধ্যায় · <span class="digit">২০</span>টি প্রশ্ন</span>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <span id="theme-label">গাঢ় মোড</span>
+        </button>
+      </div>
+      <h1>পুষ্টি উপাদান</h1>
+      <p class="hero-intro">খাদ্যের ছয়টি মৌলিক উপাদান—শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ ও পানি—এবং সুষম খাদ্য, রাফেজ, BMI/BMR ও বিসিএস পরীক্ষার গুরুত্বপূর্ণ তথ্য একত্রে সাজানো হয়েছে। প্রতিটি অধ্যায়ের সঠিক বৈজ্ঞানিক তথ্য ও প্রচলিত নোটের সংশোধনসহ দ্রুত রিভিশনের জন্য তৈরি।</p>
+    </header>
+
+    <nav class="sticky-nav-shell" aria-label="দ্রুত নেভিগেশন">
+      <div class="chips-wrap" id="sticky-chips">
+        <a href="#tabs-section" class="jump-chip active-chip" onclick="jumpToSection(this, 'tabs-section')">মূল পাঠ</a>
+        <a href="#facts-section" class="jump-chip" onclick="jumpToSection(this, 'facts-section')">মূল তথ্যের সারণি</a>
+        <a href="#flashcards-section" class="jump-chip" onclick="jumpToSection(this, 'flashcards-section')">ফ্ল্যাশকার্ড (<span class="digit">১৬</span>)</a>
+        <a href="#quiz-section" class="jump-chip" onclick="jumpToSection(this, 'quiz-section')">মডেল কুইজ (<span class="digit">২০</span>)</a>
+        <a href="#accordions-section" class="jump-chip" onclick="jumpToSection(this, 'accordions-section')">সংশোধন ও বিসিএস</a>
+        <a href="#timeline-section" class="jump-chip" onclick="jumpToSection(this, 'timeline-section')">সময়রেখা</a>
+      </div>
+    </nav>
+
+    <!-- SECTION TABS -->
+    <section class="tabs-panel" id="tabs-section" aria-label="অধ্যায়ভিত্তিক পাঠ">
+      <div class="tab-list" role="tablist">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" id="tab-btn-0" onclick="selectTab(0)">সারসংক্ষেপ ও সুষম খাদ্য</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-1" onclick="selectTab(1)">শর্করা</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-2" onclick="selectTab(2)">আমিষ (প্রোটিন)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-3" onclick="selectTab(3)">স্নেহ (চর্বি)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-4" onclick="selectTab(4)">ভিটামিন</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-5" onclick="selectTab(5)">খনিজ পদার্থ</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-6" onclick="selectTab(6)">পানি ও রাফেজ</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-7" onclick="selectTab(7)">ক্ষতিকর খাদ্য, BMI ও BMR</button>
+      </div>
+
+      <!-- TAB 0: OVERVIEW -->
+      <div class="tab-content active" id="tab-panel-0" role="tabpanel">
+        <h2>খাদ্য, পুষ্টি ও সুষম খাদ্য</h2>
+        <p class="short-para">যে বস্তু খেলে দেহের শক্তি সরবরাহ, বৃদ্ধি, ক্ষয়পূরণ ও রোগ প্রতিরোধ হয়, তা-ই খাদ্য। বোর্ড বই অনুযায়ী খাদ্যের উপাদান <span class="digit">৬</span>টি—শর্করা, আমিষ, স্নেহ (মুখ্য পুষ্টি) এবং ভিটামিন, খনিজ লবণ ও পানি (সহায়ক ও অণুপুষ্টি)।</p>
+
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num">৬টি</div><div class="stat-label">খাদ্যের মোট উপাদান</div></div>
+          <div class="stat-tile"><div class="stat-num">৪ : ১ : ১</div><div class="stat-label">সুষম খাদ্যে শর্করা:আমিষ:স্নেহ</div></div>
+          <div class="stat-tile"><div class="stat-num">২,৫০০ kcal</div><div class="stat-label">পূর্ণবয়স্ক পুরুষের দৈনিক চাহিদা</div></div>
+          <div class="stat-tile"><div class="stat-num">২,০০০ kcal</div><div class="stat-label">পূর্ণবয়স্ক নারীর দৈনিক চাহিদা</div></div>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>কাজ অনুযায়ী খাদ্যের তিন দল</h4>
+            <ul>
+              <li><strong>শক্তি উৎপাদক:</strong> শর্করা ও স্নেহ</li>
+              <li><strong>দেহ গঠনকারী:</strong> আমিষ (প্রোটিন)</li>
+              <li><strong>রক্ষাকারী:</strong> ভিটামিন ও খনিজ লবণ (সঙ্গে পানি)</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>বিশুদ্ধ, মিশ্র ও আদর্শ খাদ্য</h4>
+            <ul>
+              <li><strong>বিশুদ্ধ খাদ্য:</strong> একটিমাত্র উপাদান (গ্লুকোজ, চিনি)।</li>
+              <li><strong>মিশ্র খাদ্য:</strong> একাধিক উপাদান (দুধ, খিচুড়ি)।</li>
+              <li><strong>আদর্শ খাদ্য:</strong> দুধ (তবে এতে ভিটামিন C নেই)।</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>খাদ্য পিরামিড (নিচ থেকে উপরে কম পরিমাণে)</h3>
+        <div class="pyramid-box" aria-label="খাদ্য পিরামিডের স্তর">
+          <div class="pyr-tier pyr-1">চর্বি, তেল ও মিষ্টি (সবচেয়ে কম)</div>
+          <div class="pyr-tier pyr-2">মাংস, মাছ, ডিম, বাদাম ও দুগ্ধজাত খাদ্য</div>
+          <div class="pyr-tier pyr-3">শাকসবজি ও ফলমূল</div>
+          <div class="pyr-tier pyr-4">রুটি, ভাত ও শস্যদানা (প্রতিদিন, ভিত্তি স্তর) + ৮ গ্লাস পানি</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>উপাদান</th><th>ক্যালরি (প্রতি গ্রাম)</th><th>মৌলিক উপাদান</th><th>প্রধান ভূমিকা</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="উপাদান">শর্করা</td><td data-label="ক্যালরি" class="digit">~৪ kcal</td><td data-label="মৌল">C, H, O</td><td data-label="ভূমিকা">প্রধান ও দ্রুততম শক্তির উৎস</td></tr>
+              <tr><td data-label="উপাদান">আমিষ</td><td data-label="ক্যালরি" class="digit">~৪ kcal</td><td data-label="মৌল">C, H, O, N</td><td data-label="ভূমিকা">দেহ গঠন, ক্ষয়পূরণ ও নাইট্রোজেন সরবরাহ</td></tr>
+              <tr><td data-label="উপাদান">স্নেহ (চর্বি)</td><td data-label="ক্যালরি" class="digit">~৯ kcal (৯.৩)</td><td data-label="মৌল">C, H, O</td><td data-label="ভূমিকা">সর্বোচ্চ শক্তি উৎপাদন ও তাপ সংরক্ষণ</td></tr>
+              <tr><td data-label="উপাদান">ভিটামিন ও খনিজ</td><td data-label="ক্যালরি" class="digit">০ kcal</td><td data-label="মৌল">জৈব / অজৈব</td><td data-label="ভূমিকা">রোগ প্রতিরোধ, বিপাক ও হাড়-রক্ত গঠন</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>সুষম খাদ্যে শর্করা, আমিষ ও স্নেহের অনুপাত <span class="digit">৪ : ১ : ১</span> (<span class="digit">৪৫</span>তম বিসিএস)।</li>
+            <li>বোর্ড বই অনুযায়ী খাদ্য উপাদান <span class="digit">৬</span>টি (<span class="digit">২৮, ২৯, ৩৪</span>তম বিসিএস)।</li>
+            <li>খাদ্যশক্তি পরিমাপের একক <strong>কিলোক্যালরি (kcal)</strong>।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: ছয়টি পুষ্টি উপাদান ৪:১:১ মুখ্য অনুপাতে সহজপাচ্য ও আঁশযুক্তভাবে গ্রহণই সুষম খাদ্য।</div>
+      </div>
+
+      <!-- TAB 1: CARBOHYDRATE -->
+      <div class="tab-content" id="tab-panel-1" role="tabpanel">
+        <h2>শর্করা বা কার্বোহাইড্রেট</h2>
+        <p class="short-para">কার্বন, হাইড্রোজেন ও অক্সিজেন দ্বারা গঠিত জৈব যৌগ যাতে <span class="digit">C:H:O = ১:২:১</span> এবং সাধারণ সংকেত C<sub>x</sub>(H<sub>2</sub>O)<sub>y</sub>। এটি মানবদেহের তাৎক্ষণিক শক্তির প্রাথমিক ও সস্তা উৎস।</p>
+
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num">১ : ২ : ১</div><div class="stat-label">C : H : O অনুপাত</div></div>
+          <div class="stat-tile"><div class="stat-num">৪ kcal/g</div><div class="stat-label">প্রতি গ্রাম শর্করার শক্তি</div></div>
+          <div class="stat-tile"><div class="stat-num">১০০ + ৪০০ গ্রাম</div><div class="stat-label">যকৃৎ ও পেশিতে গ্লাইকোজেন</div></div>
+          <div class="stat-tile"><div class="stat-num">৭০–১০০ mg/dL</div><div class="stat-label">উপবাসে স্বাভাবিক রক্তগ্লুকোজ</div></div>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>মনোস্যাকারাইড (একক শর্করা)</h4>
+            <p>আর্দ্রবিশ্লেষণে আর ভাঙে না, পানিতে দ্রবণীয় ও মিষ্টি। যেমন: গ্লুকোজ, ফ্রুক্টোজ (ফল শর্করা—সবচেয়ে মিষ্টি, মধুতে থাকে) ও গ্যালাকটোজ।</p>
+          </div>
+          <div class="info-card">
+            <h4>ডাইস্যাকারাইড (দ্বিশর্করা)</h4>
+            <p>দুটি মনোস্যাকারাইড যুক্ত হয়ে গঠিত। সুক্রোজ (গ্লুকোজ + ফ্রুক্টোজ = চিনি), ল্যাকটোজ (গ্লুকোজ + গ্যালাকটোজ = দুধের শর্করা) ও মল্টোজ (গ্লুকোজ + গ্লুকোজ = অঙ্কুরিত শস্য)।</p>
+          </div>
+          <div class="info-card">
+            <h4>পলিস্যাকারাইড (বহুশর্করা)</h4>
+            <p>বহু মনোস্যাকারাইডের দীর্ঘ শিকল; পানিতে অদ্রবণীয় ও অমিষ্ট। স্টার্চ (উদ্ভিদের সঞ্চয়), গ্লাইকোজেন (প্রাণীজ শ্বেতসার—যকৃৎ ও পেশিতে) ও সেলুলোজ (উদ্ভিদের কোষপ্রাচীর)।</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>শ্রেণি</th><th>উৎস</th><th>প্রধান বৈশিষ্ট্য ও ভূমিকা</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="শ্রেণি">উদ্ভিজ্জ শর্করা</td><td data-label="উৎস">চাল (সিদ্ধ চালে ~<span class="digit">৭৯%</span>), গম, ভুট্টা, আলু, মিষ্টি আলু, চিনি, গুড়, ফলমূল</td><td data-label="বৈশিষ্ট্য">প্রাত্যহিক খাদ্যের সিংহভাগ; উদ্ভিদ স্টার্চ হিসেবে সঞ্চয় করে।</td></tr>
+              <tr><td data-label="শ্রেণি">প্রাণিজ শর্করা</td><td data-label="উৎস">দুধ ও দুগ্ধজাত খাদ্যের ল্যাকটোজ; যকৃৎ ও পেশির গ্লাইকোজেন</td><td data-label="বৈশিষ্ট্য">শক্তি উৎপাদন, স্নায়ুতন্ত্র সচল রাখা ও প্রোটিন-স্পেয়ারিং ভূমিকা।</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>তথ্য সংশোধন (কেটোসিস ও পরিপাক):</strong> প্রচলিত নোটে রক্তে শর্করার আধিক্য থেকে কেটোসিস হয় বলে উল্লেখ আছে, যা ভুল। প্রকৃতপক্ষে শর্করার ঘাটতিতে যকৃৎ চর্বি ভেঙে কিটোন তৈরি করলে <strong>কেটোসিস</strong> হয়; আর টাইপ-১ ডায়াবেটিসে ইনসুলিনের সম্পূর্ণ অভাবে রক্ত অম্লীয় হলে তাকে <strong>ডায়াবেটিক কিটোঅ্যাসিডোসিস (DKA)</strong> বলে (সূত্র: Wikipedia, Diabetes Self-Management)। এছাড়া পরিপাকে গ্লুকোজ, ফ্রুক্টোজ ও গ্যালাকটোজ তিনটিই শোষিত হয়ে যকৃতে গ্লুকোজে রূপান্তরিত হয়; সেলুলোজ মানুষের অন্ত্রে পরিপাক হয় না (সূত্র: NCERT Class 11 Biology, OpenStax)।
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>অতিরিক্ত খাদ্য থেকে যকৃতে সঞ্চিত শর্করা <strong>গ্লাইকোজেন</strong> (<span class="digit">৩৪</span>তম বিসিএস)।</li>
+            <li>রক্তে গ্লুকোজ স্বাভাবিকের চেয়ে কমে গেলে <strong>হাইপোগ্লাইসেমিয়া</strong> হয় (<span class="digit">১২৬ mg/dL</span> বা বেশি হলে ডায়াবেটিস)।</li>
+            <li>শর্করা মুখে <strong>টায়ালিন</strong> এনজাইম দ্বারা পরিপাক শুরু হয়; উদ্ভিদের কোষপ্রাচীর <strong>সেলুলোজ</strong>।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: শর্করা C:H:O = ১:২:১ অনুপাতে গঠিত তাৎক্ষণিক শক্তির উৎস; উদ্ভিদে স্টার্চ ও প্রাণীতে গ্লাইকোজেন রূপে সঞ্চিত থাকে।</div>
+      </div>
+
+      <!-- TAB 2: PROTEIN -->
+      <div class="tab-content" id="tab-panel-2" role="tabpanel">
+        <h2>আমিষ বা প্রোটিন</h2>
+        <p class="short-para">কার্বন (<span class="digit">৫১%</span>), অক্সিজেন (<span class="digit">২১–২৩%</span>), নাইট্রোজেন (<span class="digit">১৬%</span>) ও হাইড্রোজেন (<span class="digit">৭%</span>) দ্বারা গঠিত দেহগঠনকারী উপাদান। <span class="digit">১৮৩৮</span> সালে বিজ্ঞানী জি. মুল্ডার ‘প্রোটিন’ শব্দটি ব্যবহার করেন।</p>
+
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num">১৬%</div><div class="stat-label">প্রোটিনে নাইট্রোজেন</div></div>
+          <div class="stat-tile"><div class="stat-num">২০ ধরনের</div><div class="stat-label">গাঠনিক একক অ্যামাইনো অ্যাসিড</div></div>
+          <div class="stat-tile"><div class="stat-num">৮ / ৯টি</div><div class="stat-label">অত্যাবশ্যকীয় (শিশুতে ১০টি)</div></div>
+          <div class="stat-tile"><div class="stat-num">৬৫ / ৫৫ গ্রাম</div><div class="stat-label">দৈনিক চাহিদা (পুরুষ/নারী, পাঠ্যবই)</div></div>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>প্রথম বনাম দ্বিতীয় শ্রেণির আমিষ</h4>
+            <ul>
+              <li><strong>প্রাণিজ (প্রথম শ্রেণি):</strong> মাছ, মাংস, ডিম, দুধ, ছানা, কলিজা—সব অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড থাকে (ডিম = রেফারেন্স প্রোটিন)।</li>
+              <li><strong>উদ্ভিজ্জ (দ্বিতীয় শ্রেণি):</strong> ডাল, বাদাম, শিমের বিচি; তবে সয়াবিনে (~<span class="digit">৩৬.৪৯–৪০%</span>) সব অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড আছে। ভাত+ডাল ঘাটতি পূরণ করে।</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড (PVT TIM HILL)</h4>
+            <p>ফিনাইল অ্যালানিন, ভ্যালিন, থ্রিওনিন, ট্রিপটোফেন, আইসোলিউসিন, মিথিওনিন, হিস্টিডিন (WHO হিসেবে ৯ম), লিউসিন, লাইসিন। শিশুদের জন্য অতিরিক্ত আর্জিনিনসহ মোট <span class="digit">১০</span>টি। বাকি ১২টি অনাবশ্যকীয়।</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>খাদ্য / প্রোটিন</th><th>পরিমাণ (প্রতি ১০০ গ্রামে) / উৎস</th><th>বিশেষ বৈশিষ্ট্য ও অভাবজনিত রোগ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="খাদ্য">শুঁটকি মাছ / সয়াবিন</td><td data-label="পরিমাণ" class="digit">৬২ গ্রাম / ৩৬.৪৯ গ্রাম</td><td data-label="বৈশিষ্ট্য">উচ্চ প্রোটিন; সয়াবিন উদ্ভিজ্জ উৎসগুলোর মধ্যে সর্বোচ্চ।</td></tr>
+              <tr><td data-label="খাদ্য">গরুর মাংস / মসুর ডাল</td><td data-label="পরিমাণ" class="digit">২২–২৬ গ্রাম / ২৫ গ্রাম</td><td data-label="বৈশিষ্ট্য">ডাল ‘গরিবের মাংস’; ৩৪তম বিসিএসে গৃহীত উত্তর মসুর ডাল।</td></tr>
+              <tr><td data-label="খাদ্য">ডিম / দুধ</td><td data-label="পরিমাণ" class="digit">১২.৬ গ্রাম / ৩.২২ গ্রাম</td><td data-label="বৈশিষ্ট্য">ডিমের সাদায় অ্যালবুমিন, কুসুমে গ্লোবিউলিন; দুধে কেসিন।</td></tr>
+              <tr><td data-label="প্রোটিন">বিশেষ প্রোটিনসমূহ</td><td data-label="উৎস">হিমোগ্লোবিন (লোহিত কণিকা), কেরাটিন (চুল-নখ), কোলাজেন (যোজক কলা), গ্লুটেন (শস্যদানা)</td><td data-label="ভূমিকা">এনজাইম, অ্যান্টিবডি, ইনসুলিন, ইন্টারফেরন ও ব্যথানাশক এন্ডোরফিন তৈরি করে। অভাবে শিশুদের কোয়াশিয়রকর ও ম্যারাসমাস হয়।</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>সংশোধনসমূহ (আমিষ):</strong> (১) নোটে কার্যকরী প্রোটিনে “ভিটামিন” রাখা হয়েছে—এটি ভুল; ভিটামিন প্রোটিন নয়, ছোট জৈব যৌগ (সূত্র: প্রমিত পুষ্টিবিজ্ঞান)। (২) প্রাণিজ সারণিতে “হিমোগ্লোবিন—মাংসপেশিতে” লেখা থাকলেও সঠিক উত্তর হলো হিমোগ্লোবিন লোহিত রক্তকণিকায় এবং <strong>মায়োগ্লোবিন</strong> মাংসপেশিতে থাকে। (৩) আধুনিক ICMR 2020 মান অনুযায়ী দৈনিক প্রোটিন চাহিদা <span class="digit">০.৮৩</span> গ্রাম/কেজি; আর ২০% প্রাণিজ আমিষ নিয়মের আন্তর্জাতিক মানক প্রমাণ নেই।
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>শরীরে নাইট্রোজেন সরবরাহ করে <strong>আমিষ</strong> (<span class="digit">৪৭</span>তম বিসিএস); অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড <strong>ভ্যালিন</strong> (<span class="digit">৪৬</span>তম বিসিএস)।</li>
+            <li>এনজাইম, অ্যান্টিবডি ও হরমোনের মৌলিক উপাদান <strong>প্রোটিন</strong> (<span class="digit">৪৪</span>তম বিসিএস); হজমে <strong>পেপসিন ও ট্রিপসিন</strong> (<span class="digit">৩৬</span>তম বিসিএস)।</li>
+            <li>Natural protein-এর কোড নাম <strong>Protein-P 49</strong> (<span class="digit">১৭</span>তম বিসিএস)।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: প্রোটিন ১৬% নাইট্রোজেনযুক্ত ২০টি অ্যামাইনো অ্যাসিডের পলিমার, যা দেহ গঠন, এনজাইম ও হরমোন তৈরির ভিত্তি।</div>
+      </div>
+
+      <!-- TAB 3: LIPID -->
+      <div class="tab-content" id="tab-panel-3" role="tabpanel">
+        <h2>স্নেহ বা চর্বি (Lipid)</h2>
+        <p class="short-para">কার্বন, হাইড্রোজেন ও অক্সিজেনের সমন্বয়ে গঠিত স্নেহজাতীয় খাদ্য পরিপাক হয়ে ফ্যাটি অ্যাসিড ও গ্লিসারলে পরিণত হয়। শর্করা ও আমিষের তুলনায় এতে দ্বিগুণেরও বেশি তাপশক্তি থাকে।</p>
+
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num">~৯ kcal/g</div><div class="stat-label">বইয়ে ৯.৩ কিলোক্যালরি/গ্রাম</div></div>
+          <div class="stat-tile"><div class="stat-num">৫০–৬০ গ্রাম</div><div class="stat-label">পূর্ণবয়স্কের দৈনিক চাহিদা</div></div>
+          <div class="stat-tile"><div class="stat-num">~২০ ধরনের</div><div class="stat-label">খাবারে ফ্যাটি অ্যাসিড</div></div>
+          <div class="stat-tile"><div class="stat-num">A, D, E, K</div><div class="stat-label">স্নেহে দ্রবণীয় ভিটামিন শোষণ</div></div>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>সম্পৃক্ত বনাম অসম্পৃক্ত চর্বি</h4>
+            <ul>
+              <li><strong>সম্পৃক্ত (কঠিন চর্বি):</strong> ঘি, মাখন, প্রাণিজ চর্বি; ঘরের তাপে কঠিন, রক্তে খারাপ কোলেস্টেরল (LDL) বাড়ায়।</li>
+              <li><strong>অসম্পৃক্ত (তরল তেল):</strong> সয়াবিন, সরিষা, সামুদ্রিক মাছের তেল; এতে ওমেগা-৩ (লিনোলেনিক) ও ওমেগা-৬ (লিনোলেয়িক) থাকে।</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>কোলেস্টেরল ও অভাবজনিত রোগ</h4>
+            <ul>
+              <li><strong>কোলেস্টেরল:</strong> স্টেরয়েড জাতীয় অসম্পৃক্ত অ্যালকোহল (৩১তম বিসিএস); পিত্ত লবণ, কোষঝিল্লি ও ভিটামিন D-এর পূর্বসূচক। HDL ভালো ও LDL খারাপ।</li>
+              <li><strong>অভাবে:</strong> চর্মরোগ, একজিমা, শুষ্ক ও খসখসে ত্বক এবং প্রোটিন ক্ষয় হয়ে ওজন কমে যাওয়া।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>সংশোধন (সবচেয়ে বেশি চর্বিযুক্ত দুধ):</strong> পিডিএফে “উটের দুধে সবচেয়ে বেশি চর্বি থাকে” বলা হয়েছে, যা সঠিক নয়। উটের দুধে চর্বি মাত্র <span class="digit">৩–৫%</span> (গরুর দুধে ~<span class="digit">৪%</span>, মহিষের দুধে ~<span class="digit">৭–৮%</span>)। স্থলজ স্তন্যপায়ীদের মধ্যে বল্গা হরিণের (Reindeer) দুধে ~<span class="digit">২২%</span>, তিমির দুধে <span class="digit">৩৫–৫০%</span> এবং সর্বাধিক হুডেড সিলের দুধে <span class="digit">৬০%</span>-এর বেশি চর্বি থাকে।
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>সবচেয়ে বেশি খাদ্যশক্তি উৎপন্ন হয় <strong>চর্বি বা স্নেহ</strong> থেকে (প্রতি গ্রামে ~<span class="digit">৯</span> কিলোক্যালরি)।</li>
+            <li>শক্ত লিপিডকে চর্বি ও তরল লিপিডকে তেল বলে; ডালডা (বনস্পতি) উদ্ভিজ্জ তেল থেকে তৈরি।</li>
+            <li>মোট ক্যালরির <span class="digit">১০–১৫%</span> (পুষ্টিবিজ্ঞানীদের মতে <span class="digit">২০–৩০%</span>) স্নেহ থেকে আসা উচিত।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: স্নেহ পদার্থ সর্বাধিক শক্তি (৯ kcal/g) দেয়, তাপ ধরে রাখে এবং A, D, E, K ভিটামিন শোষণে সাহায্য করে।</div>
+      </div>
+
+      <!-- TAB 4: VITAMINS -->
+      <div class="tab-content" id="tab-panel-4" role="tabpanel">
+        <h2>ভিটামিন বা খাদ্যপ্রাণ</h2>
+        <p class="short-para">অত্যাবশ্যকীয় জৈব যৌগ যা দেহে শক্তি দেয় না কিন্তু এনজাইমের সহায়ক হিসেবে বিপাক চালু রাখে ও রোগ প্রতিরোধ করে। <span class="digit">১৯১২</span> সালে বিজ্ঞানী কাসিমির ফাঙ্ক ‘ভাইটাল অ্যামিন’ থেকে নামটি দেন।</p>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>স্নেহে দ্রবণীয়: A, D, E, K</h4>
+            <p>চর্বির সঙ্গে শোষিত হয়ে যকৃৎ ও চর্বিযুক্ত টিস্যুতে সঞ্চিত থাকে (বেশি খেলে বিষক্রিয়া হতে পারে)।</p>
+          </div>
+          <div class="info-card">
+            <h4>পানিতে দ্রবণীয়: B-কমপ্লেক্স ও C</h4>
+            <p>দেহে জমা থাকে না (শুধু B12 যকৃতে জমা হয়); বাড়তি অংশ মূত্রে বের হয়ে যায় বলে প্রতিদিন খেতে হয়।</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ভিটামিন</th><th>রাসায়নিক নাম</th><th>প্রধান উৎস</th><th>অভাবজনিত রোগ ও বিশেষ তথ্য</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="ভিটামিন">A</td><td data-label="নাম">রেটিনল</td><td data-label="উৎস">গাজর, পাকা আম, পেঁপে, মলা মাছ, কলিজা, ডিমের কুসুম</td><td data-label="রোগ">রাতকানা, জেরোফথালমিয়া, বিটটস স্পট (৬–৫৯ মাসে নীল/লাল ক্যাপসুল)</td></tr>
+              <tr><td data-label="ভিটামিন">B1</td><td data-label="নাম">থায়ামিন</td><td data-label="উৎস">ঢেঁকিছাঁটা চাল, লাল আটা, চিনাবাদাম, অঙ্কুরিত ছোলা</td><td data-label="রোগ">বেরিবেরি, স্নায়ু দুর্বলতা, পা ফোলা, অরুচি</td></tr>
+              <tr><td data-label="ভিটামিন">B2</td><td data-label="নাম">রিবোফ্লাভিন</td><td data-label="উৎস">দুধ, ডিম, কলিজা, ডাল, সবুজ শাকসবজি</td><td data-label="রোগ">মুখের কোণে ঘা, জিহ্বায় প্রদাহ, ঠোঁট ফাটা (আলোতে নষ্ট হয়)</td></tr>
+              <tr><td data-label="ভিটামিন">B3</td><td data-label="নাম">নিয়াসিন (নিকোটিনিক অ্যাসিড)</td><td data-label="উৎস">মাংস, মাছ, বাদাম, ঢেঁকিছাঁটা চাল, শস্য</td><td data-label="রোগ">পেলাগ্রা—তিন D (ডার্মাটাইটিস, ডায়রিয়া, ডিমেনশিয়া)</td></tr>
+              <tr><td data-label="ভিটামিন">B6</td><td data-label="নাম">পাইরিডক্সিন</td><td data-label="উৎস">মাংস, মাছ, কলা, আলু, ভুট্টা, গম</td><td data-label="রোগ">রক্তস্বল্পতা, খিঁচুনি, অরুচি, স্নায়ু প্রদাহ</td></tr>
+              <tr><td data-label="ভিটামিন">B9</td><td data-label="নাম">ফলিক অ্যাসিড (ফোলেট)</td><td data-label="উৎস">সবুজ শাক, পালংশাক, ডাল, মাশরুম, কলিজা</td><td data-label="রোগ">মেগালোব্লাস্টিক অ্যানিমিয়া; ভ্রূণের নিউরাল টিউব ত্রুটি</td></tr>
+              <tr><td data-label="ভিটামিন">B12</td><td data-label="নাম">সায়ানোকোবালামিন</td><td data-label="উৎস">শুধু প্রাণিজ খাদ্য (মাছ, মাংস, ডিম, দুধ, কলিজা)</td><td data-label="রোগ">পারনিশাস অ্যানিমিয়া; একমাত্র ধাতু (কোবাল্ট) যুক্ত ভিটামিন</td></tr>
+              <tr><td data-label="ভিটামিন">C</td><td data-label="নাম">অ্যাসকরবিক অ্যাসিড</td><td data-label="উৎস">আমলকী (সর্বোচ্চ), পেয়ারা, লেবু, টমেটো, কাঁচামরিচ</td><td data-label="রোগ">স্কার্ভি (মাড়ি ফুলে রক্ত পড়া); ডিম ও দুধে নেই, তাপে নষ্ট হয়</td></tr>
+              <tr><td data-label="ভিটামিন">D</td><td data-label="নাম">ক্যালসিফেরল</td><td data-label="উৎস">সূর্যালোক (প্রধান), মাছের যকৃতের তেল, ডিমের কুসুম, দুধ</td><td data-label="রোগ">শিশুদের রিকেটস, বড়দের অস্টিওম্যালেসিয়া (‘সানশাইন ভিটামিন’)</td></tr>
+              <tr><td data-label="ভিটামিন">E</td><td data-label="নাম">টোকোফেরল</td><td data-label="উৎস">উদ্ভিজ্জ তেল, বাদাম, পালংশাক, মটরশুঁটি</td><td data-label="রোগ">প্রজনন ক্ষমতা হ্রাস, অকালে গর্ভপাত, লোহিত কণিকা ভাঙন</td></tr>
+              <tr><td data-label="ভিটামিন">K</td><td data-label="নাম">ফাইলোকুইনোন</td><td data-label="উৎস">সবুজ শাক, বাঁধাকপি, ফুলকপি, অন্ত্রের ব্যাকটেরিয়া</td><td data-label="রোগ">রক্ত জমাট বাঁধে না (প্রোথ্রম্বিন সংশ্লেষে সহায়তা)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>ডিমে কোন ভিটামিন নেই? <strong>ভিটামিন C</strong> (<span class="digit">৪০</span>তম বিসিএস); চায়ের পাতায় <strong>ভিটামিন B-কমপ্লেক্স</strong> (<span class="digit">৩৭, ৪০</span>তম বিসিএস)।</li>
+            <li>রক্ত জমাট বাঁধার ভিটামিন <strong>K</strong> (<span class="digit">৪৬, ২৬</span>তম বিসিএস); ফলিক অ্যাসিডের অপর নাম <strong>B9</strong> (<span class="digit">৪৪</span>তম বিসিএস)।</li>
+            <li>কোবাল্ট থাকে <strong>B12</strong>-এ; অ্যান্টিঅক্সিডেন্ট হিসেবে কাজ করে <strong>ভিটামিন C ও E</strong>।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: ADEK স্নেহে এবং B-কমপ্লেক্স ও C পানিতে দ্রবণীয়; ডিম-দুধে C নেই এবং B12-এ কোবাল্ট আছে।</div>
+      </div>
+
+      <!-- TAB 5: MINERALS -->
+      <div class="tab-content" id="tab-panel-5" role="tabpanel">
+        <h2>খনিজ পদার্থ বা খনিজ লবণ</h2>
+        <p class="short-para">মানবদেহের জন্য অপরিহার্য অজৈব উপাদান যা প্রাকৃতিক খনিজ লবণের মাধ্যমে সংগৃহীত হয়। এরা শক্তি দেয় না, তবে হাড়-দাঁত গঠন, অক্সিজেন পরিবহন ও স্নায়ু-পেশির কাজে অপরিহার্য।</p>
+
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num">১,০০০ mg/দিন</div><div class="stat-label">প্রাপ্তবয়স্কের দৈনিক ক্যালসিয়াম</div></div>
+          <div class="stat-tile"><div class="stat-num">~৫০ mg</div><div class="stat-label">প্রতি ১০০ mL রক্তে লোহা</div></div>
+          <div class="stat-tile"><div class="stat-num">১–১.২ কেজি</div><div class="stat-label">দেহে সর্বাধিক খনিজ (ক্যালসিয়াম, ~৯৯% হাড়-দাঁতে)</div></div>
+          <div class="stat-tile"><div class="stat-num">&gt;১০০ / &lt;১০০ mg</div><div class="stat-label">ম্যাক্রো বনাম মাইক্রোমিনারেল সীমা</div></div>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>ম্যাক্রোমিনারেল (দৈনিক &gt;১০০ mg)</h4>
+            <p>ক্যালসিয়াম (Ca), ফসফরাস (P), ম্যাগনেসিয়াম (Mg), পটাশিয়াম (K), সোডিয়াম (Na), ক্লোরিন (Cl) ও সালফার (S)।</p>
+          </div>
+          <div class="info-card">
+            <h4>মাইক্রো বা ট্রেস মিনারেল (&lt;১০০ mg)</h4>
+            <p>লোহা (Fe), জিঙ্ক (Zn), আয়োডিন (I), ফ্লুরাইড (F), তামা (Cu), সেলেনিয়াম (Se) ও ম্যাঙ্গানিজ (Mn)।</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>খনিজ</th><th>প্রধান উৎস</th><th>মূল কাজ</th><th>অভাবজনিত সমস্যা</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="খনিজ">লোহা (Fe)</td><td data-label="উৎস">কলিজা, লাল মাংস, ডিমের কুসুম, কচুশাক, ডাল</td><td data-label="কাজ">হিমোগ্লোবিন তৈরি ও O<sub>2</sub> পরিবহন (ভিটামিন C শোষণ বাড়ায়; চা/কফি কমায়)</td><td data-label="অভাব">রক্তস্বল্পতা (অ্যানিমিয়া), দুর্বলতা ও ক্লান্তি</td></tr>
+              <tr><td data-label="খনিজ">ক্যালসিয়াম (Ca)</td><td data-label="উৎস">দুধ (প্রধান), কাঁটাসহ ছোট মাছ, তিল, কচুশাক</td><td data-label="কাজ">হাড়-দাঁত গঠন, রক্ত জমাট বাঁধা ও পেশি সংকোচন</td><td data-label="অভাব">রিকেটস, অস্টিওপোরোসিস, দাঁত উঠতে দেরি</td></tr>
+              <tr><td data-label="খনিজ">ফসফরাস (P)</td><td data-label="উৎস">মাংস, মাছ, ডিম, দুধ, গোটা শস্য, ডাল</td><td data-label="কাজ">হাড়-দাঁত মজবুত, ATP ও DNA গঠন, অম্ল-ক্ষার সমতা</td><td data-label="অভাব">হাড়ে ব্যথা, বৃদ্ধি ব্যাহত, দুর্বলতা</td></tr>
+              <tr><td data-label="খনিজ">পটাশিয়াম (K)</td><td data-label="উৎস">ডাবের পানি (সর্বাধিক), কলা, আলু, টমেটো</td><td data-label="কাজ">হৃদস্পন্দন ও রক্তচাপ নিয়ন্ত্রণ, পেশির কাজ</td><td data-label="অভাব">পেশির দুর্বলতা, অনিয়মিত হৃদস্পন্দন, উচ্চ রক্তচাপ</td></tr>
+              <tr><td data-label="খনিজ">আয়োডিন (I)</td><td data-label="উৎস">সামুদ্রিক শৈবাল, সামুদ্রিক মাছ (ইলিশ), আয়োডিনযুক্ত লবণ</td><td data-label="কাজ">থাইরয়েড হরমোন (থাইরক্সিন) তৈরি</td><td data-label="অভাব">গলগণ্ড (Goiter), হাইপোথাইরয়েডিজম, শিশুর ক্রেটিনিজম</td></tr>
+              <tr><td data-label="খনিজ">ম্যাগনেসিয়াম (Mg)</td><td data-label="উৎস">বাদাম, বীজ, পালংশাক (ক্লোরোফিলের কেন্দ্রে), কলা</td><td data-label="কাজ">এনজাইম সক্রিয় রাখা, শক্তি বিপাক ও স্নায়ুর কাজ</td><td data-label="অভাব">পেশির টান বা খিঁচুনি, ক্লান্তি, স্নায়বিক দুর্বলতা</td></tr>
+              <tr><td data-label="খনিজ">ক্লোরিন (Cl)</td><td data-label="উৎস">খাবার লবণ (NaCl), সামুদ্রিক খাবার, শাকসবজি</td><td data-label="কাজ">পাকস্থলীতে HCl উৎপাদন ও pH/তরল ভারসাম্য</td><td data-label="অভাব">হজম বিঘ্ন, পেশিতে টান, তরল ভারসাম্য নষ্ট</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>নোটের ফাঁক পূরণ (সোডিয়াম ও ট্রেস মিনারেল):</strong> মূল নোটের ৭ সারির টেবিলে সোডিয়াম, সালফার, জিঙ্ক, ফ্লুরাইড, তামা, সেলেনিয়াম ও ম্যাঙ্গানিজের আলাদা সারি ছিল না। ICMR 2020 ও NIH অনুযায়ী: <strong>সোডিয়াম (Na)</strong> খাবার লবণে থাকে (দৈনিক পর্যাপ্ত ~<span class="digit">১,৫০০ mg</span>, ঊর্ধ্বসীমা ~<span class="digit">২,৩০০ mg</span>), অভাবে হাইপোন্যাট্রেমিয়া ও অতিরিক্তে উচ্চ রক্তচাপ। <strong>জিঙ্ক (Zn)</strong> রোগ প্রতিরোধ ও শিশুর ডায়রিয়ায় ব্যবহৃত হয়; <strong>ফ্লুরাইড (F)</strong> দাঁতের এনামেল রক্ষা করে (অভাবে ক্ষয়, অতিরিক্তে ফ্লুরোসিস); <strong>তামা (Cu)</strong> লোহার ব্যবহারে, <strong>সালফার (S)</strong> চুল-নখের প্রোটিনে এবং <strong>সেলেনিয়াম ও ম্যাঙ্গানিজ</strong> এনজাইমের কাজে সহায়ক।
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>সামুদ্রিক মাছ ও শৈবাল <strong>হাইপোথাইরয়েডিজম/গলগণ্ড</strong> কমায় (<span class="digit">৩৭</span>তম বিসিএস)।</li>
+            <li>কচুশাক: বোর্ড বইয়ে ক্যালসিয়ামের তালিকায় থাকায় <span class="digit">১০</span>ম বিসিএসে <strong>ক্যালসিয়াম</strong>, তবে লৌহের জন্যও মূল্যবান।</li>
+            <li>হাড়-দাঁত মজবুত করে ক্যালসিয়াম ও <strong>ফসফরাস</strong> (<span class="digit">২৬, ৩৪</span>তম বিসিএস); সবচেয়ে বেশি পটাশিয়াম <strong>ডাবের পানিতে</strong>।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: ক্যালসিয়াম ও ফসফরাস হাড়-দাঁত, লোহা রক্তে অক্সিজেন, আয়োডিন থাইরক্সিন এবং Na/K/Cl দেহের তরল-স্নায়ু নিয়ন্ত্রণ করে।</div>
+      </div>
+
+      <!-- TAB 6: WATER & ROUGHAGE -->
+      <div class="tab-content" id="tab-panel-6" role="tabpanel">
+        <h2>পানি ও রাফেজ (খাদ্য আঁশ)</h2>
+        <p class="short-para">পানি (H<sub>2</sub>O) মানবদেহের অপরিহার্য অজৈব দ্রাবক ও পরিবাহক; আর রাফেজ (সেলুলোজ) পুষ্টি উপাদান না হলেও পরিপাক ও রোগ প্রতিরোধে অত্যন্ত গুরুত্বপূর্ণ।</p>
+
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num">৬০–৭৫%</div><div class="stat-label">মানবদেহে পানির পরিমাণ</div></div>
+          <div class="stat-tile"><div class="stat-num">৬০–৪০–২০</div><div class="stat-label">মোট ৬০% (কোষে ৪০%, বাইরে ২০%)</div></div>
+          <div class="stat-tile"><div class="stat-num">২–৩ লিটার</div><div class="stat-label">দৈনিক পানির চাহিদা</div></div>
+          <div class="stat-tile"><div class="stat-num">২০–৩০ গ্রাম</div><div class="stat-label">দৈনিক খাদ্য আঁশের চাহিদা</div></div>
+        </div>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>পানির ৫টি প্রধান কাজ</h4>
+            <ul>
+              <li>রক্ত (প্লাজমার ~৯০–৯২% পানি) ও লসিকার মাধ্যমে পুষ্টি ও O<sub>2</sub> পরিবহন।</li>
+              <li>মূত্র, ঘাম ও মলের মাধ্যমে বিপাকীয় বর্জ্য নিষ্কাশন।</li>
+              <li>উচ্চ আপেক্ষিক তাপ ও ঘাম বাষ্পীভবনের মাধ্যমে তাপমাত্রা নিয়ন্ত্রণ।</li>
+              <li>জয়েন্টে লুব্রিকেন্ট ও মিউকাস মেমব্রেন আর্দ্র রাখা।</li>
+              <li>সার্বজনীন দ্রাবক হিসেবে সমস্ত বিপাকীয় বিক্রিয়া সম্পন্ন করা।</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>পানিশূন্যতা ও আধিক্য + রাফেজ</h4>
+            <ul>
+              <li><strong>অভাবে (৫টি প্রভাব):</strong> দুর্বলতা ও ক্লান্তি (<span class="digit">২%</span> কমে মনোযোগ হ্রাস), ত্বক-মুখ শুষ্কতা, কোষ্ঠকাঠিন্য, কিডনিতে পাথর ও UTI, এবং <span class="digit">১০%</span> কমলে সংজ্ঞাহীন বা মৃত্যু।</li>
+              <li><strong>আধিক্যে:</strong> শরীর ফুলে যাওয়াকে <strong>এডিমা</strong> বলে। (ভ্রূণ গর্ভে দৈনিক ~৫০০ mL অ্যামনিয়োটিক তরল পান করে।)</li>
+              <li><strong>রাফেজ:</strong> পানি শোষণ করে মল বৃদ্ধি করে; কোষ্ঠকাঠিন্য, কোলন ক্যান্সার, হৃদরোগ, অর্শ ও স্থূলতা কমায়।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <strong>সংশোধন (৬০-৪০-২০ নিয়ম ও CO<sub>2</sub> মান):</strong> নোটে “প্রায় ৫০% অংশ কোষের অভ্যন্তরে” বলা হলেও প্রমিত <strong>৬০-৪০-২০ নিয়ম</strong> অনুযায়ী মোট দেহ-পানির দুই-তৃতীয়াংশ (≈৪০% শরীরের ওজন বা মোট পানির ~৬৭%) কোষের ভেতরে এবং এক-তৃতীয়াংশ (≈২০%) কোষের বাইরে থাকে (সূত্র: Osmosis, Wikipedia)। এছাড়া বায়ুমণ্ডলে CO<sub>2</sub>-এর বর্তমান মান প্রায় <span class="digit">০.০৪২%</span> (NOAA ২০২৪–২৫: ৪২৪ ppm; নোটের ০.০৩% পুরোনো মান) এবং পানিতে দ্রবীভূত ০.৩% মানটির প্রমিত ভিত্তি পাওয়া যায়নি।
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>দেহের পানির পরিমাণ <span class="digit">১০%</span> কমে গেলে মানুষ অচেতন হয় বা মৃত্যু ঘটতে পারে।</li>
+            <li>রক্তরসের (প্লাজমা) <span class="digit">৯০%</span>-এর বেশি পানি; প্রাপ্তবয়স্ক পুরুষে ~৬০%, নারীতে ~৫০–৫৫%, শিশুদের ~৭৫%।</li>
+            <li>রাফেজ মূলত উদ্ভিদের কোষপ্রাচীরের <strong>সেলুলোজ</strong>, যা শর্করার শ্রেণিতে পড়ে কিন্তু হজম হয় না।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: দেহের ৬০–৭৫% পানি (৪০% কোষের ভেতরে, ২০% বাইরে), আর দৈনিক ২০–৩০ গ্রাম রাফেজ পরিপাকতন্ত্র সুস্থ রাখে।</div>
+      </div>
+
+      <!-- TAB 7: HARMFUL, PRESERVATION, BMI/BMR -->
+      <div class="tab-content" id="tab-panel-7" role="tabpanel">
+        <h2>ক্ষতিকর খাদ্য, খাদ্য সংরক্ষণ, BMI ও BMR</h2>
+        <p class="short-para">পুষ্টি সুরক্ষার জন্য ক্ষতিকর রাসায়নিক এড়িয়ে চলা, বিজ্ঞানসম্মত উপায়ে খাদ্য সংরক্ষণ এবং দেহের ওজন ও শক্তির সূচক (BMI ও BMR) জানা জরুরি।</p>
+
+        <div class="card-grid">
+          <div class="info-card">
+            <h4>দেহের জন্য ক্ষতিকর খাদ্য ও উপাদান</h4>
+            <ul>
+              <li><strong>টেস্টিং সল্ট (MSG):</strong> স্নায়ু বিষ।</li>
+              <li><strong>আপেলের বিচি:</strong> সায়ানাইড থাকে।</li>
+              <li><strong>অঙ্কুরিত আলু:</strong> গ্লাইকো অ্যালকালয়েড থাকে।</li>
+              <li><strong>খেসারি ডাল:</strong> বিটা-অক্সালিল অ্যামাইনো অ্যালানিন—নিউরো-ল্যাথিরিজম ঘটায় (<span class="digit">৩৪</span>তম বিসিএস)।</li>
+              <li><strong>কাঁচা ফুলকপি ও পাতা:</strong> গয়ট্রোজেন থাকে।</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h4>খাদ্য সংরক্ষণের প্রচলিত প্রক্রিয়া</h4>
+            <ul>
+              <li><strong>শুকানো ও হিমায়িতকরণ</strong>।</li>
+              <li><strong>প্রাকৃতিক সংরক্ষক:</strong> সরিষার তেল, চিনির দ্রবণ, লবণ দ্রবণ, ভিনেগার।</li>
+              <li><strong>কৃত্রিম সংরক্ষক:</strong> বেনজোয়েট, প্রোপিওনেট, সরবেট।</li>
+              <li><strong>তাপ প্রয়োগ (<span class="digit">৩</span> পদ্ধতি):</strong> পাস্তুরাইজেশন, স্ফুটন, স্টেরিলাইজেশন।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>BMI মান (ওজন kg / উচ্চতা m<sup>2</sup>)</th><th>শ্রেণি ও নির্দেশনা</th></tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="BMI মান" class="digit">১৮.৫-এর নিচে</td><td data-label="বর্ণনা">শরীরের ওজন কম; পরিমিত খাদ্যে ওজন বাড়াতে হবে।</td></tr>
+              <tr><td data-label="BMI মান" class="digit">১৮.৫ – ২৪.৯</td><td data-label="বর্ণনা">সুস্বাস্থ্যের আদর্শ মান (এশীয়দের জন্য ২৩ থেকে ঝুঁকি ধরা হয়)।</td></tr>
+              <tr><td data-label="BMI মান" class="digit">২৫ – ২৯.৯</td><td data-label="বর্ণনা">অতিরিক্ত ওজন; ব্যায়াম করে ওজন কমাতে হবে।</td></tr>
+              <tr><td data-label="BMI মান" class="digit">৩০ – ৩৪.৯ / ৩৫ – ৩৯.৯</td><td data-label="বর্ণনা">স্থূলতার ১ম ও ২য় স্তর (BMI &gt; ৩০ হলে Obese বলা হয়)।</td></tr>
+              <tr><td data-label="BMI মান" class="digit">৪০-এর উপরে</td><td data-label="বর্ণনা">অতিরিক্ত মোটাত্ব ও মৃত্যুঝুঁকি; ডাক্তারের পরামর্শ প্রয়োজন।</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note-box">
+          <strong>সংশোধন (BMR বনাম BMI):</strong> উৎসে BMR-কে “দেহের গড়ন ও চর্বির সূচক” লেখা হয়েছে, যা ভুল। দেহের গড়ন নির্দেশ করে <strong>BMI</strong>; আর <strong>BMR (Basal Metabolic Rate)</strong> হলো বিশ্রামরত অবস্থায় দেহের মৌলিক জৈবিক কাজে ন্যূনতম শক্তি খরচের হার (হ্যারিস-ব্যেনেডিক্ট সূত্রে নির্ণীত), যা শরীরের <span class="digit">৬০–৭৫%</span> শক্তি উৎপাদন নিয়ন্ত্রণ করে।
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে</div>
+          <ul>
+            <li>স্বাভাবিক BMI মান <strong>১৮.৫–২৪.৯ kg/m<sup>2</sup></strong>; ৩০-এর বেশি হলে Obese।</li>
+            <li>খেসারি ডালের সাথে <strong>ল্যাথিরিজম</strong> (স্নায়বিক পঙ্গুত্ব) রোগের সম্পর্ক আছে (<span class="digit">৩৪</span>তম বিসিএস)।</li>
+            <li>বয়স বাড়লে BMR কমে, আর নিয়মিত ব্যায়াম করলে BMR বাড়ে।</li>
+          </ul>
+        </div>
+        <div class="summary-bar">মূল কথা: সঠিক সংরক্ষণ ও স্বাস্থ্যকর BMI (১৮.৫–২৪.৯) বজায় রাখা রোগ প্রতিরোধ ও সুস্বাস্থ্যের চাবিকাঠি।</div>
+      </div>
+    </section>
+
+    <!-- SEARCHABLE KEY-FACTS TABLE -->
+    
+<!-- sci-visual: fig-bmi-401 -->
+<div class="sci-fig" id="fig-bmi-401" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: বিএমআই স্কেল</h3>
+<svg viewBox="0 0 680 360" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="বিএমআই স্কেল: কম ওজন থেকে স্থূলতা" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <text x="340" y="26" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বিএমআই (BMI) স্কেল — দেহের ওজনের শ্রেণিবিভাগ</text>
+  <text x="340" y="52" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>BMI = ওজন (কেজি) ÷ উচ্চতা² (মিটার²)</text>
+  <g font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>
+  <rect x="40" y="80" width="110" height="60" fill="#7fb3d5"/>
+  <text x="95" y="106" text-anchor="middle" fill="#1a5276">&lt; ১৮.৫</text>
+  <text x="95" y="126" text-anchor="middle" fill="#1a5276">কম ওজন</text>
+  <rect x="150" y="80" width="180" height="60" fill="#2b6e52"/>
+  <text x="240" y="106" text-anchor="middle" fill="#ffffff">১৮.৫ – ২৪.৯</text>
+  <text x="240" y="126" text-anchor="middle" fill="#ffffff">আদর্শ ওজন</text>
+  <rect x="330" y="80" width="140" height="60" fill="#d99000"/>
+  <text x="400" y="106" text-anchor="middle" fill="#8a5a00">২৫ – ২৯.৯</text>
+  <text x="400" y="126" text-anchor="middle" fill="#8a5a00">অতিরিক্ত ওজন</text>
+  <rect x="470" y="80" width="110" height="60" fill="#e67e22"/>
+  <text x="525" y="106" text-anchor="middle" fill="#ffffff">৩০ – ৩৯.৯</text>
+  <text x="525" y="126" text-anchor="middle" fill="#ffffff">স্থূলতা (১ম ও ২য় শ্রেণি)</text>
+  <rect x="580" y="80" width="60" height="60" fill="#b84a39"/>
+  <text x="610" y="106" text-anchor="middle" fill="#ffffff">৪০+</text>
+  <text x="610" y="126" text-anchor="middle" fill="#ffffff">গুরুতর</text>
+  </g>
+  <text x="340" y="176" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>BMI ৩০-এর বেশি হলেই স্থূলতা (Obese); ৪০-এর বেশি হলে গুরুতর স্থূলতা — মৃত্যুঝুঁকি বাড়ে, চিকিৎসক দরকার</text>
+  <text x="340" y="202" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>এশীয়দের ক্ষেত্রে BMI ২৩ থেকেই স্বাস্থ্যঝুঁকি শুরু হয় — তাই ২৩–২৪.৯-এও সতর্ক থাকতে হয়</text>
+  <text x="340" y="238" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>BMI একক সূচক — পেশিবহুল দেহে বা শিশু-বৃদ্ধে একে একা বিচার করা যায় না</text>
+  <text x="340" y="264" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>উদাহরণ: ৬০ কেজি ওজন, ১.৭ মিটার উচ্চতা → BMI = ৬০ ÷ (১.৭ × ১.৭) ≈ ২০.৮ (আদর্শ)</text>
+</svg>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">শ্রেণিবিভাগ ও সীমা পেজের পুষ্টি-অংশ থেকে নেওয়া</p></div>
+
+<section class="module-section" id="facts-section" aria-label="অনুসন্ধানযোগ্য মূল তথ্যের সারণি">
+      <div class="section-head-bar">
+        <h2>অধ্যায়ভিত্তিক মূল তথ্যের সারণি</h2>
+        <span class="dossier-meta">সকল অধ্যায়ের দ্রুত অনুসন্ধান</span>
+      </div>
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="facts-search">তথ্য, ভিটামিন, রোগ বা সংখ্যা খুঁজুন</label>
+          <input type="search" id="facts-search" class="text-input" placeholder="যেমন: গ্লাইকোজেন, কোবাল্ট, স্কার্ভি, ৪৭তম..." oninput="filterFactsTable()">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="facts-filter">অধ্যায় বাছাই</label>
+          <select id="facts-filter" class="select-input" onchange="filterFactsTable()">
+            <option value="সব">সকল অধ্যায়</option>
+            <option value="সারসংক্ষেপ">সারসংক্ষেপ ও সুষম খাদ্য</option>
+            <option value="শর্করা">শর্করা</option>
+            <option value="আমিষ">আমিষ</option>
+            <option value="স্নেহ">স্নেহ (চর্বি)</option>
+            <option value="ভিটামিন">ভিটামিন</option>
+            <option value="খনিজ">খনিজ পদার্থ</option>
+            <option value="পানি ও রাফেজ">পানি ও রাফেজ</option>
+            <option value="BMI ও ক্ষতিকর খাদ্য">BMI ও ক্ষতিকর খাদ্য</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>অধ্যায়</th><th>বিষয় / উপাদান</th><th>গুরুত্বপূর্ণ তথ্য / মান</th></tr>
+          </thead>
+          <tbody id="facts-tbody"></tbody>
+        </table>
+      </div>
+      <p class="dossier-meta" id="facts-count"></p>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="module-section" id="flashcards-section" aria-label="ইন্টারঅ্যাক্টিভ ফ্ল্যাশকার্ড">
+      <div class="section-head-bar">
+        <h2>রিভিশন ফ্ল্যাশকার্ড</h2>
+        <span class="dossier-meta" id="flash-counter">কার্ড ১ / ১৬</span>
+      </div>
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="flash-filter">অধ্যায় অনুযায়ী কার্ড দেখুন</label>
+          <select id="flash-filter" class="select-input" onchange="filterFlashcards()">
+            <option value="সব">সকল অধ্যায় (১৬টি)</option>
+            <option value="সারসংক্ষেপ">সারসংক্ষেপ ও সুষম খাদ্য</option>
+            <option value="শর্করা">শর্করা</option>
+            <option value="আমিষ">আমিষ</option>
+            <option value="স্নেহ">স্নেহ (চর্বি)</option>
+            <option value="ভিটামিন">ভিটামিন</option>
+            <option value="খনিজ">খনিজ পদার্থ</option>
+            <option value="পানি ও রাফেজ">পানি ও রাফেজ</option>
+            <option value="BMI ও ক্ষতিকর খাদ্য">BMI ও ক্ষতিকর খাদ্য</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label">ক্লিক বা স্পেস চাপে উল্টান</span>
+          <button type="button" class="btn-secondary" onclick="flipCurrentCard()">কার্ড উল্টান</button>
+        </div>
+      </div>
+
+      <div class="flashcard-stage">
+        <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipCurrentCard()" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন">
+          <div class="flash-face">
+            <span class="flash-tag" id="flash-cat-front">অধ্যায়</span>
+            <div class="flash-text" id="flash-q">প্রশ্ন লোড হচ্ছে...</div>
+            <span class="flash-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+          </div>
+          <div class="flash-face flash-back">
+            <span class="flash-tag" id="flash-cat-back">উত্তর</span>
+            <div class="flash-text" id="flash-a">উত্তর লোড হচ্ছে...</div>
+            <span class="flash-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-secondary" id="flash-prev" onclick="moveFlashcard(-1)">পূর্ববর্তী কার্ড</button>
+        <button type="button" class="btn-primary" id="flash-next" onclick="moveFlashcard(1)">পরবর্তী কার্ড</button>
+      </div>
+    </section>
+
+    <!-- 20-QUESTION MCQ QUIZ -->
+    <section class="module-section" id="quiz-section" aria-label="২০টি প্রশ্নের বিসিএস মডেল কুইজ">
+      <div class="section-head-bar">
+        <h2>বিসিএস মডেল কুইজ (<span class="digit">২০</span>টি প্রশ্ন)</h2>
+        <span class="dossier-meta">সকল অধ্যায় থেকে সমানুপাতিক প্রশ্ন</span>
+      </div>
+
+      <div id="quiz-active-view">
+        <div class="quiz-meta">
+          <span id="quiz-progress-text">প্রশ্ন ১ / ২০</span>
+          <span id="quiz-section-badge" class="dossier-pill">অধ্যায়</span>
+          <span id="quiz-live-score">সঠিক: ০</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+        <div class="quiz-question" id="quiz-q-text"></div>
+        <div class="quiz-options" id="quiz-options-box"></div>
+        <div class="quiz-feedback" id="quiz-feedback-box"></div>
+        <div class="btn-row">
+          <button type="button" id="quiz-prev-btn" class="btn-secondary" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <div id="quiz-result-view" style="display:none;">
+        <h3>কুইজের ফলাফল ও অধ্যায়ভিত্তিক বিশ্লেষণ</h3>
+        <div class="stat-grid">
+          <div class="stat-tile"><div class="stat-num" id="res-total-score">০ / ২০</div><div class="stat-label">মোট সঠিক উত্তর</div></div>
+          <div class="stat-tile"><div class="stat-num" id="res-percent">০%</div><div class="stat-label">সঠিকতার হার</div></div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>অধ্যায়</th><th>সঠিক / মোট</th><th>অবস্থা</th></tr></thead>
+            <tbody id="res-breakdown-tbody"></tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCORDIONS: CONFLICTS & BCS ARCHIVE -->
+    <section class="module-section" id="accordions-section" aria-label="বিতর্কিত তথ্য সংশোধন ও বিসিএস প্রশ্নাবলি">
+      <div class="section-head-bar">
+        <h2>বিতর্কিত তথ্যের সংশোধন ও বিগত বিসিএস প্রশ্ন</h2>
+        <span class="dossier-meta">যাচাইকৃত তথ্য ও সূত্র</span>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+          <span>১. চর্চা ও নোটের সংশোধিত তথ্যসমূহ (সূত্রসহ)</span>
+          <span aria-hidden="true">−</span>
+        </button>
+        <div class="accordion-panel open">
+          <ul>
+            <li><strong>কেটোসিস বনাম DKA:</strong> শর্করার আধিক্যে নয়, শর্করার ঘাটতিতে যকৃৎ চর্বি ভেঙে কিটোন তৈরি করলে স্বাভাবিক কেটোসিস হয়; আর টাইপ-১ ডায়াবেটিসে ইনসুলিনের অভাবে DKA হয় (সূত্র: Wikipedia, Diabetes Self-Management)।</li>
+            <li><strong>শর্করা শোষণ:</strong> পরিপাকে গ্লুকোজ, ফ্রুক্টোজ ও গ্যালাকটোজ তিনটিই শোষিত হয়; সেলুলোজ হজম হয় না (সূত্র: NCERT Class 11 Biology, OpenStax)।</li>
+            <li><strong>হিমোগ্লোবিন বনাম মায়োগ্লোবিন:</strong> হিমোগ্লোবিন লোহিত রক্তকণিকায় থাকে, মাংসপেশিতে থাকে মায়োগ্লোবিন।</li>
+            <li><strong>ভিটামিন প্রোটিন নয়:</strong> ভিটামিন ছোট জৈব অণু, কার্যকরী প্রোটিন নয় (সূত্র: প্রমিত পুষ্টিবিজ্ঞান)।</li>
+            <li><strong>অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড:</strong> বাংলা পাঠ্যবইয়ে ৮টি, আধুনিক WHO (২০০৭) হিসাবে হিস্টিডিনসহ ৯টি (শিশুতে ১০টি)।</li>
+            <li><strong>সবচেয়ে বেশি চর্বিযুক্ত দুধ:</strong> উটের দুধে ৩–৫%; বল্গা হরিণের দুধে ~২২%, তিমিতে ৩৫–৫০% এবং হুডেড সিলে ৬০%+।</li>
+            <li><strong>দেহ-পানির বণ্টন ও CO<sub>2</sub>:</strong> ৬০-৪০-২০ নিয়মে মোট পানির ~৬৭% (ওজনের ৪০%) কোষের ভেতরে, ৫০% নয় (সূত্র: Osmosis)। বায়ুতে CO<sub>2</sub> এখন ~০.০৪২% (NOAA ২০২৪–২৫); পানিতে ০.৩% মান যাচাইযোগ্য নয়।</li>
+            <li><strong>BMR বনাম BMI:</strong> দেহের চর্বি-গড়নের সূচক BMI; BMR বিশ্রামকালে শক্তি খরচের হার।</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>২. বিগত বিসিএস পরীক্ষায় আসা গুরুত্বপূর্ণ প্রশ্ন ও উত্তর</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>বিসিএস</th><th>প্রশ্ন</th><th>গৃহীত উত্তর</th></tr></thead>
+              <tbody>
+                <tr><td data-label="বিসিএস" class="digit">৪৭তম</td><td data-label="প্রশ্ন">কোনটি শরীরে নাইট্রোজেন সরবরাহ করে?</td><td data-label="উত্তর">আমিষ</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">৪৬তম</td><td data-label="প্রশ্ন">অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড / রক্ত জমাটের ভিটামিন</td><td data-label="উত্তর">ভ্যালিন / ভিটামিন K</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">৪৫তম</td><td data-label="প্রশ্ন">সুষম খাদ্যে শর্করা : আমিষ : চর্বি</td><td data-label="উত্তর">৪ : ১ : ১</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">৪৪তম</td><td data-label="প্রশ্ন">ফলিক অ্যাসিডের অন্য নাম / এনজাইম-হরমোনের উপাদান</td><td data-label="উত্তর">ভিটামিন B9 / প্রোটিন</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">৪০তম</td><td data-label="প্রশ্ন">ডিমে কোন ভিটামিন নেই / চা পাতায় কোন ভিটামিন / C:H:O</td><td data-label="উত্তর">ভিটামিন C / B-কমপ্লেক্স / ১:২:১</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">৩৭তম</td><td data-label="প্রশ্ন">সামুদ্রিক মাছ ও শৈবাল কোন রোগ কমায়?</td><td data-label="উত্তর">হাইপোথাইরয়েডিজম</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">৩৪তম</td><td data-label="প্রশ্ন">ল্যাথিরিজম / যকৃতে সঞ্চিত শর্করা / প্রোটিন বেশি</td><td data-label="উত্তর">খেসারি ডাল / গ্লাইকোজেন / মসুর ডাল</td></tr>
+                <tr><td data-label="বিসিএস" class="digit">১৭তম ও ১০ম</td><td data-label="প্রশ্ন">Natural protein কোড নাম / কচুশাক কিসের জন্য মূল্যবান</td><td data-label="উত্তর">Protein-P 49 / ক্যালসিয়াম ও লৌহ</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+          <span>৩. পরীক্ষার আগের রাতে দ্রুত রিভিশন সূত্র</span>
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="accordion-panel">
+          <ul>
+            <li><strong>ভিটামিনের অভাব ছড়া:</strong> এ-তে আঁধার (রাতকানা), বি-তে বেরি (বেরিবেরি), সি-তে মাড়ি (স্কার্ভি), ডি-তে বাঁকা হাড় (রিকেটস), কে-তে রক্ত ঝরে।</li>
+            <li><strong>অত্যাবশ্যকীয় ৯ অ্যামাইনো অ্যাসিড (PVT TIM HILL):</strong> Phenylalanine, Valine, Threonine, Tryptophan, Isoleucine, Methionine, Histidine, Leucine, Lysine।</li>
+            <li><strong>শক্তি মূল্য:</strong> শর্করা ৪ kcal, আমিষ ৪ kcal, স্নেহ ৯ kcal, ভিটামিন-খনিজ-পানি ০ kcal।</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="module-section" id="timeline-section" aria-label="পুষ্টিবিজ্ঞানের গুরুত্বপূর্ণ সালসমূহ">
+      <div class="section-head-bar">
+        <h2>উৎসে উল্লিখিত ঐতিহাসিক সময়রেখা</h2>
+        <span class="dossier-meta">সাল ও বৈজ্ঞানিক মাইলফলক</span>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">১৮৩৮</div>
+          <p class="short-para">বিজ্ঞানী জি. মুল্ডার (G. Mulder) সর্বপ্রথম ‘প্রোটিন’ শব্দটি ব্যবহার করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">১৯১২</div>
+          <p class="short-para">বিজ্ঞানী কাসিমির ফাঙ্ক ‘ভাইটাল অ্যামিন’ থেকে ভিটামিন নামকরণ করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">২০০৭</div>
+          <p class="short-para">WHO / FAO / UNU আধুনিক পুষ্টিবিজ্ঞানে প্রাপ্তবয়স্কদের জন্য হিস্টিডিনকে অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড হিসেবে স্বীকৃতি দেয় (মোট ৯টি)।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">২০২০</div>
+          <p class="short-para">ICMR-এর RDA মানদণ্ডে প্রাপ্তবয়স্কদের দৈনিক ক্যালসিয়াম ১,০০০ মিগ্রা, সোডিয়াম ১,৫০০ মিগ্রা এবং প্রোটিন ০.৮৩ গ্রাম/কেজি নির্ধারিত হয়।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">২০২৪–২৫</div>
+          <p class="short-para">NOAA গ্লোবাল মনিটরিং অনুযায়ী বায়ুমণ্ডলে CO<sub>2</sub>-এর পরিমাণ প্রায় ৪২৪ ppm (০.০৪২%) পরিমাপ করা হয়।</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      সূত্র: নোটবুকের কার্বোহাইড্রেট, প্রোটিন, ভিটামিন, খনিজ পদার্থ, পানি, খাদ্য ও পুষ্টি এবং প্রাণিবিজ্ঞান সারাংশ-শিট; প্রমিত যাচাই: ICMR 2020, WHO, NCERT, OpenStax ও NOAA।
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const KEY_FACTS = [
+      { sec: `সারসংক্ষেপ`, topic: `খাদ্যের উপাদান ও অনুপাত`, detail: `খাদ্যের উপাদান ৬টি; সুষম খাদ্যে শর্করা:আমিষ:স্নেহ = ৪:১:১ (৪৫তম বিসিএস)।` },
+      { sec: `সারসংক্ষেপ`, topic: `দৈনিক ক্যালরি চাহিদা`, detail: `পূর্ণবয়স্ক পুরুষের ২,৫০০ kcal এবং নারীর ২,০০০ kcal।` },
+      { sec: `শর্করা`, topic: `শর্করার গঠন ও সংকেত`, detail: `C:H:O = ১:২:১; সাধারণ সংকেত Cx(H2O)y; প্রতি গ্রামে ৪ kcal শক্তি।` },
+      { sec: `শর্করা`, topic: `গ্লাইকোজেন ও গ্লুকোজ`, detail: `যকৃতে ~১০০ গ্রাম ও পেশিতে ~৪০০ গ্রাম গ্লাইকোজেন জমা থাকে; উপবাসে স্বাভাবিক রক্তগ্লুকোজ ৭০–১০০ mg/dL।` },
+      { sec: `শর্করা`, topic: `ডাইস্যাকারাইড ও পলিস্যাকারাইড`, detail: `সুক্রোজ (গ্লুকোজ+ফ্রুক্টোজ), ল্যাকটোজ (গ্লুকোজ+গ্যালাকটোজ), মল্টোজ (গ্লুকোজ+গ্লুকোজ); উদ্ভিদের কোষপ্রাচীর সেলুলোজ।` },
+      { sec: `আমিষ`, topic: `প্রোটিনে নাইট্রোজেন ও একক`, detail: `নাইট্রোজেন ১৬% (৪৭তম বিসিএস); শুষ্ক ওজনের ৫০% প্রোটিন; একক ২০ ধরনের অ্যামাইনো অ্যাসিড।` },
+      { sec: `আমিষ`, topic: `অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড`, detail: `পাঠ্যবইয়ে ৮টি, WHO হিসাবে ৯টি (ভ্যালিন ৪৬তম বিসিএস), শিশুদের ১০টি।` },
+      { sec: `আমিষ`, topic: `খাদ্য উৎস ও বিশেষ প্রোটিন`, detail: `শুঁটকি ৬২g, সয়াবিন ৩৬.৪৯g, মসুর ডাল ২৫g; ডিমে অ্যালবুমিন/গ্লোবিউলিন, দুধে কেসিন; কোড নাম P-49।` },
+      { sec: `স্নেহ`, topic: `সর্বোচ্চ ক্যালরি ও চাহিদা`, detail: `প্রতি গ্রাম চর্বিতে ~৯ kcal (বইয়ে ৯.৩); দৈনিক চাহিদা ৫০–৬০ গ্রাম; ফ্যাটি অ্যাসিড ও গ্লিসারল হয়।` },
+      { sec: `স্নেহ`, topic: `কোলেস্টেরল ও দুধের চর্বি`, detail: `কোলেস্টেরল স্টেরয়েড জাতীয় অসম্পৃক্ত অ্যালকোহল (৩১তম বিসিএস); তিমির দুধে ৩৫–৫০% ও হুডেড সিলে ৬০%+ চর্বি।` },
+      { sec: `ভিটামিন`, topic: `দ্রবণীয়তা ও নামকরণ`, detail: `১৯১২ সালে কাসিমির ফাঙ্ক নাম দেন; ADEK স্নেহে, B-কমপ্লেক্স ও C পানিতে দ্রবণীয়।` },
+      { sec: `ভিটামিন`, topic: `বিশেষ ভিটামিন তথ্য`, detail: `ডিম-দুধে C নেই; চা পাতায় B-কমপ্লেক্স; B12-এ কোবাল্ট আছে; K প্রোথ্রম্বিন ও রক্ত জমাট বাঁধায়; D রিকেটস/অস্টিওম্যালেসিয়া।` },
+      { sec: `খনিজ`, topic: `ক্যালসিয়াম ও লোহা`, detail: `দৈনিক ক্যালসিয়াম ১,০০০ mg; প্রতি ১০০ mL রক্তে লোহা ~৫০ mg; দেহের সর্বাধিক খনিজ ক্যালসিয়াম।` },
+      { sec: `খনিজ`, topic: `আয়োডিন, পটাশিয়াম ও ফ্লোরিন`, detail: `সামুদ্রিক শৈবাল ও মাছে আয়োডিন (গলগণ্ড/হাইপোথাইরয়েডিজম); ডাবে সর্বাধিক পটাশিয়াম; ফ্লোরিন দাঁতের এনামেল।` },
+      { sec: `পানি ও রাফেজ`, topic: `দেহে পানির পরিমাণ ও বণ্টন`, detail: `দেহের ৬০–৭৫% পানি; ৬০-৪০-২০ নিয়মে ৪০% কোষের ভেতরে, ২০% বাইরে; ১০% কমলে অচেতন।` },
+      { sec: `পানি ও রাফেজ`, topic: `রাফেজ (সেলুলোজ)`, detail: `দৈনিক ২০–৩০ গ্রাম আঁশ; কোষ্ঠকাঠিন্য, কোলন ক্যান্সার ও হৃদরোগ প্রতিরোধ করে।` },
+      { sec: `BMI ও ক্ষতিকর খাদ্য`, topic: `স্বাভাবিক BMI ও ক্ষতিকর খাদ্য`, detail: `আদর্শ BMI ১৮.৫–২৪.৯ kg/m² (>৩০ স্থূলতা); খেসারি ডালে ল্যাথিরিজম, আপেলের বিচিতে সায়ানাইড।` }
+    ];
+
+    const FLASHCARDS = [
+      { sec: `সারসংক্ষেপ`, q: `সুষম খাদ্যে শর্করা, আমিষ ও স্নেহের অনুপাত কত এবং খাদ্যের মোট উপাদান কয়টি?`, a: `অনুপাত ৪ : ১ : ১ এবং খাদ্যের উপাদান ৬টি।` },
+      { sec: `সারসংক্ষেপ`, q: `পূর্ণবয়স্ক পুরুষ ও নারীর দৈনিক ক্যালরি চাহিদা কত?`, a: `পুরুষের প্রায় ২,৫০০ কিলোক্যালরি এবং নারীর প্রায় ২,০০০ কিলোক্যালরি।` },
+      { sec: `শর্করা`, q: `কেটোসিস রোগ কখন হয়—শর্করার আধিক্যে নাকি ঘাটতিতে?`, a: `শর্করার ঘাটতিতে (গ্লুকোজ কমে গেলে যকৃৎ চর্বি ভেঙে কিটোন বস্তু তৈরি করে); আর ইনসুলিনের সম্পূর্ণ অভাবে DKA হয়।` },
+      { sec: `শর্করা`, q: `মানবদেহের যকৃৎ ও পেশিতে প্রায় কত গ্রাম গ্লাইকোজেন সঞ্চিত থাকে?`, a: `যকৃতে প্রায় ১০০ গ্রাম এবং পেশিতে প্রায় ৪০০ গ্রাম গ্লাইকোজেন।` },
+      { sec: `আমিষ`, q: `প্রোটিনে নাইট্রোজেনের শতকরা পরিমাণ কত এবং প্রথম কে 'প্রোটিন' শব্দটি ব্যবহার করেন?`, a: `নাইট্রোজেন প্রায় ১৬%; ১৮৩৮ সালে বিজ্ঞানী জি. মুল্ডার প্রথম শব্দটি ব্যবহার করেন।` },
+      { sec: `আমিষ`, q: `ডিমের সাদা অংশ, কুসুম, দুধ ও মাংসপেশিতে থাকা প্রোটিনগুলোর নাম কী?`, a: `সাদা অংশে অ্যালবুমিন, কুসুমে গ্লোবিউলিন, দুধে কেসিন এবং মাংসপেশিতে মায়োগ্লোবিন (হিমোগ্লোবিন থাকে লোহিত রক্তকণিকায়)।` },
+      { sec: `স্নেহ`, q: `১ গ্রাম চর্বি থেকে কত শক্তি পাওয়া যায় এবং কোলেস্টেরল কী?`, a: `প্রায় ৯ কিলোক্যালরি (বইয়ে ৯.৩); কোলেস্টেরল হলো স্টেরয়েড জাতীয় অসম্পৃক্ত অ্যালকোহল।` },
+      { sec: `স্নেহ`, q: `কোন প্রাণীর দুধে সবচেয়ে বেশি চর্বি থাকে?`, a: `হুডেড সিল (৬০%+), তিমি (৩৫–৫০%), বল্গা হরিণ (~২২%); উটের দুধে মাত্র ৩–৫%।` },
+      { sec: `ভিটামিন`, q: `কোন ভিটামিন ডিম ও দুধে নেই এবং কোন ভিটামিনে কোবাল্ট ধাতু আছে?`, a: `ভিটামিন C ডিম-দুধে নেই; ভিটামিন B12 (সায়ানোকোবালামিন)-এ কোবাল্ট ধাতু থাকে।` },
+      { sec: `ভিটামিন`, q: `রক্ত জমাট বাঁধার ভিটামিন এবং সানশাইন ভিটামিন কোনটি?`, a: `রক্ত জমাট বাঁধায় ভিটামিন K (ফাইলোকুইনোন); সানশাইন ভিটামিন হলো ভিটামিন D (ক্যালসিফেরল)।` },
+      { sec: `খনিজ`, q: `দৈনিক ক্যালসিয়ামের চাহিদা কত এবং প্রতি ১০০ মিলিলিটার রক্তে কতটুকু লোহা থাকে?`, a: `দৈনিক ক্যালসিয়াম ১,০০০ মিগ্রা এবং প্রতি ১০০ mL রক্তে প্রায় ৫০ মিগ্রা লোহা থাকে।` },
+      { sec: `খনিজ`, q: `খাবারের সাথে সাথে চা পান করলে কোন খনিজের শোষণ কমে এবং কী খেলে বাড়ে?`, a: `চা/কফি খেলে উদ্ভিজ্জ লোহার শোষণ কমে, আর ভিটামিন C খেলে লোহার শোষণ বাড়ে।` },
+      { sec: `পানি ও রাফেজ`, q: `মানবদেহে পানির বণ্টনে ৬০-৪০-২০ নিয়মটি কী?`, a: `মোট দেহ-পানি ওজনের ~৬০%, যার ৪০% কোষের অভ্যন্তরে (প্রায় দুই-তৃতীয়াংশ) ও ২০% কোষের বাইরে থাকে।` },
+      { sec: `পানি ও রাফেজ`, q: `দৈনিক কত গ্রাম রাফেজ গ্রহণ করা উচিত এবং পানির পরিমাণ কত কমলে মৃত্যু হতে পারে?`, a: `দৈনিক ২০–৩০ গ্রাম রাফেজ; দেহের পানির পরিমাণ ১০% কমে গেলে অজ্ঞান বা মৃত্যু ঘটতে পারে।` },
+      { sec: `BMI ও ক্ষতিকর খাদ্য`, q: `একজন মানুষের স্বাভাবিক BMI মান কত এবং কখন Obese বলা হয়?`, a: `স্বাভাবিক BMI ১৮.৫–২৪.৯ kg/m²; ৩০-এর বেশি হলে Obese (স্থূলতা) বলা হয়।` },
+      { sec: `BMI ও ক্ষতিকর খাদ্য`, q: `খেসারি ডাল, আপেলের বিচি ও অঙ্কুরিত আলুতে কোন ক্ষতিকর উপাদান থাকে?`, a: `খেসারি ডালে ল্যাথিরিজম-সৃষ্টিকারী অ্যামাইনো অ্যাসিড অ্যানালগ, আপেলের বিচিতে সায়ানাইড ও অঙ্কুরিত আলুতে গ্লাইকো অ্যালকালয়েড।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { sec: `সারসংক্ষেপ`, q: `সুষম খাদ্যে শর্করা, আমিষ ও চর্বিজাতীয় খাদ্যের অনুপাত কত? [৪৫তম বিসিএস]`, opts: [`২ : ১ : ১`, `৪ : ১ : ১`, `৩ : ২ : ১`, `৪ : ২ : ১`], ans: 1, exp: `বোর্ড বই ও ৪৫তম বিসিএস অনুযায়ী সুষম খাদ্যে শর্করা : আমিষ : স্নেহের অনুপাত ৪ : ১ : ১।` },
+      { sec: `সারসংক্ষেপ`, q: `বোর্ড বই অনুযায়ী সুষম খাদ্যের উপাদান কয়টি? [৩৪, ২৯, ২৮তম বিসিএস]`, opts: [`৩টি`, `৪টি`, `৬টি`, `৮টি`], ans: 2, exp: `খাদ্যের উপাদান ৬টি: শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ ও পানি।` },
+      { sec: `সারসংক্ষেপ`, q: `খাদ্যশক্তি কীসের মাধ্যমে পরিমাপ করা হয়?`, opts: [`মিলিগ্রাম`, `কিলোক্যালরি`, `ডেসিলিটার`, `জুল`], ans: 1, exp: `খাদ্যশক্তি পরিমাপের প্রচলিত একক হলো কিলোক্যালরি (kcal)।` },
+      { sec: `শর্করা`, q: `কার্বোহাইড্রেটে C, H এবং O-এর অনুপাত কত? [৪০তম বিসিএস]`, opts: [`১ : ২ : ১`, `২ : ১ : ১`, `১ : ১ : ২`, `১ : ৩ : ১`], ans: 0, exp: `শর্করার সাধারণ সংকেত Cx(H2O)y, যেখানে C:H:O অনুপাত ১:২:১।` },
+      { sec: `শর্করা`, q: `অতিরিক্ত খাদ্য থেকে যকৃতে শর্করা কী রূপে সঞ্চিত থাকে? [৩৪তম বিসিএস]`, opts: [`স্টার্চ`, `সেলুলোজ`, `গ্লাইকোজেন`, `ফ্রুক্টোজ`], ans: 2, exp: `প্রাণীদেহে যকৃত (~১০০ গ্রাম) ও পেশিতে (~৪০০ গ্রাম) শর্করা গ্লাইকোজেন রূপে সঞ্চিত থাকে।` },
+      { sec: `শর্করা`, q: `কেটোসিস নিয়ে নিচের কোন বক্তব্যটি বৈজ্ঞানিকভাবে সঠিক?`, opts: [`শর্করার আধিক্যে কেটোসিস হয়`, `শর্করার ঘাটতিতে যকৃৎ চর্বি ভেঙে কিটোন তৈরি করলে কেটোসিস হয়`, `সেলুলোজ ভেঙে কেটোসিস হয়`, `ভিটামিন C-এর অভাবে কেটোসিস হয়`], ans: 1, exp: `উপবাস বা কম শর্করাযুক্ত খাদ্যে গ্লুকোজ ফুরিয়ে গেলে যকৃৎ কিটোন তৈরি করে (কেটোসিস); আর ইনসুলিনের অভাবে DKA হয়।` },
+      { sec: `আমিষ`, q: `কোনটি শরীরে নাইট্রোজেন সরবরাহ করে? [৪৭তম বিসিএস]`, opts: [`শর্করা`, `স্নেহ`, `আমিষ`, `ভিটামিন`], ans: 2, exp: `প্রোটিনে প্রায় ১৬% নাইট্রোজেন থাকে, যা শর্করা ও স্নেহে অনুপস্থিত।` },
+      { sec: `আমিষ`, q: `নিচের কোনটি অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড? [৪৬তম বিসিএস]`, opts: [`গ্লাইসিন`, `সেরিন`, `ভ্যালিন`, `সিস্টিন`], ans: 2, exp: `ভ্যালিন অত্যাবশ্যকীয় অ্যামাইনো অ্যাসিড; গ্লাইসিন, সেরিন ও সিস্টিন দেহে তৈরি হয়।` },
+      { sec: `আমিষ`, q: `মাংসপেশিতে থাকা প্রোটিনের নাম কী?`, opts: [`অ্যালবুমিন`, `মায়োগ্লোবিন`, `কেসিন`, `গ্লুটেন`], ans: 1, exp: `হিমোগ্লোবিন থাকে লোহিত রক্তকণিকায় এবং মাংসপেশিতে থাকে মায়োগ্লোবিন।` },
+      { sec: `স্নেহ`, q: `প্রতি ১ গ্রাম স্নেহ পদার্থ জারিত হলে কত কিলোক্যালরি শক্তি পাওয়া যায়?`, opts: [`৪ কিলোক্যালরি`, `৬ কিলোক্যালরি`, `প্রায় ৯ কিলোক্যালরি`, `১২ কিলোক্যালরি`], ans: 2, exp: `স্নেহ থেকে সবচেয়ে বেশি শক্তি (প্রায় ৯ বা ৯.৩ কিলোক্যালরি/গ্রাম) উৎপন্ন হয়।` },
+      { sec: `স্নেহ`, q: `স্নেহজাতীয় খাদ্য পরিপাক হয়ে কীসে পরিণত হয়?`, opts: [`অ্যামাইনো অ্যাসিড`, `গ্লুকোজ ও ফ্রুক্টোজ`, `ফ্যাটি অ্যাসিড ও গ্লিসারল`, `কিটোন বস্তু`], ans: 2, exp: `স্নেহ পরিপাকের পর ফ্যাটি অ্যাসিড ও গ্লিসারলে রূপান্তরিত হয়।` },
+      { sec: `ভিটামিন`, q: `রক্ত জমাট বাঁধার জন্য প্রয়োজনীয় ভিটামিন কোনটি? [৪৬তম বিসিএস]`, opts: [`ভিটামিন A`, `ভিটামিন C`, `ভিটামিন D`, `ভিটামিন K`], ans: 3, exp: `ভিটামিন K (ফাইলোকুইনোন) যকৃতে প্রোথ্রম্বিন তৈরি করে রক্ত জমাট বাঁধায়।` },
+      { sec: `ভিটামিন`, q: `ডিমে কোন ভিটামিন অনুপস্থিত? [৪০তম বিসিএস]`, opts: [`ভিটামিন A`, `ভিটামিন B12`, `ভিটামিন C`, `ভিটামিন D`], ans: 2, exp: `ডিম ও দুধে প্রায় সব ভিটামিন থাকলেও ভিটামিন C নেই।` },
+      { sec: `ভিটামিন`, q: `একমাত্র কোন ভিটামিনে কোবাল্ট ধাতু থাকে?`, opts: [`ভিটামিন B1`, `ভিটামিন B6`, `ভিটামিন B9`, `ভিটামিন B12`], ans: 3, exp: `সায়ানোকোবালামিন (B12) একমাত্র ধাতুযুক্ত (কোবাল্ট) ভিটামিন এবং পানিতে দ্রবণীয় হয়েও যকৃতে জমা থাকে।` },
+      { sec: `খনিজ`, q: `দৈনিক খাদ্য তালিকায় সামুদ্রিক মাছ ও শৈবালের অন্তর্ভুক্তি কোন রোগের প্রাদুর্ভাব কমায়? [৩৭তম বিসিএস]`, opts: [`রাতকানা`, `হাইপোথাইরয়েডিজম`, `অ্যানিমিয়া`, `কোয়াশিয়রকর`], ans: 1, exp: `সামুদ্রিক মাছ ও শৈবালে প্রচুর আয়োডিন থাকে, যা থাইরক্সিন তৈরি করে হাইপোথাইরয়েডিজম ও গলগণ্ড রোধ করে।` },
+      { sec: `খনিজ`, q: `প্রতি ১০০ মিলিলিটার রক্তে প্রায় কত মিলিগ্রাম লোহা উপস্থিত থাকে?`, opts: [`১০ মিলিগ্রাম`, `২৫ মিলিগ্রাম`, `৫০ মিলিগ্রাম`, `১০০ মিলিগ্রাম`], ans: 2, exp: `১০০ mL রক্তে ~১৫ গ্রাম হিমোগ্লোবিন ও ~৫০ মিগ্রা লোহা থাকে।` },
+      { sec: `পানি ও রাফেজ`, q: `৬০-৪০-২০ নিয়ম অনুযায়ী মানবদেহের মোট ওজনের কত শতাংশ পানি কোষের অভ্যন্তরে থাকে?`, opts: [`২০%`, `৪০%`, `৫০%`, `৭৫%`], ans: 1, exp: `মোট দেহ-পানি ওজনের ~৬০%, যার ৪০% কোষের ভেতরে (অন্তঃকোষীয়) ও ২০% কোষের বাইরে থাকে।` },
+      { sec: `পানি ও রাফেজ`, q: `রাফেজ বা খাদ্য আঁশ মূলত উদ্ভিদের কোষপ্রাচীরের কোন উপাদান দিয়ে তৈরি?`, opts: [`স্টার্চ`, `গ্লাইকোজেন`, `সেলুলোজ`, `কেসিন`], ans: 2, exp: `রাফেজ হলো সেলুলোজ, যা হজম না হলেও পানি শোষণ করে কোষ্ঠকাঠিন্য দূর করে।` },
+      { sec: `BMI ও ক্ষতিকর খাদ্য`, q: `একজন মানুষের স্বাভাবিক BMI মান কত?`, opts: [`১৫.৫–১৮.৪`, `১৮.৫–২৪.৯`, `২৫.০–২৯.৯`, `৩০.০–৩৪.৯`], ans: 1, exp: `WHO-র মান অনুযায়ী ১৮.৫–২৪.৯ kg/m² হলো স্বাভাবিক BMI।` },
+      { sec: `BMI ও ক্ষতিকর খাদ্য`, q: `কোন ডালের অতিরিক্ত গ্রহণে নিউরো-ল্যাথিরিজম রোগ হয়? [৩৪তম বিসিএস]`, opts: [`মসুর ডাল`, `মুগ ডাল`, `খেসারি ডাল`, `মাষকলাই ডাল`], ans: 2, exp: `খেসারি ডালে বিটা-অক্সালিল অ্যামাইনো অ্যালানিন থাকায় অতিরিক্ত গ্রহণে স্নায়বিক পঙ্গুত্ব বা ল্যাথিরিজম হয়।` }
+    ];
+
+    let appState = {
+      theme: `light`,
+      activeTab: 0,
+      flashIndex: 0,
+      flashFilter: `সব`,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      quizDone: false,
+      sectionStats: {}
+    };
+
+    function getFilteredFlashcards() {
+      if (appState.flashFilter === `সব`) return FLASHCARDS;
+      return FLASHCARDS.filter(function(c) { return c.sec === appState.flashFilter; });
+    }
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && window.notebookAppApi.setAppState) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute(`data-theme`, theme);
+      const lbl = document.getElementById(`theme-label`);
+      if (lbl) lbl.textContent = theme === `dark` ? `হালকা মোড` : `গাঢ় মোড`;
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      saveState();
+    }
+
+    function selectTab(idx) {
+      appState.activeTab = idx;
+      const btns = document.querySelectorAll(`.tab-btn`);
+      const panels = document.querySelectorAll(`.tab-content`);
+      btns.forEach(function(b, i) {
+        b.setAttribute(`aria-selected`, i === idx ? `true` : `false`);
+      });
+      panels.forEach(function(p, i) {
+        if (i === idx) p.classList.add(`active`);
+        else p.classList.remove(`active`);
+      });
+      saveState();
+    }
+
+    function jumpToSection(el, id) {
+      document.querySelectorAll(`.jump-chip`).forEach(function(c) {
+        c.classList.remove(`active-chip`);
+      });
+      if (el) el.classList.add(`active-chip`);
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function filterFactsTable() {
+      const qEl = document.getElementById(`facts-search`);
+      const fEl = document.getElementById(`facts-filter`);
+      const tbody = document.getElementById(`facts-tbody`);
+      const countEl = document.getElementById(`facts-count`);
+      if (!qEl || !fEl || !tbody) return;
+      const query = qEl.value.trim().toLowerCase();
+      const cat = fEl.value;
+      const rows = KEY_FACTS.filter(function(item) {
+        const matchCat = cat === `সব` || item.sec === cat;
+        const matchText = !query || item.sec.toLowerCase().includes(query) || item.topic.toLowerCase().includes(query) || item.detail.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+      tbody.innerHTML = rows.length ? rows.map(function(r) {
+        return `<tr><td data-label="অধ্যায়">${r.sec}</td><td data-label="বিষয়">${r.topic}</td><td data-label="তথ্য">${r.detail}</td></tr>`;
+      }).join(``) : `<tr><td colspan="3">কোনো মিল পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</td></tr>`;
+      if (countEl) countEl.textContent = `মোট প্রদর্শিত তথ্য: ${rows.length}টি`;
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      if (appState.flashIndex >= list.length) appState.flashIndex = 0;
+      if (appState.flashIndex < 0) appState.flashIndex = list.length - 1;
+      const card = list[appState.flashIndex];
+      const btn = document.getElementById(`flashcard-btn`);
+      const cf = document.getElementById(`flash-cat-front`);
+      const cb = document.getElementById(`flash-cat-back`);
+      const fq = document.getElementById(`flash-q`);
+      const fa = document.getElementById(`flash-a`);
+      const ctr = document.getElementById(`flash-counter`);
+      if (btn) btn.classList.remove(`flipped`);
+      if (cf) cf.textContent = card.sec;
+      if (cb) cb.textContent = `${card.sec} — উত্তর`;
+      if (fq) fq.textContent = card.q;
+      if (fa) fa.textContent = card.a;
+      if (ctr) ctr.textContent = `কার্ড ${appState.flashIndex + 1} / ${list.length}`;
+    }
+
+    function flipCurrentCard() {
+      const btn = document.getElementById(`flashcard-btn`);
+      if (btn) btn.classList.toggle(`flipped`);
+    }
+
+    function moveFlashcard(delta) {
+      const list = getFilteredFlashcards();
+      if (!list.length) return;
+      appState.flashIndex = (appState.flashIndex + delta + list.length) % list.length;
+      renderFlashcard();
+      saveState();
+    }
+
+    function filterFlashcards() {
+      const sel = document.getElementById(`flash-filter`);
+      if (!sel) return;
+      appState.flashFilter = sel.value;
+      appState.flashIndex = 0;
+      renderFlashcard();
+      saveState();
+    }
+
+    
+    var sciQuizAnswers = {};
+    var sciReplaying = false;
+function renderQuizQuestion() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const resultView = document.getElementById(`quiz-result-view`);
+      if (!activeView || !resultView) return;
+      if (appState.quizDone) {
+        showQuizResults();
+        return;
+      }
+      activeView.style.display = `block`;
+      resultView.style.display = `none`;
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      const pText = document.getElementById(`quiz-progress-text`);
+      const badge = document.getElementById(`quiz-section-badge`);
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      const fillEl = document.getElementById(`quiz-progress-fill`);
+      const qText = document.getElementById(`quiz-q-text`);
+      const optsBox = document.getElementById(`quiz-options-box`);
+      const fb = document.getElementById(`quiz-feedback-box`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      var sciPrevBtn = document.getElementById('quiz-prev-btn');
+      if (sciPrevBtn) sciPrevBtn.disabled = (appState.quizIndex === 0);
+
+      if (pText) pText.textContent = `প্রশ্ন ${appState.quizIndex + 1} / ${QUIZ_QUESTIONS.length}`;
+      if (badge) badge.textContent = qObj.sec;
+      if (scoreEl) scoreEl.textContent = `সঠিক: ${appState.quizScore}`;
+      if (fillEl) fillEl.style.width = `${((appState.quizIndex) / QUIZ_QUESTIONS.length) * 100}%`;
+      if (qText) qText.textContent = qObj.q;
+      if (fb) { fb.className = `quiz-feedback`; fb.textContent = ``; }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = appState.quizIndex === QUIZ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      appState.quizAnswered = false;
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+      if (optsBox) {
+        optsBox.innerHTML = qObj.opts.map(function(opt, idx) {
+          return `<button type="button" class="option-btn" onclick="answerQuiz(${idx})"><span class="digit">${letters[idx]}.</span><span>${opt}</span></button>`;
+        }).join(``);
+      }
+    
+      var _sa = sciQuizAnswers[appState.quizIndex];
+      if (_sa !== undefined) { sciReplaying = true; answerQuiz(_sa); sciReplaying = false; }
+}
+
+    function answerQuiz(chosenIdx) {
+      if (appState.quizAnswered) return;
+      appState.quizAnswered = true;
+      sciQuizAnswers[appState.quizIndex] = chosenIdx;
+      const qObj = QUIZ_QUESTIONS[appState.quizIndex];
+      const isRight = chosenIdx === qObj.ans;
+      if (!appState.sectionStats[qObj.sec]) {
+        appState.sectionStats[qObj.sec] = { right: 0, total: 0 };
+      }
+      if (!sciReplaying) appState.sectionStats[qObj.sec].total += 1;
+      if (isRight) {
+        if (!sciReplaying) appState.quizScore += 1;
+        if (!sciReplaying) appState.sectionStats[qObj.sec].right += 1;
+      }
+
+      const btns = document.querySelectorAll(`#quiz-options-box .option-btn`);
+      btns.forEach(function(b, idx) {
+        b.disabled = true;
+        if (idx === qObj.ans) b.classList.add(`correct`);
+        else if (idx === chosenIdx && !isRight) b.classList.add(`wrong`);
+      });
+
+      const fb = document.getElementById(`quiz-feedback-box`);
+      if (fb) {
+        fb.className = `quiz-feedback show ${isRight ? `ok` : `bad`}`;
+        fb.innerHTML = `<strong>${isRight ? `সঠিক উত্তর!` : `ভুল উত্তর।`}</strong> ${qObj.exp}`;
+      }
+      const scoreEl = document.getElementById(`quiz-live-score`);
+      if (scoreEl) scoreEl.textContent = `সঠিক: ${appState.quizScore}`;
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      if (nextBtn) nextBtn.disabled = false;
+      saveState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+        renderQuizQuestion();
+      } else {
+        appState.quizDone = true;
+        showQuizResults();
+      }
+      saveState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizIndex >= QUIZ_QUESTIONS.length) { appState.quizIndex = QUIZ_QUESTIONS.length - 1; }
+      else if (appState.quizIndex > 0) { appState.quizIndex--; }
+      else { return; }
+      renderQuizQuestion();
+      saveState();
+    }
+
+
+    function showQuizResults() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const resultView = document.getElementById(`quiz-result-view`);
+      const totEl = document.getElementById(`res-total-score`);
+      const pctEl = document.getElementById(`res-percent`);
+      const tbody = document.getElementById(`res-breakdown-tbody`);
+      if (!activeView || !resultView) return;
+      activeView.style.display = `none`;
+      resultView.style.display = `block`;
+      const pct = Math.round((appState.quizScore / QUIZ_QUESTIONS.length) * 100);
+      if (totEl) totEl.textContent = `${appState.quizScore} / ${QUIZ_QUESTIONS.length}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+
+      const sections = [`সারসংক্ষেপ`, `শর্করা`, `আমিষ`, `স্নেহ`, `ভিটামিন`, `খনিজ`, `পানি ও রাফেজ`, `BMI ও ক্ষতিকর খাদ্য`];
+      if (tbody) {
+        tbody.innerHTML = sections.map(function(sec) {
+          const st = appState.sectionStats[sec] || { right: 0, total: 0 };
+          const status = st.total > 0 && st.right === st.total ? `চমৎকার` : st.right >= Math.ceil(st.total / 2) ? `ভালো` : `আরও অনুশীলন প্রয়োজন`;
+          return `<tr><td data-label="অধ্যায়">${sec}</td><td data-label="সঠিক / মোট" class="digit">${st.right} / ${st.total}</td><td data-label="অবস্থা">${status}</td></tr>`;
+        }).join(``);
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswered = false;
+      appState.quizDone = false;
+      appState.sectionStats = {};
+      renderQuizQuestion();
+      saveState();
+    }
+
+    function toggleAccordion(btn) {
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const sign = btn.querySelector(`span:last-child`);
+      if (sign) sign.textContent = expanded ? `+` : `−`;
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        if (expanded) panel.classList.remove(`open`);
+        else panel.classList.add(`open`);
+      }
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress`);
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && window.notebookAppApi.getAppState) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {}
+      applyTheme(appState.theme || `light`);
+      selectTab(typeof appState.activeTab === `number` ? appState.activeTab : 0);
+      const ff = document.getElementById(`flash-filter`);
+      if (ff && appState.flashFilter) ff.value = appState.flashFilter;
+      filterFactsTable();
+      renderFlashcard();
+      renderQuizQuestion();
+      updateScrollProgress();
+      try {
+        if (window.notebookAppApi && window.notebookAppApi.notifyAppReady) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    initApp();
+  </script>
+<script>
+/* Science lane scrollspy (added 2026-12-11): active chip follows scroll. */
+function setupScrollSpy() {
+  var chips = document.querySelectorAll('.sticky-nav-shell a.jump-chip');
+  var sections = document.querySelectorAll('#tabs-section, #facts-section, #flashcards-section, #quiz-section, #accordions-section, #timeline-section');
+  if (!chips.length || !sections.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.id;
+      chips.forEach(function(chip) {
+        var t = (chip.getAttribute('href') || '').replace('#', '');
+        chip.classList.toggle('active-chip', t === id);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  sections.forEach(function(sec) { observer.observe(sec); });
+}
+setupScrollSpy();
+</script>
+
+</body>
+</html>

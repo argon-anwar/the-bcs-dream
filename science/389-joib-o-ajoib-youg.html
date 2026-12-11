@@ -1,0 +1,2855 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>জৈব ও অজৈব যৌগ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing Warm Paper & Deep Teal/Indigo Palette */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #52555a;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #283568;
+      --tertiary: #785008;
+      --soft-highlight: #fdf3d1;
+      --soft-highlight-border: #e5c358;
+      --teal-tint: #e8f1f4;
+
+      --positive: #1f6b4a;
+      --positive-bg: #e7f4ed;
+      --warning: #8a5a00;
+      --warning-bg: #fdf2da;
+      --error: #b42318;
+      --error-bg: #fcebe9;
+      --on-error: #ffffff;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-num: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Radii & Shadows */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 999px;
+      --badge-radius: 3px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-sm: 0 1px 3px rgba(23, 24, 26, 0.06);
+      --shadow-md: 0 4px 14px rgba(23, 24, 26, 0.08);
+      --badge-active-bg: rgba(255, 255, 255, 0.2);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181c21;
+      --surface-container: #20252c;
+      --surface-container-high: #2a3039;
+
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a8aeb8;
+
+      --outline: #d8d4ca;
+      --outline-variant: #2f3640;
+
+      --primary: #63b5cc;
+      --on-primary: #101418;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #98aef5;
+      --tertiary: #f2c94c;
+      --soft-highlight: #2a2414;
+      --soft-highlight-border: #6e5718;
+      --teal-tint: #192a31;
+
+      --positive: #5fd19a;
+      --positive-bg: #152b21;
+      --warning: #f4b740;
+      --warning-bg: #2c2312;
+      --error: #f87171;
+      --error-bg: #311919;
+      --focus: #63b5cc;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+      pointer-events: none;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-container));
+      transition: width 80ms linear;
+    }
+
+    /* Page Container */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Header */
+    .masthead {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .theme-toggle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-container-high);
+    }
+    .theme-toggle:active {
+      transform: translateY(1px);
+    }
+
+    .masthead-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .page-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .page-intro {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 70ch;
+    }
+
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stat-tile {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.9rem;
+      min-width: 112px;
+      display: grid;
+      gap: 2px;
+    }
+    .stat-num {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-lbl {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Sticky Tab Navigation & Jump Chips */
+    .nav-dock {
+      position: sticky;
+      top: 4px;
+      z-index: 50;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .tab-btn {
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tab-badge {
+      font-family: var(--font-num);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--badge-radius);
+      background: var(--badge-active-bg);
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-btn[aria-selected="false"] .tab-badge {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+      border-top: 1px dashed var(--outline-variant);
+    }
+    .jump-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .jump-chip {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-height: 34px;
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--teal-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: grid;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-index {
+      font-family: var(--font-num);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--teal-tint);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+    .section-intro {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+    }
+
+    .subheading {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Info Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3.5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .info-card.indigo-accent {
+      border-left-color: var(--secondary);
+    }
+    .info-card-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .formula-pill {
+      font-family: var(--font-num);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: var(--teal-tint);
+      color: var(--primary);
+      padding: 0.12rem 0.5rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+    .info-card p, .info-card ul {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+    .info-card ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+    .tag-alias {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Search Filter Box */
+    .search-box-wrap {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .search-label {
+      font-family: var(--font-label);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .search-input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .search-count {
+      font-family: var(--font-num);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .clear-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clear-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    /* Key-Facts Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+    }
+    table.facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    table.facts-table thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.7rem 0.85rem;
+      border-bottom: var(--section-rule);
+    }
+    table.facts-table tbody td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.facts-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.facts-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+    table.facts-table tr.hidden-row {
+      display: none;
+    }
+    .num-cell, .chem {
+      font-family: var(--font-num);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .empty-filter-msg {
+      display: none;
+      padding: var(--space-md);
+      text-align: center;
+      font-family: var(--font-label);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .empty-filter-msg.visible {
+      display: block;
+    }
+
+    /* Highlighted Exam Callout ('পরীক্ষায় আসে') */
+    .exam-callout {
+      background: var(--soft-highlight);
+      border: 1px solid var(--soft-highlight-border);
+      border-left: 5px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      width: fit-content;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--badge-radius);
+    }
+    .exam-callout ul {
+      margin: var(--space-xs) 0 0;
+      padding-left: 1.2rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    /* Accordion */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 46px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: none;
+      padding: 0.7rem var(--space-md);
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .accordion-icon {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+    .accordion-panel.open {
+      display: block;
+    }
+    .accordion-panel p { margin: 0 0 0.5rem; }
+    .accordion-panel p:last-child { margin-bottom: 0; }
+
+    /* Interactive Flip Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      perspective: 1000px;
+      min-height: 175px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 175px;
+      transform-style: preserve-3d;
+      transition: transform 420ms var(--ease-out);
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .flashcard-front {
+      background: var(--surface-container-low);
+      border-top: 3.5px solid var(--primary);
+    }
+    .flashcard-back {
+      background: var(--teal-tint);
+      border-color: var(--primary);
+      transform: rotateY(180deg);
+    }
+    .fc-kicker {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fc-question {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .fc-answer {
+      font-family: var(--font-body);
+      font-size: 0.94rem;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    /* One-line 'মূল কথা' Summary */
+    .mul-kotha {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: 0.85rem var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .mul-kotha-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--primary);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .mul-kotha-text {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Quiz Section */
+    .quiz-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .score-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: 2px;
+    }
+    .score-card.highlight {
+      background: var(--teal-tint);
+      border-color: var(--primary);
+    }
+    .score-val {
+      font-family: var(--font-num);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .score-name {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .quiz-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .quiz-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .retry-btn {
+      min-height: 44px;
+      padding: 0.5rem 1.1rem;
+      border-radius: var(--rounded);
+      border: none;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .retry-btn:hover {
+      opacity: 0.92;
+    }
+
+    .quiz-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .mcq-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mcq-card.is-correct {
+      border-color: var(--positive);
+    }
+    .mcq-card.is-wrong {
+      border-color: var(--error);
+    }
+    .mcq-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .mcq-num {
+      font-family: var(--font-num);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--teal-tint);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .mcq-cat {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .mcq-q {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mcq-opt {
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mcq-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .mcq-opt:disabled {
+      cursor: default;
+    }
+    .mcq-opt.opt-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .mcq-opt.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .opt-letter {
+      font-family: var(--font-num);
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.82rem;
+    }
+    .mcq-feedback {
+      display: none;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .mcq-feedback.visible {
+      display: block;
+    }
+    .mcq-feedback.fb-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--positive);
+    }
+    .mcq-feedback.fb-wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+      border-left: 4px solid var(--error);
+    }
+
+    /* Footer */
+    .source-footer {
+      text-align: center;
+      font-family: var(--font-label);
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Responsive Mobile Layout & Stacked Table Cards (360px+) */
+    @media (max-width: 720px) {
+      .masthead-main {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .masthead, .section-card {
+        padding: var(--space-md);
+      }
+      .nav-dock {
+        position: static;
+        padding: var(--space-sm);
+      }
+      .tab-btn {
+        flex: 1 1 calc(50% - 0.5rem);
+        justify-content: center;
+        font-size: 0.86rem;
+        padding: 0.45rem 0.6rem;
+      }
+
+      /* Stacked Card View for Key Facts Tables */
+      table.facts-table thead {
+        display: none;
+      }
+      table.facts-table,
+      table.facts-table tbody,
+      table.facts-table tr,
+      table.facts-table td {
+        display: block;
+        width: 100%;
+      }
+      table.facts-table tbody tr {
+        border: 1px solid var(--outline-variant);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+        background: var(--background);
+      }
+      table.facts-table tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      table.facts-table tbody td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: 0.4rem 0.25rem;
+        display: grid;
+        gap: 2px;
+      }
+      table.facts-table tbody td:last-child {
+        border-bottom: none;
+      }
+      table.facts-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M9 3h6v5l4 8a2 2 0 0 1-1.8 3H6.8A2 2 0 0 1 5 16l4-8V3z"/>
+              <path d="M6 15h12"/>
+            </svg>
+            বিসিএস সাধারণ বিজ্ঞান
+          </span>
+          <span class="dossier-meta">রসায়ন ডোসিয়ার • জৈব ও অজৈব যৌগ</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-pressed="false">
+            <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+            </svg>
+            <span id="theme-toggle-label">ডার্ক মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-main">
+        <div>
+          <h1 class="page-title">জৈব ও অজৈব যৌগ</h1>
+          <p class="page-intro">
+            বিসিএস ও প্রতিযোগিতামূলক পরীক্ষার জন্য জৈব-অজৈব যৌগের পার্থক্য, অজৈব এসিড-ক্ষার-লবণ ও গ্যাস, হাইড্রোকার্বন, ফাংশনাল গ্রুপ, পলিমার এবং নিত্যব্যবহার্য যৌগের প্রচলিত নাম ও সংকেতভিত্তিক সম্পূর্ণ ইন্টারেক্টিভ পাঠ-সহায়িকা।
+          </p>
+        </div>
+        <div class="stats-strip">
+          <div class="stat-tile">
+            <span class="stat-num" id="hdr-cards-count">১২টি</span>
+            <span class="stat-lbl">ফ্ল্যাশকার্ড</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num" id="hdr-quiz-score">০ / ২০</span>
+            <span class="stat-lbl">কুইজ স্কোর</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-num">৫টি</span>
+            <span class="stat-lbl">অধ্যায় ট্যাব</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Navigation & Sticky Section Jump Chips -->
+    <nav class="nav-dock" aria-label="বিষয়ভিত্তিক নেভিগেশন">
+      <div class="tab-row" role="tablist">
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-overview" aria-selected="true" onclick="switchTab('overview')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          সারসংক্ষেপ ও পার্থক্য
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-inorganic" aria-selected="false" onclick="switchTab('inorganic')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M10 2v7.31l-5.24 8.73A2 2 0 0 0 6.47 21h11.06a2 2 0 0 0 1.71-2.96L14 9.31V2"/>
+            <path d="M8.5 2h7"/>
+          </svg>
+          অজৈব যৌগ
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-organic" aria-selected="false" onclick="switchTab('organic')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="12 2 20 7 20 17 12 22 4 17 4 7 12 2"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          জৈব রসায়ন
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-compounds" aria-selected="false" onclick="switchTab('compounds')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+          যৌগের নাম ও তথ্য
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-btn-quiz" aria-selected="false" onclick="switchTab('quiz')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          প্রশ্নোত্তর কুইজ
+          <span class="tab-badge" id="quiz-tab-badge">২০</span>
+        </button>
+      </div>
+
+      <div class="jump-bar" id="jump-bar">
+        <span class="jump-label">দ্রুত যান:</span>
+        <div id="jump-chips-container" style="display:flex;flex-wrap:wrap;gap:var(--space-xs);"></div>
+      </div>
+    </nav>
+
+    <!-- TAB 1: সারসংক্ষেপ ও পার্থক্য -->
+    <main>
+      <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <article class="section-card" id="ov-diff">
+          <div class="section-header">
+            <h2 class="section-title">১. জৈব ও অজৈব যৌগের মূল পার্থক্য</h2>
+            <span class="section-index">অংশ ০১</span>
+          </div>
+          <p class="section-intro">
+            কার্বন (C) ও হাইড্রোজেন (H) দ্বারা গঠিত যৌগসমূহকে হাইড্রোকার্বন বলে এবং হাইড্রোকার্বন ও হাইড্রোকার্বন থেকে উদ্ভূত জাতকসমূহকেই জৈব যৌগ বলা হয়। জৈব যৌগের জনক হলেন ফ্রেডরিখ ভোলার (Friedrich Wohler)।
+          </p>
+
+          <div class="card-grid">
+            <div class="info-card">
+              <h3 class="info-card-title">জৈব যৌগের মূল পরিচয় <span class="formula-pill">CH₄, CH₃OH, C₆H₁₂O₆</span></h3>
+              <ul>
+                <li>কার্বন ও হাইড্রোজেনযুক্ত হাইড্রোকার্বন ও তার জাতক।</li>
+                <li>সম্পূর্ণ দহনে কার্বন ডাই-অক্সাইড (CO₂) এবং অসম্পূর্ণ দহনে কার্বন মনোক্সাইড (CO) উৎপন্ন হয়।</li>
+                <li>কার্বনের ক্যাটেনেশন ধর্মের (দীর্ঘ শৃঙ্খল বা বলয় গঠনের ক্ষমতা) কারণে বিপুলসংখ্যক জৈব যৌগ গঠিত হয়; ফুলারিন কার্বনের একটি ত্রিমাত্রিক বলয়াকার রূপভেদ।</li>
+              </ul>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">সমগোত্রীয় শ্রেণি ও কার্যকরী মূলক <span class="formula-pill">R–OH / –COOH</span></h3>
+              <ul>
+                <li>একই কার্যকরী মূলকবিশিষ্ট যৌগের ভৌত ও রাসায়নিক ধর্মে গভীর সাদৃশ্য থাকে এবং এরা একটি সাধারণ সংকেত মেনে চলে — একে সমগোত্রীয় শ্রেণি বলে।</li>
+                <li>কার্যকরী মূলক হলো সেই পরমাণু বা পরমাণুগুচ্ছ, যা যৌগের রাসায়নিক ধর্ম, বিক্রিয়ার প্রকৃতি ও নামকরণ নির্ধারণ করে।</li>
+                <li>কার্বন ছাড়াও সিলিকন, সালফার ও সেলেনিয়াম ক্যাটেনেশন ধর্ম দেখায়।</li>
+              </ul>
+            </div>
+          </div>
+<!-- sci-visual: fig-funcgroup-389 -->
+<div class="sci-fig" id="fig-funcgroup-389" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: কার্যকরী মূলক (R–OH, –CHO, &gt;C=O, –COOH)</h3>
+<svg viewBox="0 0 680 290" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="কার্যকরী মূলকের চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+<rect x="14" y="14" width="156" height="230" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/><text x="92" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকোহল</text><text x="92" y="64" text-anchor="middle" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>–OH</text><text x="92" y="120" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="15" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>R–O–H</text><text x="92" y="150" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>হাইড্রক্সিল</text><text x="92" y="178" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>CₙH₂ₙ₊₁OH</text><text x="92" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মিথানল CH₃OH · ইথানল C₂H₅OH</text>
+<rect x="184" y="14" width="156" height="230" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/><text x="262" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালডিহাইড</text><text x="262" y="64" text-anchor="middle" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>–CHO</text><text x="262" y="120" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="15" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>R–CHO</text><text x="262" y="150" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালডিহাইড</text><text x="262" y="178" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>CₙH₂ₙ₊₁CHO</text><text x="262" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মিথানাল HCHO · ইথানাল CH₃CHO</text>
+<rect x="354" y="14" width="156" height="230" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/><text x="432" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>কিটোন</text><text x="432" y="64" text-anchor="middle" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>&gt;C=O</text><text x="432" y="120" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="15" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>R–CO–R′</text><text x="432" y="150" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>কার্বনিল</text><text x="432" y="178" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>R–CO–R′</text><text x="432" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যাসিটোন CH₃COCH₃</text>
+<rect x="524" y="14" width="156" height="230" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/><text x="602" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>কার্বক্সিলিক এসিড</text><text x="602" y="64" text-anchor="middle" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>–COOH</text><text x="602" y="120" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="15" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>R–COOH</text><text x="602" y="150" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>কার্বক্সিল</text><text x="602" y="178" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>CₙH₂ₙ₊₁COOH</text><text x="602" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মিথানোয়িক HCOOH · ইথানোয়িক CH₃COOH</text>
+<text x="340" y="272" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>কার্যকরী মূলক যৌগের রাসায়নিক ধর্ম, বিক্রিয়ার প্রকৃতি ও নামকরণ নির্ধারণ করে; একই মূলকবিশিষ্ট যৌগ এক সমগোত্রীয় শ্রেণি</text>
+</svg>
+</div>
+
+
+          <div class="search-box-wrap">
+            <label class="search-label" for="search-overview">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              তুলনা ও কার্যকরী মূলকের ছক খুঁজুন
+            </label>
+            <div class="search-row">
+              <input type="search" id="search-overview" class="search-input" placeholder="যেমন: সমযোজী, কার্বক্সিল, অ্যালকাইন, বিদ্যুৎ..." oninput="filterTable('search-overview', 'panel-overview')">
+              <span class="search-count" id="count-search-overview">সব সারি প্রদর্শিত</span>
+              <button type="button" class="clear-btn" onclick="clearSearch('search-overview', 'panel-overview')">মুছুন</button>
+            </div>
+          </div>
+
+          <h3 class="subheading">জৈব বনাম অজৈব যৌগ — তুলনামূলক ছক</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-overview">
+              <thead>
+                <tr>
+                  <th>বৈশিষ্ট্য</th>
+                  <th>জৈব যৌগ (Organic)</th>
+                  <th>অজৈব যৌগ (Inorganic)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য"><strong>মূল উপাদান</strong></td>
+                  <td data-label="জৈব যৌগ">প্রধানত কার্বন (C) ও হাইড্রোজেন (H) যুক্ত যৌগ।</td>
+                  <td data-label="অজৈব যৌগ">সাধারণত কার্বন-হাইড্রোজেন শিকল থাকে না (ব্যতিক্রম: CO₂, CO, কার্বনেট)।</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য"><strong>বন্ধনের প্রকৃতি</strong></td>
+                  <td data-label="জৈব যৌগ">সমযোজী বন্ধন (Covalent Bond)</td>
+                  <td data-label="অজৈব যৌগ">প্রধানত আয়নিক বন্ধন (Ionic Bond), কিছু সমযোজী।</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য"><strong>গলনাঙ্ক ও স্ফুটনাঙ্ক</strong></td>
+                  <td data-label="জৈব যৌগ">তুলনামূলকভাবে অনেক কম (নিম্ন গলনাঙ্ক)</td>
+                  <td data-label="অজৈব যৌগ">অত্যন্ত উচ্চ গলনাঙ্ক ও স্ফুটনাঙ্ক বিশিষ্ট</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য"><strong>দ্রাব্যতা</strong></td>
+                  <td data-label="জৈব যৌগ">পানিতে অদ্রবণীয়, কিন্তু জৈব দ্রাবকে দ্রবণীয়।</td>
+                  <td data-label="অজৈব যৌগ">পানিতে দ্রবণীয়, কিন্তু জৈব দ্রাবকে অদ্রবণীয় (কিছু উৎসে উভয় দ্রাবকের উল্লেখ রয়েছে; বিস্তারিত সতর্কতা নিচে)।</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য"><strong>বিদ্যুৎ পরিবাহিতা</strong></td>
+                  <td data-label="জৈব যৌগ">জলীয় দ্রবণে বিদ্যুৎ পরিবহন করে না</td>
+                  <td data-label="অজৈব যৌগ">জলীয় দ্রবণ বা গলিত অবস্থায় বিদ্যুৎ পরিবাহী</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য"><strong>আণবিক ভর ও বিক্রিয়ার গতি</strong></td>
+                  <td data-label="জৈব যৌগ">আণবিক ভর উচ্চ; বিক্রিয়ার গতি ধীর</td>
+                  <td data-label="অজৈব যৌগ">আণবিক ভর নিম্ন; বিক্রিয়ার গতি দ্রুত</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subheading" id="ov-func">সমগোত্রীয় শ্রেণি ও কার্যকরী মূলকের ছক</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-overview">
+              <thead>
+                <tr>
+                  <th>যৌগের শ্রেণি</th>
+                  <th>কার্যকরী মূলক / গঠন</th>
+                  <th>সাধারণ সংকেত</th>
+                  <th>উদাহরণ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>অ্যালকেন</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">C–C (একক বন্ধন)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">CₙH₂ₙ₊₂</td>
+                  <td data-label="উদাহরণ">মিথেন (CH₄), ইথেন (C₂H₆), প্রোপেন (C₃H₈), বিউটেন (C₄H₁₀)</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>অ্যালকিন</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">C=C (দ্বিবন্ধন)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">CₙH₂ₙ</td>
+                  <td data-label="উদাহরণ">ইথিন (C₂H₄ / CH₂=CH₂), প্রোপিন (C₃H₆)</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>অ্যালকাইন</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">C≡C (ত্রিবন্ধন)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">CₙH₂ₙ₋₂</td>
+                  <td data-label="উদাহরণ">ইথাইন (C₂H₂ / HC≡CH), প্রোপাইন (C₃H₄)</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>অ্যালকোহল</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">–OH (হাইড্রক্সিল)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">CₙH₂ₙ₊₁OH (R–OH)</td>
+                  <td data-label="উদাহরণ">মিথানল (CH₃OH), ইথানল (C₂H₅OH)</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>অ্যালডিহাইড</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">–CHO (অ্যালডিহাইড)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">CₙH₂ₙ₊₁CHO (R–CHO)</td>
+                  <td data-label="উদাহরণ">মিথানাল (HCHO), ইথানাল (CH₃CHO), প্রোপানাল (C₂H₅CHO)</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>কিটোন</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">&gt;C=O / –CO– (কার্বনিল)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">R–CO–R'</td>
+                  <td data-label="উদাহরণ">অ্যাসিটোন / প্রোপানোন (CH₃COCH₃)</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের শ্রেণি"><strong>কার্বক্সিলিক অ্যাসিড</strong></td>
+                  <td data-label="কার্যকরী মূলক" class="chem">–COOH (কার্বক্সিল)</td>
+                  <td data-label="সাধারণ সংকেত" class="chem">CₙH₂ₙ₊₁COOH (R–COOH)</td>
+                  <td data-label="উদাহরণ">মিথানোয়িক অ্যাসিড (HCOOH), ইথানোয়িক অ্যাসিড (CH₃COOH)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-filter-msg" id="empty-panel-overview">কোনো তথ্য মিলেনি — অনুসন্ধান শব্দ পরিবর্তন করে চেষ্টা করুন।</div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>গুরুত্বপূর্ণ সতর্কতা: তুলনামূলক ছকের ব্যতিক্রম ও পরীক্ষার দৃষ্টিভঙ্গি</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-panel open">
+                <p><strong>সাধারণ প্রবণতা বনাম ব্যতিক্রম:</strong> তুলনামূলক ছকের প্রতিটি সারি সাধারণ প্রবণতা বোঝায়, ব্যতিক্রমহীন নিয়ম নয়।</p>
+                <p>• সব জৈব যৌগ পানিতে অদ্রবণীয় নয় — ইথানল, গ্লুকোজ, অ্যাসিটিক এসিড ও ইউরিয়া পানিতে দ্রবণীয়।</p>
+                <p>• সব অজৈব যৌগের গলনাঙ্ক উচ্চ নয় — অ্যামোনিয়া (NH₃) ও হাইড্রোজেন ক্লোরাইড (HCl) গ্যাসীয় অজৈব যৌগ।</p>
+                <p>• কিছু যৌগ যেমন CO₂, CO, কার্বনেট ও সায়ানাইড কার্বন ধারণ করলেও এগুলোতে কার্বন-হাইড্রোজেন শিকল না থাকায় অজৈব যৌগ হিসেবে গণ্য হয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <span class="callout-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              পরীক্ষায় আসে
+            </span>
+            <ul>
+              <li><strong>জৈব যৌগের জনক:</strong> ফ্রেডরিখ ভোলার (Friedrich Wohler)।</li>
+              <li><strong>কার্বন থাকা সত্ত্বেও অজৈব যৌগ:</strong> CO₂, CO, কার্বনেট এবং সায়ানাইড।</li>
+              <li><strong>কেবল সিগমা বন্ধনযুক্ত যৌগ:</strong> মিথেন (CH₄); ক্যাটেনেশনের মূল মৌল কার্বন (এছাড়া Si, S, Se)।</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading" id="ov-cards">ফ্ল্যাশকার্ড চর্চা (কার্ডে ক্লিক/ট্যাপ করে উত্তর দেখুন)</h3>
+          <div class="flashcard-grid">
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০১</span><span>সারসংক্ষেপ</span></div>
+                  <div class="fc-question">কার্বন থাকা সত্ত্বেও কোন যৌগগুলো অজৈব যৌগ হিসেবে গণ্য হয়?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>সারসংক্ষেপ</span></div>
+                  <div class="fc-answer">CO₂, CO, কার্বনেট (যেমন CaCO₃) ও সায়ানাইড — কারণ এগুলোতে কার্বন-হাইড্রোজেন শিকল থাকে না।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০২</span><span>সারসংক্ষেপ</span></div>
+                  <div class="fc-question">জৈব যৌগের জনক কে এবং জৈব যৌগের অসম্পূর্ণ দহনে কোন গ্যাস উৎপন্ন হয়?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>সারসংক্ষেপ</span></div>
+                  <div class="fc-answer">জনক: ফ্রেডরিখ ভোলার। সম্পূর্ণ দহনে CO₂ এবং অসম্পূর্ণ দহনে কার্বন মনোক্সাইড (CO) উৎপন্ন হয়।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৩</span><span>সারসংক্ষেপ</span></div>
+                  <div class="fc-question">হাইড্রক্সিল (–OH), কার্বক্সিল (–COOH) এবং অ্যালডিহাইড (–CHO) মূলক কোন শ্রেণির পরিচায়ক?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>সারসংক্ষেপ</span></div>
+                  <div class="fc-answer">–OH অ্যালকোহল (ব্যতিক্রম ফেনল C₆H₅OH), –COOH কার্বক্সিলিক অ্যাসিড ও –CHO অ্যালডিহাইডের কার্যকরী মূলক।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা</span>
+            <p class="mul-kotha-text">জৈব যৌগ মূলত সমযোজী ও নিম্ন গলনাঙ্কবিশিষ্ট কার্বন-হাইড্রোজেন যৌগ, আর অজৈব যৌগ প্রধানত আয়নিক, উচ্চ গলনাঙ্কযুক্ত ও জলীয় দ্রবণে বিদ্যুৎ পরিবাহী।</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: অজৈব যৌগ -->
+      <section class="tab-panel" id="panel-inorganic" role="tabpanel" aria-labelledby="tab-btn-inorganic">
+        <article class="section-card" id="in-acids">
+          <div class="section-header">
+            <h2 class="section-title">২. অজৈব এসিড, ক্ষার ও ক্ষারক</h2>
+            <span class="section-index">অংশ ০২</span>
+          </div>
+          <p class="section-intro">
+            শিল্পকারখানা, পরীক্ষাগার ও প্রাত্যহিক জীবনে অজৈব এসিড ও ক্ষারকের প্রচলিত নাম, অনুপাত এবং ব্যবহার বিসিএস পরীক্ষায় নিয়মিত আসে।
+          </p>
+
+          <h3 class="subheading">অজৈব এসিড ও রাজঅম্ল</h3>
+          <div class="card-grid">
+            <div class="info-card">
+              <h3 class="info-card-title">সালফিউরিক এসিড <span class="formula-pill">H₂SO₄</span></h3>
+              <span class="tag-alias">প্রচলিত নাম: রসায়নের রাজা (King of Chemicals), অয়েল অব ভিট্রিওল</span>
+              <p>কার ব্যাটারি, সুপারফসফেট সার ও বিস্ফোরক তৈরিতে ব্যবহৃত হয়। ধূমায়িত সালফিউরিক অ্যাসিডকে ওলিয়াম (H₂S₂O₇) বলে।</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">হাইড্রোক্লোরিক এসিড <span class="formula-pill">HCl</span></h3>
+              <span class="tag-alias">প্রচলিত নাম: মিউরিয়েটিক এসিড (Muriatic Acid)</span>
+              <p>পাকস্থলীতে খাবার হজমে সাহায্য করে। ধাতুর জং পরিষ্কারে এবং পিভিসি প্লাস্টিক তৈরিতে ব্যবহৃত হয়।</p>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">নাইট্রিক এসিড <span class="formula-pill">HNO₃</span></h3>
+              <span class="tag-alias">প্রচলিত নাম: একুয়া ফোর্টিস (Aqua Fortis)</span>
+              <p>টিএনটি (TNT), ডায়নামাইট (নাইট্রোগ্লিসারিন) ও নাইট্রেট সার উৎপাদনে ব্যবহৃত হয়।</p>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">রাজঅম্ল (Aqua Regia) <span class="formula-pill">৩ HCl : ১ HNO₃</span></h3>
+              <span class="tag-alias">৩ ভাগ গাঢ় HCl ও ১ ভাগ গাঢ় HNO₃-এর মিশ্রণ</span>
+              <p>সোনা ও প্লাটিনামের মতো অভিজাত ধাতু দ্রবীভূত করে। বিক্রিয়ায় নবজাত ক্লোরিন [Cl] তৈরি হয়: HNO₃ + 3HCl → NOCl + 2H₂O + 2[Cl]।</p>
+            </div>
+          </div>
+
+          <h3 class="subheading" id="in-bases">অজৈব ক্ষার ও ক্ষারক</h3>
+          <div class="card-grid">
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">সোডিয়াম হাইড্রোক্সাইড <span class="formula-pill">NaOH</span></h3>
+              <span class="tag-alias">প্রচলিত নাম: কস্টিক সোডা (Caustic Soda)</span>
+              <p>কঠিন সাবান, কাগজ শিল্প ও পেট্রোলিয়াম শোধনে ব্যবহৃত হয়।</p>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">পটাশিয়াম হাইড্রোক্সাইড <span class="formula-pill">KOH</span></h3>
+              <span class="tag-alias">প্রচলিত নাম: কস্টিক পটাশ (Caustic Potash)</span>
+              <p>নরম সাবান (শেভিং ক্রিম, লিকুইড সোপ) ও অ্যালকালাইন ব্যাটারিতে ব্যবহৃত হয়।</p>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">ক্যালসিয়াম হাইড্রোক্সাইড <span class="formula-pill">Ca(OH)₂</span></h3>
+              <span class="tag-alias">জলীয় দ্রবণ: চুনের পানি (Lime Water)</span>
+              <p>বাসাবাড়িতে হোয়াইট ওয়াশ করতে ও পানের সাথে চুনে ব্যবহৃত হয়। CO₂ পরীক্ষায় Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O সাদা ঘোলাটে অধঃক্ষেপ দেয়।</p>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">অ্যামোনিয়াম হাইড্রোক্সাইড <span class="formula-pill">NH₄OH</span></h3>
+              <span class="tag-alias">প্রচলিত নাম: লিকার অ্যামোনিয়া (Liquor Ammonia)</span>
+              <p>কাঁচের জানালা ও গ্লাস পরিষ্কারক (Glass Cleaner) হিসেবে ব্যবহৃত হয়।</p>
+            </div>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>অতিরিক্ত তথ্য: Ca(OH)₂ কি তীব্র ক্ষার নাকি মৃদু ক্ষার?</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>ব্যাখ্যা:</strong> Ca(OH)₂ একটি তীব্র ক্ষার (Strong Base) — পানিতে যতটুকু দ্রবীভূত হয়, তা সম্পূর্ণভাবে বিয়োজিত হয় (Ca²⁺ + 2OH⁻)। এর দ্রাব্যতা কম (~১.৭৩ g/L, 20°C) বলে দ্রবণে OH⁻-এর ঘনত্ব কম থাকে; এই কম ঘনত্বকেই অনেক স্কুল-বইয়ে “মৃদু ক্ষার” বলা হয়। মনে রাখার নিয়ম: তীব্রতা = বিয়োজনের সম্পূর্ণতা; ঘনত্ব = দ্রাব্যতা।</p>
+              </div>
+            </div>
+          </div>
+        
+            <h3 class="subheading" id="in-acids-cards">ফ্ল্যাশকার্ড চর্চা</h3>
+            <div class="flashcard-grid">
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৪</span><span>এসিড ও ক্ষারক</span></div>
+                  <div class="fc-question">নাইট্রিক এসিডের প্রচলিত নাম কী এবং এটি কী তৈরিতে ব্যবহৃত হয়?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>এসিড ও ক্ষারক</span></div>
+                  <div class="fc-answer">প্রচলিত নাম একুয়া ফোর্টিস (Aqua Fortis); টিএনটি (TNT), ডায়নামাইট (নাইট্রোগ্লিসারিন) ও নাইট্রেট সার উৎপাদনে ব্যবহৃত হয়।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৫</span><span>এসিড ও ক্ষারক</span></div>
+                  <div class="fc-question">চুনের পানি দিয়ে CO₂ পরীক্ষায় কী দেখা যায়?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>এসিড ও ক্ষারক</span></div>
+                  <div class="fc-answer">Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O — সাদা ঘোলাটে অধঃক্ষেপ তৈরি হয়।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            </div>
+        </article>
+
+        <article class="section-card" id="in-salts">
+          <div class="section-header">
+            <h2 class="section-title">অজৈব লবণ ও গুরুত্বপূর্ণ গ্যাস</h2>
+            <span class="section-index">তালিকা</span>
+          </div>
+
+          <div class="search-box-wrap">
+            <label class="search-label" for="search-inorganic">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              অজৈব লবণ ও গ্যাস খুঁজুন (বাংলা নাম, সংকেত বা ব্যবহার)
+            </label>
+            <div class="search-row">
+              <input type="search" id="search-inorganic" class="search-input" placeholder="যেমন: তুঁতে, CuSO4, ফিটকিরি, ব্লিচিং, লাফিং..." oninput="filterTable('search-inorganic', 'panel-inorganic')">
+              <span class="search-count" id="count-search-inorganic">সব সারি প্রদর্শিত</span>
+              <button type="button" class="clear-btn" onclick="clearSearch('search-inorganic', 'panel-inorganic')">মুছুন</button>
+            </div>
+          </div>
+
+          <h3 class="subheading">অজৈব লবণের নাম, সংকেত ও ব্যবহার</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-inorganic">
+              <thead>
+                <tr>
+                  <th>যৌগের নাম (বাংলা ও ইংরেজি)</th>
+                  <th>রাসায়নিক সংকেত</th>
+                  <th>ব্যবহার ও গুরুত্বপূর্ণ তথ্য</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>তুঁতে (ব্লু ভিট্রিওল / Blue Vitriol)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">CuSO₄·5H₂O</td>
+                  <td data-label="ব্যবহার ও তথ্য">নীল স্ফটিক; কৃষি কাজে ছত্রাকনাশক হিসেবে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>খাবার লবণ (Sodium Chloride)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">NaCl</td>
+                  <td data-label="ব্যবহার ও তথ্য">খাদ্যে স্বাদ আনতে ও স্যালাইন তৈরিতে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>কাপড় কাচা সোডা (Washing Soda)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">Na₂CO₃·10H₂O</td>
+                  <td data-label="ব্যবহার ও তথ্য">কাপড় পরিষ্কার ও খর পানি মৃদু করতে ব্যবহৃত হয়। এছাড়া Na₂CO₃ ধাতুবিদ্যা, কাগজ, কাচ ও ডিটারজেন্টে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>বেকিং সোডা (Baking Soda)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">NaHCO₃</td>
+                  <td data-label="ব্যবহার ও তথ্য">কেক/পাউরুটি ফোলাতে এবং এন্টাসিড ওষুধ তৈরিতে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>পোড়াচুন (Quicklime)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">CaO</td>
+                  <td data-label="ব্যবহার ও তথ্য">সিমেন্ট শিল্পে ও ইটের ভাটায় ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>চুনপাথর / চক (Limestone / Chalk)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">CaCO₃</td>
+                  <td data-label="ব্যবহার ও তথ্য">মার্বেল পাথর, ক্লাসরুমের চক ও সিমেন্টের কাঁচামাল। পানিতে অদ্রবণীয় লবণ।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>প্লাস্টার অব প্যারিস (Plaster of Paris)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">CaSO₄·½H₂O / (CaSO₄)₂·H₂O</td>
+                  <td data-label="ব্যবহার ও তথ্য">ভাঙা হাড় ব্যান্ডেজ ও মূর্তি তৈরিতে ব্যবহৃত হয়। জিপসাম (CaSO₄·2H₂O)-কে গরম করলে এটি পাওয়া যায়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>গ্রিন ভিট্রিওল (Green Vitriol)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">FeSO₄·7H₂O</td>
+                  <td data-label="ব্যবহার ও তথ্য">সবুজ স্ফটিক; রক্তের আয়রন বৃদ্ধিকারী ওষুধে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>হোয়াইট ভিট্রিওল (White Vitriol)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">ZnSO₄·7H₂O</td>
+                  <td data-label="ব্যবহার ও তথ্য">সাদা স্ফটিক; চামড়া শিল্পে ও ওষুধ তৈরিতে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>ফিটকিরি / পটাশ এলাম (Potash Alum)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">K₂SO₄·Al₂(SO₄)₃·24H₂O</td>
+                  <td data-label="ব্যবহার ও তথ্য">পানি বিশুদ্ধকরণ ও কাটা স্থানে রক্তপাত বন্ধে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>পটাশিয়াম পারম্যাঙ্গানেট (Potash Permanganate)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">KMnO₄</td>
+                  <td data-label="ব্যবহার ও তথ্য">বেগুনী রঙের শক্তিশালী জীবাণুনাশক; পানি শোধনে ব্যবহৃত হয়। (ক্যান্ডি ফ্লুইড নামেও পরিচিত)।</td>
+                </tr>
+                <tr>
+                  <td data-label="যৌগের নাম"><strong>ব্লিচিং পাউডার (Bleaching Powder)</strong></td>
+                  <td data-label="রাসায়নিক সংকেত" class="chem">Ca(OCl)Cl / Ca(OCl)₂</td>
+                  <td data-label="ব্যবহার ও তথ্য">মেঝের জীবাণু ধ্বংস ও রঙ দূর করতে ব্যবহৃত হয় (দুটি সংকেতই সমতুল্য ও প্রচলিত)।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subheading" id="in-gases">অজৈব গ্যাস ও অন্যান্য উপাদান</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-inorganic">
+              <thead>
+                <tr>
+                  <th>গ্যাসের নাম</th>
+                  <th>সংকেত</th>
+                  <th>প্রধান ব্যবহার ও বিশেষ বৈশিষ্ট্য</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="গ্যাসের নাম"><strong>অ্যামোনিয়া</strong></td>
+                  <td data-label="সংকেত" class="chem">NH₃</td>
+                  <td data-label="বৈশিষ্ট্য">ইউরিয়া সার উৎপাদনের কাঁচামাল এবং কোল্ড স্টোরেজে শীতলীকরণ গ্যাস হিসেবে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="গ্যাসের নাম"><strong>কার্বন ডাই-অক্সাইড ও শুষ্ক বরফ</strong></td>
+                  <td data-label="সংকেত" class="chem">CO₂</td>
+                  <td data-label="বৈশিষ্ট্য">অগ্নিনির্বাপক যন্ত্রে ও সোডা ওয়াটারে ব্যবহৃত হয়। কঠিন CO₂-কে ‘শুষ্ক বরফ’ (Dry Ice) বলে; এটি ঊর্ধ্বপাতিত হয়ে সরাসরি কঠিন থেকে গ্যাস হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="গ্যাসের নাম"><strong>নাইট্রাস অক্সাইড (লাফিং গ্যাস)</strong></td>
+                  <td data-label="সংকেত" class="chem">N₂O</td>
+                  <td data-label="বৈশিষ্ট্য">‘লাফিং গ্যাস’ (Laughing Gas) নামে পরিচিত; মৃদু চেতনানাশক হিসেবে ব্যবহৃত হয়।</td>
+                </tr>
+                <tr>
+                  <td data-label="গ্যাসের নাম"><strong>ওজোন গ্যাস</strong></td>
+                  <td data-label="সংকেত" class="chem">O₃</td>
+                  <td data-label="বৈশিষ্ট্য">স্ট্র্যাটোস্ফিয়ারে ক্ষতিকর আল্ট্রাভায়োলেট (UV) রশ্মি শোষণ করে; এটি একটি গৌণ (সেকেন্ডারি) দূষক।</td>
+                </tr>
+                <tr>
+                  <td data-label="গ্যাসের নাম"><strong>ফসজিন গ্যাস</strong></td>
+                  <td data-label="সংকেত" class="chem">COCl₂</td>
+                  <td data-label="বৈশিষ্ট্য">ক্লোরোফর্ম বাতাসে উন্মুক্ত রাখলে সূর্যালোকে (2CHCl₃ + O₂ → 2COCl₂ + 2HCl) বিষাক্ত ফসজিন তৈরি হয়; তাই ক্লোরোফর্ম বাদামি/অন্ধকার বোতলে রাখা হয়।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-filter-msg" id="empty-panel-inorganic">কোনো তথ্য মিলেনি — অন্য কোনো শব্দ দিয়ে খুঁজুন।</div>
+
+          <div class="exam-callout">
+            <span class="callout-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              পরীক্ষায় আসে
+            </span>
+            <ul>
+              <li><strong>ভিট্রিওল পরিবার:</strong> ব্লু/তুঁতে (CuSO₄·5H₂O — নীল), গ্রিন (FeSO₄·7H₂O — সবুজ), হোয়াইট (ZnSO₄·7H₂O — সাদা)।</li>
+              <li><strong>সাবান পার্থক্য:</strong> কস্টিক সোডা (NaOH) → কঠিন সাবান; কস্টিক পটাশ (KOH) → নরম সাবান।</li>
+              <li><strong>প্লাস্টার অব প্যারিস:</strong> CaSO₄·½H₂O বা (CaSO₄)₂·H₂O (প্রতি ২ অণু CaSO₄-এ ১ অণু পানি), জিপসাম (CaSO₄·2H₂O) থেকে তৈরি।</li>
+              <li><strong>প্রচলিত নাম:</strong> রসায়নের রাজা = H₂SO₄; মিউরিয়েটিক এসিড = HCl; একুয়া ফোর্টিস = HNO₃; লিকার অ্যামোনিয়া = NH₄OH।</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading" id="in-cards">ফ্ল্যাশকার্ড চর্চা</h3>
+          <div class="flashcard-grid">
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৬</span><span>অজৈব যৌগ</span></div>
+                  <div class="fc-question">রাজঅম্ল (Aqua Regia) কী কী এসিডের কী অনুপাতের মিশ্রণ?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>অজৈব যৌগ</span></div>
+                  <div class="fc-answer">৩ ভাগ গাঢ় HCl ও ১ ভাগ গাঢ় HNO₃-এর মিশ্রণ; এটি সোনা ও প্লাটিনামের মতো অভিজাত ধাতু দ্রবীভূত করে।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৭</span><span>অজৈব যৌগ</span></div>
+                  <div class="fc-question">ক্লোরোফর্ম কেন সবসময় বাদামি বা অন্ধকার বোতলে রাখা হয়?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>অজৈব যৌগ</span></div>
+                  <div class="fc-answer">বাতাস ও সূর্যালোকের উপস্থিতিতে ক্লোরোফর্ম (CHCl₃) বিক্রিয়া করে বিষাক্ত ফসজিন গ্যাস (COCl₂) তৈরি করে।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৮</span><span>অজৈব যৌগ</span></div>
+                  <div class="fc-question">গ্রিন ভিট্রিওল ও হোয়াইট ভিট্রিওলের রাসায়নিক সংকেত কী?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>অজৈব যৌগ</span></div>
+                  <div class="fc-answer">গ্রিন ভিট্রিওল: FeSO₄·7H₂O (সবুজ স্ফটিক); হোয়াইট ভিট্রিওল: ZnSO₄·7H₂O (সাদা স্ফটিক)।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা</span>
+            <p class="mul-kotha-text">অজৈব এসিড, ক্ষার ও লবণের প্রচলিত নাম, কেলাস-পানির সংখ্যা (যেমন ৫H₂O, ৭H₂O, ১০H₂O, ২৪H₂O) এবং নির্দিষ্ট ব্যবহার মুখস্থ রাখলে পরীক্ষার অধিকাংশ প্রশ্ন সহজেই উত্তর করা যায়।</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: জৈব রসায়ন -->
+      <section class="tab-panel" id="panel-organic" role="tabpanel" aria-labelledby="tab-btn-organic">
+        <article class="section-card" id="or-hc">
+          <div class="section-header">
+            <h2 class="section-title">৩. হাইড্রোকার্বন, অ্যারোমেটিসিটি ও কার্যকরী যৌগ</h2>
+            <span class="section-index">অংশ ০৩</span>
+          </div>
+          <p class="section-intro">
+            খোলা শিকলবিশিষ্ট অ্যালিফেটিক ও বলয়যুক্ত অ্যারোমেটিক হাইড্রোকার্বন, অ্যালকোহল, অ্যালডিহাইড, কিটোন, জৈব এসিড, এস্টার, কার্বোহাইড্রেট ও পলিমার এ অধ্যায়ের মূল ভিত্তি।
+          </p>
+
+          <div class="card-grid">
+            <div class="info-card">
+              <h3 class="info-card-title">অ্যালকেন (প্যারাফিন) <span class="formula-pill">CₙH₂ₙ₊₂</span></h3>
+              <ul>
+                <li>কার্বন-কার্বন একক বন্ধনযুক্ত সম্পৃক্ত হাইড্রোকার্বন; রাসায়নিকভাবে নিষ্ক্রিয় হওয়ায় এদের প্যারাফিন (অর্থ: আসক্তিহীন) বলে।</li>
+                <li>C₁–C₄ (মিথেন–বিউটেন) কক্ষ তাপমাত্রায় গ্যাস; C₅–C₁₅ তরল (পেন্টেনের স্ফুটনাঙ্ক ৩৬.১°C); C₁₆+ কঠিন।</li>
+                <li>প্রস্তুতি: CO₂ থেকে; অ্যালকিন ও অ্যালকাইনে হাইড্রোজেন সংযোজনে।</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">অ্যালকিন ও অ্যালকাইন <span class="formula-pill">CₙH₂ₙ / CₙH₂ₙ₋₂</span></h3>
+              <ul>
+                <li>অ্যালকিন (C=C): হ্যালোজেনের সাথে বিক্রিয়ায় তৈলাক্ত পদার্থ উৎপন্ন করায় একে অলিফিন (Olefin) বলে।</li>
+                <li>অ্যালকাইন (C≡C): ক্ষুদ্রতম সদস্য ইথাইন বা অ্যাসিটিলিন (C₂H₂)। ক্যালসিয়াম কার্বাইডে পানি যোগ করলে ইথাইন ও Ca(OH)₂ তৈরি হয়।</li>
+                <li>একই কার্বন সংখ্যায় (n = ৫): অ্যালকেন C₅H₁₂, অ্যালকিন C₅H₁₀, অ্যালকাইন C₅H₈।</li>
+              </ul>
+            </div>
+            
+<!-- sci-visual: fig-hydrocarbon-389 -->
+<div class="sci-fig" id="fig-hydrocarbon-389" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: হাইড্রোকার্বনের গাঠনিক সংকেত (অ্যালকেন, অ্যালকিন, অ্যালকাইন)</h3>
+<svg viewBox="0 0 680 380" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="হাইড্রোকার্বনের গাঠনিক সংকেতের চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <!-- methane -->
+  <rect x="14" y="14" width="208" height="240" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="118" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মিথেন (CH₄)</text>
+  <line x1="118" y1="130" x2="118" y2="90" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="118" y1="130" x2="118" y2="170" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="118" y1="130" x2="78" y2="130" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="118" y1="130" x2="158" y2="130" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="118" cy="130" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="118" y="134" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="118" cy="90" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="118" y="94" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="118" cy="170" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="118" y="174" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="78" cy="130" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="78" y="134" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="158" cy="130" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="158" y="134" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text>
+  <text x="118" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকেন · C–C একক বন্ধন</text>
+  <text x="118" y="232" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>সাধারণ সংকেত CₙH₂ₙ₊₂</text>
+  <!-- ethane -->
+  <rect x="236" y="14" width="208" height="240" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="340" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ইথেন (C₂H₆)</text>
+  <line x1="320" y1="130" x2="360" y2="130" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="320" y1="130" x2="320" y2="90" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="320" y1="130" x2="292" y2="152" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="320" y1="130" x2="348" y2="152" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="360" y1="130" x2="360" y2="90" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="360" y1="130" x2="388" y2="152" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="360" y1="130" x2="332" y2="152" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="320" cy="130" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="320" y="134" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="360" cy="130" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="360" y="134" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="320" cy="90" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="320" y="94" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="292" cy="152" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="292" y="156" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="348" cy="152" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="348" y="156" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="360" cy="90" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="360" y="94" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="388" cy="152" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="388" y="156" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="332" cy="152" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="332" y="156" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text>
+  <text x="340" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকেন · C–C একক বন্ধন</text>
+  <text x="340" y="232" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C₁–C₄ গ্যাস · C₅–C₁₅ তরল · C₁₆+ কঠিন</text>
+  <!-- ethene -->
+  <rect x="458" y="14" width="208" height="240" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="562" y="42" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ইথিন (C₂H₄)</text>
+  <line x1="542" y1="128" x2="582" y2="128" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+<line x1="542" y1="132" x2="582" y2="132" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="542" y1="130" x2="542" y2="90" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="542" y1="130" x2="514" y2="152" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="582" y1="130" x2="582" y2="90" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="582" y1="130" x2="610" y2="152" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="542" cy="130" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="542" y="134" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="582" cy="130" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="582" y="134" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="542" cy="90" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="542" y="94" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="514" cy="152" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="514" y="156" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="582" cy="90" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="582" y="94" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="610" cy="152" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="610" y="156" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text>
+  <text x="562" y="212" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকিন · C=C দ্বিবন্ধন</text>
+  <text x="562" y="232" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>সাধারণ সংকেত CₙH₂ₙ · অলিফিন</text>
+  <!-- ethyne -->
+  <rect x="14" y="268" width="316" height="96" rx="8" fill="var(--surface-container-low,#ffffff)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="172" y="296" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ইথাইন / অ্যাসিটিলিন (C₂H₂)</text>
+  <line x1="140" y1="326" x2="204" y2="326" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+<line x1="140" y1="330" x2="204" y2="330" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+<line x1="140" y1="334" x2="204" y2="334" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="140" y1="330" x2="110" y2="330" stroke="var(--on-surface,#17181a)" stroke-width="2"/><line x1="204" y1="330" x2="234" y2="330" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="140" cy="330" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="140" y="334" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="204" cy="330" r="15" fill="#1f4e5f" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="204" y="334" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>C</text><circle cx="110" cy="330" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="110" y="334" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text><circle cx="234" cy="330" r="11" fill="#ffffff" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/><text x="234" y="334" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text>
+  <text x="172" y="356" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকাইন · C≡C ত্রিবন্ধন · CₙH₂ₙ₋₂ · ক্ষুদ্রতম সদস্য</text>
+  <rect x="350" y="268" width="316" height="96" rx="8" fill="var(--surface-container,#f1efe8)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="508" y="296" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>একই কার্বন সংখ্যায় (n = ৫)</text>
+  <text x="508" y="320" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকেন C₅H₁₂ · অ্যালকিন C₅H₁₀ · অ্যালকাইন C₅H₈</text>
+  <text x="508" y="342" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যালকেন সম্পৃক্ত ও রাসায়নিকভাবে নিষ্ক্রিয় — প্যারাফিন</text>
+</svg>
+</div>
+<div class="info-card indigo-accent">
+              <h3 class="info-card-title">অ্যারোমেটিসিটি ও ফেনল <span class="formula-pill">4n + 2</span></h3>
+              <ul>
+                <li>হাকেল নীতি (Hückel's Rule): সমতলীয় চাক্রিক যৌগে (4n+2) সংখ্যক সঞ্চারণশীল π-ইলেকট্রন থাকলে (n = 0,1,2,3...) সেটি অ্যারোমেটিক। বেনজিনে (n=1) ৬টি π-ইলেকট্রন থাকে।</li>
+                <li>ফেনল বা কার্বোলিক এসিড (C₆H₅OH): বেনজিন বলয়ের সাথে সরাসরি –OH যুক্ত; ফেনোক্সাইড আয়নের (C₆H₅O⁻) রেজোন্যান্স স্থায়িত্বের কারণে এটি মৃদু অম্লীয়।</li>
+              </ul>
+            </div>
+            
+<!-- sci-visual: fig-benzene-389 -->
+<div class="sci-fig" id="fig-benzene-389" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: বেনজিন বলয় ও অ্যারোমেটিসিটি</h3>
+<svg viewBox="0 0 680 300" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="বেনজিন বলয় ও অ্যারোমেটিসিটির চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+<polygon points="235,178 170,215 105,178 105,103 170,65 235,103" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="2.5"/>
+<line x1="226" y1="172" x2="170" y2="205" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<line x1="114" y1="173" x2="114" y2="108" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<line x1="170" y1="75" x2="226" y2="108" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <text x="170" y="255" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বেনজিন বলয়</text>
+  <text x="170" y="276" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৬টি π-ইলেকট্রন (n = 1, হাকেল নীতি 4n + 2)</text>
+<polygon points="545,178 480,215 415,178 415,103 480,65 545,103" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="2.5"/>
+<line x1="536" y1="172" x2="480" y2="205" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<line x1="424" y1="173" x2="424" y2="108" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<line x1="480" y1="75" x2="536" y2="108" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <line x1="545" y1="75" x2="570" y2="52" stroke="var(--data-4,#b84a39)" stroke-width="2.5"/>
+  <text x="576" y="48" fill="var(--data-4,#b84a39)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>–OH</text>
+  <text x="480" y="255" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ফেনল বা কার্বোলিক এসিড (C₆H₅OH)</text>
+  <text x="480" y="276" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বেনজিন বলয়ের সাথে সরাসরি –OH যুক্ত; মৃদু অম্লীয়</text>
+</svg>
+</div>
+<div class="info-card indigo-accent">
+              <h3 class="info-card-title">অ্যালকোহল, ফরমালিন ও ভিনেগার <span class="formula-pill">৯৫.৬% / ৪০% / ৪-১০%</span></h3>
+              <ul>
+                <li><strong>রেকটিফাইড স্পিরিট:</strong> ৯৫.৬% ইথানল ও ৪.৪% পানির স্থির স্ফুটন মিশ্রণ (Azeotropic Mixture) — কোনো কোনো প্রশ্নে ৯৫% + ৫% হিসেবে থাকে।</li>
+                <li><strong>ফরমালিন:</strong> ফরমালডিহাইড (মিথানাল, HCHO)-এর ৪০% জলীয় দ্রবণ; মৃত জীবদেহ ও জৈবিক নমুনা সংরক্ষণে ব্যবহৃত।</li>
+                <li><strong>ভিনেগার:</strong> ইথানোয়িক/অ্যাসিটিক এসিডের (CH₃COOH) ৪%–১০% জলীয় দ্রবণ; মৃদু অম্লীয় হওয়ায় প্রিজারভেটিভ হিসেবে কাজ করে।</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3 class="subheading" id="or-acids">জৈব এসিড, এস্টার, সাবান ও কার্বোহাইড্রেট</h3>
+          <div class="card-grid">
+            <div class="info-card">
+              <h3 class="info-card-title">ফ্যাটি এসিড ও সাবানায়ন <span class="formula-pill">R–COOH</span></h3>
+              <ul>
+                <li>সম্পৃক্ত ফ্যাটি এসিড: স্টিয়ারিক এসিড (C₁₇H₃₅COOH বা C₁₈H₃₆O₂)। অসম্পৃক্ত ফ্যাটি এসিড: অলেইক এসিড (C₁₇H₃₃COOH বা C₁₈H₃₄O₂)।</li>
+                <li>পিঁপড়া, মৌমাছি ও ভিমরুলের কামড়ে ফরমিক বা মিথানোয়িক এসিড (HCOOH) থাকে।</li>
+                <li><strong>সাবানায়ন:</strong> তেল/চর্বির (ট্রাইগ্লিসারাইড) সাথে NaOH মিশিয়ে উত্তপ্ত করলে সাবান ও গ্লিসারিন/গ্লিসারল উৎপন্ন হয়।</li>
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3 class="info-card-title">খাদ্য সংরক্ষক ও চিলেটিং এজেন্ট <span class="formula-pill">BHA / BHT / TBHQ</span></h3>
+              <ul>
+                <li>প্রাকৃতিক প্রিজারভেটিভ: ইথানল, ভিনেগার/ইথানোয়িক এসিড।</li>
+                <li>কৃত্রিম প্রিজারভেটিভ: বেনজোয়িক অ্যাসিড, সরবিক অ্যাসিড (C₆H₈O₂), এবং তেল-চর্বিযুক্ত খাদ্যে BHA, BHT, TBHQ।</li>
+                <li>চিলেটিং এজেন্ট (Chelating Agent): সাইট্রিক অ্যাসিড, টারটারিক অ্যাসিড, EDTA।</li>
+              </ul>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">কার্বোহাইড্রেট ও রিডিউসিং সুগার <span class="formula-pill">Cₓ(H₂O)ᵧ</span></h3>
+              <ul>
+                <li>কার্বোহাইড্রেট হলো পলিহাইড্রক্সি অ্যালডিহাইড বা কিটোন (যেমন: গ্লুকোজ C₆H₁₂O₆, স্টার্চ, সেলুলোজ)।</li>
+                <li>মুক্ত –CHO বা &gt;C=O মূলক থাকায় এবং ফেলিং দ্রবণ ও টলেন বিকারককে বিজারিত করায় গ্লুকোজ, ফ্রুক্টোজ ও মলটোজ হলো রিডিউসিং সুগার।</li>
+                <li><strong>ব্যতিক্রম:</strong> সুক্রোজ একটি নন-রিডিউসিং সুগার।</li>
+              </ul>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">গুরুত্বপূর্ণ পলিমার ও মনোমার <span class="formula-pill">PVC / Nylon 6,6</span></h3>
+              <ul>
+                <li><strong>পিভিসি (PVC):</strong> মনোমার ভিনাইল ক্লোরাইড (CH₂=CHCl); ব্যবহার: পানির পাইপ, তারের ইনসুলেটর, রেইনকোট।</li>
+                <li><strong>নাইলন (Nylon 6,6):</strong> মনোমার অ্যাডিপিক এসিড ও হেক্সামিথিলিন ডাই-অ্যামিন; কৃত্রিম পলিমাইড ফাইবার (দড়ি, ব্রাশ, কাপড়)।</li>
+                <li><strong>পলিথিন:</strong> মনোমার ইথিন (CH₂=CH₂); প্লাস্টিক ব্যাগ ও বোতল তৈরিতে।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="search-box-wrap">
+            <label class="search-label" for="search-organic">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              জৈব এসিড, এস্টার ও অ্যালকেনের ছক খুঁজুন
+            </label>
+            <div class="search-row">
+              <input type="search" id="search-organic" class="search-input" placeholder="যেমন: আপেল, তেঁতুল, আনারস, প্রোপেন, নোনেন..." oninput="filterTable('search-organic', 'panel-organic')">
+              <span class="search-count" id="count-search-organic">সব সারি প্রদর্শিত</span>
+              <button type="button" class="clear-btn" onclick="clearSearch('search-organic', 'panel-organic')">মুছুন</button>
+            </div>
+          </div>
+
+          <h3 class="subheading" id="or-tables">খাদ্যে বিদ্যমান জৈব এসিড ও ফলের সুগন্ধি এস্টার</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-organic">
+              <thead>
+                <tr>
+                  <th>শ্রেণি</th>
+                  <th>যৌগের নাম</th>
+                  <th>প্রাকৃতিক উৎস ও তথ্য</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="শ্রেণি">জৈব এসিড</td>
+                  <td data-label="যৌগের নাম"><strong>ম্যালিক এসিড</strong></td>
+                  <td data-label="উৎস ও তথ্য">আপেল, আনারস (আপেলের টক স্বাদের জন্য দায়ী; নিচের সংশোধনী নোট দেখুন)</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">জৈব এসিড</td>
+                  <td data-label="যৌগের নাম"><strong>সাইট্রিক এসিড (C₆H₈O₇)</strong></td>
+                  <td data-label="উৎস ও তথ্য">আঙুর, কমলা, লেবু, টমেটো</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">জৈব এসিড</td>
+                  <td data-label="যৌগের নাম"><strong>অক্সালিক এসিড</strong></td>
+                  <td data-label="উৎস ও তথ্য">টমেটো</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">জৈব এসিড</td>
+                  <td data-label="যৌগের নাম"><strong>অ্যাসকরবিক এসিড</strong></td>
+                  <td data-label="উৎস ও তথ্য">আমলকি</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">জৈব এসিড</td>
+                  <td data-label="যৌগের নাম"><strong>টারটারিক এসিড (C₄H₆O₆)</strong></td>
+                  <td data-label="উৎস ও তথ্য">তেঁতুল (বেকিং পাউডারের অন্যতম উপাদান)</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">এস্টার (R–COOR')</td>
+                  <td data-label="যৌগের নাম"><strong>ইথাইল বিউটারেট</strong></td>
+                  <td data-label="উৎস ও তথ্য">পাকা আনারস / জাম (মিথাইল বিউটারেট-ও আনারসের কৃত্রিম স্বাদে)</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">এস্টার (R–COOR')</td>
+                  <td data-label="যৌগের নাম"><strong>অক্টাইল অ্যাসিটেট</strong></td>
+                  <td data-label="উৎস ও তথ্য">পাকা কমলা</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">এস্টার (R–COOR')</td>
+                  <td data-label="যৌগের নাম"><strong>অ্যামাইল অ্যাসিটেট</strong></td>
+                  <td data-label="উৎস ও তথ্য">পাকা কলা</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">এস্টার (R–COOR')</td>
+                  <td data-label="যৌগের নাম"><strong>৩-মিথাইল বিউটাইল ইথানোয়েট</strong></td>
+                  <td data-label="উৎস ও তথ্য">নাশপাতি</td>
+                </tr>
+                <tr>
+                  <td data-label="শ্রেণি">এস্টার (R–COOR')</td>
+                  <td data-label="যৌগের নাম"><strong>মিথাইল বিউটানোয়েট</strong></td>
+                  <td data-label="উৎস ও তথ্য">আপেল</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subheading">অ্যালকেন সিরিজ (১ থেকে ১০ কার্বন)</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-organic">
+              <thead>
+                <tr>
+                  <th>কার্বন সংখ্যা</th>
+                  <th>অ্যালকেনের নাম</th>
+                  <th>সংকেত ও ভৌত অবস্থা</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="কার্বন" class="num-cell">১</td><td data-label="নাম"><strong>মিথেন</strong></td><td data-label="সংকেত" class="chem">CH₄ (গ্যাসীয়)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">২</td><td data-label="নাম"><strong>ইথেন</strong></td><td data-label="সংকেত" class="chem">CH₃–CH₃ / C₂H₆ (গ্যাসীয়)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৩</td><td data-label="নাম"><strong>প্রোপেন</strong></td><td data-label="সংকেত" class="chem">CH₃–CH₂–CH₃ / C₃H₈ (গ্যাসীয়)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৪</td><td data-label="নাম"><strong>বিউটেন</strong></td><td data-label="সংকেত" class="chem">CH₃–(CH₂)₂–CH₃ / C₄H₁₀ (গ্যাসীয়)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৫</td><td data-label="নাম"><strong>পেন্টেন</strong></td><td data-label="সংকেত" class="chem">C₅H₁₂ (তরল; স্ফুটনাঙ্ক ৩৬.১°C)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৬</td><td data-label="নাম"><strong>হেক্সেন</strong></td><td data-label="সংকেত" class="chem">C₆H₁₄ (তরল)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৭</td><td data-label="নাম"><strong>হেপ্টেন</strong></td><td data-label="সংকেত" class="chem">C₇H₁₆ (তরল)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৮</td><td data-label="নাম"><strong>অক্টেন</strong></td><td data-label="সংকেত" class="chem">C₈H₁₈ (তরল)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">৯</td><td data-label="নাম"><strong>নোনেন</strong></td><td data-label="সংকেত" class="chem">C₉H₂₀ (তরল)</td></tr>
+                <tr><td data-label="কার্বন" class="num-cell">১০</td><td data-label="নাম"><strong>ডেকেন</strong></td><td data-label="সংকেত" class="chem">C₁₀H₂₂ (তরল)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-filter-msg" id="empty-panel-organic">কোনো তথ্য মিলেনি — অন্য কোনো শব্দ দিয়ে খুঁজুন।</div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>তথ্য-সংশোধনী: ম্যালিক এসিড ও ভিনেগারের শতাংশ</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong>ম্যালিক এসিড:</strong> কিছু প্রশ্নোত্তর সেটে “ম্যালিক এসিড — টমেটোতে পাওয়া যায়” উল্লেখ থাকলেও সঠিক তথ্য হলো ম্যালিক এসিড মূলত <strong>আপেল ও আনারসে</strong> থাকে (আপেলের টক স্বাদের জন্য দায়ী), আর টমেটোতে প্রধানত <strong>সাইট্রিক ও অক্সালিক এসিড</strong> থাকে।</p>
+                <p><strong>ভিনেগার ও রেকটিফাইড স্পিরিট:</strong> পাঠ্যাংশ অনুযায়ী ভিনেগার ৪%–১০% CH₃COOH (কোনো কোনো এমসিকিউ প্রশ্নে ৬%–১০% CH₃COOH এবং ৯০% পানি বিকল্প হিসেবে আসে)। রেকটিফাইড স্পিরিটে ৯৫–৯৫.৬% ইথানল ও ৫–৪.৪% পানি থাকে।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>অ্যালডিহাইড প্রস্তুতি, প্রোপানোন ও অ্যামিনের ব্যবহার</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>• <strong>ইথানাল প্রস্তুতি:</strong> ৮০°C তাপমাত্রায় ইথাইনে ২০% সালফিউরিক অ্যাসিড ও ২% মারকিউরিক সালফেট দ্রবণ যোগ করলে ইথানাল উৎপন্ন হয়। ইথানালে লঘু H₂SO₄ ও পটাশিয়াম ডাইক্রোমেট যোগ করলে ইথানোয়িক এসিড তৈরি হয়।</p>
+                <p>• <strong>প্রোপানোন (অ্যাসিটোন):</strong> নেইল পলিশ রিমুভার, সেলুলয়েড প্লাস্টিকের চামড়া, ক্লোরোফর্ম, আয়োডোফর্ম ও ঘুমের ঔষধ তৈরিতে ব্যবহৃত হয়।</p>
+                <p>• <strong>অ্যামিন ও এস্টার:</strong> চামড়া শিল্পে লোম নাশক হিসেবে, মিথাইল অ্যামিন দুর্গন্ধ তৈরিতে, নাইলন ও রঞ্জক তৈরিতে অ্যামিন ব্যবহৃত হয়। বিউটাইল অ্যাসিটেট ‘পেনিসিলিন’-এর দ্রাবক।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <span class="callout-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              পরীক্ষায় আসে
+            </span>
+            <ul>
+              <li><strong>নন-রিডিউসিং সুগার:</strong> সুক্রোজ (গ্লুকোজ, ফ্রুক্টোজ ও মলটোজ রিডিউসিং সুগার)।</li>
+              <li><strong>ফলের সুগন্ধ ও গ্যাস:</strong> ফলের সুগন্ধের জন্য দায়ী এস্টার; ফল পাকাতে ইথিলিন বা অ্যাসিটিলিন; কাগজের প্রধান রাসায়নিক উপাদান সেলুলোজ।</li>
+              <li><strong>ক্লোরোফর্ম ও কাঁদুনে গ্যাস:</strong> ইথানল + ব্লিচিং পাউডার + পানি পাতনে ক্লোরোফর্ম (CHCl₃); ক্লোরোফর্ম + গাঢ় HNO₃ → ক্লোরোপিকরিন (CCl₃NO₂)।</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading" id="or-cards">ফ্ল্যাশকার্ড চর্চা</h3>
+          <div class="flashcard-grid">
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ০৯</span><span>জৈব রসায়ন</span></div>
+                  <div class="fc-question">পিভিসি (PVC) এবং নাইলন ৬,৬-এর মনোমারগুলো কী কী?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>জৈব রসায়ন</span></div>
+                  <div class="fc-answer">PVC-এর মনোমার ভিনাইল ক্লোরাইড (CH₂=CHCl); নাইলন ৬,৬-এর মনোমার অ্যাডিপিক এসিড ও হেক্সামিথিলিন ডাই-অ্যামিন।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ১০</span><span>জৈব রসায়ন</span></div>
+                  <div class="fc-question">ফরমালিন ও ভিনেগারে যথাক্রমে কী কী পদার্থের কত শতাংশ দ্রবণ থাকে?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>জৈব রসায়ন</span></div>
+                  <div class="fc-answer">ফরমালিন: ৪০% ফরমালডিহাইড (HCHO) + ৬০% পানি। ভিনেগার: ৪%–১০% অ্যাসিটিক/ইথানোয়িক এসিড (CH₃COOH)-এর জলীয় দ্রবণ।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ১১</span><span>জৈব রসায়ন</span></div>
+                  <div class="fc-question">পাকা আনারস, পাকা কমলা ও পাকা কলার সুগন্ধের জন্য কোন এস্টার দায়ী?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>জৈব রসায়ন</span></div>
+                  <div class="fc-answer">পাকা আনারস: ইথাইল বিউটারেট; পাকা কমলা: অক্টাইল অ্যাসিটেট; পাকা কলা: অ্যামাইল অ্যাসিটেট।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা</span>
+            <p class="mul-kotha-text">হাইড্রোকার্বনের সাধারণ সংকেত, অ্যালকোহল-অ্যালডিহাইড-এসিডের শতকরা ঘনমাত্রা, প্রাকৃতিক এস্টার-এসিডের উৎস এবং পলিমারের মনোমার মনে রাখলেই জৈব রসায়নের প্রশ্ন আয়ত্তে আসে।</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 4: নিত্যব্যবহার্য যৌগ ও প্রচলিত নাম -->
+      <section class="tab-panel" id="panel-compounds" role="tabpanel" aria-labelledby="tab-btn-compounds">
+        <article class="section-card" id="cp-daily">
+          <div class="section-header">
+            <h2 class="section-title">৪. নিত্যব্যবহার্য জৈব যৌগ ও প্রচলিত নাম-সংকেত</h2>
+            <span class="section-index">অংশ ০৪</span>
+          </div>
+          <p class="section-intro">
+            বিসিএস প্রিলিমিনারি পরীক্ষায় সবচেয়ে বেশি প্রশ্ন আসে দৈনন্দিন ব্যবহৃত জৈব যৌগ, খনিজ ও অজৈব যৌগের প্রচলিত নাম (যেমন কস্টিক লোশন, হাইপো, গ্লবার সল্ট, এপসম সল্ট, ওলিয়াম) এবং এদের রাসায়নিক সংকেত থেকে।
+          </p>
+
+          <div class="search-box-wrap">
+            <label class="search-label" for="search-compounds">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+              </svg>
+              সকল যৌগের প্রচলিত নাম, রাসায়নিক নাম বা সংকেত খুঁজুন
+            </label>
+            <div class="search-row">
+              <input type="search" id="search-compounds" class="search-input" placeholder="যেমন: স্যাকারিন, টেফলন, গ্যালেনা, হাইপো, অ্যাসপিরিন, মার্শ..." oninput="filterTable('search-compounds', 'panel-compounds')">
+              <span class="search-count" id="count-search-compounds">সব সারি প্রদর্শিত</span>
+              <button type="button" class="clear-btn" onclick="clearSearch('search-compounds', 'panel-compounds')">মুছুন</button>
+            </div>
+          </div>
+
+          <h3 class="subheading">বহুল পরিচিত ও নিত্যব্যবহার্য জৈব যৌগ</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-compounds">
+              <thead>
+                <tr>
+                  <th>যৌগের নাম (বাংলা ও ইংরেজি)</th>
+                  <th>রাসায়নিক সংকেত</th>
+                  <th>ব্যবহার ও পরিচিতি</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="যৌগের নাম"><strong>মিথেন (Methane)</strong></td><td data-label="সংকেত" class="chem">CH₄</td><td data-label="পরিচিতি">প্রাকৃতিক গ্যাসের প্রধান উপাদান (সাধারণত ৮০–৯০%, বাংলাদেশের গ্যাসে প্রায় ৯৫–৯৯%); CNG-এর মূল উপাদান ও সবচেয়ে হালকা গ্যাস। একে ‘মার্শ গ্যাস’ বলে।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ইথানল (Ethanol)</strong></td><td data-label="সংকেত" class="chem">C₂H₅OH</td><td data-label="পরিচিতি">স্টার্চ/শর্করার গাজনে তৈরি; রেকটিফাইড স্পিরিট, পারফিউম, ওষুধ ও দ্রাবক হিসেবে ব্যবহৃত হয়।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>মেথানল / কাষ্ঠ স্পিরিট (Methanol)</strong></td><td data-label="সংকেত" class="chem">CH₃OH</td><td data-label="পরিচিতি">‘কাষ্ঠ স্পিরিট’ (Wood Spirit); অত্যন্ত বিষাক্ত এবং অ্যালকোহলকে পানের অযোগ্য (Denatured) করতে ব্যবহৃত হয়।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ফেনল / কার্বলিক এসিড (Phenol)</strong></td><td data-label="সংকেত" class="chem">C₆H₅OH</td><td data-label="পরিচিতি">বসতবাড়ি থেকে সাপ তাড়াতে ও জীবাণুনাশক হিসেবে ব্যবহৃত হয় (ডেটল ও জ্যাভেল ওয়াটার সংক্রান্ত সতর্কতা নিচে)।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>গ্লিসারিন / গ্লিসারল (Glycerin)</strong></td><td data-label="সংকেত" class="chem">C₃H₅(OH)₃</td><td data-label="পরিচিতি">শীতকালীন প্রসাধনীতে ত্বকের আর্দ্রতা ধরে রাখতে; সাবান তৈরির প্রধান উপজাত (By-product)।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ক্লোরোফর্ম (Chloroform)</strong></td><td data-label="সংকেত" class="chem">CHCl₃</td><td data-label="পরিচিতি">ঐতিহাসিকভাবে অস্ত্রোপচারে চেতনানাশক; বর্তমানে প্রধানত ল্যাবরেটরির দ্রাবক।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>বেনজিন (Benzene)</strong></td><td data-label="সংকেত" class="chem">C₆H₆</td><td data-label="পরিচিতি">সকল অ্যারোমেটিক যৌগের মূল ভিত্তি; ড্রাই ক্লিনিং ও শিল্পদ্রাবক হিসেবে ব্যবহৃত।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ট্রাই-নাইট্রোটলুইন (TNT)</strong></td><td data-label="সংকেত" class="chem">C₆H₂CH₃(NO₂)₃</td><td data-label="পরিচিতি">শক্তিশালী বিস্ফোরক (C₇H₅N₃O₆); সামরিক অভিযান ও খনি খননকাজে ব্যবহৃত।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ফ্রিয়ন / সিএফসি-১২ (Freon)</strong></td><td data-label="সংকেত" class="chem">CCl₂F₂</td><td data-label="পরিচিতি">রেফ্রিজারেটর (কম্প্রেসার), এয়ার কন্ডিশনার ও অ্যারোসল স্প্রে-তে শীতলীকারক।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ব্যাকেলাইট (Bakelite)</strong></td><td data-label="সংকেত" class="chem">তাপ-দৃঢ় পলিমার</td><td data-label="পরিচিতি">ইলেকট্রিক সুইচ, প্লাগ ও প্রেসার কুকারের হাতল তৈরিতে ব্যবহৃত থার্মোসেটিং পলিমার।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>টেফলন (Teflon / PTFE)</strong></td><td data-label="সংকেত" class="chem">(C₂F₄)ₙ</td><td data-label="পরিচিতি">রান্নার পাত্রে নন-স্টিক প্রলেপ দিতে ও ড্রাই ফ্রিজের বিশেষ অংশে ব্যবহৃত।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>অ্যালিসিন (Allicin)</strong></td><td data-label="সংকেত" class="chem">C₆H₁₀OS₂</td><td data-label="পরিচিতি">রসুনের ঝাঁঝালো গন্ধ ও অ্যান্টিব্যাকটেরিয়াল ভেষজ গুণের জন্য দায়ী যৌগ।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>ক্যাপসাইসিন (Capsaicin)</strong></td><td data-label="সংকেত" class="chem">C₁₈H₂₇NO₃</td><td data-label="পরিচিতি">মরিচের তীব্র ঝালের জন্য দায়ী; ব্যথানাশক মলম ও ওষুধে ব্যবহৃত।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>অ্যাসপিরিন (Aspirin)</strong></td><td data-label="সংকেত" class="chem">C₉H₈O₄</td><td data-label="পরিচিতি">অ্যাসিটাইল স্যালিসাইলিক অ্যাসিড; ব্যথানাশক ও জ্বর উপশমকারী (Painkiller/Antipyretic)।</td></tr>
+                <tr><td data-label="যৌগের নাম"><strong>স্যাকারিন (Saccharin)</strong></td><td data-label="সংকেত" class="chem">C₇H₅NO₃S</td><td data-label="পরিচিতি">কৃত্রিম মিষ্টিকারক; চিনির চেয়ে ৩০০–৪০০ গুণ বেশি মিষ্টি, ডায়াবেটিস রোগীরা ব্যবহার করেন।</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="subheading" id="cp-names">গুরুত্বপূর্ণ যৌগের প্রচলিত ও রাসায়নিক নাম (সম্পূর্ণ তালিকা)</h3>
+          <div class="table-wrap">
+            <table class="facts-table" data-searchable="panel-compounds">
+              <thead>
+                <tr>
+                  <th>প্রচলিত নাম</th>
+                  <th>রাসায়নিক নাম</th>
+                  <th>সংকেত</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td data-label="প্রচলিত নাম"><strong>কস্টিক লোশন</strong></td><td data-label="রাসায়নিক নাম">সিলভার নাইট্রেট</td><td data-label="সংকেত" class="chem">AgNO₃</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>ক্যান্ডি ফ্লুইড</strong></td><td data-label="রাসায়নিক নাম">পটাশিয়াম পারম্যাঙ্গানেট</td><td data-label="সংকেত" class="chem">KMnO₄</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>গ্যালেনা</strong></td><td data-label="রাসায়নিক নাম">লেড সালফাইড</td><td data-label="সংকেত" class="chem">PbS</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>এপসম সল্ট</strong></td><td data-label="রাসায়নিক নাম">ম্যাগনেসিয়াম সালফেট</td><td data-label="সংকেত" class="chem">MgSO₄·7H₂O</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>গ্লবার সল্ট</strong></td><td data-label="রাসায়নিক নাম">সোডিয়াম সালফেট</td><td data-label="সংকেত" class="chem">Na₂SO₄·10H₂O</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>জিপসাম</strong></td><td data-label="রাসায়নিক নাম">ক্যালসিয়াম সালফেট</td><td data-label="সংকেত" class="chem">CaSO₄·2H₂O</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>হাইপো</strong></td><td data-label="রাসায়নিক নাম">সোডিয়াম থায়োসালফেট</td><td data-label="সংকেত" class="chem">Na₂S₂O₃·5H₂O</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>কোয়ার্টজ</strong></td><td data-label="রাসায়নিক নাম">সিলিকন ডাইঅক্সাইড (একটি উৎসে সোডিয়াম সিলিকেট Na₂SiO₃ হিসেবে উল্লিখিত)</td><td data-label="সংকেত" class="chem">SiO₂</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>ওলিয়াম</strong></td><td data-label="রাসায়নিক নাম">ধূমায়িত সালফিউরিক অ্যাসিড</td><td data-label="সংকেত" class="chem">H₂S₂O₇</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>মিল্ক অব ম্যাগনেশিয়া</strong></td><td data-label="রাসায়নিক নাম">ম্যাগনেসিয়াম হাইড্রক্সাইড</td><td data-label="সংকেত" class="chem">Mg(OH)₂</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>কাঁদানে গ্যাস / টিয়ার গ্যাস</strong></td><td data-label="রাসায়নিক নাম">ক্লোরোপিকরিন / নাইট্রো ক্লোরোফর্ম</td><td data-label="সংকেত" class="chem">CCl₃NO₂</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>ক্যালামাইন</strong></td><td data-label="রাসায়নিক নাম">জিংক কার্বনেট</td><td data-label="সংকেত" class="chem">ZnCO₃</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>লিমোনাইট</strong></td><td data-label="রাসায়নিক নাম">আর্দ্র ফেরিক অক্সাইড</td><td data-label="সংকেত" class="chem">Fe₂O₃·3H₂O</td></tr>
+                <tr><td data-label="প্রচলিত নাম"><strong>সোডিয়াম অ্যাসিটেট</strong></td><td data-label="রাসায়নিক নাম">সোডিয়াম ইথানোয়েট</td><td data-label="সংকেত" class="chem">CH₃COONa</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-filter-msg" id="empty-panel-compounds">কোনো তথ্য মিলেনি — অন্য কোনো শব্দ দিয়ে খুঁজুন।</div>
+
+          <h3 class="subheading" id="cp-extra">আরও গুরুত্বপূর্ণ বিজ্ঞান তথ্য (দূষক, গ্যাস, ধাতু ও ভিটামিন)</h3>
+          <div class="card-grid">
+            <div class="info-card">
+              <h3 class="info-card-title">হাইড্রোজেন, দূষক ও অদ্রবণীয় লবণ</h3>
+              <ul>
+                <li><strong>হাইড্রোজেন (H₂):</strong> পর্যায় সারণির সবচেয়ে হালকা মৌল ও মহাবিশ্বে সবচেয়ে বেশি পাওয়া যায়; বর্ণহীন, গন্ধহীন, স্বাদহীন ও দাহ্য দ্বিপরমাণুক গ্যাস।</li>
+                <li><strong>প্রাথমিক দূষক:</strong> CO₂, CO, নাইট্রোজেন অক্সাইড, SO₂ (সরাসরি উৎস থেকে)। <strong>গৌণ দূষক:</strong> ওজোন (O₃), SO₃।</li>
+                <li><strong>পানিতে অদ্রবণীয় লবণ:</strong> ক্যালসিয়াম কার্বনেট (CaCO₃), সিলভার সালফেট (Ag₂SO₄), সিলভার ক্লোরাইড (AgCl)।</li>
+              </ul>
+            </div>
+            <div class="info-card indigo-accent">
+              <h3 class="info-card-title">দৈনন্দিন গ্যাস, অক্সাইড ও ভিটামিন</h3>
+              <ul>
+                <li><strong>বাল্ব ও লাইট:</strong> টিউব লাইটে আর্গন গ্যাস; সাধারণ বাল্বের ভেতর নাইট্রোজেন গ্যাস; ফিলামেন্ট টাংস্টেন দিয়ে তৈরি।</li>
+                <li><strong>জ্বালানি গ্যাস:</strong> LPG-এর মূল উপাদান প্রোপেন ও বিউটেন (পরীক্ষায় সিলিন্ডার গ্যাসের প্রধান উপাদান হিসেবে বিউটেন আসে); CNG-এর মূল উপাদান মিথেন।</li>
+                <li><strong>শিল্প অক্সাইড ও ভিটামিন:</strong> Fe₂O₃ লোহার প্রধান উৎস; NaNO₃ খনি বিস্ফোরক ও পিক্রিক অ্যাসিডে; Al₂O₃ ও CuO ক্যাটালাইসিসে। ভিটামিন B ও C পানিতে এবং A, D, E, K তেলে দ্রবণীয়।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>নোট-ভেদে তথ্য সতর্কতা: প্রাকৃতিক গ্যাস, ফেনল, ক্লোরোফর্ম, কোয়ার্টজ ও অ্যাসপিরিন</span>
+                <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>• <strong>প্রাকৃতিক গ্যাসে মিথেন:</strong> সাধারণভাবে ৭০–৯০% বা ৮০–৯০%, তবে বাংলাদেশের প্রাকৃতিক গ্যাসে মিথেনের পরিমাণ প্রায় ৯৫–৯৯% (বিকল্পভেদে ৮০–৯৯% বা ৯৫–৯৯%)।</p>
+                <p>• <strong>ফেনল, ডেটল ও জ্যাভেল ওয়াটার:</strong> ফেনল নিজে জীবাণুনাশক; তবে ডেটলের মূল উপাদান ক্লোরোজাইলেনল (ফেনলের জাতক) এবং জ্যাভেল ওয়াটার হলো সোডিয়াম হাইপোক্লোরাইট (NaOCl) দ্রবণ।</p>
+                <p>• <strong>কোয়ার্টজ ও অ্যাসপিরিন সংকেত:</strong> কোয়ার্টজ হলো সিলিকন ডাইঅক্সাইড (SiO₂), যদিও একটি নোটের টেবিলে Na₂SiO₃ মুদ্রিত আছে। একইভাবে অ্যাসপিরিনের সঠিক সংকেত C₉H₈O₄ (একটি পুরোনো টেবিলে C₆H₈O₄ মুদ্রিত ছিল)।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <span class="callout-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              পরীক্ষায় আসে
+            </span>
+            <ul>
+              <li><strong>মিষ্টিকারক ও মসলা:</strong> স্যাকারিন (চিনির ৩০০–৪০০ গুণ মিষ্টি); রসুনে অ্যালিসিন; মরিচে ক্যাপসাইসিন।</li>
+              <li><strong>রসায়ন-নাম জোড়া:</strong> হাইপো = Na₂S₂O₃·5H₂O; গ্যালেনা = PbS; এপসম সল্ট = MgSO₄·7H₂O; গ্লবার সল্ট = Na₂SO₄·10H₂O; মিল্ক অব ম্যাগনেশিয়া = Mg(OH)₂।</li>
+              <li><strong>বৈদ্যুতিক বাল্ব ও টিউব:</strong> সাধারণ বাল্বে নাইট্রোজেন, টিউব লাইটে আর্গন, ফিলামেন্ট টাংস্টেন।</li>
+            </ul>
+          </div>
+
+          <h3 class="subheading" id="cp-cards">ফ্ল্যাশকার্ড চর্চা</h3>
+          <div class="flashcard-grid">
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ১২</span><span>যৌগের নাম</span></div>
+                  <div class="fc-question">হাইপো, এপসম সল্ট এবং গ্লবার সল্ট-এর রাসায়নিক নাম ও সংকেত কী?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>যৌগের নাম</span></div>
+                  <div class="fc-answer">হাইপো: Na₂S₂O₃·5H₂O; এপসম সল্ট: MgSO₄·7H₂O; গ্লবার সল্ট: Na₂SO₄·10H₂O।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ১৩</span><span>যৌগের নাম</span></div>
+                  <div class="fc-question">মিল্ক অব ম্যাগনেশিয়া, ওলিয়াম ও কস্টিক লোশন বলতে কোন যৌগগুলোকে বোঝায়?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>যৌগের নাম</span></div>
+                  <div class="fc-answer">মিল্ক অব ম্যাগনেশিয়া: Mg(OH)₂; ওলিয়াম: ধূমায়িত H₂S₂O₇; কস্টিক লোশন: সিলভার নাইট্রেট (AgNO₃)।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+            <button type="button" class="flashcard" onclick="flipCard(this)">
+              <div class="flashcard-inner">
+                <div class="flashcard-face flashcard-front">
+                  <div class="fc-kicker"><span>ফ্ল্যাশকার্ড ১৪</span><span>যৌগের নাম</span></div>
+                  <div class="fc-question">পানিতে অদ্রবণীয় ৩টি লবণ এবং প্রাইমারি বনাম সেকেন্ডারি দূষকের উদাহরণ কী?</div>
+                  <div class="fc-hint">উত্তর দেখতে ক্লিক করুন</div>
+                </div>
+                <div class="flashcard-face flashcard-back">
+                  <div class="fc-kicker"><span>উত্তর</span><span>যৌগের নাম</span></div>
+                  <div class="fc-answer">অদ্রবণীয় লবণ: CaCO₃, Ag₂SO₄, AgCl। প্রাইমারি দূষক: SO₂, CO₂, CO; সেকেন্ডারি দূষক: O₃, SO₃।</div>
+                  <div class="fc-hint">পুনরায় উল্টাতে ক্লিক করুন</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা</span>
+            <p class="mul-kotha-text">নিত্যব্যবহার্য জৈব ও খনিজ যৌগের প্রচলিত নাম (যেমন কস্টিক লোশন, ক্যান্ডি ফ্লুইড, হাইপো, ক্যালামাইন) ও সংকেতগুলোর পাশাপাশি দূষক ও গ্যাসের পার্থক্য বিসিএস-এ নির্ভুল নম্বর নিশ্চিত করে।</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 5: প্রশ্নোত্তর কুইজ (২০টি MCQ) -->
+      <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <article class="section-card" id="qz-main">
+          <div class="section-header">
+            <h2 class="section-title">৫. অধ্যায়ভিত্তিক বিসিএস মডেল কুইজ (২০টি প্রশ্ন)</h2>
+            <span class="section-index">মূল্যায়ন</span>
+          </div>
+          <p class="section-intro">
+            চারটি মূল অধ্যায় থেকে সমানভাবে ৫টি করে মোট ২০টি প্রশ্ন সাজানো হয়েছে। প্রতিটি প্রশ্নে ক্লিক করার সাথে সাথে তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখা যাবে।
+          </p>
+
+          <div class="quiz-dashboard" id="quiz-score-board">
+            <div class="score-card highlight">
+              <span class="score-val" id="score-total">০ / ২০</span>
+              <span class="score-name">মোট স্কোর (উত্তর: <span id="answered-total">০</span>/২০)</span>
+            </div>
+            <div class="score-card">
+              <span class="score-val" id="score-overview">০ / ৫</span>
+              <span class="score-name">সারসংক্ষেপ ও পার্থক্য</span>
+            </div>
+            <div class="score-card">
+              <span class="score-val" id="score-inorganic">০ / ৫</span>
+              <span class="score-name">অজৈব যৌগ</span>
+            </div>
+            <div class="score-card">
+              <span class="score-val" id="score-organic">০ / ৫</span>
+              <span class="score-name">জৈব রসায়ন</span>
+            </div>
+            <div class="score-card">
+              <span class="score-val" id="score-compounds">০ / ৫</span>
+              <span class="score-name">যৌগের নাম ও তথ্য</span>
+            </div>
+          </div>
+
+          <div class="quiz-toolbar">
+            <div class="quiz-filter-group" role="group" aria-label="অধ্যায় অনুযায়ী প্রশ্ন ফিল্টার">
+              <button type="button" class="filter-pill active" data-filter="all" onclick="filterQuiz('all', this)">সব প্রশ্ন (২০)</button>
+              <button type="button" class="filter-pill" data-filter="overview" onclick="filterQuiz('overview', this)">সারসংক্ষেপ (৫)</button>
+              <button type="button" class="filter-pill" data-filter="inorganic" onclick="filterQuiz('inorganic', this)">অজৈব যৌগ (৫)</button>
+              <button type="button" class="filter-pill" data-filter="organic" onclick="filterQuiz('organic', this)">জৈব রসায়ন (৫)</button>
+              <button type="button" class="filter-pill" data-filter="compounds" onclick="filterQuiz('compounds', this)">নাম ও তথ্য (৫)</button>
+            </div>
+            <button type="button" class="retry-btn" id="quiz-retry-btn" onclick="resetQuiz()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              আবার চেষ্টা করি
+            </button>
+          </div>
+
+          <div class="quiz-list" id="quiz-container"></div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      প্রস্তুতকৃত পাঠ-সহায়িকা: অজৈব যৌগ, জৈব রসায়ন, পদার্থ ও এর যৌগসমূহ এবং রসায়ন বিজ্ঞান (অধ্যায় ২৪: জৈব যৌগ) নোটবুকের তথ্যের ভিত্তিতে সংকলিত।
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    function toBn(n) {
+      return String(n).replace(/[0-9]/g, function(d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    const JUMP_MAP = {
+      overview: [
+        { id: `ov-diff`, label: `জৈব-অজৈব পার্থক্য` },
+        { id: `ov-func`, label: `কার্যকরী মূলক ছক` },
+        { id: `ov-cards`, label: `ফ্ল্যাশকার্ড` }
+      ],
+      inorganic: [
+        { id: `in-acids`, label: `অজৈব এসিড ও রাজঅম্ল` },
+        { id: `in-bases`, label: `ক্ষার ও ক্ষারক` },
+        { id: `in-salts`, label: `অজৈব লবণ` },
+        { id: `in-gases`, label: `অজৈব গ্যাস` },
+        { id: `in-cards`, label: `ফ্ল্যাশকার্ড` }
+      ],
+      organic: [
+        { id: `or-hc`, label: `হাইড্রোকার্বন ও ফেনল` },
+        { id: `or-acids`, label: `ফ্যাটি এসিড ও পলিমার` },
+        { id: `or-tables`, label: `খাদ্যের এসিড ও এস্টার` },
+        { id: `or-cards`, label: `ফ্ল্যাশকার্ড` }
+      ],
+      compounds: [
+        { id: `cp-daily`, label: `নিত্যব্যবহার্য জৈব যৌগ` },
+        { id: `cp-names`, label: `প্রচলিত নাম-সংকেত` },
+        { id: `cp-extra`, label: `দূষক, গ্যাস ও ভিটামিন` },
+        { id: `cp-cards`, label: `ফ্ল্যাশকার্ড` }
+      ],
+      quiz: [
+        { id: `qz-main`, label: `স্কোর ও কুইজ` }
+      ]
+    };
+
+    const QUIZ_DATA = [
+      // Section 1: Overview (5 questions)
+      {
+        id: `q1`,
+        cat: `overview`,
+        catLabel: `সারসংক্ষেপ ও পার্থক্য`,
+        q: `১. জৈব যৌগের জনক বলা হয় কোন বিজ্ঞানীকে?`,
+        opts: [`ফ্রেডরিখ ভোলার`, `জন ডাল্টন`, `ল্যাভয়সিয়ে`, `হাকেল`],
+        ans: 0,
+        exp: `জৈব যৌগের জনক হলেন ফ্রেডরিখ ভোলার (Friedrich Wohler)।`
+      },
+      {
+        id: `q2`,
+        cat: `overview`,
+        catLabel: `সারসংক্ষেপ ও পার্থক্য`,
+        q: `২. নিচের কোন যৌগটি কার্বন ধারণ করলেও অজৈব যৌগ হিসেবে গণ্য হয়?`,
+        opts: [`ইথানল (C₂H₅OH)`, `কার্বন ডাই-অক্সাইড (CO₂)`, `মিথেন (CH₄)`, `অ্যাসিটিক এসিড (CH₃COOH)`],
+        ans: 1,
+        exp: `CO₂, CO, কার্বনেট ও সায়ানাইড কার্বন ধারণ করলেও এগুলোতে কার্বন-হাইড্রোজেন শিকল না থাকায় এগুলো অজৈব যৌগ।`
+      },
+      {
+        id: `q3`,
+        cat: `overview`,
+        catLabel: `সারসংক্ষেপ ও পার্থক্য`,
+        q: `৩. কোন যৌগটিতে কেবলমাত্র সিগমা বন্ধন রয়েছে?`,
+        opts: [`C₂H₄`, `C₂H₂`, `CH₄`, `C₆H₆`],
+        ans: 2,
+        exp: `মিথেন (CH₄) একটি সম্পৃক্ত অ্যালকেন, যাতে কেবল একক সিগমা বন্ধন (C–H) বিদ্যমান।`
+      },
+      {
+        id: `q4`,
+        cat: `overview`,
+        catLabel: `সারসংক্ষেপ ও পার্থক্য`,
+        q: `৪. জৈব যৌগের অসম্পূর্ণ দহনে কোন গ্যাস উৎপন্ন হয়?`,
+        opts: [`কার্বন ডাই-অক্সাইড (CO₂)`, `কার্বন মনোক্সাইড (CO)`, `নাইট্রাস অক্সাইড (N₂O)`, `অ্যামোনিয়া (NH₃)`],
+        ans: 1,
+        exp: `জৈব যৌগের সম্পূর্ণ দহনে CO₂ এবং অসম্পূর্ণ দহনে CO উৎপন্ন হয়।`
+      },
+      {
+        id: `q5`,
+        cat: `overview`,
+        catLabel: `সারসংক্ষেপ ও পার্থক্য`,
+        q: `৫. অ্যালকাইন সমগোত্রীয় শ্রেণির সাধারণ সংকেত কোনটি?`,
+        opts: [`CₙH₂ₙ₊₂`, `CₙH₂ₙ`, `CₙH₂ₙ₋₂`, `CₙH₂ₙ₊₁OH`],
+        ans: 2,
+        exp: `অ্যালকেনের সংকেত CₙH₂ₙ₊₂, অ্যালকিনের CₙH₂ₙ এবং ত্রিবন্ধনযুক্ত অ্যালকাইনের সাধারণ সংকেত CₙH₂ₙ₋₂।`
+      },
+
+      // Section 2: Inorganic (5 questions)
+      {
+        id: `q6`,
+        cat: `inorganic`,
+        catLabel: `অজৈব যৌগ`,
+        q: `৬. সোনা ও প্লাটিনামের মতো অভিজাত ধাতু দ্রবীভূতকারী ‘রাজঅম্ল’ (Aqua Regia) কী কী দিয়ে গঠিত?`,
+        opts: [`৩ ভাগ গাঢ় HNO₃ ও ১ ভাগ গাঢ় HCl`, `৩ ভাগ গাঢ় HCl ও ১ ভাগ গাঢ় HNO₃`, `২ ভাগ গাঢ় H₂SO₄ ও ১ ভাগ গাঢ় HCl`, `১ ভাগ গাঢ় H₂SO₄ ও ১ ভাগ গাঢ় HNO₃`],
+        ans: 1,
+        exp: `৩ ভাগ গাঢ় HCl ও ১ ভাগ গাঢ় HNO₃-এর মিশ্রণকে রাজঅম্ল বলে; এটি নবজাত ক্লোরিন [Cl] তৈরি করে অভিজাত ধাতু দ্রবীভূত করে।`
+      },
+      {
+        id: `q7`,
+        cat: `inorganic`,
+        catLabel: `অজৈব যৌগ`,
+        q: `৭. নিচের কোন ক্ষারকটি নরম সাবান (লিকুইড সোপ, শেভিং ক্রিম) ও অ্যালকালাইন ব্যাটারিতে ব্যবহৃত হয়?`,
+        opts: [`NaOH (কস্টিক সোডা)`, `KOH (কস্টিক পটাশ)`, `NH₄OH (লিকার অ্যামোনিয়া)`, `Ca(OH)₂ (চুনের পানি)`],
+        ans: 1,
+        exp: `কস্টিক পটাশ বা KOH নরম সাবান ও অ্যালকালাইন ব্যাটারিতে ব্যবহৃত হয়; আর কস্টিক সোডা (NaOH) কঠিন সাবানে ব্যবহৃত হয়।`
+      },
+      {
+        id: `q8`,
+        cat: `inorganic`,
+        catLabel: `অজৈব যৌগ`,
+        q: `৮. ভাঙা হাড় ব্যান্ডেজ ও মূর্তি তৈরিতে ব্যবহৃত ‘প্লাস্টার অব প্যারিস’-এর সংকেত কোনটি?`,
+        opts: [`CaSO₄·2H₂O`, `CuSO₄·5H₂O`, `CaSO₄·½H₂O`, `FeSO₄·7H₂O`],
+        ans: 2,
+        exp: `প্লাস্টার অব প্যারিস হলো CaSO₄·½H₂O বা (CaSO₄)₂·H₂O, যা জিপসাম (CaSO₄·2H₂O)-কে গরম করলে পাওয়া যায়।`
+      },
+      {
+        id: `q9`,
+        cat: `inorganic`,
+        catLabel: `অজৈব যৌগ`,
+        q: `৯. কাপড় পরিষ্কার ও খর পানি মৃদু করতে ব্যবহৃত ‘কাপড় কাচা সোডা’ (Washing Soda)-র সংকেত কী?`,
+        opts: [`NaHCO₃`, `Na₂CO₃·10H₂O`, `Na₂SO₄·10H₂O`, `Ca(OCl)Cl`],
+        ans: 1,
+        exp: `কাপড় কাচা সোডা (Washing Soda)-র সংকেত Na₂CO₃·10H₂O; আর NaHCO₃ হলো বেকিং সোডা।`
+      },
+      {
+        id: `q10`,
+        cat: `inorganic`,
+        catLabel: `অজৈব যৌগ`,
+        q: `১০. ক্লোরোফর্ম বাতাসে ও সূর্যালোকে উন্মুক্ত রাখলে কোন বিষাক্ত গ্যাস তৈরি হয়?`,
+        opts: [`লাফিং গ্যাস (N₂O)`, `ফসজিন গ্যাস (COCl₂)`, `ওজোন গ্যাস (O₃)`, `অ্যামোনিয়া (NH₃)`],
+        ans: 1,
+        exp: `সূর্যালোকের উপস্থিতিতে বাতাসের O₂-এর সাথে বিক্রিয়া করে ক্লোরোফর্ম বিষাক্ত ফসজিন (COCl₂) গ্যাসে পরিণত হয়।`
+      },
+
+      // Section 3: Organic (5 questions)
+      {
+        id: `q11`,
+        cat: `organic`,
+        catLabel: `জৈব রসায়ন`,
+        q: `১১. নিচের কোন শর্করাটি একটি নন-রিডিউসিং সুগার?`,
+        opts: [`গ্লুকোজ`, `ফ্রুক্টোজ`, `মলটোজ`, `সুক্রোজ`],
+        ans: 3,
+        exp: `গ্লুকোজ, ফ্রুক্টোজ ও মলটোজ রিডিউসিং সুগার; ব্যতিক্রম হিসেবে সুক্রোজ একটি নন-রিডিউসিং সুগার।`
+      },
+      {
+        id: `q12`,
+        cat: `organic`,
+        catLabel: `জৈব রসায়ন`,
+        q: `১২. আপেলে প্রধানত কোন জৈব এসিড পাওয়া যায়?`,
+        opts: [`টারটারিক এসিড`, `ম্যালিক এসিড`, `অ্যাসকরবিক এসিড`, `ফরমিক এসিড`],
+        ans: 1,
+        exp: `ম্যালিক এসিড মূলত আপেল ও আনারসে পাওয়া যায় (আপেলের টক স্বাদের জন্য দায়ী)। তেঁতুলে টারটারিক ও আমলকিতে অ্যাসকরবিক এসিড থাকে।`
+      },
+      {
+        id: `q13`,
+        cat: `organic`,
+        catLabel: `জৈব রসায়ন`,
+        q: `১৩. ফরমালিন হলো ফরমালডিহাইডের (HCHO) কত শতাংশ জলীয় দ্রবণ?`,
+        opts: [`৪–১০%`, `২০%`, `৪০%`, `৯৫.৬%`],
+        ans: 2,
+        exp: `ফরমালডিহাইডের ৪০% জলীয় দ্রবণকে (৪০ ভাগ মিথানাল + ৬০ ভাগ পানি) ফরমালিন বলে।`
+      },
+      {
+        id: `q14`,
+        cat: `organic`,
+        catLabel: `জৈব রসায়ন`,
+        q: `১৪. বিভিন্ন ফলের মিষ্টি সুগন্ধের জন্য দায়ী জৈব যৌগের শ্রেণি কোনটি?`,
+        opts: [`কিটোন`, `এস্টার`, `অ্যালকেন`, `অ্যামিন`],
+        ans: 1,
+        exp: `জৈব এসিড ও অ্যালকোহলের বিক্রিয়ায় উৎপন্ন এস্টার (R–COOR') বিভিন্ন ফল ও ফুলের মিষ্টি সুগন্ধের জন্য দায়ী।`
+      },
+      {
+        id: `q15`,
+        cat: `organic`,
+        catLabel: `জৈব রসায়ন`,
+        q: `১৫. পিঁপড়া, মৌমাছি ও ভিমরুলের কামড়ে জ্বালাপোড়ার জন্য দায়ী এসিড কোনটি?`,
+        opts: [`অ্যাসিটিক এসিড`, `মিথানোয়িক / ফরমিক এসিড`, `সাইট্রিক এসিড`, `স্টিয়ারিক এসিড`],
+        ans: 1,
+        exp: `পিঁপড়া, মৌমাছি ও ভিমরুলে মিথানোয়িক বা ফরমিক এসিড (HCOOH) থাকে।`
+      },
+
+      // Section 4: Compounds & Names (5 questions)
+      {
+        id: `q16`,
+        cat: `compounds`,
+        catLabel: `যৌগের নাম ও তথ্য`,
+        q: `১৬. ‘কাঁদুনে গ্যাস’ বা টিয়ার গ্যাসের রাসায়নিক নাম ও সংকেত কী?`,
+        opts: [`কার্বনিল ক্লোরাইড (COCl₂)`, `ক্লোরোপিকরিন (CCl₃NO₂)`, `মিথেন (CH₄)`, `নাইট্রাস অক্সাইড (N₂O)`],
+        ans: 1,
+        exp: `ক্লোরোফর্ম ও গাঢ় HNO₃-এর বিক্রিয়ায় ক্লোরোপিকরিন (CCl₃NO₂) উৎপন্ন হয়, যা কাঁদুনে গ্যাস বা টিয়ার গ্যাস নামে পরিচিত।`
+      },
+      {
+        id: `q17`,
+        cat: `compounds`,
+        catLabel: `যৌগের নাম ও তথ্য`,
+        q: `১৭. ফটোগ্রাফি বা প্রচলিত নাম অনুযায়ী ‘হাইপো’ এবং ‘এপসম সল্ট’-এর সঠিক জোড় কোনটি?`,
+        opts: [`Na₂S₂O₃·5H₂O ও MgSO₄·7H₂O`, `Na₂SO₄·10H₂O ও ZnSO₄·7H₂O`, `AgNO₃ ও KMnO₄`, `PbS ও ZnCO₃`],
+        ans: 0,
+        exp: `হাইপো হলো সোডিয়াম থায়োসালফেট (Na₂S₂O₃·5H₂O) এবং এপসম সল্ট হলো ম্যাগনেসিয়াম সালফেট (MgSO₄·7H₂O)।`
+      },
+      {
+        id: `q18`,
+        cat: `compounds`,
+        catLabel: `যৌগের নাম ও তথ্য`,
+        q: `১৮. ‘কস্টিক লোশন’ এবং ‘মিল্ক অব ম্যাগনেশিয়া’ যথাক্রমে কোন দুটি যৌগ?`,
+        opts: [`NaOH ও MgSO₄`, `AgNO₃ ও Mg(OH)₂`, `KOH ও Ca(OH)₂`, `KMnO₄ ও CaCO₃`],
+        ans: 1,
+        exp: `সিলভার নাইট্রেট (AgNO₃)-কে কস্টিক লোশন এবং ম্যাগনেসিয়াম হাইড্রক্সাইড [Mg(OH)₂]-কে মিল্ক অব ম্যাগনেশিয়া বলে।`
+      },
+      {
+        id: `q19`,
+        cat: `compounds`,
+        catLabel: `যৌগের নাম ও তথ্য`,
+        q: `১৯. সাধারণ বৈদ্যুতিক বাল্বের ভেতর এবং বৈদ্যুতিক টিউব লাইটে যথাক্রমে কোন গ্যাস ব্যবহৃত হয়?`,
+        opts: [`আর্গন ও নাইট্রোজেন`, `নাইট্রোজেন ও আর্গন`, `মিথেন ও ওজোন`, `হাইড্রোজেন ও অ্যামোনিয়া`],
+        ans: 1,
+        exp: `সাধারণ বৈদ্যুতিক বাল্বের ভেতর নাইট্রোজেন গ্যাস এবং বৈদ্যুতিক টিউব লাইটে আর্গন গ্যাস ব্যবহার করা হয়।`
+      },
+      {
+        id: `q20`,
+        cat: `compounds`,
+        catLabel: `যৌগের নাম ও তথ্য`,
+        q: `২০. নিচের কোন জোড়াটি যথাক্রমে একটি প্রাইমারি দূষক ও একটি সেকেন্ডারি দূষকের সঠিক উদাহরণ?`,
+        opts: [`SO₂ ও O₃`, `O₃ ও CO₂`, `SO₃ ও SO₂`, `CO ও CH₄`],
+        ans: 0,
+        exp: `SO₂ সরাসরি উৎস থেকে আসায় প্রাইমারি দূষক; আর ওজোন (O₃) ও SO₃ হলো সেকেন্ডারি (গৌণ) দূষক।`
+      }
+    ];
+
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      quizAnswers: {},
+      quizFilter: `all`
+    };
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors silently
+        }
+      }
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const btn = document.getElementById(`theme-toggle-btn`);
+      const lbl = document.getElementById(`theme-toggle-label`);
+      if (theme === `dark`) {
+        root.setAttribute(`data-theme`, `dark`);
+        if (btn) btn.setAttribute(`aria-pressed`, `true`);
+        if (lbl) lbl.textContent = `লাইট মোড`;
+      } else {
+        root.removeAttribute(`data-theme`);
+        if (btn) btn.setAttribute(`aria-pressed`, `false`);
+        if (lbl) lbl.textContent = `ডার্ক মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(appState.theme);
+      persistState();
+    }
+
+    function renderJumpChips(tabName) {
+      const container = document.getElementById(`jump-chips-container`);
+      if (!container) return;
+      const items = JUMP_MAP[tabName] || [];
+      container.innerHTML = items.map(function(item) {
+        return `<button type="button" class="jump-chip" onclick="jumpToSection('${item.id}')">${item.label}</button>`;
+      }).join(``);
+    }
+
+    function jumpToSection(elId) {
+      const target = document.getElementById(elId);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function switchTab(tabName) {
+      const tabs = [`overview`, `inorganic`, `organic`, `compounds`, `quiz`];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        const isActive = t === tabName;
+        if (btn) btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        if (panel) {
+          if (isActive) panel.classList.add(`active`);
+          else panel.classList.remove(`active`);
+        }
+      });
+      appState.activeTab = tabName;
+      renderJumpChips(tabName);
+      updateScrollProgress();
+      persistState();
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        if (expanded) panel.classList.remove(`open`);
+        else panel.classList.add(`open`);
+      }
+    }
+
+    function flipCard(cardBtn) {
+      if (!cardBtn) return;
+      cardBtn.classList.toggle(`flipped`);
+    }
+
+    function filterTable(inputId, panelId) {
+      const input = document.getElementById(inputId);
+      const countEl = document.getElementById(`count-${inputId}`);
+      const emptyEl = document.getElementById(`empty-${panelId}`);
+      if (!input) return;
+      const q = input.value.trim().toLowerCase();
+      const tables = document.querySelectorAll(`table[data-searchable="${panelId}"]`);
+      let totalRows = 0;
+      let visibleRows = 0;
+      tables.forEach(function(tbl) {
+        const rows = tbl.querySelectorAll(`tbody tr`);
+        rows.forEach(function(tr) {
+          totalRows++;
+          const text = tr.textContent.toLowerCase();
+          if (!q || text.indexOf(q) !== -1) {
+            tr.classList.remove(`hidden-row`);
+            visibleRows++;
+          } else {
+            tr.classList.add(`hidden-row`);
+          }
+        });
+      });
+      if (countEl) {
+        countEl.textContent = q
+          ? `${toBn(visibleRows)} / ${toBn(totalRows)}টি সারি মিলেছে`
+          : `সব সারি প্রদর্শিত (${toBn(totalRows)}টি)`;
+      }
+      if (emptyEl) {
+        if (visibleRows === 0) emptyEl.classList.add(`visible`);
+        else emptyEl.classList.remove(`visible`);
+      }
+    }
+
+    function clearSearch(inputId, panelId) {
+      const input = document.getElementById(inputId);
+      if (input) {
+        input.value = ``;
+        filterTable(inputId, panelId);
+        input.focus();
+      }
+    }
+
+    
+    /* sci-quiz-pager: one question at a time (science lane) */
+    var quizPageIdx = 0;
+    var quizPageTotal = 20;
+    function sciQuizPager(total) {
+      quizPageTotal = total;
+      var prevDis = quizPageIdx <= 0 ? ' disabled' : '';
+      var nextDis = quizPageIdx >= total - 1 ? ' disabled' : '';
+      return '<div class="sci-quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">'
+        + '<button type="button" id="sci-quiz-prev-btn" onclick="quizPrevPage()"' + prevDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:1.5px solid var(--primary,#1f4e5f);background:transparent;color:var(--primary,#1f4e5f);cursor:pointer;">\u2190 \u0986\u0997\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8</button>'
+        + '<span style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;color:var(--on-surface,#17181a);">\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 ' + toBn(quizPageIdx + 1) + ' / ' + toBn(total) + '</span>'
+        + '<button type="button" id="sci-quiz-next-btn" onclick="quizNextPage()"' + nextDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:none;background:var(--primary,#1f4e5f);color:#ffffff;cursor:pointer;">\u09aa\u09b0\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 \u2192</button></div>';
+    }
+    function quizPrevPage() { if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); } }
+    function quizNextPage() { if (quizPageIdx < quizPageTotal - 1) { quizPageIdx++; renderQuiz(); } }
+function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+      const filter = appState.quizFilter || `all`;
+      const filtered = QUIZ_DATA.filter(function(q) {
+        return filter === `all` || q.cat === filter;
+      });
+
+            var _qList = filtered;
+      if (quizPageIdx >= _qList.length) quizPageIdx = _qList.length - 1;
+      if (quizPageIdx < 0) quizPageIdx = 0;
+      var _qItem = _qList[quizPageIdx];
+      container.innerHTML = (function(q) {
+        const chosen = appState.quizAnswers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.ans;
+        const cardClass = isAnswered ? (isCorrect ? `mcq-card is-correct` : `mcq-card is-wrong`) : `mcq-card`;
+
+        const optsHtml = q.opts.map(function(opt, idx) {
+          let cls = `mcq-opt`;
+          if (isAnswered) {
+            if (idx === q.ans) cls += ` opt-correct`;
+            else if (idx === chosen) cls += ` opt-wrong`;
+          }
+          const disabledAttr = isAnswered ? ` disabled` : ``;
+          return `<button type="button" class="${cls}"${disabledAttr} onclick="answerQuiz('${q.id}', ${idx})"><span class="opt-letter">${letters[idx]}</span><span>${opt}</span></button>`;
+        }).join(``);
+
+        const fbClass = isAnswered ? (isCorrect ? `mcq-feedback visible fb-correct` : `mcq-feedback visible fb-wrong`) : `mcq-feedback`;
+        const fbPrefix = isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${letters[q.ans]}।`;
+        const fbHtml = isAnswered ? `<strong>${fbPrefix}</strong> ${q.exp}` : ``;
+
+        return `
+          <div class="${cardClass}" id="card-${q.id}">
+            <div class="mcq-head">
+              <span class="mcq-num">প্রশ্ন ${toBn(QUIZ_DATA.indexOf(q) + 1)} / ২০</span>
+              <span class="mcq-cat">${q.catLabel}</span>
+            </div>
+            <p class="mcq-q">${q.q}</p>
+            <div class="mcq-options">${optsHtml}</div>
+            <div class="${fbClass}">${fbHtml}</div>
+          </div>
+        `;
+      })(_qItem, quizPageIdx) + sciQuizPager(_qList.length);
+
+
+      updateScoreBoard();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] === `number`) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateScoreBoard() {
+      const cats = { overview: 0, inorganic: 0, organic: 0, compounds: 0 };
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+
+      QUIZ_DATA.forEach(function(q) {
+        const ans = appState.quizAnswers[q.id];
+        if (typeof ans === `number`) {
+          totalAnswered++;
+          if (ans === q.ans) {
+            totalCorrect++;
+            cats[q.cat]++;
+          }
+        }
+      });
+
+      const elTotal = document.getElementById(`score-total`);
+      const elAns = document.getElementById(`answered-total`);
+      const elHdr = document.getElementById(`hdr-quiz-score`);
+      const elOv = document.getElementById(`score-overview`);
+      const elIn = document.getElementById(`score-inorganic`);
+      const elOr = document.getElementById(`score-organic`);
+      const elCp = document.getElementById(`score-compounds`);
+      const elBadge = document.getElementById(`quiz-tab-badge`);
+
+      if (elTotal) elTotal.textContent = `${toBn(totalCorrect)} / ২০`;
+      if (elAns) elAns.textContent = toBn(totalAnswered);
+      if (elHdr) elHdr.textContent = `${toBn(totalCorrect)} / ২০`;
+      if (elOv) elOv.textContent = `${toBn(cats.overview)} / ৫`;
+      if (elIn) elIn.textContent = `${toBn(cats.inorganic)} / ৫`;
+      if (elOr) elOr.textContent = `${toBn(cats.organic)} / ৫`;
+      if (elCp) elCp.textContent = `${toBn(cats.compounds)} / ৫`;
+      if (elBadge) elBadge.textContent = totalAnswered > 0 ? `${toBn(totalCorrect)}/${toBn(totalAnswered)}` : `২০`;
+    }
+
+    function filterQuiz(cat, btn) {
+      quizPageIdx = 0;
+      appState.quizFilter = cat;
+      const pills = document.querySelectorAll(`.filter-pill`);
+      pills.forEach(function(p) { p.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz() {
+      quizPageIdx = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById(`scroll-progress-fill`);
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+
+    window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+    window.addEventListener(`resize`, updateScrollProgress, { passive: true });
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (saved.activeTab && JUMP_MAP[saved.activeTab]) appState.activeTab = saved.activeTab;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (saved.quizFilter) appState.quizFilter = saved.quizFilter;
+          }
+        } catch (e) {
+          // Proceed with default state
+        }
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab);
+      const activePill = document.querySelector(`.filter-pill[data-filter="${appState.quizFilter}"]`);
+      if (activePill) {
+        document.querySelectorAll(`.filter-pill`).forEach(function(p) { p.classList.remove(`active`); });
+        activePill.classList.add(`active`);
+      }
+      renderQuiz();
+      filterTable(`search-overview`, `panel-overview`);
+      filterTable(`search-inorganic`, `panel-inorganic`);
+      filterTable(`search-organic`, `panel-organic`);
+      filterTable(`search-compounds`, `panel-compounds`);
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

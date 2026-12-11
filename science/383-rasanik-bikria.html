@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>রাসায়নিক বিক্রিয়া</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Briefing paper-like warm surfaces */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules & borders */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --card-border-strong: #c8c4b8;
+
+      /* Accents: deep petrol-indigo/teal + warm dossier highlight */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Soft tints as named tokens */
+      --accent-soft: #e9f2f5;
+      --gold-soft: #f5e6c4;
+      --positive-soft: #e6f2ec;
+      --warning-soft: #fdf3dc;
+      --error-soft: #fbeae8;
+      --shadow-subtle: rgba(23, 24, 26, 0.06);
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #9a6700;
+      --focus: #1f4e5f;
+
+      /* Bengali Typography Stack */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-num: 'Noto Sans Bengali', sans-serif;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.45rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Shape & rules */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 9999px;
+      --badge-radius: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a2f37;
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a6adb6;
+      --outline: #d8d4ca;
+      --outline-variant: #2c313a;
+      --card-border-strong: #3c424d;
+
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --on-secondary: #121417;
+      --tertiary: #f2b705;
+      --error: #f07b72;
+      --on-error: #121417;
+
+      --accent-soft: #1b2c36;
+      --gold-soft: #332a14;
+      --positive-soft: #172d24;
+      --warning-soft: #332712;
+      --error-soft: #381d1b;
+      --shadow-subtle: rgba(0, 0, 0, 0.28);
+
+      --data-1: #7cc4e8;
+      --data-2: #f2b705;
+      --data-3: #6cc99e;
+      --data-4: #f08a7c;
+      --data-context: #474d57;
+
+      --positive: #6cc99e;
+      --warning: #f2b705;
+      --focus: #7cc4e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Reading Progress Bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--outline-variant);
+      z-index: 60;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Main Container */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header Dossier */
+    .hero-header {
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--card-border-strong);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .theme-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      line-height: 1.45;
+    }
+    .hero-intro {
+      max-width: 68ch;
+      margin: 0 0 var(--space-lg) 0;
+      color: var(--on-surface);
+    }
+
+    /* Hero Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: 0 2px 8px var(--shadow-subtle);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-val {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+    .figure-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Sticky Jump Chips */
+    .sticky-nav-wrap {
+      position: sticky;
+      top: 3px;
+      z-index: 40;
+      background-color: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-xl);
+    }
+    .nav-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background-color: var(--surface-container);
+    }
+    .nav-chip.active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Sections */
+    .study-section {
+      margin-bottom: var(--space-2xl);
+      scroll-margin-top: 96px;
+    }
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .micro-p {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Adaptive Card Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .info-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 2px 8px var(--shadow-subtle);
+    }
+    .info-card h3 {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--secondary);
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .clean-list li::marker {
+      color: var(--secondary);
+    }
+
+    /* Formula & Equation Chips */
+    .eq-box {
+      font-family: var(--font-num);
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-sm) 0;
+      font-weight: 600;
+      overflow-x: auto;
+    }
+    .badge-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background-color: var(--gold-soft);
+      color: var(--tertiary);
+    }
+    .badge-teal {
+      background-color: var(--accent-soft);
+      color: var(--secondary);
+    }
+    .badge-positive {
+      background-color: var(--positive-soft);
+      color: var(--positive);
+    }
+    .badge-error {
+      background-color: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Interactive Tabs inside Sections */
+    .tab-group {
+      margin-bottom: var(--space-lg);
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .tab-btn.active {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+    .tab-panel {
+      display: none;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 2px 8px var(--shadow-subtle);
+    }
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Inline Accordion */
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-bottom: var(--space-sm);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .accordion-body.open {
+      display: block;
+      padding-top: var(--space-md);
+    }
+
+    /* Exam Focus & Correction & Takeaway Callouts */
+    .exam-callout {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .exam-callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .correction-box {
+      background-color: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .correction-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .mul-kotha {
+      background-color: var(--accent-soft);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      font-weight: 600;
+    }
+
+    /* Interactive Change Checker Cards */
+    .checker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .checker-card {
+      min-height: 54px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--card-border-strong);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .checker-card:hover {
+      background-color: var(--surface-container);
+    }
+    .checker-title {
+      font-weight: 600;
+    }
+    .checker-answer {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Diagram Containers */
+    .diagram-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .diagram-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      text-align: center;
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Oxidation Number Interactive Explorer */
+    .ox-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .ox-stage {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .ox-step {
+      padding: var(--space-xs) 0;
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+    .ox-step:last-child { border-bottom: none; }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin: var(--space-md) 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Search & Filter Controls */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 240px;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--card-border-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    /* Flashcards */
+    .flashcard-shell {
+      max-width: 680px;
+      margin: var(--space-md) auto;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 230px;
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: 0 4px 14px var(--shadow-subtle);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+    }
+    .flashcard.flipped {
+      background-color: var(--accent-soft);
+    }
+    .flashcard-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+    }
+    .flashcard-text {
+      font-family: var(--font-subhead);
+      font-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      font-weight: 600;
+      margin: var(--space-md) 0;
+      line-height: 1.5;
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      border-color: var(--card-border-strong);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Quiz Module */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: 0 3px 12px var(--shadow-subtle);
+    }
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-progress-bar {
+      height: 100%;
+      width: 5%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question {
+      font-family: var(--font-subhead);
+      font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+      font-weight: 700;
+      margin: 0 0 var(--space-md) 0;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1.5px solid var(--card-border-strong);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-option.correct {
+      background-color: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.wrong {
+      background-color: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-soft);
+      border-left: 4px solid var(--error);
+    }
+    .breakdown-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-lg) 0;
+    }
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .breakdown-track {
+      grid-column: 1 / -1;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+    .breakdown-fill {
+      height: 100%;
+      background-color: var(--secondary);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Mobile adaptations down to 360px */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .sticky-nav-wrap {
+        position: static;
+      }
+      .btn, .tab-btn, .theme-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .flashcard-controls .btn {
+        flex: 1 1 100%;
+      }
+      .responsive-table thead {
+        display: none;
+      }
+      .responsive-table tr {
+        display: block;
+        border-bottom: 2px solid var(--outline-variant);
+        padding: var(--space-sm) 0;
+      }
+      .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        border-bottom: 1px dashed var(--outline-variant);
+        text-align: right;
+      }
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        color: var(--secondary);
+        text-align: left;
+      }
+      .responsive-table td:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="reading-progress"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- HEADER -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস সাধারণ বিজ্ঞান</span>
+          <span class="dossier-meta">রসায়ন • অধ্যায় ১৮, ২০ ও ২২ • পদার্থ, বন্ধন, বিক্রিয়া ও তড়িৎ রসায়ন</span>
+        </div>
+        <button type="button" class="theme-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">রাসায়নিক বিক্রিয়া</h1>
+      <p class="hero-standfirst">বিসিএস প্রিলিমিনারি প্রস্তুতির পূর্ণাঙ্গ ও সংশোধিত সংকলন: পরিবর্তন, বন্ধন, জারণ-বিজারণ এবং তড়িৎ কোষ</p>
+      <p class="hero-intro">
+        বিসিএস সাধারণ বিজ্ঞানের ১৫টি প্রশ্নের মধ্যে রসায়নের পদার্থ, যৌগ ও রাসায়নিক বিক্রিয়া অংশ থেকে প্রতি বছর উল্লেখযোগ্য সংখ্যক প্রশ্ন আসে। এখানে সব নোটের মূল ধারণা, গাণিতিক নিয়ম, তথ্য সংশোধন ও অনুশীলনী একসাথে সাজানো হয়েছে।
+      </p>
+
+      <div class="stats-grid">
+        <div class="figure-card">
+          <div class="figure-label">গড় বিসিএস প্রশ্ন</div>
+          <div class="figure-val">৩টি / পরীক্ষা</div>
+          <div class="figure-note">পদার্থ ও যৌগ অংশ থেকে নিয়মিত</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">৪৫তম ও ৪১তম বিসিএস</div>
+          <div class="figure-val">৬টি ও ৪টি</div>
+          <div class="figure-note">৪৬তম বিসিএসে এসেছে ২টি প্রশ্ন</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">প্রধান অধ্যায়সমূহ</div>
+          <div class="figure-val">৬টি মডিউল</div>
+          <div class="figure-note">পরিবর্তন থেকে তড়িৎ বিশ্লেষণ</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">অনুশীলন ও যাচাই</div>
+          <div class="figure-val">২০টি এমসিকিউ</div>
+          <div class="figure-note">সাথে ১৪টি ফ্ল্যাশকার্ড ও তথ্যভাণ্ডার</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- STICKY NAVIGATION CHIPS -->
+    <nav class="sticky-nav-wrap" aria-label="অধ্যায় সূচিপত্র">
+      <div class="nav-chips" id="nav-chips">
+        <a class="nav-chip active" href="#sec-changes">০১. পরিবর্তন</a>
+        <a class="nav-chip" href="#sec-types">০২. বিক্রিয়ার শ্রেণি</a>
+        <a class="nav-chip" href="#sec-redox">০৩. জারণ-বিজারণ</a>
+        <a class="nav-chip" href="#sec-bonding">০৪. বন্ধন ও দ্রবণীয়তা</a>
+        <a class="nav-chip" href="#sec-electro">০৫. তড়িৎ রসায়ন</a>
+        <a class="nav-chip" href="#sec-real">০৬. বাস্তব জীবন ও প্রভাবক</a>
+        <a class="nav-chip" href="#sec-facts">০৭. তথ্যভাণ্ডার</a>
+        <a class="nav-chip" href="#sec-flashcards">০৮. ফ্ল্যাশকার্ড</a>
+        <a class="nav-chip" href="#sec-quiz">০৯. মডেল কুইজ</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- SECTION 1: PHYSICAL & CHEMICAL CHANGES -->
+      <section class="study-section" id="sec-changes">
+        <div class="section-header">
+          <span class="index-num">০১</span>
+          <h2 class="section-title">ভৌত ও রাসায়নিক পরিবর্তন</h2>
+        </div>
+
+        <p class="micro-p">
+          পদার্থের পরিবর্তন মূলত ২ প্রকার: ভৌত পরিবর্তন ও রাসায়নিক পরিবর্তন। নতুন পদার্থ তৈরি হচ্ছে কি না, তার ওপর ভিত্তি করেই এদের পার্থক্য নির্ধারিত হয়।
+        </p>
+
+        <div class="card-grid-2">
+          <div class="info-card">
+            <h3>ভৌত পরিবর্তন (Physical Change)</h3>
+            <p class="micro-p">এ ক্ষেত্রে পদার্থের কেবল বাহ্যিক অবস্থা বা আকার বদলায়, কিন্তু কোনো নতুন পদার্থ উৎপন্ন হয় না।</p>
+            <ul class="clean-list">
+              <li>পানিকে বাষ্পে বা বরফে পরিণত করা</li>
+              <li>লোহাকে চুম্বকে পরিণত করা</li>
+              <li>চিনিকে পানিতে দ্রবীভূত করা</li>
+              <li>তাপ দিয়ে মোম গলানো</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>রাসায়নিক পরিবর্তন (Chemical Change)</h3>
+            <p class="micro-p">এ ক্ষেত্রে বিক্রিয়ক পরিবর্তিত হয়ে সম্পূর্ণ ভিন্ন ধর্মবিশিষ্ট এক বা একাধিক নতুন পদার্থ সৃষ্টি করে।</p>
+            <ul class="clean-list">
+              <li>লোহায় মরিচা ধরা</li>
+              <li>দুধ ছানায় পরিণত হওয়া</li>
+              <li>চাল সিদ্ধ করে ভাতে পরিণত করা</li>
+              <li>গাছের পাতায় খাদ্য তৈরি (সালোকসংশ্লেষণ)</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">দ্রুত যাচাই: ক্লিক করে পরিবর্তনের ধরন দেখুন</h3>
+        <div class="checker-grid" id="change-checker">
+          <button type="button" class="checker-card" onclick="toggleChangeCard(this, 'ভৌত পরিবর্তন — কেবল অবস্থার পরিবর্তন, নতুন পদার্থ নেই')">
+            <span class="checker-title">তাপ দিয়ে মোম গলানো</span>
+            <span class="checker-answer">উত্তর দেখতে ক্লিক করুন</span>
+          </button>
+          <button type="button" class="checker-card" onclick="toggleChangeCard(this, 'ভৌত পরিবর্তন — লোহার অণুর গঠন বদলায় না')">
+            <span class="checker-title">লোহাকে চুম্বকে পরিণত করা</span>
+            <span class="checker-answer">উত্তর দেখতে ক্লিক করুন</span>
+          </button>
+          <button type="button" class="checker-card" onclick="toggleChangeCard(this, 'রাসায়নিক পরিবর্তন — পানিযুক্ত ফেরিক অক্সাইড গঠিত হয়')">
+            <span class="checker-title">লোহায় মরিচা ধরা</span>
+            <span class="checker-answer">উত্তর দেখতে ক্লিক করুন</span>
+          </button>
+          <button type="button" class="checker-card" onclick="toggleChangeCard(this, 'রাসায়নিক পরিবর্তন — নতুন যৌগ ও ধর্ম তৈরি হয়')">
+            <span class="checker-title">দুধ ছানায় পরিণত হওয়া</span>
+            <span class="checker-answer">উত্তর দেখতে ক্লিক করুন</span>
+          </button>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <span class="dossier-pill">পরীক্ষায় আসে</span>
+            <span class="dossier-meta">গুরুত্বপূর্ণ বিসিএস তথ্য</span>
+          </div>
+          <ul class="clean-list">
+            <li>লোহার ওপর মরিচা পড়া একটি রাসায়নিক বিক্রিয়া বা রাসায়নিক পরিবর্তন।</li>
+            <li>তাপ দিয়ে মোম গলানো ও চিনিকে পানিতে দ্রবীভূত করা ভৌত পরিবর্তন।</li>
+            <li>গাছের পাতায় খাদ্য তৈরি ও চাল সিদ্ধ করে ভাত হওয়া রাসায়নিক পরিবর্তন।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          মূল কথা: নতুন পদার্থ উৎপন্ন হলে তা রাসায়নিক পরিবর্তন, আর কেবল ভৌত অবস্থা বা আকার বদলালে তা ভৌত পরিবর্তন।
+        </div>
+      </section>
+
+      <!-- SECTION 2: CLASSIFICATION OF REACTIONS -->
+      <section class="study-section" id="sec-types">
+        <div class="section-header">
+          <span class="index-num">০২</span>
+          <h2 class="section-title">রাসায়নিক বিক্রিয়ার শ্রেণিবিভাগ</h2>
+        </div>
+
+        <p class="micro-p">
+          রাসায়নিক সমীকরণে বিক্রিয়ক (যারা অংশ নেয়) থেকে উৎপাদ (নতুন পদার্থ) তৈরি হয়। ভৌত অবস্থা বোঝাতে (s) কঠিন, (l) তরল, (g) গ্যাসীয় এবং (aq) জলীয় দ্রবণ লেখা হয়।
+        </p>
+
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist" aria-label="বিক্রিয়ার শ্রেণিবিভাগ ট্যাব">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('types', 0, this)">দিক ও তাপের ভিত্তিতে</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('types', 1, this)">মূল চার ধরনের বিক্রিয়া</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('types', 2, this)">নন-রেডক্স বিক্রিয়া</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('types', 3, this)">বিশেষ বিক্রিয়া</button>
+          </div>
+
+          <!-- Tab 0 -->
+          <div class="tab-panel active" id="types-panel-0">
+            <div class="card-grid-2">
+              <div>
+                <h3>একমুখী ও উভমুখী বিক্রিয়া (দিক অনুযায়ী)</h3>
+                <ul class="clean-list">
+                  <li><strong>একমুখী (→):</strong> উৎপাদ পুনরায় বিক্রিয়কে ফিরতে পারে না। যেমন খোলা পাত্রে চুনাপাথর উত্তপ্ত করলে CO₂ উড়ে যায়:</li>
+                </ul>
+                <div class="eq-box">CaCO₃(s) → CaO(s) + CO₂(g)↑</div>
+                <ul class="clean-list">
+                  <li><strong>উভমুখী (⇌):</strong> বিক্রিয়ক ও উৎপাদ উভয় দিকেই রূপান্তরিত হয়। যেমন বন্ধ পাত্রে CaCO₃ বা হেবার পদ্ধতি:</li>
+                </ul>
+                <div class="eq-box">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</div>
+              </div>
+              <div>
+                <h3>তাপোৎপাদী ও তাপহারী বিক্রিয়া (তাপ অনুযায়ী)</h3>
+                <ul class="clean-list">
+                  <li><strong>তাপোৎপাদী (ΔH ঋণাত্মক):</strong> তাপশক্তি উৎপন্ন হয়। দহন তাপের ΔH সর্বদা ঋণাত্মক।</li>
+                </ul>
+                <div class="eq-box">N₂ + 3H₂ ⇌ 2NH₃ + 92 kJ (ΔH = -92 kJ/mol)<br>C(s) + O₂(g) → CO₂(g) + 393.5 kJ (ΔH = -393.5 kJ/mol)</div>
+                <ul class="clean-list">
+                  <li><strong>তাপহারী (ΔH ধনাত্মক):</strong> পরিবেশ থেকে তাপ শোষিত হয়।</li>
+                </ul>
+                <div class="eq-box">N₂(g) + O₂(g) → 2NO(g) - 180 kJ (ΔH = +180 kJ/mol)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 1 -->
+          <div class="tab-panel" id="types-panel-1">
+            <div class="card-grid-2">
+              <div class="figure-card">
+                <div class="figure-label">১. সংযোজন / সংশ্লেষণ</div>
+                <p>দুই বা ততোধিক মৌল বা যৌগ যুক্ত হয়ে একটিমাত্র নতুন যৌগ গঠন করে।</p>
+                <div class="eq-box">2H₂(g) + O₂(g) → 2H₂O(l) (সংশ্লেষণ)<br>CaO(s) + CO₂(g) → CaCO₃(s) (সংযোজন)</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">২. বিয়োজন / বিশ্লেষণ</div>
+                <p>একটি যৌগ তাপ, বিদ্যুৎ বা রাসায়নিক উপায়ে ভেঙে একাধিক মৌল বা যৌগে পরিণত হয়।</p>
+                <div class="eq-box">2H₂O(l) → 2H₂(g) + O₂(g) (তড়িৎ বিশ্লেষণ)<br>2KClO₃(s) → 2KCl(s) + 3O₂(g) (তাপীয়)</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">৩. প্রতিস্থাপন</div>
+                <p>অধিক সক্রিয় মৌল কম সক্রিয় মৌলকে যৌগ থেকে সরিয়ে তার স্থান দখল করে।</p>
+                <div class="eq-box">Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)↑<br>Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">৪. দ্বি-প্রতিস্থাপন</div>
+                <p>দুটি যৌগ পারস্পরিক আয়ন বিনিময়ের মাধ্যমে দুটি নতুন যৌগ তৈরি করে।</p>
+                <div class="eq-box">AgNO₃(aq) + NaCl(aq) → AgCl(s)↓ + NaNO₃(aq)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2 -->
+          <div class="tab-panel" id="types-panel-2">
+            <p class="micro-p">যেসব বিক্রিয়ায় ইলেকট্রনের আদান-প্রদান ঘটে না, সেগুলোকে নন-রেডক্স বিক্রিয়া বলে।</p>
+            <div class="card-grid-2">
+              <div>
+                <h3>প্রশমন বিক্রিয়া (Neutralization)</h3>
+                <p>এসিডের H⁺ ও ক্ষারের OH⁻ আয়ন বিক্রিয়া করে লবণ ও পানি উৎপন্ন করে। প্রশমন তাপ হলো ৫৭.৩৪ kJ/mol।</p>
+                <div class="eq-box">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l) + 57.34 kJ</div>
+              </div>
+              <div>
+                <h3>অধঃক্ষেপণ বিক্রিয়া (Precipitation)</h3>
+                <p>দুটি দ্রবণ মিশ্রিত করলে অদ্রবণীয় কঠিন পদার্থ পাত্রের নিচে তলানি (অধঃক্ষেপ) হিসেবে জমা হয়।</p>
+                <div class="eq-box">BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s)↓ + 2NaCl(aq)<br>NaCl(aq) + AgNO₃(aq) → AgCl(s)↓ + NaNO₃(aq)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3 -->
+          <div class="tab-panel" id="types-panel-3">
+            <div class="card-grid-2">
+              <div class="figure-card">
+                <div class="figure-label">১. আর্দ্র বিশ্লেষণ (Hydrolysis)</div>
+                <p>পানির দ্বারা কোনো যৌগের বিয়োজন বা বিক্রিয়া।</p>
+                <div class="eq-box">SiCl₄ + 4H₂O → Si(OH)₄ + 4HCl<br>CaO(s) + H₂O(l) → Ca(OH)₂(s)</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">২. পানিযোজন (Hydration)</div>
+                <p>কোনো পদার্থের কেলাসের সাথে পানির অণু যুক্ত হওয়া।</p>
+                <div class="eq-box">CuSO₄ + 5H₂O → CuSO₄·5H₂O</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">৩. সমাণুকরণ (Isomerisation)</div>
+                <p>একই আণবিক সংকেতের যৌগ পুনর্বিন্যস্ত হয়ে ভিন্ন গঠনের যৌগে রূপান্তর।</p>
+                <div class="eq-box">NH₄CNO (অ্যামোনিয়াম সায়ানেট) → H₂N-CO-NH₂ (ইউরিয়া)</div>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">৪. পলিমারকরণ (Polymerization)</div>
+                <p>ক্ষুদ্র অণু যুক্ত হয়ে বৃহৎ অণু গঠন (১২০০ atm চাপ, ২০০°C তাপমাত্রা)।</p>
+                <div class="eq-box">n(CH₂=CH₂) → (-CH₂-CH₂-)ₙ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <span class="dossier-pill">পরীক্ষায় আসে</span>
+            <span class="dossier-meta">সমান চিহ্ন বনাম তীর চিহ্ন ও মান</span>
+          </div>
+          <ul class="clean-list">
+            <li>রাসায়নিক সমীকরণে “=” নয়, তীর চিহ্ন “→” ব্যবহার করা প্রচলিত সঠিক নিয়ম।</li>
+            <li>প্রশমন ও অধঃক্ষেপণ বিক্রিয়া নন-রেডক্স বিক্রিয়া — এগুলোতে ইলেকট্রন আদান-প্রদান ঘটে না।</li>
+            <li>দহন তাপের ΔH ঋণাত্মক (কার্বন দহনে -৩৯৩.৫ kJ/mol); হেবার বিক্রিয়ায় ΔH = -৯২ kJ/mol; প্রশমন তাপ ৫৭.৩৪ kJ/mol।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          মূল কথা: দিক ও তাপ ছাড়াও ইলেকট্রন স্থানান্তরের ভিত্তিতে বিক্রিয়াকে রেডক্স (সংযোজন, বিয়োজন, প্রতিস্থাপন, দহন) ও নন-রেডক্স (প্রশমন, অধঃক্ষেপণ) ভাগে ভাগ করা হয়।
+        </div>
+      </section>
+
+      <!-- SECTION 3: REDOX & OXIDATION NUMBER -->
+      
+<!-- sci-visual: fig-rxn-types-383 -->
+<div class="sci-fig" id="fig-rxn-types-383" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: রাসায়নিক বিক্রিয়ার শ্রেণিবিভাগ</h3>
+<svg viewBox="0 0 680 460" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="রাসায়নিক বিক্রিয়ার শ্রেণিবিভাগের ফ্লোচার্ট" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <rect x="190" y="14" width="300" height="86" rx="8" fill="#dceef2" stroke="#1f4e5f" stroke-width="1.8"/>
+  <text x="340.0" y="38" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>রাসায়নিক বিক্রিয়া</text>
+  <text x="340.0" y="62" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বিক্রিয়ক → উৎপাদ</text>
+  <text x="340.0" y="84" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ভৌত অবস্থা: (s) (l) (g) (aq)</text>
+  <rect x="20" y="140" width="300" height="86" rx="8" fill="#dceef2" stroke="#1f4e5f" stroke-width="1.8"/>
+  <text x="170.0" y="164" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>১. সংযোজন / সংশ্লেষণ</text>
+  <text x="170.0" y="188" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>2H₂ + O₂ → 2H₂O</text>
+  <text x="170.0" y="210" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>CaO + CO₂ → CaCO₃</text>
+  <rect x="360" y="140" width="300" height="86" rx="8" fill="#fdebd0" stroke="#d99000" stroke-width="1.8"/>
+  <text x="510.0" y="164" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>২. বিয়োজন / বিশ্লেষণ</text>
+  <text x="510.0" y="188" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>2H₂O → 2H₂ + O₂</text>
+  <text x="510.0" y="210" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>2KClO₃ → 2KCl + 3O₂</text>
+  <rect x="20" y="250" width="300" height="86" rx="8" fill="#e8f5e9" stroke="#2b6e52" stroke-width="1.8"/>
+  <text x="170.0" y="274" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৩. প্রতিস্থাপন</text>
+  <text x="170.0" y="298" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Zn + H₂SO₄ → ZnSO₄ + H₂</text>
+  <text x="170.0" y="320" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Fe + CuSO₄ → FeSO₄ + Cu</text>
+  <rect x="360" y="250" width="300" height="86" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.8"/>
+  <text x="510.0" y="274" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৪. দ্বি-প্রতিস্থাপন</text>
+  <text x="510.0" y="298" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>AgNO₃ + NaCl → AgCl↓ + NaNO₃</text>
+  <text x="510.0" y="320" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>দুটি যৌগ আয়ন বিনিময় করে</text>
+  <g stroke="var(--on-surface,#17181a)" stroke-width="2" fill="var(--on-surface,#17181a)">
+    <line x1="340" y1="100" x2="170" y2="136"/><polygon points="170,140 176,130 164,130"/>
+    <line x1="340" y1="100" x2="510" y2="136"/><polygon points="510,140 516,130 504,130"/>
+    <line x1="340" y1="100" x2="170" y2="246"/><polygon points="170,250 176,240 164,240"/>
+    <line x1="340" y1="100" x2="510" y2="246"/><polygon points="510,250 516,240 504,240"/>
+  </g>
+  <rect x="20" y="360" width="640" height="76" rx="8" fill="var(--surface-container,#f1efe8)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="340" y="386" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বিশেষ বিক্রিয়া: প্রশমন — এসিডের H⁺ ও ক্ষারের OH⁻ মিলে লবণ ও পানি; প্রশমন তাপ ৫৭.৩৪ kJ/mol</text>
+  <text x="340" y="410" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>রেডক্স: ইলেকট্রন আদান-প্রদান ঘটে (জারণ-বিজারণ) · নন-রেডক্স: ইলেকট্রন আদান-প্রদান ঘটে না</text>
+  <text x="340" y="448" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>দিক ও তাপের ভিত্তিতে মূল চার ধরনের বিক্রিয়া; এছাড়া আর্দ্র বিশ্লেষণ, পানিযোজন, সমাণুকরণ প্রভৃতি বিশেষ বিক্রিয়া আছে</text>
+</svg>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">চার ধরনের প্রতিটির সংজ্ঞা ও উদাহরণ-সমীকরণ পেজের শ্রেণিবিভাগ অংশ থেকে নেওয়া</p></div>
+
+<section class="study-section" id="sec-redox">
+        <div class="section-header">
+          <span class="index-num">০৩</span>
+          <h2 class="section-title">রেডক্স, জারণ-বিজারণ ও জারণ সংখ্যা</h2>
+        </div>
+
+        <p class="micro-p">
+          Reduction (বিজারণ)-এর Red এবং Oxidation (জারণ)-এর ox মিলে হয়েছে Redox। জারণ ও বিজারণ সবসময় একসাথে ঘটে — তাই এটি একটি যুগপৎ প্রক্রিয়া।
+        </p>
+
+        <!-- SVG Schematic: Electron Transfer -->
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 720 190" role="img" aria-label="সোডিয়াম ও ক্লোরিনের মধ্যে ইলেকট্রন স্থানান্তর (যুগপৎ জারণ-বিজারণ)">
+            <rect x="10" y="15" width="210" height="160" rx="8" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="115" y="42" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-subhead)" font-size="16" font-weight="700">অ্যানোড: জারণ (ত্যাগ)</text>
+            <text x="115" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-num)" font-size="18" font-weight="700">Na → Na⁺ + e⁻</text>
+            <text x="115" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="14">ইলেকট্রন বর্জন করে</text>
+            <rect x="35" y="128" width="160" height="30" rx="4" fill="var(--gold-soft)"/>
+            <text x="115" y="148" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="14" font-weight="700">Na হলো বিজারক পদার্থ</text>
+
+            <!-- Arrow in center -->
+            <path d="M 235 80 L 470 80" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="6 4"/>
+            <polygon points="480,80 466,73 466,87" fill="var(--secondary)"/>
+            <rect x="285" y="42" width="150" height="28" rx="14" fill="var(--primary-container)"/>
+            <text x="360" y="61" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-label)" font-size="13" font-weight="700">ইলেকট্রন স্থানান্তর (e⁻)</text>
+            <text x="360" y="122" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-num)" font-size="15" font-weight="700">2Na + Cl₂ → 2NaCl</text>
+            <text x="360" y="145" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="13">যুগপৎ প্রক্রিয়া (একই সাথে ঘটে)</text>
+
+            <rect x="495" y="15" width="215" height="160" rx="8" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <text x="602" y="42" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-subhead)" font-size="16" font-weight="700">ক্যাথোড: বিজারণ (গ্রহণ)</text>
+            <text x="602" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-num)" font-size="18" font-weight="700">Cl + e⁻ → Cl⁻</text>
+            <text x="602" y="110" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="14">ইলেকট্রন গ্রহণ করে</text>
+            <rect x="522" y="128" width="160" height="30" rx="4" fill="var(--accent-soft)"/>
+            <text x="602" y="148" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="14" font-weight="700">Cl হলো জারক পদার্থ</text>
+          </svg>
+          <div class="diagram-caption">চিত্র: জারণ মানে ইলেকট্রন ছাড়া (বিজারক, অ্যানোডে ঘটে) এবং বিজারণ মানে ইলেকট্রন গ্রহণ (জারক, ক্যাথোডে ঘটে)</div>
+        </div>
+
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist" aria-label="জারক ও বিজারক তালিকা">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('redox', 0, this)">বিজারক পদার্থ (ইলেকট্রন দাতা)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('redox', 1, this)">জারক পদার্থ ও জারণের উদাহরণ</button>
+          </div>
+          <div class="tab-panel active" id="redox-panel-0">
+            <p class="micro-p"><strong>মনে রাখার সূত্র:</strong> সব ধাতু, হাইড্রোজেন ও কার্বন সাধারণত বিজারক। বিজারক অন্যকে বিজারিত করে এবং নিজে জারিত হয়।</p>
+            <div class="card-grid-3">
+              <div class="figure-card">
+                <div class="figure-label">কঠিন বিজারক</div>
+                <ul class="clean-list">
+                  <li>কার্বন (C)</li>
+                  <li>সোডিয়াম (Na), ক্যালসিয়াম (Ca)</li>
+                  <li>অ্যালুমিনিয়াম (Al)</li>
+                  <li>স্ট্যানাস ক্লোরাইড (SnCl₂)</li>
+                </ul>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">তরল বিজারক</div>
+                <ul class="clean-list">
+                  <li>নাইট্রাস এসিড (HNO₂)</li>
+                  <li>হাইড্রোব্রোমিক এসিড (HBr)</li>
+                  <li>হাইড্রোআয়োডিক এসিড (HI)</li>
+                  <li>হাইড্রোজেন পারক্সাইড (H₂O₂)</li>
+                </ul>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">গ্যাসীয় বিজারক</div>
+                <ul class="clean-list">
+                  <li>হাইড্রোজেন (H₂)</li>
+                  <li>হাইড্রোজেন সালফাইড (H₂S)</li>
+                  <li>অ্যামোনিয়া (NH₃)</li>
+                  <li>সালফার ডাই-অক্সাইড (SO₂)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="tab-panel" id="redox-panel-1">
+            <p class="micro-p"><strong>মনে রাখার সূত্র:</strong> অধাতু, O₂, Cl₂, Br₂, I₂, FeCl₃, K₂Cr₂O₇, KMnO₄ হলো জারক পদার্থ। জারক অন্যকে জারিত করে এবং নিজে বিজারিত হয়।</p>
+            <div class="table-wrap">
+              <table class="responsive-table">
+                <thead>
+                  <tr>
+                    <th>জারক পদার্থ</th>
+                    <th>জারণ বিক্রিয়া</th>
+                    <th>কোন পদার্থকে জারিত করে</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="জারক">O₂</td>
+                    <td data-label="বিক্রিয়া">C + O₂ → CO₂</td>
+                    <td data-label="জারিত করে">C-কে জারিত করে (C → CO₂)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="জারক">HNO₃</td>
+                    <td data-label="বিক্রিয়া">C + 4HNO₃ → CO₂ + 4NO₂ + 2H₂O</td>
+                    <td data-label="জারিত করে">C-কে জারিত করে (C → CO₂)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="জারক">গাঢ় H₂SO₄</td>
+                    <td data-label="বিক্রিয়া">S + 2H₂SO₄ → 3SO₂ + 2H₂O</td>
+                    <td data-label="জারিত করে">S-কে জারিত করে (S → SO₂)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="জারক">H₂O₂</td>
+                    <td data-label="বিক্রিয়া">PbS + 4H₂O₂ → PbSO₄ + 4H₂O</td>
+                    <td data-label="জারিত করে">PbS-কে জারিত করে (PbS → PbSO₄)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="জারক">Cl₂</td>
+                    <td data-label="বিক্রিয়া">H₂S + Cl₂ → 2HCl + S</td>
+                    <td data-label="জারিত করে">H₂S-কে জারিত করে (H₂S → S)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Oxidation Number Step-by-Step Explorer -->
+        <div class="info-card">
+          <h3>জারণ সংখ্যা নির্ণায়ক (ধাপে ধাপে হিসাব)</h3>
+          <p class="micro-p">যেকোনো যৌগ বা আয়ন নির্বাচন করে কেন্দ্রীয় বা বিশেষ মৌলের জারণ সংখ্যা বের করার গাণিতিক ধাপ দেখুন:</p>
+          <div class="ox-controls" id="ox-buttons">
+            <button type="button" class="tab-btn active" onclick="showOxidationExample('H2SO4', this)">H₂SO₄-এ S</button>
+            <button type="button" class="tab-btn" onclick="showOxidationExample('K2Cr2O7', this)">K₂Cr₂O₇-এ Cr</button>
+            <button type="button" class="tab-btn" onclick="showOxidationExample('SO4', this)">SO₄²⁻-এ S</button>
+            <button type="button" class="tab-btn" onclick="showOxidationExample('H2O2', this)">H₂O₂-এ O</button>
+            <button type="button" class="tab-btn" onclick="showOxidationExample('KO2', this)">KO₂-এ O</button>
+            <button type="button" class="tab-btn" onclick="showOxidationExample('NaH', this)">NaH-এ H</button>
+          </div>
+          <div class="ox-stage" id="ox-stage"></div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>জারণ সংখ্যা নির্ণয়ের ৭টি মৌলিক নিয়ম ও বিশেষ সতর্কতা</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-body open">
+            <ul class="clean-list">
+              <li>মুক্ত মৌল বা নিরপেক্ষ পরমাণুর জারণ সংখ্যা ০ (Fe, Cu, H₂, O₂, Cl₂, F₂ = ০)।</li>
+              <li>নিরপেক্ষ যৌগে সকল পরমাণুর মোট জারণ সংখ্যা ০ (NaCl, H₂O, CO₂, H₂SO₄)।</li>
+              <li>বহুপরমাণুক আয়ন বা মূলকের মোট জারণ সংখ্যা চার্জের সমান (SO₄²⁻ = -২, NH₄⁺ = +১)।</li>
+              <li>ক্ষার ধাতু (Group-1: Li, Na, K) সর্বদা +১ এবং মৃৎক্ষার ধাতু (Group-2: Mg, Ca, Sr, Ba) সর্বদা +২।</li>
+              <li>হাইড্রোজেন (H) সাধারণত +১, তবে ধাতব হাইড্রাইডে (NaH, LiAlH₄) -১ হয়।</li>
+              <li>অক্সিজেন (O) সাধারণত -২, তবে পার-অক্সাইডে (H₂O₂, K₂O₂) -১ এবং সুপার-অক্সাইডে (KO₂, NaO₂) -১/২ হয়।</li>
+              <li>হ্যালোজেন (F, Cl, Br, I) হ্যালাইডে সাধারণত -১ হয়; F সর্বদা -১। যে মৌলের জারণ সংখ্যা বেশি তাকে কেন্দ্রীয় মৌল বলে।</li>
+            </ul>
+            <div class="correction-box">
+              <div class="correction-title">ধারণাগত সতর্কতা (বাস্তব আধান বনাম হিসাব প্রথা)</div>
+              <p style="margin:0">জারণ সংখ্যা আসলে ইলেকট্রন বণ্টনের একটি আনুষ্ঠানিক হিসাব-নিকাশের প্রথা (formal bookkeeping convention), পরমাণুর বাস্তব আধান নয়। অর্থাৎ H₂SO₄-এ S-এর জারণ সংখ্যা +৬ মানে এই নয় যে সালফার সত্যিই ৬টি ইলেকট্রন হারিয়েছে।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <span class="dossier-pill">পরীক্ষায় আসে</span>
+            <span class="dossier-meta">বিগত বিসিএস প্রশ্নোত্তর</span>
+          </div>
+          <ul class="clean-list">
+            <li>৩১তম ও ২৯তম বিসিএস: জারণ বিক্রিয়ায় ইলেকট্রন বর্জন ঘটে।</li>
+            <li>৪১তম, ৩৫তম ও ২৮তম বিসিএস: জারণ প্রক্রিয়া সম্পন্ন হয় অ্যানোডে (ক্যাথোডে বিজারণ)।</li>
+            <li>৩৭তম বিসিএস: হাইড্রোজেন জারক পদার্থ নয় (এটি বিজারক); ফেরিক ক্লোরাইড (FeCl₃) জারক পদার্থ।</li>
+            <li>H₂O₂ যৌগে অক্সিজেনের জারণ সংখ্যা -১।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          মূল কথা: জারণ (ইলেকট্রন ত্যাগ, অ্যানোড, বিজারক) এবং বিজারণ (ইলেকট্রন গ্রহণ, ক্যাথোড, জারক) সর্বদা যুগপৎভাবে ঘটে।
+        </div>
+      </section>
+
+      <!-- SECTION 4: NOBLE GASES, BONDING & SOLUBILITY -->
+      <section class="study-section" id="sec-bonding">
+        <div class="section-header">
+          <span class="index-num">০৪</span>
+          <h2 class="section-title">নিষ্ক্রিয় গ্যাস, রাসায়নিক বন্ধন ও দ্রবণীয়তা</h2>
+        </div>
+
+        <p class="micro-p">
+          সর্বশেষ শক্তিস্তরে নিষ্ক্রিয় গ্যাসের স্থিতিশীল বিন্যাস (দ্বিত্ব বা অষ্টক) অর্জনের জন্যই পরমাণুগুলো ইলেকট্রন গ্রহণ, বর্জন বা ভাগাভাগির মাধ্যমে রাসায়নিক বন্ধন গড়ে তোলে।
+        </p>
+
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist" aria-label="রাসায়নিক বন্ধন ট্যাব">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('bond', 0, this)">নিষ্ক্রিয় গ্যাস ও যোজ্যতা</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('bond', 1, this)">যৌগমূলক ও সংশোধন</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('bond', 2, this)">বন্ধনের প্রকারভেদ</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('bond', 3, this)">পোলারিটি ও দ্রবণীয়তা</button>
+          </div>
+
+          <!-- Bond Tab 0 -->
+          <div class="tab-panel active" id="bond-panel-0">
+            <div class="card-grid-2">
+              <div>
+                <h3>শূন্য গ্রুপের ৬টি নিষ্ক্রিয় গ্যাস (বিরল গ্যাস)</h3>
+                <p>রেডন ছাড়া বাকি ৫টি গ্যাস বাতাসে অল্প পরিমাণে থাকে। হিলিয়ামের শেষ কক্ষপথে অষ্টক নয়, ২টি ইলেকট্রন (দ্বিত্ব) থাকে।</p>
+                <div class="table-wrap">
+                  <table class="responsive-table">
+                    <thead>
+                      <tr><th>মৌল</th><th>প্রতীক</th><th>পারমাণবিক সংখ্যা</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td data-label="মৌল">হিলিয়াম</td><td data-label="প্রতীক">He</td><td data-label="পারমাণবিক সংখ্যা">২</td></tr>
+                      <tr><td data-label="মৌল">নিয়ন</td><td data-label="প্রতীক">Ne</td><td data-label="পারমাণবিক সংখ্যা">১০</td></tr>
+                      <tr><td data-label="মৌল">আর্গন</td><td data-label="প্রতীক">Ar</td><td data-label="পারমাণবিক সংখ্যা">১৮</td></tr>
+                      <tr><td data-label="মৌল">ক্রিপ্টন</td><td data-label="প্রতীক">Kr</td><td data-label="পারমাণবিক সংখ্যা">৩৬</td></tr>
+                      <tr><td data-label="মৌল">জেনন</td><td data-label="প্রতীক">Xe</td><td data-label="পারমাণবিক সংখ্যা">৫৪</td></tr>
+                      <tr><td data-label="মৌল">রেডন</td><td data-label="প্রতীক">Rn</td><td data-label="পারমাণবিক সংখ্যা">৮৬</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3>যোজনী ইলেকট্রন, যোজ্যতা ও সুপ্ত যোজ্যতা</h3>
+                <ul class="clean-list">
+                  <li><strong>যোজনী ইলেকট্রন:</strong> শেষ কক্ষপথের ইলেকট্রন সংখ্যা (K-এ ১, O-তে ৬, Cl-এ ৭)।</li>
+                  <li><strong>পরিবর্তনশীল যোজ্যতা:</strong> Fe (২, ৩), C (২, ৪), S (২, ৪, ৬), P (৩, ৫), Pb (২, ৪), Cu (১, ২), Au/গোল্ড (১, ৩)।</li>
+                  <li><strong>সুপ্ত যোজ্যতা:</strong> সর্বোচ্চ যোজ্যতা − সক্রিয় যোজ্যতা। যেমন ফেরাস ক্লোরাইডে (FeCl₂) Fe-এর সক্রিয় যোজ্যতা ২ ও সর্বোচ্চ ৩; তাই সুপ্ত যোজ্যতা = ৩ − ২ = ১।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bond Tab 1 -->
+          <div class="tab-panel" id="bond-panel-1">
+            <div class="correction-box">
+              <div class="correction-title">তথ্য সংশোধন (যৌগমূলকের নাম ও সংকেত)</div>
+              <p style="margin:0">কিছু নোটের যৌগমূলকের তালিকায় “হাইড্রোক্লোরিক মূলক” নামে “HCl” লেখা হয়েছে, যা ভুল। HCl একটি নিরপেক্ষ অণু — এর -১ আধানবিশিষ্ট মূলক হয় না। সঠিক মূলকটি হলো <strong>ক্লোরাইড মূলক (Cl⁻)</strong>।</p>
+            </div>
+            <div class="table-wrap">
+              <table class="responsive-table">
+                <thead>
+                  <tr><th>ধরন</th><th>যৌগমূলক</th><th>সংকেত</th><th>আধান / যোজ্যতা</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="ধরন">ধনাত্মক</td><td data-label="নাম">অ্যামোনিয়াম মূলক</td><td data-label="সংকেত">NH₄⁺</td><td data-label="আধান">+১ / যোজ্যতা ১</td></tr>
+                  <tr><td data-label="ধরন">ধনাত্মক</td><td data-label="নাম">ফসফোনিয়াম মূলক</td><td data-label="সংকেত">PH₄⁺</td><td data-label="আধান">+১ / যোজ্যতা ১</td></tr>
+                  <tr><td data-label="ধরন">ঋণাত্মক</td><td data-label="নাম">নাইট্রেট / নাইট্রাইট / সায়ানাইড</td><td data-label="সংকেত">NO₃⁻, NO₂⁻, CN⁻</td><td data-label="আধান">-১ / যোজ্যতা ১</td></tr>
+                  <tr><td data-label="ধরন">ঋণাত্মক</td><td data-label="নাম">ক্লোরাইড / হাইড্রোজেন সালফেট</td><td data-label="সংকেত">Cl⁻, HSO₄⁻</td><td data-label="আধান">-১ / যোজ্যতা ১</td></tr>
+                  <tr><td data-label="ধরন">ঋণাত্মক</td><td data-label="নাম">কার্বনেট / সালফেট</td><td data-label="সংকেত">CO₃²⁻, SO₄²⁻</td><td data-label="আধান">-২ / যোজ্যতা ২</td></tr>
+                  <tr><td data-label="ধরন">ঋণাত্মক</td><td data-label="নাম">ফসফেট / বোরেট / ফসফাইট</td><td data-label="সংকেত">PO₄³⁻, BO₃³⁻, PO₃³⁻</td><td data-label="আধান">-৩ / যোজ্যতা ৩</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Bond Tab 2 -->
+          <div class="tab-panel" id="bond-panel-2">
+            <div class="table-wrap">
+              <table class="responsive-table">
+                <thead>
+                  <tr><th>বৈশিষ্ট্য</th><th>আয়নিক (তড়িৎযোজী) যৌগ</th><th>সমযোজী যৌগ</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td data-label="বৈশিষ্ট্য">বন্ধন গঠন</td><td data-label="আয়নিক">ধাতু-অধাতুর ইলেকট্রন আদান-প্রদান (NaCl)</td><td data-label="সমযোজী">অধাতুর মধ্যে ইলেকট্রন ভাগাভাগি (H₂O)</td></tr>
+                  <tr><td data-label="বৈশিষ্ট্য">গলনাঙ্ক ও স্ফুটনাঙ্ক</td><td data-label="আয়নিক">বেশি</td><td data-label="সমযোজী">কম (ব্যতিক্রম: জালিকাকার SiO₂, হীরা)</td></tr>
+                  <tr><td data-label="বৈশিষ্ট্য">পানিতে দ্রবণীয়তা</td><td data-label="আয়নিক">সাধারণত দ্রবণীয় (ব্যতিক্রম: AlCl₃, AgCl)</td><td data-label="সমযোজী">সাধারণত অদ্রবণীয় (ব্যতিক্রম: HF, HCl, চিনি)</td></tr>
+                  <tr><td data-label="বৈশিষ্ট্য">বিদ্যুৎ পরিবহন</td><td data-label="আয়নিক">গলিত বা দ্রবীভূত অবস্থায় পরিবহন করে</td><td data-label="সমযোজী">সাধারণত পরিবহন করে না</td></tr>
+                  <tr><td data-label="বৈশিষ্ট্য">ভৌত অবস্থা</td><td data-label="আয়নিক">কেলাস গঠন করে (NaCl: পৃষ্ঠকেন্দ্রিক ঘনকাকৃতি)</td><td data-label="সমযোজী">সাধারণত তরল বা গ্যাসীয়</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-grid-3">
+              <div class="figure-card">
+                <div class="figure-label">সিগমা ও পাই বন্ধন</div>
+                <p>মুখোমুখি অধিক্রমণে সিগমা, পাশাপাশি অধিক্রমণে পাই বন্ধন হয়। একক, দ্বি ও ত্রিবন্ধনে সিগমা থাকে; পাই দ্বিবন্ধনে ১টি ও ত্রিবন্ধনে ২টি।</p>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">ধাতব বন্ধন</div>
+                <p>ধাতব স্ফটিকে পারমাণবিক শাঁসগুলোর মাঝে সঞ্চরণশীল (delocalized) মুক্ত ইলেকট্রন ঘুরে বেড়ায়; এতেই ধাতু বিদ্যুৎ ও তাপ পরিবহন করে।</p>
+              </div>
+              <div class="figure-card">
+                <div class="figure-label">সন্নিবেশ সমযোজী ও হাইড্রোজেন বন্ধন</div>
+                <p>সন্নিবেশ বন্ধনে এক পক্ষই ইলেকট্রন জোড় দেয় (H₃N: → H⁺ = NH₄⁺)। শক্তিমাত্রা: আয়নিক > সমযোজী > হাইড্রোজেন > ভ্যান ডার ওয়ালস বল।</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bond Tab 3 -->
+          <div class="tab-panel" id="bond-panel-3">
+            <div class="card-grid-2">
+              <div>
+                <h3>পোলার সমযোজী ও তড়িৎ-ঋণাত্মকতা</h3>
+                <p>দুটি মৌলের তড়িৎ-ঋণাত্মকতার পার্থক্য ০.৫ থেকে ১.৯ হলে পোলার সমযোজী যৌগ (যেমন পানি H₂O, HCl) গঠিত হয়।</p>
+                <div class="table-wrap">
+                  <table class="responsive-table">
+                    <thead><tr><th>মৌল</th><th>মান</th><th>মৌল</th><th>মান</th></tr></thead>
+                    <tbody>
+                      <tr><td data-label="মৌল">ফ্লোরিন (F)</td><td data-label="মান">৪.০</td><td data-label="মৌল">ব্রোমিন (Br)</td><td data-label="মান">২.৮</td></tr>
+                      <tr><td data-label="মৌল">অক্সিজেন (O)</td><td data-label="মান">৩.৫</td><td data-label="মৌল">আয়োডিন (I)</td><td data-label="মান">২.৫</td></tr>
+                      <tr><td data-label="মৌল">ক্লোরিন (Cl)</td><td data-label="মান">৩.০</td><td data-label="মৌল">কার্বন (C)</td><td data-label="মান">২.৫</td></tr>
+                      <tr><td data-label="মৌল">নাইট্রোজেন (N)</td><td data-label="মান">৩.০</td><td data-label="মৌল">হাইড্রোজেন (H)</td><td data-label="মান">২.১</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div>
+                <h3>পানিতে দ্রবণীয়তা সারসংক্ষেপ</h3>
+                <ul class="clean-list">
+                  <li><strong>আয়নিক দ্রবণীয়</strong> (ল্যাটিস শক্তি &lt; হাইড্রেশন শক্তি): NaCl, KNO₃, NH₄Cl, ফিটকিরি [KAl(SO₄)₂·12H₂O]।</li>
+                  <li><strong>আয়নিক অদ্রবণীয়</strong> (সাদা অধঃক্ষেপ): AgCl, BaSO₄, CaCO₃, Al(OH)₃।</li>
+                  <li><strong>সমযোজী দ্রবণীয়</strong> (–OH, –NH₂, –COOH বা পোলার): HCl, HNO₃, H₂SO₄, NH₃, চিনি, গ্লুকোজ, ইথানল।</li>
+                  <li><strong>অদ্রবণীয় ও জালিকাকার:</strong> CCl₄ (তেল/বেনজিনে দ্রবণীয়), CH₄, N₂, SiO₂ (বালু), হীরা, গ্রাফাইট। চাপ বাড়ালে গ্যাসের দ্রবণীয়তা বাড়ে।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <span class="dossier-pill">পরীক্ষায় আসে</span>
+            <span class="dossier-meta">৪৫তম বিসিএস ও গুরুত্বপূর্ণ প্রশ্ন</span>
+          </div>
+          <ul class="clean-list">
+            <li>৪৫তম বিসিএস: সোডিয়াম ক্লোরাইডের (NaCl) কেলাস পৃষ্ঠকেন্দ্রিক ঘনকাকৃতির।</li>
+            <li>শক্তিমাত্রার সঠিক ক্রম: আয়নিক বন্ধন > সমযোজী বন্ধন > হাইড্রোজেন বন্ধন > ভ্যান ডার ওয়ালস বল।</li>
+            <li>সার্বজনীন দ্রাবক পানি শক্তিশালী হাইড্রোজেন বন্ধন গঠন করে; সালফারের যোজ্যতা ২, ৪, ৬ (৩ নয়); অ্যালুমিনিয়াম উপধাতু নয়।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          মূল কথা: বন্ধনের ধরন (আয়নিক, সমযোজী, ধাতব বা হাইড্রোজেন) পদার্থের গলনাঙ্ক, বিদ্যুৎ পরিবাহিতা ও পানিতে দ্রবণীয়তা নির্ধারণ করে।
+        </div>
+      </section>
+
+      <!-- SECTION 5: ELECTROCHEMISTRY & CELLS -->
+      <section class="study-section" id="sec-electro">
+        <div class="section-header">
+          <span class="index-num">০৫</span>
+          <h2 class="section-title">তড়িৎ রসায়ন, তড়িৎ কোষ ও তড়িৎ বিশ্লেষণ</h2>
+        </div>
+
+        <p class="micro-p">
+          তড়িৎ কোষ রাসায়নিক শক্তি থেকে তড়িৎ শক্তি তৈরি করে (তড়িৎ রাসায়নিক/গ্যালভানিক কোষ) অথবা বিদ্যুৎ ব্যবহার করে রাসায়নিক বিক্রিয়া ঘটায় (তড়িৎ বিশ্লেষ্য কোষ)।
+        </p>
+
+        <!-- SVG Schematic: Daniell Cell -->
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 720 230" role="img" aria-label="ড্যানিয়েল কোষ বা ক্লাসিক গ্যালভানিক কোষের গঠন">
+            <!-- Left Beaker -->
+            <rect x="60" y="75" width="170" height="125" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="64" y="115" width="162" height="81" rx="4" fill="var(--accent-soft)"/>
+            <rect x="105" y="55" width="24" height="115" rx="2" fill="var(--secondary)"/>
+            <text x="117" y="45" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="700">জিংক অ্যানোড (-)</text>
+            <text x="145" y="180" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-num)" font-size="13" font-weight="700">ZnSO₄ দ্রবণ (Zn²⁺)</text>
+
+            <!-- Right Beaker -->
+            <rect x="490" y="75" width="170" height="125" rx="6" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="494" y="115" width="162" height="81" rx="4" fill="var(--gold-soft)"/>
+            <rect x="590" y="55" width="24" height="115" rx="2" fill="var(--tertiary)"/>
+            <text x="602" y="45" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="13" font-weight="700">কপার ক্যাথোড (+)</text>
+            <text x="575" y="180" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-num)" font-size="13" font-weight="700">CuSO₄ দ্রবণ (Cu²⁺)</text>
+
+            <!-- Salt Bridge -->
+            <path d="M 190 135 L 190 95 Q 190 80 210 80 L 510 80 Q 530 80 530 95 L 530 135" fill="none" stroke="var(--positive)" stroke-width="14" stroke-linecap="round"/>
+            <text x="360" y="84" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="700">সল্ট ব্রিজ (KCl / KNO₃)</text>
+
+            <!-- External Wire & Electron Flow -->
+            <path d="M 117 55 L 117 20 L 602 20 L 602 55" fill="none" stroke="var(--outline)" stroke-width="2"/>
+            <rect x="285" y="6" width="150" height="26" rx="13" fill="var(--primary-container)"/>
+            <text x="360" y="24" text-anchor="middle" fill="var(--on-primary-container)" font-family="var(--font-num)" font-size="13" font-weight="700">e⁻ প্রবাহ • ১.১ ভোল্ট</text>
+
+            <!-- Labels below -->
+            <text x="360" y="140" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-num)" font-size="13" font-weight="600">অ্যানোড: Zn → Zn²⁺ + 2e⁻ (জারণ)</text>
+            <text x="360" y="164" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-num)" font-size="13" font-weight="600">ক্যাথোড: Cu²⁺ + 2e⁻ → Cu (বিজারণ)</text>
+            <text x="360" y="190" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="12" font-weight="600">সল্ট ব্রিজ দুই পাত্রের আয়ন সাম্য বজায় রাখে</text>
+          </svg>
+          <div class="diagram-caption">চিত্র: ড্যানিয়েল কোষ (দুই প্রকোষ্ঠবিশিষ্ট প্রাইমারি গ্যালভানিক কোষ) — EMF প্রায় ১.১ ভোল্ট</div>
+        </div>
+
+        <h3 class="section-subhead">প্রধান তড়িৎ কোষ ও ব্যাটারি (তুলনা ও বিক্রিয়া)</h3>
+        <div class="tab-group">
+          <div class="tab-bar" role="tablist" aria-label="তড়িৎ কোষ এক্সপ্লোরার">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('cell', 0, this)">শুষ্ক ও লেকলাঞ্চি কোষ</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('cell', 1, this)">ড্যানিয়েল ও ফুয়েল সেল</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('cell', 2, this)">লেড-অ্যাসিড (সেকেন্ডারি)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('cell', 3, this)">লিথিয়াম-আয়ন ও প্রমাণ কোষ</button>
+          </div>
+
+          <div class="tab-panel active" id="cell-panel-0">
+            <div class="card-grid-2">
+              <div>
+                <h3>শুষ্ক কোষ বা ড্রাই সেল (১.৫ ভোল্ট)</h3>
+                <ul class="clean-list">
+                  <li><strong>প্রকৃতি:</strong> এক প্রকোষ্ঠবিশিষ্ট প্রাইমারি গ্যালভানিক কোষ (DC প্রবাহ)।</li>
+                  <li><strong>অ্যানোড:</strong> ধাতব জিংকের (Zn) খোল বা কৌটা।</li>
+                  <li><strong>ক্যাথোড:</strong> মাঝের কার্বন দণ্ড।</li>
+                  <li><strong>পেস্ট:</strong> MnO₂, NH₄Cl, ZnCl₂ ও পানির মিশ্রণ।</li>
+                </ul>
+                <div class="eq-box">অ্যানোড: Zn → Zn²⁺ + 2e⁻<br>ক্যাথোড: 2NH₄⁺ + 2MnO₂ + 2e⁻ → 2NH₃ + Mn₂O₃ + H₂O</div>
+              </div>
+              <div>
+                <h3>লেকলাঞ্চি কোষ (১৮৬৬)</h3>
+                <ul class="clean-list">
+                  <li><strong>উদ্ভাবক ও অপর নাম:</strong> জর্জ লেকলাঞ্চি (১৮৬৬); অপর নাম ড্রাই-কার্বন ব্যাটারি।</li>
+                  <li><strong>ইলেকট্রোড:</strong> Zn অ্যানোড এবং MnO₂ ক্যাথোড।</li>
+                  <li><strong>বৈশিষ্ট্য:</strong> একমুখী বিদ্যুৎ উৎপন্ন করে; প্রাইমারি কোষ, পুনরায় চার্জ করা যায় না।</li>
+                </ul>
+              </div>
+            </div>
+            <div class="correction-box">
+              <div class="correction-title">তথ্য সংশোধন (শুষ্ক কোষে MnO₂ ও কোষ শনাক্তকরণ)</div>
+              <p style="margin:0">১) কিছু পিডিএফে শুষ্ক কোষের ক্যাথোডে ভুলবশত “2MnO₄” লেখা হয়েছে; সঠিক সংকেত হলো <strong>MnO₂ (ম্যাংগানিজ ডাই-অক্সাইড)</strong>।<br>২) “কোনটি গ্যালভানিক কোষ?” প্রশ্নে অপশনে লেকলাঞ্চি, ড্রাই সেল ও ড্যানিয়েল সেল থাকলে তিনটিই প্রাইমারি গ্যালভানিক কোষ; কেবল লেড স্টোরেজ ব্যাটারি সেকেন্ডারি কোষ।</p>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="cell-panel-1">
+            <div class="card-grid-2">
+              <div>
+                <h3>ড্যানিয়েল কোষ (EMF প্রায় ১.১ ভোল্ট)</h3>
+                <ul class="clean-list">
+                  <li>দুই প্রকোষ্ঠবিশিষ্ট প্রাইমারি কোষ।</li>
+                  <li>ZnSO₄ দ্রবণে Zn অ্যানোড ও CuSO₄ দ্রবণে Cu ক্যাথোড।</li>
+                  <li>সল্ট ব্রিজে KCl, KNO₃, NH₄NO₃ বা Na₂SO₄ দ্রবণ থাকে।</li>
+                </ul>
+                <div class="eq-box">সামগ্রিক: Zn + Cu²⁺ → Zn²⁺ + Cu</div>
+              </div>
+              <div>
+                <h3>ফুয়েল সেল (Fuel Cell)</h3>
+                <ul class="clean-list">
+                  <li>জ্বালানি (হাইড্রোজেন বা মিথেন) ও অক্সিজেন গ্যাসের রিডক্স বিক্রিয়ায় বিদ্যুৎ উৎপন্ন হয়।</li>
+                </ul>
+                <div class="eq-box">অ্যানোড: 2H₂ → 4H⁺ + 4e⁻<br>ক্যাথোড: O₂ + 4H⁺ + 4e⁻ → 2H₂O<br>সামগ্রিক: 2H₂ + O₂ → 2H₂O + শক্তি</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="cell-panel-2">
+            <h3>লেড-অ্যাসিড স্টোরেজ কোষ (গৌণ বা সেকেন্ডারি কোষ)</h3>
+            <p class="micro-p">সেকেন্ডারি কোষ চার্জিংয়ের সময় তড়িৎ বিশ্লেষ্য কোষ এবং ডিসচার্জিংয়ের সময় গ্যালভানিক কোষের মতো কাজ করে।</p>
+            <div class="card-grid-2">
+              <div>
+                <ul class="clean-list">
+                  <li><strong>অ্যানোড ও ক্যাথোড:</strong> লেড (Pb) অ্যানোড ও লেড ডাই-অক্সাইড (PbO₂) ক্যাথোড।</li>
+                  <li><strong>ইলেকট্রোলাইট:</strong> সালফিউরিক অ্যাসিড (H₂SO₄)।</li>
+                  <li><strong>রক্ষণাবেক্ষণ:</strong> নিয়মিত ডিস্টিল্ড পানি যোগ করতে হয়।</li>
+                </ul>
+              </div>
+              <div>
+                <ul class="clean-list">
+                  <li><strong>সুবিধা:</strong> দাম কম, অভ্যন্তরীণ রোধ কম, উচ্চ প্রবাহ সরবরাহ ও রিচার্জেবল।</li>
+                  <li><strong>অসুবিধা:</strong> শক্তি ঘনত্ব কম, অ্যাসিড লিকেজের ঝুঁকি, ধীরে চার্জ হয় ও পরিবেশ দূষণ ঘটায়।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="cell-panel-3">
+            <div class="card-grid-2">
+              <div>
+                <h3>লিথিয়াম-আয়ন ব্যাটারি</h3>
+                <ul class="clean-list">
+                  <li><strong>ঋণাত্মক ইলেকট্রোড:</strong> গ্রাফাইট।</li>
+                  <li><strong>ধনাত্মক ইলেকট্রোড:</strong> ধাতব অক্সাইড — LiCoO₂, LiFePO₄ বা LiMn₂O₄।</li>
+                  <li><strong>ইলেকট্রোলাইট:</strong> জৈব কার্বনেটে (EC, ডাইইথাইল কার্বনেট) দ্রবীভূত লিথিয়াম লবণ (LiPF₆)।</li>
+                  <li><strong>সুবিধা:</strong> হালকা, মেমরি প্রভাব নেই, অব্যবহৃত অবস্থায় চার্জ হারানোর হার কম (৫–১০%, অন্যদের ৩০%)।</li>
+                  <li><strong>অসুবিধা:</strong> অভ্যন্তরীণ রোধ বেশি, উচ্চ তাপমাত্রায় ধারণক্ষমতা কমে।</li>
+                </ul>
+              </div>
+              <div>
+                <h3>প্রমাণ বা আদর্শ তড়িৎ কোষ</h3>
+                <ul class="clean-list">
+                  <li>যে কোষের তড়িৎচ্চালক শক্তি সবসময় একই থাকে এবং যার সাহায্যে অন্য কোষের EMF তুলনা করা হয়।</li>
+                  <li><strong>উদাহরণ:</strong> ওয়েস্টন ক্যাডমিয়াম কোষ (উভমুখী বা Reversible কোষ)।</li>
+                  <li><strong>DC বনাম AC:</strong> ব্যাটারি/তড়িৎ রাসায়নিক কোষ DC (একমুখী/অপরিবর্তী প্রবাহ) দেয়; জেনারেটর বা ডায়নামো AC (পরিবর্তী প্রবাহ) দেয়।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accordions for Electrolysis & Discharge Series -->
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>আয়নের চার্জমুক্ত হওয়ার প্রবণতা ও তড়িৎ বিশ্লেষণের ইতিহাস (সংশোধিত)</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-body">
+            <p>একাধিক আয়ন থাকলে সক্রিয়তা সিরিজে যে আয়নটি নিচে (ডানে) থাকে, সে আগে চার্জমুক্ত হয়:</p>
+            <div class="eq-box">অ্যানায়ন: NO₃⁻ &lt; SO₄²⁻ &lt; Cl⁻ &lt; Br⁻ &lt; I⁻ &lt; OH⁻<br>ক্যাটায়ন: Li⁺ &lt; K⁺ &lt; Na⁺ &lt; Al³⁺ &lt; Zn²⁺ &lt; Fe²⁺ &lt; Sn²⁺ &lt; Pb²⁺ &lt; H⁺ &lt; Cu²⁺ &lt; Ag⁺ &lt; Au³⁺</div>
+            <ul class="clean-list">
+              <li><strong>১৮০০ সাল:</strong> নিকলসন ও কার্লাইল প্রথম পানির তড়িৎ বিশ্লেষণ (2H₂O → 2H₂↑ + O₂↑) করেন।</li>
+              <li><strong>১৮৩২ সাল:</strong> মাইকেল ফ্যারাডে সূত্র দেন — উৎপন্ন পদার্থ প্রবাহিত মোট তড়িতের সমানুপাতিক।</li>
+              <li><strong>১৮৮৬ সাল:</strong> হল-হেরোল্ট পদ্ধতিতে বক্সাইট থেকে অ্যালুমিনিয়াম নিষ্কাশন শুরু হয়।</li>
+            </ul>
+            <div class="correction-box">
+              <div class="correction-title">ইতিহাস ও সাল সংশোধন (আরহেনিয়াস ও ডেভি)</div>
+              <p style="margin:0">১) কিছু পিডিএফে আরহেনিয়াসের বিয়োজন তত্ত্বের সাল ভুলবশত “১৮৮১” লেখা হয়েছে; সঠিক সাল <strong>১৮৮৪</strong>।<br>২) হামফ্রি ডেভি তড়িৎ বিশ্লেষণে Na, K, Ca, Sr, Ba, Mg ও বোরন পৃথক করেন; কিন্তু <strong>আয়োডিন</strong> ডেভি পৃথক করেননি — আয়োডিন ১৮১১ সালে <strong>বার্নার্ড কুর্তোয়া</strong> আবিষ্কার করেন।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>তড়িৎ বিশ্লেষণের ৪টি ব্যবহার (ব্রাইন, ধাতু নিষ্কাশন, বিশুদ্ধকরণ ও গ্যালভানাইজিং)</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-body">
+            <ul class="clean-list">
+              <li><strong>ক) ব্রাইন (লবণ-পানি) তড়িৎ বিশ্লেষণ:</strong> অ্যানোডে Cl₂ গ্যাস, ক্যাথোডে H₂ গ্যাস এবং দ্রবণে NaOH তৈরি হয় (2NaCl + 2H₂O → 2NaOH + Cl₂↑ + H₂↑)।</li>
+              <li><strong>খ) ধাতু নিষ্কাশন:</strong> বেশি সক্রিয় ধাতু (K > Na > Ca > Mg > Al)। বক্সাইট (Al₂O₃·xH₂O) থেকে বায়ার পদ্ধতিতে Al₂O₃ করে হল-হেরোল্ট পদ্ধতিতে গলিত ক্রায়োলাইট (Na₃AlF₆) ব্যবহার করে গলনাঙ্ক কমানো হয়; ক্যাথোডে তরল Al ও অ্যানোডে O₂ উৎপন্ন হয়।</li>
+              <li><strong>গ) ধাতু বিশুদ্ধকরণ:</strong> অশুদ্ধ ধাতু ব্যাটারির ধনাত্মক প্রান্তে (অ্যানোড) ক্ষয় হয় এবং বিশুদ্ধ ধাতব দণ্ড ঋণাত্মক প্রান্তে (ক্যাথোড) মোটা হতে থাকে।</li>
+              <li><strong>ঘ) তড়িৎ প্রলেপন, গ্যালভানাইজিং ও ভোল্টামিটার:</strong> লোহার ওপর জিংক বা দস্তার প্রলেপ দেওয়াকে গ্যালভানাইজিং বলে। ভোল্টামিটার দিয়ে তড়িৎ প্রবাহ বা চার্জ মাপা হয়।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-head">
+            <span class="dossier-pill">পরীক্ষায় আসে</span>
+            <span class="dossier-meta">সর্বাধিক পুনরাবৃত্ত প্রশ্ন</span>
+          </div>
+          <ul class="clean-list">
+            <li>১০ম বিসিএস ও সাম্প্রতিক প্রশ্ন: শুষ্ক কোষে কার্বন দণ্ড (ক্যাথোড) ও দস্তার খোল/Zn কৌটা (অ্যানোড, ইলেকট্রন দান করে) থাকে; EMF ১.৫ ভোল্ট।</li>
+            <li>১৩তম বিসিএস ও ২০২৩: মোটরগাড়ি ও অটোরিকশার লেড-অ্যাসিড ব্যাটারিতে সালফিউরিক অ্যাসিড (H₂SO₄) ব্যবহৃত হয়।</li>
+            <li>২০২৫ প্রশ্ন: লোহাকে গ্যালভানাইজিং করতে দস্তা (জিংক) ব্যবহৃত হয়। ডায়োড ব্যাটারির অংশ নয়।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          মূল কথা: গ্যালভানিক কোষ স্বতঃস্ফূর্তভাবে DC বিদ্যুৎ উৎপন্ন করে, আর তড়িৎ বিশ্লেষ্য কোষ বিদ্যুৎ ব্যবহার করে ধাতু নিষ্কাশন ও বিশুদ্ধকরণ ঘটায়।
+        </div>
+      </section>
+
+      <!-- SECTION 6: REAL LIFE, RATE, CATALYSTS, LE CHATELIER -->
+      <section class="study-section" id="sec-real">
+        <div class="section-header">
+          <span class="index-num">০৬</span>
+          <h2 class="section-title">বাস্তব জীবনের বিক্রিয়া, প্রভাবক ও সাম্যাবস্থা</h2>
+        </div>
+
+        <p class="micro-p">
+          প্রকৃতি ও দৈনন্দিন জীবনে অসংখ্য রাসায়নিক বিক্রিয়া ঘটে—কিছু এক সেকেন্ডেরও কম সময়ে (AgCl-এর অধঃক্ষেপ), আবার কিছু বহু দিন ধরে (লোহায় মরিচা পড়া)।
+        </p>
+
+        <div class="card-grid-3">
+          <div class="info-card">
+            <h3>১. লোহায় মরিচা পড়া</h3>
+            <p>বাতাসের O₂ ও জলীয় বাষ্পের সাথে বিক্রিয়ায় ফেরিক হাইড্রক্সাইড ও পরে পানিযুক্ত ফেরিক অক্সাইড (মরিচা) হয়:</p>
+            <div class="eq-box">4Fe + 3O₂ + 6H₂O → 4Fe(OH)₃<br>2Fe(OH)₃ → Fe₂O₃·nH₂O</div>
+          </div>
+          <div class="info-card">
+            <h3>২. Cu ও Al-এর ক্ষয়রোধ</h3>
+            <p>Cu এবং Al বাতাসের অক্সিজেনের সংস্পর্শে এলে ওপরের স্তরে CuO ও Al₂O₃-এর পাতলা আস্তরণ পড়ে, যা ভেতরের ধাতুকে ক্ষয় থেকে রক্ষা করে।</p>
+          </div>
+          <div class="info-card">
+            <h3>৩. পিঁপড়া ও মৌমাছির কামড়</h3>
+            <p>হুলে ফরমিক অ্যাসিড থাকে বলে জ্বালা করে। আক্রান্ত স্থানে চুন (ক্ষারক) লাগালে প্রশমন বিক্রিয়ার মাধ্যমে জ্বালা বন্ধ হয়।</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="info-card">
+            <h3>শ্বসন ও জ্বালানি দহন</h3>
+            <div class="eq-box">শ্বসন: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + শক্তি<br>প্রাকৃতিক গ্যাস: CH₄ + 2O₂ → CO₂ + 2H₂O + শক্তি</div>
+            <p>বিক্রিয়ার হারের নিয়ামক: ঘনমাত্রা, চাপ, তাপমাত্রা, আয়তন, পৃষ্ঠতলের ক্ষেত্রফল এবং প্রভাবকের উপস্থিতি।</p>
+          </div>
+          <div class="info-card">
+            <h3>প্রভাবক (Catalyst) ও ল্য-শাতেলিয়ের নীতি</h3>
+            <ul class="clean-list">
+              <li><strong>ধনাত্মক প্রভাবক:</strong> 2KClO₃ → 2KCl + 3O₂ [প্রভাবক: MnO₂]</li>
+              <li><strong>ঋণাত্মক প্রভাবক:</strong> 2H₂O₂ → 2H₂O + O₂ [প্রভাবক: H₃PO₄]</li>
+              <li><strong>প্রভাবক বিষ:</strong> ক্ষমতা কমায় (ধোঁয়া, সালফার গুঁড়া, As₂O₃)।</li>
+              <li><strong>প্রভাবক সহায়ক (প্রোমোটার):</strong> ক্ষমতা বাড়ায় (হেবার পদ্ধতিতে Fe-এর সহায়ক Mo)।</li>
+              <li><strong>ল্য-শাতেলিয়ের নীতি:</strong> সাম্যাবস্থায় তাপ, চাপ বা ঘনমাত্রা বদলালে সাম্যাবস্থা এমনভাবে সরে যায় যেন পরিবর্তনের ফল প্রশমিত হয়।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          মূল কথা: প্রভাবক নিজে অপরিবর্তিত থেকে বিক্রিয়ার গতি নিয়ন্ত্রণ করে এবং সাম্যাবস্থার পরিবর্তন ল্য-শাতেলিয়ের নীতি মেনে চলে।
+        </div>
+      </section>
+
+      <!-- SECTION 7: INTERACTIVE SEARCHABLE KEY FACTS TABLE -->
+      <section class="study-section" id="sec-facts">
+        <div class="section-header">
+          <span class="index-num">০৭</span>
+          <h2 class="section-title">তাৎক্ষণিক তথ্যভাণ্ডার (অনুসন্ধানযোগ্য সারণি)</h2>
+        </div>
+
+        <p class="micro-p">
+          পরীক্ষার আগে দ্রুত রিভিশনের জন্য সংকেত, মান, বিগত বিসিএস প্রশ্নোত্তর ও সংশোধিত তথ্য এক জায়গায়। নিচের বক্সে যেকোনো শব্দ লিখে ফিল্টার করুন।
+        </p>
+
+        <div class="filter-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="fact-search">শব্দ বা সংকেত দিয়ে খুঁজুন</label>
+            <input type="search" id="fact-search" class="text-input" placeholder="যেমন: অ্যানোড, সালফিউরিক, MnO₂, ১৮৮৪..." oninput="filterFacts()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="fact-category">বিষয়ভিত্তিক ফিল্টার</label>
+            <select id="fact-category" class="select-input" onchange="filterFacts()">
+              <option value="all">সব বিষয়</option>
+              <option value="পরিবর্তন ও বিক্রিয়া">পরিবর্তন ও বিক্রিয়া</option>
+              <option value="জারণ-বিজারণ">জারণ-বিজারণ</option>
+              <option value="বন্ধন ও মূলক">বন্ধন ও মূলক</option>
+              <option value="তড়িৎ রসায়ন">তড়িৎ রসায়ন</option>
+              <option value="বিসিএস প্রশ্ন">বিগত বিসিএস/পিএসসি প্রশ্ন</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>বিষয়</th>
+                <th>মূল তথ্য / প্রশ্ন</th>
+                <th>সঠিক উত্তর / মান</th>
+              </tr>
+            </thead>
+            <tbody id="facts-tbody"></tbody>
+          </table>
+        </div>
+        <p class="dossier-meta" id="facts-count"></p>
+      </section>
+
+      <!-- SECTION 8: INTERACTIVE FLASHCARDS -->
+      <section class="study-section" id="sec-flashcards">
+        <div class="section-header">
+          <span class="index-num">০৮</span>
+          <h2 class="section-title">ফ্ল্যাশকার্ড অনুশীলন</h2>
+        </div>
+
+        <p class="micro-p">
+          প্রতিটি অধ্যায় থেকে বাছাইকৃত ১৪টি ফ্ল্যাশকার্ড। কার্ডের ওপর ক্লিক করলে উত্তর ও ব্যাখ্যা উল্টে দেখতে পাবেন; আয়ত্ত করা কার্ড সংরক্ষিত থাকবে।
+        </p>
+
+        <div class="filter-toolbar">
+          <div class="field-group">
+            <label class="field-label" for="fc-topic-filter">ফ্ল্যাশকার্ড অধ্যায়</label>
+            <select id="fc-topic-filter" class="select-input" onchange="filterFlashcards()">
+              <option value="all">সব অধ্যায় (১৪টি)</option>
+              <option value="পরিবর্তন">ভৌত ও রাসায়নিক পরিবর্তন</option>
+              <option value="বিক্রিয়ার শ্রেণি">বিক্রিয়ার শ্রেণিবিভাগ</option>
+              <option value="জারণ-বিজারণ">জারণ-বিজারণ ও সংখ্যা</option>
+              <option value="বন্ধন ও দ্রবণীয়তা">বন্ধন ও দ্রবণীয়তা</option>
+              <option value="তড়িৎ রসায়ন">তড়িৎ রসায়ন</option>
+              <option value="বাস্তব জীবন ও প্রভাবক">বাস্তব জীবন ও প্রভাবক</option>
+            </select>
+          </div>
+          <div class="figure-card" style="padding: var(--space-sm) var(--space-md);">
+            <div class="figure-label">আয়ত্ত হয়েছে</div>
+            <div class="figure-val" id="fc-mastered-count" style="font-size: 1.25rem;">০ / ১৪</div>
+          </div>
+        </div>
+
+        <div class="flashcard-shell">
+          <button type="button" class="flashcard" id="flashcard-btn" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টান">
+            <div class="flashcard-meta">
+              <span class="badge-tag badge-teal" id="fc-topic-badge">অধ্যায়</span>
+              <span class="dossier-meta" id="fc-side-label">প্রশ্ন (ক্লিক করে উত্তর দেখুন)</span>
+            </div>
+            <div class="flashcard-text" id="fc-content">লোড হচ্ছে…</div>
+            <div class="flashcard-meta">
+              <span class="dossier-meta" id="fc-index-label">কার্ড ১ / ১৪</span>
+              <span class="badge-tag" id="fc-status-badge">অনুশীলন চলছে</span>
+            </div>
+          </button>
+
+          <div class="flashcard-controls">
+            <button type="button" class="btn btn-secondary" id="fc-prev-btn" onclick="prevFlashcard()">পূর্ববর্তী</button>
+            <button type="button" class="btn btn-primary" id="fc-master-btn" onclick="toggleMastered()">আয়ত্ত হয়েছে হিসেবে চিহ্নিত করুন</button>
+            <button type="button" class="btn btn-secondary" id="fc-next-btn" onclick="nextFlashcard()">পরবর্তী</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: 20-QUESTION BCS MCQ QUIZ -->
+      <section class="study-section" id="sec-quiz">
+        <div class="section-header">
+          <span class="index-num">০৯</span>
+          <h2 class="section-title">বিসিএস মডেল কুইজ (২০টি প্রশ্ন)</h2>
+        </div>
+
+        <p class="micro-p">
+          ৬টি অধ্যায় থেকেই সমানভাবে বাছাইকৃত ২০টি বিসিএস-মানের বহুনির্বাচনি প্রশ্ন। প্রতিটি উত্তরের সাথে সাথেই ব্যাখ্যা দেখতে পাবেন এবং শেষে বিষয়ভিত্তিক ফলাফল পাবেন।
+        </p>
+
+        <div class="quiz-card" id="quiz-active-box">
+          <div class="quiz-top">
+            <span class="badge-tag badge-teal" id="quiz-topic-tag">অধ্যায়</span>
+            <span class="dossier-meta" id="quiz-counter">প্রশ্ন ১ / ২০</span>
+            <span class="badge-tag badge-positive" id="quiz-score-badge">সঠিক: ০</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+          </div>
+          <h3 class="quiz-question" id="quiz-question-text"></h3>
+          <div class="quiz-options" id="quiz-options-list"></div>
+          <div class="quiz-feedback" id="quiz-feedback-box"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="dossier-meta" id="quiz-best-record">সর্বোচ্চ স্কোর: এখনও পরীক্ষা দেওয়া হয়নি</span>
+            <button type="button" id="quiz-prev-btn" class="btn btn-secondary" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quiz-result-box" style="display:none;">
+          <div class="dossier-bar">
+            <span class="dossier-pill">মূল্যায়ন সম্পন্ন</span>
+            <span class="dossier-meta" id="quiz-result-date">বিসিএস মডেল টেস্ট</span>
+          </div>
+          <h3 class="section-title" id="quiz-final-headline" style="margin-bottom: var(--space-sm);"></h3>
+          <p class="micro-p" id="quiz-final-summary"></p>
+
+          <h4 class="section-subhead">অধ্যায়ভিত্তিক দক্ষতা বিশ্লেষণ</h4>
+          <div class="breakdown-list" id="quiz-breakdown-list"></div>
+
+          <button type="button" class="btn btn-primary" onclick="restartQuiz()">পুনরায় কুইজ শুরু করুন</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="sources-footer">
+      <p style="margin:0 0 var(--space-xs) 0;">
+        <strong>তথ্যসূত্র:</strong> প্রদত্ত নোটবুক সংকলন — এসিড, ক্ষার, লবণ, জারণ ও বিজারণ; রসায়ন অধ্যায় ১৮ (রাসায়নিক বন্ধন), অধ্যায় ২০ (রাসায়নিক বিক্রিয়া), অধ্যায় ২২ (তড়িৎ রসায়ন); পদার্থ ও এর যৌগসমূহ (৩৫–৪৬তম বিসিএস বিশ্লেষণ) এবং নোট ও বোর্ড বই ভিত্তিক সারাংশ-শিট।
+      </p>
+      <p style="margin:0;">প্রস্তুতি নির্দেশিকা: নোটের তথ্যসমূহ যাচাইকৃত ও সংশোধিত (আরহেনিয়াস ১৮৮৪, কুর্তোয়া ১৮১১, MnO₂ ও Cl⁻ সংশোধনসহ)।</p>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Bengali numeral converter
+    function toBnNum(val) {
+      var bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(val).replace(/\d/g, function(d) { return bnDigits[Number(d)]; });
+    }
+
+    // App Persistent State
+    var appState = {
+      theme: 'light',
+      masteredIds: [],
+      bestQuizScore: null
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore if running outside host
+      }
+    }
+
+    // Theme Toggle
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      var lbl = document.getElementById('theme-label');
+      var ico = document.getElementById('theme-icon');
+      if (lbl) {
+        lbl.textContent = theme === 'dark' ? 'দিনের মোড' : 'রাতের মোড';
+      }
+      if (ico) {
+        if (theme === 'dark') {
+          ico.innerHTML = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+        } else {
+          ico.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+        }
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(appState.theme);
+      saveAppState();
+    }
+
+    // Change Checker Cards
+    function toggleChangeCard(btn, answerText) {
+      if (!btn) return;
+      var ansEl = btn.querySelector('.checker-answer');
+      if (!ansEl) return;
+      if (btn.dataset.revealed === 'true') {
+        btn.dataset.revealed = 'false';
+        ansEl.textContent = `উত্তর দেখতে ক্লিক করুন`;
+        ansEl.style.color = '';
+      } else {
+        btn.dataset.revealed = 'true';
+        ansEl.textContent = answerText;
+        ansEl.style.color = 'var(--secondary)';
+      }
+    }
+
+    // Tab Switcher
+    function switchTab(groupPrefix, index, clickedBtn) {
+      var tabGroup = clickedBtn ? clickedBtn.closest('.tab-group') : null;
+      if (tabGroup) {
+        var btns = tabGroup.querySelectorAll('.tab-btn');
+        btns.forEach(function(b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+      }
+      if (clickedBtn) {
+        clickedBtn.classList.add('active');
+        clickedBtn.setAttribute('aria-selected', 'true');
+      }
+      for (var i = 0; i < 6; i++) {
+        var panel = document.getElementById(groupPrefix + '-panel-' + i);
+        if (panel) {
+          if (i === index) {
+            panel.classList.add('active');
+          } else {
+            panel.classList.remove('active');
+          }
+        }
+      }
+    }
+
+    // Inline Accordion
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var body = btn.nextElementSibling;
+      if (body) {
+        if (expanded) {
+          body.classList.remove('open');
+        } else {
+          body.classList.add('open');
+        }
+      }
+    }
+
+    // Oxidation Number Examples
+    var oxidationData = {
+      H2SO4: {
+        title: `H₂SO₄ (সালফিউরিক এসিড)-এ সালফার (S)-এর জারণ সংখ্যা`,
+        steps: [
+          `ধরি, S-এর জারণ সংখ্যা = x`,
+          `জানা মান: H = +১ এবং O = -২ (নিরপেক্ষ যৌগের মোট মান = ০)`,
+          `সমীকরণ: (+১ × ২) + x + (-২ × ৪) = ০`,
+          `সরলীকরণ: ২ + x - ৮ = ০ ⇒ x - ৬ = ০ ⇒ x = +৬`
+        ],
+        result: `ফলাফল: H₂SO₄-এ S (কেন্দ্রীয় মৌল)-এর জারণ সংখ্যা = +৬`
+      },
+      K2Cr2O7: {
+        title: `K₂Cr₂O₇ (পটাশিয়াম ডাইক্রোমেট)-এ ক্রোমিয়াম (Cr)-এর জারণ সংখ্যা`,
+        steps: [
+          `ধরি, Cr-এর জারণ সংখ্যা = x`,
+          `জানা মান: ক্ষার ধাতু K = +১ এবং O = -২`,
+          `সমীকরণ: (+১ × ২) + (x × ২) + (-২ × ৭) = ০`,
+          `সরলীকরণ: ২ + ২x - ১৪ = ০ ⇒ ২x = ১২ ⇒ x = +৬`
+        ],
+        result: `ফলাফল: K₂Cr₂O₇-এ Cr-এর জারণ সংখ্যা = +৬`
+      },
+      SO4: {
+        title: `SO₄²⁻ (সালফেট আয়ন)-এ সালফার (S)-এর জারণ সংখ্যা`,
+        steps: [
+          `ধরি, S-এর জারণ সংখ্যা = x`,
+          `জানা মান: O = -২ এবং আয়নটির সামগ্রিক চার্জ = -২`,
+          `সমীকরণ: x + (-২ × ৪) = -২`,
+          `সরলীকরণ: x - ৮ = -২ ⇒ x = -২ + ৮ ⇒ x = +৬`
+        ],
+        result: `ফলাফল: SO₄²⁻-এ S-এর জারণ সংখ্যা = +৬`
+      },
+      H2O2: {
+        title: `H₂O₂ (হাইড্রোজেন পারক্সাইড)-এ অক্সিজেন (O)-এর জারণ সংখ্যা`,
+        steps: [
+          `ধরি, O-এর জারণ সংখ্যা = x`,
+          `জানা মান: অধাতুর সাথে H = +১ এবং যৌগটি নিরপেক্ষ (মোট = ০)`,
+          `সমীকরণ: (+১ × ২) + ২x = ০`,
+          `সরলীকরণ: ২x = -২ ⇒ x = -১ (পার-অক্সাইড ব্যতিক্রম)`
+        ],
+        result: `ফলাফল: H₂O₂-এ O-এর জারণ সংখ্যা = -১`
+      },
+      KO2: {
+        title: `KO₂ (পটাশিয়াম সুপার-অক্সাইড)-এ অক্সিজেন (O)-এর জারণ সংখ্যা`,
+        steps: [
+          `ধরি, O-এর জারণ সংখ্যা = x`,
+          `জানা মান: ক্ষার ধাতু K সর্বদা +১ এবং যৌগটি নিরপেক্ষ`,
+          `সমীকরণ: (+১) + ২x = ০`,
+          `সরলীকরণ: ২x = -১ ⇒ x = -১/২ (সুপার-অক্সাইড ব্যতিক্রম)`
+        ],
+        result: `ফলাফল: KO₂-এ O-এর জারণ সংখ্যা = -১/২`
+      },
+      NaH: {
+        title: `NaH (সোডিয়াম হাইড্রাইড)-এ হাইড্রোজেন (H)-এর জারণ সংখ্যা`,
+        steps: [
+          `ধরি, H-এর জারণ সংখ্যা = x`,
+          `জানা মান: ক্ষার ধাতু Na সর্বদা +১`,
+          `সমীকরণ: (+১) + x = ০`,
+          `সরলীকরণ: x = -১ (ধাতব হাইড্রাইডে H-এর মান -১ হয়)`
+        ],
+        result: `ফলাফল: NaH-এ H-এর জারণ সংখ্যা = -১`
+      }
+    };
+
+    function showOxidationExample(key, btn) {
+      var container = document.getElementById('ox-buttons');
+      if (container) {
+        container.querySelectorAll('.tab-btn').forEach(function(b) {
+          b.classList.remove('active');
+        });
+      }
+      if (btn) btn.classList.add('active');
+      var stage = document.getElementById('ox-stage');
+      var data = oxidationData[key];
+      if (!stage || !data) return;
+      var html = `<div style="font-weight:700; color:var(--secondary); margin-bottom:var(--space-xs);">${data.title}</div>`;
+      data.steps.forEach(function(s) {
+        html += `<div class="ox-step">${s}</div>`;
+      });
+      html += `<div class="eq-box" style="margin-top:var(--space-sm); margin-bottom:0;">${data.result}</div>`;
+      stage.innerHTML = html;
+    }
+
+    // Searchable Key Facts Data (32 high-yield BCS facts)
+    var keyFactsData = [
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `লোহায় মরিচা ধরা, দুধ ছানায় পরিণত হওয়া, চাল সিদ্ধ হওয়া`, ans: `রাসায়নিক পরিবর্তন (নতুন পদার্থ তৈরি হয়)` },
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `তাপ দিয়ে মোম গলানো, লোহাকে চুম্বকে পরিণত করা, চিনি দ্রবীভূত করা`, ans: `ভৌত পরিবর্তন (নতুন পদার্থ তৈরি হয় না)` },
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `প্রশমন তাপ (HCl + NaOH)`, ans: `৫৭.৩৪ kJ/mol (নন-রেডক্স বিক্রিয়া)` },
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `হেবার পদ্ধতিতে অ্যামোনিয়া উৎপাদন (N₂ + 3H₂ ⇌ 2NH₃)`, ans: `তাপোৎপাদী ও উভমুখী (ΔH = -৯২ kJ/mol); প্রভাবক Fe, সহায়ক Mo` },
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `কার্বনের দহন বিক্রিয়া ও দহন তাপের চিহ্ন`, ans: `ΔH = -৩৯৩.৫ kJ/mol (দহন তাপের ΔH সর্বদা ঋণাত্মক)` },
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `অ্যামোনিয়াম সায়ানেট থেকে ইউরিয়া (NH₄CNO → H₂N-CO-NH₂)`, ans: `সমাণুকরণ (Isomerisation) বিক্রিয়া` },
+      { cat: `পরিবর্তন ও বিক্রিয়া`, fact: `পলিমারকরণ (ইথিলিন থেকে পলিথিন)`, ans: `১২০০ atm চাপ ও ২০০°C তাপমাত্রা` },
+      { cat: `জারণ-বিজারণ`, fact: `জারণ বিক্রিয়া কোথায় ঘটে ও কী হয়?`, ans: `অ্যানোডে ঘটে; ইলেকট্রন ত্যাগ হয় (বিজারক পদার্থ ত্যাগ করে)` },
+      { cat: `জারণ-বিজারণ`, fact: `বিজারণ বিক্রিয়া কোথায় ঘটে ও কী হয়?`, ans: `ক্যাথোডে ঘটে; ইলেকট্রন গ্রহণ হয় (জারক পদার্থ গ্রহণ করে)` },
+      { cat: `জারণ-বিজারণ`, fact: `H₂SO₄-এ S এবং K₂Cr₂O₇-এ Cr-এর জারণ সংখ্যা`, ans: `+৬ এবং +৬` },
+      { cat: `জারণ-বিজারণ`, fact: `পার-অক্সাইডে (H₂O₂) ও সুপার-অক্সাইডে (KO₂) অক্সিজেনের জারণ সংখ্যা`, ans: `পার-অক্সাইডে -১ এবং সুপার-অক্সাইডে -১/২` },
+      { cat: `জারণ-বিজারণ`, fact: `ধাতব হাইড্রাইডে (NaH, LiAlH₄) হাইড্রোজেনের জারণ সংখ্যা`, ans: `-১ (অন্যান্য যৌগে সাধারণত +১)` },
+      { cat: `বন্ধন ও মূলক`, fact: `নিষ্ক্রিয় গ্যাস (৬টি) ও ব্যতিক্রমী ইলেকট্রন বিন্যাস`, ans: `He(২), Ne(১০), Ar(১৮), Kr(৩৬), Xe(৫৪), Rn(৮৬); He-তে দ্বিত্ব পূর্ণ থাকে` },
+      { cat: `বন্ধন ও মূলক`, fact: `ফেরাস ক্লোরাইডে (FeCl₂) Fe-এর সক্রিয় ও সুপ্ত যোজ্যতা`, ans: `সক্রিয় যোজ্যতা ২; সুপ্ত যোজ্যতা (৩ - ২) = ১` },
+      { cat: `বন্ধন ও মূলক`, fact: `ধনাত্মক যৌগমূলক ও ক্লোরাইড মূলক সংশোধন`, ans: `ধনাত্মক: NH₄⁺ ও PH₄⁺; ভুল “HCl মূলক” নয়, সঠিক ক্লোরাইড মূলক Cl⁻` },
+      { cat: `বন্ধন ও মূলক`, fact: `বন্ধনের শক্তিমাত্রার সঠিক ক্রম`, ans: `আয়নিক > সমযোজী > হাইড্রোজেন বন্ধন > ভ্যান ডার ওয়ালস বল` },
+      { cat: `বন্ধন ও মূলক`, fact: `পোলার সমযোজী যৌগে তড়িৎ-ঋণাত্মকতার পার্থক্য ও F-এর মান`, ans: `পার্থক্য ০.৫–১.৯; ফ্লোরিনের মান সর্বোচ্চ ৪.০ (O = ৩.৫, H = ২.১)` },
+      { cat: `তড়িৎ রসায়ন`, fact: `শুষ্ক কোষের (ড্রাই সেল) EMF, অ্যানোড ও ক্যাথোড`, ans: `১.৫ ভোল্ট; Zn খোল অ্যানোড ও কার্বন দণ্ড ক্যাথোড (সঠিক বিক্রিয়ক MnO₂)` },
+      { cat: `তড়িৎ রসায়ন`, fact: `ড্যানিয়েল কোষের EMF ও সল্ট ব্রিজ`, ans: `প্রায় ১.১ ভোল্ট; KCl বা KNO₃ আয়ন সাম্য বজায় রাখে` },
+      { cat: `তড়িৎ রসায়ন`, fact: `লেকলাঞ্চি কোষের উদ্ভাবক ও সাল`, ans: `জর্জ লেকলাঞ্চি, ১৮৬৬ সাল (ড্রাই-কার্বন ব্যাটারি, প্রাইমারি কোষ)` },
+      { cat: `তড়িৎ রসায়ন`, fact: `প্রমাণ বা আদর্শ তড়িৎ কোষ`, ans: `ওয়েস্টন ক্যাডমিয়াম কোষ (উভমুখী কোষ)` },
+      { cat: `তড়িৎ রসায়ন`, fact: `আরহেনিয়াসের বিয়োজন তত্ত্ব ও কুর্তোয়ার আয়োডিন আবিষ্কার (সংশোধিত)`, ans: `আরহেনিয়াস ১৮৮৪ (১৮৮১ নয়); কুর্তোয়া ১৮১১ সালে আয়োডিন আবিষ্কার করেন` },
+      { cat: `তড়িৎ রসায়ন`, fact: `হল-হেরোল্ট পদ্ধতিতে অ্যালুমিনিয়াম নিষ্কাশন (১৮৮৬)`, ans: `বক্সাইট → অ্যালুমিনা → ক্রায়োলাইট (Na₃AlF₆) সহ তড়িৎ বিশ্লেষণ` },
+      { cat: `তড়িৎ রসায়ন`, fact: `ব্রাইন (NaCl + H₂O) তড়িৎ বিশ্লেষণের উৎপাদ`, ans: `অ্যানোডে Cl₂, ক্যাথোডে H₂ এবং দ্রবণে NaOH` },
+      { cat: `তড়িৎ রসায়ন`, fact: `লিথিয়াম-আয়ন ব্যাটারিতে অব্যবহৃত অবস্থায় চার্জ হারানোর হার`, ans: `৫–১০% (অন্যান্য ব্যাটারিতে ৩০%)` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `জারণ বিক্রিয়ায় কী ঘটে? (৩১তম ও ২৯তম বিসিএস)`, ans: `ইলেকট্রন বর্জন` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `কোনটি জারক পদার্থ নয়? (৩৭তম বিসিএস)`, ans: `হাইড্রোজেন (এটি বিজারক)` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `জারণ প্রক্রিয়া কোথায় সম্পন্ন হয়? (৪১তম, ২৮তম, ৩৫তম বিসিএস)`, ans: `অ্যানোডে` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `গাড়ির ও অটোরিকশার ব্যাটারিতে ব্যবহৃত অ্যাসিড (১৩তম বিসিএস ও ২০২৩)`, ans: `সালফিউরিক অ্যাসিড (H₂SO₄)` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `সোডিয়াম ক্লোরাইডের (NaCl) কেলাসের গঠন (৪৫তম বিসিএস)`, ans: `পৃষ্ঠকেন্দ্রিক ঘনকাকৃতির` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `লোহাকে গ্যালভানাইজিং করতে কী ব্যবহৃত হয়? (২০২৫)`, ans: `দস্তা (জিংক)` },
+      { cat: `বিসিএস প্রশ্ন`, fact: `ব্যাটারি থেকে কোন ধরনের বিদ্যুৎ উৎপন্ন হয়?`, ans: `DC (একমুখী বা অপরিবর্তী প্রবাহ)` }
+    ];
+
+    function filterFacts() {
+      var searchInput = document.getElementById('fact-search');
+      var catSelect = document.getElementById('fact-category');
+      var tbody = document.getElementById('facts-tbody');
+      var countEl = document.getElementById('facts-count');
+      if (!tbody) return;
+
+      var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      var cat = catSelect ? catSelect.value : 'all';
+
+      var filtered = keyFactsData.filter(function(item) {
+        var catMatch = cat === 'all' || item.cat === cat;
+        var textMatch = !query || item.fact.toLowerCase().indexOf(query) !== -1 || item.ans.toLowerCase().indexOf(query) !== -1 || item.cat.toLowerCase().indexOf(query) !== -1;
+        return catMatch && textMatch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:var(--space-lg);">কোনো তথ্য পাওয়া যায়নি। অনুগ্রহ করে অন্য শব্দ দিয়ে খুঁজুন।</td></tr>`;
+      } else {
+        tbody.innerHTML = filtered.map(function(row) {
+          return `<tr><td data-label="বিষয়"><span class="badge-tag badge-teal">${row.cat}</span></td><td data-label="তথ্য / প্রশ্ন">${row.fact}</td><td data-label="উত্তর / মান"><strong>${row.ans}</strong></td></tr>`;
+        }).join('');
+      }
+      if (countEl) {
+        countEl.textContent = `মোট ${toBnNum(filtered.length)}টি তথ্য প্রদর্শিত হচ্ছে`;
+      }
+    }
+
+    // Flashcards Data (14 cards across all 6 modules)
+    var flashcardsData = [
+      { id: 1, topic: `পরিবর্তন`, q: `তাপ দিয়ে মোম গলানো এবং লোহাকে চুম্বকে পরিণত করা — কোন ধরনের পরিবর্তন?`, a: `ভৌত পরিবর্তন — কারণ এখানে পদার্থের কেবল আকার বা ভৌত অবস্থা বদলায়, কোনো নতুন পদার্থ উৎপন্ন হয় না।` },
+      { id: 2, topic: `পরিবর্তন`, q: `লোহায় মরিচা ধরা এবং দুধ ছানায় পরিণত হওয়া — কেন রাসায়নিক পরিবর্তন?`, a: `কারণ উভয় ক্ষেত্রেই সম্পূর্ণ ভিন্ন ধর্মবিশিষ্ট নতুন পদার্থ (পানিযুক্ত ফেরিক অক্সাইড, ছানা) সৃষ্টি হয়।` },
+      { id: 3, topic: `বিক্রিয়ার শ্রেণি`, q: `হেবার পদ্ধতিতে অ্যামোনিয়া উৎপাদন ও কার্বনের দহন বিক্রিয়ায় ΔH-এর মান কত?`, a: `হেবার পদ্ধতি: ΔH = -৯২ kJ/mol; কার্বন দহন: ΔH = -৩৯৩.৫ kJ/mol। উভয়ই তাপোৎপাদী বিক্রিয়া।` },
+      { id: 4, topic: `বিক্রিয়ার শ্রেণি`, q: `প্রশমন ও অধঃক্ষেপণ বিক্রিয়াকে কেন নন-রেডক্স বিক্রিয়া বলা হয়?`, a: `কারণ এগুলোতে কোনো মৌলের ইলেকট্রনের আদান-প্রদান বা জারণ সংখ্যার পরিবর্তন ঘটে না। প্রশমন তাপ = ৫৭.৩৪ kJ/mol।` },
+      { id: 5, topic: `জারণ-বিজারণ`, q: `জারণ ও বিজারণ কোন ইলেকট্রোডে ঘটে এবং জারক-বিজারকের ভূমিকা কী?`, a: `অ্যানোডে জারণ ঘটে (বিজারক ইলেকট্রন ত্যাগ করে নিজে জারিত হয়); ক্যাথোডে বিজারণ ঘটে (জারক ইলেকট্রন গ্রহণ করে নিজে বিজারিত হয়)।` },
+      { id: 6, topic: `জারণ-বিজারণ`, q: `H₂O₂ এবং KO₂-তে অক্সিজেনের জারণ সংখ্যা কত?`, a: `পার-অক্সাইড H₂O₂-তে অক্সিজেনের জারণ সংখ্যা -১ এবং সুপার-অক্সাইড KO₂-তে -১/২ (সাধারণ অক্সাইডে -২)।` },
+      { id: 7, topic: `জারণ-বিজারণ`, q: `K₂Cr₂O₇-এ Cr এবং H₂SO₄-এ S-এর জারণ সংখ্যা কত?`, a: `উভয় ক্ষেত্রেই +৬। (K₂Cr₂O₇: ২ + ২x - ১৪ = ০ ⇒ x = +৬; H₂SO₄: ২ + x - ৮ = ০ ⇒ x = +৬)` },
+      { id: 8, topic: `বন্ধন ও দ্রবণীয়তা`, q: `কোন নিষ্ক্রিয় গ্যাসের শেষ কক্ষপথে অষ্টক পূর্ণ থাকে না?`, a: `হিলিয়াম (He, পারমাণবিক সংখ্যা ২) — এর শেষ কক্ষপথে ২টি ইলেকট্রন অর্থাৎ দ্বিত্ব পূর্ণ থাকে।` },
+      { id: 9, topic: `বন্ধন ও দ্রবণীয়তা`, q: `“হাইড্রোক্লোরিক মূলক (HCl)” নিয়ে সঠিক তথ্য কী এবং ধনাত্মক যৌগমূলক কোনগুলো?`, a: `HCl একটি নিরপেক্ষ অণু, কোনো মূলক নয়; সঠিক -১ মূলক হলো ক্লোরাইড (Cl⁻)। ধনাত্মক যৌগমূলক: অ্যামোনিয়াম (NH₄⁺) ও ফসফোনিয়াম (PH₄⁺)।` },
+      { id: 10, topic: `বন্ধন ও দ্রবণীয়তা`, q: `রাসায়নিক বন্ধনের শক্তিমাত্রার সঠিক ক্রম কী এবং NaCl কেলাসের আকৃতি কেমন?`, a: `আয়নিক > সমযোজী > হাইড্রোজেন বন্ধন > ভ্যান ডার ওয়ালস বল। NaCl কেলাস পৃষ্ঠকেন্দ্রিক ঘনকাকৃতির (৪৫তম বিসিএস)।` },
+      { id: 11, topic: `তড়িৎ রসায়ন`, q: `শুষ্ক কোষ (ড্রাই সেল)-এর EMF কত এবং ক্যাথোডের বিক্রিয়ায় MnO₂ নিয়ে সংশোধন কী?`, a: `EMF = ১.৫ ভোল্ট। Zn অ্যানোড ও কার্বন দণ্ড ক্যাথোড। পিডিএফে “2MnO₄” ভুল লেখা ছিল; সঠিক ক্যাথোড বিক্রিয়ক MnO₂।` },
+      { id: 12, topic: `তড়িৎ রসায়ন`, q: `আরহেনিয়াসের বিয়োজন তত্ত্ব ও আয়োডিন আবিষ্কার নিয়ে সংশোধিত তথ্য কী?`, a: `আরহেনিয়াস ১৮৮১ নয়, ১৮৮৪ সালে বিয়োজন তত্ত্ব প্রকাশ করেন। আয়োডিন ডেভি নয়, ১৮১১ সালে বার্নার্ড কুর্তোয়া আবিষ্কার করেন।` },
+      { id: 13, topic: `তড়িৎ রসায়ন`, q: `বক্সাইট থেকে অ্যালুমিনিয়াম নিষ্কাশনে কোন পদ্ধতি ও গলনাঙ্ক হ্রাসকারী পদার্থ ব্যবহৃত হয়?`, a: `হল-হেরোল্ট পদ্ধতি (১৮৮৬); গলিত ক্রায়োলাইট (Na₃AlF₆) ব্যবহার করে অ্যালুমিনার গলনাঙ্ক কমানো হয়।` },
+      { id: 14, topic: `বাস্তব জীবন ও প্রভাবক`, q: `পিঁপড়া/মৌমাছির কামড়ে চুন লাগানো হয় কেন এবং হেবার পদ্ধতিতে Mo-এর কাজ কী?`, a: `হুলের ফরমিক অ্যাসিডকে ক্ষারক (চুন) প্রশমিত করে। হেবার পদ্ধতিতে মলিবডেনাম (Mo) আয়রন (Fe) প্রভাবকের সহায়ক বা প্রোমোটার হিসেবে কাজ করে।` },
+      { id: 15, topic: `বাস্তব জীবন ও প্রভাবক`, q: `লোহাতে মরিচা ধরার বিক্রিয়াটি লেখো — মরিচার সংকেত কী?`, a: `4Fe + 3O₂ + 6H₂O → 4Fe(OH)₃; 2Fe(OH)₃ → Fe₂O₃·nH₂O — পানিযুক্ত ফেরিক অক্সাইডই মরিচা।` }
+
+    ];
+
+    var currentFlashcards = flashcardsData.slice();
+    var fcIdx = 0;
+    var fcFlipped = false;
+
+    function updateMasteredUI() {
+      var el = document.getElementById('fc-mastered-count');
+      if (el) {
+        el.textContent = `${toBnNum(appState.masteredIds.length)} / ${toBnNum(flashcardsData.length)}`;
+      }
+    }
+
+    function renderFlashcard() {
+      var btn = document.getElementById('flashcard-btn');
+      var topicBadge = document.getElementById('fc-topic-badge');
+      var sideLabel = document.getElementById('fc-side-label');
+      var content = document.getElementById('fc-content');
+      var indexLabel = document.getElementById('fc-index-label');
+      var statusBadge = document.getElementById('fc-status-badge');
+      var masterBtn = document.getElementById('fc-master-btn');
+      var prevBtn = document.getElementById('fc-prev-btn');
+      var nextBtn = document.getElementById('fc-next-btn');
+
+      if (!currentFlashcards.length || !content) return;
+      var card = currentFlashcards[fcIdx];
+      var isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+
+      if (btn) {
+        if (fcFlipped) btn.classList.add('flipped');
+        else btn.classList.remove('flipped');
+      }
+      if (topicBadge) topicBadge.textContent = card.topic;
+      if (sideLabel) sideLabel.textContent = fcFlipped ? `উত্তর ও ব্যাখ্যা (ক্লিক করে প্রশ্নে ফিরুন)` : `প্রশ্ন (ক্লিক করে উত্তর দেখুন)`;
+      content.textContent = fcFlipped ? card.a : card.q;
+      if (indexLabel) indexLabel.textContent = `কার্ড ${toBnNum(fcIdx + 1)} / ${toBnNum(currentFlashcards.length)}`;
+      if (statusBadge) {
+        statusBadge.textContent = isMastered ? `আয়ত্ত হয়েছে` : `অনুশীলন চলছে`;
+        statusBadge.className = isMastered ? 'badge-tag badge-positive' : 'badge-tag';
+      }
+      if (masterBtn) {
+        masterBtn.textContent = isMastered ? `আয়ত্ত তালিকা থেকে সরান` : `আয়ত্ত হয়েছে হিসেবে চিহ্নিত করুন`;
+      }
+      if (prevBtn) prevBtn.disabled = fcIdx === 0;
+      if (nextBtn) nextBtn.disabled = fcIdx === currentFlashcards.length - 1;
+      updateMasteredUI();
+    }
+
+    function filterFlashcards() {
+      var sel = document.getElementById('fc-topic-filter');
+      var topic = sel ? sel.value : 'all';
+      currentFlashcards = topic === 'all'
+        ? flashcardsData.slice()
+        : flashcardsData.filter(function(c) { return c.topic === topic; });
+      fcIdx = 0;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function flipFlashcard() {
+      fcFlipped = !fcFlipped;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      if (fcIdx > 0) {
+        fcIdx--;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+    }
+
+    function nextFlashcard() {
+      if (fcIdx < currentFlashcards.length - 1) {
+        fcIdx++;
+        fcFlipped = false;
+        renderFlashcard();
+      }
+    }
+
+    function toggleMastered() {
+      if (!currentFlashcards.length) return;
+      var cardId = currentFlashcards[fcIdx].id;
+      var pos = appState.masteredIds.indexOf(cardId);
+      if (pos === -1) {
+        appState.masteredIds.push(cardId);
+      } else {
+        appState.masteredIds.splice(pos, 1);
+      }
+      renderFlashcard();
+      saveAppState();
+    }
+
+    // 20-Question BCS MCQ Quiz (evenly distributed across all 6 topics)
+    var quizQuestions = [
+      // Topic 1: পরিবর্তন (3)
+      {
+        topic: `ভৌত ও রাসায়নিক পরিবর্তন`,
+        q: `নিচের কোনটি রাসায়নিক পরিবর্তন?`,
+        opts: [`তাপ দিয়ে মোম গলানো`, `লোহাকে চুম্বকে পরিণত করা`, `লোহায় মরিচা ধরা`, `চিনিকে পানিতে দ্রবীভূত করা`],
+        ans: 2,
+        exp: `লোহায় মরিচা ধরায় পানিযুক্ত ফেরিক অক্সাইড (Fe₂O₃·nH₂O) নামে সম্পূর্ণ নতুন পদার্থ তৈরি হয়, তাই এটি রাসায়নিক পরিবর্তন। বাকি তিনটি ভৌত পরিবর্তন।`
+      },
+      {
+        topic: `ভৌত ও রাসায়নিক পরিবর্তন`,
+        q: `বিসিএস সাধারণ বিজ্ঞানের প্রশ্নে পদার্থ ও এর যৌগসমূহ অংশ থেকে প্রতি পরীক্ষায় গড়ে কয়টি প্রশ্ন আসে?`,
+        opts: [`১টি`, `৩টি`, `৮টি`, `১০টি`],
+        ans: 1,
+        exp: `প্রদত্ত বিশ্লেষণ অনুযায়ী প্রতি বিসিএসে গড়ে ৩টি প্রশ্ন আসে (৪৫তম বিসিএসে ৬টি, ৪১তমে ৪টি এবং ৪৬তম বিসিএসে ২টি এসেছে)।`
+      },
+      {
+        topic: `ভৌত ও রাসায়নিক পরিবর্তন`,
+        q: `নিচের কোনটি ভৌত পরিবর্তনের বৈশিষ্ট্য?`,
+        opts: [`সম্পূর্ণ ভিন্ন ধর্মবিশিষ্ট নতুন পদার্থ সৃষ্টি হয়`, `কেবল পদার্থের অবস্থা বা আকার পরিবর্তিত হয়, নতুন পদার্থ তৈরি হয় না`, `সর্বদা তাপ উৎপন্ন হয়`, `ইলেকট্রন আদান-প্রদান বাধ্যতামূলক`],
+        ans: 1,
+        exp: `ভৌত পরিবর্তনে নতুন পদার্থ উৎপন্ন হয় না (যেমন পানিকে বাষ্পে বা বরফে পরিণত করা)।`
+      },
+      // Topic 2: বিক্রিয়ার শ্রেণি (3)
+      {
+        topic: `বিক্রিয়ার শ্রেণিবিভাগ`,
+        q: `নিচের কোনটির ΔH ঋণাত্মক (তাপোৎপাদী বিক্রিয়া)?`,
+        opts: [`নাইট্রোজেন ও অক্সিজেন থেকে NO তৈরি (+১৮০ kJ/mol)`, `চুনাপাথরের তাপীয় বিয়োজন`, `দহন তাপ (C + O₂ → CO₂)`, `পানির তড়িৎ বিশ্লেষণ`],
+        ans: 2,
+        exp: `দহন বিক্রিয়া তাপোৎপাদী হওয়ায় দহন তাপের ΔH ঋণাত্মক হয় (কার্বন দহনে ΔH = -৩৯৩.৫ kJ/mol)।`
+      },
+      {
+        topic: `বিক্রিয়ার শ্রেণিবিভাগ`,
+        q: `নিচের কোন রাসায়নিক বিক্রিয়ায় ইলেকট্রন আদান-প্রদান ঘটে না?`,
+        opts: [`দহন বিক্রিয়া`, `প্রতিস্থাপন বিক্রিয়া`, `প্রশমন বিক্রিয়া`, `সংযোজন বিক্রিয়া`],
+        ans: 2,
+        exp: `প্রশমন ও অধঃক্ষেপণ হলো নন-রেডক্স বিক্রিয়া — এগুলোতে ইলেকট্রনের আদান-প্রদান ঘটে না। প্রশমন তাপ হলো ৫৭.৩৪ kJ/mol।`
+      },
+      {
+        topic: `বিক্রিয়ার শ্রেণিবিভাগ`,
+        q: `NH₄CNO (অ্যামোনিয়াম সায়ানেট) → H₂N-CO-NH₂ (ইউরিয়া) — এটি কোন ধরনের বিক্রিয়া?`,
+        opts: [`সমাণুকরণ (Isomerisation)`, `পানিযোজন (Hydration)`, `পলিমারকরণ (Polymerization)`, `প্রতিস্থাপন (Displacement)`],
+        ans: 0,
+        exp: `একটি যৌগের অণু পুনর্বিন্যস্ত হয়ে একই আণবিক সংকেতের ভিন্ন গঠনের যৌগে (ইউরিয়া) পরিণত হলে তাকে সমাণুকরণ বিক্রিয়া বলে।`
+      },
+      // Topic 3: জারণ-বিজারণ ও সংখ্যা (4)
+      {
+        topic: `জারণ-বিজারণ ও সংখ্যা`,
+        q: `জারণ প্রক্রিয়া কোন তড়িৎদ্বারে সম্পন্ন হয় এবং এতে কী ঘটে? [৪১তম ও ৩১তম বিসিএস]`,
+        opts: [`ক্যাথোডে; ইলেকট্রন গ্রহণ`, `অ্যানোডে; ইলেকট্রন বর্জন`, `ক্যাথোডে; ইলেকট্রন বর্জন`, `অ্যানোডে; ইলেকট্রন গ্রহণ`],
+        ans: 1,
+        exp: `জারণ মানে ইলেকট্রন বর্জন বা ত্যাগ, এবং এটি সর্বদা অ্যানোডে সংঘটিত হয়।`
+      },
+      {
+        topic: `জারণ-বিজারণ ও সংখ্যা`,
+        q: `নিচের কোনটি জারক পদার্থ নয়? [৩৭তম বিসিএস]`,
+        opts: [`অক্সিজেন`, `ক্লোরিন`, `হাইড্রোজেন`, `ব্রোমিন`],
+        ans: 2,
+        exp: `হাইড্রোজেন ইলেকট্রন দান করে, তাই এটি বিজারক পদার্থ (জারক নয়)। অক্সিজেন, ক্লোরিন ও ব্রোমিন জারক পদার্থ।`
+      },
+      {
+        topic: `জারণ-বিজারণ ও সংখ্যা`,
+        q: `H₂O₂ যৌগে অক্সিজেনের জারণ সংখ্যা কত?`,
+        opts: [`-২`, `-১`, `-১/২`, `+১`],
+        ans: 1,
+        exp: `সাধারণ অক্সাইডে O-এর জারণ সংখ্যা -২ হলেও পার-অক্সাইডে (H₂O₂, K₂O₂) -১ এবং সুপার-অক্সাইডে (KO₂) -১/২ হয়।`
+      },
+      {
+        topic: `জারণ-বিজারণ ও সংখ্যা`,
+        q: `K₂Cr₂O₇-এ ক্রোমিয়াম (Cr)-এর জারণ সংখ্যা কত?`,
+        opts: [`+৩`, `+৪`, `+৬`, `+৭`],
+        ans: 2,
+        exp: `(+১×২) + ২x + (-২×৭) = ০ ⇒ ২x = ১২ ⇒ x = +৬।`
+      },
+      // Topic 4: বন্ধন ও দ্রবণীয়তা (4)
+      {
+        topic: `বন্ধন ও দ্রবণীয়তা`,
+        q: `সোডিয়াম ক্লোরাইডের (NaCl) কেলাসের গঠন কিরূপ? [৪৫তম বিসিএস]`,
+        opts: [`পৃষ্ঠকেন্দ্রিক ঘনকাকৃতির`, `দেহ-কেন্দ্রিক ঘনাকার`, `সংবদ্ধ ষড়কৌণিক`, `ত্রিকোণীয় পিরামিডীয়`],
+        ans: 0,
+        exp: `Na⁺ এবং Cl⁻ আয়ন অসংখ্য অষ্টতলক কেলাস জালের ভেতরে বিন্যস্ত হয়ে পৃষ্ঠকেন্দ্রিক ঘনকাকৃতির কেলাস গঠন করে।`
+      },
+      {
+        topic: `বন্ধন ও দ্রবণীয়তা`,
+        q: `কোন নিষ্ক্রিয় গ্যাসের শেষ কক্ষপথে অষ্টক পূর্ণ থাকে না?`,
+        opts: [`নিয়ন (Ne)`, `আর্গন (Ar)`, `হিলিয়াম (He)`, `জেনন (Xe)`],
+        ans: 2,
+        exp: `হিলিয়ামের পারমাণবিক সংখ্যা ২, তাই এর শেষ কক্ষপথে ৮টি নয়, ২টি ইলেকট্রন (দ্বিত্ব) থাকে।`
+      },
+      {
+        topic: `বন্ধন ও দ্রবণীয়তা`,
+        q: `ফেরাস ক্লোরাইডে (FeCl₂) আয়রনের সক্রিয় যোজ্যতা ২ হলে এর সুপ্ত যোজ্যতা কত?`,
+        opts: [`০`, `১`, `২`, `৩`],
+        ans: 1,
+        exp: `সুপ্ত যোজ্যতা = সর্বোচ্চ যোজ্যতা − সক্রিয় যোজ্যতা। আয়রনের সর্বোচ্চ যোজ্যতা ৩, তাই সুপ্ত যোজ্যতা = ৩ − ২ = ১।`
+      },
+      {
+        topic: `বন্ধন ও দ্রবণীয়তা`,
+        q: `বন্ধনের শক্তিমাত্রার সঠিক ক্রম কোনটি?`,
+        opts: [`সমযোজী > আয়নিক > হাইড্রোজেন > ভ্যান ডার ওয়ালস বল`, `আয়নিক > সমযোজী > হাইড্রোজেন > ভ্যান ডার ওয়ালস বল`, `হাইড্রোজেন > আয়নিক > সমযোজী > ভ্যান ডার ওয়ালস বল`, `আয়নিক > হাইড্রোজেন > সমযোজী > ভ্যান ডার ওয়ালস বল`],
+        ans: 1,
+        exp: `আয়নিক বন্ধন সবচেয়ে শক্তিশালী, এরপর সমযোজী, তারপর হাইড্রোজেন বন্ধন এবং সবচেয়ে দুর্বল ভ্যান ডার ওয়ালস বল।`
+      },
+      // Topic 5: তড়িৎ রসায়ন (4)
+      {
+        topic: `তড়িৎ রসায়ন`,
+        q: `সাধারণ ড্রাই সেলে ইলেকট্রোড হিসেবে কোন দুটি থাকে? [১০ম বিসিএস]`,
+        opts: [`তামার দণ্ড ও জিংকের দণ্ড`, `কার্বন দণ্ড ও জিংকের কৌটা`, `তামার পাত ও জিংকের পাত`, `সীসার দণ্ড ও কার্বন কৌটা`],
+        ans: 1,
+        exp: `ড্রাই সেলে ধাতব জিংকের কৌটা অ্যানোড (ইলেকট্রন দান করে) এবং মাঝের কার্বন দণ্ড ক্যাথোড হিসেবে কাজ করে। এর EMF ১.৫ ভোল্ট।`
+      },
+      {
+        topic: `তড়িৎ রসায়ন`,
+        q: `শুষ্ক কোষের ক্যাথোডের বিক্রিয়ায় সঠিক বিক্রিয়ক কোনটি এবং মোটরগাড়ির ব্যাটারিতে কোন অ্যাসিড থাকে?`,
+        opts: [`MnO₄ ও নাইট্রিক অ্যাসিড`, `MnO₂ ও সালফিউরিক অ্যাসিড`, `MnO₂ ও হাইড্রোক্লোরিক অ্যাসিড`, `ZnCl₂ ও অ্যামোনিয়াম ক্লোরাইড`],
+        ans: 1,
+        exp: `শুষ্ক কোষের ক্যাথোডে MnO₂ (ম্যাংগানিজ ডাই-অক্সাইড; MnO₄ নয়) থাকে এবং গাড়ির লেড-অ্যাসিড ব্যাটারিতে সালফিউরিক অ্যাসিড (H₂SO₄) ব্যবহৃত হয়।`
+      },
+      {
+        topic: `তড়িৎ রসায়ন`,
+        q: `তড়িৎ বিশ্লেষ্য বিয়োজন তত্ত্ব নিয়ে আরহেনিয়াসের সঠিক সাল ও আয়োডিনের আবিষ্কারক কে?`,
+        opts: [`১৮৮১ সাল ও হামফ্রি ডেভি`, `১৮৮৪ সাল ও বার্নার্ড কুর্তোয়া (১৮১১)`, `১৮৩২ সাল ও মাইকেল ফ্যারাডে`, `১৮৬৬ সাল ও জর্জ লেকলাঞ্চি`],
+        ans: 1,
+        exp: `সংশোধিত তথ্য অনুযায়ী আরহেনিয়াস ১৮৮৪ সালে বিয়োজন তত্ত্ব দেন এবং আয়োডিন ডেভি নয়, ১৮১১ সালে বার্নার্ড কুর্তোয়া আবিষ্কার করেন।`
+      },
+      {
+        topic: `তড়িৎ রসায়ন`,
+        q: `লোহাকে গ্যালভানাইজিং করতে কোন ধাতু ব্যবহৃত হয় এবং নিচের কোনটি সেকেন্ডারি কোষ?`,
+        opts: [`দস্তা (জিংক) ও ড্যানিয়েল কোষ`, `তামা ও শুষ্ক কোষ`, `দস্তা (জিংক) ও লেড-অ্যাসিড সঞ্চয়ী কোষ`, `নিকেল ও লেকলাঞ্চি কোষ`],
+        ans: 2,
+        exp: `লোহার ওপর জিংক (দস্তা) প্রলেপ দেওয়াকে গ্যালভানাইজিং বলে। লেড-অ্যাসিড কোষ রিচার্জেবল সেকেন্ডারি কোষ; ড্যানিয়েল, ড্রাই ও লেকলাঞ্চি প্রাইমারি কোষ।`
+      },
+      // Topic 6: বাস্তব জীবন ও প্রভাবক (2)
+      {
+        topic: `বাস্তব জীবন ও প্রভাবক`,
+        q: `হেবার পদ্ধতিতে অ্যামোনিয়া উৎপাদনে আয়রন (Fe) প্রভাবকের সহায়ক (প্রোমোটার) হিসেবে কী কাজ করে?`,
+        opts: [`ম্যাংগানিজ ডাই-অক্সাইড (MnO₂)`, `মলিবডেনাম (Mo)`, `ফসফরিক অ্যাসিড (H₃PO₄)`, `আর্সেনিক অক্সাইড (As₂O₃)`],
+        ans: 1,
+        exp: `হেবার পদ্ধতিতে Mo হলো Fe প্রভাবকের সহায়ক। MnO₂ ধনাত্মক প্রভাবক, H₃PO₄ ঋণাত্মক প্রভাবক এবং As₂O₃ প্রভাবক বিষ।`
+      },
+      {
+        topic: `বাস্তব জীবন ও প্রভাবক`,
+        q: `পিঁপড়া বা মৌমাছির কামড়ের জ্বালা নিরাময়ে চুন লাগানো হয় কেন?`,
+        opts: [`হুলের ফরমিক অ্যাসিড ক্ষারক চুনের সাথে প্রশমন বিক্রিয়া করে`, `চুন অক্সিজেনের সাথে জারিত হয়ে আস্তরণ তৈরি করে`, `হুলের ক্ষারক চুনের অ্যাসিডের সাথে যুক্ত হয়`, `এটি একটি তাপহারী বিয়োজন বিক্রিয়া ঘটায়`],
+        ans: 0,
+        exp: `পিঁপড়া বা মৌমাছির হুলে ফরমিক অ্যাসিড থাকে, যা ক্ষারক (চুন)-এর সাথে প্রশমন বিক্রিয়ার মাধ্যমে প্রশমিত হয়ে জ্বালা কমায়।`
+      },
+
+    ];
+
+    var quizIdx = 0;
+    var quizScore = 0;
+    var quizAnswered = false;
+    var topicStats = {};
+
+    function updateBestScoreUI() {
+      var bestEl = document.getElementById('quiz-best-record');
+      if (bestEl) {
+        bestEl.textContent = appState.bestQuizScore !== null
+          ? `সর্বোচ্চ সংরক্ষিত স্কোর: ${toBnNum(appState.bestQuizScore)} / ${toBnNum(quizQuestions.length)}`
+          : `সর্বোচ্চ স্কোর: এখনও পরীক্ষা দেওয়া হয়নি`;
+      }
+    }
+
+    
+    var sciQuizAnswers = {};
+    var sciReplaying = false;
+function renderQuizQuestion() {
+      var activeBox = document.getElementById('quiz-active-box');
+      var resultBox = document.getElementById('quiz-result-box');
+      var topicTag = document.getElementById('quiz-topic-tag');
+      var counterEl = document.getElementById('quiz-counter');
+      var scoreBadge = document.getElementById('quiz-score-badge');
+      var progressBar = document.getElementById('quiz-progress-bar');
+      var qText = document.getElementById('quiz-question-text');
+      var optsList = document.getElementById('quiz-options-list');
+      var feedbackBox = document.getElementById('quiz-feedback-box');
+      var nextBtn = document.getElementById('quiz-next-btn');
+      var sciPrevBtn = document.getElementById('quiz-prev-btn');
+      if (sciPrevBtn) sciPrevBtn.disabled = (quizIdx === 0);
+
+      if (!activeBox || !qText || !optsList) return;
+      activeBox.style.display = 'block';
+      if (resultBox) resultBox.style.display = 'none';
+
+      var qObj = quizQuestions[quizIdx];
+      quizAnswered = false;
+
+      if (topicTag) topicTag.textContent = qObj.topic;
+      if (counterEl) counterEl.textContent = `প্রশ্ন ${toBnNum(quizIdx + 1)} / ${toBnNum(quizQuestions.length)}`;
+      if (scoreBadge) scoreBadge.textContent = `সঠিক: ${toBnNum(quizScore)}`;
+      if (progressBar) progressBar.style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+      qText.textContent = `${toBnNum(quizIdx + 1)}. ${qObj.q}`;
+
+      if (feedbackBox) {
+        feedbackBox.className = 'quiz-feedback';
+        feedbackBox.innerHTML = '';
+      }
+      if (nextBtn) {
+        nextBtn.disabled = true;
+        nextBtn.textContent = quizIdx === quizQuestions.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+
+      var optLetters = ['ক', 'খ', 'গ', 'ঘ'];
+      optsList.innerHTML = qObj.opts.map(function(opt, idx) {
+        return `<button type="button" class="quiz-option" data-opt-idx="${idx}" onclick="selectQuizOption(${idx})"><span class="index-num">${optLetters[idx]}</span><span>${opt}</span></button>`;
+      }).join('');
+
+      updateBestScoreUI();
+    
+      var _sa = sciQuizAnswers[quizIdx];
+      if (_sa !== undefined) { sciReplaying = true; selectQuizOption(_sa); sciReplaying = false; }
+}
+
+    function selectQuizOption(selectedIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      sciQuizAnswers[quizIdx] = selectedIdx;
+      var qObj = quizQuestions[quizIdx];
+      var isCorrect = selectedIdx === qObj.ans;
+
+      if (!topicStats[qObj.topic]) {
+        topicStats[qObj.topic] = { total: 0, correct: 0 };
+      }
+      if (!sciReplaying) topicStats[qObj.topic].total += 1;
+      if (isCorrect) {
+        if (!sciReplaying) quizScore += 1;
+        if (!sciReplaying) topicStats[qObj.topic].correct += 1;
+      }
+
+      var optsList = document.getElementById('quiz-options-list');
+      if (optsList) {
+        var btns = optsList.querySelectorAll('.quiz-option');
+        btns.forEach(function(b, i) {
+          b.disabled = true;
+          if (i === qObj.ans) b.classList.add('correct');
+          else if (i === selectedIdx && !isCorrect) b.classList.add('wrong');
+        });
+      }
+
+      var scoreBadge = document.getElementById('quiz-score-badge');
+      if (scoreBadge) scoreBadge.textContent = `সঠিক: ${toBnNum(quizScore)}`;
+
+      var feedbackBox = document.getElementById('quiz-feedback-box');
+      if (feedbackBox) {
+        feedbackBox.className = `quiz-feedback show ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+        feedbackBox.innerHTML = `<strong>${isCorrect ? 'সঠিক উত্তর!' : 'ভুল উত্তর।'}</strong> ${qObj.exp}`;
+      }
+
+      var nextBtn = document.getElementById('quiz-next-btn');
+      if (nextBtn) nextBtn.disabled = false;
+    }
+
+    function nextQuizQuestion() {
+      if (quizIdx < quizQuestions.length - 1) {
+        quizIdx++;
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+    function prevQuizQuestion() {
+      if (quizIdx >= quizQuestions.length) { quizIdx = quizQuestions.length - 1; }
+      else if (quizIdx > 0) { quizIdx--; }
+      else { return; }
+      renderQuizQuestion();
+    }
+
+
+    function showQuizResults() {
+      var activeBox = document.getElementById('quiz-active-box');
+      var resultBox = document.getElementById('quiz-result-box');
+      var headline = document.getElementById('quiz-final-headline');
+      var summary = document.getElementById('quiz-final-summary');
+      var breakdownList = document.getElementById('quiz-breakdown-list');
+
+      if (activeBox) activeBox.style.display = 'none';
+      if (resultBox) resultBox.style.display = 'block';
+
+      if (appState.bestQuizScore === null || quizScore > appState.bestQuizScore) {
+        appState.bestQuizScore = quizScore;
+        saveAppState();
+      }
+
+      var pct = Math.round((quizScore / quizQuestions.length) * 100);
+      if (headline) headline.textContent = `মোট স্কোর: ${toBnNum(quizScore)} / ${toBnNum(quizQuestions.length)} (${toBnNum(pct)}%)`;
+      if (summary) {
+        if (pct >= 80) summary.textContent = `চমৎকার প্রস্তুতি! বিসিএসের জন্য রাসায়নিক বিক্রিয়া ও তড়িৎ রসায়নের মূল ধারণাগুলো আপনার ভালোভাবে আয়ত্ত হয়েছে।`;
+        else if (pct >= 55) summary.textContent = `ভালো অগ্রগতি হয়েছে। নিচের দুর্বল অধ্যায়গুলোর ফ্ল্যাশকার্ড ও তথ্যভাণ্ডার আরেকবার দেখে নিন।`;
+        else summary.textContent = `আরও অনুশীলন প্রয়োজন। বিশেষ করে জারণ-বিজারণ, সংশোধিত তথ্য ও তড়িৎ কোষ অংশগুলো পুনরায় পড়ুন।`;
+      }
+
+      if (breakdownList) {
+        var html = '';
+        Object.keys(topicStats).forEach(function(t) {
+          var st = topicStats[t];
+          var tPct = Math.round((st.correct / st.total) * 100);
+          html += `<div class="breakdown-row"><strong>${t}</strong><span class="dossier-meta">${toBnNum(st.correct)} / ${toBnNum(st.total)} (${toBnNum(tPct)}%)</span><div class="breakdown-track"><div class="breakdown-fill" style="width:${tPct}%"></div></div></div>`;
+        });
+        breakdownList.innerHTML = html;
+      }
+    }
+
+    function restartQuiz() {
+      quizIdx = 0;
+      quizScore = 0;
+      topicStats = {};
+      renderQuizQuestion();
+    }
+
+    // Scroll Progress & Active Section Chip Tracking
+    function initScrollTracking() {
+      var progressFill = document.getElementById('reading-progress');
+      window.addEventListener('scroll', function() {
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        if (progressFill) progressFill.style.width = pct + '%';
+      }, { passive: true });
+
+      var chips = document.querySelectorAll('.nav-chip');
+      var sections = document.querySelectorAll('.study-section');
+      if ('IntersectionObserver' in window && sections.length) {
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              var targetHref = '#' + entry.target.id;
+              chips.forEach(function(c) {
+                if (c.getAttribute('href') === targetHref) c.classList.add('active');
+                else c.classList.remove('active');
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+        sections.forEach(function(s) { observer.observe(s); });
+      }
+    }
+
+    // Initialize App
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme === 'dark' || saved.theme === 'light') appState.theme = saved.theme;
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (typeof saved.bestQuizScore === 'number') appState.bestQuizScore = saved.bestQuizScore;
+          }
+        }
+      } catch (e) {
+        // Fallback safely
+      }
+
+      applyTheme(appState.theme);
+      showOxidationExample('H2SO4', document.querySelector('#ox-buttons .tab-btn'));
+      filterFacts();
+      renderFlashcard();
+      renderQuizQuestion();
+      initScrollTracking();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

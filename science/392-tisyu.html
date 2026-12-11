@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="briefing">
+<title>টিস্যু</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing style tokens: warm stone-white paper + petrol-slate + signal gold */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #4f5257;
+
+  --outline: #17181a;
+  --outline-variant: #dedad0;
+
+  --primary: #17181a;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --secondary-soft: #e6f0f3;
+  --on-secondary: #ffffff;
+  --tertiary: #785008;
+  --tertiary-soft: #fbf3dc;
+  --error: #b42318;
+  --error-soft: #fdecea;
+  --on-error: #ffffff;
+
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* 2. Requested Bengali typography stack (Google Fonts + local fallback for Maateen faces) */
+  --font-headline: 'Noto Serif Bengali', serif;
+  --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+  --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+  --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-digits: 'Noto Sans Bengali', sans-serif;
+
+  --rounded: 0.375rem;
+  --rounded-lg: 0.5rem;
+  --rounded-full: 9999px;
+
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --badge-radius: 3px;
+  --shadow-subtle: 0 2px 10px rgba(23, 24, 26, 0.04);
+  --shadow-card: 0 4px 18px rgba(23, 24, 26, 0.06);
+
+  /* 3. Shared semantic, focus, type scale, spacing & motion */
+  --positive: #1f6b47;
+  --positive-soft: #e6f4ec;
+  --warning: #8f580a;
+  --warning-soft: #fdf2dc;
+  --focus: #1f4e5f;
+
+  --display-size: clamp(2rem, 1.4rem + 2.4vw, 3.125rem);
+  --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+  --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+  --body-size: clamp(1.03rem, 0.98rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* SVG schematic colors */
+  --svg-bg: #fcfbf8;
+  --svg-cell-wall: #2b6e52;
+  --svg-cell-fill: #e7f3ec;
+  --svg-lignin: #8f580a;
+  --svg-xylem: #b84a39;
+  --svg-phloem: #1f4e5f;
+  --svg-cambium: #d99000;
+  --svg-nucleus: #1f4e5f;
+  --svg-neuron: #2c4c63;
+  --svg-myelin: #e9dec2;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121417;
+  --surface-container-low: #181b1f;
+  --surface-container: #20242a;
+  --surface-container-high: #2a2f37;
+
+  --on-surface: #f2f0ea;
+  --on-surface-variant: #b3b9c2;
+
+  --outline: #d5d2c9;
+  --outline-variant: #313742;
+
+  --primary: #f2f0ea;
+  --on-primary: #121417;
+  --primary-container: #f2b705;
+  --on-primary-container: #121417;
+  --secondary: #7cc4e8;
+  --secondary-soft: #1a2d38;
+  --on-secondary: #121417;
+  --tertiary: #f2c45a;
+  --tertiary-soft: #2a2417;
+  --error: #f2746b;
+  --error-soft: #331919;
+  --on-error: #121417;
+
+  --positive: #5fd199;
+  --positive-soft: #152b20;
+  --warning: #f0b857;
+  --warning-soft: #2d2415;
+  --focus: #7cc4e8;
+
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-card: 0 6px 24px rgba(0, 0, 0, 0.35);
+
+  --svg-bg: #1c2026;
+  --svg-cell-wall: #63c798;
+  --svg-cell-fill: #1b3127;
+  --svg-lignin: #e4a951;
+  --svg-xylem: #ea7868;
+  --svg-phloem: #7cc4e8;
+  --svg-cambium: #f2b705;
+  --svg-nucleus: #7cc4e8;
+  --svg-neuron: #88bfe0;
+  --svg-myelin: #38352a;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+}
+header { position: static !important; }
+
+body {
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  letter-spacing: 0;
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+
+.digits {
+  font-family: var(--font-digits);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2.5px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Scroll progress bar */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--outline-variant);
+  z-index: 60;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--secondary), var(--primary-container));
+  transition: width 80ms linear;
+}
+
+/* Page wrapper */
+.page-shell {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Header / Masthead */
+.masthead {
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--section-rule);
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  display: inline-block;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--badge-radius);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.theme-toggle:hover {
+  background: var(--surface-container);
+}
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-weight: 800;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.hero-standfirst {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+.hero-intro {
+  margin: 0 0 var(--space-lg) 0;
+  max-width: 68ch;
+  color: var(--on-surface-variant);
+}
+
+/* KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.kpi-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-subtle);
+  border-top: 3px solid var(--secondary);
+}
+.kpi-card.is-highlight {
+  border-top-color: var(--primary-container);
+}
+.kpi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.kpi-value {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+  color: var(--on-surface);
+  line-height: 1.25;
+}
+.kpi-note {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin-top: var(--space-xs);
+}
+
+/* Sticky Section Chips Navigation */
+.sticky-nav {
+  position: sticky;
+  top: 4px;
+  z-index: 40;
+  background: var(--background);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-sm) 0;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.nav-scroll {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 2px;
+}
+.nav-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-chip:hover {
+  background: var(--surface-container);
+}
+.nav-chip.is-active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+}
+
+/* Main Content Sections */
+.study-section {
+  padding-top: var(--space-lg);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--outline-variant);
+  scroll-margin-top: 76px;
+}
+.study-section:last-of-type {
+  border-bottom: none;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.section-index {
+  font-family: var(--font-digits);
+  font-weight: 700;
+  font-size: var(--label-size);
+  background: var(--surface-container);
+  color: var(--secondary);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--badge-radius);
+  border: var(--card-border);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  margin: 0;
+  color: var(--on-surface);
+}
+.section-lead {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-md) 0;
+  max-width: 65ch;
+}
+
+h3, .sub-title {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  line-height: 1.35;
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+p {
+  margin: 0 0 var(--space-md) 0;
+  max-width: 68ch;
+}
+
+/* Card grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-md) 0;
+}
+.info-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-subtle);
+}
+.info-card.accent-top {
+  border-top: 3px solid var(--secondary);
+}
+.info-card.gold-top {
+  border-top: 3px solid var(--primary-container);
+}
+.card-tag {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-sm);
+}
+.card-tag.gold {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.info-card h4 {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+.info-card p:last-child, .info-card ul:last-child {
+  margin-bottom: 0;
+}
+.clean-list {
+  margin: 0 0 var(--space-md) 0;
+  padding-right: 0;
+  padding-left: 1.25rem;
+}
+.clean-list li {
+  margin-bottom: 0.4rem;
+}
+
+/* Callout boxes: High-yield exam facts & summary */
+.callout-box {
+  background: var(--surface-container);
+  border-left: 5px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-lg) 0;
+}
+.callout-box.exam-fact {
+  background: var(--tertiary-soft);
+  border-left-color: var(--primary-container);
+}
+.callout-box.summary-box {
+  background: var(--secondary-soft);
+  border-left-color: var(--secondary);
+}
+.callout-box.alert-box {
+  background: var(--warning-soft);
+  border-left-color: var(--warning);
+}
+.callout-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin-bottom: var(--space-xs);
+}
+.callout-box.summary-box .callout-head {
+  color: var(--secondary);
+}
+.callout-box.alert-box .callout-head {
+  color: var(--warning);
+}
+.callout-box p:last-child, .callout-box ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Accordions */
+.accordion-group {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+.accordion-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  color: var(--on-surface);
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: 1.06rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.accordion-trigger:hover {
+  background: var(--surface-container);
+}
+.accordion-icon {
+  flex: 0 0 auto;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  transform: rotate(180deg);
+}
+.accordion-panel {
+  padding: 0 var(--space-lg) var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+}
+.accordion-panel[hidden] {
+  display: none;
+}
+
+/* Responsive Data Tables */
+.table-wrap {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow-x: auto;
+  margin: var(--space-md) 0;
+  box-shadow: var(--shadow-subtle);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.98rem;
+}
+.data-table thead th {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: 0.8rem 1rem;
+  border-bottom: var(--section-rule);
+}
+.data-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr:hover {
+  background: var(--surface-container);
+}
+
+/* Inline SVG Figure Cards */
+.figure-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  margin: var(--space-lg) 0;
+  box-shadow: var(--shadow-subtle);
+}
+.figure-caption {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-top: var(--space-sm);
+}
+.diagram-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--rounded);
+  background: var(--svg-bg);
+}
+
+/* Search & Filter Toolbar */
+.search-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+.search-input {
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--rounded);
+  border: 1.5px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 1rem;
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.search-input:focus {
+  border-color: var(--secondary);
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+.filter-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.filter-chip:hover {
+  background: var(--surface-container-high);
+}
+.filter-chip.is-active {
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--secondary);
+}
+.result-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-sm);
+}
+
+/* Flashcards */
+.flashcard-shell {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+.flashcard-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.flashcard-stage {
+  perspective: 1100px;
+  margin: var(--space-md) 0;
+}
+.flashcard-btn {
+  width: 100%;
+  min-height: 240px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  position: relative;
+}
+.flashcard-inner {
+  display: grid;
+  width: 100%;
+  min-height: 240px;
+  transform-style: preserve-3d;
+  transition: transform 420ms var(--ease-out);
+}
+.flashcard-btn.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: var(--rounded-lg);
+  border: 1.5px solid var(--outline-variant);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.flashcard-front {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.flashcard-back {
+  background: var(--secondary-soft);
+  color: var(--on-surface);
+  border-color: var(--secondary);
+  transform: rotateY(180deg);
+}
+.flashcard-q {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+  line-height: 1.4;
+}
+.flashcard-a {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+.flashcard-hint {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.flashcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+/* Action Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--rounded);
+  border: 1px solid transparent;
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--secondary);
+  color: var(--on-secondary);
+}
+.btn-primary:hover {
+  opacity: 0.92;
+}
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+.btn-secondary:hover {
+  background: var(--surface-container-high);
+}
+.btn-success {
+  background: var(--positive-soft);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Quiz Module */
+.quiz-shell {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+.quiz-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  margin-bottom: var(--space-lg);
+}
+.quiz-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+}
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--secondary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.quiz-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+.quiz-card {
+  background: var(--background);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.quiz-q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.quiz-q-text {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: 1.12rem;
+  margin-bottom: var(--space-md);
+  color: var(--on-surface);
+}
+.quiz-options {
+  display: grid;
+  gap: 0.55rem;
+}
+.quiz-opt {
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--rounded);
+  border: 1.5px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled) {
+  background: var(--surface-container);
+  border-color: var(--secondary);
+}
+.quiz-opt.is-correct {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+  color: var(--on-surface);
+  font-weight: 600;
+}
+.quiz-opt.is-wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.quiz-opt:disabled {
+  cursor: default;
+}
+.opt-badge {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.96rem;
+  border-left: 4px solid var(--secondary);
+  background: var(--surface-container);
+}
+.quiz-feedback.ok {
+  border-left-color: var(--positive);
+  background: var(--positive-soft);
+}
+.quiz-feedback.bad {
+  border-left-color: var(--error);
+  background: var(--error-soft);
+}
+
+/* Score Breakdown Panel */
+.breakdown-panel {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  background: var(--surface-container);
+  border-radius: var(--rounded-lg);
+  border-top: 3px solid var(--primary-container);
+}
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.breakdown-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.mini-bar {
+  height: 7px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.mini-bar-fill {
+  height: 100%;
+  background: var(--secondary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+/* Footer */
+.page-footer {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--section-rule);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* Responsive mobile stacked tables & layout */
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-md) var(--space-sm) var(--space-xl);
+  }
+  .info-card, .quiz-shell, .flashcard-shell, .figure-panel {
+    padding: var(--space-md);
+  }
+  .flashcard-face {
+    padding: var(--space-lg) var(--space-md);
+  }
+  .data-table.responsive-stack thead {
+    display: none;
+  }
+  .data-table.responsive-stack,
+  .data-table.responsive-stack tbody,
+  .data-table.responsive-stack tr,
+  .data-table.responsive-stack td {
+    display: block;
+    width: 100%;
+  }
+  .data-table.responsive-stack tr {
+    border-bottom: 2px solid var(--outline-variant);
+    padding: 0.45rem 0;
+  }
+  .data-table.responsive-stack tr:last-child {
+    border-bottom: none;
+  }
+  .data-table.responsive-stack td {
+    border-bottom: none;
+    padding: 0.35rem 0.75rem;
+  }
+  .data-table.responsive-stack td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: var(--label-size);
+    color: var(--secondary);
+    margin-bottom: 0.15rem;
+  }
+  .flashcard-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .flashcard-actions .btn,
+  #fc-master-btn,
+  #quiz-retry-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-track" aria-hidden="true">
+  <div class="progress-fill" id="scroll-progress"></div>
+</div>
+
+<div class="page-shell">
+
+  <header class="masthead">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">বিসিএস সাধারণ বিজ্ঞান • জীববিজ্ঞান</span>
+        <span class="dossier-meta">কোষতত্ত্ব, উদ্ভিদ ও প্রাণী টিস্যু এবং টিস্যুতন্ত্র</span>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="রাতের মোড পরিবর্তন করুন">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span id="theme-toggle-text">রাতের মোড</span>
+      </button>
+    </div>
+
+    <h1 class="hero-title">টিস্যু</h1>
+    <p class="hero-standfirst">প্রতিটি জীবের ভেতরে লক্ষ-কোটি জীবন্ত ঘর—কোষের সমন্বয়ে কীভাবে উদ্ভিদ ও প্রাণীর টিস্যু ও টিস্যুতন্ত্র গঠিত হয়, তার সম্পূর্ণ ও পরীক্ষামুখী পাঠ।</p>
+    <p class="hero-intro">নোটবুকের পাঠ্যসূচি ও বিগত বিসিএস পরীক্ষার প্রশ্নোত্তর বিশ্লেষণের ভিত্তিতে সাজানো এই নথিতে উদ্ভিদ টিস্যু, টিস্যুতন্ত্র, প্রাণী টিস্যু, বিভ্রান্তি নিরসন, অনুসন্ধানযোগ্য তথ্যসারণি, ফ্ল্যাশকার্ড এবং ২০ প্রশ্নের অনুশীলন কুইজ একত্রে যুক্ত রয়েছে।</p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card is-highlight">
+        <div class="kpi-label">বিসিএস পরীক্ষার গুরুত্ব</div>
+        <div class="kpi-value digits">৫ বার</div>
+        <div class="kpi-note">সর্বশেষ ৫০তম বিসিএস পর্যন্ত</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">উদ্ভিদ সংগঠন</div>
+        <div class="kpi-value digits">২ + ৩ ধরন</div>
+        <div class="kpi-note">২ প্রকার টিস্যু ও ৩টি টিস্যুতন্ত্র</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">প্রাণী টিস্যু</div>
+        <div class="kpi-value digits">৪ প্রধান ভাগ</div>
+        <div class="kpi-note">আবরণী, যোজক, পেশি ও স্নায়ু</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">সক্রিয় অনুশীলন</div>
+        <div class="kpi-value digits">১৬ কার্ড + ২০ প্রশ্ন</div>
+        <div class="kpi-note">ফ্ল্যাশকার্ড ও তাৎক্ষণিক কুইজ</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav" aria-label="বিভাগ নেভিগেশন">
+    <div class="nav-scroll" id="section-nav">
+      <a class="nav-chip is-active" href="#sec-intro">পরিচিতি ও ইতিহাস</a>
+      <a class="nav-chip" href="#sec-meristem">ভাজক টিস্যু</a>
+      <a class="nav-chip" href="#sec-permanent">স্থায়ী টিস্যু</a>
+      <a class="nav-chip" href="#sec-system">টিস্যুতন্ত্র ও বান্ডল</a>
+      <a class="nav-chip" href="#sec-animal-1">আবরণী ও যোজক</a>
+      <a class="nav-chip" href="#sec-animal-2">পেশি ও স্নায়ু</a>
+      <a class="nav-chip" href="#sec-bcs">বিসিএস বিশ্লেষণ</a>
+      <a class="nav-chip" href="#sec-search">তথ্য অনুসন্ধান</a>
+      <a class="nav-chip" href="#sec-flashcards">ফ্ল্যাশকার্ড</a>
+      <a class="nav-chip" href="#sec-quiz">২০ প্রশ্নের কুইজ</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- SECTION 1 -->
+    <section class="study-section" id="sec-intro">
+      <div class="section-header">
+        <span class="section-index">০১</span>
+        <h2 class="section-title">কোষ থেকে টিস্যু: প্রাথমিক পরিচিতি ও ইতিহাস</h2>
+      </div>
+      <p class="section-lead">একই ভ্রূণীয় কোষ থেকে উৎপন্ন হয়ে নির্দিষ্ট কাজে নিয়োজিত কোষগুচ্ছই জীবদেহের টিস্যু বা কলা গঠন করে।</p>
+
+      <div class="card-grid">
+        <article class="info-card accent-top">
+          <span class="card-tag">কোষের মৌলিক তথ্য</span>
+          <h4>জীবদেহের গঠন ও কাজের একক</h4>
+          <p>১৬৬৫ সালে ইংরেজ বিজ্ঞানী রবার্ট হুক কর্কের টুকরায় মৃত কোষের ফাঁপা কুঠুরি দেখে প্রথম কোষ আবিষ্কার ও নামকরণ করেন। শ্লাইডেন ও শোয়ান কোষতত্ত্ব প্রদান করেন।</p>
+          <p>সবচেয়ে বড় কোষ উটপাখির ডিম এবং সবচেয়ে ছোট কোষ <em>Mycoplasma gallisepticum</em>। অ্যামিবা, ব্যাকটেরিয়া ও প্লাজমোডিয়াম এককোষী; মানুষ, গরু ও আম গাছ বহুকোষী জীব।</p>
+        </article>
+
+        <article class="info-card gold-top">
+          <span class="card-tag gold">হিস্টোলজি ও প্রবর্তক</span>
+          <h4>মারি ফ্রাঁসোয়া বিশা ও জুলিয়াস ফন জাখস</h4>
+          <p>টিস্যু নিয়ে বিজ্ঞানের শাখাকে বলে হিস্টোলজি (<em>histos</em> = টিস্যু)। ফরাসি চিকিৎসক মারি ফ্রাঁসোয়া বিশা (প্রায় ১৮০০) 'টিস্যু' ধারণার প্রবর্তন করেন—তাঁকে <strong>হিস্টোলজির জনক</strong> বলা হয়।</p>
+          <p>পরবর্তীতে ১৮৭৫ সালে জার্মান উদ্ভিদবিজ্ঞানী জুলিয়াস ফন জাখস উদ্ভিদদেহের সব টিস্যুকে অবস্থান ও কাজ অনুযায়ী তিনটি টিস্যুতন্ত্রে বিভক্ত করেন।</p>
+        </article>
+      </div>
+
+      <h3>সংগঠনের স্তর: প্রাণী ও উদ্ভিদে উদাহরণ</h3>
+      <div class="table-wrap">
+        <table class="data-table responsive-stack">
+          <thead>
+            <tr>
+              <th>সংগঠনের স্তর</th>
+              <th>প্রাণীতে উদাহরণ</th>
+              <th>উদ্ভিদে উদাহরণ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="সংগঠনের স্তর"><strong>টিস্যু (কলা)</strong></td>
+              <td data-label="প্রাণীতে উদাহরণ">হৃৎপেশি, রক্ত, আবরণী টিস্যু</td>
+              <td data-label="উদ্ভিদে উদাহরণ">জাইলেম, ফ্লোয়েম, ভাজক টিস্যু</td>
+            </tr>
+            <tr>
+              <td data-label="সংগঠনের স্তর"><strong>টিস্যুতন্ত্র বা অঙ্গ</strong></td>
+              <td data-label="প্রাণীতে উদাহরণ">হৃৎপিণ্ড, বৃক্ক</td>
+              <td data-label="উদ্ভিদে উদাহরণ">পরিবহন টিস্যুতন্ত্র; পাতা, মূল</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>কোষ বিভাজন ও অনিয়ন্ত্রিত বিভাজন (ক্যান্সার প্রসঙ্গ)</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel">
+            <p>১৮৮২ সালে ওয়াল্টার ফ্লেমিং স্যালামান্ডার কোষে প্রথম কোষ বিভাজন লক্ষ করেন। জীবজগতে তিন প্রকার বিভাজন দেখা যায়: <strong>অ্যামাইটোসিস</strong> (প্রত্যক্ষ বিভাজন—ব্যাকটেরিয়া, অ্যামিবা, ইস্ট, ছত্রাক), <strong>মাইটোসিস</strong> (দেহকোষে সমীকরণিক বিভাজন—১টি থেকে ২টি সমসংখ্যক কোষ) এবং <strong>মিয়োসিস বা মায়োসিস</strong> (জনন মাতৃকোষে হ্রাসমূলক বিভাজন—১টি থেকে ৪টি অর্ধেক ক্রোমোজোমযুক্ত কোষ; প্যাকাইটিনে ক্রসিং ওভার ঘটে)।</p>
+            <p>অনিয়ন্ত্রিত মাইটোসিস বিভাজনে টিউমার ও ক্যান্সার হয়। <strong>p53</strong> প্রোটিন সাধারণত কোষকে অনিয়ন্ত্রিত বিভাজন থেকে বিরত রাখে। টিউমার সৃষ্টিকে <em>Oncogenesis</em>, ক্যান্সার সৃষ্টিকারী পদার্থকে <em>Mutagen</em> এবং দেহে ছড়িয়ে পড়াকে <em>Metastasis</em> বলে। কোষের মৃত্যু দুইভাবে ঘটে: <em>Necrosis</em> ও পরিকল্পিত মৃত্যু <em>Apoptosis</em>।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-box exam-fact">
+        <div class="callout-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>পরীক্ষায় আসে</span>
+        </div>
+        <p><strong>হিস্টোলজির জনক:</strong> মারি ফ্রাঁসোয়া বিশা (প্রায় ১৮০০)। <strong>টিস্যুতন্ত্রের শ্রেণিবিভাগ:</strong> জুলিয়াস ফন জাখস (১৮৭৫)। কোষ বিভাজনে প্রাণীকোষের সবচেয়ে দরকারি অঙ্গাণু <strong>সেন্ট্রোজোম</strong> (অ্যাস্টার রশ্মি তৈরি করে)। ক্যান্সারের কারণ কোষের অস্বাভাবিক ও অনিয়ন্ত্রিত বৃদ্ধি।</p>
+      </div>
+
+      <div class="callout-box summary-box">
+        <div class="callout-head"><span>মূল কথা</span></div>
+        <p>একই ভ্রূণীয় উৎস ও একই কাজে নিয়োজিত কোষগুচ্ছ হলো টিস্যু; টিস্যুতত্ত্বের নাম হিস্টোলজি এবং এর জনক মারি ফ্রাঁসোয়া বিশা।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="study-section" id="sec-meristem">
+      <div class="section-header">
+        <span class="section-index">০২</span>
+        <h2 class="section-title">উদ্ভিদ টিস্যু: ভাজক টিস্যু (মেরিস্টেম)</h2>
+      </div>
+      <p class="section-lead">বিভাজন ক্ষমতা অনুসারে উদ্ভিদ টিস্যু দুই প্রকার—ভাজক ও স্থায়ী। যে টিস্যুর কোষ বারবার বিভাজিত হয়ে গাছকে বাড়ায়, তা-ই ভাজক টিস্যু।</p>
+
+      <p><strong>মেরিস্টেম</strong> শব্দের মূল <em>merizein</em>, যার অর্থ ভাগ করা। ভাজক টিস্যুর কোষগুলো ছোট ও সমব্যাসীয়, সেলুলোজ নির্মিত প্রাচীর পাতলা, সাইটোপ্লাজম ঘন এবং নিউক্লিয়াস বড়। কোষগহ্বর প্রায় নেই, কোষের মাঝে ফাঁক নেই এবং কোনো খাদ্য সঞ্চয় করে না। উদ্ভিদের সব স্থায়ী টিস্যু এই ভাজক টিস্যু থেকেই জন্মায়।</p>
+
+      <h3>অবস্থান অনুযায়ী ভাজক টিস্যু (৩ প্রকার)</h3>
+      <div class="card-grid">
+        <article class="info-card accent-top">
+          <span class="card-tag">০১ • অগ্রস্থ (শীর্ষস্থ)</span>
+          <h4>দৈর্ঘ্য বৃদ্ধি (প্রাথমিক বৃদ্ধি)</h4>
+          <p>মূল ও কাণ্ডের একদম আগায় (অগ্রভাগে) অবস্থান করে। উদ্ভিদের সবচেয়ে দ্রুত বৃদ্ধি এখানেই ঘটে।</p>
+          <p>মূলের আগা <strong>মূলত্রাণ (রুট ক্যাপ)</strong> দিয়ে ঢাকা থাকে, যা বিভাজনশীল কোষকে রক্ষা করে।</p>
+        </article>
+
+        <article class="info-card accent-top">
+          <span class="card-tag">০২ • পার্শ্বীয়</span>
+          <h4>বেড় বা প্রস্থ বৃদ্ধি (গৌণ বৃদ্ধি)</h4>
+          <p>মূল ও কাণ্ডের পাশ বরাবর লম্বালম্বি থাকে—যেমন <strong>ভাস্কুলার ক্যাম্বিয়াম</strong> ও <strong>কর্ক ক্যাম্বিয়াম (ফেলোজেন)</strong>।</p>
+          <p>কাঠ ও গাছের বর্ষবলয় এরই ফল। একবীজপত্রী উদ্ভিদে সাধারণত পার্শ্বীয় ভাজক টিস্যু নেই।</p>
+        </article>
+
+        <article class="info-card accent-top">
+          <span class="card-tag">০৩ • নিবেশিত (আন্তঃস্থ)</span>
+          <h4>দুই স্থায়ী টিস্যুর মাঝে বৃদ্ধি</h4>
+          <p>স্থায়ী টিস্যুর মাঝে মাঝে অবস্থান করে, যেমন ঘাস ও বাঁশের পর্বমধ্যের গোড়ায় এবং পাতার গোড়ায়।</p>
+          <p>কাটা বা গবাদিপশুর খাওয়া ঘাস আবার দ্রুত বেড়ে ওঠে এই নিবেশিত ভাজক টিস্যুর জন্যই।</p>
+        </article>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>উৎপত্তি ও বিভাজন-তল অনুযায়ী ভাজক টিস্যুর শ্রেণিবিভাগ (৬টি ধরন)</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <div class="table-wrap">
+              <table class="data-table responsive-stack">
+                <thead>
+                  <tr>
+                    <th>ভিত্তি</th>
+                    <th>প্রকার</th>
+                    <th>বৈশিষ্ট্য ও উদাহরণ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="ভিত্তি">উৎপত্তি</td>
+                    <td data-label="প্রকার"><strong>প্রোমেরিস্টেম (ভ্রূণীয়)</strong></td>
+                    <td data-label="বৈশিষ্ট্য ও উদাহরণ">একেবারে আগায় থাকে; ভ্রূণ থেকে আসা আদি ভাজক কোষ।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ভিত্তি">উৎপত্তি</td>
+                    <td data-label="প্রকার"><strong>প্রাথমিক ভাজক</strong></td>
+                    <td data-label="বৈশিষ্ট্য ও উদাহরণ">প্রোমেরিস্টেম থেকে সৃষ্টি; এদের থেকে প্রাথমিক স্থায়ী টিস্যু হয় (যেমন প্রোক্যাম্বিয়াম থেকে প্রাথমিক জাইলেম ও ফ্লোয়েম)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ভিত্তি">উৎপত্তি</td>
+                    <td data-label="প্রকার"><strong>গৌণ (সেকেন্ডারি) ভাজক</strong></td>
+                    <td data-label="বৈশিষ্ট্য ও উদাহরণ">স্থায়ী টিস্যু আবার বিভাজন ক্ষমতা ফিরে পেয়ে তৈরি হয়—কর্ক ক্যাম্বিয়াম, আন্তঃপুলিক ক্যাম্বিয়াম।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ভিত্তি">বিভাজন-তল</td>
+                    <td data-label="প্রকার"><strong>মাস ভাজক</strong></td>
+                    <td data-label="বৈশিষ্ট্য ও উদাহরণ">সব তলে বিভাজন ঘটে—আয়তন বাড়ে (ভ্রূণপোষক বা এন্ডোস্পার্ম, কর্টেক্স)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ভিত্তি">বিভাজন-তল</td>
+                    <td data-label="প্রকার"><strong>প্লেট ভাজক</strong></td>
+                    <td data-label="বৈশিষ্ট্য ও উদাহরণ">দুই তলে বিভাজন—পাতের মতো বিস্তার, ক্ষেত্রফল বাড়ে (পাতার ফলক, ত্বক)।</td>
+                  </tr>
+                  <tr>
+                    <td data-label="ভিত্তি">বিভাজন-তল</td>
+                    <td data-label="প্রকার"><strong>রিব ভাজক</strong></td>
+                    <td data-label="বৈশিষ্ট্য ও উদাহরণ">এক তলে বিভাজন—এক সারি কোষ গঠন করে (কাণ্ডের মজ্জা ও কর্টেক্সের সারি)।</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-box exam-fact">
+        <div class="callout-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>পরীক্ষায় আসে</span>
+        </div>
+        <p>ভাজক টিস্যুর প্রধান কাজ হলো <strong>নতুন কোষ সৃষ্টি, দৈর্ঘ্য ও প্রস্থে বৃদ্ধি</strong>। প্লেট ভাজক দুই তলে বিভাজিত হয়ে পাতার ক্ষেত্রফল বাড়ায়, আর ঘাস কাটার পর আবার বাড়তে সাহায্য করে <strong>নিবেশিত ভাজক টিস্যু</strong>।</p>
+      </div>
+
+      <div class="callout-box summary-box">
+        <div class="callout-head"><span>মূল কথা</span></div>
+        <p>উদ্ভিদের আজীবন বৃদ্ধির মূল উৎস ভাজক টিস্যু—অগ্রস্থ দৈর্ঘ্য বাড়ায়, পার্শ্বীয় প্রস্থ বাড়ায় এবং নিবেশিত মধ্যবর্তী অংশ বাড়ায়।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="study-section" id="sec-permanent">
+      <div class="section-header">
+        <span class="section-index">০৩</span>
+        <h2 class="section-title">স্থায়ী টিস্যু: সরল, জটিল (জাইলেম-ফ্লোয়েম) ও ক্ষরণকারী</h2>
+      </div>
+      <p class="section-lead">ভাজক টিস্যু থেকে জন্মানো যে কোষগুলো বিভাজন ক্ষমতা হারিয়ে নির্দিষ্ট আকৃতি ও কাজে স্থির হয়, তারাই স্থায়ী টিস্যু (তিন প্রকার)।</p>
+
+      <h3>১. সরল টিস্যু (একই ধরনের কোষে গড়া — ৩ প্রকার)</h3>
+      <div class="card-grid">
+        <article class="info-card accent-top">
+          <span class="card-tag">প্যারেনকাইমা (para = পাশে)</span>
+          <h4>জীবিত ও সাধারণ ভরাট টিস্যু</h4>
+          <p>পাতলা সেলুলোজ প্রাচীর, কোষের মাঝে আন্তঃকোষীয় ফাঁক থাকে। কর্টেক্স, মজ্জা, পাতার মেসোফিল ও ফলের শাঁসে পাওয়া যায়। কাজ: দেহ গঠন, খাদ্য প্রস্তুত, খাদ্য সঞ্চয় (আলু) ও পরিবহণ।</p>
+          <p><strong>বিশেষ রূপ:</strong> ক্লোরোপ্লাস্ট থাকলে <strong>ক্লোরেনকাইমা</strong> (পাতার মেসোফিল খাদ্য তৈরি করে); বড় বায়ু-কুঠুরি থাকলে <strong>অ্যারেনকাইমা</strong> (শাপলা, কচুরিপানাকে ভাসিয়ে রাখে)।</p>
+        </article>
+
+        <article class="info-card accent-top">
+          <span class="card-tag">কোলেনকাইমা (kolla = আঠা)</span>
+          <h4>কচি কাণ্ডের নমনীয় দৃঢ়তা</h4>
+          <p>জীবিত কোষ; কোষের কোণায় কোণায় সেলুলোজ ও পেকটিন জমে পুরু হয়। কচি ও নমনীয় কাণ্ড (কুমড়া ও দণ্ডকলমির কাণ্ড), পাতার বৃন্ত, শিরা ও ফুলের বোঁটায় থাকে।</p>
+          <p>দ্বিবীজপত্রী কাণ্ডের ত্বকের নিচে (হাইপোডার্মিস) থাকে; <strong>মূলে ও একবীজপত্রীতে সাধারণত থাকে না</strong>। ক্লোরোপ্লাস্ট থাকলে খাদ্য প্রস্তুত করে।</p>
+        </article>
+
+        <article class="info-card accent-top">
+          <span class="card-tag">স্ক্লেরেনকাইমা (skleros = শক্ত)</span>
+          <h4>মৃত, লিগনিনযুক্ত দৃঢ় টিস্যু</h4>
+          <p>পরিণত অবস্থায় প্রোটোপ্লাজমবিহীন ও মৃত; প্রাচীর লিগনিনে খুব পুরু। উদ্ভিদদেহে দৃঢ়তা ও শক্তি দেয় এবং পানি ও খনিজ লবণ পরিবহণে অংশ নেয়।</p>
+          <p><strong>দুই ধরন:</strong> (ক) <strong>তন্তু বা ফাইবার</strong>—লম্বা, সূচালো (পাট, শণ, তিসির আঁশ) এবং (খ) <strong>স্ক্লেরাইড বা স্টোন সেল</strong>—খাটো (নারকেলের মালা, বাদামের খোসা, নাশপাতি ও পেয়ারার দানাদার ভাব)।</p>
+        </article>
+      </div>
+
+      <!-- Inline SVG: Simple Plant Tissues -->
+      <figure class="figure-panel">
+        <svg class="diagram-svg" viewBox="0 0 840 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="উদ্ভিদের তিন প্রকার সরল টিস্যুর তুলনামূলক চিত্র">
+          <!-- Panel 1: Parenchyma -->
+          <rect x="20" y="18" width="250" height="204" rx="8" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="145" y="42" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">(ক) প্যারেনকাইমা</text>
+          <circle cx="95" cy="100" r="28" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="2"/>
+          <circle cx="155" cy="95" r="28" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="2"/>
+          <circle cx="205" cy="122" r="26" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="2"/>
+          <circle cx="118" cy="152" r="27" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="2"/>
+          <circle cx="176" cy="164" r="24" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="2"/>
+          <circle cx="92" cy="96" r="5" fill="var(--svg-nucleus)"/>
+          <circle cx="156" cy="91" r="5" fill="var(--svg-nucleus)"/>
+          <circle cx="122" cy="152" r="5" fill="var(--svg-nucleus)"/>
+          <text x="145" y="208" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">পাতলা প্রাচীর • আন্তঃকোষীয় ফাঁক</text>
+
+          <!-- Panel 2: Collenchyma -->
+          <rect x="295" y="18" width="250" height="204" rx="8" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="420" y="42" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">(খ) কোলেনকাইমা</text>
+          <polygon points="365,68 410,68 426,102 405,134 360,134 345,100" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="428,68 475,68 492,102 470,134 425,134 412,102" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="5" stroke-linejoin="round"/>
+          <polygon points="392,136 445,136 462,166 440,188 390,188 375,164" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="5" stroke-linejoin="round"/>
+          <circle cx="386" cy="100" r="6" fill="var(--svg-nucleus)"/>
+          <circle cx="450" cy="100" r="6" fill="var(--svg-nucleus)"/>
+          <circle cx="418" cy="162" r="6" fill="var(--svg-nucleus)"/>
+          <text x="420" y="208" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">কোণায় পেকটিন-সেলুলোজ পুরু</text>
+
+          <!-- Panel 3: Sclerenchyma -->
+          <rect x="570" y="18" width="250" height="204" rx="8" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="695" y="42" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">(গ) স্ক্লেরেনকাইমা</text>
+          <polygon points="640,68 688,68 704,102 686,134 638,134 622,100" fill="none" stroke="var(--svg-lignin)" stroke-width="9"/>
+          <polygon points="706,68 754,68 770,102 752,134 704,134 690,102" fill="none" stroke="var(--svg-lignin)" stroke-width="9"/>
+          <polygon points="670,136 724,136 740,164 720,188 672,188 656,164" fill="none" stroke="var(--svg-lignin)" stroke-width="9"/>
+          <text x="695" y="208" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">লিগনিনে পুরু • প্রোটোপ্লাজমহীন মৃত</text>
+        </svg>
+        <figcaption class="figure-caption">চিত্র ১: সরল টিস্যুর কোষীয় প্রাচীর ও আন্তঃকোষীয় ফাঁকের তুলনা (প্যারেনকাইমা ও কোলেনকাইমা জীবিত; স্ক্লেরেনকাইমা পরিণত অবস্থায় মৃত)।</figcaption>
+      </figure>
+
+      <h3>২. জটিল (পরিবহণ) টিস্যু: জাইলেম বনাম ফ্লোয়েম</h3>
+      <div class="card-grid-2">
+        <article class="info-card accent-top">
+          <span class="card-tag">জাইলেম (xylon = কাঠ) • পানি ও খনিজ</span>
+          <h4>একমুখী (মূল থেকে পাতায় ওপরের দিকে)</h4>
+          <p><strong>উপাদান (৪টি):</strong></p>
+          <ul class="clean-list">
+            <li><strong>ট্রাকিড:</strong> সরু, লম্বা, লিগনিনযুক্ত মৃত কোষ; নগ্নবীজী ও ফার্নের প্রধান পরিবাহী।</li>
+            <li><strong>ভেসেল বা ট্রাকিয়া:</strong> চওড়া, দুই মাথা খোলা ফাঁপা নল (মৃত); প্রধানত আবৃতবীজীতে, ব্যতিক্রম হিসেবে <em>Gnetum</em>-এও পাওয়া যায়।</li>
+            <li><strong>জাইলেম প্যারেনকাইমা (উড প্যারেনকাইমা):</strong> জাইলেমের <strong>একমাত্র জীবিত উপাদান</strong>; খাদ্য সঞ্চয় করে।</li>
+            <li><strong>জাইলেম তন্তু (উড ফাইবার):</strong> স্ক্লেরেনকাইমা জাতীয় মৃত কোষ; দৃঢ়তা দেয়।</li>
+          </ul>
+          <p><strong>বিশেষ তথ্য:</strong> বেশিরভাগ উপাদান মৃত; কাঠ হলো গৌণ জাইলেম।</p>
+        </article>
+
+        <article class="info-card gold-top">
+          <span class="card-tag gold">ফ্লোয়েম (phloios = বাকল) • তৈরি খাদ্য</span>
+          <h4>দ্বিমুখী (পাতা থেকে সারা দেহে ওপরে-নিচে)</h4>
+          <p><strong>উপাদান (৪টি):</strong></p>
+          <ul class="clean-list">
+            <li><strong>সীভনল (সিভকোষ):</strong> প্রধান পরিবাহী; লম্বা, সজীব কিন্তু <strong>পরিণত অবস্থায় নিউক্লিয়াস নেই</strong>; ছিদ্রযুক্ত সীভপ্লেট ও সিভরন্ধ্র থাকে।</li>
+            <li><strong>সঙ্গীকোষ:</strong> সীভনলের পাশে থাকা নিউক্লিয়াসযুক্ত সজীব প্যারেনকাইমা; সব গুপ্তবীজী উদ্ভিদে থাকে।</li>
+            <li><strong>ফ্লোয়েম প্যারেনকাইমা:</strong> সজীব কোষ, খাদ্য সঞ্চয় করে; দ্বিবীজপত্রী আবৃতবীজীতে আছে, একবীজপত্রীতে সাধারণত অনুপস্থিত।</li>
+            <li><strong>ফ্লোয়েম তন্তু (বাস্ট তন্তু):</strong> <strong>একমাত্র মৃত</strong> উপাদান; পাট, শণ ও ভেড়শ গাছের তন্তু।</li>
+          </ul>
+          <p><strong>বিশেষ তথ্য:</strong> বেশিরভাগ উপাদান জীবিত; পাটের সোনালি আঁশ বাস্ট ফাইবার।</p>
+        </article>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>৩. ক্ষরণকারী (নিঃস্রাবী) টিস্যু: তরুক্ষীর ও গ্রন্থি টিস্যু</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <p>ক্ষরণকারী টিস্যু থেকে উৎসেচক ও বিভিন্ন বর্জ্য/তরল পদার্থ (রেজিন, গঁদ, উদ্বায়ী তেল, আঠা) নিঃসৃত হয়। এটি দুই প্রকার:</p>
+            <ul class="clean-list">
+              <li><strong>তরুক্ষীর টিস্যু:</strong> দুধের মতো তরুক্ষীর (ল্যাটেক্স) বহনকারী নালি—রাবার গাছ (প্রাকৃতিক রাবার), বট, আকন্দ, পেঁপে (প্যাপেইন এনজাইম), ছোলা ও লাউ।</li>
+              <li><strong>গ্রন্থি টিস্যু:</strong> ফুলের মধুগ্রন্থি (নেকটারি), লেবুর খোসার সুগন্ধি তেল, পাইনের রজন ও আঠা এবং পতঙ্গভুক উদ্ভিদের হজমি রস নিঃসরণ করে।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-box alert-box">
+        <div class="callout-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>মনে রাখার সূত্র ও বাস্ট ফাইবার-তুলা বিভ্রান্তি সমাধান</span>
+        </div>
+        <p><strong>“স” বনাম “ট” সূত্র:</strong> জাইলেম জল তোলে, ফ্লোয়েম ফুড ছড়ায়। <strong>সীভনল ও সঙ্গীকোষ</strong>—দুটিই ‘স’ দিয়ে শুরু, দুটিই ফ্লোয়েমে। <strong>ট্রাকিড ও ট্রাকিয়া (ভেসেল)</strong>—দুটিই ‘ট’ দিয়ে শুরু, দুটিই জাইলেমে।</p>
+        <p><strong>পাট, শণ বনাম তুলা:</strong> পাট, শণ (হেম্প) ও তিসির আঁশ হলো কাণ্ডের ফ্লোয়েমের মৃত স্ক্লেরেনকাইমা তন্তু বা <strong>বাস্ট তন্তু</strong> (জাগ দিয়ে পাটের আঁশ ছাড়ানোর পর যে পাটকাঠি পড়ে থাকে, তা জাইলেম)। কিন্তু উদ্ভিদবিজ্ঞানে <strong>তুলার আঁশ</strong> আসলে বীজের ত্বক থেকে গজানো রোম (এপিডার্মাল কোষ), ফ্লোয়েমের অংশ নয়। তাই পরীক্ষায় অপশনে পাট থাকলে অবশ্যই পাট বেছে নেবেন; শুধু তুলা থাকলে প্রশ্নকর্তার উত্তর হিসেবে তুলা ধরা হতে পারে।</p>
+      </div>
+
+      <div class="callout-box summary-box">
+        <div class="callout-head"><span>মূল কথা</span></div>
+        <p>জাইলেমে প্যারেনকাইমা ছাড়া বাকি সব মৃত (পানি তোলে); ফ্লোয়েমে বাস্ট তন্তু ছাড়া বাকি সব জীবিত (খাদ্য পরিবহণ করে) এবং পরিণত সীভনলে নিউক্লিয়াস থাকে না।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section class="study-section" id="sec-system">
+      <div class="section-header">
+        <span class="section-index">০৪</span>
+        <h2 class="section-title">টিস্যুতন্ত্র ও ভাস্কুলার বান্ডল</h2>
+      </div>
+      <p class="section-lead">জার্মান উদ্ভিদবিজ্ঞানী জুলিয়াস ফন জাখস (১৮৭৫) অবস্থান ও কাজের ভিত্তিতে উদ্ভিদের সব টিস্যুকে তিনটি তন্ত্রে ভাগ করেন।</p>
+
+      <div class="table-wrap">
+        <table class="data-table responsive-stack">
+          <thead>
+            <tr>
+              <th>টিস্যুতন্ত্র</th>
+              <th>কী নিয়ে গঠিত</th>
+              <th>প্রধান কাজ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="টিস্যুতন্ত্র"><strong>১. ত্বকীয় টিস্যুতন্ত্র</strong></td>
+              <td data-label="কী নিয়ে গঠিত">ত্বক (এপিডার্মিস) ও উপাঙ্গ: কিউটিকল (মোমের স্তর), পত্ররন্ধ্র ও দুটি বৃক্কাকার রক্ষীকোষ, কাণ্ডের রোম, এককোষী মূলরোম</td>
+              <td data-label="প্রধান কাজ">সুরক্ষা, পানি হারানো কমানো, গ্যাস বিনিময় ও প্রস্বেদন (পত্ররন্ধ্র), পানি-খনিজ শোষণ (মূলরোম)</td>
+            </tr>
+            <tr>
+              <td data-label="টিস্যুতন্ত্র"><strong>২. ভিত্তি টিস্যুতন্ত্র</strong></td>
+              <td data-label="কী নিয়ে গঠিত">ত্বক ও পরিবহণ টিস্যু ছাড়া বাকি সব: কর্টেক্স, অন্তঃত্বক, পরিচক্র, মজ্জারশ্মি, মজ্জা; পাতায় মেসোফিল (প্যালিসেড ও স্পঞ্জি প্যারেনকাইমা)</td>
+              <td data-label="প্রধান কাজ">খাদ্য তৈরি (প্যালিসেড মেসোফিলে সবচেয়ে বেশি ক্লোরোপ্লাস্ট), খাদ্য সঞ্চয়, দৃঢ়তা, পার্শ্বমূল সৃষ্টি (পরিচক্র থেকে)</td>
+            </tr>
+            <tr>
+              <td data-label="টিস্যুতন্ত্র"><strong>৩. পরিবহণ টিস্যুতন্ত্র</strong></td>
+              <td data-label="কী নিয়ে গঠিত">জাইলেম ও ফ্লোয়েম মিলে গঠিত ভাস্কুলার বান্ডল (ভিত্তি টিস্যুর মাঝখানে অবস্থিত)</td>
+              <td data-label="প্রধান কাজ">মূল থেকে পানি-খনিজ ওপরে তোলা এবং পাতায় তৈরি খাদ্য সারা দেহে ছড়িয়ে দেওয়া</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline SVG: Vascular Bundles -->
+      <figure class="figure-panel">
+        <svg class="diagram-svg" viewBox="0 0 840 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="দ্বিবীজপত্রী কাণ্ড, একবীজপত্রী কাণ্ড এবং মূলের ভাস্কুলার বান্ডল তুলনা">
+          <!-- 1. Dicot stem: Open Collateral -->
+          <rect x="20" y="16" width="252" height="218" rx="8" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="146" y="40" text-anchor="middle" font-family="var(--font-label)" font-size="13.5" font-weight="700" fill="var(--on-surface)">দ্বিবীজপত্রী কাণ্ড (সমপার্শ্বীয় মুক্ত)</text>
+          <circle cx="146" cy="126" r="64" fill="none" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Ring of 6 open bundles -->
+          <g transform="translate(146,126)">
+            <g transform="rotate(0) translate(0,-42)"><rect x="-9" y="-9" width="18" height="8" rx="2" fill="var(--svg-phloem)"/><rect x="-9" y="-1" width="18" height="3" fill="var(--svg-cambium)"/><rect x="-9" y="2" width="18" height="9" rx="2" fill="var(--svg-xylem)"/></g>
+            <g transform="rotate(60) translate(0,-42)"><rect x="-9" y="-9" width="18" height="8" rx="2" fill="var(--svg-phloem)"/><rect x="-9" y="-1" width="18" height="3" fill="var(--svg-cambium)"/><rect x="-9" y="2" width="18" height="9" rx="2" fill="var(--svg-xylem)"/></g>
+            <g transform="rotate(120) translate(0,-42)"><rect x="-9" y="-9" width="18" height="8" rx="2" fill="var(--svg-phloem)"/><rect x="-9" y="-1" width="18" height="3" fill="var(--svg-cambium)"/><rect x="-9" y="2" width="18" height="9" rx="2" fill="var(--svg-xylem)"/></g>
+            <g transform="rotate(180) translate(0,-42)"><rect x="-9" y="-9" width="18" height="8" rx="2" fill="var(--svg-phloem)"/><rect x="-9" y="-1" width="18" height="3" fill="var(--svg-cambium)"/><rect x="-9" y="2" width="18" height="9" rx="2" fill="var(--svg-xylem)"/></g>
+            <g transform="rotate(240) translate(0,-42)"><rect x="-9" y="-9" width="18" height="8" rx="2" fill="var(--svg-phloem)"/><rect x="-9" y="-1" width="18" height="3" fill="var(--svg-cambium)"/><rect x="-9" y="2" width="18" height="9" rx="2" fill="var(--svg-xylem)"/></g>
+            <g transform="rotate(300) translate(0,-42)"><rect x="-9" y="-9" width="18" height="8" rx="2" fill="var(--svg-phloem)"/><rect x="-9" y="-1" width="18" height="3" fill="var(--svg-cambium)"/><rect x="-9" y="2" width="18" height="9" rx="2" fill="var(--svg-xylem)"/></g>
+          </g>
+          <text x="146" y="218" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">বলয়ে সাজানো • মাঝে ক্যাম্বিয়াম আছে</text>
+
+          <!-- 2. Monocot stem: Closed Collateral -->
+          <rect x="294" y="16" width="252" height="218" rx="8" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="420" y="40" text-anchor="middle" font-family="var(--font-label)" font-size="13.5" font-weight="700" fill="var(--on-surface)">একবীজপত্রী কাণ্ড (সমপার্শ্বীয় বদ্ধ)</text>
+          <circle cx="420" cy="126" r="64" fill="none" stroke="var(--outline)" stroke-width="2"/>
+          <!-- Scattered closed bundles -->
+          <circle cx="420" cy="82" r="5" fill="var(--svg-xylem)"/><circle cx="385" cy="96" r="5" fill="var(--svg-phloem)"/>
+          <circle cx="456" cy="94" r="5" fill="var(--svg-xylem)"/><circle cx="404" cy="124" r="6" fill="var(--svg-phloem)"/>
+          <circle cx="442" cy="126" r="6" fill="var(--svg-xylem)"/><circle cx="378" cy="144" r="5" fill="var(--svg-xylem)"/>
+          <circle cx="462" cy="144" r="5" fill="var(--svg-phloem)"/><circle cx="422" cy="158" r="5" fill="var(--svg-xylem)"/>
+          <circle cx="395" cy="168" r="4.5" fill="var(--svg-phloem)"/><circle cx="446" cy="168" r="4.5" fill="var(--svg-xylem)"/>
+          <text x="420" y="218" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">ছড়ানো বান্ডল • ক্যাম্বিয়াম নেই</text>
+
+          <!-- 3. Root: Radial -->
+          <rect x="568" y="16" width="252" height="218" rx="8" fill="none" stroke="var(--outline-variant)" stroke-width="1.5"/>
+          <text x="694" y="40" text-anchor="middle" font-family="var(--font-label)" font-size="13.5" font-weight="700" fill="var(--on-surface)">মূল (অরীয় ভাস্কুলার বান্ডল)</text>
+          <circle cx="694" cy="126" r="64" fill="none" stroke="var(--outline)" stroke-width="2"/>
+          <circle cx="694" cy="126" r="36" fill="none" stroke="var(--svg-cambium)" stroke-width="2" stroke-dasharray="4 3"/>
+          <!-- Alternating Xylem and Phloem on different radii -->
+          <circle cx="694" cy="102" r="7" fill="var(--svg-xylem)"/>
+          <circle cx="718" cy="126" r="7" fill="var(--svg-xylem)"/>
+          <circle cx="694" cy="150" r="7" fill="var(--svg-xylem)"/>
+          <circle cx="670" cy="126" r="7" fill="var(--svg-xylem)"/>
+          <circle cx="711" cy="109" r="5.5" fill="var(--svg-phloem)"/>
+          <circle cx="711" cy="143" r="5.5" fill="var(--svg-phloem)"/>
+          <circle cx="677" cy="143" r="5.5" fill="var(--svg-phloem)"/>
+          <circle cx="677" cy="109" r="5.5" fill="var(--svg-phloem)"/>
+          <text x="694" y="218" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">ভিন্ন ব্যাসার্ধে পালা করে জাইলেম-ফ্লোয়েম</text>
+        </svg>
+        <figcaption class="figure-caption">চিত্র ২: ভাস্কুলার বান্ডলের প্রধান বিন্যাস—লাল: জাইলেম, নীল-সবুজ: ফ্লোয়েম, সোনালি: ক্যাম্বিয়াম / অন্তঃত্বক। লাউ-কুমড়ায় জাইলেমের দুই পাশেই ফ্লোয়েম (সমদ্বিপার্শ্বীয় বান্ডল)।</figcaption>
+      </figure>
+
+      <div class="callout-box exam-fact">
+        <div class="callout-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>পরীক্ষায় আসে</span>
+        </div>
+        <p>‘শ্বাস টিস্যুতন্ত্র’ বা ‘অঙ্গীয় টিস্যুতন্ত্র’ বলে কিছু নেই—টিস্যুতন্ত্র মাত্র ৩টি। পত্ররন্ধ্রের রক্ষীকোষ ত্বকীয় টিস্যুতন্ত্রের অংশ; ত্বকের অন্য কোষে ক্লোরোপ্লাস্ট না থাকলেও <strong>রক্ষীকোষে ক্লোরোপ্লাস্ট থাকে</strong>। একবীজপত্রী কাণ্ডে (ধান, ভুট্টা, বাঁশ, তাল-নারকেল) ক্যাম্বিয়াম না থাকায় বছর বছর মোটা হয় না। মূলের ত্বকে কিউটিকল নেই, আছে এককোষী মূলরোম।</p>
+      </div>
+
+      <div class="callout-box summary-box">
+        <div class="callout-head"><span>মূল কথা</span></div>
+        <p>দ্বিবীজপত্রী কাণ্ডে সংযুক্ত সমপার্শ্বীয় মুক্ত বান্ডল, একবীজপত্রী কাণ্ডে সমপার্শ্বীয় বদ্ধ বান্ডল, লাউ-কুমড়ায় সমদ্বিপার্শ্বীয় এবং মূলে অরীয় ভাস্কুলার বান্ডল থাকে।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section class="study-section" id="sec-animal-1">
+      <div class="section-header">
+        <span class="section-index">০৫</span>
+        <h2 class="section-title">প্রাণী টিস্যু: আবরণী ও যোজক টিস্যু</h2>
+      </div>
+      <p class="section-lead">কোষের সংখ্যা, বৈশিষ্ট্য এবং কোষের নিঃসৃত পদার্থ (মাতৃকা) অনুযায়ী প্রাণী টিস্যু চার প্রকার—আবরণী, যোজক, পেশি ও স্নায়ু।</p>
+
+      <h3>১. আবরণী টিস্যু (এপিথেলিয়াল টিস্যু)</h3>
+      <p>কোষগুলো ভিত্তিপর্দার ওপর গায়ে গায়ে ঘনসন্নিবেশিতভাবে সাজানো; মাতৃকা প্রায় নেই এবং রক্তনালি অনুপস্থিত। প্রধান কাজ: অঙ্গকে আবৃত রাখা, যান্ত্রিক আঘাত থেকে রক্ষা করা, প্রোটিনসহ পদার্থ ক্ষরণ, শোষণ ও ছাঁকন।</p>
+
+      <div class="card-grid">
+        <article class="info-card accent-top">
+          <span class="card-tag">৩৫তম বিসিএস • আকৃতি অনুযায়ী ৩ প্রকার</span>
+          <h4>স্কোয়ামাস, কিউবয়ডাল ও কলামনার</h4>
+          <ul class="clean-list">
+            <li><strong>স্কোয়ামাস (আঁইশাকার):</strong> মাছের আঁইশের মতো চ্যাপ্টা, নিউক্লিয়াস বড়; ব্যাপন ও ছাঁকন। অবস্থান: বৃক্কের বোম্যান্স ক্যাপসুলের প্রাচীর, ফুসফুসের বায়ুথলি, রক্তনালির ভেতরের আস্তর।</li>
+            <li><strong>কিউবয়ডাল (ঘনাকার):</strong> দৈর্ঘ্য, প্রস্থ ও উচ্চতা প্রায় সমান; ক্ষরণ, শোষণ ও পুনঃশোষণ। অবস্থান: বৃক্কের সংগ্রাহক নালিকা ও বৃক্কনালিকা, থাইরয়েড গ্রন্থি।</li>
+            <li><strong>কলামনার (স্তম্ভাকার):</strong> লম্বা স্তম্ভের মতো; শোষণ ও ক্ষরণ। অবস্থান: পাকস্থলী ও অন্ত্রের অন্তঃপ্রাচীর, পিত্তথলি।</li>
+          </ul>
+        </article>
+
+        <article class="info-card accent-top">
+          <span class="card-tag">স্তরভেদে ও বিশেষ রূপান্তর</span>
+          <h4>সাধারণ, স্তরীভূত ও সিউডো-স্তরীভূত</h4>
+          <p>ভিত্তিপর্দার ওপর কোষের স্তরের সংখ্যাভেদে আবরণী টিস্যু ৩ প্রকার: <strong>সাধারণ</strong>, <strong>স্তরীভূত</strong> (ত্বকের বাইরের স্তর—সুরক্ষা) এবং <strong>সিউডো-স্তরীভূত বা ছদ্ম-স্তরীভূত</strong>।</p>
+          <p><strong>বিশেষ রূপান্তর:</strong> সিলিয়াযুক্ত (মেরুদণ্ডীর শ্বাসনালি ও ডিম্বনালি), ফ্ল্যাজেলাযুক্ত (হাইড্রার এন্ডোডার্ম), ক্ষরণকারী (হাইড্রা ও অন্ত্র), জনন অঙ্গের আবরণী (শুক্রাণু-ডিম্বাণু তৈরি) এবং গ্রন্থি আবরণী।</p>
+        </article>
+      </div>
+
+      <h3>২. যোজক টিস্যু বা যোগকলা (মাতৃকা প্রচুর, কোষ কম)</h3>
+      <div class="card-grid">
+        <article class="info-card gold-top">
+          <span class="card-tag gold">ফাইব্রাস যোজক</span>
+          <h4>অ্যারিওলার, মেদ, টেন্ডন ও লিগামেন্ট</h4>
+          <p>মাতৃকায় তন্তুর আধিক্য। অ্যারিওলার (ত্বকের নিচে, অঙ্গের ফাঁকে) ও মেদ/অ্যাডিপোজ (চর্বি সঞ্চয়, তাপ ধারণ) ছাড়াও দুটি অত্যন্ত গুরুত্বপূর্ণ তন্তুময় টিস্যু হলো <strong>টেন্ডন</strong> ও <strong>লিগামেন্ট</strong>।</p>
+        </article>
+
+        <article class="info-card gold-top">
+          <span class="card-tag gold">স্কেলিটাল যোজক</span>
+          <h4>তরুণাস্থি ও অস্থি</h4>
+          <p>দেহকাঠামো গড়ে, নরম অঙ্গ (মস্তিষ্ক, হৃৎপিণ্ড, ফুসফুস) রক্ষা করে। <strong>তরুণাস্থি/কোমলাস্থি:</strong> নমনীয় (নাক, কানের পিনা, শ্বাসনালির বলয়)। <strong>অস্থি:</strong> ক্যালসিয়াম ফসফেট জমে শক্ত; অস্থিমজ্জায় রক্তকণিকা তৈরি হয়।</p>
+        </article>
+
+        <article class="info-card gold-top">
+          <span class="card-tag gold">তরল যোজক</span>
+          <h4>রক্ত ও লসিকা</h4>
+          <p>মাতৃকা তরল। রক্তে রক্তরস ও ৩ কণিকা: <strong>লোহিত কণিকা</strong> (অক্সিজেন বহন, পরিণত অবস্থায় নিউক্লিয়াস ও লাইসোজোম নেই), <strong>শ্বেত কণিকা</strong> (রোগ প্রতিরোধ, অধিক লাইসোজোম ও ফ্যাগোসাইটোসিস), <strong>অণুচক্রিকা</strong> (রক্ত জমাট বাঁধায়, নিউক্লিয়াস নেই)।</p>
+        </article>
+      </div>
+
+      <div class="callout-box alert-box">
+        <div class="callout-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>টেন্ডন বনাম লিগামেন্ট (পরীক্ষার নিয়মিত প্রশ্ন)</span>
+        </div>
+        <p>মনে রাখার সহজ কৌশল: <strong>“টেন্ডন টানে পেশি, লিগামেন্ট লাগায় হাড়ে হাড়”</strong>। দুটিই ফাইব্রাস যোজক টিস্যু। <strong>টেন্ডন</strong> পেশিকে অস্থির সঙ্গে জোড়ে (সাদা, প্রায় অস্থিতিস্থাপক), আর <strong>লিগামেন্ট</strong> অস্থিকে অস্থির সঙ্গে জোড়ে ও অস্থিসন্ধি ধরে রাখে (হলুদ, স্থিতিস্থাপক)।</p>
+      </div>
+
+      <div class="callout-box summary-box">
+        <div class="callout-head"><span>মূল কথা</span></div>
+        <p>আবরণী টিস্যুতে মাতৃকা ও রক্তনালি থাকে না (৩৫তম বিসিএস: আকৃতিভেদে ৩ প্রকার); অপরদিকে রক্ত ও অস্থি দুটিই যোজক টিস্যু—রক্ত তরল যোজক এবং অস্থি-তরুণাস্থি স্কেলিটাল যোজক।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section class="study-section" id="sec-animal-2">
+      <div class="section-header">
+        <span class="section-index">০৬</span>
+        <h2 class="section-title">প্রাণী টিস্যু: পেশি টিস্যু ও স্নায়ু টিস্যু</h2>
+      </div>
+      <p class="section-lead">পেশি সংকোচন-প্রসারণে দেহ সচল রাখে এবং স্নায়ু টিস্যু উদ্দীপনা পরিবহন ও স্মৃতি সংরক্ষণের মাধ্যমে অঙ্গগুলোর মধ্যে সমন্বয় সাধন করে।</p>
+
+      <h3>তিন প্রকার পেশি টিস্যুর পূর্ণাঙ্গ তুলনা</h3>
+      <p>পেশি কোষ লম্বা ও তন্তুময় (পেশিতন্তু); মাতৃকা অনুপস্থিত। এর ভেতরে অ্যাকটিন ও মায়োসিন প্রোটিনের মায়োফাইব্রিল থাকে এবং পেশিতে প্রায় ৭৫% পানি থাকে।</p>
+
+      <div class="table-wrap">
+        <table class="data-table responsive-stack">
+          <thead>
+            <tr>
+              <th>বৈশিষ্ট্য</th>
+              <th>ঐচ্ছিক (কঙ্কাল পেশি)</th>
+              <th>অনৈচ্ছিক (মসৃণ পেশি)</th>
+              <th>হৃৎপেশি (কার্ডিয়াক পেশি)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="বৈশিষ্ট্য"><strong>নিয়ন্ত্রণ</strong></td>
+              <td data-label="ঐচ্ছিক">ইচ্ছাধীন</td>
+              <td data-label="অনৈচ্ছিক">ইচ্ছার বাইরে</td>
+              <td data-label="হৃৎপেশি">ইচ্ছার বাইরে (বিশেষ অনৈচ্ছিক)</td>
+            </tr>
+            <tr>
+              <td data-label="বৈশিষ্ট্য"><strong>আড়াআড়ি ডোরা</strong></td>
+              <td data-label="ঐচ্ছিক">আছে (ডোরাকাটা)</td>
+              <td data-label="অনৈচ্ছিক">নেই (মসৃণ)</td>
+              <td data-label="হৃৎপেশি">আছে (দেখতে ঐচ্ছিকের মতো)</td>
+            </tr>
+            <tr>
+              <td data-label="বৈশিষ্ট্য"><strong>কোষের আকৃতি</strong></td>
+              <td data-label="ঐচ্ছিক">নলাকার, শাখাহীন</td>
+              <td data-label="অনৈচ্ছিক">মাকু আকৃতির</td>
+              <td data-label="হৃৎপেশি">শাখাযুক্ত ও <strong>ইন্টারক্যালেটেড ডিস্ক</strong>যুক্ত</td>
+            </tr>
+            <tr>
+              <td data-label="বৈশিষ্ট্য"><strong>নিউক্লিয়াস</strong></td>
+              <td data-label="ঐচ্ছিক">অনেক (বহু নিউক্লিয়াসযুক্ত)</td>
+              <td data-label="অনৈচ্ছিক">একটি</td>
+              <td data-label="হৃৎপেশি">সাধারণত একটি</td>
+            </tr>
+            <tr>
+              <td data-label="বৈশিষ্ট্য"><strong>অবস্থান</strong></td>
+              <td data-label="ঐচ্ছিক">হাত-পা, জিহ্বা, মধ্যচ্ছদা</td>
+              <td data-label="অনৈচ্ছিক">পৌষ্টিকনালি, রক্তনালি, মূত্রনলি, শ্বাসনালি, জরায়ু</td>
+              <td data-label="হৃৎপেশি">শুধুমাত্র হৃৎপিণ্ডের প্রাচীর</td>
+            </tr>
+            <tr>
+              <td data-label="বৈশিষ্ট্য"><strong>ক্লান্তি</strong></td>
+              <td data-label="ঐচ্ছিক">দ্রুত ক্লান্ত হয়</td>
+              <td data-label="অনৈচ্ছিক">ধীরে ক্লান্ত হয়</td>
+              <td data-label="হৃৎপেশি">কখনো ক্লান্ত হয় না</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Inline SVG: Muscle Types & Neuron -->
+      <div class="card-grid-2">
+        <figure class="figure-panel">
+          <svg class="diagram-svg" viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ঐচ্ছিক, অনৈচ্ছিক ও হৃৎপেশির গঠন">
+            <text x="220" y="26" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">পেশি টিস্যুর গঠনগত পার্থক্য</text>
+            <!-- Skeletal -->
+            <text x="16" y="64" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--secondary)">ঐচ্ছিক:</text>
+            <rect x="86" y="46" width="330" height="28" rx="6" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <line x1="110" y1="46" x2="110" y2="74" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="145" y1="46" x2="145" y2="74" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="185" y1="46" x2="185" y2="74" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="230" y1="46" x2="230" y2="74" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="280" y1="46" x2="280" y2="74" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="335" y1="46" x2="335" y2="74" stroke="var(--secondary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <ellipse cx="126" cy="54" rx="8" ry="4" fill="var(--svg-nucleus)"/>
+            <ellipse cx="255" cy="66" rx="8" ry="4" fill="var(--svg-nucleus)"/>
+            <ellipse cx="375" cy="54" rx="8" ry="4" fill="var(--svg-nucleus)"/>
+            <!-- Smooth -->
+            <text x="16" y="122" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--svg-cell-wall)">অনৈচ্ছিক:</text>
+            <path d="M90,118 Q250,92 415,118 Q250,144 90,118 Z" fill="var(--svg-cell-fill)" stroke="var(--svg-cell-wall)" stroke-width="1.5"/>
+            <ellipse cx="252" cy="118" rx="11" ry="5" fill="var(--svg-cell-wall)"/>
+            <!-- Cardiac -->
+            <text x="16" y="182" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--svg-xylem)">হৃৎপেশি:</text>
+            <path d="M88,166 L220,166 L265,148 L350,148 L350,172 L270,172 L232,188 L350,188 L350,210 L88,210 Z" fill="var(--error-soft)" stroke="var(--svg-xylem)" stroke-width="1.5"/>
+            <line x1="190" y1="166" x2="190" y2="210" stroke="var(--svg-cambium)" stroke-width="3.5"/>
+            <line x1="305" y1="148" x2="305" y2="172" stroke="var(--svg-cambium)" stroke-width="3.5"/>
+            <ellipse cx="140" cy="188" rx="9" ry="5" fill="var(--svg-xylem)"/>
+            <text x="242" y="230" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">হলুদ খাড়া দাগ: হৃৎপেশির ইন্টারক্যালেটেড ডিস্ক</text>
+          </svg>
+          <figcaption class="figure-caption">চিত্র ৩: ঐচ্ছিক (বহু নিউক্লিয়াস, ডোরাকাটা), অনৈচ্ছিক (মাকু আকৃতি, ১ নিউক্লিয়াস) ও হৃৎপেশি (শাখাযুক্ত ও ইন্টারক্যালেটেড ডিস্ক)।</figcaption>
+        </figure>
+
+        <figure class="figure-panel">
+          <svg class="diagram-svg" viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="একটি আদর্শ নিউরনের গঠন">
+            <text x="220" y="26" text-anchor="middle" font-family="var(--font-label)" font-size="14" font-weight="700" fill="var(--on-surface)">আদর্শ নিউরন (স্নায়ু কোষ)</text>
+            <!-- Dendrites -->
+            <path d="M84,120 L54,96 M54,96 L38,82 M54,96 L40,108 M84,126 L44,126 M44,126 L26,118 M44,126 L28,138 M84,132 L54,158 M54,158 L38,168 M98,104 L88,76 M98,148 L90,174" stroke="var(--svg-neuron)" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Soma -->
+            <circle cx="106" cy="126" r="24" fill="var(--secondary-soft)" stroke="var(--svg-neuron)" stroke-width="2"/>
+            <circle cx="106" cy="126" r="9" fill="var(--svg-nucleus)"/>
+            <!-- Axon -->
+            <line x1="130" y1="126" x2="368" y2="126" stroke="var(--svg-neuron)" stroke-width="3.5"/>
+            <!-- Myelin sheaths & Nodes of Ranvier -->
+            <rect x="148" y="116" width="46" height="20" rx="8" fill="var(--svg-myelin)" stroke="var(--svg-cambium)" stroke-width="1.5"/>
+            <rect x="206" y="116" width="46" height="20" rx="8" fill="var(--svg-myelin)" stroke="var(--svg-cambium)" stroke-width="1.5"/>
+            <rect x="264" y="116" width="46" height="20" rx="8" fill="var(--svg-myelin)" stroke="var(--svg-cambium)" stroke-width="1.5"/>
+            <rect x="322" y="116" width="38" height="20" rx="8" fill="var(--svg-myelin)" stroke="var(--svg-cambium)" stroke-width="1.5"/>
+            <!-- Axon terminals -->
+            <path d="M368,126 L404,104 M368,126 L410,126 M368,126 L404,148" stroke="var(--svg-neuron)" stroke-width="2" fill="none"/>
+            <circle cx="406" cy="104" r="3.5" fill="var(--svg-xylem)"/>
+            <circle cx="412" cy="126" r="3.5" fill="var(--svg-xylem)"/>
+            <circle cx="406" cy="148" r="3.5" fill="var(--svg-xylem)"/>
+            <!-- Labels -->
+            <text x="48" y="64" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">ডেনড্রাইট</text>
+            <text x="106" y="172" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">কোষদেহ</text>
+            <text x="200" y="98" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">র‍্যানভিয়ারের পর্ব</text>
+            <text x="288" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">অ্যাক্সন (মায়েলিন)</text>
+            <text x="396" y="176" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">অ্যাক্সন প্রান্ত</text>
+          </svg>
+          <figcaption class="figure-caption">চিত্র ৪: আদর্শ নিউরনের ৩টি অংশ—কোষদেহ (সোমা), ডেনড্রন-ডেনড্রাইট এবং অ্যাক্সন।</figcaption>
+        </figure>
+      </div>
+
+      <h3>স্নায়ু টিস্যু ও নিউরনের গঠন</h3>
+      <p>স্নায়ু টিস্যুর গঠন ও কাজের একক <strong>নিউরন</strong> (মানবদেহের দীর্ঘতম কোষ; পরিণত অবস্থায় বিভাজিত হয় না)। সহায়ক কোষকে বলে <strong>নিউরোগ্লিয়া</strong>।</p>
+      <ul class="clean-list">
+        <li><strong>কোষদেহ (সোমা):</strong> নিউক্লিয়াস ও সাইটোপ্লাজম থাকে; নিসল দানা থাকে, তবে <strong>সেন্ট্রোসোম থাকে না</strong> (তাই বিভাজিত হয় না)।</li>
+        <li><strong>ডেনড্রন ও ডেনড্রাইট:</strong> কোষদেহ থেকে বের হওয়া শাখা ও সূক্ষ্ম প্রশাখা; অন্য নিউরন থেকে উদ্দীপনা গ্রহণ করে কোষদেহে আনে।</li>
+        <li><strong>অ্যাক্সন ও সিন্যাপস:</strong> একটি লম্বা তন্তু যা উদ্দীপনা কোষদেহ থেকে দূরে বহন করে; মায়েলিন আবরণ থাকলে সংকেত দ্রুত চলে (মাঝের ফাঁকা স্থান র‍্যানভিয়ারের পর্ব)। এক নিউরনের অ্যাক্সন প্রান্ত ও পরের নিউরনের ডেনড্রাইটের সংযোগস্থলকে <strong>সিন্যাপস</strong> বলে।</li>
+      </ul>
+
+      <div class="callout-box exam-fact">
+        <div class="callout-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          <span>পরীক্ষায় আসে</span>
+        </div>
+        <p>হৃৎপিণ্ড গঠিত হয় <strong>বিশেষ ধরনের অনৈচ্ছিক পেশি (কার্ডিয়াক পেশি)</strong> দিয়ে—এতে <strong>ইন্টারক্যালেটেড ডিস্ক</strong> থাকে এবং এটি কখনো ক্লান্ত হয় না। প্রাণীদেহের দীর্ঘতম কোষ <strong>নিউরন</strong> এবং দুটি নিউরনের সংযোগস্থল <strong>সিন্যাপস</strong>।</p>
+      </div>
+
+      <div class="callout-box summary-box">
+        <div class="callout-head"><span>মূল কথা</span></div>
+        <p>হৃৎপেশি দেখতে ঐচ্ছিকের মতো ডোরাকাটা হলেও কাজ অনৈচ্ছিকের মতো; আর নিউরনে সেন্ট্রোসোম না থাকায় পরিণত অবস্থায় বিভাজিত হয় না।</p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 -->
+    <section class="study-section" id="sec-bcs">
+      <div class="section-header">
+        <span class="section-index">০৭</span>
+        <h2 class="section-title">বিসিএস ও বিগত পরীক্ষার প্রশ্ন বিশ্লেষণ ও বিভ্রান্তি সমাধান</h2>
+      </div>
+      <p class="section-lead">বিগত বিসিএস ও অন্যান্য চাকরির পরীক্ষায় এই অধ্যায় থেকে আসা গুরুত্বপূর্ণ প্রশ্ন এবং পরীক্ষার্থীরা যেখানে সবচেয়ে বেশি ভুল করেন, তার স্পষ্ট সমাধান।</p>
+
+      <div class="table-wrap">
+        <table class="data-table responsive-stack">
+          <thead>
+            <tr>
+              <th>পরীক্ষার প্রশ্ন</th>
+              <th>সঠিক উত্তর</th>
+              <th>সংক্ষিপ্ত ব্যাখ্যা ও তথ্যসূত্র</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">আকৃতি, অবস্থান ও কাজের প্রকৃতিভেদে আবরণী টিস্যু কত ধরনের? [৩৫তম বিসিএস]</td>
+              <td data-label="সঠিক উত্তর"><strong>৩ ধরনের</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">স্কোয়ামাস (আঁইশাকার), কিউবয়ডাল (ঘনাকার) ও কলামনার (স্তম্ভাকৃতি)।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">কোন অঙ্গাণুটি পর্দা দ্বারা আবেষ্টিত থাকে না? [৪৬তম বিসিএস]</td>
+              <td data-label="সঠিক উত্তর"><strong>রাইবোজোম</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">কোনো আবরণী পর্দা নেই; আদিকোষ ও প্রকৃতকোষ উভয়ে থাকায় সর্বজনীন অঙ্গাণু।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">হৃৎপিণ্ড কোন ধরনের পেশি দ্বারা গঠিত?</td>
+              <td data-label="সঠিক উত্তর"><strong>বিশেষ ধরনের অনৈচ্ছিক পেশি</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">কার্ডিয়াক পেশি; দেখতে ডোরাকাটা হলেও সংকোচন-প্রসারণ ইচ্ছাধীন নয় ও ইন্টারক্যালেটেড ডিস্কযুক্ত।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">বাস্ট ফাইবারের উৎস কোনটি?</td>
+              <td data-label="সঠিক উত্তর"><strong>পাট</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">পাট, শণ, তিসির আঁশ ফ্লোয়েমের স্ক্লেরেনকাইমা তন্তু (তুলা বীজের ত্বকের রোম)।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">জলজ উদ্ভিদের বড় বায়ু-কুঠুরিযুক্ত প্যারেনকাইমাকে কী বলে?</td>
+              <td data-label="সঠিক উত্তর"><strong>অ্যারেনকাইমা</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">শাপলা, কচুরিপানার মতো জলজ উদ্ভিদকে পানিতে ভাসতে সাহায্য করে।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">কোনটি ফ্লোয়েম টিস্যুর উপাদান নয়?</td>
+              <td data-label="সঠিক উত্তর"><strong>ট্রাকিয়া (ভেসেল)</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">ট্রাকিয়া ও ট্রাকিড জাইলেমের উপাদান; ফ্লোয়েমের উপাদান সীভনল, সঙ্গীকোষ, প্যারেনকাইমা ও তন্তু।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">অস্থি এক ধরনের—</td>
+              <td data-label="সঠিক উত্তর"><strong>স্কেলিটাল যোজক টিস্যু</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">অস্থি ও তরুণাস্থি স্কেলিটাল যোজক; রক্ত ও লসিকা তরল যোজক টিস্যু।</td>
+            </tr>
+            <tr>
+              <td data-label="পরীক্ষার প্রশ্ন">দুটি নিউরনের সংযোগস্থলকে কী বলে?</td>
+              <td data-label="সঠিক উত্তর"><strong>সিন্যাপস</strong></td>
+              <td data-label="সংক্ষিপ্ত ব্যাখ্যা">এক নিউরনের অ্যাক্সন প্রান্ত ও পরের নিউরনের ডেনড্রাইটের সংযোগস্থল।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>‘কত প্রকার’ গুলিয়ে ফেলা সমাধান ও অস্পষ্ট প্রশ্নের সতর্কতা</span>
+            <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="accordion-panel" hidden>
+            <ul class="clean-list">
+              <li><strong>সংখ্যা বিভ্রান্তি সমাধান:</strong> প্রাণী টিস্যু = <strong>৪</strong> প্রকার; আবরণী টিস্যু (আকৃতি, অবস্থান ও কাজ অনুযায়ী) = <strong>৩</strong> প্রকার (৩৫তম বিসিএস); পেশি = <strong>৩</strong> প্রকার; যোজক = <strong>৩</strong> প্রকার; তরল যোজক = <strong>২</strong> প্রকার (রক্ত ও লসিকা); উদ্ভিদ টিস্যু = <strong>২</strong> প্রকার; উদ্ভিদ টিস্যুতন্ত্র = <strong>৩</strong> প্রকার।</li>
+              <li><strong>প্রশ্নের সূত্র মিলান:</strong> প্রশ্নে ‘কোষের আকৃতি, অবস্থান ও কাজ’ থাকলে উত্তর <strong>আবরণী টিস্যু (৩ প্রকার)</strong>; ‘কোষের সংখ্যা, বৈশিষ্ট্য ও নিঃসৃত পদার্থ’ থাকলে উত্তর <strong>প্রাণী টিস্যু (৪ প্রকার)</strong>।</li>
+              <li><strong>সোর্স-ভিত্তিক প্রশ্নোত্তর সতর্কতা:</strong> কোষ ও প্রোটিন অধ্যায়ে কিছু পুরোনো পরীক্ষায় "Natural protein-এর কোড নাম Protein-P 49" ও "কোনটি কোলেনকাইমা কোষে পাওয়া যায় / কোনটি কোষের অংশ নয়" ধরনের অস্পষ্ট প্রশ্ন এসেছে—এগুলো কেবল উৎসের লিখিত উত্তর হিসেবেই মনে রাখতে হবে, সাধারণ জীববিজ্ঞানের ব্যাখ্যার সাথে গুলিয়ে ফেলা যাবে না।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 -->
+    <section class="study-section" id="sec-search">
+      <div class="section-header">
+        <span class="section-index">০৮</span>
+        <h2 class="section-title">দ্রুত অনুসন্ধানযোগ্য মূল তথ্যভাণ্ডার</h2>
+      </div>
+      <p class="section-lead">যেকোনো বিজ্ঞানী, টিস্যু, কোষীয় বৈশিষ্ট্য বা শব্দমূল বাংলায় লিখে মুহূর্তেই খুঁজে বের করুন।</p>
+
+      <div class="search-controls">
+        <div class="field-group">
+          <label class="field-label" for="fact-search-input">মূল শব্দ লিখে অনুসন্ধান করুন (যেমন: জাইলেম, বিশা, হৃৎপেশি, অ্যারেনকাইমা, টেন্ডন)</label>
+          <input type="search" id="fact-search-input" class="search-input" placeholder="এখানে টাইপ করুন…" oninput="filterFacts()">
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom: var(--space-xs);">বিভাগ অনুযায়ী ছাঁকনি</div>
+          <div class="filter-row" id="fact-category-filters">
+            <button type="button" class="filter-chip is-active" onclick="setFactCategory('সব', this)">সবগুলো</button>
+            <button type="button" class="filter-chip" onclick="setFactCategory('ইতিহাস ও কোষ', this)">ইতিহাস ও কোষ</button>
+            <button type="button" class="filter-chip" onclick="setFactCategory('উদ্ভিদ টিস্যু', this)">উদ্ভিদ টিস্যু</button>
+            <button type="button" class="filter-chip" onclick="setFactCategory('টিস্যুতন্ত্র', this)">টিস্যুতন্ত্র</button>
+            <button type="button" class="filter-chip" onclick="setFactCategory('প্রাণী টিস্যু', this)">প্রাণী টিস্যু</button>
+            <button type="button" class="filter-chip" onclick="setFactCategory('বিসিএস ও পরীক্ষা', this)">বিসিএস ও পরীক্ষা</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-meta digits" id="fact-result-count">মোট ৩২টি তথ্য দেখানো হচ্ছে</div>
+
+      <div class="table-wrap">
+        <table class="data-table responsive-stack">
+          <thead>
+            <tr>
+              <th>বিষয় / পরিভাষা</th>
+              <th>মূল তথ্য ও বৈশিষ্ট্য</th>
+              <th>বিভাগ</th>
+            </tr>
+          </thead>
+          <tbody id="facts-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 9 -->
+    <section class="study-section" id="sec-flashcards">
+      <div class="section-header">
+        <span class="section-index">০৯</span>
+        <h2 class="section-title">ইন্টারঅ্যাক্টিভ ফ্ল্যাশকার্ড অনুশীলন</h2>
+      </div>
+      <p class="section-lead">কার্ডে ক্লিক করে উত্তর মিলিয়ে নিন এবং যেগুলো আয়ত্ত হয়েছে সেগুলো চিহ্নিত করে রাখুন।</p>
+
+      <div class="flashcard-shell">
+        <div class="flashcard-topbar">
+          <div class="filter-row" id="fc-topic-filters">
+            <button type="button" class="filter-chip is-active" onclick="setFlashcardTopic('সব', this)">সব বিষয়</button>
+            <button type="button" class="filter-chip" onclick="setFlashcardTopic('উদ্ভিদ টিস্যু', this)">উদ্ভিদ টিস্যু</button>
+            <button type="button" class="filter-chip" onclick="setFlashcardTopic('টিস্যুতন্ত্র', this)">টিস্যুতন্ত্র</button>
+            <button type="button" class="filter-chip" onclick="setFlashcardTopic('প্রাণী টিস্যু', this)">প্রাণী টিস্যু</button>
+            <button type="button" class="filter-chip" onclick="setFlashcardTopic('বিসিএস বিভ্রান্তি', this)">বিসিএস বিভ্রান্তি</button>
+          </div>
+          <div class="dossier-meta digits" id="fc-mastery-status">আয়ত্ত: ০ / ১৬</div>
+        </div>
+
+        <div class="flashcard-stage">
+          <button type="button" class="flashcard-btn" id="flashcard-btn" onclick="flipFlashcard()" aria-pressed="false">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="dossier-left">
+                  <span class="card-tag" id="fc-category-badge">উদ্ভিদ টিস্যু</span>
+                  <span class="dossier-meta digits" id="fc-counter">কার্ড ১ / ১৬</span>
+                </div>
+                <div class="flashcard-q" id="fc-question">লোড হচ্ছে…</div>
+                <div class="flashcard-hint">উত্তর দেখতে কার্ডের যেকোনো জায়গায় ক্লিক করুন অথবা স্পেস চাপুন</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="dossier-left">
+                  <span class="card-tag gold">সঠিক উত্তর ও ব্যাখ্যা</span>
+                  <span class="dossier-meta digits" id="fc-counter-back">কার্ড ১ / ১৬</span>
+                </div>
+                <div class="flashcard-a" id="fc-answer">লোড হচ্ছে…</div>
+                <div class="flashcard-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</div>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div class="flashcard-actions">
+          <div class="filter-row">
+            <button type="button" class="btn btn-secondary" id="fc-prev-btn" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+            <button type="button" class="btn btn-primary" id="fc-next-btn" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+          </div>
+          <button type="button" class="btn btn-secondary" id="fc-master-btn" onclick="toggleMastered()">আয়ত্ত হয়েছে চিহ্নিত করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10 -->
+    <section class="study-section" id="sec-quiz">
+      <div class="section-header">
+        <span class="section-index">১০</span>
+        <h2 class="section-title">২০ প্রশ্নের পূর্ণাঙ্গ বিসিএস অনুশীলন কুইজ</h2>
+      </div>
+      <p class="section-lead">প্রতিটি প্রশ্নের বিকল্প নির্বাচন করার সাথে সাথেই তাৎক্ষণিক ফলাফল ও ব্যাখ্যা পাবেন; সব শেষে বিভাগভিত্তিক দক্ষতা বিশ্লেষণ দেখতে পারবেন।</p>
+
+      <div class="quiz-shell">
+        <div class="quiz-header">
+          <div>
+            <div class="dossier-meta digits" id="quiz-progress-text">উত্তর দেওয়া হয়েছে: ০ / ২০</div>
+            <div class="kpi-value digits" id="quiz-score-text" style="font-size: 1.25rem; margin-top: 0.2rem;">বর্তমান স্কোর: ০ / ২০</div>
+          </div>
+          <button type="button" class="btn btn-secondary" id="quiz-retry-btn" onclick="handleQuizRetry(this)">পুনরায় পরীক্ষা দিন</button>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-list" id="quiz-container"></div>
+
+        <div class="breakdown-panel" id="quiz-breakdown">
+          <h3 style="margin-top: 0;">বিভাগভিত্তিক স্কোর বিশ্লেষণ</h3>
+          <p id="quiz-summary-message" style="margin-bottom: var(--space-sm);">প্রতিটি প্রশ্নের উত্তর দিলে আপনার শক্তিশালী ও দুর্বল বিভাগগুলো এখানে রিয়েল-টাইমে আপডেট হবে।</p>
+          <div class="breakdown-grid" id="breakdown-grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <div>তথ্যসূত্র: নোটবুকের জীববিজ্ঞান পাঠ্যসামগ্রী (কোষতত্ত্ব, উদ্ভিদ ও প্রাণী টিস্যু, টিস্যুতন্ত্র ও বিগত বিসিএস প্রশ্নোত্তর সারসংক্ষেপ)।</div>
+    <div class="digits">মোট বিভাগ: ১০ • অনুশীলন কার্ড: ১৬ • কুইজ প্রশ্ন: ২০</div>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// Bengali numeral helper
+function toBnDigits(input) {
+  var bn = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+  return String(input).replace(/\d/g, function(d) {
+    return bn[Number(d)];
+  });
+}
+
+// Persistent state object (synced safely with notebookAppApi when available)
+var appState = {
+  theme: `light`,
+  masteredIds: [],
+  quizAnswers: {}
+};
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState({
+        theme: appState.theme,
+        masteredIds: appState.masteredIds,
+        quizAnswers: appState.quizAnswers
+      });
+    }
+  } catch (e) {
+    // Ignore storage errors when previewed outside host
+  }
+}
+
+// Theme toggle
+function applyTheme(theme) {
+  var root = document.documentElement;
+  var textEl = document.getElementById('theme-toggle-text');
+  var btnEl = document.getElementById('theme-toggle-btn');
+  if (theme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    if (textEl) textEl.textContent = `দিনের মোড`;
+    if (btnEl) btnEl.setAttribute('aria-label', `দিনের মোড চালু করুন`);
+  } else {
+    root.removeAttribute('data-theme');
+    if (textEl) textEl.textContent = `রাতের মোড`;
+    if (btnEl) btnEl.setAttribute('aria-label', `রাতের মোড চালু করুন`);
+  }
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(appState.theme);
+  persistState();
+}
+
+// Accordions
+function toggleAccordion(btn) {
+  if (!btn) return;
+  var expanded = btn.getAttribute('aria-expanded') === 'true';
+  var panel = btn.nextElementSibling;
+  btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+  if (panel) {
+    panel.hidden = expanded;
+  }
+}
+
+// Scroll progress & active nav chip tracking
+function updateScrollProgress() {
+  var fill = document.getElementById('scroll-progress');
+  if (!fill) return;
+  var doc = document.documentElement;
+  var scrollTop = window.scrollY || doc.scrollTop || 0;
+  var maxScroll = (doc.scrollHeight - window.innerHeight) || 1;
+  var pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+  fill.style.width = pct.toFixed(1) + '%';
+}
+
+function setupScrollSpy() {
+  var sections = document.querySelectorAll('.study-section');
+  var chips = document.querySelectorAll('.nav-chip');
+  if (!sections.length || !chips.length || typeof IntersectionObserver === 'undefined') return;
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var targetId = '#' + entry.target.id;
+        chips.forEach(function(chip) {
+          if (chip.getAttribute('href') === targetId) {
+            chip.classList.add('is-active');
+          } else {
+            chip.classList.remove('is-active');
+          }
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+
+  sections.forEach(function(sec) {
+    observer.observe(sec);
+  });
+}
+
+// Key-Facts Searchable Dataset (Strictly grounded in sources)
+var keyFacts = [
+  { term: `হিস্টোলজি (টিস্যুতত্ত্ব)`, detail: `টিস্যু নিয়ে আলোচনাকারী জীববিজ্ঞানের শাখা (histos = টিস্যু)।`, cat: `ইতিহাস ও কোষ` },
+  { term: `মারি ফ্রাঁসোয়া বিশা`, detail: `ফরাসি চিকিৎসক (প্রায় ১৮০০); ‘টিস্যু’ ধারণার প্রবর্তক ও হিস্টোলজির জনক।`, cat: `ইতিহাস ও কোষ` },
+  { term: `জুলিয়াস ফন জাখস (১৮৭৫)`, detail: `জার্মান উদ্ভিদবিজ্ঞানী; উদ্ভিদ টিস্যুকে ৩টি টিস্যুতন্ত্রে বিভক্ত করেন।`, cat: `টিস্যুতন্ত্র` },
+  { term: `রবার্ট হুক (১৬৬৫)`, detail: `ইংরেজ বিজ্ঞানী; কর্কের টুকরায় মৃত কোষের ফাঁপা কুঠুরি দেখে কোষ আবিষ্কার ও নামকরণ করেন।`, cat: `ইতিহাস ও কোষ` },
+  { term: `ওয়াল্টার ফ্লেমিং (১৮৮২)`, detail: `স্যালামান্ডার কোষে সর্বপ্রথম কোষ বিভাজন লক্ষ করেন।`, cat: `ইতিহাস ও কোষ` },
+  { term: `সবচেয়ে বড় ও ছোট কোষ`, detail: `বড়: উটপাখির ডিম; ছোট: Mycoplasma gallisepticum; মানবদেহের দীর্ঘতম কোষ: নিউরন।`, cat: `ইতিহাস ও কোষ` },
+  { term: `ক্যান্সার ও p53 প্রোটিন`, detail: `অনিয়ন্ত্রিত মাইটোসিসে ক্যান্সার হয়; p53 প্রোটিন বিভাজন নিয়ন্ত্রণ করে; বিস্তারকে Metastasis বলে।`, cat: `ইতিহাস ও কোষ` },
+  { term: `ভাজক টিস্যু (মেরিস্টেম)`, detail: `merizein = ভাগ করা; পাতলা সেলুলোজ প্রাচীর, ঘন সাইটোপ্লাজম, বড় নিউক্লিয়াস, কোষগহ্বর ও ফাঁক নেই।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `শীর্ষস্থ, পার্শ্বীয় ও নিবেশিত ভাজক`, detail: `শীর্ষস্থ দৈর্ঘ্য বাড়ায় (মূলত্রাণ); পার্শ্বীয় প্রস্থ ও বর্ষবলয়; নিবেশিত ঘাস ও বাঁশের পর্বমধ্য বাড়ায়।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `মাস, প্লেট ও রিব ভাজক`, detail: `মাস সব তলে (আয়তন), প্লেট দুই তলে (পাতার ক্ষেত্রফল), রিব এক তলে (এক সারি কোষ) বিভাজিত হয়।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `প্যারেনকাইমা (para = পাশে)`, detail: `জীবিত, পাতলা প্রাচীর, আন্তঃকোষীয় ফাঁকযুক্ত; খাদ্য সঞ্চয় (আলু) ও দেহ গঠন করে।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `ক্লোরেনকাইমা ও অ্যারেনকাইমা`, detail: `ক্লোরোপ্লাস্টযুক্ত প্যারেনকাইমা = ক্লোরেনকাইমা (মেসোফিল); বায়ুকুঠুরিযুক্ত = অ্যারেনকাইমা (শাপলা, কচুরিপানা)।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `কোলেনকাইমা (kolla = আঠা)`, detail: `জীবিত; কোণায় সেলুলোজ ও পেকটিন জমে পুরু; কচি ও নমনীয় কাণ্ডে (কুমড়া) দৃঢ়তা দেয়; মূলে নেই।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `স্ক্লেরেনকাইমা (skleros = শক্ত)`, detail: `মৃত ও লিগনিনযুক্ত; ২ ধরন: ফাইবার (পাট, শণ) ও স্ক্লেরাইড/স্টোন সেল (নারকেলের মালা, নাশপাতি-পেয়ারা)।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `জাইলেম (xylon = কাঠ)`, detail: `মূল থেকে পাতায় একমুখী পানি ও খনিজ পরিবহণ; উপাদান: ট্রাকিড, ভেসেল/ট্রাকিয়া, জাইলেম প্যারেনকাইমা (একমাত্র জীবিত), তন্তু।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `ফ্লোয়েম (phloios = বাকল)`, detail: `পাতার তৈরি খাদ্য ওপরে-নিচে পরিবহণ; উপাদান: সীভনল (পরিণত অবস্থায় নিউক্লিয়াসহীন), সঙ্গীকোষ, প্যারেনকাইমা, বাস্ট তন্তু (একমাত্র মৃত)।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `Gnetum ব্যতিক্রম`, detail: `ভেসেল প্রধানত আবৃতবীজী উদ্ভিদে পাওয়া যায়, তবে ব্যতিক্রম হিসেবে নগ্নবীজী Gnetum-এও ভেসেল আছে।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `তরুক্ষীর ও গ্রন্থি টিস্যু`, detail: `তরুক্ষীর (ল্যাটেক্স): রাবার, বট, আকন্দ, পেঁপে (প্যাপেইন); গ্রন্থি টিস্যু: মধু, লেবুর তেল, পাইনের রজন।`, cat: `উদ্ভিদ টিস্যু` },
+  { term: `ত্বকীয় টিস্যুতন্ত্র ও রক্ষীকোষ`, detail: `কিউটিকল, পত্ররন্ধ্র, মূলরোম; ত্বকের অন্য কোষে না থাকলেও বৃক্কাকার রক্ষীকোষে ক্লোরোপ্লাস্ট থাকে।`, cat: `টিস্যুতন্ত্র` },
+  { term: `ভিত্তি টিস্যুতন্ত্র ও পরিচক্র`, detail: `কর্টেক্স, অন্তঃত্বক, পরিচক্র, মজ্জা, মেসোফিল; পার্শ্বমূল উৎপন্ন হয় পরিচক্র (পেরিসাইকেল) থেকে।`, cat: `টিস্যুতন্ত্র` },
+  { term: `দ্বিবীজপত্রী ও একবীজপত্রী কাণ্ড`, detail: `দ্বিবীজপত্রী: সংযুক্ত সমপার্শ্বীয় মুক্ত বান্ডল (ক্যাম্বিয়াম আছে); একবীজপত্রী: সমপার্শ্বীয় বদ্ধ (ক্যাম্বিয়াম নেই)।`, cat: `টিস্যুতন্ত্র` },
+  { term: `লাউ-কুমড়া ও মূলের বান্ডল`, detail: `লাউ-কুমড়ার কাণ্ডে সমদ্বিপার্শ্বীয় বান্ডল; মূলে অরীয় ভাস্কুলার বান্ডল (জাইলেম-ফ্লোয়েম ভিন্ন ব্যাসার্ধে)।`, cat: `টিস্যুতন্ত্র` },
+  { term: `আবরণী টিস্যু (৩৫তম বিসিএস)`, detail: `ভিত্তিপর্দার ওপর বিন্যস্ত, মাতৃকা ও রক্তনালি নেই; আকৃতিভেদে ৩ প্রকার: স্কোয়ামাস, কিউবয়ডাল, কলামনার।`, cat: `প্রাণী টিস্যু` },
+  { term: `স্কোয়ামাস, কিউবয়ডাল ও কলামনার`, detail: `স্কোয়ামাস: বোম্যান্স ক্যাপসুল; কিউবয়ডাল: বৃক্কের সংগ্রাহক নালিকা; কলামনার: অন্ত্র ও পাকস্থলীর অন্তঃপ্রাচীর।`, cat: `প্রাণী টিস্যু` },
+  { term: `টেন্ডন বনাম লিগামেন্ট`, detail: `দুটিই ফাইব্রাস যোজক; টেন্ডন পেশিকে অস্থির সাথে (সাদা), লিগামেন্ট অস্থিকে অস্থির সাথে (হলুদ) জোড়ে।`, cat: `প্রাণী টিস্যু` },
+  { term: `তরুণাস্থি ও অস্থি`, detail: `স্কেলিটাল যোজক; তরুণাস্থি: নাক, কানের পিনা, শ্বাসনালির বলয়; অস্থি: ক্যালসিয়াম ফসফেটযুক্ত, অস্থিমজ্জায় রক্তকণিকা তৈরি।`, cat: `প্রাণী টিস্যু` },
+  { term: `রক্ত ও রক্তকণিকা`, detail: `তরল যোজক টিস্যু; লোহিত কণিকা (নিউক্লিয়াসহীন, অক্সিজেন বহন), শ্বেত কণিকা (জীবাণু ধ্বংস), অণুচক্রিকা (রক্ত জমাট)।`, cat: `প্রাণী টিস্যু` },
+  { term: `ঐচ্ছিক ও অনৈচ্ছিক পেশি`, detail: `ঐচ্ছিক: হাত-পা, জিহ্বা, মধ্যচ্ছদা (বহু নিউক্লিয়াস, ডোরাকাটা); অনৈচ্ছিক: পৌষ্টিক-রক্তনালি, জরায়ু (মাকু, ১ নিউক্লিয়াস)।`, cat: `প্রাণী টিস্যু` },
+  { term: `হৃৎপেশি (কার্ডিয়াক পেশি)`, detail: `বিশেষ ধরনের অনৈচ্ছিক পেশি; ডোরাকাটা, শাখাযুক্ত, ইন্টারক্যালেটেড ডিস্ক আছে, কখনো ক্লান্ত হয় না।`, cat: `বিসিএস ও পরীক্ষা` },
+  { term: `নিউরন ও সিন্যাপস`, detail: `স্নায়ু টিস্যুর একক; কোষদেহে নিসল দানা আছে, সেন্ট্রোসোম নেই; দুটি নিউরনের সংযোগস্থল হলো সিন্যাপস।`, cat: `প্রাণী টিস্যু` },
+  { term: `পাট বনাম তুলা (বাস্ট ফাইবার)`, detail: `পাট ও শণ ফ্লোয়েমের বাস্ট তন্তু; তুলা বীজের ত্বকের এপিডার্মাল রোম। অপশনে পাট থাকলে পাটই সঠিক উত্তর।`, cat: `বিসিএস ও পরীক্ষা` },
+  { term: `রাইবোজোম (৪৬তম বিসিএস)`, detail: `আবরণী পর্দাবিহীন কোষীয় অঙ্গাণু (সর্বজনীন); প্রোটিন সংশ্লেষণ করে বলে কোষের প্রোটিন ফ্যাক্টরি বলা হয়।`, cat: `বিসিএস ও পরীক্ষা` }
+];
+
+var activeFactCategory = 'সব';
+
+function setFactCategory(cat, btn) {
+  activeFactCategory = cat;
+  var buttons = document.querySelectorAll('#fact-category-filters .filter-chip');
+  buttons.forEach(function(b) { b.classList.remove('is-active'); });
+  if (btn) btn.classList.add('is-active');
+  filterFacts();
+}
+
+function filterFacts() {
+  var input = document.getElementById('fact-search-input');
+  var tbody = document.getElementById('facts-table-body');
+  var countEl = document.getElementById('fact-result-count');
+  if (!tbody) return;
+
+  var q = input ? input.value.trim().toLowerCase() : '';
+  var matched = keyFacts.filter(function(item) {
+    var catOk = activeFactCategory === 'সব' || item.cat === activeFactCategory;
+    if (!catOk) return false;
+    if (!q) return true;
+    return item.term.toLowerCase().indexOf(q) !== -1 ||
+           item.detail.toLowerCase().indexOf(q) !== -1 ||
+           item.cat.toLowerCase().indexOf(q) !== -1;
+  });
+
+  if (countEl) {
+    countEl.textContent = `মোট ` + toBnDigits(matched.length) + `টি তথ্য পাওয়া গেছে`;
+  }
+
+  if (!matched.length) {
+    tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding: 1.5rem; color: var(--on-surface-variant);">কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন অথবা ‘সবগুলো’ ছাঁকনি নির্বাচন করুন।</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = matched.map(function(row) {
+    return `<tr>
+      <td data-label="বিষয় / পরিভাষা"><strong>${row.term}</strong></td>
+      <td data-label="মূল তথ্য ও বৈশিষ্ট্য">${row.detail}</td>
+      <td data-label="বিভাগ"><span class="card-tag" style="margin-bottom:0;">${row.cat}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+// Flashcards Dataset (16 cards covering every section)
+var flashcards = [
+  { id: 1, cat: `উদ্ভিদ টিস্যু`, q: `হিস্টোলজি বা টিস্যুতত্ত্বের জনক কে এবং কত সালে টিস্যুতন্ত্র ভাগ করা হয়?`, a: `হিস্টোলজির জনক ফরাসি চিকিৎসক মারি ফ্রাঁসোয়া বিশা (প্রায় ১৮০০)। জার্মান উদ্ভিদবিজ্ঞানী জুলিয়াস ফন জাখস ১৮৭৫ সালে টিস্যুতন্ত্র ৩ ভাগে ভাগ করেন।` },
+  { id: 2, cat: `উদ্ভিদ টিস্যু`, q: `ঘাস বা বাঁশ কেটে ফেললে আবার দ্রুত বেড়ে ওঠে কোন ভাজক টিস্যুর কারণে?`, a: `নিবেশিত (আন্তঃস্থ) ভাজক টিস্যু—যা স্থায়ী টিস্যুর মাঝে ঘাস ও বাঁশের পর্বমধ্যের গোড়ায় এবং পাতার গোড়ায় থাকে।` },
+  { id: 3, cat: `উদ্ভিদ টিস্যু`, q: `পাতার ক্ষেত্রফল বৃদ্ধি পায় কোন বিভাজন-তলের ভাজক টিস্যু দ্বারা?`, a: `প্লেট ভাজক টিস্যু (দুই তলে বিভাজিত হয়ে পাতের মতো বিস্তার ঘটায়; পাতার ফলক ও ত্বক)।` },
+  { id: 4, cat: `উদ্ভিদ টিস্যু`, q: `জলজ উদ্ভিদকে ভাসিয়ে রাখে এবং কচি কাণ্ডকে নমনীয় দৃঢ়তা দেয় কোন দুটি টিস্যু?`, a: `জলজ উদ্ভিদকে ভাসায় অ্যারেনকাইমা (বায়ুকুঠুরিযুক্ত প্যারেনকাইমা) এবং কচি কাণ্ডে নমনীয় দৃঢ়তা দেয় কোলেনকাইমা।` },
+  { id: 5, cat: `উদ্ভিদ টিস্যু`, q: `জাইলেমের একমাত্র জীবিত উপাদান এবং ফ্লোয়েমের একমাত্র মৃত উপাদান কী কী?`, a: `জাইলেমের একমাত্র জীবিত উপাদান জাইলেম প্যারেনকাইমা (উড প্যারেনকাইমা); ফ্লোয়েমের একমাত্র মৃত উপাদান ফ্লোয়েম তন্তু (বাস্ট তন্তু)।` },
+  { id: 6, cat: `উদ্ভিদ টিস্যু`, q: `ফ্লোয়েমের কোন সজীব কোষে পরিণত অবস্থায় নিউক্লিয়াস থাকে না?`, a: `সীভনল বা সিভকোষে। এর পাশে অবস্থিত সঙ্গীকোষ নিউক্লিয়াসযুক্ত থাকে এবং সীভনলের কাজে সহায়তা করে।` },
+  { id: 7, cat: `টিস্যুতন্ত্র`, q: `ত্বকের অন্যান্য কোষের মতো না হয়ে কোন কোষে ক্লোরোপ্লাস্ট থাকে?`, a: `পত্ররন্ধ্রের দুটি বৃক্কাকার রক্ষীকোষে ক্লোরোপ্লাস্ট থাকে; এরা ত্বকীয় টিস্যুতন্ত্রের অংশ।` },
+  { id: 8, cat: `টিস্যুতন্ত্র`, q: `দ্বিবীজপত্রী ও একবীজপত্রী কাণ্ড এবং মূলের ভাস্কুলার বান্ডলের ধরন কী?`, a: `দ্বিবীজপত্রী কাণ্ড: সংযুক্ত সমপার্শ্বীয় মুক্ত; একবীজপত্রী কাণ্ড: সংযুক্ত সমপার্শ্বীয় বদ্ধ; মূল: অরীয় বান্ডল (লাউ-কুমড়ায় সমদ্বিপার্শ্বীয়)।` },
+  { id: 9, cat: `টিস্যুতন্ত্র`, q: `উদ্ভিদের পার্শ্বমূল কোথা থেকে সৃষ্টি হয় এবং পাতায় খাদ্য তৈরি হয় কোথায়?`, a: `পার্শ্বমূল সৃষ্টি হয় ভিত্তি টিস্যুতন্ত্রের পরিচক্র (পেরিসাইকেল) থেকে; পাতায় খাদ্য তৈরি হয় মেসোফিলের প্যালিসেড প্যারেনকাইমায়।` },
+  { id: 10, cat: `প্রাণী টিস্যু`, q: `বৃক্কের বোম্যান্স ক্যাপসুল, সংগ্রাহক নালিকা ও অন্ত্রের অন্তঃপ্রাচীরে কোন আবরণী টিস্যু থাকে?`, a: `বোম্যান্স ক্যাপসুলে স্কোয়ামাস (আঁইশাকার), সংগ্রাহক নালিকায় কিউবয়ডাল (ঘনাকার) এবং অন্ত্রের অন্তঃপ্রাচীরে কলামনার (স্তম্ভাকার)।` },
+  { id: 11, cat: `প্রাণী টিস্যু`, q: `টেন্ডন ও লিগামেন্টের মধ্যে মূল পার্থক্য কী?`, a: `টেন্ডন পেশিকে অস্থির সাথে জোড়ে (সাদা, প্রায় অস্থিতিস্থাপক); লিগামেন্ট অস্থিকে অস্থির সাথে জোড়ে (হলুদ, স্থিতিস্থাপক)।` },
+  { id: 12, cat: `প্রাণী টিস্যু`, q: `শ্বেত রক্তকণিকায় কোন কোষীয় অঙ্গাণু অধিক থাকে এবং এর কাজ কী?`, a: `লাইসোজোম অধিক থাকে; এটি ফ্যাগোসাইটোসিস পদ্ধতিতে জীবাণু ধ্বংস করে। একে কোষের আত্মঘাতী থলিও বলে।` },
+  { id: 13, cat: `প্রাণী টিস্যু`, q: `ইন্টারক্যালেটেড ডিস্ক কোথায় থাকে এবং হৃৎপেশির বৈশিষ্ট্য কী?`, a: `শুধুমাত্র হৃৎপেশি বা কার্ডিয়াক পেশিতে। এটি দেখতে ঐচ্ছিকের মতো ডোরাকাটা, কিন্তু ইচ্ছার বাইরে কাজ করে এবং কখনো ক্লান্ত হয় না।` },
+  { id: 14, cat: `প্রাণী টিস্যু`, q: `নিউরন কেন পরিণত অবস্থায় বিভাজিত হয় না এবং দুটি নিউরনের সংযোগস্থলের নাম কী?`, a: `নিউরনের কোষদেহে সেন্ট্রোসোম থাকে না বলে বিভাজিত হয় না। দুটি নিউরনের সংযোগস্থলকে সিন্যাপস বলে।` },
+  { id: 15, cat: `বিসিএস বিভ্রান্তি`, q: `পাট, শণ ও তুলার আঁশের মধ্যে উদ্ভিদবিজ্ঞান অনুযায়ী প্রকৃত বাস্ট ফাইবার কোনটি?`, a: `পাট ও শণের আঁশ ফ্লোয়েমের মৃত স্ক্লেরেনকাইমা (বাস্ট তন্তু); কিন্তু তুলার আঁশ হলো বীজের ত্বক থেকে গজানো এপিডার্মাল রোম।` },
+  { id: 16, cat: `বিসিএস বিভ্রান্তি`, q: `‘৩ প্রকার’ বনাম ‘৪ প্রকার’—আবরণী ও প্রাণী টিস্যুর প্রশ্নে পার্থক্য বুঝবেন কীভাবে?`, a: `প্রশ্নে ‘আকৃতি, অবস্থান ও কাজ’ থাকলে আবরণী টিস্যু ৩ প্রকার (৩৫তম বিসিএস); ‘কোষের সংখ্যা, বৈশিষ্ট্য ও নিঃসৃত পদার্থ’ থাকলে প্রাণী টিস্যু ৪ প্রকার।` }
+];
+
+var activeFcTopic = 'সব';
+var currentFcIndex = 0;
+
+function getFilteredFlashcards() {
+  if (activeFcTopic === 'সব') return flashcards;
+  return flashcards.filter(function(c) { return c.cat === activeFcTopic; });
+}
+
+function setFlashcardTopic(topic, btn) {
+  activeFcTopic = topic;
+  currentFcIndex = 0;
+  var btns = document.querySelectorAll('#fc-topic-filters .filter-chip');
+  btns.forEach(function(b) { b.classList.remove('is-active'); });
+  if (btn) btn.classList.add('is-active');
+  var cardBtn = document.getElementById('flashcard-btn');
+  if (cardBtn) {
+    cardBtn.classList.remove('is-flipped');
+    cardBtn.setAttribute('aria-pressed', 'false');
+  }
+  renderFlashcard();
+}
+
+function renderFlashcard() {
+  var list = getFilteredFlashcards();
+  if (!list.length) return;
+  if (currentFcIndex >= list.length) currentFcIndex = 0;
+  var card = list[currentFcIndex];
+
+  var catBadge = document.getElementById('fc-category-badge');
+  var counter = document.getElementById('fc-counter');
+  var counterBack = document.getElementById('fc-counter-back');
+  var qEl = document.getElementById('fc-question');
+  var aEl = document.getElementById('fc-answer');
+  var prevBtn = document.getElementById('fc-prev-btn');
+  var nextBtn = document.getElementById('fc-next-btn');
+  var masterBtn = document.getElementById('fc-master-btn');
+  var statusEl = document.getElementById('fc-mastery-status');
+
+  if (catBadge) catBadge.textContent = card.cat;
+  var countStr = `কার্ড ` + toBnDigits(currentFcIndex + 1) + ` / ` + toBnDigits(list.length);
+  if (counter) counter.textContent = countStr;
+  if (counterBack) counterBack.textContent = countStr;
+  if (qEl) qEl.textContent = card.q;
+  if (aEl) aEl.textContent = card.a;
+
+  if (prevBtn) prevBtn.disabled = currentFcIndex === 0;
+  if (nextBtn) nextBtn.disabled = currentFcIndex === list.length - 1;
+
+  var isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+  if (masterBtn) {
+    if (isMastered) {
+      masterBtn.textContent = `আয়ত্ত হয়েছে (বাতিল করুন)`;
+      masterBtn.className = 'btn btn-success';
+    } else {
+      masterBtn.textContent = `আয়ত্ত হয়েছে চিহ্নিত করুন`;
+      masterBtn.className = 'btn btn-secondary';
+    }
+  }
+  if (statusEl) {
+    statusEl.textContent = `আয়ত্ত: ` + toBnDigits(appState.masteredIds.length) + ` / ` + toBnDigits(flashcards.length);
+  }
+}
+
+function flipFlashcard() {
+  var cardBtn = document.getElementById('flashcard-btn');
+  if (!cardBtn) return;
+  var flipped = cardBtn.classList.toggle('is-flipped');
+  cardBtn.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+}
+
+function nextFlashcard() {
+  var list = getFilteredFlashcards();
+  if (currentFcIndex < list.length - 1) {
+    currentFcIndex++;
+    var cardBtn = document.getElementById('flashcard-btn');
+    if (cardBtn) {
+      cardBtn.classList.remove('is-flipped');
+      cardBtn.setAttribute('aria-pressed', 'false');
+    }
+    renderFlashcard();
+  }
+}
+
+function prevFlashcard() {
+  if (currentFcIndex > 0) {
+    currentFcIndex--;
+    var cardBtn = document.getElementById('flashcard-btn');
+    if (cardBtn) {
+      cardBtn.classList.remove('is-flipped');
+      cardBtn.setAttribute('aria-pressed', 'false');
+    }
+    renderFlashcard();
+  }
+}
+
+function toggleMastered() {
+  var list = getFilteredFlashcards();
+  if (!list.length) return;
+  var id = list[currentFcIndex].id;
+  var idx = appState.masteredIds.indexOf(id);
+  if (idx === -1) {
+    appState.masteredIds.push(id);
+  } else {
+    appState.masteredIds.splice(idx, 1);
+  }
+  renderFlashcard();
+  persistState();
+}
+
+// 20-Question BCS Quiz Dataset (Strictly grounded in sources)
+var quizQuestions = [
+  {
+    id: 1,
+    section: `পরিচিতি ও ইতিহাস`,
+    q: `‘হিস্টোলজির জনক’ হিসেবে পরিচিত ফরাসি চিকিৎসক কে?`,
+    opts: [`রবার্ট হুক`, `মারি ফ্রাঁসোয়া বিশা`, `জুলিয়াস ফন জাখস`, `ওয়াল্টার ফ্লেমিং`],
+    ans: 1,
+    exp: `ফরাসি চিকিৎসক মারি ফ্রাঁসোয়া বিশা (প্রায় ১৮০০) 'টিস্যু' ধারণার প্রবর্তন করেন এবং তাঁকে হিস্টোলজির জনক বলা হয়।`
+  },
+  {
+    id: 2,
+    section: `পরিচিতি ও ইতিহাস`,
+    q: `ক্যান্সার সৃষ্টিকারী পদার্থকে কী বলা হয় এবং সাধারণত কোন প্রোটিন কোষকে অনিয়ন্ত্রিত বিভাজন থেকে বিরত রাখে?`,
+    opts: [`Metastasis ও রাইবোজোম`, `Mutagen ও p53 প্রোটিন`, `Apoptosis ও সেন্ট্রিওল`, `Oncogenesis ও অ্যাকটিন`],
+    ans: 1,
+    exp: `ক্যান্সার সৃষ্টিকারী পদার্থকে Mutagen বলে এবং p53 নামক প্রোটিন সাধারণত কোষকে অনিয়ন্ত্রিত বিভাজন থেকে বিরত রাখে।`
+  },
+  {
+    id: 3,
+    section: `ভাজক ও স্থায়ী টিস্যু`,
+    q: `কাটা বা গবাদিপশুর খাওয়া ঘাস আবার দ্রুত বেড়ে ওঠে কোন ভাজক টিস্যুর কারণে?`,
+    opts: [`অগ্রস্থ ভাজক টিস্যু`, `পার্শ্বীয় ভাজক টিস্যু`, `নিবেশিত (আন্তঃস্থ) ভাজক টিস্যু`, `রিব ভাজক টিস্যু`],
+    ans: 2,
+    exp: `নিবেশিত বা আন্তঃস্থ ভাজক টিস্যু ঘাস ও বাঁশের পর্বমধ্যের গোড়ায় থাকে, যার ফলে কাটার পরও ঘাস আবার বেড়ে ওঠে।`
+  },
+  {
+    id: 4,
+    section: `ভাজক ও স্থায়ী টিস্যু`,
+    q: `গাছের কাণ্ডের প্রস্থ বা বেড় বৃদ্ধি এবং বর্ষবলয় সৃষ্টি করে কোনটি?`,
+    opts: [`পার্শ্বীয় ভাজক টিস্যু`, `শীর্ষস্থ ভাজক টিস্যু`, `প্লেট ভাজক টিস্যু`, `প্রোমেরিস্টেম`],
+    ans: 0,
+    exp: `মূল ও কাণ্ডের পাশ বরাবর থাকা পার্শ্বীয় ভাজক টিস্যু (ভাস্কুলার ও কর্ক ক্যাম্বিয়াম) গৌণ বৃদ্ধি ঘটিয়ে বেড় বাড়ায় ও বর্ষবলয় তৈরি করে।`
+  },
+  {
+    id: 5,
+    section: `ভাজক ও স্থায়ী টিস্যু`,
+    q: `জলজ উদ্ভিদকে (যেমন শাপলা, কচুরিপানা) পানিতে ভাসিয়ে রাখে কোন ধরনের প্যারেনকাইমা?`,
+    opts: [`ক্লোরেনকাইমা`, `কোলেনকাইমা`, `অ্যারেনকাইমা`, `স্ক্লেরাইড`],
+    ans: 2,
+    exp: `বড় বড় বায়ু-কুঠুরিযুক্ত প্যারেনকাইমাকে অ্যারেনকাইমা বলে, যা শাপলা ও কচুরিপানার মতো জলজ উদ্ভিদকে ভাসিয়ে রাখে।`
+  },
+  {
+    id: 6,
+    section: `ভাজক ও স্থায়ী টিস্যু`,
+    q: `কোষের কোণায় কোণায় সেলুলোজ ও পেকটিন জমে পুরু হয় এবং কচি কাণ্ডে নমনীয় দৃঢ়তা দেয় কোন টিস্যু?`,
+    opts: [`প্যারেনকাইমা`, `কোলেনকাইমা`, `স্ক্লেরেনকাইমা`, `ভাজক টিস্যু`],
+    ans: 1,
+    exp: `কোলেনকাইমা (kolla = আঠা) জীবিত টিস্যু; এর কোণায় সেলুলোজ ও পেকটিন জমে পুরু হয়, যা কুমড়া ও দণ্ডকলমির কচি কাণ্ডে নমনীয় দৃঢ়তা দেয়।`
+  },
+  {
+    id: 7,
+    section: `ভাজক ও স্থায়ী টিস্যু`,
+    q: `নারকেলের মালা, বাদামের খোসা এবং নাশপাতি-পেয়ারার দানাদার ভাবে কোন কোষ পাওয়া যায়?`,
+    opts: [`স্ক্লেরাইড (স্টোন সেল)`, `ট্রাকিড`, `কোলেনকাইমা`, `সঙ্গীকোষ`],
+    ans: 0,
+    exp: `স্ক্লেরেনকাইমা দুই ধরন—তন্তু ও স্ক্লেরাইড (স্টোন সেল)। নারকেলের মালা, বাদামের খোসা ও পেয়ারা-নাশপাতির দানাদার ভাব স্ক্লেরাইডের জন্য হয়।`
+  },
+  {
+    id: 8,
+    section: `জটিল ও টিস্যুতন্ত্র`,
+    q: `জাইলেম টিস্যুর চারটি উপাদানের মধ্যে একমাত্র জীবিত কোষ কোনটি?`,
+    opts: [`ট্রাকিড`, `ভেসেল বা ট্রাকিয়া`, `জাইলেম প্যারেনকাইমা`, `জাইলেম তন্তু`],
+    ans: 2,
+    exp: `জাইলেমের চার উপাদানের মধ্যে ট্রাকিড, ভেসেল ও জাইলেম তন্তু মৃত; একমাত্র জাইলেম প্যারেনকাইমা (উড প্যারেনকাইমা) জীবিত।`
+  },
+  {
+    id: 9,
+    section: `জটিল ও টিস্যুতন্ত্র`,
+    q: `প্রধানত আবৃতবীজী উদ্ভিদে জাইলেমের ভেসেল থাকলেও ব্যতিক্রম হিসেবে কোন নগ্নবীজী উদ্ভিদে ভেসেল পাওয়া যায়?`,
+    opts: [`পাইন (Pinus)`, `Gnetum`, `রাবার গাছ`, `বাঁশ`],
+    ans: 1,
+    exp: `ভেসেল বা ট্রাকিয়া প্রধানত আবৃতবীজী উদ্ভিদে থাকে, তবে ব্যতিক্রম হিসেবে Gnetum-এর জাইলেম টিস্যুতেও ভেসেল পাওয়া যায়।`
+  },
+  {
+    id: 10,
+    section: `জটিল ও টিস্যুতন্ত্র`,
+    q: `নিচের কোনটি ফ্লোয়েম টিস্যুর উপাদান এবং পরিণত অবস্থায় নিউক্লিয়াসবিহীন সজীব কোষ?`,
+    opts: [`সীভনল (সিভকোষ)`, `সঙ্গীকোষ`, `বাস্ট তন্তু`, `ট্রাকিয়া`],
+    ans: 0,
+    exp: `সীভনল ফ্লোয়েমের প্রধান পরিবাহী; এটি সজীব কিন্তু পরিণত অবস্থায় এতে নিউক্লিয়াস থাকে না।`
+  },
+  {
+    id: 11,
+    section: `জটিল ও টিস্যুতন্ত্র`,
+    q: `একবীজপত্রী উদ্ভিদের কাণ্ডে (যেমন ধান, ভুট্টা, বাঁশ) কোন ধরনের ভাস্কুলার বান্ডল থাকে?`,
+    opts: [`সংযুক্ত সমপার্শ্বীয় মুক্ত`, `সংযুক্ত সমপার্শ্বীয় বদ্ধ`, `সংযুক্ত সমদ্বিপার্শ্বীয়`, `অরীয়`],
+    ans: 1,
+    exp: `একবীজপত্রী কাণ্ডে জাইলেম ও ফ্লোয়েমের মাঝে ক্যাম্বিয়াম থাকে না বলে বান্ডলগুলো সংযুক্ত সমপার্শ্বীয় বদ্ধ হয় এবং ভিত্তি টিস্যুতে ছড়ানো থাকে।`
+  },
+  {
+    id: 12,
+    section: `আবরণী ও যোজক`,
+    q: `আকৃতি, অবস্থান ও কাজের প্রকৃতিভেদে আবরণী টিস্যু কত ধরনের? [৩৫তম বিসিএস]`,
+    opts: [`২ ধরনের`, `৩ ধরনের`, `৪ ধরনের`, `৫ ধরনের`],
+    ans: 1,
+    exp: `৩৫তম বিসিএস-এর প্রশ্ন অনুযায়ী আকৃতি, অবস্থান ও কাজের প্রকৃতিভেদে আবরণী টিস্যু ৩ ধরনের—স্কোয়ামাস, কিউবয়ডাল ও কলামনার।`
+  },
+  {
+    id: 13,
+    section: `আবরণী ও যোজক`,
+    q: `বৃক্কের সংগ্রাহক নালিকা ও বৃক্কনালিকায় কোন ধরনের আবরণী টিস্যু দেখা যায়?`,
+    opts: [`স্কোয়ামাস (আঁইশাকার)`, `কিউবয়ডাল (ঘনাকার)`, `কলামনার (স্তম্ভাকৃতি)`, `সিউডো-স্তরীভূত`],
+    ans: 1,
+    exp: `বৃক্কের সংগ্রাহক নালিকায় কিউবয়ডাল (ঘনাকার), বোম্যান্স ক্যাপসুলে স্কোয়ামাস এবং অন্ত্রের অন্তঃপ্রাচীরে কলামনার আবরণী টিস্যু থাকে।`
+  },
+  {
+    id: 14,
+    section: `আবরণী ও যোজক`,
+    q: `পেশিকে অস্থির সাথে এবং অস্থিকে অস্থির সাথে যথাক্রমে কোন দুটি ফাইব্রাস যোজক টিস্যু যুক্ত করে?`,
+    opts: [`লিগামেন্ট ও টেন্ডন`, `টেন্ডন ও লিগামেন্ট`, `তরুণাস্থি ও অস্থি`, `অ্যারিওলার ও মেদ`],
+    ans: 1,
+    exp: `টেন্ডন পেশিকে অস্থির সঙ্গে জোড়ে (সাদা, প্রায় অস্থিতিস্থাপক) এবং লিগামেন্ট অস্থিকে অস্থির সঙ্গে জোড়ে (হলুদ, স্থিতিস্থাপক)।`
+  },
+  {
+    id: 15,
+    section: `আবরণী ও যোজক`,
+    q: `নিচের কোন কোষে লাইসোজোম অধিক সংখ্যায় দেখা যায় এবং ফ্যাগোসাইটোসিসে জীবাণু ধ্বংস করে?`,
+    opts: [`পরিণত লোহিত রক্তকণিকা`, `শ্বেত রক্তকণিকা`, `অণুচক্রিকা`, `নিউরন`],
+    ans: 1,
+    exp: `প্রাণীদেহের শ্বেত রক্তকণিকা কোষে অধিক সংখ্যায় লাইসোজোম দেখা যায়; পরিণত লোহিত রক্তকণিকায় (RBC) লাইসোজোম ও নিউক্লিয়াস থাকে না।`
+  },
+  {
+    id: 16,
+    section: `পেশি ও স্নায়ু`,
+    q: `ইন্টারক্যালেটেড ডিস্ক ও শাখাযুক্ত কোষ নিচের কোন টিস্যুর স্বতন্ত্র বৈশিষ্ট্য?`,
+    opts: [`ঐচ্ছিক বা কঙ্কাল পেশি`, `অনৈচ্ছিক বা মসৃণ পেশি`, `হৃৎপেশি বা কার্ডিয়াক পেশি`, `স্নায়ু টিস্যু`],
+    ans: 2,
+    exp: `শুধুমাত্র হৃৎপেশিতে ইন্টারক্যালেটেড ডিস্ক থাকে; এটি দেখতে ডোরাকাটা হলেও ইচ্ছার বাইরে কাজ করে এবং কখনো ক্লান্ত হয় না।`
+  },
+  {
+    id: 17,
+    section: `পেশি ও স্নায়ু`,
+    q: `মাকু আকৃতির এবং একটিমাত্র নিউক্লিয়াসযুক্ত ডোরাবিহীন পেশি কোথায় পাওয়া যায়?`,
+    opts: [`হাত-পা ও জিহ্বা`, `মধ্যচ্ছদা`, `পৌষ্টিকনালি, রক্তনালি ও জরায়ু`, `হৃৎপিণ্ড`],
+    ans: 2,
+    exp: `অনৈচ্ছিক বা মসৃণ পেশি মাকু আকৃতির, ডোরাবিহীন ও একটি নিউক্লিয়াসযুক্ত—এটি পৌষ্টিকনালি, রক্তনালি, মূত্রথলি ও জরায়ুর প্রাচীরে থাকে।`
+  },
+  {
+    id: 18,
+    section: `পেশি ও স্নায়ু`,
+    q: `নিউরনের কোষদেহে কোন অঙ্গাণুটি অনুপস্থিত থাকায় পরিণত অবস্থায় নিউরন বিভাজিত হয় না?`,
+    opts: [`নিসল দানা`, `নিউক্লিয়াস`, `সেন্ট্রোসোম`, `সাইটোপ্লাজম`],
+    ans: 2,
+    exp: `নিউরনের কোষদেহে নিসল দানা ও নিউক্লিয়াস থাকলেও সেন্ট্রোসোম থাকে না, তাই পরিণত নিউরন বিভাজিত হতে পারে না।`
+  },
+  {
+    id: 19,
+    section: `বিসিএস ও বিভ্রান্তি`,
+    q: `উদ্ভিদবিজ্ঞান অনুযায়ী নিচের কোনটিকে প্রকৃত বাস্ট ফাইবার (ফ্লোয়েম তন্তু) হিসেবে প্রথমে নির্বাচন করা উচিত?`,
+    opts: [`পাট`, `তুলা`, `শাপলা`, `আকন্দ`],
+    ans: 0,
+    exp: `পাট, শণ ও তিসির আঁশ ফ্লোয়েমের স্ক্লেরেনকাইমা তন্তু (বাস্ট তন্তু); কিন্তু তুলা হলো বীজের ত্বকের এপিডার্মাল রোম। তাই অপশনে পাট থাকলে পাটই সঠিক।`
+  },
+  {
+    id: 20,
+    section: `বিসিএস ও বিভ্রান্তি`,
+    q: `পাতার পত্ররন্ধ্রের কোন অংশে ক্লোরোপ্লাস্ট থাকে এবং কোন অংশ থেকে মূলের পার্শ্বমূল উৎপন্ন হয়?`,
+    opts: [`এপিডার্মিস ও মজ্জা`, `রক্ষীকোষ ও পরিচক্র`, `কিউটিকল ও কর্টেক্স`, `রুট ক্যাপ ও স্পঞ্জি মেসোফিল`],
+    ans: 1,
+    exp: `ত্বকের অন্যান্য কোষে না থাকলেও পত্ররন্ধ্রের বৃক্কাকার রক্ষীকোষে ক্লোরোপ্লাস্ট থাকে এবং ভিত্তি টিস্যুতন্ত্রের পরিচক্র (পেরিসাইকেল) থেকে পার্শ্বমূল সৃষ্টি হয়।`
+  }
+];
+
+var optionLetters = [`ক`, `খ`, `গ`, `ঘ`];
+
+
+    /* sci-quiz-pager: one question at a time (science lane) */
+    var quizPageIdx = 0;
+    var quizPageTotal = 20;
+    function sciQuizPager(total) {
+      quizPageTotal = total;
+      var prevDis = quizPageIdx <= 0 ? ' disabled' : '';
+      var nextDis = quizPageIdx >= total - 1 ? ' disabled' : '';
+      return '<div class="sci-quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">'
+        + '<button type="button" id="sci-quiz-prev-btn" onclick="quizPrevPage()"' + prevDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:1.5px solid var(--primary,#1f4e5f);background:transparent;color:var(--primary,#1f4e5f);cursor:pointer;">\u2190 \u0986\u0997\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8</button>'
+        + '<span style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;color:var(--on-surface,#17181a);">\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 ' + toBnDigits(quizPageIdx + 1) + ' / ' + toBnDigits(total) + '</span>'
+        + '<button type="button" id="sci-quiz-next-btn" onclick="quizNextPage()"' + nextDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:none;background:var(--primary,#1f4e5f);color:#ffffff;cursor:pointer;">\u09aa\u09b0\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 \u2192</button></div>';
+    }
+    function quizPrevPage() { if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); } }
+    function quizNextPage() { if (quizPageIdx < quizPageTotal - 1) { quizPageIdx++; renderQuiz(); } }
+function renderQuiz() {
+  var container = document.getElementById('quiz-container');
+  if (!container) return;
+
+        var _qList = quizQuestions;
+      if (quizPageIdx >= _qList.length) quizPageIdx = _qList.length - 1;
+      if (quizPageIdx < 0) quizPageIdx = 0;
+      var _qItem = _qList[quizPageIdx];
+      container.innerHTML = (function(item, qIdx) {
+    var chosen = appState.quizAnswers[item.id];
+    var isAnswered = typeof chosen === 'number';
+    var optsHtml = item.opts.map(function(opt, oIdx) {
+      var cls = 'quiz-opt';
+      if (isAnswered) {
+        if (oIdx === item.ans) cls += ' is-correct';
+        else if (oIdx === chosen) cls += ' is-wrong';
+      }
+      return `<button type="button" class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="answerQuestion(${item.id}, ${oIdx})">
+        <span class="opt-badge">${optionLetters[oIdx]}</span>
+        <span>${opt}</span>
+      </button>`;
+    }).join('');
+
+    var fbHtml = '';
+    if (isAnswered) {
+      var ok = chosen === item.ans;
+      fbHtml = `<div class="quiz-feedback ${ok ? 'ok' : 'bad'}">
+        <strong>${ok ? 'সঠিক উত্তর!' : 'ভুল উত্তর।'}</strong> ${item.exp}
+      </div>`;
+    }
+
+    return `<article class="quiz-card" id="quiz-q-${item.id}">
+      <div class="quiz-q-meta">
+        <span class="card-tag" style="margin-bottom:0;">প্রশ্ন ${toBnDigits(qIdx + 1)} / ${toBnDigits(quizQuestions.length)}</span>
+        <span class="dossier-meta">${item.section}</span>
+      </div>
+      <div class="quiz-q-text">${item.q}</div>
+      <div class="quiz-options">${optsHtml}</div>
+      ${fbHtml}
+    </article>`;
+  })(_qItem, quizPageIdx) + sciQuizPager(_qList.length);
+
+
+  updateQuizSummary();
+}
+
+function answerQuestion(qId, optIndex) {
+  if (typeof appState.quizAnswers[qId] === 'number') return;
+  appState.quizAnswers[qId] = optIndex;
+  renderQuiz();
+  persistState();
+}
+
+function updateQuizSummary() {
+  var total = quizQuestions.length;
+  var answeredCount = 0;
+  var correctCount = 0;
+
+  var sectionStats = {};
+  var sectionOrder = [];
+
+  quizQuestions.forEach(function(q) {
+    if (!sectionStats[q.section]) {
+      sectionStats[q.section] = { total: 0, answered: 0, correct: 0 };
+      sectionOrder.push(q.section);
+    }
+    sectionStats[q.section].total++;
+    var chosen = appState.quizAnswers[q.id];
+    if (typeof chosen === 'number') {
+      answeredCount++;
+      sectionStats[q.section].answered++;
+      if (chosen === q.ans) {
+        correctCount++;
+        sectionStats[q.section].correct++;
+      }
+    }
+  });
+
+  var progText = document.getElementById('quiz-progress-text');
+  var scoreText = document.getElementById('quiz-score-text');
+  var progFill = document.getElementById('quiz-progress-fill');
+  var msgEl = document.getElementById('quiz-summary-message');
+  var gridEl = document.getElementById('breakdown-grid');
+
+  if (progText) {
+    progText.textContent = `উত্তর দেওয়া হয়েছে: ` + toBnDigits(answeredCount) + ` / ` + toBnDigits(total);
+  }
+  if (scoreText) {
+    scoreText.textContent = `বর্তমান স্কোর: ` + toBnDigits(correctCount) + ` / ` + toBnDigits(total);
+  }
+  if (progFill) {
+    progFill.style.width = ((answeredCount / total) * 100).toFixed(1) + '%';
+  }
+
+  if (msgEl) {
+    if (answeredCount === 0) {
+      msgEl.textContent = `প্রতিটি প্রশ্নের উত্তর দিলে আপনার বিভাগভিত্তিক দক্ষতা এখানে তাৎক্ষণিকভাবে প্রদর্শিত হবে।`;
+    } else if (answeredCount < total) {
+      msgEl.textContent = `এখন পর্যন্ত ` + toBnDigits(answeredCount) + `টি প্রশ্নের মধ্যে ` + toBnDigits(correctCount) + `টি সঠিক হয়েছে। বাকি প্রশ্নগুলোর উত্তর দিন।`;
+    } else {
+      var pct = Math.round((correctCount / total) * 100);
+      var remark = pct >= 80 ? `চমৎকার প্রস্তুতি!` : (pct >= 60 ? `ভালো হয়েছে, ভুল প্রশ্নগুলোর ব্যাখ্যা আবার দেখে নিন।` : `আরও অনুশীলন প্রয়োজন—উপরের ফ্ল্যাশকার্ড ও মূল কথাগুলো ঝালিয়ে নিন।`);
+      msgEl.textContent = `পূর্ণাঙ্গ ফলাফল: ` + toBnDigits(total) + `টির মধ্যে ` + toBnDigits(correctCount) + `টি সঠিক (` + toBnDigits(pct) + `%)। ` + remark;
+    }
+  }
+
+  if (gridEl) {
+    gridEl.innerHTML = sectionOrder.map(function(sec) {
+      var s = sectionStats[sec];
+      var pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+      return `<div class="breakdown-item">
+        <div class="field-label">${sec}</div>
+        <div class="digits" style="margin-top: 0.25rem; font-weight: 700;">সঠিক: ${toBnDigits(s.correct)} / ${toBnDigits(s.total)} <span style="font-weight:400; color: var(--on-surface-variant);">(উত্তরিত: ${toBnDigits(s.answered)})</span></div>
+        <div class="mini-bar"><div class="mini-bar-fill" style="width: ${pct}%;"></div></div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function handleQuizRetry(btn) {
+  if (!btn) return;
+  if (Object.keys(appState.quizAnswers).length === 0) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+    btn.className = 'btn btn-primary';
+    return;
+  }
+  btn.dataset.armed = 'false';
+  btn.textContent = `পুনরায় পরীক্ষা দিন`;
+  btn.className = 'btn btn-secondary';
+  appState.quizAnswers = {};
+  renderQuiz();
+  persistState();
+  var quizSec = document.getElementById('sec-quiz');
+  if (quizSec) quizSec.scrollIntoView({ behavior: 'smooth' });
+}
+
+// Initialization
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      var saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.theme === 'dark' || saved.theme === 'light') appState.theme = saved.theme;
+        if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+        if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+      }
+    }
+  } catch (e) {
+    // Fallback cleanly to defaults
+  }
+
+  applyTheme(appState.theme);
+  filterFacts();
+  renderFlashcard();
+  renderQuiz();
+  updateScrollProgress();
+  setupScrollSpy();
+
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+      window.notebookAppApi.notifyAppReady();
+    }
+  } catch (e) {
+    // Ignore outside host
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>

@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="vitals">
+<title>অণুর গঠন</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+<style>
+:root {
+  color-scheme: light;
+
+  /* Vitals-inspired warm paper palette with deep teal & soft amber highlight */
+  --background: #faf7f0;
+  --surface-container-low: #ffffff;
+  --surface-container: #f2eee4;
+  --surface-container-high: #e2efef;
+
+  --on-surface: #1b282c;
+  --on-surface-variant: #4a5b60;
+
+  --outline: #7c9096;
+  --outline-variant: #dcd7ca;
+
+  --primary: #0f6e75;
+  --on-primary: #ffffff;
+  --primary-container: #dff1f1;
+  --on-primary-container: #0a4b50;
+
+  --highlight-bg: #fdf3d7;
+  --highlight-border: #c58812;
+  --highlight-text: #5a3c03;
+
+  --secondary: #1b5c3e;
+  --tertiary: #287a52;
+  --positive: #1f6e48;
+  --warning: #9e6707;
+  --error: #b3261e;
+  --on-error: #ffffff;
+  --error-container: #fbeae8;
+
+  --data-1: #0f6e75;
+  --data-2: #287a52;
+  --data-3: #b86e00;
+  --data-4: #4d5b96;
+  --data-context: #c8c3b6;
+
+  /* Font roles per specification */
+  --font-headline: 'Noto Serif Bengali', serif;
+  --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+  --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+  --font-label: 'Hind Siliguri', sans-serif;
+  --font-digit: 'Noto Sans Bengali', sans-serif;
+
+  /* Type scale (dashboard/study explorer) */
+  --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.45rem);
+  --headline-size: clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);
+  --subhead-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+  --body-size: clamp(0.975rem, 0.94rem + 0.18vw, 1.0625rem);
+  --label-size: 0.8125rem;
+
+  /* Radii & effects */
+  --rounded: 0.625rem;
+  --rounded-lg: 0.875rem;
+  --rounded-full: 9999px;
+  --top-bar: 6px solid var(--primary);
+  --status-bar-width: 4px;
+  --card-border: 1px solid var(--outline-variant);
+  --card-lift: 0 2px 6px rgba(27, 40, 44, 0.05), 0 8px 20px rgba(27, 40, 44, 0.05);
+  --chip-shadow: 0 2px 8px rgba(27, 40, 44, 0.04);
+  --tab-shadow: 0 2px 6px rgba(15, 110, 117, 0.25);
+  --focus: #0f6e75;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 380ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #141c1f;
+  --surface-container-low: #1b262a;
+  --surface-container: #223035;
+  --surface-container-high: #263b40;
+
+  --on-surface: #ebe7de;
+  --on-surface-variant: #a9b8bc;
+
+  --outline: #5e747a;
+  --outline-variant: #2f3f45;
+
+  --primary: #4fb8c4;
+  --on-primary: #0e1a1d;
+  --primary-container: #19383d;
+  --on-primary-container: #bfe8ec;
+
+  --highlight-bg: #2a2415;
+  --highlight-border: #dca334;
+  --highlight-text: #f3da9b;
+
+  --secondary: #83d1aa;
+  --tertiary: #5ec28b;
+  --positive: #5ec28b;
+  --warning: #e0ab3e;
+  --error: #f28b82;
+  --on-error: #2b0b09;
+  --error-container: #3c1c1a;
+
+  --data-1: #4fb8c4;
+  --data-2: #5ec28b;
+  --data-3: #e0ab3e;
+  --data-4: #8e9ce0;
+  --data-context: #3b4b50;
+
+  --card-lift: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --chip-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --tab-shadow: 0 2px 6px rgba(79, 184, 196, 0.22);
+  --focus: #4fb8c4;
+}
+
+/* Base reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  letter-spacing: 0;
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+
+header {
+  position: static !important;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Scroll progress bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width 80ms linear;
+}
+
+/* Layout shell */
+.page-shell {
+  border-top: var(--top-bar);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
+
+.container * {
+  min-width: 0;
+}
+
+/* Header */
+.site-header {
+  background: var(--surface-container-low);
+  border-bottom: var(--card-border);
+  padding: var(--space-lg) 0;
+}
+
+.header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.header-copy {
+  flex: 1 1 560px;
+}
+
+.topic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-primary-container);
+  background: var(--primary-container);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--rounded-full);
+  margin-bottom: var(--space-sm);
+}
+
+h1.site-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.2;
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--on-surface);
+}
+
+.site-intro {
+  margin: 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  line-height: 1.65;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface-container-high);
+  border-color: var(--primary);
+}
+
+/* Sticky Quick-Jump Chip Navigation */
+.chip-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--background);
+  border-bottom: var(--card-border);
+  padding: var(--space-sm) 0;
+  box-shadow: var(--chip-shadow);
+}
+
+.chip-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.chip-nav-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-right: var(--space-xs);
+}
+
+.jump-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.jump-chip:hover {
+  background: var(--surface-container-high);
+  border-color: var(--primary);
+}
+
+.jump-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* Search Bar + Primary Tabs Bar */
+.controls-panel {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  box-shadow: var(--card-lift);
+  display: grid;
+  gap: var(--space-md);
+}
+
+.search-box-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.search-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.search-input-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+
+.search-input {
+  flex: 1 1 260px;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--primary);
+  background: var(--surface-container-low);
+  color: var(--primary);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background: var(--primary-container);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  cursor: pointer;
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-results-box {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border-left: var(--status-bar-width) solid var(--primary);
+  display: none;
+}
+
+.search-results-box.has-results {
+  display: block;
+}
+
+.search-result-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin-top: var(--space-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.search-result-badge {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded-full);
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Main Tablist */
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  border-top: var(--card-border);
+  padding-top: var(--space-md);
+}
+
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.tab-btn:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+  box-shadow: var(--tab-shadow);
+}
+
+/* Tab Panels */
+.tab-panel {
+  display: none;
+  animation: fadeSlideIn var(--dur-short) var(--ease-out);
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Typography & Cards */
+.section-header {
+  margin-bottom: var(--space-lg);
+}
+
+.section-heading {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  line-height: 1.28;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.section-intro {
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: 0;
+}
+
+.sub-heading {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  color: var(--on-surface);
+  margin: var(--space-lg) 0 var(--space-sm) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.digit {
+  font-family: var(--font-digit);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+
+.info-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-left: var(--status-bar-width) solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--card-lift);
+}
+
+.info-card.accent-green {
+  border-left-color: var(--tertiary);
+}
+
+.info-card.accent-amber {
+  border-left-color: var(--highlight-border);
+}
+
+.info-card-title {
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.info-card p, .info-card ul {
+  margin: 0;
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+}
+
+.info-card ul {
+  padding-left: 1.2rem;
+  margin-top: var(--space-xs);
+}
+
+.info-card li {
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-family: var(--font-digit);
+  font-weight: 700;
+  font-size: 1.65rem;
+  color: var(--primary);
+  line-height: 1.2;
+  margin: 0.2rem 0;
+}
+
+/* Exam Callout ("পরীক্ষায় আসে") */
+.exam-callout {
+  background: var(--highlight-bg);
+  border: 1px solid var(--highlight-border);
+  border-left: 5px solid var(--highlight-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  margin: var(--space-lg) 0;
+}
+
+.exam-callout-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--highlight-text);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.exam-callout ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--on-surface);
+}
+
+.exam-callout li {
+  margin-bottom: 0.35rem;
+}
+
+/* Correction Box (ভ্রান্তি ও সংশোধনী) */
+.correction-box {
+  background: var(--error-container);
+  border: 1px solid var(--error);
+  border-left: 5px solid var(--error);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-md) 0;
+  font-size: 0.92rem;
+}
+
+.correction-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  color: var(--error);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: 0.25rem;
+}
+
+.correction-source {
+  display: block;
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+  margin-top: 0.25rem;
+}
+
+/* One-line summary ("মূল কথা") */
+.mul-kotha {
+  background: var(--primary-container);
+  border-left: 5px solid var(--tertiary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  margin-top: var(--space-lg);
+  color: var(--on-primary-container);
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.mul-kotha-badge {
+  background: var(--tertiary);
+  color: var(--on-primary);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--rounded-full);
+}
+
+/* Tables -> Mobile stacked cards */
+.table-wrap {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  margin: var(--space-md) 0;
+  box-shadow: var(--card-lift);
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+table.data-table thead th {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--outline-variant);
+}
+
+table.data-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--outline-variant);
+  color: var(--on-surface);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+table.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.data-table tbody tr:hover {
+  background: var(--surface-container-high);
+}
+
+/* Accordions */
+.accordion-group {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.accordion-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+
+.accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.85rem 1rem;
+  background: var(--surface-container);
+  border: none;
+  color: var(--on-surface);
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  font-size: 1rem;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.accordion-trigger:hover {
+  background: var(--surface-container-high);
+}
+
+.accordion-chevron {
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-panel {
+  display: none;
+  padding: var(--space-md);
+  border-top: var(--card-border);
+}
+
+.accordion-panel.is-open {
+  display: block;
+}
+
+/* Diagrams & Interactive Tools */
+.diagram-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  box-shadow: var(--card-lift);
+}
+
+.svg-box {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: block;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-surface);
+}
+
+.field-input, .field-select {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: 1rem;
+}
+
+.calc-output-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.calc-tile {
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+/* Periodic Blocks Visual */
+.pt-blocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.pt-block-card {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border: var(--card-border);
+  background: var(--surface-container);
+}
+
+.pt-block-card.block-s { border-top: 4px solid var(--data-1); }
+.pt-block-card.block-p { border-top: 4px solid var(--data-2); }
+.pt-block-card.block-d { border-top: 4px solid var(--data-3); }
+.pt-block-card.block-f { border-top: 4px solid var(--data-4); }
+
+/* Timeline */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+  margin: var(--space-lg) 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 3px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.timeline-item {
+  position: relative;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  box-shadow: var(--card-lift);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.78rem;
+  top: 1.15rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 3px solid var(--background);
+}
+
+.timeline-year {
+  display: inline-block;
+  font-family: var(--font-digit);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--on-primary);
+  background: var(--primary);
+  padding: 0.15rem 0.65rem;
+  border-radius: var(--rounded-full);
+  margin-bottom: var(--space-xs);
+}
+
+/* Flashcards */
+.flashcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.flashcard-stage {
+  perspective: 1000px;
+  margin: var(--space-md) 0;
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 250px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-long) var(--ease-out);
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--rounded-lg);
+  border: 2px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--card-lift);
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+
+.flashcard-face-tag {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+}
+
+.flashcard-q {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--on-surface);
+  margin: var(--space-sm) 0;
+}
+
+.flashcard-a {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--on-primary-container);
+  margin: var(--space-sm) 0;
+}
+
+.flashcard-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-md);
+}
+
+/* Quiz */
+.quiz-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-lift);
+}
+
+.quiz-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container);
+  overflow: hidden;
+  margin-bottom: var(--space-md);
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.quiz-opt-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border-radius: var(--rounded);
+  border: 1px solid var(--outline);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.quiz-opt-btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+  border-color: var(--primary);
+}
+
+.quiz-opt-btn.is-correct {
+  background: var(--primary-container);
+  border-color: var(--positive);
+  color: var(--on-primary-container);
+  font-weight: 600;
+}
+
+.quiz-opt-btn.is-wrong {
+  background: var(--error-container);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.opt-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.quiz-feedback {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  margin: var(--space-md) 0;
+  display: none;
+}
+
+.quiz-feedback.is-visible {
+  display: block;
+}
+
+.quiz-feedback.is-correct {
+  background: var(--primary-container);
+  border-left: 4px solid var(--positive);
+  color: var(--on-primary-container);
+}
+
+.quiz-feedback.is-wrong {
+  background: var(--error-container);
+  border-left: 4px solid var(--error);
+  color: var(--on-surface);
+}
+
+.breakdown-row {
+  margin-bottom: var(--space-sm);
+}
+
+.breakdown-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  margin-bottom: 0.25rem;
+}
+
+.breakdown-track {
+  height: 10px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+
+.breakdown-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+}
+
+/* Formula category filter row */
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0 var(--space-md) 0;
+}
+
+.filter-pill {
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--rounded-full);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.filter-pill.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: var(--space-2xl);
+  padding: var(--space-lg) var(--space-md);
+  border-top: var(--card-border);
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* Mobile responsiveness (360px tested) */
+@media (max-width: 640px) {
+  .container {
+    padding: var(--space-md) var(--space-sm);
+  }
+  .header-inner {
+    padding: 0 var(--space-sm);
+  }
+  .chip-nav-inner {
+    padding: 0 var(--space-sm);
+  }
+  .theme-toggle-btn,
+  .btn-primary,
+  .btn-secondary,
+  .tab-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .flashcard {
+    min-height: 290px;
+  }
+  /* Stacked cards for all data tables on mobile */
+  table.data-table thead {
+    display: none;
+  }
+  table.data-table,
+  table.data-table tbody,
+  table.data-table tr,
+  table.data-table td {
+    display: block;
+    width: 100%;
+  }
+  table.data-table tr {
+    border-bottom: 2px solid var(--outline-variant);
+    padding: var(--space-sm);
+  }
+  table.data-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: 0.4rem 0.25rem;
+    border-bottom: 1px dashed var(--outline-variant);
+    text-align: right;
+  }
+  table.data-table tbody td:last-child {
+    border-bottom: none;
+  }
+  table.data-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-label);
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    text-align: left;
+    flex-shrink: 0;
+    max-width: 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="scroll-progress-track" aria-hidden="true">
+  <div class="scroll-progress-fill" id="scroll-progress"></div>
+</div>
+
+<div class="page-shell">
+  <!-- (1) Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-copy">
+        <span class="topic-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/></svg>
+          বিসিএস সাধারণ বিজ্ঞান ও রসায়ন সহায়িকা
+        </span>
+        <h1 class="site-title">অণুর গঠন</h1>
+        <p class="site-intro">
+          পরমাণুর স্থায়ী ও অস্থায়ী কণিকা, পারমাণবিক ও ভর সংখ্যা, আইসোটোপ-আইসোবার-আইসোটোন, ইলেকট্রন বিন্যাস, পর্যায় সারণি এবং গুরুত্বপূর্ণ রাসায়নিক সংকেতের পূর্ণাঙ্গ ও যাচাইকৃত প্রস্তুতি।
+        </p>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <span id="theme-label">রাতের মোড চালু</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- (9) Sticky section chips to jump anywhere -->
+  <nav class="chip-nav" aria-label="দ্রুত অধ্যায় নেভিগেশন">
+    <div class="chip-nav-inner">
+      <span class="chip-nav-label">দ্রুত যান:</span>
+      <button type="button" class="jump-chip is-active" data-chip="overview" onclick="jumpToSection('overview')">সারসংক্ষেপ</button>
+      <button type="button" class="jump-chip" data-chip="sec1" onclick="jumpToSection('sec1')">পরমাণু ও কণিকা</button>
+      <button type="button" class="jump-chip" data-chip="sec2" onclick="jumpToSection('sec2')">সংখ্যা ও আপেক্ষিক ভর</button>
+      <button type="button" class="jump-chip" data-chip="sec3" onclick="jumpToSection('sec3')">আইসোটোপ পরিবার</button>
+      <button type="button" class="jump-chip" data-chip="sec4" onclick="jumpToSection('sec4')">ইলেকট্রন ও পর্যায় সারণি</button>
+      <button type="button" class="jump-chip" data-chip="sec5" onclick="jumpToSection('sec5')">যোজনী ও সংকেত</button>
+      <button type="button" class="jump-chip" data-chip="timeline" onclick="jumpToSection('timeline')">কালপঞ্জি</button>
+      <button type="button" class="jump-chip" data-chip="flashcards" onclick="jumpToSection('flashcards')">ফ্ল্যাশকার্ড</button>
+      <button type="button" class="jump-chip" data-chip="quiz" onclick="jumpToSection('quiz')">২০ প্রশ্নের পরীক্ষা</button>
+    </div>
+  </nav>
+
+  <main class="container" id="main-workspace">
+    <!-- Live Search Box + Tablist -->
+    <section class="controls-panel" aria-label="অনুসন্ধান ও অধ্যায় ট্যাব">
+      <div class="search-box-wrap">
+        <label class="search-label" for="global-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          সব অধ্যায়ের মূল তথ্য ও রাসায়নিক সংকেতে খুঁজুন (যেমন: নিউট্রন, ডিউটেরিয়াম, ক্রোমিয়াম, তুঁতে, ফিটকিরি)
+        </label>
+        <div class="search-input-row">
+          <input type="search" id="global-search" class="search-input" placeholder="শব্দ বা সংকেত লিখুন..." oninput="handleGlobalSearch(this.value)">
+          <button type="button" class="btn-secondary" onclick="clearGlobalSearch()">খোঁজ মুছুন</button>
+        </div>
+      </div>
+
+      <div class="search-results-box" id="search-results-box" aria-live="polite"></div>
+
+      <!-- (2) One tab per source section -->
+      <div class="tab-list" role="tablist" aria-label="পাঠের অধ্যায়সমূহ">
+        <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" onclick="activateTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sec1" aria-selected="false" aria-controls="panel-sec1" onclick="activateTab('sec1')">১. পরমাণু ও কণিকা</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sec2" aria-selected="false" aria-controls="panel-sec2" onclick="activateTab('sec2')">২. সংখ্যা ও ভর</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sec3" aria-selected="false" aria-controls="panel-sec3" onclick="activateTab('sec3')">৩. আইসোটোপ পরিবার</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sec4" aria-selected="false" aria-controls="panel-sec4" onclick="activateTab('sec4')">৪. ইলেকট্রন ও পর্যায়</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-sec5" aria-selected="false" aria-controls="panel-sec5" onclick="activateTab('sec5')">৫. যোজনী ও সংকেত</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-timeline" aria-selected="false" aria-controls="panel-timeline" onclick="activateTab('timeline')">কালপঞ্জি</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-flashcards" aria-selected="false" aria-controls="panel-flashcards" onclick="activateTab('flashcards')">ফ্ল্যাশকার্ড</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="activateTab('quiz')">অনুশীলন পরীক্ষা</button>
+      </div>
+    </section>
+
+    <!-- TAB 1: সারসংক্ষেপ -->
+    <section class="tab-panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+      <div class="section-header">
+        <h2 class="section-heading">এক নজরে "অণুর গঠন" পাঠ-সারসংক্ষেপ</h2>
+        <p class="section-intro">
+          রসায়ন থেকে প্রায় প্রতিটি বিসিএস পরীক্ষায় ২–৩টি প্রশ্ন আসে। এর বড় অংশই পরমাণুর কণা, নিউট্রন হিসাব, আইসোটোপ, ইলেকট্রন বিন্যাস ও যৌগের সংকেত কেন্দ্রিক।
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">বিসিএস পরীক্ষায় গুরুত্ব</div>
+          <div class="stat-value digit">১০৩ বার</div>
+          <p>সর্বশেষ ৫০তম বিসিএস পর্যন্ত প্রশ্ন এসেছে; দ্রুত রিভিশনের জন্য মূল ৩–৫ পৃষ্ঠার তথ্য এখানে ৫টি অধ্যায়ে সাজানো।</p>
+        </div>
+        <div class="info-card accent-green">
+          <div class="info-card-title">এক সূত্রের সমাধান</div>
+          <div class="stat-value digit">n = A − Z</div>
+          <p>ওপরের ভর সংখ্যা (A) থেকে নিচের পারমাণবিক সংখ্যা (Z) বাদ দিলেই নিউট্রন সংখ্যা পাওয়া যায়।</p>
+        </div>
+        <div class="info-card accent-amber">
+          <div class="info-card-title">আইসো-পরিবার ছন্দ</div>
+          <div class="stat-value">টোপ · টোন · বার</div>
+          <p>আইসোটোপে প্রোটন সমান, আইসোটোনে নিউট্রন সমান এবং আইসোবারে ভর সংখ্যা সমান থাকে।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">আধুনিক পর্যায় সারণি</div>
+          <div class="stat-value digit">১১৮টি মৌল</div>
+          <p>মোট ৭টি পর্যায়, ১৮টি গ্রুপ এবং ৪টি ব্লক (s, p, d, f)-এ মৌলসমূহ ইলেকট্রন বিন্যাস অনুযায়ী সাজানো।</p>
+        </div>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (দ্রুত নজরে ৫টি অনিবার্য তথ্য)
+        </div>
+        <ul>
+          <li><strong>নিউক্লিয়াসে অবস্থান:</strong> প্রোটন ও নিউট্রন থাকে নিউক্লিয়াসের ভেতরে (২৩, ৩৪তম বিসিএস); ইলেকট্রন থাকে বাইরে কক্ষপথে।</li>
+          <li><strong>চার্জ নিরপেক্ষতা:</strong> পরমাণুতে প্রোটন ও ইলেকট্রন সংখ্যা সমান হওয়ায় মোট চার্জ শূন্য হয় (২৪তম বিসিএস)।</li>
+          <li><strong>নিউট্রনবিহীন পরমাণু:</strong> সাধারণ হাইড্রোজেন বা প্রোটিয়ামে (<sup>১</sup><sub>১</sub>H) কোনো নিউট্রন নেই (১ − ১ = ০)।</li>
+          <li><strong>গড় পারমাণবিক ভর:</strong> ক্লোরিনের দুটি আইসোটোপ (<sup>৩৫</sup>Cl ও <sup>৩৭</sup>Cl) মিশ্রিত থাকায় এর গড় পারমাণবিক ভর ৩৫.৫।</li>
+          <li><strong>মৌলের মূল ভিত্তি:</strong> পারমাণবিক সংখ্যার আবিষ্কারক মোসলে (১৯১৩); পর্যায় সারণির আধুনিক ভিত্তি ইলেকট্রন বিন্যাস।</li>
+        </ul>
+      </div>
+
+      <h3 class="sub-heading">সকল অধ্যায়ের মূল তথ্যের সারণি</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>অধ্যায়</th>
+              <th>মূল বিষয়বস্তু</th>
+              <th>বিসিএস / পরীক্ষার মূল ফোকাস</th>
+              <th>প্রবেশ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="অধ্যায়">১. পরমাণু ও কণিকা</td>
+              <td data-label="মূল বিষয়বস্তু">অণু-পরমাণু, স্থায়ী-অস্থায়ী-কম্পোজিট কণিকা, বোর ও রাদারফোর্ড মডেল</td>
+              <td data-label="বিসিএস ফোকাস">ইলেকট্রন-প্রোটন-নিউট্রনের ভর, আধান ও আবিষ্কারক; মেসন কণা</td>
+              <td data-label="প্রবেশ"><button type="button" class="btn-secondary" onclick="activateTab('sec1')">অধ্যায় ১ পড়ুন</button></td>
+            </tr>
+            <tr>
+              <td data-label="অধ্যায়">২. সংখ্যা ও আপেক্ষিক ভর</td>
+              <td data-label="মূল বিষয়বস্তু">পারমাণবিক সংখ্যা (Z), ভর সংখ্যা (A), নিউট্রন (N), amu ও আণবিক ভর</td>
+              <td data-label="বিসিএস ফোকাস"><sup>৩৫</sup>Cl → ১৮, <sup>১৭</sup>O → ৯ নিউট্রন; ১ amu = ১.৬৬ × ১০<sup>−২৪</sup> গ্রাম</td>
+              <td data-label="প্রবেশ"><button type="button" class="btn-secondary" onclick="activateTab('sec2')">অধ্যায় ২ পড়ুন</button></td>
+            </tr>
+            <tr>
+              <td data-label="অধ্যায়">৩. আইসোটোপ পরিবার</td>
+              <td data-label="মূল বিষয়বস্তু">আইসোটোপ, আইসোবার, আইসোটোন, নিউক্লীয় আইসোমার ও তেজস্ক্রিয় ব্যবহার</td>
+              <td data-label="বিসিএস ফোকাস">H ও C আইসোটোপ, D<sub>২</sub>O, <sup>১৪</sup>C, <sup>৬০</sup>Co, <sup>১৩১</sup>I, প্রাকৃতিক <sup>২৩৮</sup>U (৯৯.৩%)</td>
+              <td data-label="প্রবেশ"><button type="button" class="btn-secondary" onclick="activateTab('sec3')">অধ্যায় ৩ পড়ুন</button></td>
+            </tr>
+            <tr>
+              <td data-label="অধ্যায়">৪. ইলেকট্রন ও পর্যায় সারণি</td>
+              <td data-label="মূল বিষয়বস্তু">২n<sup>২</sup>, s-p-d-f, আউফবাউ, Cr/Cu ব্যতিক্রম, পর্যায়বৃত্ত ধর্ম ও বিশেষ গ্রুপ</td>
+              <td data-label="বিসিএস ফোকাস">২য় কক্ষে ৮ ও ৪র্থ কক্ষে ৩২টি e⁻; ক্ষার, মৃৎক্ষার, মুদ্রা, হ্যালোজেন ও নিষ্ক্রিয় গ্যাস</td>
+              <td data-label="প্রবেশ"><button type="button" class="btn-secondary" onclick="activateTab('sec4')">অধ্যায় ৪ পড়ুন</button></td>
+            </tr>
+            <tr>
+              <td data-label="অধ্যায়">৫. যোজনী ও সংকেত</td>
+              <td data-label="মূল বিষয়বস্তু">সুপ্ত যোজনী, অক্টেট-ডুয়েট, সংকরায়ন, মূলক ও ৬০টি যৌগের সংকেত</td>
+              <td data-label="বিসিএস ফোকাস">শুষ্ক বরফ, ভারী পানি, তুঁতে, ফিটকিরি, ব্লিচিং পাউডার, খাবার সোডা ও চুন পরিবার</td>
+              <td data-label="প্রবেশ"><button type="button" class="btn-secondary" onclick="activateTab('sec5')">অধ্যায় ৫ পড়ুন</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- First Accordion (OPEN by default, all subsequent accordions CLOSED) -->
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>উৎসের ছাপার ভুল ও যাচাইকৃত সংশোধনী তালিকা (এক নজরে)</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel is-open">
+            <p>বিসিএস প্রস্তুতিতে বিভ্রান্তি এড়াতে মূল উৎসগুলোতে চিহ্নিত ও সংশোধিত তথ্যগুলো আলাদাভাবে প্রতিটি অধ্যায়ে দেওয়া হয়েছে:</p>
+            <ul>
+              <li><strong>ইলেকট্রনের ভর:</strong> সঠিক ৯.১১ × ১০<sup>−৩১</sup> kg (ছাপার ভুল ১০<sup>−২১</sup> নয়); নিউট্রন প্রোটনের চেয়ে সামান্য ভারী।</li>
+              <li><strong>ডিউটেরিয়ামের প্রাচুর্য:</strong> সঠিক প্রায় ০.০১৫৬% (সমুদ্র) / ০.০১১৫% (IUPAC), নোটে থাকা ০.০৫৪% নয়।</li>
+              <li><strong>ইউরেনিয়ামের আইসোটোপ:</strong> <sup>২৩৪</sup>U, <sup>২৩৫</sup>U, <sup>২৩৮</sup>U (ভুল ছাপা <sup>২৩৯</sup>U নয়)।</li>
+              <li><strong>সোডিয়াম ও ক্রোমিয়ামের বিন্যাস:</strong> Na(১১): ২, ৮, ১ (L-তে ৮টি, ৪টি নয়); Cr(২৪): 3d<sup>৫</sup> 4s<sup>১</sup> (3d<sup>১০</sup> 4s<sup>১</sup> নয়)।</li>
+              <li><strong>পর্যায় সারণির সংখ্যা:</strong> অ্যাক্টিনাইড ৮৯–১০৩ (৪৭–১০৩ নয়); পর্যায় ১-এ ২টি মৌল; গ্রুপ ৩-এ ৪টি; ব্লক ৪টি; হ্যালোজেনে At (As নয়)।</li>
+              <li><strong>ডুয়েট ও মূলক:</strong> BeCl<sub>২</sub> অক্টেট ব্যতিক্রম (ডুয়েট নয়); Cl⁻ ক্লোরাইড মূলক (HCl যৌগ) এবং CN⁻ সায়ানাইড মূলক (HCN যৌগ)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>প্রতিটি পরমাণুর পরিচয় নির্ধারিত হয় প্রোটন সংখ্যায়, ভর তৈরি হয় নিউক্লিয়াসে, আর রাসায়নিক বন্ধন ও সংকেত নিয়ন্ত্রিত হয় ইলেকট্রন বিন্যাসে।</span>
+      </div>
+    </section>
+
+    <!-- TAB 2: অধ্যায় ১ — পরমাণু ও মৌলিক কণিকা -->
+    <section class="tab-panel" id="panel-sec1" role="tabpanel" aria-labelledby="tab-sec1">
+      <div class="section-header">
+        <h2 class="section-heading">১. পদার্থ, অণু, পরমাণু ও মৌলিক কণিকা</h2>
+        <p class="section-intro">
+          মৌলিক পদার্থের ক্ষুদ্রতম কণা পরমাণু যা বিক্রিয়ায় অংশ নেয়; আর যৌগিক বা মৌলিক পদার্থের স্বাধীন অস্তিত্বশীল কণা হলো অণু।
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">পরমাণু (Atom)</div>
+          <ul>
+            <li>মৌলিক পদার্থের ক্ষুদ্রতম কণা, এতে মৌলের গুণাগুণ থাকে।</li>
+            <li>সাধারণত স্বাধীন অস্তিত্ব নেই, তবে রাসায়নিক বিক্রিয়ায় সরাসরি অংশ নেয়।</li>
+            <li>বিচ্ছিন্ন অবস্থায় একটি পরমাণুর শক্তি যুক্ত অবস্থার চাইতে অধিক (৩৫তম বিসিএস)।</li>
+          </ul>
+        </div>
+        <div class="info-card accent-green">
+          <div class="info-card-title">অণু (Molecule)</div>
+          <ul>
+            <li>স্থায়ী ও স্বাধীন সত্তা আছে; পদার্থের ধর্ম ধারণ করে।</li>
+            <li>সরাসরি রাসায়নিক বিক্রিয়ায় অংশগ্রহণ করে না; সবচেয়ে ছোট অণু হাইড্রোজেন অণু।</li>
+            <li>মৌলিক গ্যাস দ্বিপরমাণুক (O<sub>২</sub>, N<sub>২</sub>), কিন্তু নিষ্ক্রিয় গ্যাস একপরমাণুক (He, Ar)।</li>
+          </ul>
+        </div>
+        <div class="info-card accent-amber">
+          <div class="info-card-title">পদার্থ ও পরমাণুবাদ</div>
+          <ul>
+            <li>দার্শনিক কণাদ ও ডেমোক্রিটাস (খ্রি.পূ. ৪০০ অব্দ, 'Atomos' = অবিভাজ্য)।</li>
+            <li>প্লেটো ও অ্যারিস্টটল নিরবচ্ছিন্ন মতবাদ দিয়ে দ্বিমত পোষণ করেন।</li>
+            <li>জন ডাল্টন (১৮০৩): পরমাণুবাদ তত্ত্ব — আধুনিক রসায়নের ভিত্তি ও জনক।</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Inline SVG Diagram of Atom -->
+      <div class="diagram-card">
+        <h3 class="sub-heading" style="margin-top:0;">পরমাণুর বোর-রাদারফোর্ড গঠন চিত্র (প্রতীকী)</h3>
+        <svg class="svg-box" viewBox="0 0 520 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="520" height="230" rx="12" fill="var(--surface-container)"/>
+          <!-- Outer Shell L -->
+          <circle cx="155" cy="115" r="88" fill="none" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <!-- Inner Shell K -->
+          <circle cx="155" cy="115" r="52" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+          <!-- Nucleus -->
+          <circle cx="155" cy="115" r="24" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <circle cx="148" cy="109" r="6" fill="var(--error)"/>
+          <circle cx="162" cy="110" r="6" fill="var(--data-3)"/>
+          <circle cx="155" cy="122" r="6" fill="var(--error)"/>
+          <circle cx="147" cy="120" r="5" fill="var(--data-3)"/>
+          <!-- Electrons -->
+          <circle cx="155" cy="63" r="6" fill="var(--primary)"/>
+          <circle cx="155" cy="167" r="6" fill="var(--primary)"/>
+          <circle cx="67" cy="115" r="6" fill="var(--primary)"/>
+          <circle cx="243" cy="115" r="6" fill="var(--primary)"/>
+          <!-- Labels -->
+          <text x="285" y="55" fill="var(--on-surface)" font-size="14" font-weight="700">স্থায়ী মূল কণিকা (৩টি)</text>
+          <circle cx="293" cy="82" r="6" fill="var(--error)"/>
+          <text x="307" y="87" fill="var(--on-surface)" font-size="13">প্রোটন (p⁺): ধনাত্মক, নিউক্লিয়াসে</text>
+          <circle cx="293" cy="112" r="6" fill="var(--data-3)"/>
+          <text x="307" y="117" fill="var(--on-surface)" font-size="13">নিউট্রন (n⁰): আধানহীন, নিউক্লিয়াসে</text>
+          <circle cx="293" cy="142" r="6" fill="var(--primary)"/>
+          <text x="307" y="147" fill="var(--on-surface)" font-size="13">ইলেকট্রন (e⁻): ঋণাত্মক, কক্ষপথে</text>
+          <text x="285" y="178" fill="var(--on-surface-variant)" font-size="12">বোর সূত্র: mvr = nh / 2π</text>
+          <text x="285" y="198" fill="var(--on-surface-variant)" font-size="12">নিউক্লিয়াস পরমাণুর চেয়ে ~১ লক্ষ ভাগ ছোট</text>
+        </svg>
+      </div>
+
+      
+<!-- sci-visual: fig-bohr-379 -->
+<div class="sci-fig" id="fig-bohr-379" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: পরমাণুর বোর-রাদারফোর্ড গঠন (প্রতীকী)</h3>
+<svg viewBox="0 0 680 340" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="পরমাণুর বোর-রাদারফোর্ড গঠন-চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <!-- orbits -->
+  <ellipse cx="250" cy="165" rx="170" ry="120" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="1.8"/>
+  <ellipse cx="250" cy="165" rx="110" ry="72" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="1.8"/>
+  <!-- nucleus -->
+  <circle cx="250" cy="165" r="42" fill="#fde8d7" stroke="var(--data-4,#b84a39)" stroke-width="2.5"/>
+  <text x="250" y="158" text-anchor="middle" fill="var(--data-4,#b84a39)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p⁺ + n⁰</text>
+  <text x="250" y="178" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>নিউক্লিয়াস</text>
+  <!-- electrons -->
+  <circle cx="420" cy="165" r="9" fill="var(--data-2,#d99000)" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/>
+  <text x="420" y="169" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>e⁻</text>
+  <circle cx="140" cy="110" r="9" fill="var(--data-2,#d99000)" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/>
+  <text x="140" y="114" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>e⁻</text>
+  <circle cx="330" cy="215" r="9" fill="var(--data-2,#d99000)" stroke="var(--on-surface,#17181a)" stroke-width="1.5"/>
+  <text x="330" y="219" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>e⁻</text>
+  <!-- labels -->
+  <text x="470" y="60" fill="var(--on-surface,#17181a)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>প্রোটন (p⁺)</text>
+  <text x="470" y="78" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ধনাত্মক · নিউক্লিয়াসে</text>
+  <text x="470" y="108" fill="var(--on-surface,#17181a)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>নিউট্রন (n⁰)</text>
+  <text x="470" y="126" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>আধানহীন · নিউক্লিয়াসে</text>
+  <text x="470" y="156" fill="var(--on-surface,#17181a)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ইলেকট্রন (e⁻)</text>
+  <text x="470" y="174" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ঋণাত্মক · কক্ষপথে</text>
+  <line x1="466" y1="64" x2="300" y2="140" stroke="var(--on-surface-variant,#56585c)" stroke-width="1"/>
+  <line x1="466" y1="160" x2="420" y2="165" stroke="var(--on-surface-variant,#56585c)" stroke-width="1"/>
+  <text x="250" y="310" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বোর সূত্র: mvr = nh / 2π &nbsp;·&nbsp; নিউক্লিয়াস পরমাণুর চেয়ে ~১ লক্ষ ভাগ ছোট</text>
+  <text x="250" y="332" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>নিউক্লিয়াসে থাকা প্রোটন ও নিউট্রনের সাথে কক্ষপথের সমান সংখ্যক ইলেকট্রন মিলে পরমাণুকে চার্জ নিরপেক্ষ রাখে</text>
+</svg>
+</div>
+<h3 class="sub-heading">স্থায়ী মূল কণিকার তুলনামূলক সারণি</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>কণিকার নাম (প্রতীক)</th>
+              <th>আধান / চার্জ (SI)</th>
+              <th>প্রকৃত ভর (SI)</th>
+              <th>ব্যাস ও অবস্থান</th>
+              <th>আবিষ্কারক ও সাল</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="কণিকার নাম">ইলেকট্রন (e⁻)</td>
+              <td data-label="আধান" class="digit">−১.৬০২ × ১০⁻¹⁹ C (আপেক্ষিক −১)</td>
+              <td data-label="ভর" class="digit">৯.১১ × ১০⁻³¹ kg (ক্ষুদ্রতম)</td>
+              <td data-label="অবস্থান" class="digit">৫.৬ × ১০⁻¹⁵ m; নিউক্লিয়াসের বাইরে</td>
+              <td data-label="আবিষ্কারক">জে. জে. থমসন (১৮৯৭)</td>
+            </tr>
+            <tr>
+              <td data-label="কণিকার নাম">প্রোটন (p⁺)</td>
+              <td data-label="আধান" class="digit">+১.৬০২ × ১০⁻¹⁹ C (ধনাত্মক)</td>
+              <td data-label="ভর" class="digit">১.৬৭২৬ × ১০⁻²⁷ kg</td>
+              <td data-label="অবস্থান" class="digit">২.৪ × ১০⁻¹⁵ m; নিউক্লিয়াসের ভেতরে</td>
+              <td data-label="আবিষ্কারক">আর্নেস্ট রাদারফোর্ড (১৯১১ / ১৯১৯)</td>
+            </tr>
+            <tr>
+              <td data-label="কণিকার নাম">নিউট্রন (n⁰)</td>
+              <td data-label="আধান" class="digit">০ (চার্জ নিরপেক্ষ)</td>
+              <td data-label="ভর" class="digit">১.৬৭৪৯ × ১০⁻²⁷ kg (সবচেয়ে ভারী)</td>
+              <td data-label="অবস্থান" class="digit">২.৪ × ১০⁻¹⁵ m; নিউক্লিয়াসের ভেতরে</td>
+              <td data-label="আবিষ্কারক">জেমস চ্যাডউইক (১৯৩২)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="correction-box">
+        <div class="correction-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          ভ্রান্তি ও সংশোধনী: ইলেকট্রন ও নিউট্রনের ভর এবং প্রোটন আবিষ্কারের সাল
+        </div>
+        <p>
+          মূল ছকটি সঠিক মান অনুযায়ী দেওয়া হয়েছে। একটি উৎসে ইলেকট্রনের ভর ভুলবশত <strong>৯.১১ × ১০⁻²¹ কেজি</strong> এবং নিউট্রনের ভর প্রোটনের সমান ছাপা হয়েছিল। প্রকৃতপক্ষে ইলেকট্রনের ভর <strong>৯.১১ × ১০⁻³¹ কেজি</strong> এবং নিউট্রন (১.৬৭৪৯ × ১০⁻²⁷ কেজি) প্রোটনের (১.৬৭২৬ × ১০⁻²⁷ কেজি) তুলনায় সামান্য ভারী। এছাড়া ১৯১১ সালে রাদারফোর্ড নিউক্লিয়াস ও ১৯১৯ সালে প্রোটন শনাক্ত করেন।
+        </p>
+        <span class="correction-source">সূত্র: পরমাণুর গঠন ও পর্যায় সারণি সারাংশ-শিট; পদার্থের গঠন-২ সারাংশ-শিট</span>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul>
+          <li><strong>অস্থায়ী মূল কণিকা:</strong> মেসন (ইউকাওয়ার তত্ত্ব, ১৯৩৫ — ২৭তম বিসিএস), পজিট্রন, নিউট্রিনো ও বোসন নিউক্লিয়াসের স্থায়ী উপাদান নয়।</li>
+          <li><strong>নিউক্লিয়াস আবিষ্কারক:</strong> বিজ্ঞানী আর্নেস্ট রাদারফোর্ড (নিউক্লিয়াসে থাকে প্রোটন ও নিউট্রন — ২৩, ৩৪তম বিসিএস)।</li>
+          <li><strong>বায়ু ও লোহা:</strong> বায়ু একটি মিশ্র পদার্থ (১২তম বিসিএস) এবং লোহা একটি মৌলিক পদার্থ (৩৩তম বিসিএস)।</li>
+          <li><strong>সহজ নির্গমন:</strong> ঘর্ষণ, তাপ বা রাসায়নিক প্রক্রিয়ায় পরমাণু থেকে সহজেই ইলেকট্রন নির্গত হয় (পররাষ্ট্র মন্ত্রণালয় ২০০১)।</li>
+        </ul>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>বিস্তারিত: অস্থায়ী, কম্পোজিট কণিকা ও বোরের কৌণিক ভরবেগ সূত্র</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>অস্থায়ী মূল কণিকা:</strong> প্রায় ১০০ থেকে ২০০ ধরনের কণিকা পরমাণুতে স্বল্প সময়ের জন্য থাকে — যেমন নিউট্রিনো, অ্যান্টি-নিউট্রিনো, পজিট্রন, মেসন ও বোসন।</li>
+              <li><strong>কম্পোজিট কণিকা:</strong> স্থায়ী ও অস্থায়ী ছাড়াও আলফা কণিকা ও ডিউটেরন কণিকা কম্পোজিট কণিকা হিসেবে পরিচিত।</li>
+              <li><strong>বোরের সূত্র:</strong> কোনো শক্তিস্তরে ইলেকট্রনের কৌণিক ভরবেগ mvr = nh / 2π। এখানে m = ৯.১১ × ১০<sup>−৩১</sup> kg এবং প্ল্যাঙ্ক ধ্রুবক h = ৬.৬২৬ × ১০<sup>−৩৪</sup> m<sup>২</sup>kg/s।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>নিউক্লিয়াসে থাকা প্রোটন ও নিউট্রনের সাথে কক্ষপথের সমান সংখ্যক ইলেকট্রন মিলে প্রতিটি পরমাণুকে চার্জ নিরপেক্ষ রাখে।</span>
+      </div>
+    </section>
+
+    <!-- TAB 3: অধ্যায় ২ — পারমাণবিক সংখ্যা, ভর ও আপেক্ষিক ভর -->
+    <section class="tab-panel" id="panel-sec2" role="tabpanel" aria-labelledby="tab-sec2">
+      <div class="section-header">
+        <h2 class="section-heading">২. পারমাণবিক সংখ্যা, ভর সংখ্যা ও আপেক্ষিক ভর</h2>
+        <p class="section-intro">
+          কোনো পরমাণুর প্রোটন সংখ্যা (Z) তার পরিচয়, প্রোটন ও নিউট্রনের সমষ্টি তার ভর সংখ্যা (A), এবং কার্বন-১২ সাপেক্ষে তুলনামূলক ভরই আপেক্ষিক ভর।
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">পারমাণবিক সংখ্যা (Z)</div>
+          <p>নিউক্লিয়াসে উপস্থিত মোট প্রোটন সংখ্যা। প্রতীকের <strong>বাম নিচে</strong> লেখা হয়। নিরপেক্ষ পরমাণুতে ইলেকট্রন সংখ্যা = Z।</p>
+        </div>
+        <div class="info-card accent-green">
+          <div class="info-card-title">ভর সংখ্যা (A) ও নিউট্রন (N)</div>
+          <p><strong>A = Z + N</strong> (নিউক্লিয়ন সংখ্যা), প্রতীকের <strong>বাম উপরে</strong> বসে। তাই <strong>N = A − Z</strong>। আয়নে ইলেকট্রন = Z − চার্জ।</p>
+        </div>
+        <div class="info-card accent-amber">
+          <div class="info-card-title">আপেক্ষিক পারমাণবিক ভর ও amu</div>
+          <p>১টি <sup>১২</sup>C পরমাণুর ভরের ১/১২ অংশ = ১ amu (বা u) = ১.৬৬০৫৩৯ × ১০<sup>−২৪</sup> g ≈ ১.৬৬ × ১০<sup>−২৪</sup> g। অনুপাত হওয়ায় একক নেই।</p>
+        </div>
+      </div>
+
+      <!-- Interactive Nuclide Calculator -->
+      <div class="diagram-card">
+        <h3 class="sub-heading" style="margin-top:0;">ইন্টারেক্টিভ নিউক্লাইড হিসাবযন্ত্র (Z, A ও নিউট্রন নির্ণয়)</h3>
+        <div class="calc-grid">
+          <div class="field-group">
+            <label class="field-label" for="calc-z">পারমাণবিক সংখ্যা (Z / প্রোটন)</label>
+            <input type="number" id="calc-z" class="field-input digit" value="17" min="1" max="118" oninput="updateNuclideCalc()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-a">ভর সংখ্যা (A / নিউক্লিয়ন)</label>
+            <input type="number" id="calc-a" class="field-input digit" value="35" min="1" max="295" oninput="updateNuclideCalc()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-charge">আয়ন চার্জ (নিরপেক্ষ হলে ০)</label>
+            <input type="number" id="calc-charge" class="field-input digit" value="0" min="-4" max="7" oninput="updateNuclideCalc()">
+          </div>
+        </div>
+        <div class="preset-row" aria-label="বিসিএস উদাহরণ বাছাই">
+          <button type="button" class="filter-pill" onclick="setNuclidePreset(1,1,0)">¹H (প্রোটিয়াম)</button>
+          <button type="button" class="filter-pill" onclick="setNuclidePreset(6,14,0)">¹⁴C (কার্বন-১৪)</button>
+          <button type="button" class="filter-pill" onclick="setNuclidePreset(8,17,0)">¹⁷O (৪৩তম BCS)</button>
+          <button type="button" class="filter-pill" onclick="setNuclidePreset(11,23,0)">²³Na (সোডিয়াম)</button>
+          <button type="button" class="filter-pill" onclick="setNuclidePreset(17,35,0)">³⁵Cl (৪০তম BCS)</button>
+          <button type="button" class="filter-pill" onclick="setNuclidePreset(15,31,0)">³¹P (ফসফরাস)</button>
+        </div>
+        <div class="calc-output-grid" id="nuclide-output">
+          <div class="calc-tile">
+            <div class="field-label">প্রোটন (Z)</div>
+            <div class="stat-value digit" id="out-p">১৭</div>
+          </div>
+          <div class="calc-tile">
+            <div class="field-label">নিউট্রন (N = A − Z)</div>
+            <div class="stat-value digit" id="out-n">১৮</div>
+          </div>
+          <div class="calc-tile">
+            <div class="field-label">ইলেকট্রন (e⁻)</div>
+            <div class="stat-value digit" id="out-e">১৭</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">গুরুত্বপূর্ণ মৌলের পারমাণবিক সংখ্যা ও আপেক্ষিক ভর</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>মৌলের নাম</th>
+              <th>প্রতীক</th>
+              <th>পারমাণবিক সংখ্যা (Z)</th>
+              <th>আপেক্ষিক পারমাণবিক ভর</th>
+              <th>বিশেষ নোট</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="মৌল">হাইড্রোজেন</td><td data-label="প্রতীক">H</td><td data-label="Z" class="digit">১</td><td data-label="ভর" class="digit">১ (১.০১)</td><td data-label="নোট">সাধারণ হাইড্রোজেনে নিউট্রন ০</td></tr>
+            <tr><td data-label="মৌল">কার্বন</td><td data-label="প্রতীক">C</td><td data-label="Z" class="digit">৬</td><td data-label="ভর" class="digit">১২ (১২.০১)</td><td data-label="নোট"><sup>১২</sup>C-এর ১/১২ অংশ ১ amu মানদণ্ড</td></tr>
+            <tr><td data-label="মৌল">নাইট্রোজেন</td><td data-label="প্রতীক">N</td><td data-label="Z" class="digit">৭</td><td data-label="ভর" class="digit">১৪ (১৪.০১)</td><td data-label="নোট"><sup>১৪</sup><sub>৭</sub>N-এ নিউট্রন ৭টি</td></tr>
+            <tr><td data-label="মৌল">অক্সিজেন</td><td data-label="প্রতীক">O</td><td data-label="Z" class="digit">৮</td><td data-label="ভর" class="digit">১৬ (১৬.০০)</td><td data-label="নোট">প্রকৃত ভর ≈ ২.৬৬ × ১০<sup>−২৩</sup> g</td></tr>
+            <tr><td data-label="মৌল">ফ্লোরিন</td><td data-label="প্রতীক">F</td><td data-label="Z" class="digit">৯</td><td data-label="ভর" class="digit">১৯.০০</td><td data-label="নোট">হ্যালোজেন মৌল (তড়িৎ ঋণাত্মক)</td></tr>
+            <tr><td data-label="মৌল">সোডিয়াম</td><td data-label="প্রতীক">Na</td><td data-label="Z" class="digit">১১</td><td data-label="ভর" class="digit">২৩</td><td data-label="নোট"><sup>২৩</sup><sub>১১</sub>Na-এ নিউট্রন ১২টি</td></tr>
+            <tr><td data-label="মৌল">ম্যাগনেসিয়াম ও অ্যালুমিনিয়াম</td><td data-label="প্রতীক">Mg / Al</td><td data-label="Z" class="digit">১২ / ১৩</td><td data-label="ভর" class="digit">২৪ / ২৭</td><td data-label="নোট">Mg ২৪.৩১; Al ২৭.০০</td></tr>
+            <tr><td data-label="মৌল">সালফার ও ক্লোরিন</td><td data-label="প্রতীক">S / Cl</td><td data-label="Z" class="digit">১৬ / ১৭</td><td data-label="ভর" class="digit">৩২ / ৩৫.৫</td><td data-label="নোট"><sup>৩৫</sup>Cl ও <sup>৩৭</sup>Cl-এর গড় ৩৫.৫</td></tr>
+            <tr><td data-label="মৌল">আর্সেনিক ও পারদ</td><td data-label="প্রতীক">As / Hg</td><td data-label="Z" class="digit">৩৩ / ৮০</td><td data-label="ভর" class="digit">৭৫ / ২০০.৫৯</td><td data-label="নোট">আর্সেনিক ৩৩ (২৪, ৪৫তম বিসিএস)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="correction-box">
+        <div class="correction-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          ভ্রান্তি ও সংশোধনী: প্রতীক F-এর বাংলা নাম
+        </div>
+        <p>
+          একটি নোটের ছকে প্রতীক <strong>F</strong> (পারমাণবিক সংখ্যা ৯, ভর ১৯.০০)-এর বাংলা নাম ভুলক্রমে <strong>ক্লোরিন</strong> লেখা হয়েছিল। সঠিক নাম <strong>ফ্লোরিন</strong> (ক্লোরিনের প্রতীক Cl, পারমাণবিক সংখ্যা ১৭)।
+        </p>
+        <span class="correction-source">সূত্র: পদার্থ — অণুর গঠন (লেকচার ২) ও আপেক্ষিক পারমাণবিক ভর সারাংশ-শিট</span>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul>
+          <li><strong>৪০তম বিসিএস:</strong> <sup>৩৫</sup><sub>১৭</sub>Cl মৌলের নিউট্রন সংখ্যা = ৩৫ − ১৭ = ১৮।</li>
+          <li><strong>৪৩তম বিসিএস:</strong> <sup>১৭</sup><sub>৮</sub>O আইসোটোপের নিউট্রন সংখ্যা = ১৭ − ৮ = ৯।</li>
+          <li><strong>৪৫তম বিসিএস:</strong> আর্সেনিকের (As) পারমাণবিক সংখ্যা ৩৩।</li>
+          <li><strong>উল্টো প্রশ্ন:</strong> ভর সংখ্যা ৬৫ ও ইলেকট্রন ৩০ হলে প্রোটন Z = ৩০ এবং নিউট্রন = ৬৫ − ৩০ = ৩৫।</li>
+          <li><strong>আপেক্ষিক ভরের একক:</strong> অনুপাত হওয়ায় আপেক্ষিক পারমাণবিক বা আণবিক ভরের কোনো একক নেই।</li>
+        </ul>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>আপেক্ষিক আণবিক ভর ও প্রকৃত ভর নির্ণয়ের উদাহরণসমূহ</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>পানি (H<sub>২</sub>O):</strong> (১ × ২) + ১৬ = ১৮। ১টি পানির অণুর প্রকৃত ভর = ১৮ × ১.৬৬০৫৩৯ × ১০<sup>−২৪</sup> g ≈ ২.৯৯ × ১০<sup>−২৩</sup> g।</li>
+              <li><strong>কার্বন ডাই-অক্সাইড (CO<sub>২</sub>):</strong> ১২ + (১৬ × ২) = ৪৪।</li>
+              <li><strong>সালফিউরিক অ্যাসিড (H<sub>২</sub>SO<sub>৪</sub>):</strong> (১ × ২) + ৩২ + (১৬ × ৪) = ৯৮।</li>
+              <li><strong>গ্লুকোজ (C<sub>৬</sub>H<sub>১২</sub>O<sub>৬</sub>):</strong> (১২ × ৬) + (১ × ১২) + (১৬ × ৬) = ৭২ + ১২ + ৯৬ = ১৮০।</li>
+              <li><strong>মিথেন (CH<sub>৪</sub>):</strong> ১২ + (১ × ৪) = ১৬ g/mol (সবচেয়ে হালকা হাইড্রোকার্বন গ্যাস)।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>মৌলের সব আপেক্ষিক ভরের হিসাবের মানদণ্ড কার্বন-১২ এর ১/১২ অংশ (১ amu) এবং নিউট্রন নির্ণয়ের চাবিকাঠি হলো N = A − Z।</span>
+      </div>
+    </section>
+
+    <!-- TAB 4: অধ্যায় ৩ — আইসোটোপ, আইসোবার ও আইসোটোন -->
+    <section class="tab-panel" id="panel-sec3" role="tabpanel" aria-labelledby="tab-sec3">
+      <div class="section-header">
+        <h2 class="section-heading">৩. আইসোটোপ, আইসোবার, আইসোটোন ও আইসোমার</h2>
+        <p class="section-intro">
+          পরমাণুর প্রোটন, নিউট্রন কিংবা ভর সংখ্যার সমতার ওপর ভিত্তি করে মৌলগুলোর মধ্যে চার ধরনের পারস্পরিক সম্পর্ক তৈরি হয়।
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">আইসোটোপ (সমান প্রোটন)</div>
+          <p><strong>Z সমান</strong>, কিন্তু A ও N ভিন্ন (একই মৌলের হয়)। ইলেকট্রন বিন্যাস এক হওয়ায় রাসায়নিক ধর্ম অভিন্ন, কিন্তু ভৌত ধর্ম (ভর, ঘনত্ব) ভিন্ন।</p>
+        </div>
+        <div class="info-card accent-green">
+          <div class="info-card-title">আইসোবার (সমান ভর)</div>
+          <p><strong>A সমান</strong>, কিন্তু Z ও N ভিন্ন (ভিন্ন মৌল)। উদাহরণ: <sup>৪০</sup><sub>১৮</sub>Ar, <sup>৪০</sup><sub>১৯</sub>K, <sup>৪০</sup><sub>২০</sub>Ca এবং <sup>৬৫</sup><sub>২৯</sub>Cu, <sup>৬৫</sup><sub>৩০</sub>Zn।</p>
+        </div>
+        <div class="info-card accent-amber">
+          <div class="info-card-title">আইসোটোন (সমান নিউট্রন)</div>
+          <p><strong>N সমান</strong>, কিন্তু Z ও A ভিন্ন। উদাহরণ: <sup>১৩</sup><sub>৬</sub>C ও <sup>১৪</sup><sub>৭</sub>N (N=৭); <sup>১৪</sup><sub>৬</sub>C, <sup>১৫</sup><sub>৭</sub>N, <sup>১৬</sup><sub>৮</sub>O (N=৮); <sup>৩০</sup><sub>১৪</sub>Si, <sup>৩১</sup><sub>১৫</sub>P (N=১৬)।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">নিউক্লীয় আইসোমার</div>
+          <p>প্রোটন (Z) ও ভর সংখ্যা (A) <strong>দুটোই সমান</strong>, কিন্তু নিউক্লিয়াসের শক্তি-অবস্থা ভিন্ন (বিসিএস অপশনে ফাঁদ হিসেবে আসে)।</p>
+        </div>
+      </div>
+
+      <!-- Hydrogen Isotopes SVG Visual -->
+      <div class="diagram-card">
+        <h3 class="sub-heading" style="margin-top:0;">হাইড্রোজেনের ৩টি প্রধান আইসোটোপ (প্রোটিয়াম, ডিউটেরিয়াম ও ট্রিটিয়াম)</h3>
+        <svg class="svg-box" viewBox="0 0 540 165" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="0" y="0" width="540" height="165" rx="12" fill="var(--surface-container)"/>
+          <!-- Protium -->
+          <circle cx="90" cy="70" r="42" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="90" cy="28" r="5" fill="var(--primary)"/>
+          <circle cx="90" cy="70" r="10" fill="var(--error)"/>
+          <text x="90" y="132" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">প্রোটিয়াম (¹H)</text>
+          <text x="90" y="150" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">p = ১, n = ০ (৯৯.৯৮%)</text>
+          <!-- Deuterium -->
+          <circle cx="270" cy="70" r="42" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="270" cy="28" r="5" fill="var(--primary)"/>
+          <circle cx="262" cy="70" r="10" fill="var(--error)"/>
+          <circle cx="278" cy="70" r="10" fill="var(--data-3)"/>
+          <text x="270" y="132" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">ডিউটেরিয়াম (²H বা D)</text>
+          <text x="270" y="150" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">p = ১, n = ১ (ভারী পানি D₂O)</text>
+          <!-- Tritium -->
+          <circle cx="450" cy="70" r="42" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="450" cy="28" r="5" fill="var(--primary)"/>
+          <circle cx="442" cy="64" r="9" fill="var(--error)"/>
+          <circle cx="458" cy="64" r="9" fill="var(--data-3)"/>
+          <circle cx="450" cy="79" r="9" fill="var(--data-3)"/>
+          <text x="450" y="132" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">ট্রিটিয়াম (³H বা T)</text>
+          <text x="450" y="150" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">p = ১, n = ২ (অর্ধায়ু ১২.৩২ বছর)</text>
+        </svg>
+      </div>
+
+      
+<!-- sci-visual: fig-isotopes-379 -->
+<div class="sci-fig" id="fig-isotopes-379" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: হাইড্রোজেনের ৩ আইসোটোপের নিউক্লিয়াস</h3>
+<svg viewBox="0 0 680 300" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="হাইড্রোজেনের ৩ আইসোটোপের নিউক্লিয়াস-চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+<circle cx="120" cy="110" r="46" fill="var(--surface-container-low,#ffffff)" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<circle cx="120" cy="110" r="13" fill="#b84a39"/>
+<text x="120" y="114" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p⁺</text>
+<text x="120" y="188" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>প্রোটিয়াম (¹H)</text>
+<text x="120" y="208" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p = ১, n = ০ (৯৯.৯৮%)</text>
+<circle cx="340" cy="110" r="46" fill="var(--surface-container-low,#ffffff)" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<circle cx="340" cy="90" r="13" fill="#b84a39"/>
+<text x="340" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p⁺</text>
+<circle cx="340" cy="130" r="13" fill="#56585c"/>
+<text x="340" y="134" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>n⁰</text>
+<text x="340" y="188" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ডিউটেরিয়াম (²H বা D)</text>
+<text x="340" y="208" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p = ১, n = ১ · ভারী পানি D₂O</text>
+<circle cx="560" cy="110" r="46" fill="var(--surface-container-low,#ffffff)" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+<circle cx="560" cy="90" r="13" fill="#b84a39"/>
+<text x="560" y="94" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p⁺</text>
+<circle cx="577" cy="120" r="13" fill="#56585c"/>
+<text x="577" y="124" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>n⁰</text>
+<circle cx="543" cy="120" r="13" fill="#56585c"/>
+<text x="543" y="124" text-anchor="middle" fill="#fff" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>n⁰</text>
+<text x="560" y="188" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ট্রিটিয়াম (³H বা T)</text>
+<text x="560" y="208" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p = ১, n = ২ · অর্ধায়ু ১২.৩২ বছর</text>
+<text x="340" y="252" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="13" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>আইসোটোপে প্রোটন সংখ্যা (Z) সমান, নিউট্রন সংখ্যা (N) ও ভর সংখ্যা (A) ভিন্ন · N = A − Z</text>
+<text x="340" y="276" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>নিউট্রনবিহীন পরমাণু: সাধারণ হাইড্রোজেন বা প্রোটিয়ামে (¹H) কোনো নিউট্রন নেই</text>
+</svg>
+</div>
+<h3 class="sub-heading">তুলনামূলক সারণি ও তেজস্ক্রিয় আইসোটোপের ব্যবহার</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>সম্পর্ক / আইসোটোপ</th>
+              <th>কী সমান / গঠন</th>
+              <th>কী ভিন্ন / বৈশিষ্ট্য</th>
+              <th>উদাহরণ / ব্যবহার</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="সম্পর্ক">আইসোটোপ (২১, ৩১তম BCS)</td><td data-label="সমান">প্রোটন সংখ্যা (Z)</td><td data-label="ভিন্ন">নিউট্রন ও ভর সংখ্যা</td><td data-label="উদাহরণ"><sup>১</sup>H, <sup>২</sup>H, <sup>৩</sup>H; <sup>৩৫</sup>Cl, <sup>৩৭</sup>Cl</td></tr>
+            <tr><td data-label="সম্পর্ক">আইসোবার</td><td data-label="সমান">ভর সংখ্যা (A)</td><td data-label="ভিন্ন">প্রোটন ও নিউট্রন</td><td data-label="উদাহরণ"><sup>৪০</sup>Ar, <sup>৪০</sup>K, <sup>৪০</sup>Ca (N যথাক্রমে ২২, ২১, ২০)</td></tr>
+            <tr><td data-label="সম্পর্ক">আইসোটোন (২২, ২৯তম BCS)</td><td data-label="সমান">নিউট্রন সংখ্যা (N)</td><td data-label="ভিন্ন">প্রোটন ও ভর সংখ্যা</td><td data-label="উদাহরণ"><sup>১৪</sup>C, <sup>১৫</sup>N, <sup>১৬</sup>O (সবার N=৮); <sup>৩০</sup>Si, <sup>৩২</sup>S (N=১৬)</td></tr>
+            <tr><td data-label="আইসোটোপ">কার্বন-১২ ও কার্বন-১৩</td><td data-label="গঠন" class="digit">p=৬; n=৬ (<sup>১২</sup>C), n=৭ (<sup>১৩</sup>C)</td><td data-label="বৈশিষ্ট্য">প্রাচুর্য ৯৮.৯৩% ও ১.০৭% (স্থিতিশীল)</td><td data-label="ব্যবহার"><sup>১২</sup>C ভর মানদণ্ড; <sup>১৩</sup>C NMR স্পেকট্রোস্কোপি</td></tr>
+            <tr><td data-label="আইসোটোপ">কার্বন-১৪ (<sup>১৪</sup>C)</td><td data-label="গঠন" class="digit">p=৬, n=৮ (তেজস্ক্রিয়)</td><td data-label="বৈশিষ্ট্য" class="digit">অর্ধায়ু ~৫৭৩০ বছর</td><td data-label="ব্যবহার">জীবাশ্ম বা প্রত্নতাত্ত্বিক নিদর্শনের বয়স নির্ধারণ (কার্বন ডেটিং)</td></tr>
+            <tr><td data-label="আইসোটোপ">কোবাল্ট-৬০ (<sup>৬০</sup>Co)</td><td data-label="গঠন">তেজস্ক্রিয় আইসোটোপ</td><td data-label="বৈশিষ্ট্য">গামা রশ্মি নিঃসরণ</td><td data-label="ব্যবহার">ক্যান্সার চিকিৎসা (রেডিওথেরাপি) ও টিউমার ধ্বংস</td></tr>
+            <tr><td data-label="আইসোটোপ">আয়োডিন-১৩১ (<sup>১৩১</sup>I)</td><td data-label="গঠন">তেজস্ক্রিয় আইসোটোপ</td><td data-label="বৈশিষ্ট্য">চিকিৎসা আইসোটোপ</td><td data-label="ব্যবহার">থাইরয়েড গ্রন্থি ও গলগণ্ড রোগ নির্ণয় ও চিকিৎসা</td></tr>
+            <tr><td data-label="আইসোটোপ">ইউরেনিয়াম (<sup>২৩৫</sup>U ও <sup>২৩৮</sup>U)</td><td data-label="গঠন">প্রাকৃতিক ৩টি: ২৩৪, ২৩৫, ২৩৮</td><td data-label="বৈশিষ্ট্য" class="digit">প্রকৃতিতে <sup>২৩৮</sup>U থাকে ৯৯.৩%</td><td data-label="ব্যবহার"><sup>২৩৫</sup>U পারমাণবিক বিদ্যুৎকেন্দ্রে জ্বালানি</td></tr>
+            <tr><td data-label="আইসোটোপ">ফসফরাস-৩২ (<sup>৩২</sup>P)</td><td data-label="গঠন">তেজস্ক্রিয় আইসোটোপ</td><td data-label="বৈশিষ্ট্য">রেডিও ট্রেসার</td><td data-label="ব্যবহার">কৃষি ও চিকিৎসা গবেষণায় ব্যবহৃত</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="correction-box">
+        <div class="correction-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          ভ্রান্তি ও সংশোধনী: ডিউটেরিয়ামের প্রাচুর্য ও ইউরেনিয়াম-২৩৮
+        </div>
+        <p>
+          (১) একটি নোটে ডিউটেরিয়ামের প্রাকৃতিক প্রাচুর্য <strong>০.০৫৪%</strong> লেখা ছিল — যা সঠিক মানের প্রায় ৪.৭ গুণ বেশি। <strong>সঠিক (IUPAC):</strong> প্রকৃতিতে ডিউটেরিয়াম প্রায় <strong>০.০১১৫%</strong> (১১৫ ppm) এবং সমুদ্রের পানিতে প্রায় <strong>০.০১৫৬%</strong>।
+          (২) অন্য একটি পিডিএফে ইউরেনিয়ামের দ্বিতীয় আইসোটোপ <strong><sup>২৩৯</sup><sub>৯২</sub>U</strong> ছাপা হয়েছিল — <strong>সঠিক:</strong> প্রাকৃতিক ইউরেনিয়ামের ভর সংখ্যা <strong><sup>২৩৮</sup><sub>৯২</sub>U</strong> (৯৯.৩%, ৪৬তম বিসিএস)।
+        </p>
+        <span class="correction-source">সূত্র: আইসোটোপ, আইসোবার ও আইসোটোন সারাংশ-শিট; পরমাণুর গঠন ও পর্যায় সারণি সারাংশ-শিট</span>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul>
+          <li><strong>৪৬তম বিসিএস:</strong> প্রাকৃতিক ইউরেনিয়ামে <sup>২৩৮</sup>U আইসোটোপ থাকে প্রায় ৯৯.৩%।</li>
+          <li><strong>৪৭তম বিসিএস:</strong> হাইড্রোজেন বোমায় ফিশন ও ফিউশন উভয় নিউক্লীয় বিক্রিয়া ক্রিয়া করে।</li>
+          <li><strong>৩১ ও ৩৪তম বিসিএস:</strong> ভারী পানির (D<sub>২</sub>O) হাইড্রোজেন হলো ডিউটেরিয়াম; পারমাণবিক চুল্লিতে মন্থরক হিসেবে ব্যবহৃত হয়।</li>
+          <li><strong>মনে রাখার কৌশল:</strong> আইসোটোপ = সমান "প্রো" (প্রোটন), আইসোবার = সমান "ভ" (ভর), আইসোটোন = সমান "নিউ" (নিউট্রন)।</li>
+        </ul>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>হাইড্রোজেনের কৃত্রিম আইসোটোপ ও ট্রিটিয়ামের ব্যবহার</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li>হাইড্রোজেনের মোট ৭টি আইসোটোপ শনাক্ত হয়েছে। প্রকৃতির ৩টি ছাড়াও <sup>৪</sup>H, <sup>৫</sup>H, <sup>৬</sup>H, <sup>৭</sup>H গবেষণাগারে কৃত্রিমভাবে তৈরি হয়েছে, তবে এদের অর্ধায়ু এক জেপ্টোসেকেন্ডের (১০<sup>−২১</sup> s) চেয়েও কম।</li>
+              <li>ট্রিটিয়াম (<sup>৩</sup>H) তেজস্ক্রিয় আইসোটোপ; এটি পারমাণবিক বোমা ও ঘড়ির আলোতে ব্যবহৃত হয়।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>আইসোটোপ একই মৌলের হয় বলে রাসায়নিক ধর্ম এক থাকে, কিন্তু আইসোবার ও আইসোটোন সর্বদা ভিন্ন ভিন্ন মৌলের মধ্যে হয়।</span>
+      </div>
+    </section>
+
+    <!-- TAB 5: অধ্যায় ৪ — ইলেকট্রন বিন্যাস ও পর্যায় সারণি -->
+    <section class="tab-panel" id="panel-sec4" role="tabpanel" aria-labelledby="tab-sec4">
+      <div class="section-header">
+        <h2 class="section-heading">৪. ইলেকট্রন বিন্যাস, শক্তিস্তর ও আধুনিক পর্যায় সারণি</h2>
+        <p class="section-intro">
+          পরমাণুর শক্তিস্তরে ইলেকট্রন কীভাবে সজ্জিত থাকে এবং সেই ইলেকট্রন বিন্যাস কীভাবে পর্যায় সারণিতে মৌলের অবস্থান ও ধর্ম নির্ধারণ করে।
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">প্রধান শক্তিস্তর (2n<sup>২</sup>)</div>
+          <p>K (n=১): ২টি · L (n=২): ৮টি · M (n=৩): ১৮টি · N (n=৪): ৩২টি। বাস্তবে সর্বশেষ স্তরে সর্বাধিক ৮টি থাকে (K(১৯): ২, ৮, ৮, ১)।</p>
+        </div>
+        <div class="info-card accent-green">
+          <div class="info-card-title">উপশক্তিস্তর ও আউফবাউ</div>
+          <p>অরবিটালের ধারণক্ষমতা ২(২l+১): s (২), p (৬), d (১০), f (১৪)। (n+l) কম হলে আগে প্রবেশ; সমান (n+l) হলে কম n-এ আগে প্রবেশ।</p>
+        </div>
+        <div class="info-card accent-amber">
+          <div class="info-card-title">Cr(২৪) ও Cu(২৯) ব্যতিক্রম</div>
+          <p>অর্ধপূর্ণ (d<sup>৫</sup>) ও পূর্ণ (d<sup>১০</sup>) অরবিটাল অধিক সুস্থিত। তাই Cr(২৪): 3d<sup>৫</sup> 4s<sup>১</sup> এবং Cu(২৯): 3d<sup>১০</sup> 4s<sup>১</sup>।</p>
+        </div>
+      </div>
+
+      <!-- 4 Blocks of Periodic Table -->
+      <h3 class="sub-heading">আধুনিক পর্যায় সারণির ৪টি ব্লক (৭টি পর্যায় ও ১৮টি গ্রুপ)</h3>
+      <div class="pt-blocks-grid">
+        <div class="pt-block-card block-s">
+          <div class="info-card-title">s-ব্লক (গ্রুপ ১ ও ২)</div>
+          <p>গ্রুপ ১: ৭টি মৌল (H বাদে ৬টি ক্ষার ধাতু)। গ্রুপ ২: ৬টি মৌল (মৃৎক্ষার ধাতু: Be, Mg, Ca, Sr, Ba, Ra)।</p>
+        </div>
+        <div class="pt-block-card block-p">
+          <div class="info-card-title">p-ব্লক (গ্রুপ ১৩–১৮)</div>
+          <p>প্রতিটি গ্রুপে ৬টি (গ্রুপ ১৮-এ ৭টি)। গ্রুপ ১৭ হ্যালোজেন (F, Cl, Br, I, At, Ts); গ্রুপ ১৮ নিষ্ক্রিয় গ্যাস (He..Og)।</p>
+        </div>
+        <div class="pt-block-card block-d">
+          <div class="info-card-title">d-ব্লক (গ্রুপ ৩–১২)</div>
+          <p>অবস্থান্তর মৌল (রঙিন যৌগ ও প্রভাবক, যেমন Ni)। গ্রুপ ১১-এ মুদ্রা ধাতু (Cu, Ag, Au; Rg বাদে)। গ্রুপ ৩–১২ প্রতিটি গ্রুপে ৪টি করে মৌল।</p>
+        </div>
+        <div class="pt-block-card block-f">
+          <div class="info-card-title">f-ব্লক (ল্যান্থানাইড ও অ্যাক্টিনাইড)</div>
+          <p>ল্যান্থানাইড (৫৭–৭১; ১৫টি, পর্যায় ৬) ও অ্যাক্টিনাইড (৮৯–১০৩; ১৫টি, পর্যায় ৭)। ল্যান্থানাইড + Sc + Y = বিরল খনিজ।</p>
+        </div>
+      </div>
+
+      
+<!-- sci-visual: fig-ptable-379 -->
+<div class="sci-fig" id="fig-ptable-379" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: আধুনিক পর্যায় সারণির ৪ ব্লকের গ্রিড</h3>
+<svg viewBox="0 0 680 430" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="আধুনিক পর্যায় সারণির ৪ ব্লকের গ্রিড-চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+<rect x="46" y="34" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="63.0" y="53.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>H</text>
+<rect x="80" y="34" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="114" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="148" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="386" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="420" y="34" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="34" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="34" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="34" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="34" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="34" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="624" y="34" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="641.0" y="53.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>He</text>
+<rect x="46" y="64" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="80" y="64" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="97.0" y="83.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Be</text>
+<rect x="114" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="148" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="386" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="420" y="64" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="64" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="64" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="64" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="64" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="64" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="607.0" y="83.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>F</text>
+<rect x="624" y="64" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="46" y="94" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="80" y="94" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="97.0" y="113.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Mg</text>
+<rect x="114" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="148" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="386" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="420" y="94" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="94" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="94" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="94" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="94" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="94" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="607.0" y="113.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Cl</text>
+<rect x="624" y="94" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="46" y="124" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="80" y="124" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="97.0" y="143.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Ca</text>
+<rect x="114" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="131.0" y="143.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Sc</text>
+<rect x="148" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="369.0" y="143.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Ni</text>
+<rect x="386" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="403.0" y="143.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Cu</text>
+<rect x="420" y="124" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="124" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="124" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="124" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="124" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="124" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="607.0" y="143.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Br</text>
+<rect x="624" y="124" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="46" y="154" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="80" y="154" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="97.0" y="173.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Sr</text>
+<rect x="114" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="131.0" y="173.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Y</text>
+<rect x="148" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="386" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="403.0" y="173.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Ag</text>
+<rect x="420" y="154" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="154" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="154" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="154" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="154" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="154" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="607.0" y="173.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>I</text>
+<rect x="624" y="154" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="46" y="184" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="80" y="184" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="97.0" y="203.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Ba</text>
+<rect x="114" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="148" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="386" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="403.0" y="203.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Au</text>
+<rect x="420" y="184" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="184" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="184" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="184" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="184" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="184" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="607.0" y="203.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>At</text>
+<rect x="624" y="184" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="46" y="214" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<rect x="80" y="214" width="32" height="28" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="97.0" y="233.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Ra</text>
+<rect x="114" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="148" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="182" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="216" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="250" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="284" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="318" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="352" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="386" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="403.0" y="233.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Rg</text>
+<rect x="420" y="214" width="32" height="28" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<rect x="454" y="214" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="488" y="214" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="522" y="214" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="556" y="214" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<rect x="590" y="214" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="607.0" y="233.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Ts</text>
+<rect x="624" y="214" width="32" height="28" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="641.0" y="233.0" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>Og</text>
+<text x="63" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>1</text>
+<text x="97" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>2</text>
+<text x="131" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>3</text>
+<text x="165" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>4</text>
+<text x="199" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>5</text>
+<text x="233" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>6</text>
+<text x="267" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>7</text>
+<text x="301" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>8</text>
+<text x="335" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>9</text>
+<text x="369" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>10</text>
+<text x="403" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>11</text>
+<text x="437" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>12</text>
+<text x="471" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>13</text>
+<text x="505" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>14</text>
+<text x="539" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>15</text>
+<text x="573" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>16</text>
+<text x="607" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>17</text>
+<text x="641" y="22" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>18</text>
+<text x="34" y="53.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>1</text>
+<text x="34" y="83.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>2</text>
+<text x="34" y="113.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>3</text>
+<text x="34" y="143.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>4</text>
+<text x="34" y="173.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>5</text>
+<text x="34" y="203.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>6</text>
+<text x="34" y="233.0" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="10.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>7</text>
+<text x="20" y="290" fill="var(--on-surface,#17181a)" font-size="12" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>f-ব্লক</text>
+<rect x="114" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="148" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="182" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="216" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="250" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="284" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="318" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="352" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="386" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="420" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="454" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="488" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="522" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="556" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="590" y="270" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<text x="369" y="290" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ল্যান্থানাইড (৫৭–৭১)</text>
+<rect x="114" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="148" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="182" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="216" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="250" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="284" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="318" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="352" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="386" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="420" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="454" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="488" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="522" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="556" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<rect x="590" y="308" width="32" height="28" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<text x="369" y="328" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="11" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>অ্যাক্টিনাইড (৮৯–১০৩)</text>
+<rect x="20" y="364" width="16" height="16" rx="3" fill="#dceef2" stroke="#1f4e5f" stroke-width="1"/>
+<text x="42" y="377" fill="var(--on-surface,#17181a)" font-size="12" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>s-ব্লক (গ্রুপ ১–২)</text>
+<rect x="188" y="364" width="16" height="16" rx="3" fill="#fde8d7" stroke="#d99000" stroke-width="1"/>
+<text x="210" y="377" fill="var(--on-surface,#17181a)" font-size="12" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p-ব্লক (গ্রুপ ১৩–১৮)</text>
+<rect x="356" y="364" width="16" height="16" rx="3" fill="#e6f2ec" stroke="#2b6e52" stroke-width="1"/>
+<text x="378" y="377" fill="var(--on-surface,#17181a)" font-size="12" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>d-ব্লক (গ্রুপ ৩–১২)</text>
+<rect x="524" y="364" width="16" height="16" rx="3" fill="#f3e8f7" stroke="#7b1fa2" stroke-width="1"/>
+<text x="546" y="377" fill="var(--on-surface,#17181a)" font-size="12" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>f-ব্লক (ল্যান্থানাইড ও অ্যাক্টিনাইড)</text>
+<text x="340" y="408" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>গ্রুপ ১: ৭টি মৌল (H বাদে ৬টি ক্ষার ধাতু) · গ্রুপ ২: ৬টি মৌল (মৃৎক্ষার ধাতু) · গ্রুপ ১৭ হ্যালোজেন · গ্রুপ ১৮ নিষ্ক্রিয় গ্যাস · গ্রুপ ১১-এ মুদ্রা ধাতু (Cu, Ag, Au)</text>
+</svg>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">৭টি পর্যায় ও ১৮টি গ্রুপ; শুধু পেজে উল্লেখ থাকা মৌলগুলোর প্রতীক বসানো হয়েছে</p></div>
+<h3 class="sub-heading">পর্যায়বৃত্ত ধর্ম ও অবস্থান নির্ণয় সারণি</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>বৈশিষ্ট্য / ধর্ম</th>
+              <th>একই পর্যায়ে বাম → ডান</th>
+              <th>একই গ্রুপে উপর → নিচ</th>
+              <th>গুরুত্বপূর্ণ উদাহরণ ও নিয়ম</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-label="ধর্ম">পারমাণবিক আকার / ব্যাসার্ধ</td><td data-label="বাম → ডান">কমে</td><td data-label="উপর → নিচ">বাড়ে</td><td data-label="উদাহরণ">গ্রুপ-১-এ Li-এর আকার সবচেয়ে ছোট</td></tr>
+            <tr><td data-label="ধর্ম">ধাতব ও অধাতব ধর্ম</td><td data-label="বাম → ডান">ধাতব কমে, অধাতব বাড়ে</td><td data-label="উপর → নিচ">ধাতব ধর্ম বাড়ে</td><td data-label="উদাহরণ">একই গ্রুপের মৌলের ধর্ম সদৃশ (অভিন্ন নয়)</td></tr>
+            <tr><td data-label="ধর্ম">আয়নীকরণ শক্তি ও ইলেকট্রন আসক্তি</td><td data-label="বাম → ডান">বাড়ে</td><td data-label="উপর → নিচ">কমে</td><td data-label="উদাহরণ">গ্রুপ-১-এ Li-এর মান সর্বাধিক</td></tr>
+            <tr><td data-label="ধর্ম">তড়িৎ ঋণাত্মকতা</td><td data-label="বাম → ডান">বাড়ে</td><td data-label="উপর → নিচ">কমে</td><td data-label="উদাহরণ">৩য় পর্যায়ে Na সর্বনিম্ন, Cl সর্বাধিক</td></tr>
+            <tr><td data-label="নিয়ম">পর্যায় ও গ্রুপ নির্ণয়</td><td data-label="পর্যায়">বাইরের প্রধান স্তরের নম্বর</td><td data-label="গ্রুপ">s হলে s; s+p হলে s+p+10; d+s হলে d+s</td><td data-label="উদাহরণ">B(5): 2+1+10 = ১৩; Fe(26): 6+2 = ৮</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="correction-box">
+        <div class="correction-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          ভ্রান্তি ও সংশোধনী: ইলেকট্রন বিন্যাস ও পর্যায় সারণির ছাপার ভুল
+        </div>
+        <p>
+          (১) নোটের শিরোনামে <strong>"ইলেকট্রন বিভাস"</strong> ছাপা হয়েছিল — সঠিক বানান <strong>ইলেকট্রন বিন্যাস</strong>।
+          (২) পিডিএফে সোডিয়ামের L-স্তরে ৪টি লেখা ছিল — সঠিক বিন্যাস Na(11): <strong>2, 8, 1</strong>।
+          (৩) ক্রোমিয়াম Cr(২৪)-এ <strong>3d<sup>১০</sup>4s<sup>১</sup></strong> ভুল — সঠিক <strong>3d<sup>৫</sup> 4s<sup>১</sup></strong>।
+          (৪) পর্যায় সারণি সংশোধন: অ্যাক্টিনাইডের সীমা <strong>৮৯–১০৩</strong> (৪৭–১০৩ নয়); পর্যায় ১-এ <strong>২টি</strong> মৌল (৮টি নয়); গ্রুপ ৩-এ <strong>৪টি</strong> মৌল (৩২টি নয়); ব্লক <strong>৪টি</strong> (৩টি নয়); এবং হ্যালোজেন তালিকায় আর্সেনিক (As) নয়, <strong>অ্যাস্টাটিন (At)</strong>।
+        </p>
+        <span class="correction-source">সূত্র: ইলেকট্রন বিন্যাস ও পর্যায় সারণী সারাংশ-শিট; পর্যায় সারণি সারাংশ-শিট; ইলেকট্রন বিন্যাস ও শক্তিস্তর সারাংশ-শিট</span>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul>
+          <li><strong>কক্ষপথে ইলেকট্রন:</strong> ২য় কক্ষপথে সর্বোচ্চ ৮টি (বিসিএস ২৩) এবং ৪র্থ কক্ষে সর্বোচ্চ ৩২টি ইলেকট্রন থাকে।</li>
+          <li><strong>পটাশিয়ামের ১৯তম e⁻:</strong> 4s (৪+০=৪) অরবিটালের শক্তি 3d (৩+২=৫)-এর চেয়ে কম হওয়ায় ১৯তম ইলেকট্রন 4s-এ যায়।</li>
+          <li><strong>অবস্থানের ব্যতিক্রম:</strong> H অধাতু হলেও বেশিরভাগ ধর্মের কারণে গ্রুপ ১-এ (ক্ষার ধাতু নয়); He (1s<sup>২</sup>) নিষ্ক্রিয় গ্যাস হওয়ায় গ্রুপ ১৮-তে।</li>
+          <li><strong>রেডন ও কার্বন:</strong> রেডন নিষ্ক্রিয় ও তেজস্ক্রিয় মৌল (প্রদর্শক ২০১৩)। গ্রাফিন (৪১তম বিসিএস) ও হীরা (সবচেয়ে কঠিন — ১৮, ২৩তম বিসিএস) কার্বনের বহুরূপ।</li>
+        </ul>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>অরবিটালের শক্তিক্রম, পলির/হুন্ডের নীতি ও পর্যায়-ভিত্তিক মৌল সংখ্যা</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>শক্তিক্রম:</strong> 1s &lt; 2s &lt; 2p &lt; 3s &lt; 3p &lt; 4s &lt; 3d &lt; 4p &lt; 5s &lt; 4d &lt; 5p &lt; 6s &lt; 4f &lt; 5d &lt; 6p &lt; 7s &lt; 5f &lt; 6d &lt; 7p।</li>
+              <li><strong>বিন্যাসের তিনটি নীতি:</strong> আউফবাউ নীতি, পলির বর্জন নীতি ও হুন্ডের নীতি (প্ল্যাঙ্কের নীতি এখানে প্রযোজ্য নয়)। স্পিন কোয়ান্টাম সংখ্যা s = +১/২ বা −১/২।</li>
+              <li><strong>পর্যায়-ভিত্তিক মৌল সংখ্যা:</strong> ১ম পর্যায়: ২টি; ২য় ও ৩য়: ৮টি করে; ৪র্থ ও ৫ম: ১৮টি করে; ৬ষ্ঠ ও ৭ম: ৩২টি করে।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>মৌলের ইলেকট্রন বিন্যাসই আধুনিক পর্যায় সারণির আসল মানচিত্র—যা একসাথে তার গ্রুপ, পর্যায় এবং পর্যায়বৃত্ত ধর্ম বলে দেয়।</span>
+      </div>
+    </section>
+
+    <!-- TAB 6: অধ্যায় ৫ — যোজনী, যৌগের সংকেত ও গুরুত্বপূর্ণ যৌগ -->
+    <section class="tab-panel" id="panel-sec5" role="tabpanel" aria-labelledby="tab-sec5">
+      <div class="section-header">
+        <h2 class="section-heading">৫. যোজনী, মৌল মূলক ও গুরুত্বপূর্ণ রাসায়নিক সংকেত</h2>
+        <p class="section-intro">
+          যোজ্যতা ইলেকট্রন থেকে মৌলের যোজনী নির্ণয়, অক্টেট-ডুয়েট নিয়ম এবং পরীক্ষার জন্য সর্বাধিক গুরুত্বপূর্ণ রাসায়নিক যৌগের সংকেত ভাণ্ডার।
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-title">যোজনী ও সুপ্ত যোজনী</div>
+          <p>ধাতু (≤ ৩): শেষ স্তরের e⁻; অধাতু (≥ ৪): ৮ − শেষ স্তরের e⁻; নিষ্ক্রিয় গ্যাস: ০। সুপ্ত যোজনী = সর্বোচ্চ − সক্রিয় (যেমন FeCl<sub>২</sub>-এ Fe: ৩ − ২ = ১)।</p>
+        </div>
+        <div class="info-card accent-green">
+          <div class="info-card-title">অক্টেট, ডুয়েট ও সংকরায়ন</div>
+          <p>অক্টেট (Na⁺, Cl⁻, CH<sub>৪</sub>, H<sub>২</sub>O); ডুয়েট (H<sub>২</sub>, LiH)। সংকরায়নে সমশক্তির সংকর অরবিটাল তৈরি হয়ে অণুর ত্রিমাত্রিক জ্যামিতি ঠিক করে।</p>
+        </div>
+        <div class="info-card accent-amber">
+          <div class="info-card-title">সংকেতের প্রকার ও মূলক</div>
+          <p>গ্লুকোজ (C<sub>৬</sub>H<sub>১২</sub>O<sub>৬</sub>) ও ফরমালডিহাইড (CH<sub>২</sub>O)-এর স্থূল সংকেত একই CH<sub>২</sub>O। মূলক: NH<sub>৪</sub>⁺ (যোজনী ১), Cl⁻, CN⁻।</p>
+        </div>
+      </div>
+
+      <!-- Interactive Category Filter for Chemical Formulas -->
+      <h3 class="sub-heading">গুরুত্বপূর্ণ রাসায়নিক যৌগ ও বাণিজ্যিক নামের সংকেত (শ্রেণিবদ্ধ)</h3>
+      <div class="filter-row" role="group" aria-label="যৌগের শ্রেণি অনুযায়ী বাছাই">
+        <button type="button" class="filter-pill is-active" onclick="filterFormulas('all', this)">সবগুলো</button>
+        <button type="button" class="filter-pill" onclick="filterFormulas('gas', this)">গ্যাস ও বায়ু</button>
+        <button type="button" class="filter-pill" onclick="filterFormulas('acid', this)">অ্যাসিড ও স্পিরিট</button>
+        <button type="button" class="filter-pill" onclick="filterFormulas('lime', this)">চুন পরিবার ও ক্ষার</button>
+        <button type="button" class="filter-pill" onclick="filterFormulas('salt', this)">লবণ ও খনিজ</button>
+        <button type="button" class="filter-pill" onclick="filterFormulas('special', this)">জৈব ও বিশেষ যৌগ</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table" id="formulas-table">
+          <thead>
+            <tr>
+              <th>বাণিজ্যিক / সাধারণ নাম</th>
+              <th>রাসায়নিক নাম / বিবরণ</th>
+              <th>আণবিক সংকেত</th>
+              <th>শ্রেণি</th>
+            </tr>
+          </thead>
+          <tbody id="formulas-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="correction-box">
+        <div class="correction-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          ভ্রান্তি ও সংশোধনী: ডুয়েট উদাহরণ, হাইড্রোক্লোরাইট মূলক ও সায়ানাইড
+        </div>
+        <p>
+          (১) নোটে <strong>BeCl<sub>২</sub></strong>-কে ডুয়েট নিয়মের উদাহরণ বলা হয়েছিল — <strong>সঠিক:</strong> BeCl<sub>২</sub>-এ Be-এর বহিঃস্তরে ৪টি e⁻ থাকে; এটি অক্টেট নিয়মের ব্যতিক্রম, ডুয়েটের উদাহরণ (H<sub>২</sub>, LiH) নয়।
+          (২) পিডিএফে "হাইড্রোক্লোরাইট মূলক HCl" ও যৌগ তালিকায় "সায়ানাইড CN" লেখা ছিল — <strong>সঠিক:</strong> HCl একটি যৌগ (হাইড্রোক্লোরিক অ্যাসিড), মূলক হলো <strong>ক্লোরাইড (Cl⁻)</strong>; আর CN⁻ হলো সায়ানাইড মূলক, যৌগের সংকেত <strong>হাইড্রোজেন সায়ানাইড (HCN)</strong>।
+        </p>
+        <span class="correction-source">সূত্র: ইলেকট্রন বিন্যাস ও শক্তিস্তর সারাংশ-শিট; যোজনী ও যৌগের সংকেত সারাংশ-শিট</span>
+      </div>
+
+      <div class="exam-callout">
+        <div class="exam-callout-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে
+        </div>
+        <ul>
+          <li><strong>শুষ্ক বরফ (Dry Ice):</strong> হিমায়িত বা কঠিন অবস্থায় কার্বন ডাই-অক্সাইড (CO<sub>২</sub>) — ২১, ২৬, ৩৮তম বিসিএস।</li>
+          <li><strong>অগ্নি-নির্বাপণ:</strong> রাসায়নিক অগ্নি নির্বাপক অক্সিজেন সরবরাহে প্রতিবন্ধকতা সৃষ্টি করে কাজ করে (২৪, ৩০তম বিসিএস)।</li>
+          <li><strong>গুরুত্বপূর্ণ জোড়া:</strong> তুঁতে = CuSO<sub>৪</sub>·৫H<sub>২</sub>O; ফিটকিরি = K<sub>২</sub>SO<sub>৪</sub>·Al<sub>২</sub>(SO<sub>৪</sub>)<sub>৩</sub>·২৪H<sub>২</sub>O; ব্লিচিং পাউডার = Ca(OCl)Cl; প্লাস্টার অব প্যারিস = CaSO<sub>৪</sub>·½H<sub>২</sub>O।</li>
+          <li><strong>বিশেষ তথ্য:</strong> সাগরে সাঁতার কাটা সহজ (১৪, ৪০তম বিসিএস); HPLC = High Performance Liquid Chromatography (৪৫তম বিসিএস)।</li>
+        </ul>
+      </div>
+
+      <div class="accordion-group">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>সেকেন্ডারি স্ট্যান্ডার্ড পদার্থ, ল্যাটিন নাম ও পরিবর্তনশীল যোজনী</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="accordion-panel">
+            <ul>
+              <li><strong>সেকেন্ডারি স্ট্যান্ডার্ড পদার্থ:</strong> বায়ুমণ্ডলের সংস্পর্শে পরিবর্তিত হয় এবং দ্রবণের ঘনমাত্রা দীর্ঘদিন স্থির থাকে না — HCl, H<sub>২</sub>SO<sub>৪</sub>, NaOH, KMnO<sub>৪</sub>।</li>
+              <li><strong>ল্যাটিন নাম:</strong> সোনা — Aurum (Au); পারদ — Hydrargyrum (Hg); লোহা — Ferrum (Fe); সোডিয়াম — Natrium (Na)।</li>
+              <li><strong>পরিবর্তনশীল যোজনী:</strong> C (২, ৪), S (২, ৪, ৬), Fe (২, ৩), Cu (১, ২)।</li>
+              <li><strong>উড স্পিরিট ও TNT:</strong> উড স্পিরিট = মিথানল (CH<sub>৩</sub>OH, বিষাক্ত — পান করলে অন্ধত্ব হতে পারে); TNT = C<sub>৬</sub>H<sub>২</sub>(NO<sub>২</sub>)<sub>৩</sub>CH<sub>৩</sub> বা C<sub>৭</sub>H<sub>৫</sub>N<sub>৩</sub>O<sub>৬</sub>।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>পরীক্ষায় ভালো করতে প্রতিটি গুরুত্বপূর্ণ যৌগের সাধারণ নাম, রাসায়নিক নাম ও আণবিক সংকেত—এই তিনটি তথ্যই একসাথে মনে রাখা জরুরি।</span>
+      </div>
+    </section>
+
+    <!-- TAB 7: কালপঞ্জি (Timeline) -->
+    <section class="tab-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+      <div class="section-header">
+        <h2 class="section-heading">পরমাণু ও পর্যায় সারণির ঐতিহাসিক কালপঞ্জি</h2>
+        <p class="section-intro">
+          খ্রিস্টপূর্ব ৪০০ অব্দের দার্শনিক ধারণা থেকে ১৯৩৫ সালের মেসন কণা তত্ত্ব পর্যন্ত পরমাণু বিজ্ঞানের ক্রমবিকাশ।
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">খ্রিস্টপূর্ব ৪০০ অব্দ</span>
+          <h3 class="info-card-title">ডেমোক্রিটাস ও অবিভাজ্য কণা</h3>
+          <p>গ্রিক দার্শনিক ডেমোক্রিটাস সর্বপ্রথম পদার্থের ক্ষুদ্রতম কণার নাম দেন 'Atom' (গ্রিক Atomos = অবিভাজ্য)। প্রাচীন ভারতে মহর্ষি কণাদও পরমাণুর ধারণা দেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৭৮৯</span>
+          <h3 class="info-card-title">ল্যাভয়সিয়ের শ্রেণিবিভাগ</h3>
+          <p>অক্সিজেন, নাইট্রোজেন, হাইড্রোজেন, ফসফরাস, মার্কারি, জিংক ও সালফারকে ধাতু ও অধাতু—এই দুই ভাগে ভাগ করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৮০৩</span>
+          <h3 class="info-card-title">জন ডাল্টনের পরমাণুবাদ</h3>
+          <p>ব্রিটিশ বিজ্ঞানী জন ডাল্টন পরমাণুবাদ তত্ত্ব উপস্থাপন করেন; আধুনিক রসায়নের ভিত্তি এই তত্ত্বের ওপর প্রতিষ্ঠিত (রসায়নের জনক)।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৮২৯</span>
+          <h3 class="info-card-title">ডোবেরাইনারের ত্রয়ীসূত্র</h3>
+          <p>পারমাণবিক ভর অনুসারে তিনটি করে সমধর্মী মৌল সাজিয়ে দেখান দ্বিতীয়টির ভর প্রথম ও তৃতীয়টির ভরের গড়ের কাছাকাছি।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৮৬৪</span>
+          <h3 class="info-card-title">নিউল্যান্ডের অষ্টক সূত্র</h3>
+          <p>পারমাণবিক ভরের ছোট থেকে বড় ক্রমে সাজালে প্রতিটি মৌলের ধর্ম তার অষ্টম মৌলের ধর্মের সাথে মিলে যায়।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৮৬৯</span>
+          <h3 class="info-card-title">মেন্ডেলিফের পর্যায় সারণি</h3>
+          <p>রাশিয়ান বিজ্ঞানী মেন্ডেলিফ (পর্যায় সারণির জনক) তখনকার ৬৩টি মৌলকে পারমাণবিক ভর অনুসারে ১২টি সারি ও ৮টি কলামে সাজান এবং অজানা মৌলের ভবিষ্যদ্বাণী করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৮৯৭</span>
+          <h3 class="info-card-title">ইলেকট্রন আবিষ্কার</h3>
+          <p>বিজ্ঞানী জে. জে. থমসন ঋণাত্মক আধানযুক্ত ইলেকট্রন কণিকা আবিষ্কার করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৯১১ / ১৯১৯</span>
+          <h3 class="info-card-title">নিউক্লিয়াস ও প্রোটন আবিষ্কার</h3>
+          <p>আর্নেস্ট রাদারফোর্ড ১৯১১ সালে পরমাণুর নিউক্লিয়াস আবিষ্কার করেন এবং ১৯১৯ সালে প্রোটন শনাক্ত করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৯১৩</span>
+          <h3 class="info-card-title">হেনরি মোসলের পারমাণবিক সংখ্যা</h3>
+          <p>পারমাণবিক ভরের বদলে পারমাণবিক সংখ্যা (Z) অনুযায়ী মৌল সাজানোর আধুনিক পর্যায় সূত্রের ভিত্তি দেন (আর্গন-পটাশিয়াম ত্রুটি দূর হয়)।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৯১৪</span>
+          <h3 class="info-card-title">নিলস বোরের আধুনিক সারণি</h3>
+          <p>নিলস বোর ইলেকট্রন বিন্যাসের ভিত্তিতে আধুনিক পর্যায় সারণির প্রস্তাব করেন।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৯৩২</span>
+          <h3 class="info-card-title">নিউট্রন আবিষ্কার</h3>
+          <p>বিজ্ঞানী জেমস চ্যাডউইক চার্জবিহীন নিউট্রন কণিকা আবিষ্কার করেন (২২তম বিসিএস)।</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span class="timeline-year">১৯৩৫</span>
+          <h3 class="info-card-title">ইউকাওয়ার মেসন তত্ত্ব</h3>
+          <p>অস্থায়ী মূল কণা মেসন সম্পর্কিত ইউকাওয়ার তত্ত্ব প্রকাশিত হয় (২৭তম বিসিএস)।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: ফ্ল্যাশকার্ড -->
+    <section class="tab-panel" id="panel-flashcards" role="tabpanel" aria-labelledby="tab-flashcards">
+      <div class="section-header">
+        <h2 class="section-heading">ইন্টারেক্টিভ ফ্ল্যাশকার্ড (২০টি কার্ড — প্রতি অধ্যায়ে ৪টি)</h2>
+        <p class="section-intro">
+          কার্ডে ক্লিক করে উত্তর দেখুন। অধ্যায় অনুযায়ী ফিল্টার করে মুখস্থ ও আয়ত্ত করা কার্ডগুলো চিহ্নিত করুন।
+        </p>
+      </div>
+
+      <div class="flashcard-controls">
+        <div class="field-group" style="min-width: min(220px, 100%);">
+          <label class="field-label" for="fc-filter">অধ্যায় বাছাই করুন</label>
+          <select id="fc-filter" class="field-select" onchange="filterFlashcards(this.value)">
+            <option value="all">সকল অধ্যায় (২০টি কার্ড)</option>
+            <option value="sec1">১. পরমাণু ও কণিকা (৪টি)</option>
+            <option value="sec2">২. সংখ্যা ও আপেক্ষিক ভর (৪টি)</option>
+            <option value="sec3">৩. আইসোটোপ পরিবার (৪টি)</option>
+            <option value="sec4">৪. ইলেকট্রন ও পর্যায় সারণি (৪টি)</option>
+            <option value="sec5">৫. যোজনী ও সংকেত (৪টি)</option>
+          </select>
+        </div>
+        <div class="digit" id="fc-counter" style="font-weight:600; color: var(--primary);">কার্ড ১ / ২০ · আয়ত্ত: ০টি</div>
+      </div>
+
+      <div class="flashcard-stage">
+        <button type="button" class="flashcard" id="flashcard-btn" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টে উত্তর দেখুন">
+          <div class="flashcard-face flashcard-front">
+            <span class="flashcard-face-tag" id="fc-sec-tag">অধ্যায় ১</span>
+            <div class="flashcard-q" id="fc-question">প্রশ্ন লোড হচ্ছে...</div>
+            <span class="flashcard-face-tag">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="flashcard-face-tag">সঠিক উত্তর ও ব্যাখ্যা</span>
+            <div class="flashcard-a" id="fc-answer">উত্তর লোড হচ্ছে...</div>
+            <span class="flashcard-face-tag">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="flashcard-nav-row">
+        <button type="button" class="btn-secondary" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+        <button type="button" class="btn-secondary" id="fc-master-btn" onclick="toggleMasteredCard()">আয়ত্ত হয়েছে চিহ্নিত করুন</button>
+        <button type="button" class="btn-primary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+      </div>
+    </section>
+
+    <!-- TAB 9: অনুশীলন পরীক্ষা (২০টি MCQ) -->
+    <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="section-header">
+        <h2 class="section-heading">বিসিএস অনুশীলন পরীক্ষা (২০টি প্রশ্ন)</h2>
+        <p class="section-intro">
+          ৫টি অধ্যায় থেকে সমান ৪টি করে মোট ২০টি প্রশ্ন। প্রতিটি প্রশ্নের পর তাৎক্ষণিক ব্যাখ্যা এবং শেষে অধ্যায়ভিত্তিক ফলাফল দেখুন।
+        </p>
+      </div>
+
+      <div class="quiz-card" id="quiz-active-view">
+        <div class="quiz-meta-bar">
+          <span class="search-result-badge" id="quiz-section-badge">অধ্যায় ১</span>
+          <span class="digit" id="quiz-progress-text" style="font-weight:600;">প্রশ্ন ১ / ২০ · স্কোর: ০</span>
+        </div>
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <h3 class="sub-heading" id="quiz-question-text" style="margin-top:0;">প্রশ্ন...</h3>
+
+        <div class="quiz-options" id="quiz-options-list"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback-box" aria-live="polite"></div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:var(--space-md);">
+          <button type="button" id="quiz-prev-btn" class="btn-secondary" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quiz-result-view" style="display:none;">
+        <h3 class="section-heading" id="quiz-final-headline">পরীক্ষার ফলাফল</h3>
+        <div class="card-grid">
+          <div class="info-card">
+            <div class="info-card-title">মোট প্রাপ্ত নম্বর</div>
+            <div class="stat-value digit" id="quiz-final-score">০ / ২০</div>
+          </div>
+          <div class="info-card accent-green">
+            <div class="info-card-title">শতকরা সাফল্য</div>
+            <div class="stat-value digit" id="quiz-final-percent">০%</div>
+          </div>
+        </div>
+        <h4 class="sub-heading">অধ্যায়ভিত্তিক বিশ্লেষণ</h4>
+        <div id="quiz-breakdown-list"></div>
+        <div style="margin-top: var(--space-lg);">
+          <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin:0;">তথ্যসূত্র: নোটবুকের অন্তর্ভুক্ত বাংলা বিজ্ঞান ও রসায়ন নোট এবং সারাংশ-শিটসমূহ (নোট বিজ্ঞান, সংকলন)। সকল সংশোধনী মূল নোট ও প্রমাণ বিজ্ঞান তথ্য অনুযায়ী যাচাইকৃত।</p>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== DATA: 60+ FORMULAS ====================
+const FORMULAS_DATA = [
+  { common: `সাধারণ লবণ / খাবার লবণ`, chem: `সোডিয়াম ক্লোরাইড (Sodium Chloride)`, formula: `NaCl`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `খাবার সোডা (বেকিঙ সোডা)`, chem: `সোডিয়াম হাইড্রোজেন কার্বনেট`, formula: `NaHCO₃`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `কাপড় কাচার সোডা (ওয়াশিং সোডা)`, chem: `সোডিয়াম কার্বনেট ডেকাহাইড্রেট`, formula: `Na₂CO₃·১০H₂O`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `কাস্টিক সোডা`, chem: `সোডিয়াম হাইড্রোক্সাইড`, formula: `NaOH`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `কাস্টিক পটাশ`, chem: `পটাশিয়াম হাইড্রোক্সাইড`, formula: `KOH`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `চুনাপাথর / মার্বেল / চক`, chem: `ক্যালসিয়াম কার্বনেট`, formula: `CaCO₃`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `পোড়া চুন (কুইক লাইম)`, chem: `ক্যালসিয়াম অক্সাইড`, formula: `CaO`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `কলিচুন / শ্লেকড লাইম`, chem: `ক্যালসিয়াম হাইড্রোক্সাইড`, formula: `Ca(OH)₂`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `ব্লিচিং পাউডার`, chem: `ক্যালসিয়াম ক্লোরোহাইপোক্লোরাইট`, formula: `Ca(OCl)Cl বা Ca(ClO)₂`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `প্লাস্টার অব প্যারিস`, chem: `ক্যালসিয়াম সালফেট হেমিহাইড্রেট`, formula: `CaSO₄·½H₂O বা (CaSO₄)₂·H₂O`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `জিপসাম`, chem: `ক্যালসিয়াম সালফেট ডাইহাইড্রেট`, formula: `CaSO₄·২H₂O`, cat: `lime`, catName: `চুন পরিবার ও ক্ষার` },
+  { common: `তুঁতে / ব্লু ভিট্রিওল`, chem: `কপার সালফেট পেন্টাহাইড্রেট`, formula: `CuSO₄·৫H₂O`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `ফিটকিরি / পটাশ অ্যালাম`, chem: `পটাশিয়াম অ্যালুমিনিয়াম সালফেট`, formula: `K₂SO₄·Al₂(SO₄)₃·২৪H₂O`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `সোহাগা / বোরাক্স`, chem: `সোডিয়াম টেট্রাবোরেট ডেকাহাইড্রেট`, formula: `Na₂B₄O₇·১০H₂O`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `নিশাদল`, chem: `অ্যামোনিয়াম ক্লোরাইড`, formula: `NH₄Cl`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `লুনার কাস্টিক`, chem: `সিলভার নাইট্রেট`, formula: `AgNO₃`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `ক্যালোমেল ও করোসিভ সাবলিমেট`, chem: `মারকিউরাস ও মারকিউরিক ক্লোরাইড`, formula: `Hg₂Cl₂ ও HgCl₂`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `চায়না ক্লে / চীনা মাটি`, chem: `হাইড্রেটেড অ্যালুমিনিয়াম সিলিকেট`, formula: `Al₂O₃·২SiO₂·২H₂O`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `কোয়ার্টজ / বালু / সিলিকা`, chem: `সিলিকন ডাই-অক্সাইড`, formula: `SiO₂`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `পটাশিয়াম পারম্যাঙ্গানেট ও ডাইক্রোমেট`, chem: `জারক ও স্ট্যান্ডার্ড যৌগ`, formula: `KMnO₄ ও K₂Cr₂O₇`, cat: `salt`, catName: `লবণ ও খনিজ` },
+  { common: `লাফিং গ্যাস`, chem: `নাইট্রাস অক্সাইড`, formula: `N₂O`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `মার্শ গ্যাস / মিথেন`, chem: `মিথেন (সবচেয়ে হালকা হাইড্রোকার্বন)`, formula: `CH₄`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `শুষ্ক বরফ`, chem: `কঠিন কার্বন ডাই-অক্সাইড`, formula: `CO₂ (কঠিন)`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `ভারী পানি`, chem: `ডিউটেরিয়াম অক্সাইড (পারমাণবিক চুল্লিতে মন্থরক)`, formula: `D₂O`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `টিয়ার গ্যাস / ক্লোরোপিক্রিন`, chem: `ট্রাইক্লোরোনাইট্রোমিথেন`, formula: `CCl₃NO₂`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `ফসজিন গ্যাস`, chem: `কার্বনিল ডাইক্লোরাইড`, formula: `COCl₂`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `মাস্টার্ড গ্যাস`, chem: `বিস(২-ক্লোরোইথাইল) সালফাইড`, formula: `(ClCH₂CH₂)₂S`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `ফসফিন ও ওজোন গ্যাস`, chem: `ফসফরাস ট্রাইহাইড্রাইড ও ওজোন`, formula: `PH₃ ও O₃`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `ফ্রিয়ন-১২ (সিএফসি)`, chem: `ডাইক্লোরোডাইফ্লোরোমিথেন`, formula: `CF₂Cl₂`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `অ্যামোনিয়া ও অ্যামোনিয়া হাইড্রোক্সাইড`, chem: `ক্ষারীয় গ্যাস ও দ্রবণ`, formula: `NH₃ ও NH₄OH`, cat: `gas`, catName: `গ্যাস ও বায়ু` },
+  { common: `অয়েল অব ভিট্রিওল / কিং অব কেমিক্যালস`, chem: `সালফিউরিক অ্যাসিড`, formula: `H₂SO₄`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `ম্যুরিয়াটিক অ্যাসিড`, chem: `হাইড্রোক্লোরিক অ্যাসিড`, formula: `HCl`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `অ্যাকুয়া ফোর্টিস`, chem: `নাইট্রিক অ্যাসিড`, formula: `HNO₃`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `কার্বোলিক অ্যাসিড`, chem: `ফেনল`, formula: `C₆H₅OH`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `ফরমিক অ্যাসিড`, chem: `মিথানোয়িক অ্যাসিড`, formula: `HCOOH`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `উড স্পিরিট (বিষাক্ত মিথানল)`, chem: `মিথানল (পান করলে অন্ধত্ব হতে পারে)`, formula: `CH₃OH`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `হাইড্রোজেন সায়ানাইড`, chem: `হাইড্রোসায়ানিক অ্যাসিড`, formula: `HCN`, cat: `acid`, catName: `অ্যাসিড ও স্পিরিট` },
+  { common: `গ্লুকোজ ও চিনি (সুক্রোজ)`, chem: `শর্করা যৌগ`, formula: `C₆H₁₂O₆ ও C₁₂H₂₂O₁₁`, cat: `special`, catName: `জৈব ও বিশেষ যৌগ` },
+  { common: `স্টার্চ (অ্যামাইলাম) ও ইউরিয়া`, chem: `পলিস্যাকারাইড ও কার্বামাইড`, formula: `(C₆H₁₀O₅)ₙ ও CO(NH₂)₂`, cat: `special`, catName: `জৈব ও বিশেষ যৌগ` },
+  { common: `সোডিয়াম অ্যাসিটেট ও স্টিয়ারেট`, chem: `জৈব লবণ ও সাবান`, formula: `CH₃COONa ও C₁₇H₃₅COONa`, cat: `special`, catName: `জৈব ও বিশেষ যৌগ` },
+  { common: `নাইট্রোগ্লিসারিন ও টিএনটি (TNT)`, chem: `বিস্ফোরক যৌগ`, formula: `C₃H₅(ONO₂)₃ ও C₆H₂(NO₂)₃CH₃`, cat: `special`, catName: `জৈব ও বিশেষ যৌগ` },
+  { common: `ক্যালসিয়াম কার্বাইড ও অ্যালুমিনিয়াম ফসফাইড`, chem: `ফল পাকানোর ও কীটনাশক যৌগ`, formula: `CaC₂ ও AlP`, cat: `special`, catName: `জৈব ও বিশেষ যৌগ` },
+  { common: `পটাশিয়াম সায়ানাইড ও হাইড্রোজেন পারঅক্সাইড`, chem: `বিষাক্ত সায়ানাইড ও পারঅক্সাইড`, formula: `KCN ও H₂O₂`, cat: `special`, catName: `জৈব ও বিশেষ যৌগ` }
+];
+
+// ==================== DATA: 20 FLASHCARDS (4 PER SECTION) ====================
+const FLASHCARDS_DATA = [
+  // sec1
+  { sec: `sec1`, secName: `১. পরমাণু ও কণিকা`, q: `ইলেকট্রন, প্রোটন ও নিউট্রনের আবিষ্কারক কারা এবং সাল কত?`, a: `ইলেকট্রন: জে. জে. থমসন (১৮৯৭); প্রোটন: রাদারফোর্ড (১৯১১/১৯১৯); নিউট্রন: জেমস চ্যাডউইক (১৯৩২)।` },
+  { sec: `sec1`, secName: `১. পরমাণু ও কণিকা`, q: `স্থায়ী মূল কণিকাগুলোর মধ্যে কোনটি সবচেয়ে ভারী এবং কোনটি ক্ষুদ্রতম?`, a: `সবচেয়ে ভারী স্থায়ী কণিকা নিউট্রন (১.৬৭৪৯ × ১০⁻²⁷ কেজি) এবং ক্ষুদ্রতম কণিকা ইলেকট্রন (৯.১১ × ১০⁻³¹ কেজি)।` },
+  { sec: `sec1`, secName: `১. পরমাণু ও কণিকা`, q: `বিচ্ছিন্ন অবস্থায় একটি পরমাণুর শক্তি যুক্ত অবস্থার তুলনায় কেমন হয়?`, a: `বিচ্ছিন্ন অবস্থায় একটি পরমাণুর শক্তি যুক্ত অবস্থার চাইতে অধিক হয় (৩৫তম বিসিএস)।` },
+  { sec: `sec1`, secName: `১. পরমাণু ও কণিকা`, q: `অস্থায়ী মূল কণিকা মেসন এবং কম্পোজিট কণিকার উদাহরণ কী?`, a: `মেসন অস্থায়ী মূল কণিকা (ইউকাওয়ার তত্ত্ব, ১৯৩৫); আলফা কণিকা ও ডিউটেরন কম্পোজিট কণিকার উদাহরণ।` },
+  // sec2
+  { sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`, q: `১ amu বলতে কী বোঝায় এবং এর মান কত গ্রাম?`, a: `একটি কার্বন-১২ আইসোটোপের ভরের ১/১২ অংশই ১ amu বা u; এর মান ১.৬৬ × ১০⁻²⁴ গ্রাম (সঠিক ১.৬৬০৫৩৯ × ১০⁻²⁴ গ্রাম)।` },
+  { sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`, q: `³⁵₁₇Cl এবং ¹⁷₈O পরমাণু দুটির নিউট্রন সংখ্যা কত?`, a: `³⁵Cl-এ নিউট্রন = ৩৫ − ১৭ = ১৮টি (৪০তম BCS); ¹⁷O-তে নিউট্রন = ১৭ − ৮ = ৯টি (৪৩তম BCS)।` },
+  { sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`, q: `গ্লুকোজ (C₆H₁₂O₆) ও সালফিউরিক অ্যাসিডের (H₂SO₄) আপেক্ষিক আণবিক ভর কত?`, a: `গ্লুকোজ = ১৮০ এবং সালফিউরিক অ্যাসিড = ৯৮; আপেক্ষিক ভর অনুপাত হওয়ায় এদের কোনো একক নেই।` },
+  { sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`, q: `ক্লোরিনের আপেক্ষিক পারমাণবিক ভর ৩৫.৫ হয় কেন?`, a: `প্রকৃতিতে ক্লোরিনের দুটি আইসোটোপ (³⁵Cl ও ³⁷Cl) মিশ্রিত অবস্থায় থাকে; ৩৫.৫ হলো এদের গড় মান।` },
+  // sec3
+  { sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`, q: `আইসোটোপ, আইসোবার ও আইসোটোন মনে রাখার সহজ সূত্র কী?`, a: `আইসোটোপ = সমান প্রোটন (¹H, ²H, ³H); আইসোবার = সমান ভর (⁴⁰Ar, ⁴⁰K, ⁴⁰Ca); আইসোটোন = সমান নিউট্রন (¹⁴C, ¹⁵N, ¹⁶O)।` },
+  { sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`, q: `হাইড্রোজেনের ৩টি প্রধান আইসোটোপের নাম ও নিউট্রন সংখ্যা লেখো।`, a: `প্রোটিয়াম (¹H): ০ নিউট্রন; ডিউটেরিয়াম (²H বা D): ১ নিউট্রন (ভারী পানি D₂O); ট্রিটিয়াম (³H বা T): ২ নিউট্রন (অর্ধায়ু ১২.৩২ বছর)।` },
+  { sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`, q: `কার্বন-১৪, কোবাল্ট-৬০ এবং আয়োডিন-১৩১ কোন কাজে ব্যবহৃত হয়?`, a: `¹⁴C: জীবাশ্মের বয়স নির্ধারণ (অর্ধায়ু ৫৭৩০ বছর); ⁶⁰Co: ক্যান্সারের রেডিওথেরাপি; ¹³¹I: থাইরয়েড ও গলগণ্ড চিকিৎসা।` },
+  { sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`, q: `প্রাকৃতিক ইউরেনিয়ামে ²³⁸U কত শতাংশ থাকে এবং বিদ্যুৎকেন্দ্রে কোনটি ব্যবহৃত হয়?`, a: `প্রাকৃতিক ইউরেনিয়ামে ²³⁸U থাকে ৯৯.৩% (৪৬তম BCS), আর পারমাণবিক বিদ্যুৎকেন্দ্রে জ্বালানি হিসেবে ব্যবহৃত হয় ²³⁵U।` },
+  // sec4
+  { sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`, q: `পটাশিয়ামের (¹⁹K) ১৯তম ইলেকট্রনটি 3d-এ না গিয়ে 4s অরবিটালে যায় কেন?`, a: `আউফবাউ নীতি অনুযায়ী (n+l) মান 4s-এ (৪+০=৪) যা 3d-এর (৩+২=৫) চেয়ে কম, তাই কম শক্তির 4s-এ আগে প্রবেশ করে।` },
+  { sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`, q: `ক্রোমিয়াম Cr(24) ও কপার Cu(29)-এর সঠিক ইলেকট্রন বিন্যাস কী?`, a: `অর্ধপূর্ণ ও পূর্ণ d-অরবিটাল সুস্থিত হওয়ায় Cr(24): ...3d⁵ 4s¹ এবং Cu(29): ...3d¹⁰ 4s¹ হয়।` },
+  { sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`, q: `পর্যায় সারণিতে মুদ্রা ধাতু, হ্যালোজেন ও মৃৎক্ষার ধাতু কোন গ্রুপে অবস্থিত?`, a: `মুদ্রা ধাতু: গ্রুপ ১১ (Cu, Ag, Au); হ্যালোজেন: গ্রুপ ১৭ (F, Cl, Br, I, At, Ts); মৃৎক্ষার ধাতু: গ্রুপ ২ (Be..Ra)।` },
+  { sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`, q: `একই পর্যায়ে বাম থেকে ডানে গেলে পরমাণুর আকার ও তড়িৎ ঋণাত্মকতা কীভাবে বদলায়?`, a: `বাম থেকে ডানে পরমাণুর আকার/ব্যাসার্ধ কমে এবং তড়িৎ ঋণাত্মকতা, আয়নীকরণ শক্তি ও ইলেকট্রন আসক্তি বাড়ে।` },
+  // sec5
+  { sec: `sec5`, secName: `৫. যোজনী ও সংকেত`, q: `FeCl₂ যৌগে আয়রনের (Fe) সুপ্ত যোজনী কত?`, a: `Fe-এর সর্বোচ্চ যোজনী ৩ এবং FeCl₂-এ সক্রিয় যোজনী ২; তাই সুপ্ত যোজনী = ৩ − ২ = ১।` },
+  { sec: `sec5`, secName: `৫. যোজনী ও সংকেত`, q: `শুষ্ক বরফ, লাফিং গ্যাস ও মার্শ গ্যাসের রাসায়নিক সংকেত কী?`, a: `শুষ্ক বরফ: কঠিন CO₂; লাফিং গ্যাস: N₂O; মার্শ গ্যাস: CH₄।` },
+  { sec: `sec5`, secName: `৫. যোজনী ও সংকেত`, q: `প্লাস্টার অব প্যারিস ও জিপসামের সংকেতের মধ্যে পার্থক্য কী?`, a: `প্লাস্টার অব প্যারিস: CaSO₄·½H₂O (আধা অণু পানি), আর জিপসাম: CaSO₄·2H₂O (দুই অণু পানি)।` },
+  { sec: `sec5`, secName: `৫. যোজনী ও সংকেত`, q: `তুঁতে, ফিটকিরি এবং ব্লিচিং পাউডারের সংকেত লেখো।`, a: `তুঁতে: CuSO₄·5H₂O; ফিটকিরি: K₂SO₄·Al₂(SO₄)₃·24H₂O; ব্লিচিং পাউডার: Ca(OCl)Cl বা Ca(ClO)₂।` }
+];
+
+// ==================== DATA: 20 MCQs (4 EVENLY PER SECTION) ====================
+const QUIZ_DATA = [
+  // sec1 (4)
+  {
+    sec: `sec1`, secName: `১. পরমাণু ও কণিকা`,
+    q: `পরমাণুর নিউক্লিয়াসে নিচের কোন দুটি স্থায়ী কণিকা অবস্থান করে?`,
+    opts: [`ইলেকট্রন ও প্রোটন`, `নিউট্রন ও প্রোটন`, `ইলেকট্রন ও নিউট্রন`, `মেসন ও পজিট্রন`],
+    ans: 1,
+    exp: `সঠিক উত্তর: নিউট্রন ও প্রোটন (২৩ ও ৩৪তম বিসিএস)। ইলেকট্রন নিউক্লিয়াসের বাইরে কক্ষপথে ঘূর্ণায়মান থাকে এবং মেসন অস্থায়ী মূল কণিকা।`
+  },
+  {
+    sec: `sec1`, secName: `১. পরমাণু ও কণিকা`,
+    q: `নিউট্রন কণিকার আবিষ্কারক কে এবং এর আধান কত?`,
+    opts: [`জে. জে. থমসন; ঋণাত্মক`, `আর্নেস্ট রাদারফোর্ড; ধনাত্মক`, `জেমস চ্যাডউইক; চার্জ নিরপেক্ষ`, `নিলস বোর; ধনাত্মক`],
+    ans: 2,
+    exp: `সঠিক উত্তর: জেমস চ্যাডউইক (১৯৩২, ২২তম বিসিএস)। নিউট্রন চার্জ নিরপেক্ষ বা আধানহীন (৩০তম বিসিএস) এবং স্থায়ী কণিকাগুলোর মধ্যে সবচেয়ে ভারী।`
+  },
+  {
+    sec: `sec1`, secName: `১. পরমাণু ও কণিকা`,
+    q: `একটি পরমাণু (Atom) চার্জ নিরপেক্ষ হয়, কারণ পরমাণুতে—`,
+    opts: [`নিউট্রন ও প্রোটনের সংখ্যা সমান`, `ইলেকট্রন ও প্রোটনের সংখ্যা সমান`, `প্রোটন ও নিউট্রন নিউক্লিয়াসে থাকে`, `ইলেকট্রন গতিশীল থাকে`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ইলেকট্রন ও প্রোটনের সংখ্যা সমান (২৪তম বিসিএস)। বিপরীত কিন্তু সমান আধান পরস্পরকে প্রশমিত করে।`
+  },
+  {
+    sec: `sec1`, secName: `১. পরমাণু ও কণিকা`,
+    q: `ইলেকট্রনের প্রকৃত ভর কত এবং নিচের কোনটি একটি অস্থায়ী মূল কণিকা?`,
+    opts: [`৯.১১ × ১০⁻²¹ kg; প্রোটন`, `৯.১১ × ১০⁻³¹ kg; মেসন`, `১.৬৭ × ১০⁻²⁷ kg; ডিউটেরন`, `৯.১১ × ১০⁻³¹ kg; আলফা কণিকা`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ৯.১১ × ১০⁻³¹ kg এবং মেসন (ইউকাওয়ার তত্ত্ব, ১৯৩৫; ২৭তম বিসিএস)। আলফা ও ডিউটেরন হলো কম্পোজিট কণিকা।`
+  },
+  // sec2 (4)
+  {
+    sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`,
+    q: `³⁵₁₇Cl মৌলের পরমাণুতে নিউট্রন সংখ্যা কতটি? (৪০তম বিসিএস)`,
+    opts: [`১৭`, `১৮`, `৩৫`, `৫২`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ১৮। সূত্র N = A − Z অনুসারে ৩৫ − ১৭ = ১৮।`
+  },
+  {
+    sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`,
+    q: `¹⁷₈O আইসোটোপের নিউট্রন সংখ্যা কত? (৪৩তম বিসিএস)`,
+    opts: [`৮`, `৯`, `১৭`, `২৫`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ৯। এখানে ভর সংখ্যা A = ১৭ এবং পারমাণবিক সংখ্যা Z = ৮; সুতরাং নিউট্রন = ১৭ − ৮ = ৯।`
+  },
+  {
+    sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`,
+    q: `আর্সেনিক (As) মৌলের পারমাণবিক সংখ্যা কত? (২৪, ৪৫তম বিসিএস)`,
+    opts: [`৩২`, `৩৩`, `৩৪`, `৩৯`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ৩৩। আর্সেনিকের পারমাণবিক সংখ্যা ৩৩ এবং আপেক্ষিক পারমাণবিক ভর ৭৫।`
+  },
+  {
+    sec: `sec2`, secName: `২. সংখ্যা ও আপেক্ষিক ভর`,
+    q: `১ amu (অ্যাটমিক মাস ইউনিট) সমান কত গ্রাম এবং গ্লুকোজের (C₆H₁₂O₆) আপেক্ষিক আণবিক ভর কত?`,
+    opts: [`১.৬৬ × ১০⁻²⁴ g এবং ১৮০`, `৯.১১ × ১০⁻³¹ g এবং ৯৮`, `১.৬৬ × ১০⁻²⁷ g এবং ১৮০`, `১.৬৬ × ১০⁻²⁴ g এবং ৪৪`],
+    ans: 0,
+    exp: `সঠিক উত্তর: ১.৬৬ × ১০⁻²⁴ গ্রাম এবং ১৮০। গ্লুকোজ = (১২×৬) + (১×১২) + (১৬×৬) = ১৮০।`
+  },
+  // sec3 (4)
+  {
+    sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`,
+    q: `যেসব নিউক্লিয়াসের নিউট্রন সংখ্যা সমান কিন্তু ভর ও প্রোটন সংখ্যা ভিন্ন, তাদেরকে কী বলে? (২২, ২৯তম বিসিএস)`,
+    opts: [`আইসোটোপ`, `আইসোবার`, `আইসোটোন`, `আইসোমার`],
+    ans: 2,
+    exp: `সঠিক উত্তর: আইসোটোন (সমান "নিউ" = নিউট্রন সমান)। যেমন ¹⁴C, ¹⁵N ও ¹⁶O প্রত্যেকেই ৮টি নিউট্রন বিশিষ্ট।`
+  },
+  {
+    sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`,
+    q: `প্রাকৃতিক ইউরেনিয়ামে শতকরা কত ভাগ ²³⁸U আইসোটোপ থাকে? (৪৬তম বিসিএস)`,
+    opts: [`৫০%`, `৬৯.৩%`, `৯৯.৩%`, `০.৭%`],
+    ans: 2,
+    exp: `সঠিক উত্তর: ৯৯.৩%। প্রাকৃতিক ইউরেনিয়ামের তিনটি আইসোটোপ ²³⁴U, ²³⁵U ও ²³⁸U; এর মধ্যে ²³⁵U পারমাণবিক বিদ্যুৎকেন্দ্রে জ্বালানি হিসেবে ব্যবহৃত হয়।`
+  },
+  {
+    sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`,
+    q: `ক্যান্সার চিকিৎসায় (রেডিওথেরাপি) এবং থাইরয়েড রোগ নির্ণয়ে যথাক্রমে কোন আইসোটোপ দুটি ব্যবহৃত হয়?`,
+    opts: [`কার্বন-১৪ ও ফসফরাস-৩২`, `কোবাল্ট-৬০ ও আয়োডিন-১৩১`, `ইউরেনিয়াম-২৩৫ ও ট্রিটিয়াম`, `আয়োডিন-১৩১ ও কোবাল্ট-৬০`],
+    ans: 1,
+    exp: `সঠিক উত্তর: কোবাল্ট-৬০ (⁶⁰Co) ক্যান্সারের চিকিৎসায় এবং আয়োডিন-১৩১ (¹³¹I) থাইরয়েড গ্রন্থি/গলগণ্ড রোগ নির্ণয় ও চিকিৎসায় ব্যবহৃত হয়।`
+  },
+  {
+    sec: `sec3`, secName: `৩. আইসোটোপ পরিবার`,
+    q: `সমুদ্রের পানিতে এবং IUPAC মানদণ্ড অনুযায়ী ডিউটেরিয়ামের (²H) সঠিক প্রাকৃতিক প্রাচুর্য প্রায় কত?`,
+    opts: [`০.০৫৪%`, `প্রায় ০.০১১৫% (সমুদ্রে ০.০১৫৬%)`, `১২.৩২%`, `১.০৭%`],
+    ans: 1,
+    exp: `সঠিক উত্তর: প্রায় ০.০১১৫% (১১৫ ppm) এবং সমুদ্রের পানিতে প্রায় ০.০১৫৬%। মূল নোটে থাকা ০.০৫৪% মানটি সঠিক মানের তুলনায় প্রায় ৪.৭ গুণ বেশি ছিল।`
+  },
+  // sec4 (4)
+  {
+    sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`,
+    q: `কোনো পরমাণুর ২য় কক্ষপথে এবং ৪র্থ কক্ষপথে তাত্ত্বিকভাবে সর্বোচ্চ কয়টি ইলেকট্রন থাকতে পারে?`,
+    opts: [`২টি ও ১৮টি`, `৮টি ও ৩২টি`, `৮টি ও ১৮টি`, `১৮টি ও ৩২টি`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ৮টি (n=2) ও ৩২টি (n=4)। প্রতিটি প্রধান শক্তিস্তরের সর্বোচ্চ ধারণক্ষমতা 2n²।`
+  },
+  {
+    sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`,
+    q: `ক্রোমিয়াম Cr(24)-এর সঠিক ইলেকট্রন বিন্যাস নিচের কোনটি?`,
+    opts: [`1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁴ 4s²`, `1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹`, `1s² 2s² 2p⁶ 3s² 3p⁶ 3d¹⁰ 4s¹`, `1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ...3d⁵ 4s¹। অর্ধপূর্ণ d⁵ অরবিটাল অধিক সুস্থিত হওয়ায় 4s থেকে ১টি ইলেকট্রন 3d-তে যায় (3d¹⁰ 4s¹ হলো কপার Cu-29 এর বিন্যাস)।`
+  },
+  {
+    sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`,
+    q: `আধুনিক পর্যায় সারণির গ্রুপ ২ ও গ্রুপ ১৭-এর মৌলগুলোকে যথাক্রমে কী বলা হয়?`,
+    opts: [`ক্ষার ধাতু ও নিষ্ক্রিয় গ্যাস`, `মৃৎক্ষার ধাতু ও হ্যালোজেন`, `মুদ্রা ধাতু ও অবস্থান্তর মৌল`, `বিরল খনিজ ও হ্যালোজেন`],
+    ans: 1,
+    exp: `সঠিক উত্তর: মৃৎক্ষার ধাতু (গ্রুপ ২) ও হ্যালোজেন (গ্রুপ ১৭: F, Cl, Br, I, At, Ts)। লক্ষ্যণীয় যে আর্সেনিক (As) নয়, অ্যাস্টাটিন (At) হ্যালোজেন মৌল।`
+  },
+  {
+    sec: `sec4`, secName: `৪. ইলেকট্রন ও পর্যায় সারণি`,
+    q: `গ্রাফিন (Graphene) কার বহুরূপ এবং প্রকৃতিতে সবচেয়ে কঠিন পদার্থ কোনটি?`,
+    opts: [`সিলিকন ও গ্রানাইট`, `কার্বন ও হীরা`, `কার্বন ও ইস্পাত`, `কার্বন ও অক্সিজেন`],
+    ans: 1,
+    exp: `সঠিক উত্তর: গ্রাফিন কার্বনের বহুরূপ (৪১তম বিসিএস) এবং হীরা প্রকৃতির সবচেয়ে কঠিন বা শক্ত পদার্থ (১৮, ২৩তম বিসিএস)।`
+  },
+  // sec5 (4)
+  {
+    sec: `sec5`, secName: `৫. যোজনী ও সংকেত`,
+    q: `'ড্রাই আইস' বা শুষ্ক বরফ বলতে নিচের কোনটিকে বোঝায়? (২১, ২৬, ৩৮তম বিসিএস)`,
+    opts: [`হিমায়িত কার্বন মনোক্সাইড`, `কঠিন অবস্থায় কার্বন ডাই-অক্সাইড`, `কঠিন অবস্থায় সালফার ডাই-অক্সাইড`, `শূন্য ডিগ্রির নিচের বরফ`],
+    ans: 1,
+    exp: `সঠিক উত্তর: কঠিন অবস্থায় কার্বন ডাই-অক্সাইড (CO₂)-কে ড্রাই আইস বা শুষ্ক বরফ বলা হয়।`
+  },
+  {
+    sec: `sec5`, secName: `৫. যোজনী ও সংকেত`,
+    q: `তুঁতে (Blue Vitriol) এবং ব্লিচিং পাউডারের সঠিক রাসায়নিক সংকেত কোন জোড়া?`,
+    opts: [`CuSO₄·5H₂O ও Ca(OCl)Cl`, `CaSO₄·2H₂O ও Ca(OH)₂`, `Na₂CO₃·10H₂O ও CaO`, `FeSO₄·7H₂O ও CaCO₃`],
+    ans: 0,
+    exp: `সঠিক উত্তর: তুঁতে (কপার সালফেট পেন্টাহাইড্রেট) = CuSO₄·5H₂O এবং ব্লিচিং পাউডার = Ca(OCl)Cl বা Ca(ClO)₂।`
+  },
+  {
+    sec: `sec5`, secName: `৫. যোজনী ও সংকেত`,
+    q: `FeCl₂ যৌগে আয়রনের (Fe) সুপ্ত যোজনী কত এবং নিষ্ক্রিয় গ্যাসের যোজনী কত?`,
+    opts: [`২ এবং ৮`, `১ এবং ০`, `৩ এবং ২`, `১ এবং ৮`],
+    ans: 1,
+    exp: `সঠিক উত্তর: ১ এবং ০। Fe-এর সর্বোচ্চ যোজনী ৩, FeCl₂-এ সক্রিয় যোজনী ২; তাই সুপ্ত যোজনী = ৩ − ২ = ১। নিষ্ক্রিয় গ্যাসের অষ্টক/দ্বৈত পূর্ণ থাকায় যোজনী ০।`
+  },
+  {
+    sec: `sec5`, secName: `৫. যোজনী ও সংকেত`,
+    q: `গ্লুকোজ (C₆H₁₂O₆) ও ফরমালডিহাইড (CH₂O)-এর স্থূল সংকেত কী এবং অগ্নি নির্বাপক কীভাবে কাজ করে?`,
+    opts: [`CH₂O; অক্সিজেন সরবরাহে প্রতিবন্ধকতা সৃষ্টি করে`, `C₆H₁₂O₆; প্রচুর অক্সিজেন সরবরাহ করে`, `CO₂; নাইট্রোজেন সরিয়ে দেয়`, `C₂H₄O₂; হাইড্রোজেন সরবরাহ করে`],
+    ans: 0,
+    exp: `সঠিক উত্তর: উভয়েরই স্থূল সংকেত CH₂O এবং রাসায়নিক অগ্নি নির্বাপক অক্সিজেন সরবরাহে প্রতিবন্ধকতা সৃষ্টি করে কাজ করে (২৪, ৩০তম বিসিএস)।`
+  }
+];
+
+// ==================== SEARCH INDEX ACROSS ALL SECTIONS ====================
+const SEARCH_INDEX = [
+  { sec: `sec1`, secName: `অধ্যায় ১: পরমাণু ও কণিকা`, title: `ইলেকট্রন, প্রোটন ও নিউট্রন`, text: `ইলেকট্রন (থমসন ১৮৯৭, -1.602e-19 C, 9.11e-31 kg), প্রোটন (রাদারফোর্ড ১৯১১/১৯১৯, +1.602e-19 C, 1.6726e-27 kg), নিউট্রন (চ্যাডউইক ১৯৩২, আধানহীন, 1.6749e-27 kg, সবচেয়ে ভারী)` },
+  { sec: `sec1`, secName: `অধ্যায় ১: পরমাণু ও কণিকা`, title: `অস্থায়ী ও কম্পোজিট কণিকা`, text: `মেসন (ইউকাওয়ার তত্ত্ব ১৯৩৫), পজিট্রন, নিউট্রিনো, বোসন, আলফা কণিকা, ডিউটেরন, বোর কৌণিক ভরবেগ mvr = nh/2pi` },
+  { sec: `sec2`, secName: `অধ্যায় ২: সংখ্যা ও আপেক্ষিক ভর`, title: `নিউট্রন হিসাব n = A - Z`, text: `35Cl নিউট্রন ১৮, 17O নিউট্রন ৯, 23Na নিউট্রন ১২, আর্সেনিক As ৩৩, ক্লোরিন গড় ভর ৩৫.৫` },
+  { sec: `sec2`, secName: `অধ্যায় ২: সংখ্যা ও আপেক্ষিক ভর`, title: `আপেক্ষিক ভর ও amu`, text: `1 amu = 1.66 x 10^-24 গ্রাম (C-12 এর ১/১২ অংশ), একক নেই, পানি ১৮, H2SO4 ৯৮, CO2 ৪৪, গ্লুকোজ ১৮০, মিথেন ১৬` },
+  { sec: `sec3`, secName: `অধ্যায় ৩: আইসোটোপ পরিবার`, title: `হাইড্রোজেনের আইসোটোপ`, text: `প্রোটিয়াম 1H (০ নিউট্রন, ৯৯.৯৮%), ডিউটেরিয়াম 2H (১ নিউট্রন, ভারী পানি D2O, ০.০১১৫%/০.০১৫৬%), ট্রিটিয়াম 3H (২ নিউট্রন, অর্ধায়ু ১২.৩২ বছর)` },
+  { sec: `sec3`, secName: `অধ্যায় ৩: আইসোটোপ পরিবার`, title: `আইসোটোপের ব্যবহার ও ইউরেনিয়াম`, text: `কার্বন-১৪ ৫৭৩০ বছর কার্বন ডেটিং, কোবাল্ট-৬০ ক্যান্সার রেডিওথেরাপি, আয়োডিন-১৩১ থাইরয়েড/গলগণ্ড, ফসফরাস-৩২ কৃষি/চিকিৎসা, ইউরেনিয়াম-২৩৫ জ্বালানি, 238U ৯৯.৩%` },
+  { sec: `sec3`, secName: `অধ্যায় ৩: আইসোটোপ পরিবার`, title: `আইসোবার, আইসোটোন ও আইসোমার`, text: `আইসোবার ভর সমান 40Ar 40K 40Ca, আইসোটোন নিউট্রন সমান 14C 15N 16O (৮) ও 30Si 31P (১৬)` },
+  { sec: `sec4`, secName: `অধ্যায় ৪: ইলেকট্রন ও পর্যায় সারণি`, title: `শক্তিস্তর, আউফবাউ ও ব্যতিক্রম`, text: `K=2, L=8, M=18, N=32 (2n^2); পটাশিয়াম K(19) 4s1, ক্রোমিয়াম Cr(24) 3d5 4s1, কপার Cu(29) 3d10 4s1` },
+  { sec: `sec4`, secName: `অধ্যায় ৪: ইলেকট্রন ও পর্যায় সারণি`, title: `পর্যায় সারণির ব্লক, গ্রুপ ও ধর্ম`, text: `৭ পর্যায় ১৮ গ্রুপ ৪ ব্লক, ক্ষার ধাতু, মৃৎক্ষার ধাতু, মুদ্রা ধাতু Cu Ag Au, হ্যালোজেন F Cl Br I At Ts, নিষ্ক্রিয় গ্যাস রেডন, ল্যান্থানাইড ৫৭-৭১, অ্যাক্টিনাইড ৮৯-১০৩` },
+  { sec: `sec5`, secName: `অধ্যায় ৫: যোজনী ও সংকেত`, title: `যোজনী, অক্টেট, ডুয়েট ও সংকরায়ন`, text: `সুপ্ত যোজনী FeCl2=1, অক্টেট, ডুয়েট H2 LiH, স্থূল সংকেত CH2O, মূলক NH4+ Cl- CN-, সেকেন্ডারি স্ট্যান্ডার্ড HCl H2SO4 NaOH KMnO4` }
+];
+
+// ==================== STATE ====================
+let appState = {
+  theme: `light`,
+  activeTab: `overview`,
+  fcFilter: `all`,
+  fcIndex: 0,
+  fcFlipped: false,
+  fcMastered: [],
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswers: [],
+  quizSectionScores: { sec1: 0, sec2: 0, sec3: 0, sec4: 0, sec5: 0 }
+};
+
+const BENGALI_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+function toBn(num) {
+  return String(num).replace(/\d/g, d => BENGALI_DIGITS[Number(d)]);
+}
+
+function saveAppState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    window.notebookAppApi.setAppState(appState).catch(() => {});
+  }
+}
+
+// ==================== THEME ====================
+function applyTheme(theme) {
+  appState.theme = theme === `dark` ? `dark` : `light`;
+  document.documentElement.setAttribute(`data-theme`, appState.theme);
+  const label = document.getElementById(`theme-label`);
+  if (label) {
+    label.textContent = appState.theme === `dark` ? `দিনের মোড চালু` : `রাতের মোড চালু`;
+  }
+}
+
+function toggleTheme() {
+  applyTheme(appState.theme === `dark` ? `light` : `dark`);
+  saveAppState();
+}
+
+// ==================== TABS & JUMP CHIPS ====================
+function activateTab(tabId) {
+  appState.activeTab = tabId;
+  const tabs = document.querySelectorAll(`.tab-btn`);
+  tabs.forEach(btn => {
+    const isMatch = btn.id === `tab-${tabId}`;
+    btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+  });
+  const panels = document.querySelectorAll(`.tab-panel`);
+  panels.forEach(panel => {
+    panel.classList.toggle(`is-active`, panel.id === `panel-${tabId}`);
+  });
+  const chips = document.querySelectorAll(`.jump-chip`);
+  chips.forEach(chip => {
+    chip.classList.toggle(`is-active`, chip.getAttribute(`data-chip`) === tabId);
+  });
+  saveAppState();
+}
+
+function jumpToSection(tabId) {
+  activateTab(tabId);
+  const target = document.getElementById(`panel-${tabId}`);
+  if (target) {
+    target.scrollIntoView({ behavior: `smooth`, block: `start` });
+  }
+}
+
+// ==================== ACCORDIONS ====================
+function toggleAccordion(btn) {
+  if (!btn) return;
+  const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+  btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+  const panel = btn.nextElementSibling;
+  if (panel) {
+    panel.classList.toggle(`is-open`, !expanded);
+  }
+}
+
+// ==================== NUCLIDE CALCULATOR ====================
+function updateNuclideCalc() {
+  const zEl = document.getElementById(`calc-z`);
+  const aEl = document.getElementById(`calc-a`);
+  const cEl = document.getElementById(`calc-charge`);
+  if (!zEl || !aEl || !cEl) return;
+
+  let z = parseInt(zEl.value, 10);
+  let a = parseInt(aEl.value, 10);
+  let ch = parseInt(cEl.value, 10);
+  if (isNaN(z) || z < 1) z = 1;
+  if (isNaN(a) || a < z) a = z;
+  if (isNaN(ch)) ch = 0;
+
+  const n = a - z;
+  const e = Math.max(0, z - ch);
+
+  const outP = document.getElementById(`out-p`);
+  const outN = document.getElementById(`out-n`);
+  const outE = document.getElementById(`out-e`);
+  if (outP) outP.textContent = toBn(z);
+  if (outN) outN.textContent = toBn(n);
+  if (outE) outE.textContent = toBn(e);
+}
+
+function setNuclidePreset(z, a, ch) {
+  const zEl = document.getElementById(`calc-z`);
+  const aEl = document.getElementById(`calc-a`);
+  const cEl = document.getElementById(`calc-charge`);
+  if (zEl) zEl.value = z;
+  if (aEl) aEl.value = a;
+  if (cEl) cEl.value = ch;
+  updateNuclideCalc();
+}
+
+// ==================== FORMULAS TABLE & FILTER ====================
+function renderFormulasTable(filterCat) {
+  const tbody = document.getElementById(`formulas-tbody`);
+  if (!tbody) return;
+  const list = filterCat === `all` ? FORMULAS_DATA : FORMULAS_DATA.filter(item => item.cat === filterCat);
+  tbody.innerHTML = list.map(item => `
+    <tr>
+      <td data-label="সাধারণ নাম"><strong>${item.common}</strong></td>
+      <td data-label="রাসায়নিক নাম">${item.chem}</td>
+      <td data-label="সংকেত" class="digit"><strong>${item.formula}</strong></td>
+      <td data-label="শ্রেণি">${item.catName}</td>
+    </tr>
+  `).join(``);
+}
+
+function filterFormulas(cat, btn) {
+  const pills = document.querySelectorAll(`.filter-row .filter-pill`);
+  pills.forEach(p => p.classList.remove(`is-active`));
+  if (btn) btn.classList.add(`is-active`);
+  renderFormulasTable(cat);
+}
+
+// ==================== LIVE GLOBAL SEARCH ====================
+function handleGlobalSearch(rawQuery) {
+  const box = document.getElementById(`search-results-box`);
+  if (!box) return;
+  const q = rawQuery.trim().toLowerCase();
+  if (!q) {
+    box.classList.remove(`has-results`);
+    box.innerHTML = ``;
+    return;
+  }
+
+  const secMatches = SEARCH_INDEX.filter(item =>
+    item.title.toLowerCase().includes(q) ||
+    item.text.toLowerCase().includes(q) ||
+    item.secName.toLowerCase().includes(q)
+  );
+
+  const formulaMatches = FORMULAS_DATA.filter(f =>
+    f.common.toLowerCase().includes(q) ||
+    f.chem.toLowerCase().includes(q) ||
+    f.formula.toLowerCase().includes(q)
+  ).slice(0, 6);
+
+  if (secMatches.length === 0 && formulaMatches.length === 0) {
+    box.classList.add(`has-results`);
+    box.innerHTML = `<p style="margin:0;">“${rawQuery}” এর সাথে মিলে যাওয়া কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</p>`;
+    return;
+  }
+
+  let html = `<div style="font-family:var(--font-label);font-weight:600;">খুঁজে পাওয়া ফলাফল (${toBn(secMatches.length + formulaMatches.length)}টি):</div>`;
+
+  secMatches.forEach(m => {
+    html += `
+      <div class="search-result-item">
+        <div>
+          <span class="search-result-badge">${m.secName}</span>
+          <strong style="margin-left:0.4rem;">${m.title}</strong>
+          <div style="font-size:0.88rem;color:var(--on-surface-variant);margin-top:0.2rem;">${m.text}</div>
+        </div>
+        <button type="button" class="btn-secondary" onclick="jumpToSection('${m.sec}')">অধ্যায়ে যান</button>
+      </div>
+    `;
+  });
+
+  formulaMatches.forEach(f => {
+    html += `
+      <div class="search-result-item">
+        <div>
+          <span class="search-result-badge">অধ্যায় ৫: রাসায়নিক সংকেত</span>
+          <strong style="margin-left:0.4rem;">${f.common} — ${f.formula}</strong>
+          <div style="font-size:0.88rem;color:var(--on-surface-variant);margin-top:0.2rem;">${f.chem} (${f.catName})</div>
+        </div>
+        <button type="button" class="btn-secondary" onclick="jumpToSection('sec5')">সংকেত তালিকায় যান</button>
+      </div>
+    `;
+  });
+
+  box.classList.add(`has-results`);
+  box.innerHTML = html;
+}
+
+function clearGlobalSearch() {
+  const input = document.getElementById(`global-search`);
+  if (input) input.value = ``;
+  handleGlobalSearch(``);
+}
+
+// ==================== FLASHCARDS ====================
+function getFilteredFlashcards() {
+  if (appState.fcFilter === `all`) return FLASHCARDS_DATA;
+  return FLASHCARDS_DATA.filter(c => c.sec === appState.fcFilter);
+}
+
+function renderFlashcard() {
+  const list = getFilteredFlashcards();
+  if (list.length === 0) return;
+  if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+  if (appState.fcIndex < 0) appState.fcIndex = list.length - 1;
+
+  const card = list[appState.fcIndex];
+  const globalIdx = FLASHCARDS_DATA.indexOf(card);
+
+  const btn = document.getElementById(`flashcard-btn`);
+  const tag = document.getElementById(`fc-sec-tag`);
+  const qEl = document.getElementById(`fc-question`);
+  const aEl = document.getElementById(`fc-answer`);
+  const counterEl = document.getElementById(`fc-counter`);
+  const masterBtn = document.getElementById(`fc-master-btn`);
+
+  if (btn) btn.classList.toggle(`is-flipped`, appState.fcFlipped);
+  if (tag) tag.textContent = card.secName;
+  if (qEl) qEl.textContent = card.q;
+  if (aEl) aEl.textContent = card.a;
+  if (counterEl) {
+    counterEl.textContent = `কার্ড ${toBn(appState.fcIndex + 1)} / ${toBn(list.length)} · আয়ত্ত: ${toBn(appState.fcMastered.length)}টি`;
+  }
+  if (masterBtn) {
+    const mastered = appState.fcMastered.includes(globalIdx);
+    masterBtn.textContent = mastered ? `আয়ত্তকৃত (বাতিল করুন)` : `আয়ত্ত হয়েছে চিহ্নিত করুন`;
+  }
+}
+
+function flipFlashcard() {
+  appState.fcFlipped = !appState.fcFlipped;
+  renderFlashcard();
+  saveAppState();
+}
+
+function nextFlashcard() {
+  const list = getFilteredFlashcards();
+  appState.fcIndex = (appState.fcIndex + 1) % list.length;
+  appState.fcFlipped = false;
+  renderFlashcard();
+  saveAppState();
+}
+
+function prevFlashcard() {
+  const list = getFilteredFlashcards();
+  appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+  appState.fcFlipped = false;
+  renderFlashcard();
+  saveAppState();
+}
+
+function filterFlashcards(sec) {
+  appState.fcFilter = sec;
+  appState.fcIndex = 0;
+  appState.fcFlipped = false;
+  renderFlashcard();
+  saveAppState();
+}
+
+function toggleMasteredCard() {
+  const list = getFilteredFlashcards();
+  const card = list[appState.fcIndex];
+  if (!card) return;
+  const globalIdx = FLASHCARDS_DATA.indexOf(card);
+  const pos = appState.fcMastered.indexOf(globalIdx);
+  if (pos === -1) {
+    appState.fcMastered.push(globalIdx);
+  } else {
+    appState.fcMastered.splice(pos, 1);
+  }
+  renderFlashcard();
+  saveAppState();
+}
+
+// ==================== MCQ QUIZ (20 QUESTIONS, EVENLY DISTRIBUTED) ====================
+const OPT_LETTERS = [`ক`, `খ`, `গ`, `ঘ`];
+const SECTION_NAMES = {
+  sec1: `১. পরমাণু ও কণিকা`,
+  sec2: `২. সংখ্যা ও আপেক্ষিক ভর`,
+  sec3: `৩. আইসোটোপ পরিবার`,
+  sec4: `৪. ইলেকট্রন ও পর্যায় সারণি`,
+  sec5: `৫. যোজনী ও সংকেত`
+};
+
+function renderQuizQuestion() {
+  const activeView = document.getElementById(`quiz-active-view`);
+  const resultView = document.getElementById(`quiz-result-view`);
+  if (!activeView || !resultView) return;
+
+  if (appState.quizIndex >= QUIZ_DATA.length) {
+    showQuizResult();
+    return;
+  }
+
+  activeView.style.display = `block`;
+  resultView.style.display = `none`;
+
+  const qObj = QUIZ_DATA[appState.quizIndex];
+  const badge = document.getElementById(`quiz-section-badge`);
+  const progText = document.getElementById(`quiz-progress-text`);
+  const progFill = document.getElementById(`quiz-progress-fill`);
+  const qText = document.getElementById(`quiz-question-text`);
+  const optList = document.getElementById(`quiz-options-list`);
+  const fbBox = document.getElementById(`quiz-feedback-box`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+      var sciPrevBtn = document.getElementById('quiz-prev-btn');
+      if (sciPrevBtn) sciPrevBtn.disabled = (appState.quizIndex === 0);
+
+  if (badge) badge.textContent = qObj.secName;
+  if (progText) progText.textContent = `প্রশ্ন ${toBn(appState.quizIndex + 1)} / ${toBn(QUIZ_DATA.length)} · স্কোর: ${toBn(appState.quizScore)}`;
+  if (progFill) progFill.style.width = `${Math.round(((appState.quizIndex) / QUIZ_DATA.length) * 100)}%`;
+  if (qText) qText.textContent = `${toBn(appState.quizIndex + 1)}. ${qObj.q}`;
+
+  const answeredChoice = appState.quizAnswers[appState.quizIndex];
+  const isAnswered = typeof answeredChoice === `number`;
+
+  if (optList) {
+    optList.innerHTML = qObj.opts.map((opt, idx) => {
+      let cls = `quiz-opt-btn`;
+      if (isAnswered) {
+        if (idx === qObj.ans) cls += ` is-correct`;
+        else if (idx === answeredChoice) cls += ` is-wrong`;
+      }
+      return `
+        <button type="button" class="${cls}" ${isAnswered ? `disabled` : ``} onclick="selectQuizOption(${idx})">
+          <span class="opt-letter">${OPT_LETTERS[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `;
+    }).join(``);
+  }
+
+  if (fbBox) {
+    if (isAnswered) {
+      const correct = answeredChoice === qObj.ans;
+      fbBox.className = `quiz-feedback is-visible ${correct ? `is-correct` : `is-wrong`}`;
+      fbBox.innerHTML = `<strong>${correct ? `সঠিক উত্তর!` : `ভুল উত্তর!`}</strong> ${qObj.exp}`;
+    } else {
+      fbBox.className = `quiz-feedback`;
+      fbBox.innerHTML = ``;
+    }
+  }
+
+  if (nextBtn) {
+    nextBtn.disabled = !isAnswered;
+    nextBtn.textContent = appState.quizIndex === QUIZ_DATA.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+  }
+}
+
+function selectQuizOption(idx) {
+  if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+  const qObj = QUIZ_DATA[appState.quizIndex];
+  appState.quizAnswers[appState.quizIndex] = idx;
+  if (idx === qObj.ans) {
+    appState.quizScore += 1;
+    appState.quizSectionScores[qObj.sec] = (appState.quizSectionScores[qObj.sec] || 0) + 1;
+  }
+  renderQuizQuestion();
+  saveAppState();
+}
+
+function nextQuizQuestion() {
+  appState.quizIndex += 1;
+  renderQuizQuestion();
+  saveAppState();
+}
+    function prevQuizQuestion() {
+      if (appState.quizIndex >= QUIZ_DATA.length) { appState.quizIndex = QUIZ_DATA.length - 1; }
+      else if (appState.quizIndex > 0) { appState.quizIndex--; }
+      else { return; }
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+
+function showQuizResult() {
+  const activeView = document.getElementById(`quiz-active-view`);
+  const resultView = document.getElementById(`quiz-result-view`);
+  if (!activeView || !resultView) return;
+
+  activeView.style.display = `none`;
+  resultView.style.display = `block`;
+
+  const scoreEl = document.getElementById(`quiz-final-score`);
+  const pctEl = document.getElementById(`quiz-final-percent`);
+  const breakdownEl = document.getElementById(`quiz-breakdown-list`);
+
+  const pct = Math.round((appState.quizScore / QUIZ_DATA.length) * 100);
+  if (scoreEl) scoreEl.textContent = `${toBn(appState.quizScore)} / ${toBn(QUIZ_DATA.length)}`;
+  if (pctEl) pctEl.textContent = `${toBn(pct)}%`;
+
+  if (breakdownEl) {
+    const secs = [`sec1`, `sec2`, `sec3`, `sec4`, `sec5`];
+    breakdownEl.innerHTML = secs.map(secKey => {
+      const s = appState.quizSectionScores[secKey] || 0;
+      const w = Math.round((s / 4) * 100);
+      return `
+        <div class="breakdown-row">
+          <div class="breakdown-label">
+            <span>${SECTION_NAMES[secKey]}</span>
+            <span class="digit">${toBn(s)} / ৪</span>
+          </div>
+          <div class="breakdown-track">
+            <div class="breakdown-fill" style="width:${w}%;"></div>
+          </div>
+        </div>
+      `;
+    }).join(``);
+  }
+}
+
+function restartQuiz() {
+  appState.quizIndex = 0;
+  appState.quizScore = 0;
+  appState.quizAnswers = [];
+  appState.quizSectionScores = { sec1: 0, sec2: 0, sec3: 0, sec4: 0, sec5: 0 };
+  renderQuizQuestion();
+  saveAppState();
+}
+
+// ==================== SCROLL PROGRESS ====================
+function updateScrollProgress() {
+  const fill = document.getElementById(`scroll-progress`);
+  if (!fill) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+  fill.style.width = `${pct}%`;
+}
+
+// ==================== INIT ====================
+window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+(async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.theme) appState.theme = saved.theme;
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (saved.fcFilter) appState.fcFilter = saved.fcFilter;
+        if (typeof saved.fcIndex === `number`) appState.fcIndex = saved.fcIndex;
+        if (typeof saved.fcFlipped === `boolean`) appState.fcFlipped = saved.fcFlipped;
+        if (Array.isArray(saved.fcMastered)) appState.fcMastered = saved.fcMastered;
+        if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+        if (typeof saved.quizScore === `number`) appState.quizScore = saved.quizScore;
+        if (Array.isArray(saved.quizAnswers)) appState.quizAnswers = saved.quizAnswers;
+        if (saved.quizSectionScores && typeof saved.quizSectionScores === `object`) {
+          appState.quizSectionScores = saved.quizSectionScores;
+        }
+      }
+    }
+  } catch (err) {
+    // Graceful fallback if shim unavailable
+  }
+
+  applyTheme(appState.theme);
+  activateTab(appState.activeTab);
+  updateNuclideCalc();
+  renderFormulasTable(`all`);
+
+  const fcFilterEl = document.getElementById(`fc-filter`);
+  if (fcFilterEl) fcFilterEl.value = appState.fcFilter;
+  renderFlashcard();
+  renderQuizQuestion();
+  updateScrollProgress();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+})();
+</script>
+</body>
+</html>

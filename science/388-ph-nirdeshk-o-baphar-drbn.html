@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>pH, নির্দেশক ও বাফার দ্রবণ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+    <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm paper-like stone */
+      --background: #faf7f0;
+      --surface-container-low: #ffffff;
+      --surface-container: #f2ede2;
+      --surface-container-high: #e7e0d0;
+
+      /* Ink */
+      --on-surface: #182026;
+      --on-surface-variant: #4e5964;
+
+      /* Rules */
+      --outline: #1f4e5f;
+      --outline-variant: #dcd5c5;
+
+      /* Deep accent (teal/indigo) + soft highlight */
+      --primary: #155e63;
+      --on-primary: #faf7f0;
+      --primary-container: #fef3c7;
+      --on-primary-container: #5c3d04;
+      --secondary: #312e81;
+      --secondary-container: #e0e7ff;
+      --on-secondary-container: #1e1b4b;
+      --tertiary: #0f766e;
+      --highlight-soft: #fdf6dc;
+      --highlight-border: #d9a01b;
+
+      /* Semantic */
+      --positive: #1b6b45;
+      --positive-bg: #e6f4ec;
+      --warning: #925607;
+      --warning-bg: #fef3c7;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+      --focus: #155e63;
+
+      /* Data & pH Spectrum Tokens */
+      --data-1: #155e63;
+      --data-2: #312e81;
+      --data-3: #d99000;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --ph-0: #b91c1c;
+      --ph-1: #dc2626;
+      --ph-2: #ea580c;
+      --ph-3: #f97316;
+      --ph-4: #f59e0b;
+      --ph-5: #eab308;
+      --ph-6: #84cc16;
+      --ph-7: #16a34a;
+      --ph-8: #10b981;
+      --ph-9: #06b6d4;
+      --ph-10: #0284c7;
+      --ph-11: #2563eb;
+      --ph-12: #4f46e5;
+      --ph-13: #6d28d9;
+      --ph-14: #4c1d95;
+
+      /* Indicator swatch tokens */
+      --swatch-red: #dc2626;
+      --swatch-pink: #ec4899;
+      --swatch-orange: #f97316;
+      --swatch-yellow: #eab308;
+      --swatch-green: #16a34a;
+      --swatch-greenish: #84cc16;
+      --swatch-blue: #2563eb;
+      --swatch-purple: #7c3aed;
+      --swatch-brown: #92400e;
+      --swatch-clear: #f8fafc;
+
+      /* Fonts per role */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.3rem, 1.12rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape & elevation */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 2px 8px rgba(24, 32, 38, 0.05), 0 1px 2px rgba(24, 32, 38, 0.04);
+      --card-shadow-hover: 0 8px 20px rgba(21, 94, 99, 0.1), 0 2px 6px rgba(24, 32, 38, 0.06);
+      --tab-active-shadow: 0 2px 6px rgba(21, 94, 99, 0.25);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #14191f;
+      --surface-container-low: #1c232b;
+      --surface-container: #232c36;
+      --surface-container-high: #2b3642;
+
+      --on-surface: #ece9e0;
+      --on-surface-variant: #b4bcc4;
+
+      --outline: #56b3ba;
+      --outline-variant: #323e4a;
+
+      --primary: #4fb3ba;
+      --on-primary: #0f171c;
+      --primary-container: #382c12;
+      --on-primary-container: #fde68a;
+      --secondary: #818cf8;
+      --secondary-container: #232652;
+      --on-secondary-container: #c7d2fe;
+      --tertiary: #5eead4;
+      --highlight-soft: #262216;
+      --highlight-border: #d9a01b;
+
+      --positive: #52c48c;
+      --positive-bg: #173325;
+      --warning: #fbbf24;
+      --warning-bg: #362910;
+      --error: #f87171;
+      --error-bg: #3b1919;
+      --on-error: #14191f;
+      --focus: #5eead4;
+
+      --swatch-clear: #232c36;
+      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --card-shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.35);
+      --tab-active-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: var(--font-label);
+    }
+
+    .digits {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll Progress Bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container-high);
+      z-index: 60;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 80ms linear;
+    }
+
+    /* Page Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Dossier Top Bar */
+    .site-header {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--highlight-border);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background-color: var(--surface-container-high);
+    }
+    .theme-toggle:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    h1.page-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .page-intro {
+      font-family: var(--font-body);
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 68ch;
+      line-height: 1.65;
+    }
+    .header-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .mini-stat {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .mini-stat-value {
+      font-family: var(--font-digits);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Sticky Jump Chips */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xs) var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-color: var(--secondary);
+    }
+    .jump-chip.active-chip {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Panels */
+    .section-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .section-header-block {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--section-rule);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    h3.subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm);
+      color: var(--secondary);
+      line-height: 1.35;
+    }
+    .section-index {
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--primary);
+      background-color: var(--surface-container);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--tab-active-shadow);
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Content Grid & Cards */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .info-card {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .info-card p {
+      margin: 0 0 var(--space-sm);
+    }
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+    .formula-box {
+      background-color: var(--surface-container-low);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0;
+      font-family: var(--font-digits);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Callout: পরীক্ষায় আসে */
+    .exam-callout {
+      background-color: var(--highlight-soft);
+      border: 1px solid var(--highlight-border);
+      border-left: 5px solid var(--highlight-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .exam-callout-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-primary-container);
+      background-color: var(--primary-container);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+    .exam-callout ul {
+      margin: 0;
+      padding-right: 0;
+      padding-left: 1.25rem;
+    }
+    .exam-callout li {
+      margin-bottom: var(--space-xs);
+      line-height: 1.6;
+    }
+    .exam-callout li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* One-line summary: মূল কথা */
+    .mul-kotha {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border: 0;
+      color: var(--on-surface);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-high);
+    }
+    .accordion-icon {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      display: none;
+      padding: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .accordion-item.open .accordion-body {
+      display: block;
+    }
+    .accordion-body p {
+      margin: 0 0 var(--space-sm);
+      max-width: 68ch;
+    }
+    .accordion-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Interactive pH Spectrum Explorer */
+    .ph-spectrum-box {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .ph-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+      gap: 3px;
+      margin: var(--space-sm) 0;
+    }
+    .ph-cell {
+      min-height: 44px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      color: var(--on-error);
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .ph-cell:hover { transform: translateY(-2px); }
+    .ph-cell.selected-ph {
+      border-color: var(--on-surface);
+      box-shadow: 0 0 0 2px var(--surface-container-low);
+      transform: scale(1.06);
+    }
+    .ph-cell[data-ph="0"]  { background-color: var(--ph-0); }
+    .ph-cell[data-ph="1"]  { background-color: var(--ph-1); }
+    .ph-cell[data-ph="2"]  { background-color: var(--ph-2); }
+    .ph-cell[data-ph="3"]  { background-color: var(--ph-3); }
+    .ph-cell[data-ph="4"]  { background-color: var(--ph-4); color: var(--on-surface); }
+    .ph-cell[data-ph="5"]  { background-color: var(--ph-5); color: var(--on-surface); }
+    .ph-cell[data-ph="6"]  { background-color: var(--ph-6); color: var(--on-surface); }
+    .ph-cell[data-ph="7"]  { background-color: var(--ph-7); }
+    .ph-cell[data-ph="8"]  { background-color: var(--ph-8); }
+    .ph-cell[data-ph="9"]  { background-color: var(--ph-9); }
+    .ph-cell[data-ph="10"] { background-color: var(--ph-10); }
+    .ph-cell[data-ph="11"] { background-color: var(--ph-11); }
+    .ph-cell[data-ph="12"] { background-color: var(--ph-12); }
+    .ph-cell[data-ph="13"] { background-color: var(--ph-13); }
+    .ph-cell[data-ph="14"] { background-color: var(--ph-14); }
+
+    .ph-axis-labels {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: var(--space-sm);
+    }
+    .ph-readout {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Indicator Tester */
+    .indicator-lab {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .lab-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lab-btn.active {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .indicator-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ind-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .color-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+
+    /* Buffer SVG Mechanism Diagram */
+    .svg-diagram-wrap {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .svg-diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Search & Tables Section */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: 0.55rem 1.25rem;
+      border-radius: var(--rounded);
+      border: 0;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .table-filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .table-block {
+      margin-bottom: var(--space-lg);
+    }
+    .table-block:last-child {
+      margin-bottom: 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .data-table th {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      border-bottom: 2px solid var(--outline);
+    }
+    .data-table td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .swatch-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch-dot-sm {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .empty-state {
+      background-color: var(--surface-container);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: center;
+      display: none;
+    }
+
+    /* Flashcards */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      perspective: 1000px;
+      min-height: 220px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      transition: transform var(--dur-long) var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+    }
+    .flashcard-front {
+      background-color: var(--surface-container);
+      border-top: 4px solid var(--primary);
+    }
+    .flashcard-back {
+      background-color: var(--surface-container-low);
+      border-top: 4px solid var(--secondary);
+      transform: rotateY(180deg);
+    }
+    .flashcard-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .flashcard-q {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .flashcard-a {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+      margin: var(--space-xs) 0;
+    }
+    .flashcard-hint {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive 20-MCQ Quiz */
+    .quiz-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-bottom: var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question-card {
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-q-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.12rem;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary);
+    }
+    .quiz-opt-btn:disabled { cursor: default; }
+    .quiz-opt-btn.opt-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.opt-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.fb-ok {
+      background-color: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.fb-err {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+    .quiz-actions {
+      margin-top: var(--space-md);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+    }
+    .quiz-summary-panel {
+      display: none;
+      background-color: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .quiz-summary-panel.show { display: block; }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Footer */
+    .source-footer {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Mobile Responsive (360px ready) */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .site-header, .section-card, .quiz-question-card {
+        padding: var(--space-md);
+      }
+      .search-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .ph-bar-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .btn-primary, .btn-secondary, .quiz-actions button {
+        width: 100%;
+      }
+      .quiz-actions {
+        flex-direction: column;
+      }
+      .tabs-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      /* Stacked Table Cards on small screens */
+      .data-table thead {
+        display: none;
+      }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table {
+        border: 0;
+        background-color: transparent;
+      }
+      .data-table tr {
+        background-color: var(--surface-container-low);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--space-sm);
+        padding: 0.45rem 0.35rem;
+        border-bottom: 1px solid var(--outline-variant);
+        text-align: right;
+      }
+      .data-table td:last-child {
+        border-bottom: 0;
+      }
+      .data-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.82rem;
+        color: var(--on-surface-variant);
+        text-align: left;
+        flex-shrink: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <main class="page-grid">
+    <!-- 1. Header -->
+    <header class="site-header" id="top-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস সাধারণ বিজ্ঞান ডসিয়ার</span>
+          <span class="dossier-meta">রসায়ন · অ্যাসিড, ক্ষার, নির্দেশক ও বাফার</span>
+        </div>
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">গাঢ় মোড</span>
+        </button>
+      </div>
+
+      <h1 class="page-title">pH, নির্দেশক ও বাফার দ্রবণ</h1>
+      <p class="page-intro">
+        কোনো জলীয় দ্রবণের অম্লত্ব বা ক্ষারত্ব পরিমাপের স্কেল (pH), বর্ণ বা ঘ্রাণ পরিবর্তনের মাধ্যমে মাধ্যম শনাক্তকারী নির্দেশক এবং pH স্থির রাখার বাফার দ্রবণ—এই তিনটি অধ্যায়ের সম্পূর্ণ পরীক্ষার নোট, তাৎক্ষণিক অনুসন্ধান সারণি, ফ্ল্যাশকার্ড এবং ২০টি এমসিকিউ অনুশীলনী একসাথে সাজানো হয়েছে।
+      </p>
+
+      <div class="header-stats-row">
+        <div class="mini-stat">
+          <span class="mini-stat-label">মূল অধ্যায়</span>
+          <span class="mini-stat-value digits">৩টি (pH, নির্দেশক, বাফার)</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-label">ফ্ল্যাশকার্ড অনুশীলন</span>
+          <span class="mini-stat-value digits" id="learned-counter">০ / ৯টি আয়ত্ত</span>
+        </div>
+        <div class="mini-stat">
+          <span class="mini-stat-label">এমসিকিউ স্কোর</span>
+          <span class="mini-stat-value digits" id="header-quiz-score">০ / ২০</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. Sticky Section Chips -->
+    <nav class="sticky-nav" aria-label="বিভাগীয় নেভিগেশন">
+      <div class="chip-row">
+        <a href="#study-tabs" class="jump-chip active-chip" onclick="jumpToStudyTab('summary', this)">সারসংক্ষেপ</a>
+        <a href="#study-tabs" class="jump-chip" onclick="jumpToStudyTab('ph', this)">pH ও pOH</a>
+        <a href="#study-tabs" class="jump-chip" onclick="jumpToStudyTab('indicators', this)">নির্দেশক</a>
+        <a href="#study-tabs" class="jump-chip" onclick="jumpToStudyTab('buffer', this)">বাফার দ্রবণ</a>
+        <a href="#tables-section" class="jump-chip" onclick="highlightChip(this)">তথ্য সারণি</a>
+        <a href="#flashcards-section" class="jump-chip" onclick="highlightChip(this)">ফ্ল্যাশকার্ড</a>
+        <a href="#quiz-section" class="jump-chip" onclick="highlightChip(this)">এমসিকিউ কুইজ</a>
+      </div>
+    </nav>
+
+    <!-- 3. Section Tabs (Summary + 3 Source Sections) -->
+    <section class="section-card" id="study-tabs" aria-labelledby="study-heading">
+      <div class="section-header-block">
+        <h2 class="section-title" id="study-heading">অধ্যায়ভিত্তিক পূর্ণাঙ্গ নোট</h2>
+        <span class="section-index">অংশ ০১</span>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="অধ্যায় ট্যাব">
+        <button type="button" role="tab" class="tab-btn active" id="tab-btn-summary" aria-selected="true" onclick="switchTab('summary')">সারসংক্ষেপ</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-ph" aria-selected="false" onclick="switchTab('ph')">pH ও pOH</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-indicators" aria-selected="false" onclick="switchTab('indicators')">নির্দেশক</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-btn-buffer" aria-selected="false" onclick="switchTab('buffer')">বাফার দ্রবণ</button>
+      </div>
+
+      <!-- Tab 1: Summary -->
+      <div class="tab-panel active" id="panel-summary" role="tabpanel">
+        <div class="three-col-grid">
+          <article class="info-card">
+            <h3 class="subhead">১. pH ও pOH স্কেল</h3>
+            <p>১৯০৯ সালে ডেনিশ রসায়নবিদ এস. পি. এল. সোরেনসেন pH ধারণা দেন। এটি জলীয় দ্রবণে হাইড্রোজেন আয়নের (H⁺) ঘনমাত্রা নির্দেশ করে।</p>
+            <div class="formula-box">pH = -log₁₀[H⁺] · pH + pOH = 14 (২৫°C)</div>
+            <p>স্কেল ০–১৪: ৭-এর নিচে অম্লীয়, ৭ নিরপেক্ষ, ৭-এর বেশি ক্ষারীয়।</p>
+          </article>
+
+          <article class="info-card">
+            <h3 class="subhead">২. অম্ল-ক্ষারক নির্দেশক</h3>
+            <p>যে পদার্থ বর্ণ বা গন্ধ পরিবর্তনের মাধ্যমে দ্রবণ অম্লীয়, ক্ষারীয় নাকি নিরপেক্ষ তা জানায় এবং টাইট্রেশনের সমাপ্তি বিন্দু (End point) নির্দেশ করে।</p>
+            <div class="formula-box">নীল লিটমাস → এসিডে লাল · লাল লিটমাস → ক্ষারে নীল</div>
+            <p>সর্বজনীন নির্দেশক ০–১৪ পুরো পরিসরে বর্ণ দেখায়।</p>
+          </article>
+
+          <article class="info-card">
+            <h3 class="subhead">৩. বাফার দ্রবণ</h3>
+            <p>সামান্য শক্তিশালী অ্যাসিড (H⁺) বা ক্ষার (OH⁻) যোগ করলেও যে দ্রবণের pH উল্লেখযোগ্যভাবে বদলায় না, তাকে বাফার দ্রবণ বলে।</p>
+            <div class="formula-box">অম্লীয়: CH₃COOH + CH₃COONa · ক্ষারীয়: NH₄OH + NH₄Cl</div>
+            <p>মানব রক্তের pH ৭.৩৫–৭.৪৫ স্থির রাখে বাইকার্বোনেট, ফসফেট ও প্রোটিন বাফার।</p>
+          </article>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>পরীক্ষায় আসে (একনজরে)</span>
+          </div>
+          <ul>
+            <li><strong>লগারিদমিক স্কেল:</strong> pH মান ১ কমা মানে [H⁺] ১০ গুণ বৃদ্ধি; pH ৩ ও pH ৫-এর পার্থক্য ১০০ গুণ।</li>
+            <li><strong>রক্ত ও পাকস্থলী:</strong> মানব রক্তের pH ৭.৩৫–৭.৪৫; পাকস্থলীর অ্যাসিডের (HCl) pH ১.৫–২.০; ত্বকের pH প্রায় ৫.৫।</li>
+            <li><strong>টাইট্রেশন নির্দেশক:</strong> তীব্র এসিড + দুর্বল ক্ষারে মিথাইল অরেঞ্জ (৩.১–৪.৪); দুর্বল এসিড + তীব্র ক্ষারে ফেনলফথ্যালিন (৮.৩–১০.০)।</li>
+            <li><strong>রক্তের প্রধান বাফার:</strong> বাইকার্বোনেট বাফার (H₂CO₃/NaHCO₃) রক্তরসের pH ৭.৪-এ স্থির রাখে।</li>
+          </ul>
+        </div>
+
+        <div class="mul-kotha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>মূল কথা: pH দ্রবণের অম্লতা-ক্ষারত্ব মাপে, নির্দেশক রঙ বা গন্ধে তা চেনায় এবং বাফার দ্রবণ সেই pH-কে স্থির রাখে।</span>
+        </div>
+      </div>
+
+      <!-- Tab 2: pH & pOH -->
+      <div class="tab-panel" id="panel-ph" role="tabpanel">
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h3 class="subhead">pH কী ও এর উৎপত্তি</h3>
+            <p>pH হলো কোনো জলীয় দ্রবণে হাইড্রোজেন আয়নের (H⁺) ঘনমাত্রা পরিমাপের একটি সূচক। এর মাধ্যমে দ্রবণটি অম্লীয় (Acidic), ক্ষারীয় (Basic) নাকি নিরপেক্ষ (Neutral) তা নির্ধারিত হয়।</p>
+            <p><strong>'p'</strong> এসেছে জার্মান শব্দ <strong>'Potenz'</strong> (ক্ষমতা বা Power) থেকে এবং <strong>'H'</strong> হলো হাইড্রোজেন আয়ন (H⁺)। ১৯০৯ সালে ডেনিশ রসায়নবিদ এস. পি. এল. সোরেনসেন (S. P. L. Sorensen) এর সূচনা করেন।</p>
+          </div>
+          <div class="info-card">
+            <h3 class="subhead">গাণিতিক সূত্র ও pOH সম্পর্ক</h3>
+            <div class="formula-box">pH = -log₁₀[H⁺] অথবা [H⁺] = 10⁻ᵖᴴ</div>
+            <div class="formula-box">pOH = -log₁₀[OH⁻] · pH + pOH = 14 (২৫°C তাপমাত্রায়)</div>
+            <p>pH যেমন H⁺ ঘনমাত্রা নির্দেশ করে, তেমনি pOH নির্দেশ করে হাইড্রোক্সাইড আয়নের (OH⁻) ঘনমাত্রা।</p>
+          </div>
+        </div>
+
+        <!-- Interactive pH Spectrum Explorer -->
+        <div class="ph-spectrum-box">
+          <h3 class="subhead">ইন্টারেক্টিভ pH স্কেল ও স্পেকট্রাম (০–১৪)</h3>
+          <p style="margin-top:0;">যেকোনো একটি pH মানে ক্লিক করে রঙের ধারা, প্রকৃতি, pOH এবং উৎসে উল্লিখিত দ্রবণ দেখুন:</p>
+          <div class="ph-bar-grid" id="ph-bar-grid" role="group" aria-label="pH মান নির্বাচন"></div>
+          <div class="ph-axis-labels">
+            <span>অম্লীয় (Increasing [H⁺])</span>
+            <span>নিরপেক্ষ (pH = ৭)</span>
+            <span>ক্ষারীয় / বেসিক (Increasing [OH⁻])</span>
+          </div>
+          <div class="ph-readout" id="ph-readout">
+            <div><span class="mini-stat-label">নির্বাচিত মান</span><div class="digits" id="ph-val-display" style="font-weight:700;font-size:1.15rem;">pH = ৭</div></div>
+            <div><span class="mini-stat-label">২৫°C-এ pOH</span><div class="digits" id="poh-val-display" style="font-weight:700;">pOH = ৭</div></div>
+            <div><span class="mini-stat-label">প্রকৃতি</span><div id="ph-nature-display" style="font-weight:600;">নিরপেক্ষ (Neutral)</div></div>
+            <div><span class="mini-stat-label">উদাহরণ</span><div id="ph-example-display">বিশুদ্ধ পানি (২৫° সে.) — ৭.০</div></div>
+          </div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>পরীক্ষায় আসে (pH অধ্যায়)</span>
+          </div>
+          <ul>
+            <li>১৯০৯ সালে ডেনিশ রসায়নবিদ এস. পি. এল. সোরেনসেন pH ধারণা দেন; 'Potenz' অর্থ ক্ষমতা।</li>
+            <li>pH ১ কমা মানে [H⁺] ১০ গুণ বেশি; pH ৩-এর দ্রবণ pH ৫-এর চেয়ে ১০০ গুণ বেশি অম্লীয় (10⁻³ বনাম 10⁻⁵ mol/L)।</li>
+            <li>মাটির আদর্শ pH ৬.০–৭.৪: অতিরিক্ত অম্লীয় হলে চুন (CaO) এবং অতিরিক্ত ক্ষারীয় হলে জিপসাম প্রয়োগ করা হয়।</li>
+            <li>মানব রক্তের pH ৭.৩৫–৭.৪৫ (মৃদু ক্ষারীয়); সীমার বাইরে গেলে Acidosis বা Alkalosis দেখা দেয়।</li>
+            <li>পাকস্থলীর পরিপাক pH ১.৫–২.০; অতিরিক্ত অম্ল প্রশমনে অ্যান্টাসিড Mg(OH)₂ বা Al(OH)₃ ব্যবহৃত হয়।</li>
+          </ul>
+        </div>
+
+        <!-- Accordions (First open by default) -->
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>বাস্তব জীবনে pH-এর ৪টি গুরুত্বপূর্ণ প্রয়োগ</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>কৃষিকাজ ও মাটি:</strong> মাটির pH ৬.০ থেকে ৭.৪-এর মধ্যে থাকলে ফসলের ফলন সবচেয়ে ভালো হয়। মাটি অতিরিক্ত অম্লীয় হলে চুন (CaO) এবং অতিরিক্ত ক্ষারীয় হলে জিপসাম প্রয়োগ করে মাটির গুণাগুণ ঠিক রাখা হয়।</p>
+              <p><strong>মানবস্বাস্থ্য:</strong> মানবদেহের রক্তের pH ৭.৩৫–৭.৪৫-এর নির্দিষ্ট সীমার বাইরে চলে গেলে মারাত্মক জটিলতা (Acidosis বা Alkalosis) সৃষ্টি হতে পারে।</p>
+              <p><strong>হজম প্রক্রিয়া:</strong> পাকস্থলীতে খাদ্য পরিপাকের জন্য উপযুক্ত pH হলো ১.৫–২.০। অম্লের মাত্রা বেড়ে গেলে অ্যান্টাসিড (Mg(OH)₂ বা Al(OH)₃) সেবনের মাধ্যমে তা প্রশমিত করা হয়।</p>
+              <p><strong>প্রসাধন ও ত্বক সুরক্ষা:</strong> মানুষের ত্বকের স্বাভাবিক pH প্রায় ৫.৫ (মৃদু অম্লীয়), যা ক্ষতিকর ব্যাকটেরিয়া ও জীবাণুর সংক্রমণ থেকে ত্বককে সুরক্ষিত রাখে।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>লগারিদমিক স্কেল ও ২৫°C-এ pH + pOH = 14 হিসাব</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <p>pH স্কেল ১০-ভিত্তিক লগারিদমিক। তাই pH ১ একক কমলে হাইড্রোজেন আয়নের ঘনমাত্রা ১০ গুণ বাড়ে, আর ২ একক কমলে ১০০ গুণ বাড়ে।</p>
+              <p>যেমন: pH ৩-এর দ্রবণে [H⁺] = 10⁻³ mol/L এবং pH ৫-এর দ্রবণে [H⁺] = 10⁻⁵ mol/L। অর্থাৎ pH ৩-এর দ্রবণ ১০০ গুণ বেশি অম্লীয়।</p>
+              <p>২৫° সেলসিয়াস তাপমাত্রায় pH + pOH = 14 হওয়ায় একটি জানা থাকলে সহজেই অন্যটি নির্ণয় করা যায়।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>মূল কথা: pH = -log₁₀[H⁺] একটি লগারিদমিক সূচক, যার ০–১৪ স্কেল কৃষি, হজম, ত্বক ও রক্তের ভারসাম্য নির্ধারণ করে।</span>
+        </div>
+      </div>
+
+      <!-- Tab 3: Indicators -->
+      <div class="tab-panel" id="panel-indicators" role="tabpanel">
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h3 class="subhead">নির্দেশক (Indicators) কী?</h3>
+            <p>যেসব রাসায়নিক পদার্থ নিজেদের বর্ণ পরিবর্তনের মাধ্যমে কোনো দ্রবণ অম্লীয়, ক্ষারীয় নাকি নিরপেক্ষ তা প্রকাশ করে এবং টাইট্রেশনের সমাপ্তি বিন্দু (End point) নির্দেশ করে, তাদেরকে অম্ল-ক্ষারক নির্দেশক বলে।</p>
+            <p>যেমন: লিটমাস, ফেনলফথ্যালিন, মিথাইল অরেঞ্জ, মিথাইল রেড ও থাইমল ব্লু।</p>
+          </div>
+          <div class="info-card">
+            <h3 class="subhead">লিটমাস পেপারের কার্যপ্রণালী</h3>
+            <p>প্রাকৃতিক লিটমাস দ্রবণের নিজস্ব বর্ণ <strong>বেগুনি (Purple)</strong>। পরীক্ষাগারে এটি দুই প্রকার কাগজ হিসেবে ব্যবহৃত হয়:</p>
+            <p><strong>নীল লিটমাস:</strong> অম্লীয় দ্রবণে লাল হয়; ক্ষারীয় বা নিরপেক্ষ দ্রবণে অপরিবর্তিত থাকে।<br><strong>লাল লিটমাস:</strong> ক্ষারীয় দ্রবণে নীল হয়; অম্লীয় বা নিরপেক্ষ দ্রবণে অপরিবর্তিত থাকে।</p>
+          </div>
+        </div>
+
+        <!-- Interactive Indicator Color Simulator -->
+        <div class="indicator-lab">
+          <h3 class="subhead">নির্দেশক বর্ণ পরিবর্তন পরীক্ষক</h3>
+          <p style="margin-top:0;">দ্রবণের মাধ্যম বেছে নিন এবং নির্দেশকগুলোর বর্ণ পরিবর্তন সরাসরি দেখুন:</p>
+          <div class="lab-controls">
+            <button type="button" class="lab-btn active" id="ind-medium-acid" onclick="setIndicatorMedium('acid', this)">অম্লীয় মাধ্যম (Acidic)</button>
+            <button type="button" class="lab-btn" id="ind-medium-neutral" onclick="setIndicatorMedium('neutral', this)">নিরপেক্ষ মাধ্যম (Neutral)</button>
+            <button type="button" class="lab-btn" id="ind-medium-base" onclick="setIndicatorMedium('base', this)">ক্ষারীয় মাধ্যম (Basic)</button>
+          </div>
+          <div class="indicator-result-grid" id="indicator-result-grid"></div>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>পরীক্ষায় আসে (নির্দেশক অধ্যায়)</span>
+          </div>
+          <ul>
+            <li>লিটমাস দ্রবণের মূল বর্ণ বেগুনি; pH পরিসর ৫.০–৮.০।</li>
+            <li>ফেনলফথ্যালিন অম্লীয় ও নিরপেক্ষ মাধ্যমে বর্ণহীন, কিন্তু ক্ষারীয় মাধ্যমে গোলাপী (pH ৮.৩–১০.০)।</li>
+            <li>থাইমল ব্লু-এর দুটি বর্ণ পরিবর্তন পরিসর আছে: ১.২–২.৮ (লাল → হলুদ) এবং ৮.০–৯.৬ (হলুদ → নীল)।</li>
+            <li>টাইট্রেশনে তীব্র এসিড + দুর্বল ক্ষারে মিথাইল অরেঞ্জ (৩.১–৪.৪); দুর্বল এসিড + তীব্র ক্ষারে ফেনলফথ্যালিন উপযুক্ত।</li>
+            <li>অলফ্যাক্টরি বা ঘ্রাণ নির্দেশকের (পেঁয়াজ, ভ্যানিলা এসেন্স, লবঙ্গ তেল) গন্ধ ক্ষারীয় দ্রবণে নষ্ট হয়ে যায়।</li>
+          </ul>
+        </div>
+
+        <!-- Accordions (First open by default) -->
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>প্রাকৃতিক, অলফ্যাক্টরি ও সর্বজনীন নির্দেশক</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>প্রাকৃতিক নির্দেশক:</strong> জবা ফুলের রস (এসিডে লালচে-গোলাপি, ক্ষারে সবুজ), হলুদের গুঁড়া (এসিডে হলুদ, ক্ষারে লালচে-বাদামি) এবং লাল বাঁধাকপির রস (এসিডে লাল, ক্ষারে সবুজ/হলুদ)।</p>
+              <p><strong>অলফ্যাক্টরি বা ঘ্রাণ নির্দেশক:</strong> পেঁয়াজ, ভ্যানিলা এসেন্স ও লবঙ্গ তেল অম্লীয় বা ক্ষারীয় মাধ্যমে গন্ধ পরিবর্তনের মাধ্যমে মাধ্যম শনাক্ত করে। ক্ষারীয় দ্রবণে এদের গন্ধ নষ্ট হয়ে যায়, কিন্তু অম্লীয় দ্রবণে গন্ধ অপরিবর্তিত থাকে।</p>
+              <p><strong>সর্বজনীন নির্দেশক (Universal Indicator):</strong> এটি একাধিক নির্দেশকের একটি সুষম মিশ্রণ, যা কোনো দ্রবণের সম্পূর্ণ pH পরিসরে (০ থেকে ১৪) বর্ণ পরিবর্তনের (Spectrum) মাধ্যমে অম্লতা বা ক্ষারত্বের সঠিক মাত্রা নির্দেশ করে।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>টাইট্রেশনে নির্দেশক নির্বাচন ও থাইমল ব্লু ব্যাখ্যা</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <p><strong>তীব্র এসিড ও তীব্র ক্ষার:</strong> যেকোনো নির্দেশক (যেমন: মিথাইল অরেঞ্জ, ফেনলফথ্যালিন) ব্যবহার করা যায়।</p>
+              <p><strong>তীব্র এসিড ও দুর্বল ক্ষার:</strong> মিথাইল অরেঞ্জ উপযুক্ত। <strong>দুর্বল এসিড ও তীব্র ক্ষার:</strong> ফেনলফথ্যালিন উপযুক্ত।</p>
+              <p><strong>দুর্বল এসিড + দুর্বল ক্ষার:</strong> প্রশমন বিন্দুর কাছে pH-এর কোনো তীক্ষ্ণ পরিবর্তন হয় না বলে এর জন্য কোনো উপযুক্ত নির্দেশক নেই।</p>
+              <p><strong>থাইমল ব্লু-এর দুটি পরিসর:</strong> প্রথমটি pH ১.২–২.৮-এ (লাল → হলুদ) এবং দ্বিতীয়টি pH ৮.০–৯.৬-এ (হলুদ → নীল); অর্থাৎ pH ২.৮ থেকে ৮.০-এর মধ্যে এটি হলুদ থাকে।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>মূল কথা: নির্দিষ্ট pH পরিসরে বর্ণ পরিবর্তনই নির্দেশকের মূল শক্তি—যা টাইট্রেশনের সমাপ্তি বিন্দু ও দ্রবণের প্রকৃতি নির্ণয় করে।</span>
+        </div>
+      </div>
+
+      <!-- Tab 4: Buffer Solution -->
+      <div class="tab-panel" id="panel-buffer" role="tabpanel">
+        <div class="two-col-grid">
+          <div class="info-card">
+            <h3 class="subhead">বাফার দ্রবণ ও বাফার ক্ষমতা</h3>
+            <p>যে দ্রবণে সামান্য পরিমাণ শক্তিশালী অ্যাসিড (H⁺) বা শক্তিশালী ক্ষার (OH⁻) যোগ করার পরও দ্রবণের pH মানের কোনো উল্লেখযোগ্য পরিবর্তন হয় না (pH অপরিবর্তিত থাকে), তাকে বাফার দ্রবণ বলে।</p>
+            <p>দ্রবণের এই pH অপরিবর্তিত রাখার ক্ষমতাকে <strong>বাফার ক্ষমতা (Buffer Capacity)</strong> বলা হয়।</p>
+          </div>
+          <div class="info-card">
+            <h3 class="subhead">প্রকারভেদ ও উদাহরণ</h3>
+            <p><strong>১. অম্লীয় বাফার (pH &lt; 7):</strong> দুর্বল অ্যাসিড + ঐ অ্যাসিড ও তীব্র ক্ষারের লবণ। উদাহরণ: CH₃COOH + CH₃COONa।</p>
+            <p><strong>২. ক্ষারীয় বাফার (pH &gt; 7):</strong> দুর্বল ক্ষার + ঐ ক্ষার ও তীব্র অ্যাসিডের লবণ। উদাহরণ: NH₄OH + NH₄Cl (বাস্তবে পানিতে অ্যামোনিয়া NH₃(aq) হিসেবে থাকে; পরীক্ষায় NH₄OH প্রচলিত)।</p>
+          </div>
+        </div>
+
+        <!-- SVG Buffer Action Mechanism Diagram -->
+        <div class="svg-diagram-wrap">
+          <h3 class="subhead">বাফার ক্রিয়া কৌশল (CH₃COOH + CH₃COONa)</h3>
+          <p style="margin-top:0;">দ্রবণে CH₃COONa → CH₃COO⁻ + Na⁺ (সম্পূর্ণ বিয়োজিত) এবং CH₃COOH ⇌ CH₃COO⁻ + H⁺ (আংশিক বিয়োজিত) অবস্থায় থাকে:</p>
+          <svg viewBox="0 0 760 215" role="img" aria-label="বাফার দ্রবণের ক্রিয়াকৌশল ডায়াগ্রাম">
+            <rect x="10" y="14" width="355" height="186" rx="10" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2"></rect>
+            <rect x="26" y="28" width="160" height="28" rx="6" fill="var(--primary)"></rect>
+            <text x="106" y="47" text-anchor="middle" fill="var(--on-primary)" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700">অ্যাসিড যোগ করলে (H⁺)</text>
+            <text x="188" y="88" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Bengali, sans-serif" font-size="16" font-weight="700">CH₃COO⁻ + H⁺ ⇌ CH₃COOH</text>
+            <line x1="36" y1="108" x2="338" y2="108" stroke="var(--outline-variant)" stroke-width="1"></line>
+            <text x="36" y="135" fill="var(--on-surface-variant)" font-family="Kalpurush, Noto Sans Bengali, sans-serif" font-size="13">যুক্ত হওয়া অতিরিক্ত H⁺ অ্যাসিটেট আয়নের</text>
+            <text x="36" y="156" fill="var(--on-surface-variant)" font-family="Kalpurush, Noto Sans Bengali, sans-serif" font-size="13">সাথে যুক্ত হয়ে অবিয়োজিত CH₃COOH তৈরি করে।</text>
+            <text x="36" y="182" fill="var(--positive)" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700">ফলাফল: মুক্ত H⁺ বাড়ে না, pH স্থির থাকে</text>
+
+            <rect x="395" y="14" width="355" height="186" rx="10" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2"></rect>
+            <rect x="411" y="28" width="160" height="28" rx="6" fill="var(--secondary)"></rect>
+            <text x="491" y="47" text-anchor="middle" fill="var(--on-primary)" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700">ক্ষার যোগ করলে (OH⁻)</text>
+            <text x="572" y="88" text-anchor="middle" fill="var(--on-surface)" font-family="Noto Sans Bengali, sans-serif" font-size="16" font-weight="700">CH₃COOH + OH⁻ ⇌ CH₃COO⁻ + H₂O</text>
+            <line x1="421" y1="108" x2="724" y2="108" stroke="var(--outline-variant)" stroke-width="1"></line>
+            <text x="421" y="135" fill="var(--on-surface-variant)" font-family="Kalpurush, Noto Sans Bengali, sans-serif" font-size="13">যুক্ত হওয়া OH⁻ অবিয়োজিত CH₃COOH-এর সাথে</text>
+            <text x="421" y="156" fill="var(--on-surface-variant)" font-family="Kalpurush, Noto Sans Bengali, sans-serif" font-size="13">বিক্রিয়া করে পানি (H₂O) ও CH₃COO⁻ তৈরি করে।</text>
+            <text x="421" y="182" fill="var(--positive)" font-family="Hind Siliguri, sans-serif" font-size="13" font-weight="700">ফলাফল: মুক্ত OH⁻ বাড়ে না, pH স্থির থাকে</text>
+          </svg>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>পরীক্ষায় আসে (বাফার অধ্যায়)</span>
+          </div>
+          <ul>
+            <li>অম্লীয় বাফার: CH₃COOH + CH₃COONa (pH &lt; 7); ক্ষারীয় বাফার: NH₄OH + NH₄Cl (pH &gt; 7)।</li>
+            <li>হেন্ডারসন-হ্যাসেলবাখ সমীকরণ: অম্লীয় বাফারে pH = pKa + log₁₀([লবণ]/[অ্যাসিড]) এবং ক্ষারীয় বাফারে pOH = pKb + log₁₀([লবণ]/[ক্ষার])।</li>
+            <li>রক্তের স্বাভাবিক pH ৭.৩৫–৭.৪৫; রক্তরসের প্রধান বাফার বাইকার্বোনেট (H₂CO₃/NaHCO₃) যা pH ৭.৪-এ স্থির রাখে।</li>
+            <li>ফসফেট বাফার (NaH₂PO₄/Na₂HPO₄) কোষের অভ্যন্তরীণ তরলের pH নিয়ন্ত্রণ করে এবং প্রোটিন বাফারে হিমোগ্লোবিন ও প্লাজমা প্রোটিন ভূমিকা রাখে।</li>
+          </ul>
+        </div>
+
+        <!-- Accordions (First open by default) -->
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>মানবদেহ ও রক্তে ৩টি বাফার সিস্টেমের ভূমিকা</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <p>মানবদেহের রক্তের স্বাভাবিক pH মান ৭.৩৫ – ৭.৪৫। রক্তে pH স্থির রাখতে প্রধানত ৩টি বাফার সিস্টেম কাজ করে:</p>
+              <p><strong>১. বাইকার্বোনেট বাফার (H₂CO₃/NaHCO₃):</strong> রক্তরসের প্রধান বাফার সিস্টেম, যা রক্তের pH মান ৭.৪-এ স্থির রাখে।</p>
+              <p><strong>২. ফসফেট বাফার (NaH₂PO₄/Na₂HPO₄):</strong> প্রধানত কোষের অভ্যন্তরীণ তরলের pH নিয়ন্ত্রণ করে।</p>
+              <p><strong>৩. প্রোটিন বাফার:</strong> রক্তের হিমোগ্লোবিন এবং প্লাজমা প্রোটিন এই বাফার হিসেবে সক্রিয় ভূমিকা পালন করে।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>হেন্ডারসন-হ্যাসেলবাখ সমীকরণ (গণনার সূত্র)</span>
+              <svg class="accordion-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-body">
+              <p>বাফার দ্রবণের pH গণনার জন্য হেন্ডারসন-হ্যাসেলবাখ সমীকরণ ব্যবহৃত হয়:</p>
+              <p><strong>অম্লীয় বাফারের ক্ষেত্রে:</strong> pH = pKa + log₁₀([লবণ]/[অ্যাসিড])</p>
+              <p><strong>ক্ষারীয় বাফারের ক্ষেত্রে:</strong> pOH = pKb + log₁₀([লবণ]/[ক্ষার]), যেখানে pH = 14 - pOH।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mul-kotha">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>মূল কথা: দুর্বল অ্যাসিড বা ক্ষার ও তার লবণের মিশ্রণ অতিরিক্ত H⁺ বা OH⁻ শোষণ করে দ্রবণ ও রক্তের pH স্থির রাখে।</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Key-Facts Tables + Live Search Box -->
+    <section class="section-card" id="tables-section" aria-labelledby="tables-heading">
+      <div class="section-header-block">
+        <h2 class="section-title" id="tables-heading">মূল তথ্যের সারণি ও তাৎক্ষণিক অনুসন্ধান</h2>
+        <span class="section-index">অংশ ০২</span>
+      </div>
+
+      <div class="search-toolbar">
+        <div class="field-group">
+          <label for="table-search-input" class="field-label">সারণির তথ্য খুঁজুন (উদাহরণ: রক্ত, মিথাইল, ৭.০, বাইকার্বোনেট)</label>
+          <input type="search" id="table-search-input" class="search-input" placeholder="পদার্থ, নির্দেশক, pH মান বা বাফারের নাম লিখুন..." oninput="filterTables()">
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearTableSearch()">অনুসন্ধান মুছুন</button>
+      </div>
+
+      <div class="table-filter-chips" role="group" aria-label="সারণি ফিল্টার">
+        <button type="button" class="jump-chip active-chip" id="tbl-filter-all" onclick="setTableFilter('all', this)">সব সারণি</button>
+        <button type="button" class="jump-chip" id="tbl-filter-ph" onclick="setTableFilter('ph', this)">পদার্থের pH মান</button>
+        <button type="button" class="jump-chip" id="tbl-filter-ind" onclick="setTableFilter('ind', this)">নির্দেশকের পরিসর</button>
+        <button type="button" class="jump-chip" id="tbl-filter-buf" onclick="setTableFilter('buf', this)">বাফার তুলনা</button>
+      </div>
+
+      <div id="tables-container">
+        <!-- Table 1: pH values -->
+        <div class="table-block" data-table-group="ph">
+          <h3 class="subhead">সারণি ১: বিভিন্ন পদার্থ / দ্রবণের pH মান ও প্রকৃতি</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>পদার্থ / দ্রবণ</th>
+                <th>pH মান</th>
+                <th>প্রকৃতি</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="পদার্থ / দ্রবণ">পাকস্থলীর অ্যাসিড (HCl)</td><td data-label="pH মান" class="digits">১.৫ – ২.০ (1.5–2.0)</td><td data-label="প্রকৃতি">তীব্র অম্লীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">লেবুর রস</td><td data-label="pH মান" class="digits">২.২ – ২.৪ (2.2–2.4)</td><td data-label="প্রকৃতি">অম্লীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">ভিনেগার / সিরকা</td><td data-label="pH মান" class="digits">২.৯ (2.9)</td><td data-label="প্রকৃতি">অম্লীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">কালো কফি</td><td data-label="pH মান" class="digits">৫.০ (5.0)</td><td data-label="প্রকৃতি">মৃদু অম্লীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">বিশুদ্ধ পানি (২৫° সে.)</td><td data-label="pH মান" class="digits">৭.০ (7.0)</td><td data-label="প্রকৃতি">নিরপেক্ষ</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">মানব রক্ত</td><td data-label="pH মান" class="digits">৭.৩৫ – ৭.৪৫ (7.35–7.45)</td><td data-label="প্রকৃতি">মৃদু ক্ষারীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">বেকিং সোডা</td><td data-label="pH মান" class="digits">৮.৫ (8.5)</td><td data-label="প্রকৃতি">ক্ষারীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">মিল্ক অব ম্যাগনেসিয়া</td><td data-label="pH মান" class="digits">১০.৫ (10.5)</td><td data-label="প্রকৃতি">তীব্র ক্ষারীয়</td></tr>
+              <tr><td data-label="পদার্থ / দ্রবণ">গৃহস্থালির অ্যামোনিয়া</td><td data-label="pH মান" class="digits">১১.৫ (11.5)</td><td data-label="প্রকৃতি">তীব্র ক্ষারীয়</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 2: Indicators -->
+        <div class="table-block" data-table-group="ind">
+          <h3 class="subhead">সারণি ২: বিভিন্ন নির্দেশকের বর্ণ পরিবর্তন ও pH পরিসর</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>নির্দেশকের নাম</th>
+                <th>অম্লীয় মাধ্যমে বর্ণ</th>
+                <th>ক্ষারীয় মাধ্যমে বর্ণ</th>
+                <th>নিরপেক্ষ মাধ্যমে বর্ণ</th>
+                <th>pH পরিসর (Range)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="নির্দেশকের নাম">লিটমাস দ্রবণ (Litmus Solution)</td>
+                <td data-label="অম্লীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-red);"></span>লাল (Red)</span></td>
+                <td data-label="ক্ষারীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-blue);"></span>নীল (Blue)</span></td>
+                <td data-label="নিরপেক্ষ মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-purple);"></span>বেগুনি (Purple)</span></td>
+                <td data-label="pH পরিসর" class="digits">৫.০ – ৮.০</td>
+              </tr>
+              <tr>
+                <td data-label="নির্দেশকের নাম">মিথাইল অরেঞ্জ (Methyl Orange)</td>
+                <td data-label="অম্লীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-pink);"></span>গোলাপী / লাল (Red/Pink)</span></td>
+                <td data-label="ক্ষারীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-yellow);"></span>হলুদ (Yellow)</span></td>
+                <td data-label="নিরপেক্ষ মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-orange);"></span>কমলা (Orange)</span></td>
+                <td data-label="pH পরিসর" class="digits">৩.১ – ৪.৪</td>
+              </tr>
+              <tr>
+                <td data-label="নির্দেশকের নাম">মিথাইল রেড (Methyl Red)</td>
+                <td data-label="অম্লীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-red);"></span>লাল (Red)</span></td>
+                <td data-label="ক্ষারীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-yellow);"></span>হলুদ (Yellow)</span></td>
+                <td data-label="নিরপেক্ষ মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-orange);"></span>কমলা (Orange)</span></td>
+                <td data-label="pH পরিসর" class="digits">৪.৪ – ৬.২</td>
+              </tr>
+              <tr>
+                <td data-label="নির্দেশকের নাম">ফেনলফথ্যালিন (Phenolphthalein)</td>
+                <td data-label="অম্লীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-clear);"></span>বর্ণহীন (Colorless)</span></td>
+                <td data-label="ক্ষারীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-pink);"></span>গোলাপী (Pink)</span></td>
+                <td data-label="নিরপেক্ষ মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-clear);"></span>বর্ণহীন (Colorless)</span></td>
+                <td data-label="pH পরিসর" class="digits">৮.৩ – ১০.০</td>
+              </tr>
+              <tr>
+                <td data-label="নির্দেশকের নাম">থাইমল ব্লু (Thymol Blue)</td>
+                <td data-label="অম্লীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-yellow);"></span>হলুদ (Yellow)</span></td>
+                <td data-label="ক্ষারীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-blue);"></span>নীল (Blue)</span></td>
+                <td data-label="নিরপেক্ষ মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-greenish);"></span>সবুজ-হলুদ (Greenish)</span></td>
+                <td data-label="pH পরিসর" class="digits">১.২ – ২.৮ / ৮.০ – ৯.৬</td>
+              </tr>
+              <tr>
+                <td data-label="নির্দেশকের নাম">সর্বজনীন নির্দেশক (Universal Indicator)</td>
+                <td data-label="অম্লীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-orange);"></span>লাল / কমলা / হলুদ</span></td>
+                <td data-label="ক্ষারীয় মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-blue);"></span>নীল / বেগুনি</span></td>
+                <td data-label="নিরপেক্ষ মাধ্যমে বর্ণ"><span class="swatch-inline"><span class="swatch-dot-sm" style="background-color: var(--swatch-green);"></span>সবুজ (Green)</span></td>
+                <td data-label="pH পরিসর" class="digits">০ – ১৪</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 3: Buffer comparison -->
+        <div class="table-block" data-table-group="buf">
+          <h3 class="subhead">সারণি ৩: অম্লীয় ও ক্ষারীয় বাফারের সারসংক্ষেপ তুলনা</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>বৈশিষ্ট্য</th>
+                <th>অম্লীয় বাফার</th>
+                <th>ক্ষারীয় বাফার</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-label="বৈশিষ্ট্য">উপাদান</td><td data-label="অম্লীয় বাফার">মৃদু অ্যাসিড + অনুরূপ অ্যাসিডের লবণ</td><td data-label="ক্ষারীয় বাফার">মৃদু ক্ষার + অনুরূপ ক্ষারের লবণ</td></tr>
+              <tr><td data-label="বৈশিষ্ট্য">pH এর মান</td><td data-label="অম্লীয় বাফার" class="digits">pH &lt; 7</td><td data-label="ক্ষারীয় বাফার" class="digits">pH &gt; 7</td></tr>
+              <tr><td data-label="বৈশিষ্ট্য">উদাহরণ</td><td data-label="অম্লীয় বাফার" class="digits">CH₃COOH + CH₃COONa</td><td data-label="ক্ষারীয় বাফার" class="digits">NH₄OH + NH₄Cl</td></tr>
+              <tr><td data-label="বৈশিষ্ট্য">গণনার সূত্র</td><td data-label="অম্লীয় বাফার" class="digits">pH = pKa + log([লবণ]/[অ্যাসিড])</td><td data-label="ক্ষারীয় বাফার" class="digits">pOH = pKb + log([লবণ]/[ক্ষার])</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="empty-state" id="table-empty-state">
+        <p style="margin:0 0 var(--space-sm);font-weight:600;">আপনার খোঁজা শব্দটির সাথে কোনো সারি মিলেনি।</p>
+        <p style="margin:0 0 var(--space-md);color:var(--on-surface-variant);">অন্য শব্দ লিখে চেষ্টা করুন অথবা অনুসন্ধান মুছে সব সারণি দেখুন।</p>
+        <button type="button" class="btn-secondary" onclick="clearTableSearch()">সব তথ্য দেখান</button>
+      </div>
+    </section>
+
+    <!-- 5. Flashcards (9 cards: 3 per section) -->
+    <section class="section-card" id="flashcards-section" aria-labelledby="flashcards-heading">
+      <div class="section-header-block">
+        <h2 class="section-title" id="flashcards-heading">দ্রুত রিভিশন ফ্ল্যাশকার্ড (ক্লিক করে উল্টান)</h2>
+        <span class="section-index">অংশ ০৩</span>
+      </div>
+
+      <div class="table-filter-chips" role="group" aria-label="ফ্ল্যাশকার্ড ফিল্টার">
+        <button type="button" class="jump-chip active-chip" onclick="filterFlashcards('all', this)">সব কার্ড (৯)</button>
+        <button type="button" class="jump-chip" onclick="filterFlashcards('ph', this)">pH ও pOH (৩)</button>
+        <button type="button" class="jump-chip" onclick="filterFlashcards('indicators', this)">নির্দেশক (৩)</button>
+        <button type="button" class="jump-chip" onclick="filterFlashcards('buffer', this)">বাফার দ্রবণ (৩)</button>
+      </div>
+
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </section>
+
+    <!-- 6. Interactive 20-MCQ Quiz -->
+    <section class="section-card" id="quiz-section" aria-labelledby="quiz-heading">
+      <div class="section-header-block">
+        <h2 class="section-title" id="quiz-heading">বিসিএস মডেল এমসিকিউ পরীক্ষা (২০টি প্রশ্ন)</h2>
+        <span class="section-index">অংশ ০৪</span>
+      </div>
+
+      <div id="quiz-active-area">
+        <div class="quiz-top-bar">
+          <span class="dossier-pill digits" id="quiz-progress-label">প্রশ্ন ১ / ২০</span>
+          <span class="section-index" id="quiz-section-badge">pH ও pOH</span>
+          <span class="dossier-meta digits" id="quiz-live-score">সঠিক: ০</span>
+        </div>
+
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+        </div>
+
+        <div class="quiz-question-card">
+          <div class="quiz-q-text" id="quiz-q-text"></div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <div class="quiz-feedback" id="quiz-feedback" role="status" aria-live="polite"></div>
+          <div class="quiz-actions">
+            <button type="button" id="quiz-prev-btn" class="btn-secondary" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-summary-panel" id="quiz-summary-panel">
+        <h3 class="subhead" style="font-size:1.35rem;margin-bottom:var(--space-xs);">পরীক্ষার চূড়ান্ত ফলাফল</h3>
+        <p id="quiz-final-verdict" style="margin-top:0;font-weight:600;"></p>
+        <div class="mini-stat" style="margin-bottom:var(--space-md);">
+          <span class="mini-stat-label">মোট প্রাপ্ত নম্বর</span>
+          <span class="mini-stat-value digits" id="quiz-final-score" style="font-size:1.5rem;">০ / ২০</span>
+        </div>
+        <h4 style="font-family:var(--font-subhead);margin:0 0 var(--space-sm);">অধ্যায়ভিত্তিক বিশ্লেষণ</h4>
+        <div class="breakdown-grid" id="quiz-breakdown-grid"></div>
+        <div class="quiz-actions" style="justify-content:flex-start;">
+          <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      তথ্যসূত্র: নোট বিজ্ঞান ও সাধারণ বিজ্ঞান সারাংশ-শিট — pH, নির্দেশক (Indicators) এবং বাফার দ্রবণ (Buffer Solution)।
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Data: pH Spectrum Explorer (0-14)
+    const phData = [
+      { ph: 0, nature: `অতি তীব্র অম্লীয়`, example: `তীব্র অম্লীয় সীমা (সর্বাধিক [H⁺])` },
+      { ph: 1, nature: `তীব্র অম্লীয়`, example: `পাকস্থলীর অ্যাসিড (HCl)-এর নিকটবর্তী (১.৫–২.০)` },
+      { ph: 2, nature: `তীব্র অম্লীয়`, example: `পাকস্থলীর অ্যাসিড (১.৫–২.০) ও লেবুর রস (২.২–২.৪)` },
+      { ph: 3, nature: `অম্লীয়`, example: `ভিনেগার / সিরকা (২.৯)` },
+      { ph: 4, nature: `অম্লীয়`, example: `মিথাইল অরেঞ্জের বর্ণ পরিবর্তন সীমা (৩.১–৪.৪)` },
+      { ph: 5, nature: `মৃদু অম্লীয়`, example: `কালো কফি (৫.০) ও মানুষের ত্বক (প্রায় ৫.৫)` },
+      { ph: 6, nature: `মৃদু অম্লীয়`, example: `মাটির আদর্শ pH পরিসরের শুরু (৬.০–৭.৪)` },
+      { ph: 7, nature: `নিরপেক্ষ (Neutral)`, example: `বিশুদ্ধ পানি (২৫° সে.) — ৭.০` },
+      { ph: 8, nature: `মৃদু ক্ষারীয়`, example: `মানব রক্ত (৭.৩৫–৭.৪৫) ও বেকিং সোডা (৮.৫)` },
+      { ph: 9, nature: `ক্ষারীয়`, example: `ফেনলফথ্যালিনের গোলাপী বর্ণ সীমা (৮.৩–১০.০)` },
+      { ph: 10, nature: `তীব্র ক্ষারীয়`, example: `মিল্ক অব ম্যাগনেসিয়া (১০.৫)` },
+      { ph: 11, nature: `তীব্র ক্ষারীয়`, example: `গৃহস্থালির অ্যামোনিয়া (১১.৫)` },
+      { ph: 12, nature: `তীব্র ক্ষারীয়`, example: `অধিক ক্ষারীয় দ্রবণ (বর্ধিত [OH⁻])` },
+      { ph: 13, nature: `অতি তীব্র ক্ষারীয়`, example: `উচ্চ ঘনমাত্রার ক্ষারীয় দ্রবণ` },
+      { ph: 14, nature: `সর্বোচ্চ ক্ষারীয় সীমা`, example: `pH + pOH = 14 (২৫°C তাপমাত্রায়)` }
+    ];
+
+    // Data: Indicator Simulator
+    const indicatorLabData = [
+      {
+        name: `নীল লিটমাস পেপার`,
+        acid: { text: `লাল বর্ণ`, color: `var(--swatch-red)` },
+        neutral: { text: `অপরিবর্তিত (নীল)`, color: `var(--swatch-blue)` },
+        base: { text: `অপরিবর্তিত (নীল)`, color: `var(--swatch-blue)` }
+      },
+      {
+        name: `লাল লিটমাস পেপার`,
+        acid: { text: `অপরিবর্তিত (লাল)`, color: `var(--swatch-red)` },
+        neutral: { text: `অপরিবর্তিত (লাল)`, color: `var(--swatch-red)` },
+        base: { text: `নীল বর্ণ`, color: `var(--swatch-blue)` }
+      },
+      {
+        name: `লিটমাস দ্রবণ (৫.০–৮.০)`,
+        acid: { text: `লাল (Red)`, color: `var(--swatch-red)` },
+        neutral: { text: `বেগুনি (Purple)`, color: `var(--swatch-purple)` },
+        base: { text: `নীল (Blue)`, color: `var(--swatch-blue)` }
+      },
+      {
+        name: `মিথাইল অরেঞ্জ (৩.১–৪.৪)`,
+        acid: { text: `গোলাপী / লাল`, color: `var(--swatch-pink)` },
+        neutral: { text: `কমলা (Orange)`, color: `var(--swatch-orange)` },
+        base: { text: `হলুদ (Yellow)`, color: `var(--swatch-yellow)` }
+      },
+      {
+        name: `মিথাইল রেড (৪.৪–৬.২)`,
+        acid: { text: `লাল (Red)`, color: `var(--swatch-red)` },
+        neutral: { text: `কমলা (Orange)`, color: `var(--swatch-orange)` },
+        base: { text: `হলুদ (Yellow)`, color: `var(--swatch-yellow)` }
+      },
+      {
+        name: `ফেনলফথ্যালিন (৮.৩–১০.০)`,
+        acid: { text: `বর্ণহীন`, color: `var(--swatch-clear)` },
+        neutral: { text: `বর্ণহীন`, color: `var(--swatch-clear)` },
+        base: { text: `গোলাপী (Pink)`, color: `var(--swatch-pink)` }
+      },
+      {
+        name: `জবা ফুলের রস (প্রাকৃতিক)`,
+        acid: { text: `লালচে-গোলাপি`, color: `var(--swatch-pink)` },
+        neutral: { text: `স্বাভাবিক বর্ণ`, color: `var(--swatch-red)` },
+        base: { text: `সবুজ`, color: `var(--swatch-green)` }
+      },
+      {
+        name: `হলুদের গুঁড়া (প্রাকৃতিক)`,
+        acid: { text: `হলুদ`, color: `var(--swatch-yellow)` },
+        neutral: { text: `হলুদ`, color: `var(--swatch-yellow)` },
+        base: { text: `লালচে-বাদামি`, color: `var(--swatch-brown)` }
+      }
+    ];
+
+    // Data: Flashcards (3 per section = 9 total)
+    const flashcardsData = [
+      {
+        id: `fc-1`,
+        category: `ph`,
+        catLabel: `pH ও pOH`,
+        q: `pH ধারণার প্রবর্তক কে এবং 'p' ও 'H'-এর অর্থ কী?`,
+        a: `১৯০৯ সালে ডেনিশ রসায়নবিদ এস. পি. এল. সোরেনসেন। 'p' হলো জার্মান শব্দ 'Potenz' (ক্ষমতা বা Power) এবং 'H' হলো হাইড্রোজেন আয়ন (H⁺)।`
+      },
+      {
+        id: `fc-2`,
+        category: `ph`,
+        catLabel: `pH ও pOH`,
+        q: `মানবদেহের রক্ত, পাকস্থলী ও ত্বকের স্বাভাবিক pH কত?`,
+        a: `মানব রক্ত: ৭.৩৫–৭.৪৫ (মৃদু ক্ষারীয়); পাকস্থলীর অ্যাসিড (HCl): ১.৫–২.০ (তীব্র অম্লীয়); ত্বক: প্রায় ৫.৫ (মৃদু অম্লীয়)।`
+      },
+      {
+        id: `fc-3`,
+        category: `ph`,
+        catLabel: `pH ও pOH`,
+        q: `কৃষিতে মাটির আদর্শ pH কত এবং অম্লীয় বা ক্ষারীয় মাটিতে কী দেওয়া হয়?`,
+        a: `আদর্শ pH ৬.০–৭.৪। অতিরিক্ত অম্লীয় হলে চুন (CaO) এবং অতিরিক্ত ক্ষারীয় হলে জিপসাম প্রয়োগ করে গুণাগুণ ঠিক রাখা হয়।`
+      },
+      {
+        id: `fc-4`,
+        category: `indicators`,
+        catLabel: `নির্দেশক`,
+        q: `লিটমাস দ্রবণের মূল বর্ণ কী এবং নীল ও লাল লিটমাস পেপার কীভাবে কাজ করে?`,
+        a: `মূল বর্ণ বেগুনি (pH ৫.০–৮.০)। নীল লিটমাস অম্লীয় দ্রবণে লাল হয়; লাল লিটমাস ক্ষারীয় দ্রবণে নীল হয়। নিরপেক্ষ দ্রবণে বর্ণ বদলায় না।`
+      },
+      {
+        id: `fc-5`,
+        category: `indicators`,
+        catLabel: `নির্দেশক`,
+        q: `টাইট্রেশনে তীব্র-দুর্বল এসিড ও ক্ষারের জন্য উপযুক্ত নির্দেশক কোনগুলো?`,
+        a: `তীব্র এসিড + তীব্র ক্ষার: যেকোনো নির্দেশক; তীব্র এসিড + দুর্বল ক্ষার: মিথাইল অরেঞ্জ (৩.১–৪.৪); দুর্বল এসিড + তীব্র ক্ষার: ফেনলফথ্যালিন (৮.৩–১০.০)।`
+      },
+      {
+        id: `fc-6`,
+        category: `indicators`,
+        catLabel: `নির্দেশক`,
+        q: `থাইমল ব্লু, সর্বজনীন নির্দেশক এবং ঘ্রাণ নির্দেশকের বিশেষ বৈশিষ্ট্য কী?`,
+        a: `থাইমল ব্লু-এর দুটি পরিসর (১.২–২.৮ ও ৮.০–৯.৬)। সর্বজনীন নির্দেশক ০–১৪ পরিসরে বর্ণ দেখায়। ঘ্রাণ নির্দেশক (পেঁয়াজ, ভ্যানিলা, লবঙ্গ তেল) ক্ষারে গন্ধ হারায়।`
+      },
+      {
+        id: `fc-7`,
+        category: `buffer`,
+        catLabel: `বাফার দ্রবণ`,
+        q: `অম্লীয় ও ক্ষারীয় বাফার দ্রবণের গঠন ও প্রচলিত উদাহরণ কী?`,
+        a: `অম্লীয় বাফার (pH < 7): দুর্বল অ্যাসিড + তার লবণ (CH₃COOH + CH₃COONa)। ক্ষারীয় বাফার (pH > 7): দুর্বল ক্ষার + তার লবণ (NH₄OH + NH₄Cl)।`
+      },
+      {
+        id: `fc-8`,
+        category: `buffer`,
+        catLabel: `বাফার দ্রবণ`,
+        q: `হেন্ডারসন-হ্যাসেলবাখ সমীকরণ দুটি লেখো।`,
+        a: `অম্লীয় বাফার: pH = pKa + log₁₀([লবণ]/[অ্যাসিড])। ক্ষারীয় বাফার: pOH = pKb + log₁₀([লবণ]/[ক্ষার]), যেখানে pH = 14 - pOH।`
+      },
+      {
+        id: `fc-9`,
+        category: `buffer`,
+        catLabel: `বাফার দ্রবণ`,
+        q: `মানবদেহের রক্তে pH স্থির রাখতে কোন ৩টি বাফার সিস্টেম কাজ করে?`,
+        a: `১) বাইকার্বোনেট বাফার (H₂CO₃/NaHCO₃ — রক্তরসের প্রধান বাফার, pH ৭.৪); ২) ফসফেট বাফার (NaH₂PO₄/Na₂HPO₄ — কোষের অভ্যন্তরে); ৩) প্রোটিন বাফার (হিমোগ্লোবিন ও প্লাজমা প্রোটিন)।`
+      }
+    ];
+
+    // Data: 20 MCQs (7 pH + 7 Indicators + 6 Buffer = 20)
+    const quizQuestions = [
+      // pH (7)
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `'pH' শব্দের 'p' অক্ষরটি কোন জার্মান শব্দ থেকে নেওয়া হয়েছে, যার অর্থ ক্ষমতা?`,
+        options: [`Potenz`, `Proton`, `Plasma`, `Potential`],
+        correct: 0,
+        explanation: `'p' এসেছে জার্মান শব্দ 'Potenz' থেকে, যার অর্থ ক্ষমতা বা Power, এবং 'H' অর্থ হাইড্রোজেন আয়ন (H⁺)।`
+      },
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `কত সালে ডেনিশ রসায়নবিদ এস. পি. এল. সোরেনসেন সর্বপ্রথম pH ধারণার অবতারণা করেন?`,
+        options: [`১৮৯৯ সালে`, `১৯০৯ সালে`, `১৯১৯ সালে`, `১৯২৯ সালে`],
+        correct: 1,
+        explanation: `১৯০৯ সালে ডেনিশ রসায়নবিদ এস. পি. এল. সোরেনসেন (S. P. L. Sorensen) সর্বপ্রথম pH ধারণার অবতারণা করেন।`
+      },
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `pH ৩-এর একটি দ্রবণে H⁺ আয়নের ঘনমাত্রা pH ৫-এর দ্রবণের চেয়ে কত গুণ বেশি?`,
+        options: [`২ গুণ`, `১০ গুণ`, `১০০ গুণ`, `১০০০ গুণ`],
+        correct: 2,
+        explanation: `pH স্কেল লগারিদমিক; pH ১ কমা মানে [H⁺] ১০ গুণ বাড়ে। তাই pH ৩ (10⁻³ mol/L) দ্রবণ pH ৫ (10⁻⁵ mol/L)-এর চেয়ে ১০০ গুণ বেশি অম্লীয়।`
+      },
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `২৫° সেলসিয়াস তাপমাত্রায় বিশুদ্ধ পানি ও মানব রক্তের স্বাভাবিক pH মান যথাক্রমে কত?`,
+        options: [`৭.০ এবং ৭.৩৫–৭.৪৫`, `৬.৫ এবং ৭.০`, `৭.০ এবং ৮.৫`, `৫.৫ এবং ৭.৩৫–৭.৪৫`],
+        correct: 0,
+        explanation: `২৫° সে. তাপমাত্রায় বিশুদ্ধ পানির pH ৭.০ (নিরপেক্ষ) এবং মানব রক্তের pH ৭.৩৫–৭.৪৫ (মৃদু ক্ষারীয়)।`
+      },
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `কৃষিকাজে মাটি অতিরিক্ত অম্লীয় ও অতিরিক্ত ক্ষারীয় হলে যথাক্রমে কী প্রয়োগ করা হয়?`,
+        options: [`জিপসাম ও চুন (CaO)`, `ইউরিয়া ও পটাশ`, `চুন (CaO) ও অ্যামোনিয়া`, `চুন (CaO) ও জিপসাম`],
+        correct: 3,
+        explanation: `মাটির আদর্শ pH ৬.০–৭.৪। অতিরিক্ত অম্লীয় হলে চুন (CaO) এবং অতিরিক্ত ক্ষারীয় হলে জিপসাম প্রয়োগ করে গুণাগুণ ঠিক রাখা হয়।`
+      },
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `মানুষের ত্বকের স্বাভাবিক pH প্রায় কত, যা ক্ষতিকর ব্যাকটেরিয়া থেকে ত্বককে সুরক্ষা দেয়?`,
+        options: [`৭.০`, `৫.৫`, `৮.৫`, `২.৯`],
+        correct: 1,
+        explanation: `মানুষের ত্বকের স্বাভাবিক pH প্রায় ৫.৫ (মৃদু অম্লীয়), যা ক্ষতিকর ব্যাকটেরিয়া ও জীবাণুর সংক্রমণ থেকে ত্বককে সুরক্ষিত রাখে।`
+      },
+      {
+        section: `ph`,
+        sectionLabel: `pH ও pOH`,
+        q: `২৫°C তাপমাত্রায় কোনো দ্রবণের pOH মান ৪ হলে দ্রবণটির pH মান কত?`,
+        options: [`৪`, `৭`, `১০`, `১৪`],
+        correct: 2,
+        explanation: `২৫° সেলসিয়াস তাপমাত্রায় pH + pOH = 14। সুতরাং pOH = 4 হলে pH = 14 - 4 = 10।`
+      },
+      // Indicators (7)
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `প্রাকৃতিক লিটমাস দ্রবণের নিজস্ব বর্ণ কী এবং অম্লীয় দ্রবণে নীল লিটমাস পেপার কী বর্ণ ধারণ করে?`,
+        options: [`বেগুনি ও লাল`, `নীল ও বেগুনি`, `লাল ও নীল`, `সবুজ ও লাল`],
+        correct: 0,
+        explanation: `প্রাকৃতিক লিটমাস দ্রবণের নিজস্ব বর্ণ বেগুনি (Purple)। অম্লীয় দ্রবণে নীল লিটমাস পেপার লাল বর্ণ ধারণ করে।`
+      },
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `ফেনলফথ্যালিন (Phenolphthalein)-এর বর্ণ পরিবর্তনের pH পরিসর কত?`,
+        options: [`৩.১ – ৪.৪`, `৮.৩ – ১০.০`, `৪.৪ – ৬.২`, `৫.০ – ৮.০`],
+        correct: 1,
+        explanation: `ফেনলফথ্যালিনের pH পরিসর ৮.৩–১০.০; এটি অম্লীয় ও নিরপেক্ষ মাধ্যমে বর্ণহীন এবং ক্ষারীয় মাধ্যমে গোলাপী বর্ণ দেখায়।`
+      },
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `নিচের কোন নির্দেশকটির দুটি আলাদা pH পরিসরে বর্ণ পরিবর্তন ঘটে?`,
+        options: [`মিথাইল অরেঞ্জ`, `মিথাইল রেড`, `ফেনলফথ্যালিন`, `থাইমল ব্লু`],
+        correct: 3,
+        explanation: `থাইমল ব্লু-এর দুটি আলাদা পরিসরে বর্ণ পরিবর্তন হয়: ১.২–২.৮ (লাল → হলুদ) এবং ৮.০–৯.৬ (হলুদ → নীল)।`
+      },
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `তীব্র এসিড ও দুর্বল ক্ষারের টাইট্রেশনে কোন নির্দেশকটি উপযুক্ত?`,
+        options: [`ফেনলফথ্যালিন`, `মিথাইল অরেঞ্জ`, `লিটমাস`, `হলুদের গুঁড়া`],
+        correct: 1,
+        explanation: `তীব্র এসিড ও দুর্বল ক্ষারের টাইট্রেশনে মিথাইল অরেঞ্জ (pH পরিসর ৩.১–৪.৪) উপযুক্ত।`
+      },
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `দুর্বল এসিড ও তীব্র ক্ষারের টাইট্রেশনে কোন নির্দেশক ব্যবহার করা উপযুক্ত?`,
+        options: [`মিথাইল অরেঞ্জ`, `মিথাইল রেড`, `ফেনলফথ্যালিন`, `কোনো নির্দেশক নেই`],
+        correct: 2,
+        explanation: `দুর্বল এসিড ও তীব্র ক্ষারের টাইট্রেশনে ফেনলফথ্যালিন উপযুক্ত (আর দুর্বল এসিড + দুর্বল ক্ষারে কোনো উপযুক্ত নির্দেশক নেই)।`
+      },
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `নিচের কোনটি একটি অলফ্যাক্টরি বা ঘ্রাণ নির্দেশক, যার গন্ধ ক্ষারীয় দ্রবণে নষ্ট হয়ে যায়?`,
+        options: [`ভ্যানিলা এসেন্স`, `লাল বাঁধাকপির রস`, `জবা ফুলের রস`, `থাইমল ব্লু`],
+        correct: 0,
+        explanation: `পেঁয়াজ, ভ্যানিলা এসেন্স এবং লবঙ্গ তেল হলো অলফ্যাক্টরি নির্দেশক। ক্ষারীয় দ্রবণে এদের গন্ধ নষ্ট হয়ে যায়, কিন্তু অম্লীয় দ্রবণে অপরিবর্তিত থাকে।`
+      },
+      {
+        section: `indicators`,
+        sectionLabel: `নির্দেশক`,
+        q: `প্রাকৃতিক নির্দেশক হিসেবে হলুদের গুঁড়া ক্ষারীয় মাধ্যমে কী বর্ণ ধারণ করে?`,
+        options: [`সবুজ`, `নীল`, `হলুদ`, `লালচে-বাদামি`],
+        correct: 3,
+        explanation: `হলুদের গুঁড়া এসিডে হলুদ থাকে এবং ক্ষারে লালচে-বাদামি বর্ণ দেখায়। জবা ফুলের রস ক্ষারে সবুজ বর্ণ দেখায়।`
+      },
+      // Buffer (6)
+      {
+        section: `buffer`,
+        sectionLabel: `বাফার দ্রবণ`,
+        q: `নিচের কোন মিশ্রণটি একটি অম্লীয় বাফার দ্রবণের উদাহরণ?`,
+        options: [`CH₃COOH + CH₃COONa`, `NH₄OH + NH₄Cl`, `HCl + NaCl`, `NaOH + Na₂SO₄`],
+        correct: 0,
+        explanation: `দুর্বল অ্যাসিড CH₃COOH এবং তার লবণ CH₃COONa-এর মিশ্রণ একটি অম্লীয় বাফার দ্রবণ (pH < 7)।`
+      },
+      {
+        section: `buffer`,
+        sectionLabel: `বাফার দ্রবণ`,
+        q: `ক্ষারীয় বাফার দ্রবণের pH মান সাধারণত কোন সীমায় থাকে?`,
+        options: [`pH < 7`, `pH > 7`, `pH = 7`, `pH = 0`],
+        correct: 1,
+        explanation: `ক্ষারীয় বাফার দ্রবণের (যেমন NH₄OH + NH₄Cl) pH মান ৭-এর বেশি (pH > 7) হয়।`
+      },
+      {
+        section: `buffer`,
+        sectionLabel: `বাফার দ্রবণ`,
+        q: `CH₃COOH + CH₃COONa বাফার দ্রবণে সামান্য শক্তিশালী অ্যাসিড (H⁺) যোগ করলে অতিরিক্ত H⁺ কোনটির সাথে যুক্ত হয়ে pH স্থির রাখে?`,
+        options: [`Na⁺ আয়ন`, `H₂O অণু`, `CH₃COO⁻ আয়ন`, `CH₃COOH অণু`],
+        correct: 2,
+        explanation: `অতিরিক্ত H⁺ আয়ন দ্রবণে উপস্থিত প্রচুর অ্যাসিটেট আয়ন (CH₃COO⁻)-এর সাথে যুক্ত হয়ে অবিয়োজিত দুর্বল অ্যাসিড CH₃COOH উৎপন্ন করে।`
+      },
+      {
+        section: `buffer`,
+        sectionLabel: `বাফার দ্রবণ`,
+        q: `হেন্ডারসন-হ্যাসেলবাখ সমীকরণ অনুযায়ী অম্লীয় বাফার দ্রবণের pH নির্ণয়ের সূত্র কোনটি?`,
+        options: [
+          `pH = pKa + log₁₀([লবণ]/[অ্যাসিড])`,
+          `pH = pKb + log₁₀([লবণ]/[ক্ষার])`,
+          `pH = pKa - log₁₀([লবণ]/[অ্যাসিড])`,
+          `pH = 14 + pOH`
+        ],
+        correct: 0,
+        explanation: `অম্লীয় বাফারের ক্ষেত্রে হেন্ডারসন-হ্যাসেলবাখ সমীকরণ হলো pH = pKa + log₁₀([লবণ]/[অ্যাসিড])।`
+      },
+      {
+        section: `buffer`,
+        sectionLabel: `বাফার দ্রবণ`,
+        q: `মানবদেহের রক্তরসের প্রধান বাফার সিস্টেম কোনটি, যা রক্তের pH মান ৭.৪-এ স্থির রাখে?`,
+        options: [`ফসফেট বাফার`, `বাইকার্বোনেট বাফার`, `প্রোটিন বাফার`, `অ্যাসিটেট বাফার`],
+        correct: 1,
+        explanation: `বাইকার্বোনেট বাফার (H₂CO₃/NaHCO₃) রক্তরসের প্রধান বাফার সিস্টেম, যা রক্তের pH মান ৭.৪-এ স্থির রাখে।`
+      },
+      {
+        section: `buffer`,
+        sectionLabel: `বাফার দ্রবণ`,
+        q: `কোষের অভ্যন্তরীণ তরলের pH নিয়ন্ত্রণে প্রধানত কোন বাফার সিস্টেমটি কাজ করে?`,
+        options: [`বাইকার্বোনেট বাফার`, `অ্যামোনিয়াম বাফার`, `প্রোটিন বাফার`, `ফসফেট বাফার`],
+        correct: 3,
+        explanation: `ফসফেট বাফার (NaH₂PO₄/Na₂HPO₄) প্রধানত কোষের অভ্যন্তরীণ তরলের pH নিয়ন্ত্রণ করে।`
+      }
+    ];
+
+    // App State
+    let appState = {
+      theme: `light`,
+      activeTab: `summary`,
+      selectedPh: 7,
+      indMedium: `acid`,
+      tableFilter: `all`,
+      flashcardFilter: `all`,
+      flippedCards: [],
+      quizIndex: 0,
+      quizAnswers: [], // array of { qIndex, selected, isCorrect, section }
+      quizCompleted: false
+    };
+
+    const bengaliDigits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    const optionLetters = [`ক`, `খ`, `গ`, `ঘ`];
+
+    function toBn(num) {
+      return String(num).replace(/\d/g, function (d) { return bengaliDigits[Number(d)]; });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if storage unavailable
+        }
+      }
+    }
+
+    // Theme Toggle
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const labelEl = document.getElementById(`theme-toggle-label`);
+      if (labelEl) {
+        labelEl.textContent = appState.theme === `dark` ? `হালকা মোড` : `গাঢ় মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      persistState();
+    }
+
+    // Scroll Progress Bar
+    function updateScrollProgress() {
+      const fill = document.getElementById(`scroll-progress-fill`);
+      if (!fill) return;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+      fill.style.width = `${pct}%`;
+    }
+
+    // Sticky Chips & Tabs
+    function highlightChip(chipEl) {
+      const allChips = document.querySelectorAll(`.sticky-nav .jump-chip`);
+      allChips.forEach(function (c) { c.classList.remove(`active-chip`); });
+      if (chipEl) chipEl.classList.add(`active-chip`);
+    }
+
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      const tabs = [`summary`, `ph`, `indicators`, `buffer`];
+      tabs.forEach(function (t) {
+        const btn = document.getElementById(`tab-btn-${t}`);
+        const panel = document.getElementById(`panel-${t}`);
+        if (btn) {
+          const isActive = t === tabName;
+          btn.classList.toggle(`active`, isActive);
+          btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+        }
+        if (panel) {
+          panel.classList.toggle(`active`, t === tabName);
+        }
+      });
+      persistState();
+    }
+
+    function jumpToStudyTab(tabName, chipEl) {
+      highlightChip(chipEl);
+      switchTab(tabName);
+    }
+
+    // Accordions
+    function toggleAccordion(btnEl) {
+      if (!btnEl) return;
+      const item = btnEl.closest(`.accordion-item`);
+      if (!item) return;
+      const willOpen = !item.classList.contains(`open`);
+      item.classList.toggle(`open`, willOpen);
+      btnEl.setAttribute(`aria-expanded`, willOpen ? `true` : `false`);
+    }
+
+    // pH Spectrum Explorer
+    function renderPhSpectrum() {
+      const grid = document.getElementById(`ph-bar-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      phData.forEach(function (item) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `ph-cell` + (item.ph === appState.selectedPh ? ` selected-ph` : ``);
+        btn.setAttribute(`data-ph`, String(item.ph));
+        btn.setAttribute(`aria-label`, `pH ${toBn(item.ph)}`);
+        btn.textContent = toBn(item.ph);
+        btn.onclick = function () { selectPhValue(item.ph); };
+        grid.appendChild(btn);
+      });
+      updatePhReadout(appState.selectedPh);
+    }
+
+    function selectPhValue(val) {
+      appState.selectedPh = val;
+      const cells = document.querySelectorAll(`.ph-cell`);
+      cells.forEach(function (c) {
+        c.classList.toggle(`selected-ph`, Number(c.getAttribute(`data-ph`)) === val);
+      });
+      updatePhReadout(val);
+      persistState();
+    }
+
+    function updatePhReadout(val) {
+      const info = phData[val] || phData[7];
+      const phEl = document.getElementById(`ph-val-display`);
+      const pohEl = document.getElementById(`poh-val-display`);
+      const natEl = document.getElementById(`ph-nature-display`);
+      const exEl = document.getElementById(`ph-example-display`);
+      if (phEl) phEl.textContent = `pH = ${toBn(info.ph)}`;
+      if (pohEl) pohEl.textContent = `pOH = ${toBn(14 - info.ph)}`;
+      if (natEl) natEl.textContent = info.nature;
+      if (exEl) exEl.textContent = info.example;
+    }
+
+    // Indicator Simulator
+    function setIndicatorMedium(medium, btnEl) {
+      appState.indMedium = medium;
+      const btns = document.querySelectorAll(`.lab-btn`);
+      btns.forEach(function (b) { b.classList.remove(`active`); });
+      if (btnEl) {
+        btnEl.classList.add(`active`);
+      } else {
+        const fallbackBtn = document.getElementById(`ind-medium-${medium}`);
+        if (fallbackBtn) fallbackBtn.classList.add(`active`);
+      }
+      renderIndicatorLab();
+      persistState();
+    }
+
+    function renderIndicatorLab() {
+      const grid = document.getElementById(`indicator-result-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      const med = appState.indMedium || `acid`;
+      indicatorLabData.forEach(function (ind) {
+        const stateInfo = ind[med] || ind.acid;
+        const card = document.createElement(`div`);
+        card.className = `ind-card`;
+        card.innerHTML = `<span class="color-dot" style="background-color:${stateInfo.color};"></span>
+          <div>
+            <div style="font-family:var(--font-label);font-weight:700;font-size:0.88rem;">${ind.name}</div>
+            <div style="font-size:0.9rem;color:var(--on-surface-variant);">${stateInfo.text}</div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // Tables Filter & Search
+    function setTableFilter(group, btnEl) {
+      appState.tableFilter = group;
+      const chips = document.querySelectorAll(`#tables-section .table-filter-chips .jump-chip`);
+      chips.forEach(function (c) { c.classList.remove(`active-chip`); });
+      if (btnEl) btnEl.classList.add(`active-chip`);
+      filterTables();
+      persistState();
+    }
+
+    function clearTableSearch() {
+      const input = document.getElementById(`table-search-input`);
+      if (input) input.value = ``;
+      const allBtn = document.getElementById(`tbl-filter-all`);
+      setTableFilter(`all`, allBtn);
+    }
+
+    function filterTables() {
+      const input = document.getElementById(`table-search-input`);
+      const query = input ? input.value.trim().toLowerCase() : ``;
+      const blocks = document.querySelectorAll(`.table-block`);
+      let totalVisibleRows = 0;
+
+      blocks.forEach(function (block) {
+        const group = block.getAttribute(`data-table-group`);
+        const groupMatches = appState.tableFilter === `all` || appState.tableFilter === group;
+        if (!groupMatches) {
+          block.style.display = `none`;
+          return;
+        }
+        const rows = block.querySelectorAll(`tbody tr`);
+        let blockVisibleRows = 0;
+        rows.forEach(function (row) {
+          const text = row.textContent.toLowerCase();
+          const matches = !query || text.indexOf(query) !== -1;
+          row.style.display = matches ? `` : `none`;
+          if (matches) {
+            blockVisibleRows += 1;
+            totalVisibleRows += 1;
+          }
+        });
+        block.style.display = blockVisibleRows > 0 ? `` : `none`;
+      });
+
+      const emptyEl = document.getElementById(`table-empty-state`);
+      if (emptyEl) {
+        emptyEl.style.display = totalVisibleRows === 0 ? `block` : `none`;
+      }
+    }
+
+    // Flashcards
+    function filterFlashcards(category, btnEl) {
+      appState.flashcardFilter = category;
+      const chips = document.querySelectorAll(`#flashcards-section .table-filter-chips .jump-chip`);
+      chips.forEach(function (c) { c.classList.remove(`active-chip`); });
+      if (btnEl) btnEl.classList.add(`active-chip`);
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleFlashcard(cardId) {
+      const idx = appState.flippedCards.indexOf(cardId);
+      const cardEl = document.getElementById(cardId);
+      if (cardEl) {
+        cardEl.classList.toggle(`flipped`);
+      }
+      if (idx === -1) {
+        appState.flippedCards.push(cardId);
+      }
+      updateLearnedCounter();
+      persistState();
+    }
+
+    function updateLearnedCounter() {
+      const counterEl = document.getElementById(`learned-counter`);
+      if (counterEl) {
+        counterEl.textContent = `${toBn(appState.flippedCards.length)} / ৯টি আয়ত্ত`;
+      }
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcard-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      const items = flashcardsData.filter(function (fc) {
+        return appState.flashcardFilter === `all` || fc.category === appState.flashcardFilter;
+      });
+      items.forEach(function (fc) {
+        const card = document.createElement(`div`);
+        const isFlipped = appState.flippedCards.indexOf(fc.id) !== -1;
+        card.className = `flashcard` + (isFlipped ? ` flipped` : ``);
+        card.id = fc.id;
+        card.setAttribute(`role`, `button`);
+        card.setAttribute(`tabindex`, `0`);
+        card.setAttribute(`aria-label`, `${fc.q} — উত্তর দেখতে ক্লিক করুন`);
+        card.onclick = function () { toggleFlashcard(fc.id); };
+        card.onkeydown = function (e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            toggleFlashcard(fc.id);
+          }
+        };
+        card.innerHTML = `<div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <span class="flashcard-tag">${fc.catLabel}</span>
+            <div class="flashcard-q">${fc.q}</div>
+            <div class="flashcard-hint">
+              <span>উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="flashcard-tag">${fc.catLabel} · উত্তর</span>
+            <div class="flashcard-a">${fc.a}</div>
+            <div class="flashcard-hint">
+              <span>আবার প্রশ্নে ফিরতে ক্লিক করুন</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+          </div>
+        </div>`;
+        grid.appendChild(card);
+      });
+      updateLearnedCounter();
+    }
+
+    // 20-MCQ Quiz Engine
+    function renderQuizQuestion() {
+      const activeArea = document.getElementById(`quiz-active-area`);
+      const summaryPanel = document.getElementById(`quiz-summary-panel`);
+      if (!activeArea || !summaryPanel) return;
+
+      if (appState.quizCompleted || appState.quizIndex >= quizQuestions.length) {
+        showQuizSummary();
+        return;
+      }
+
+      activeArea.style.display = `block`;
+      summaryPanel.classList.remove(`show`);
+
+      const qIdx = appState.quizIndex;
+      const item = quizQuestions[qIdx];
+      const total = quizQuestions.length;
+      const correctCount = appState.quizAnswers.filter(function (a) { return a.isCorrect; }).length;
+
+      const progLabel = document.getElementById(`quiz-progress-label`);
+      const secBadge = document.getElementById(`quiz-section-badge`);
+      const liveScore = document.getElementById(`quiz-live-score`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const qText = document.getElementById(`quiz-q-text`);
+      const optBox = document.getElementById(`quiz-options`);
+      const fbBox = document.getElementById(`quiz-feedback`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      var sciPrevBtn = document.getElementById('quiz-prev-btn');
+      if (sciPrevBtn) sciPrevBtn.disabled = (appState.quizIndex === 0);
+
+      if (progLabel) progLabel.textContent = `প্রশ্ন ${toBn(qIdx + 1)} / ${toBn(total)}`;
+      if (secBadge) secBadge.textContent = item.sectionLabel;
+      if (liveScore) liveScore.textContent = `সঠিক: ${toBn(correctCount)}`;
+      if (progFill) progFill.style.width = `${((qIdx + 1) / total) * 100}%`;
+      if (qText) qText.textContent = `${toBn(qIdx + 1)}. ${item.q}`;
+
+      const existingAns = appState.quizAnswers.find(function (a) { return a.qIndex === qIdx; });
+
+      if (optBox) {
+        optBox.innerHTML = ``;
+        item.options.forEach(function (optText, idx) {
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `quiz-opt-btn`;
+          if (existingAns) {
+            btn.disabled = true;
+            if (idx === item.correct) btn.classList.add(`opt-correct`);
+            else if (idx === existingAns.selected && !existingAns.isCorrect) btn.classList.add(`opt-wrong`);
+          }
+          btn.onclick = function () { selectQuizOption(idx); };
+          btn.innerHTML = `<span class="opt-letter">${optionLetters[idx]}</span><span>${optText}</span>`;
+          optBox.appendChild(btn);
+        });
+      }
+
+      if (fbBox) {
+        if (existingAns) {
+          fbBox.className = `quiz-feedback show ` + (existingAns.isCorrect ? `fb-ok` : `fb-err`);
+          fbBox.innerHTML = `<strong>${existingAns.isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর।`}</strong> ${item.explanation}`;
+        } else {
+          fbBox.className = `quiz-feedback`;
+          fbBox.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !existingAns;
+        nextBtn.textContent = qIdx === total - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+      updateHeaderQuizScore();
+    }
+
+    function selectQuizOption(selectedIdx) {
+      const qIdx = appState.quizIndex;
+      const already = appState.quizAnswers.find(function (a) { return a.qIndex === qIdx; });
+      if (already) return;
+
+      const item = quizQuestions[qIdx];
+      const isCorrect = selectedIdx === item.correct;
+      appState.quizAnswers.push({
+        qIndex: qIdx,
+        selected: selectedIdx,
+        isCorrect: isCorrect,
+        section: item.section
+      });
+      renderQuizQuestion();
+      persistState();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < quizQuestions.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizCompleted = true;
+      }
+      renderQuizQuestion();
+      persistState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizCompleted) { appState.quizCompleted = false; }
+      else if (appState.quizIndex >= quizQuestions.length) { appState.quizIndex = quizQuestions.length - 1; }
+      else if (appState.quizIndex > 0) { appState.quizIndex--; }
+      else { return; }
+      renderQuizQuestion();
+      persistState();
+    }
+
+
+    function updateHeaderQuizScore() {
+      const correctCount = appState.quizAnswers.filter(function (a) { return a.isCorrect; }).length;
+      const hdrScore = document.getElementById(`header-quiz-score`);
+      if (hdrScore) {
+        hdrScore.textContent = `${toBn(correctCount)} / ${toBn(quizQuestions.length)}`;
+      }
+    }
+
+    function showQuizSummary() {
+      const activeArea = document.getElementById(`quiz-active-area`);
+      const summaryPanel = document.getElementById(`quiz-summary-panel`);
+      if (!activeArea || !summaryPanel) return;
+
+      activeArea.style.display = `none`;
+      summaryPanel.classList.add(`show`);
+
+      const total = quizQuestions.length;
+      const correctCount = appState.quizAnswers.filter(function (a) { return a.isCorrect; }).length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const verdictEl = document.getElementById(`quiz-final-verdict`);
+      const breakdownEl = document.getElementById(`quiz-breakdown-grid`);
+
+      if (scoreEl) scoreEl.textContent = `${toBn(correctCount)} / ${toBn(total)} (${toBn(pct)}%)`;
+      if (verdictEl) {
+        if (pct >= 80) verdictEl.textContent = `চমৎকার প্রস্তুতি! আপনি প্রায় সব গুরুত্বপূর্ণ তথ্য আয়ত্ত করেছেন।`;
+        else if (pct >= 55) verdictEl.textContent = `ভালো চেষ্টা! ভুল হওয়া অধ্যায়গুলো আরেকবার রিভিশন দিন।`;
+        else verdictEl.textContent = `আরও অনুশীলন প্রয়োজন—সারসংক্ষেপ ও ফ্ল্যাশকার্ড দেখে আবার চেষ্টা করুন।`;
+      }
+
+      const sections = [
+        { key: `ph`, label: `pH ও pOH`, total: 7 },
+        { key: `indicators`, label: `নির্দেশক`, total: 7 },
+        { key: `buffer`, label: `বাফার দ্রবণ`, total: 6 }
+      ];
+      if (breakdownEl) {
+        breakdownEl.innerHTML = ``;
+        sections.forEach(function (sec) {
+          const secCorrect = appState.quizAnswers.filter(function (a) {
+            return a.section === sec.key && a.isCorrect;
+          }).length;
+          const card = document.createElement(`div`);
+          card.className = `breakdown-card`;
+          card.innerHTML = `<div class="mini-stat-label">${sec.label}</div>
+            <div class="mini-stat-value digits" style="font-size:1.2rem;">${toBn(secCorrect)} / ${toBn(sec.total)}</div>`;
+          breakdownEl.appendChild(card);
+        });
+      }
+      updateHeaderQuizScore();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      appState.quizCompleted = false;
+      renderQuizQuestion();
+      persistState();
+    }
+
+    // Initialization
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(appState, saved);
+          }
+        } catch (err) {
+          // Use defaults
+        }
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab || `summary`);
+      renderPhSpectrum();
+      setIndicatorMedium(appState.indMedium || `acid`);
+      renderFlashcards();
+      filterTables();
+      renderQuizQuestion();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

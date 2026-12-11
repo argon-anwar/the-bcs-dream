@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>অঙ্গ ও অঙ্গতন্ত্র</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+<link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm paper & surfaces */
+      --background: #faf8f2;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1eee4;
+      --surface-container-high: #e6e1d3;
+
+      /* Ink */
+      --on-surface: #17191c;
+      --on-surface-variant: #4f545c;
+
+      /* Rules */
+      --outline: #17191c;
+      --outline-variant: #dbd5c7;
+
+      /* Deep Teal & Indigo Accents + Soft Highlight */
+      --primary: #145b63;
+      --on-primary: #ffffff;
+      --primary-container: #e0f0f2;
+      --on-primary-container: #0c3d42;
+      --secondary: #3730a3;
+      --secondary-container: #e8e7fb;
+      --on-secondary-container: #262078;
+      --tertiary: #7d5207;
+      --highlight-bg: #f6e7b8;
+      --highlight-border: #d49b1a;
+      --error: #b42318;
+      --error-bg: #fceae8;
+      --on-error: #ffffff;
+      --positive: #1c6b48;
+      --positive-bg: #e3f3eb;
+      --warning: #9a5d07;
+      --warning-bg: #fbf1d8;
+
+      /* Data series */
+      --data-1: #145b63;
+      --data-2: #3730a3;
+      --data-3: #d49b1a;
+      --data-4: #1c6b48;
+      --data-context: #c7c0b0;
+
+      /* Focus */
+      --focus: #3730a3;
+
+      /* Fonts (Bangla Hierarchy) */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-num: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale (Dashboard / Explorer density) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.28rem, 1.1rem + 0.55vw, 1.6rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.22rem);
+      --body-size: clamp(0.96rem, 0.92rem + 0.16vw, 1.03rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Radii & effects */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-full: 9999px;
+      --section-rule: 2px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 3px rgba(23, 25, 28, 0.05);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #111518;
+      --surface-container-low: #181e23;
+      --surface-container: #20282f;
+      --surface-container-high: #2a343d;
+
+      --on-surface: #eef0f2;
+      --on-surface-variant: #aab4be;
+
+      --outline: #90a4b4;
+      --outline-variant: #2f3a44;
+
+      --primary: #4db8c4;
+      --on-primary: #0b181b;
+      --primary-container: #14363b;
+      --on-primary-container: #aee5ec;
+      --secondary: #9894f2;
+      --secondary-container: #23224e;
+      --on-secondary-container: #d8d6ff;
+      --tertiary: #f0be59;
+      --highlight-bg: #2f2612;
+      --highlight-border: #d9a02b;
+      --error: #f27b72;
+      --error-bg: #3b1918;
+      --on-error: #1a0807;
+      --positive: #5ec492;
+      --positive-bg: #133124;
+      --warning: #f0be59;
+      --warning-bg: #30250f;
+
+      --data-1: #4db8c4;
+      --data-2: #9894f2;
+      --data-3: #f0be59;
+      --data-4: #5ec492;
+      --data-context: #3b4752;
+
+      --focus: #9894f2;
+      --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    h1, h2, h3, h4, p, ul, ol { margin-top: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* Main container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead (Briefing Dossier Bar + Editorial Header) */
+    .masthead {
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--highlight-bg);
+      color: var(--on-surface);
+      border: 1px solid var(--highlight-border);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      min-height: 44px;
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .title-block h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-subhead);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--primary);
+      max-width: 72ch;
+      margin-bottom: 0;
+      line-height: 1.5;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-card.accent-indigo {
+      border-top-color: var(--secondary);
+    }
+    .figure-card.accent-gold {
+      border-top-color: var(--highlight-border);
+    }
+    .figure-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-card .kpi-value {
+      font-family: var(--font-num);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-card .kpi-note {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Sticky Section Jump Navigation Chips */
+    .sticky-jump-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .jump-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Structure */
+    .study-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      scroll-margin-top: 76px;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .index-num {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .section-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-subtitle {
+      font-family: var(--font-subhead);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Overview Ladder + 11 Systems Grid */
+    .ladder-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .ladder-step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .ladder-step .step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .ladder-step h3 {
+      font-family: var(--font-subhead);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .ladder-step p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .trap-banner {
+      background: var(--highlight-bg);
+      border-left: 4px solid var(--highlight-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .trap-banner strong {
+      font-family: var(--font-label);
+      color: var(--tertiary);
+    }
+
+    .systems-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-sys-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mini-sys-card .sys-name {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+    .mini-sys-card .sys-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Organ System Tabs */
+    .system-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sys-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .sys-tab-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .sys-tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .sys-tab-btn .done-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--positive);
+      display: none;
+    }
+    .sys-tab-btn.is-done .done-dot {
+      display: inline-block;
+    }
+    .sys-tab-btn[aria-selected="true"].is-done .done-dot {
+      background: var(--highlight-bg);
+    }
+
+    /* System Detail Workspace */
+    .system-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .system-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .system-heading h3 {
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 1.15rem + 0.5vw, 1.6rem);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+    .system-heading p {
+      font-family: var(--font-subhead);
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0;
+    }
+    .mark-read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .mark-read-btn.completed {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* 2-col layout inside system panel */
+    .system-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .info-card {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-card h4 {
+      font-family: var(--font-subhead);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .info-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .info-card li {
+      font-size: 0.94rem;
+    }
+
+    /* Visual Schematic Container */
+    .diagram-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .diagram-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      max-height: 250px;
+      display: block;
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      font-family: var(--font-subhead);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+    .accordion-icon {
+      font-family: var(--font-num);
+      font-weight: 700;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-content {
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+    .accordion-content.open {
+      display: block;
+    }
+    .accordion-content ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* "মূল কথা" & "পরীক্ষায় আসে" High-Yield Boxes */
+    .callout-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .core-summary-box {
+      background: var(--primary-container);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-primary-container);
+    }
+    .core-summary-box .box-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+    .exam-yield-box {
+      background: var(--highlight-bg);
+      border-left: 4px solid var(--highlight-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+    .exam-yield-box .box-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--tertiary);
+      color: var(--on-primary);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+    .exam-yield-box ul, .core-summary-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Comparison table inside system panel */
+    .mini-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.93rem;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .data-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    /* Flashcards Section */
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      position: relative;
+    }
+    .flashcard:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .flashcard.flipped {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .flashcard.mastered {
+      border-left: 4px solid var(--positive);
+    }
+    .fc-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .fc-tag {
+      background: var(--surface-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .flashcard.flipped .fc-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .fc-face {
+      padding: var(--space-md) 0;
+      font-family: var(--font-subhead);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .flashcard.flipped .fc-face {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--on-primary-container);
+    }
+    .fc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .fc-master-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fc-master-btn.is-mastered {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    /* Key-Facts Search & Table */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .facts-count-bar {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .badge-chip {
+      display: inline-block;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    /* Quiz Section */
+    .quiz-dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .quiz-stat-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .quiz-stat-box .qs-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .quiz-stat-box .qs-val {
+      font-family: var(--font-num);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .quiz-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .quiz-q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-q-num {
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--secondary-container);
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+    .quiz-q-text {
+      font-family: var(--font-subhead);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 700;
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.94rem;
+      display: none;
+    }
+    .quiz-feedback.show {
+      display: block;
+    }
+    .quiz-feedback.fb-correct {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-feedback.fb-wrong {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Quiz Result Analysis Panel */
+    .analysis-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .topic-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .topic-bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .tb-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .tb-track {
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .tb-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .system-body-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-toolbar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .system-panel, .quiz-card, .analysis-panel {
+        padding: var(--space-md);
+      }
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+      .data-table tr { margin-bottom: var(--space-sm); border: 1px solid var(--outline-variant); border-radius: var(--rounded); overflow: hidden; }
+      .data-table td { border: none; border-bottom: 1px solid var(--outline-variant); text-align: left; }
+      .data-table td:last-child { border-bottom: none; }
+      .data-table td::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.8rem; color: var(--on-surface-variant); margin-bottom: 2px; }
+      .mini-table-wrap { overflow-x: visible; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    #theme-icon { display: inline-flex; align-items: center; justify-content: center; }
+    #theme-icon svg { display: block; }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress"></div>
+  </div>
+
+  <div class="page-grid">
+    <!-- Masthead Header -->
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস সাধারণ বিজ্ঞান • জীববিজ্ঞান</span>
+          <span class="dossier-meta">প্রাণিবিজ্ঞান • অঙ্গ ও অঙ্গতন্ত্র স্টাডি গাইড</span>
+        </div>
+        <div class="header-actions">
+          <span class="progress-pill" id="overall-study-pill">অধ্যায় সম্পন্ন: ০ / ৮</span>
+          <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-pressed="false">
+            <span id="theme-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></span>
+            <span id="theme-label">ডার্ক মোড</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-block">
+        <h1>অঙ্গ ও অঙ্গতন্ত্র</h1>
+        <p class="standfirst">বিসিএস প্রিলিমিনারি ও প্রতিযোগিতামূলক পরীক্ষার জন্য ৮টি মূল অঙ্গতন্ত্রের বিস্তারিত নোট, রেখাচিত্র, তুলনামূলক ছক, ফ্ল্যাশকার্ড, লাইভ সার্চ টেবিল এবং ২০টি ব্যাখ্যাসহ এমসিকিউ কুইজ।</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="kpi-label">মানব কঙ্কালের মোট অস্থি</span>
+          <span class="kpi-value">২০৬টি</span>
+          <p class="kpi-note">অক্ষীয় ৮০টি ও উপাঙ্গীয় ১২৬টি (নবজাতকে ~৩০০)</p>
+        </div>
+        <div class="figure-card accent-indigo">
+          <span class="kpi-label">দেহের মোট পেশী সংখ্যা</span>
+          <span class="kpi-value">৬০০+</span>
+          <p class="kpi-note">দেহের মোট ওজনের প্রায় ৪০–৫০% পেশীকলা</p>
+        </div>
+        <div class="figure-card accent-gold">
+          <span class="kpi-label">প্রতি বৃক্কে নেফ্রন সংখ্যা</span>
+          <span class="kpi-value">১০–১২ লাখ</span>
+          <p class="kpi-note">দৈনিক ১৮০ লিটার ছাঁকন, মূত্র ১–১.৫ লিটার</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">মস্তিষ্কের গড় ওজন ও স্নায়ু</span>
+          <span class="kpi-value">১.৩৬ কেজি</span>
+          <p class="kpi-note">১২ জোড়া করোটিক ও ৩১ জোড়া সুষুম্না স্নায়ু</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Section Jump Bar -->
+    <nav class="sticky-jump-nav" aria-label="সেকশন নেভিগেশন">
+      <a class="jump-chip active" href="#sec-overview" onclick="setJumpActive(this)">০১. দেহের ধাপ ও ১১ তন্ত্র</a>
+      <a class="jump-chip" href="#sec-systems" onclick="setJumpActive(this)">০২. অঙ্গতন্ত্রসমূহ (ট্যাব)</a>
+      <a class="jump-chip" href="#sec-flashcards" onclick="setJumpActive(this)">০৩. ফ্লিপ ফ্ল্যাশকার্ড</a>
+      <a class="jump-chip" href="#sec-keyfacts" onclick="setJumpActive(this)">০৪. কী-ফ্যাক্টস টেবিল</a>
+      <a class="jump-chip" href="#sec-quiz" onclick="setJumpActive(this)">০৫. ২০টি এমসিকিউ কুইজ</a>
+    </nav>
+
+    <!-- Section 01: Overview -->
+    <section class="study-section" id="sec-overview">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="index-num">০১</span>
+          <h2>প্রাণিদেহ গঠনের ধাপ ও ১১টি অঙ্গতন্ত্রের মানচিত্র</h2>
+        </div>
+        <p class="section-subtitle">অঙ্গসংস্থানবিদ্যা (Morphology) ও মৌলিক পার্থক্য</p>
+      </div>
+
+      <div class="ladder-row">
+        <div class="ladder-step">
+          <span class="step-tag">ধাপ ১ • ক্ষুদ্রতম একক</span>
+          <h3>কোষ (Cell)</h3>
+          <p>জীবনের গঠন ও কাজের একক। মানবদেহে প্রায় ২০০ ধরনের কয়েক লাখ কোটি কোষ রয়েছে।</p>
+        </div>
+        <div class="ladder-step">
+          <span class="step-tag">ধাপ ২ • সমধর্মী দল</span>
+          <h3>টিস্যু / কলা (Tissue)</h3>
+          <p>প্রাণিদেহে ৪ ধরনের টিস্যু: আবরণী, যোজক (রক্ত ও অস্থি), পেশি ও স্নায়ু টিস্যু।</p>
+        </div>
+        <div class="ladder-step">
+          <span class="step-tag">ধাপ ৩ • নির্দিষ্ট যন্ত্র</span>
+          <h3>অঙ্গ (Organ)</h3>
+          <p>একাধিক টিস্যু মিলে নির্দিষ্ট কাজ করে; যেমন— হৃৎপিণ্ড, ফুসফুস, বৃক্ক, মস্তিষ্ক, যকৃৎ।</p>
+        </div>
+        <div class="ladder-step">
+          <span class="step-tag">ধাপ ৪ • সম্মিলিত ব্যবস্থা</span>
+          <h3>তন্ত্র (Organ System)</h3>
+          <p>একসঙ্গে একটি বড় শারীরবৃত্তীয় কাজ করে; যেমন— হৃৎপিণ্ড + রক্তনালি + রক্ত = সংবহনতন্ত্র।</p>
+        </div>
+      </div>
+
+      <div class="trap-banner">
+        <strong>বিসিএস সতর্কতা (টিস্যু বনাম অঙ্গ ও বৃহত্তম):</strong>
+        <span>• <strong>রক্ত</strong> কোনো অঙ্গ নয়—এটি একটি <strong>তরল যোজক টিস্যু</strong> (অস্থি, তরুণাস্থি, টেনডন ও লিগামেন্টও যোজক টিস্যু)। • <strong>ত্বক</strong> মানবদেহের বৃহত্তম অঙ্গ (১.৫–২ বর্গমিটার)। • <strong>যকৃৎ</strong> দেহের বৃহত্তম গ্রন্থি ও বৃহত্তম অভ্যন্তরীণ অঙ্গ (~১.৫–২ কেজি)। • <strong>মস্তিষ্ক</strong> স্নায়ুতন্ত্রের অঙ্গ (৩৬তম বিসিএস)।</span>
+      </div>
+
+      <div class="systems-mini-grid">
+        <div class="mini-sys-card"><span class="sys-name">১. রক্তসংবহনতন্ত্র</span><span class="sys-desc">অক্সিজেন, পুষ্টি ও হরমোন পরিবহন (হৃৎপিণ্ড, রক্তনালি, রক্ত)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">২. শ্বসনতন্ত্র</span><span class="sys-desc">অক্সিজেন গ্রহণ ও কার্বন ডাই-অক্সাইড ত্যাগ (ট্রাকিয়া, ফুসফুস)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৩. পরিপাকতন্ত্র</span><span class="sys-desc">খাদ্য ভেঙে পুষ্টি শোষণ (মুখগহ্বর, পাকস্থলী, যকৃৎ, অগ্ন্যাশয়, অন্ত্র)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৪. রেচনতন্ত্র</span><span class="sys-desc">নাইট্রোজেনঘটিত বর্জ্য নিষ্কাশন ও লবণ-পানির সমতা (বৃক্ক, মূত্রথলি)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৫. স্নায়ুতন্ত্র</span><span class="sys-desc">উদ্দীপনা গ্রহণ, বিশ্লেষণ ও সমন্বয় (মস্তিষ্ক, সুষুম্নাকাণ্ড, নিউরন)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৬. অন্তঃক্ষরা গ্রন্থিতন্ত্র</span><span class="sys-desc">নালিহীন গ্রন্থি থেকে হরমোন নিঃসরণ (পিটুইটারি, থাইরয়েড, অগ্ন্যাশয়)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৭. কঙ্কালতন্ত্র</span><span class="sys-desc">কাঠামো, অঙ্গ সুরক্ষা ও অস্থিমজ্জায় রক্ত উৎপাদন (২০৬টি অস্থি)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৮. পেশিতন্ত্র</span><span class="sys-desc">সংকোচন-প্রসারণে চলন, ভঙ্গি ও তাপ উৎপাদন (৬০০+ পেশী)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">৯. ত্বকতন্ত্র ও সংবেদীতন্ত্র</span><span class="sys-desc">প্রথম প্রতিরক্ষা স্তর, ভিটামিন ডি তৈরি ও পঞ্চইন্দ্রিয় অনুভূতি</span></div>
+        <div class="mini-sys-card"><span class="sys-name">১০. লসিকা ও প্রতিরক্ষাতন্ত্র</span><span class="sys-desc">রোগ প্রতিরোধ ও তরলের ভারসাম্য (প্লীহা, থাইমাস, লসিকা গ্রন্থি)</span></div>
+        <div class="mini-sys-card"><span class="sys-name">১১. জননতন্ত্র</span><span class="sys-desc">গ্যামেট উৎপাদন ও বংশধারা রক্ষা (শুক্রাশয়, ডিম্বাশয়, জরায়ু)</span></div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Tabs for 8 Major Modules -->
+    <section class="study-section" id="sec-systems">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="index-num">০২</span>
+          <h2>অঙ্গতন্ত্রভিত্তিক বিস্তারিত অধ্যয়ন (ট্যাব, কার্ড ও অ্যাকর্ডিয়ন)</h2>
+        </div>
+        <p class="section-subtitle">যেকোনো তন্ত্রে ক্লিক করে গঠন, রেখাচিত্র, মূল কথা ও পরীক্ষায় আসা প্রশ্ন দেখুন</p>
+      </div>
+
+      <div class="system-tabs" role="tablist" aria-label="অঙ্গতন্ত্র নির্বাচন" id="system-tabs-bar"></div>
+      <div id="system-panel-container" role="tabpanel"></div>
+    </section>
+
+    <!-- Section 03: Interactive Flip Flashcards -->
+    
+<!-- sci-visual: fig-systems-397 -->
+<div class="sci-fig" id="fig-systems-397" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: দেহের ১১টি অঙ্গতন্ত্র</h3>
+<svg viewBox="0 0 680 400" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="মানবদেহের ১১টি অঙ্গতন্ত্রের মানচিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <text x="340" y="26" text-anchor="middle" fill="var(--secondary,#1f4e5f)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মানবদেহের ১১টি অঙ্গতন্ত্র — কোথায় কী আছে</text>
+  <circle cx="340" cy="80" r="34" fill="#f7f5f0" stroke="#1f4e5f" stroke-width="2.5"/>
+  <text x="340" y="86" text-anchor="middle" fill="#1f4e5f" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৫</text>
+  <rect x="310" y="122" width="60" height="130" rx="18" fill="#f7f5f0" stroke="#1f4e5f" stroke-width="2.5"/>
+  <line x1="310" y1="150" x2="272" y2="200" stroke="#1f4e5f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="370" y1="150" x2="408" y2="200" stroke="#1f4e5f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="322" y1="252" x2="312" y2="330" stroke="#1f4e5f" stroke-width="3" stroke-linecap="round"/>
+  <line x1="358" y1="252" x2="368" y2="330" stroke="#1f4e5f" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="328" cy="160" r="9" fill="#b84a39"/>
+  <text x="328" y="164" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>১</text>
+  <ellipse cx="322" cy="190" rx="12" ry="16" fill="#7fb3d5" stroke="#1a5276" stroke-width="1.5"/>
+  <ellipse cx="358" cy="190" rx="12" ry="16" fill="#7fb3d5" stroke="#1a5276" stroke-width="1.5"/>
+  <text x="340" y="196" text-anchor="middle" fill="#1a5276" font-size="11" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>২</text>
+  <ellipse cx="340" cy="222" rx="14" ry="10" fill="#f6c6c0" stroke="#b84a39" stroke-width="1.5"/>
+  <text x="340" y="226" text-anchor="middle" fill="#7b241c" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৩</text>
+  <circle cx="300" cy="280" r="9" fill="#d99000"/>
+  <text x="300" y="284" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৪</text>
+  <circle cx="380" cy="280" r="9" fill="#d99000"/>
+  <text x="380" y="284" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৪</text>
+  <text x="340" y="356" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>সরলীকৃত দেহরেখা — সংখ্যা নিচের তালিকার সঙ্গে মেলান</text>
+  <text x="340" y="380" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>৭ কঙ্কালতন্ত্র (২০৬টি অস্থি) ও ৮ পেশিতন্ত্র (৬০০+ পেশি) পুরো দেহ জুড়ে আছে</text>
+</svg><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;line-height:1.6;color:var(--on-surface,#17181a);margin-top:6px;"><div><b>১. রক্তসংবহন</b> — হৃৎপিণ্ড, রক্তনালি, রক্ত</div><div><b>২. শ্বসন</b> — ট্রাকিয়া, ফুসফুস</div><div><b>৩. পরিপাক</b> — মুখগহ্বর, পাকস্থলী, যকৃৎ, অগ্ন্যাশয়, অন্ত্র</div><div><b>৪. রেচন</b> — বৃক্ক, মূত্রথলি</div><div><b>৫. স্নায়ু</b> — মস্তিষ্ক, সুষুম্নাকাণ্ড, নিউরন</div><div><b>৬. অন্তঃক্ষরা</b> — পিটুইটারি, থাইরয়েড, অগ্ন্যাশয়</div><div><b>৭. কঙ্কাল</b> — ২০৬টি অস্থি</div><div><b>৮. পেশি</b> — ৬০০টির বেশি পেশি</div><div><b>৯. ত্বক ও সংবেদী</b> — প্রথম প্রতিরক্ষা স্তর, ভিটামিন ডি, পঞ্চইন্দ্রিয়</div><div><b>১০. লসিকা ও প্রতিরক্ষা</b> — প্লীহা, থাইমাস, লসিকা গ্রন্থি</div><div><b>১১. জনন</b> — শুক্রাশয়, ডিম্বাশয়, জরায়ু</div></div>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">অঙ্গতন্ত্র = একসঙ্গে কাজ করা অঙ্গের দল; প্রতিটি তন্ত্রের কাজ পেজের বিস্তারিত অধ্যায়ে আছে</p></div>
+
+<section class="study-section" id="sec-flashcards">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="index-num">০৩</span>
+          <h2>রিভিশন ফ্লিপ-কার্ড (২৪টি হাই-ইল্ড কার্ড)</h2>
+        </div>
+        <p class="section-subtitle">কার্ডে ক্লিক করে উত্তর দেখুন এবং আয়ত্ত হলে চিহ্নিত করুন</p>
+      </div>
+
+      <div class="flashcard-controls">
+        <div class="filter-chips" id="fc-filter-bar"></div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-sm);">
+          <span class="dossier-meta" id="fc-mastered-count">আয়ত্ত হয়েছে: ০ / ২৪</span>
+          <button type="button" class="btn-secondary" onclick="shuffleFlashcards()">কার্ড এলোমেলো করুন</button>
+          <button type="button" class="btn-secondary" onclick="resetFlashcardsView()">সব উল্টে দিন</button>
+        </div>
+      </div>
+
+      <div class="flashcards-grid" id="flashcards-grid"></div>
+    </section>
+
+    <!-- Section 04: Key-Facts Table & Live Search Filter -->
+    <section class="study-section" id="sec-keyfacts">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="index-num">০৪</span>
+          <h2>এক নজরে কী-ফ্যাক্টস টেবিল ও লাইভ সার্চ</h2>
+        </div>
+        <p class="section-subtitle">পরীক্ষার আগে দ্রুত সংখ্যা, হরমোন, আবরণী ও একক খুঁজে নিন</p>
+      </div>
+
+      <div class="search-toolbar">
+        <div class="field-group">
+          <label for="facts-search">তথ্য বা কীওয়ার্ড দিয়ে খুঁজুন</label>
+          <input type="search" id="facts-search" class="field-input" placeholder="যেমন: ফিমার, ইনসুলিন, পেরিকার্ডিয়াম, নেফ্রন, ৩৬তম বিসিএস" oninput="filterKeyFacts()">
+        </div>
+        <div class="field-group">
+          <label for="facts-filter">অঙ্গতন্ত্র অনুযায়ী ফিল্টার</label>
+          <select id="facts-filter" class="field-select" onchange="filterKeyFacts()">
+            <option value="all">সকল অঙ্গতন্ত্র</option>
+            <option value="শ্বসনতন্ত্র">শ্বসনতন্ত্র</option>
+            <option value="রেচনতন্ত্র">রেচনতন্ত্র</option>
+            <option value="কঙ্কালতন্ত্র">কঙ্কালতন্ত্র</option>
+            <option value="পেশীতন্ত্র">পেশীতন্ত্র</option>
+            <option value="সংবহনতন্ত্র">সংবহনতন্ত্র</option>
+            <option value="গ্রন্থি ও হরমোন">গ্রন্থি ও হরমোন</option>
+            <option value="পৌষ্টিক ও প্রজনন">পৌষ্টিক ও প্রজনন</option>
+            <option value="স্নায়ু ও পঞ্চইন্দ্রিয়">স্নায়ু ও পঞ্চইন্দ্রিয়</option>
+          </select>
+        </div>
+        <button type="button" class="btn-secondary" onclick="clearFactsSearch()">ফিল্টার মুছুন</button>
+      </div>
+
+      <div class="facts-count-bar" id="facts-count-bar">মোট ৪২টি তথ্যের মধ্যে ৪২টি প্রদর্শিত হচ্ছে</div>
+
+      <div class="mini-table-wrap" id="facts-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>অঙ্গতন্ত্র</th>
+              <th>বিষয় / অঙ্গ</th>
+              <th>মূল তথ্য ও বৈজ্ঞানিক মান</th>
+              <th>পরীক্ষার সূত্র / সতর্কতা</th>
+            </tr>
+          </thead>
+          <tbody id="facts-tbody"></tbody>
+        </table>
+      </div>
+      <div class="empty-state" id="facts-empty" style="display:none;">
+        <p>আপনার অনুসন্ধানের সাথে মিলে এমন কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ বা ফিল্টার ব্যবহার করে দেখুন।</p>
+        <button type="button" class="btn-primary" onclick="clearFactsSearch()">সকল তথ্য আবার দেখান</button>
+      </div>
+    </section>
+
+    <!-- Section 05: 20-Question MCQ Quiz & Result Analysis -->
+    <section class="study-section" id="sec-quiz">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="index-num">০৫</span>
+          <h2>২০টি বিসিএস-মানের বহুনির্বাচনী কুইজ ও ফলাফল বিশ্লেষণ</h2>
+        </div>
+        <p class="section-subtitle">প্রতিটি প্রশ্নে তাৎক্ষণিক উত্তর যাচাই ও ব্যাখ্যা</p>
+      </div>
+
+      <div class="quiz-dashboard">
+        <div class="quiz-stat-box">
+          <span class="qs-label">উত্তর দেওয়া হয়েছে</span>
+          <span class="qs-val" id="q-answered">০ / ২০</span>
+        </div>
+        <div class="quiz-stat-box">
+          <span class="qs-label">সঠিক উত্তর</span>
+          <span class="qs-val" id="q-correct" style="color:var(--positive);">০</span>
+        </div>
+        <div class="quiz-stat-box">
+          <span class="qs-label">ভুল উত্তর</span>
+          <span class="qs-val" id="q-wrong" style="color:var(--error);">০</span>
+        </div>
+        <div class="quiz-stat-box">
+          <span class="qs-label">সঠিকতার হার</span>
+          <span class="qs-val" id="q-accuracy">০%</span>
+        </div>
+      </div>
+
+      <div class="quiz-actions-row">
+        <div class="filter-chips" id="quiz-filter-bar"></div>
+        <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">কুইজ রিসেট করুন</button>
+      </div>
+
+      <div class="analysis-panel" id="quiz-analysis-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <h3 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">ফলাফল বিশ্লেষণ (অধ্যায়ভিত্তিক দক্ষতা)</h3>
+          <span class="dossier-pill" id="quiz-verdict-badge">অনুশীলন শুরু করুন</span>
+        </div>
+        <p id="quiz-verdict-text" style="margin:0; color:var(--on-surface-variant);">নিচের প্রশ্নগুলোতে ক্লিক করে উত্তর দিন — প্রতিটি অধ্যায়ে আপনার নির্ভুলতা এখানে স্বয়ংক্রিয়ভাবে হিসাব হবে।</p>
+        <div class="topic-bars" id="quiz-topic-bars"></div>
+      </div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+    <footer class="site-footer">
+      <strong>তথ্যসূত্র ও পাঠ্যনির্দেশ:</strong>
+      <span>সাধারণ বিজ্ঞান (৭ম–১০ম শ্রেণি, বোর্ড বই), জীববিজ্ঞান (নবম–দশম শ্রেণি ও বাংলাদেশ উন্মুক্ত বিশ্ববিদ্যালয়), উচ্চ মাধ্যমিক প্রাণিবিজ্ঞান (গাজী আজমল) এবং বিসিএস ও প্রতিযোগিতামূলক পরীক্ষার মানবদেহ (অঙ্গ ও অঙ্গতন্ত্র, পেশীতন্ত্র, শ্বসনতন্ত্র, রেচনতন্ত্র, পৌষ্টিকতন্ত্র, কঙ্কালতন্ত্র ও পঞ্চইন্দ্রিয়) সারাংশ-শিট সংকলন।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Bangla digit converter helper
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    function toBn(num) {
+      return String(num).replace(/\d/g, function(d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    // 8 Detailed Organ Systems Data
+    const SYSTEMS_DATA = [
+      {
+        id: `respiratory`,
+        tabLabel: `শ্বসনতন্ত্র`,
+        title: `শ্বসনতন্ত্র (Respiratory System)`,
+        subtitle: `অক্সিজেন গ্রহণ, কার্বন ডাই-অক্সাইড ত্যাগ ও কোষীয় শক্তি উৎপাদন`,
+        svgTitle: `বায়ু পরিবহন পথ ও গ্যাস বিনিময় (ট্রাকিয়া → অ্যালভিওলাস)`,
+        svgMarkup: `<svg viewBox="0 0 420 220" role="img" aria-label="মানব শ্বসনতন্ত্রের স্কিম্যাটিক ডায়াগ্রাম">
+          <rect x="8" y="8" width="404" height="204" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <path d="M210 22 L210 92" stroke="var(--data-1)" stroke-width="14" stroke-linecap="round"/>
+          <path d="M203 36 H217 M203 48 H217 M203 60 H217 M203 72 H217" stroke="var(--surface-container-low)" stroke-width="2"/>
+          <path d="M210 92 L162 124 M210 92 L258 124" stroke="var(--data-1)" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="140" cy="142" rx="52" ry="54" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2.5"/>
+          <ellipse cx="280" cy="142" rx="48" ry="52" fill="var(--primary-container)" stroke="var(--data-2)" stroke-width="2.5"/>
+          <line x1="92" y1="128" x2="188" y2="128" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="94" y1="156" x2="188" y2="156" stroke="var(--data-1)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="234" y1="142" x2="326" y2="142" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="152" cy="145" r="10" fill="var(--data-3)" opacity="0.85"/>
+          <text x="232" y="42" font-size="11" font-weight="700" fill="var(--on-surface)">ট্রাকিয়া (১০-১২ সেমি, C-বলয়)</text>
+          <text x="232" y="76" font-size="11" fill="var(--on-surface-variant)">ল্যারিংক্স / স্বরযন্ত্র (ভয়েস বক্স)</text>
+          <text x="140" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-1)">ডান ফুসফুস (৩ লোব)</text>
+          <text x="280" y="114" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">বাম ফুসফুস (২ লোব)</text>
+          <text x="140" y="180" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">অ্যালভিওলাস (৩০ কোটি+)</text>
+          <text x="280" y="180" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">আবরণ: দ্বিস্তরী প্লুরা</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `শ্বসনপথের প্রধান অঙ্গসমূহ`,
+            bullets: [
+              `<strong>নাসিকা ও নাসাগলবিল:</strong> সূক্ষ্ম লোম ও শ্লেষ্মাঝিল্লি ধুলাবালি ও জীবাণু আটকে বাতাস পরিশোধন ও উষ্ণ করে।`,
+              `<strong>এপিগ্লটিস (উপজিহ্বা):</strong> খাদ্য গ্রহণের সময় শ্বাসনালির মুখ ঢেকে রাখে যাতে খাদ্যকণা ঢুকতে না পারে।`,
+              `<strong>স্বরযন্ত্র (ল্যারিংক্স):</strong> 'ভয়েস বক্স' নামে পরিচিত; ভোকাল কর্ডের কম্পনে শব্দ তৈরি হয়।`,
+              `<strong>ট্রাকিয়া (শ্বাসনালি):</strong> প্রায় ১০–১২ সেমি দীর্ঘ; 'C' আকৃতির তরুণাস্থি বলয়ে খোলা থাকে ও সিলিয়া ময়লা বের করে।`,
+              `<strong>ব্রংকাই, ব্রংকিওল ও অ্যালভিওলাই:</strong> ব্রংকিওলের প্রান্তে ৩০ কোটির বেশি আঙুরের থোকার মতো অ্যালভিওলাসে গ্যাস বিনিময় হয়।`
+            ]
+          },
+          {
+            heading: `ফুসফুস ও শ্বাস-প্রশ্বাস`,
+            bullets: [
+              `<strong>ফুসফুসের গঠন:</strong> ডান ফুসফুস বড় ও <strong>৩ খণ্ডে (লোব)</strong> বিভক্ত; হৃৎপিণ্ডের জায়গা ছাড়ায় বাম ফুসফুস ছোট ও <strong>২ খণ্ডে</strong> বিভক্ত।`,
+              `<strong>আবরণ:</strong> যুগ্ম <strong>প্লুরা (Pleura)</strong> পর্দা (ভেতরে ভিসেরাল, বাইরে প্যারাইটাল); মাঝে <strong>সেরাস ফ্লুইড</strong> ঘর্ষণ রোধ করে।`,
+              `<strong>শ্বাসের হার ও ধারণক্ষমতা:</strong> মিনিটে ১২–২০ বার শ্বাস; পূর্ণবয়স্কের ফুসফুসে বায়ু ধারণক্ষমতা প্রায় ৬ লিটার।`,
+              `<strong>বায়ুর উপাদান:</strong> নেওয়া বাতাসে ~২১% অক্সিজেন; ছাড়া বাতাসে ~১৬% অক্সিজেন ও ৪% কার্বন ডাই-অক্সাইড।`,
+              `<strong>পানি ও তাপ সাম্য:</strong> নিঃশ্বাসের মাধ্যমে প্রতিদিন প্রায় ৪০০–৬০০ মিলি পানি দেহ থেকে বেরিয়ে যায়।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `শ্বাসকার্য (Breathing) বনাম কোষীয় শ্বসন (Respiration) ও বিভিন্ন প্রাণীর শ্বসন অঙ্গ`,
+            bullets: [
+              `<strong>শ্বাসকার্য:</strong> যান্ত্রিক প্রক্রিয়া—মধ্যচ্ছদা সংকুচিত হয়ে নিচে নামলে বাতাস ফুসফুসে ঢোকে (প্রশ্বাস) ও প্রসারিত হলে বের হয় (নিঃশ্বাস)।`,
+              `<strong>কোষীয় শ্বসন:</strong> জৈব রাসায়নিক প্রক্রিয়া, কোষের <strong>মাইটোকন্ড্রিয়ায়</strong> গ্লুকোজ জারিত হয়ে ATP শক্তি উৎপন্ন হয় (সমীকরণ: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + শক্তি)।`,
+              `<strong>অন্যান্য প্রাণীর শ্বসন অঙ্গ:</strong> মাছ ও ব্যাঙাচি → ফুলকা (বহিঃফুলকা); পোকামাকড় (আরশোলা, ঘাসফড়িং) → ট্রাকিয়া; কেঁচো ও জোঁক → আর্দ্র দেহত্বক; পূর্ণবয়স্ক ব্যাঙ → ফুসফুস ও আর্দ্র ত্বক; অ্যামিবা → দেহতল (ব্যাপন)।`
+            ]
+          },
+          {
+            title: `শ্বসনতন্ত্রের রোগব্যাধি`,
+            bullets: [
+              `<strong>নিউমোনিয়া:</strong> ফুসফুসের প্রদাহ; প্রধানত <em>Pneumococcus</em> ব্যাকটেরিয়ার সংক্রমণে হয়।`,
+              `<strong>যক্ষ্মা (Tuberculosis):</strong> <em>Mycobacterium tuberculosis</em> ব্যাকটেরিয়া দিয়ে হয়; শিশুদের প্রতিরোধে <strong>বিসিজি (BCG)</strong> টিকা দেওয়া হয়।`,
+              `<strong>অ্যাজমা (হাঁপানি):</strong> রোগ প্রতিরোধ ব্যবস্থার অতিরিক্ত প্রতিক্রিয়ার ফল; এটি ছোঁয়াচে বা জীবাণুবাহিত নয়।`,
+              `<strong>ব্রংকাইটিস ও এমফাইসেমা:</strong> ব্রংকাইটিস হলো শ্বাসনালির প্রদাহ; এমফাইসেমায় অ্যালভিওলাসের আয়তন বেড়ে যায়। ফুসফুসের ক্যান্সারের অন্যতম কারণ ধূমপান।`
+            ]
+          }
+        ],
+        summary: [
+          `শ্বসনতন্ত্রের গাঠনিক ও কার্যকরী একক অ্যালভিওলাস (বায়ুথলি), যেখানে কৈশিকজালিকার রক্তের সাথে O₂ ও CO₂-এর ব্যাপন বিনিময় ঘটে।`,
+          `কোষীয় শ্বসন মানবদেহে শক্তি উৎপাদনের প্রধান উৎস—মাইটোকন্ড্রিয়ায় ATP তৈরি হয়।`
+        ],
+        examBox: [
+          `<strong>মানবদেহে শক্তি উৎপাদনের প্রধান উৎস কী?</strong> (৩৪তম বিসিএস) → শ্বসন।`,
+          `<strong>নিউমোনিয়া রোগে আক্রান্ত হয় কোন অঙ্গ?</strong> (২৬তম ও ২৫তম বিসিএস) → ফুসফুস।`,
+          `<strong>ফুসফুসের আবরণীর নাম কী?</strong> → প্লুরা (Pleura); ডান ফুসফুসে ৩ ও বামে ২ খণ্ড।`,
+          `<strong>Larynx কোন তন্ত্রের অংশ?</strong> → শ্বসনতন্ত্রের (স্বরযন্ত্র বা ভয়েস বক্স)।`
+        ]
+      },
+      {
+        id: `excretory`,
+        tabLabel: `রেচনতন্ত্র`,
+        title: `রেচনতন্ত্র (Excretory System)`,
+        subtitle: `নাইট্রোজেনঘটিত বর্জ্য নিষ্কাশন, বৃক্ক ও নেফ্রনের গঠন`,
+        svgTitle: `মানব রেচনতন্ত্র ও নেফ্রন ছাঁকন প্রবাহ`,
+        svgMarkup: `<svg viewBox="0 0 420 220" role="img" aria-label="মানব রেচনতন্ত্রের স্কিম্যাটিক ডায়াগ্রাম">
+          <rect x="8" y="8" width="404" height="204" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <line x1="202" y1="26" x2="202" y2="145" stroke="var(--error)" stroke-width="5"/>
+          <line x1="218" y1="26" x2="218" y2="145" stroke="var(--data-2)" stroke-width="5"/>
+          <path d="M138 66 C112 66 112 118 138 118 C154 118 158 102 150 92 C158 82 154 66 138 66 Z" fill="var(--data-1)" opacity="0.88"/>
+          <path d="M282 74 C308 74 308 126 282 126 C266 126 262 110 270 100 C262 90 266 74 282 74 Z" fill="var(--data-1)" opacity="0.88"/>
+          <polygon points="126,62 142,46 150,62" fill="var(--data-3)"/>
+          <polygon points="270,70 286,54 294,70" fill="var(--data-3)"/>
+          <path d="M150 96 Q170 135 196 164" fill="none" stroke="var(--data-3)" stroke-width="3.5"/>
+          <path d="M270 104 Q250 140 224 164" fill="none" stroke="var(--data-3)" stroke-width="3.5"/>
+          <ellipse cx="210" cy="174" rx="28" ry="18" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2.5"/>
+          <line x1="210" y1="192" x2="210" y2="205" stroke="var(--data-1)" stroke-width="4"/>
+          <text x="115" y="42" font-size="10.5" font-weight="700" fill="var(--on-surface)">অ্যাড্রিনাল গ্রন্থি</text>
+          <text x="20" y="96" font-size="10.5" font-weight="700" fill="var(--data-1)">বাম বৃক্ক (সামান্য উপরে)</text>
+          <text x="315" y="102" font-size="10.5" font-weight="700" fill="var(--data-1)">ডান বৃক্ক (নিচে)</text>
+          <text x="88" y="150" font-size="10.5" fill="var(--on-surface-variant)">ইউরেটার (~২৫ সেমি)</text>
+          <text x="252" y="178" font-size="10.5" font-weight="700" fill="var(--on-surface)">মূত্রাশয় (৭০০-৭৫০ মি.লি.)</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `রেচনতন্ত্রের ৪টি প্রধান অঙ্গ`,
+            bullets: [
+              `<strong>একজোড়া বৃক্ক (Kidney):</strong> লালচে শিমবিচির মতো প্রধান রেচন অঙ্গ; দৈর্ঘ্য ১০–১২ সেমি, প্রস্থ ৫–৬ সেমি, পুরুত্ব ৩ সেমি, গড় ওজন <strong>১৫০ গ্রাম</strong>।`,
+              `<strong>অবস্থান ও আবরণ:</strong> উদরগহ্বরের পেছনে; যকৃতের কারণে <strong>ডান বৃক্ক বাম বৃক্কের চেয়ে সামান্য নিচে</strong>। আবরণী <strong>রেনাল ক্যাপসুল</strong>।`,
+              `<strong>একজোড়া ইউরেটার:</strong> প্রায় <strong>২৫ সেমি</strong> লম্বা; হাইলাম থেকে ফানেল আকৃতির <strong>পেলভিস</strong> দিয়ে মূত্রাশয়ে মূত্র আনে।`,
+              `<strong>মূত্রাশয় ও মূত্রনালী:</strong> মূত্রথলি ৭০০–৭৫০ মি.লি. মূত্র জমা রাখে। মূত্রনালীর দৈর্ঘ্য পুরুষের ১৮–১৯ সেমি ও নারীর ৩–৪ সেমি।`
+            ]
+          },
+          {
+            heading: `নেফ্রন (বৃক্কের কার্যকরী একক)`,
+            bullets: [
+              `<strong>সংখ্যা ও দৈর্ঘ্য:</strong> প্রতিটি বৃক্কে প্রায় <strong>১০–১২ লাখ নেফ্রন</strong> থাকে; প্রতিটি নেফ্রন ৩–৫ সেমি লম্বা।`,
+              `<strong>দুটি অংশ:</strong> (১) <strong>রেনাল করপাসল</strong> (বোম্যান্স ক্যাপসুল + গ্লোমেরুলাস রক্তজালিকা) ও (২) <strong>রেনাল টিউবিউলস</strong> (নিকটবর্তী ও প্রান্তীয় প্যাঁচানো নালিকা, হেনলির লুপ)।`,
+              `<strong>ছাঁকন ও পুনঃশোষণ:</strong> মিনিটে প্রায় <strong>১২৫ ঘন সেমি</strong> (দিনে ~১৮০ লিটার) তরল পরিশ্রুত হয়; ৯০–৯৯% পানি রক্তে ফিরে আসে।`,
+              `<strong>আবিষ্কার:</strong> ১৮৪২ সালে <strong>স্যার উইলিয়াম বোম্যান</strong> প্রথম বৃক্কের সূক্ষ্ম গঠনের সঠিক বর্ণনা দেন।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `মূত্রের উপাদান, রেচন পদার্থ ও অন্যান্য রেচন অঙ্গ`,
+            bullets: [
+              `<strong>রেচনের শতকরা ভাগ:</strong> রেচনতন্ত্রের মাধ্যমে শরীরের প্রায় <strong>৮০% রেচন পদার্থ</strong> নিষ্কাশিত হয় (ধাপ: পরিশোধন, শোষণ ও নির্গমন/নিঃসরণ)।`,
+              `<strong>প্রধান বর্জ্য:</strong> অ্যামোনিয়া, ইউরিয়া, ইউরিক অ্যাসিড, ক্রিয়েটিনিন। আমিষ বিপাকে সৃষ্ট অ্যামোনিয়া <strong>যকৃতে অরনিথিন চক্রের</strong> মাধ্যমে ইউরিয়ায় রূপান্তরিত হয়।`,
+              `<strong>মূত্রের বৈশিষ্ট্য:</strong> দিনে ১–১.৫ লিটার মূত্র তৈরি হয়; <strong>৯৫% পানি</strong> (বাকি ৫% ইউরিয়া, ক্রিয়েটিনিন, লবণ); <strong>pH ৫.০–৬.৫</strong> (সামান্য অম্লীয়)।`,
+              `<strong>অন্যান্য রেচন অঙ্গ:</strong> ত্বক (ঘাম), ফুসফুস (CO₂ ও জলীয় বাষ্প), যকৃৎ (পিত্তরঞ্জক বিলিরুবিন)। বৃক্ক এরিথ্রোপোয়েটিন হরমোন ছাড়ে ও ভিটামিন D সক্রিয় করে।`
+            ]
+          },
+          {
+            title: `বৃক্কের রোগ ও ডায়ালাইসিস`,
+            bullets: [
+              `<strong>রোগ নির্ণায়ক:</strong> রক্তের <strong>ক্রিয়েটিনিন</strong> মাত্রাকে বৃক্কের রোগ নির্ণয়ের প্রধান নির্দেশক বলা হয়।`,
+              `<strong>পটাশিয়াম বৃদ্ধি:</strong> বৃক্ক বিকল হয়ে গেলে রক্ত থেকে পটাশিয়াম আয়ন বের হতে পারে না বলে দেহে <strong>পটাশিয়াম আয়ন জমে যায়</strong>।`,
+              `<strong>ডায়ালাইসিস:</strong> কিডনি বিকল হলে কৃত্রিম পরিবেশ সৃষ্টি করে রক্ত থেকে বর্জ্য ও অতিরিক্ত পানি অপসারণের চিকিৎসা।`
+            ]
+          }
+        ],
+        summary: [
+          `বৃক্কের গঠন ও কাজের একক নেফ্রন; গ্লোমেরুলাসে রক্ত ছাঁকন হয় এবং নালিকা অংশে দরকারি পানি-গ্লুকোজ-লবণ পুনঃশোষিত হয়।`,
+          `যকৃতের অরনিথিন চক্রে অ্যামোনিয়া থেকে ইউরিয়া তৈরি হয়, যা বৃক্ক মূত্রের মাধ্যমে বের করে।`
+        ],
+        examBox: [
+          `<strong>বৃক্কের গঠন ও কার্যকরী একক কী?</strong> → নেফ্রন (প্রতি বৃক্কে ১০–১২ লাখ)।`,
+          `<strong>বৃক্কের বাইরের আবরণীর নাম কী?</strong> → রেনাল ক্যাপসুল (ভেতরের খাঁজ: হাইলাম)।`,
+          `<strong>কিডনি বিকল হলে কোন চিকিৎসা ও কোন আয়ন জমে?</strong> → ডায়ালাইসিস; রক্তে পটাশিয়াম আয়ন জমে।`,
+          `<strong>বিপাকীয় ক্ষতিকর বর্জ্য অপসারণ প্রক্রিয়া কী?</strong> (পিএসসি পরীক্ষা) → রেচন।`
+        ]
+      },
+      {
+        id: `skeletal`,
+        tabLabel: `কঙ্কালতন্ত্র`,
+        title: `কঙ্কালতন্ত্র (Skeletal System)`,
+        subtitle: `২০৬টি অস্থির হিসাব, তরুণাস্থি, লিগামেন্ট-টেনডন ও অস্থিসন্ধি`,
+        svgTitle: `অক্ষীয় (৮০) ও উপাঙ্গীয় (১২৬) কঙ্কালের বিভাজন`,
+        svgMarkup: `<svg viewBox="0 0 420 220" role="img" aria-label="মানব কঙ্কালের ২০৬ অস্থির বিভাজন">
+          <rect x="8" y="8" width="404" height="204" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <rect x="24" y="24" width="176" height="44" rx="6" fill="var(--primary)" />
+          <text x="112" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">অক্ষীয় কঙ্কাল: ৮০টি</text>
+          <text x="112" y="60" text-anchor="middle" font-size="10" fill="var(--on-primary)">দেহের মাঝের লম্ব অক্ষ বরাবর</text>
+          <rect x="220" y="24" width="176" height="44" rx="6" fill="var(--secondary)" />
+          <text x="308" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">উপাঙ্গীয় কঙ্কাল: ১২৬টি</text>
+          <text x="308" y="60" text-anchor="middle" font-size="10" fill="var(--on-primary)">দুই পাশে প্রতিসম হাত, পা ও চক্র</text>
+          <rect x="24" y="82" width="176" height="34" rx="4" fill="var(--primary-container)"/>
+          <text x="112" y="103" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary-container)">করোটি: ২৯টি (খুলি ২২+কান ৬+হাইঅয়েড ১)</text>
+          <rect x="24" y="122" width="176" height="34" rx="4" fill="var(--primary-container)"/>
+          <text x="112" y="143" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary-container)">মেরুদণ্ড: ২৬টি (শিশুকালে ৩৩ কশেরুকা)</text>
+          <rect x="24" y="162" width="176" height="34" rx="4" fill="var(--primary-container)"/>
+          <text x="112" y="183" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-primary-container)">বক্ষপিঞ্জর: ২৫টি (২৪ পর্শুকা + ১ স্টার্নাম)</text>
+          <rect x="220" y="82" width="176" height="54" rx="4" fill="var(--secondary-container)"/>
+          <text x="308" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-secondary-container)">বক্ষ-অস্থিচক্র ও দুই হাত: ৬৪টি</text>
+          <text x="308" y="122" text-anchor="middle" font-size="10" fill="var(--on-secondary-container)">বক্ষ-চক্র ৪ + প্রতি বাহু ৩০ (মোট ৬০)</text>
+          <rect x="220" y="144" width="176" height="52" rx="4" fill="var(--secondary-container)"/>
+          <text x="308" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-secondary-container)">শ্রোণিচক্র ও দুই পা: ৬২টি</text>
+          <text x="308" y="184" text-anchor="middle" font-size="10" fill="var(--on-secondary-container)">শ্রোণি ২ + প্রতি পা ৩০ (মোট ৬০)</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `অস্থির মৌলিক তথ্য ও রেকর্ড`,
+            bullets: [
+              `<strong>মোট হাড়:</strong> প্রাপ্তবয়স্ক দেহে <strong>২০৬টি</strong>; নবজাতকে প্রায় <strong>৩০০টি</strong> (বড় হলে কয়েকটি জুড়ে যায়)।`,
+              `<strong>উপাদান ও পানি:</strong> অস্থিতে ৪০–৫০% পানি; প্রধান খনিজ <strong>ক্যালসিয়াম ফসফেট</strong> (সাথে Na, K)। আবরণ: পেরিঅস্টিয়াম।`,
+              `<strong>বৃহত্তম ও দীর্ঘতম অস্থি:</strong> <strong>ফিমার</strong> (ঊরুর হাড়)।`,
+              `<strong>ক্ষুদ্রতম অস্থি:</strong> মধ্যকর্ণের <strong>স্টেপিস</strong> (ঘোড়ার রেকাবের মতো, ~৩ মিমি)।`,
+              `<strong>সংযোগবিহীন অস্থি:</strong> জিহ্বার গোড়ার <strong>হাইঅয়েড</strong> অস্থি অন্য কোনো হাড়ের সাথে যুক্ত নয়।`
+            ]
+          },
+          {
+            heading: `কঙ্কালতন্ত্রের ৫টি উপাদান`,
+            bullets: [
+              `<strong>অস্থি (Bone):</strong> কঠিন যোজক টিস্যু; এর <strong>লাল অস্থিমজ্জায়</strong> লোহিত, শ্বেত কণিকা ও অণুচক্রিকা তৈরি হয়।`,
+              `<strong>তরুণাস্থি (Cartilage):</strong> নমনীয় যোজক টিস্যু; <strong>কন্ড্রিন</strong> ম্যাট্রিক্সে থাকে। রক্তনালি নেই তাই ধীরে সারে (নাকের ডগা, কানের পাতা, ট্রাকিয়ার বলয়)।`,
+              `<strong>লিগামেন্ট (অস্থিবন্ধনী):</strong> <strong>হাড়ের সাথে হাড়</strong> যুক্ত করে (মচকানো = লিগামেন্টে টান)।`,
+              `<strong>টেনডন:</strong> <strong>পেশির সাথে হাড়</strong> যুক্ত করে (গোড়ালির অ্যাকিলিস টেনডন সবচেয়ে শক্ত)।`,
+              `<strong>অস্থিসন্ধি:</strong> সাইনোভিয়াল তরলযুক্ত সচল সন্ধি দেহে <strong>১৭০টির বেশি</strong> (বল-সকেট: কাঁধ/নিতম্ব; কবজা: কনুই/হাঁটু; পিভট: ঘাড়)।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `কঙ্কালতন্ত্রের যান্ত্রিক ও শারীরবৃত্তীয় কাজ`,
+            bullets: [
+              `<strong>যান্ত্রিক কাজ:</strong> কাঠামো ও আকৃতি দান, মস্তিষ্ক-হৃৎপিণ্ড-ফুসফুস-সুষুম্নাকাণ্ড সুরক্ষা, পেশি সংযোগ ও চলনে সহায়তা।`,
+              `<strong>রক্ত ও খনিজ:</strong> লাল অস্থিমজ্জায় রক্তকণিকা উৎপাদন; ক্যালসিয়াম, ফসফরাস ও ম্যাগনেসিয়াম সঞ্চয়।`,
+              `<strong>হরমোন নিঃসরণ:</strong> অস্থির কোষ থেকে <strong>অস্টিওক্যালসিন</strong> হরমোন ক্ষরিত হয়, যা রক্তের চিনি ও চর্বি নিয়ন্ত্রণ করে।`
+            ]
+          },
+          {
+            title: `অস্থিসংক্রান্ত প্রধান রোগ`,
+            bullets: [
+              `<strong>অস্টিওপোরোসিস:</strong> ক্যালসিয়ামের অভাবজনিত ও বার্ধক্যজনিত রোগ—হাড় ভঙ্গুর হয়ে ভেঙে যায়।`,
+              `<strong>রিকেটস:</strong> <strong>ভিটামিন ডি</strong>-এর অভাবে শিশুদের হাড় বেঁকে যায় (প্রাপ্তবয়স্কে অস্টিওম্যালেশিয়া)।`,
+              `<strong>রিউমাটয়েড আর্থ্রাইটিস (গেঁটে বাত):</strong> অস্থিসন্ধির প্রদাহজনিত রোগ।`
+            ]
+          }
+        ],
+        summary: [
+          `মনে রাখার সূত্র: "টেনে আনে টেনডন (পেশী → হাড়), লেগে থাকে লিগামেন্ট (হাড় → হাড়)"।`,
+          `কঙ্কালের অক্ষীয় ৮০ + উপাঙ্গীয় ১২৬ = ২০৬টি হাড়; প্রতিটি হাত ও পায়ে নিজস্ব হাড় ৩০টি করে।`
+        ],
+        examBox: [
+          `<strong>একজন সাধারণ মানুষের দেহে মোট কত টুকরা হাড় থাকে?</strong> (১৩তম বিসিএস) → ২০৬টি।`,
+          `<strong>কোন টিস্যু পেশিকে হাড়ের সঙ্গে যুক্ত রাখে?</strong> (৫০তম বিসিএস) → টেনডন।`,
+          `<strong>কোনটি একটি হাড়কে অন্য হাড়ের সঙ্গে যুক্ত করে?</strong> → লিগামেন্ট।`,
+          `<strong>মানবদেহে সবচেয়ে বড় ও ছোট অস্থি?</strong> → ফিমার (বড়) ও স্টেপিস (ছোট)। অস্থি ও দাঁত গঠনে সহায়তা করে ক্যালসিয়াম ও ফসফরাস।`
+        ]
+      },
+      {
+        id: `muscular`,
+        tabLabel: `পেশীতন্ত্র`,
+        title: `পেশীতন্ত্র ও পেশীর প্রকারভেদ (Muscular System)`,
+        subtitle: `৬০০+ পেশী, অ্যাকটিন-মায়োসিন ফিলামেন্ট ও তিন ধরনের পেশীর তুলনা`,
+        svgTitle: `তিন প্রকার পেশীর গাঠনিক পার্থক্য`,
+        svgMarkup: `<svg viewBox="0 0 420 210" role="img" aria-label="ঐচ্ছিক, অনৈচ্ছিক ও হৃৎপেশীর গঠন তুলনা">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <rect x="20" y="24" width="118" height="162" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="79" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--primary)">১. ঐচ্ছিক পেশী</text>
+          <rect x="34" y="60" width="90" height="22" rx="4" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2"/>
+          <line x1="48" y1="60" x2="48" y2="82" stroke="var(--data-1)" stroke-width="2"/>
+          <line x1="66" y1="60" x2="66" y2="82" stroke="var(--data-1)" stroke-width="2"/>
+          <line x1="84" y1="60" x2="84" y2="82" stroke="var(--data-1)" stroke-width="2"/>
+          <line x1="102" y1="60" x2="102" y2="82" stroke="var(--data-1)" stroke-width="2"/>
+          <circle cx="42" cy="66" r="2.5" fill="var(--secondary)"/>
+          <circle cx="76" cy="76" r="2.5" fill="var(--secondary)"/>
+          <circle cx="112" cy="66" r="2.5" fill="var(--secondary)"/>
+          <text x="79" y="108" text-anchor="middle" font-size="10" fill="var(--on-surface)">নলাকার, ডোরাকাটা</text>
+          <text x="79" y="124" text-anchor="middle" font-size="10" fill="var(--on-surface)">বহু নিউক্লিয়াস</text>
+          <text x="79" y="140" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">দ্রুত ক্লান্ত হয়</text>
+          <text x="79" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-1)">হাত, পা, জিহ্বা</text>
+
+          <rect x="151" y="24" width="118" height="162" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="210" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--secondary)">২. অনৈচ্ছিক পেশী</text>
+          <path d="M164 72 Q210 54 256 72 Q210 90 164 72 Z" fill="var(--secondary-container)" stroke="var(--data-2)" stroke-width="2"/>
+          <circle cx="210" cy="72" r="4" fill="var(--data-2)"/>
+          <text x="210" y="108" text-anchor="middle" font-size="10" fill="var(--on-surface)">মাকু আকৃতির</text>
+          <text x="210" y="124" text-anchor="middle" font-size="10" fill="var(--on-surface)">ডোরাবিহীন, ১ নিউক্লিয়াস</text>
+          <text x="210" y="140" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">ধীর ও দীর্ঘস্থায়ী</text>
+          <text x="210" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-2)">পাকস্থলী, রক্তনালী</text>
+
+          <rect x="282" y="24" width="118" height="162" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="341" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--error)">৩. হৃৎপেশী</text>
+          <path d="M294 64 H335 L350 56 H386 M335 64 L350 80 H386" fill="none" stroke="var(--error)" stroke-width="6" stroke-linecap="round"/>
+          <line x1="336" y1="58" x2="336" y2="71" stroke="var(--on-surface)" stroke-width="3"/>
+          <text x="341" y="108" text-anchor="middle" font-size="10" fill="var(--on-surface)">শাখান্বিত ও ডোরাকাটা</text>
+          <text x="341" y="124" text-anchor="middle" font-size="10" fill="var(--on-surface)">ইন্টারক্যালেটেড ডিস্ক</text>
+          <text x="341" y="140" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">ক্লান্তিহীন (SA নোড)</text>
+          <text x="341" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">শুধু হৃৎপিণ্ডে</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `পেশীর গঠন, বৈশিষ্ট্য ও শক্তির উৎস`,
+            bullets: [
+              `<strong>উৎপত্তি ও একক:</strong> ভ্রূণের <strong>মেসোডার্ম</strong> স্তর থেকে উদ্ভূত; কার্যকরী একক <strong>মায়োসাইট</strong>। মানবদেহে ৬০০+ পেশী (ওজনের ৪০–৫০%)।`,
+              `<strong>প্রোটিন ফিলামেন্ট:</strong> মূলত <strong>অ্যাকটিন (Actin)</strong> ও <strong>মায়োসিন (Myosin)</strong> দ্বারা গঠিত।`,
+              `<strong>৪টি মূল বৈশিষ্ট্য:</strong> উদ্দীপনায় সাড়া দেওয়া (Excitability), সংকোচনশীলতা (Contractility), প্রসারণশীলতা (Extensibility) ও স্থিতিস্থাপকতা (Elasticity)।`,
+              `<strong>শক্তি ও ক্লান্তি:</strong> সংকোচন ও শিথিলকরণ—উভয়ের মূল শক্তি <strong>ATP ও গ্লাইকোজেন</strong>। অক্সিজেন ঘাটতিতে <strong>ল্যাকটিক অ্যাসিড</strong> জমে ব্যথা ও ক্লান্তি আসে।`
+            ]
+          },
+          {
+            heading: `পেশী বিষয়ক বিশেষ পরীক্ষামূলক তথ্য`,
+            bullets: [
+              `<strong>সবচেয়ে বড় পেশী:</strong> নিতম্বের <strong>গ্লুটিয়াস ম্যাক্সিমাস</strong>।`,
+              `<strong>সবচেয়ে দীর্ঘ পেশী:</strong> ঊরুর <strong>সার্টোরিয়াস</strong>।`,
+              `<strong>সবচেয়ে ছোট পেশী:</strong> মধ্যকর্ণের <strong>স্ট্যাপিডিয়াস</strong> (~১ মিমি)।`,
+              `<strong>সবচেয়ে শক্তিশালী পেশী:</strong> বল প্রয়োগের দিক থেকে চোয়ালের <strong>ম্যাসেটার</strong> (আর নমনীয় ও প্রায় ক্লান্তিহীন পেশী হিসেবে পরীক্ষায় জিহ্বাও উল্লেখ থাকে)।`,
+              `<strong>স্লাইডিং ফিলামেন্ট তত্ত্ব:</strong> অ্যাকটিন ও মায়োসিন একে অপরের ওপর দিয়ে সরে যায়, ফিলামেন্ট নিজে ছোট হয় না।`
+            ]
+          }
+        ],
+        table: {
+          headers: [`পেশীর ধরন`, `গঠন ও বৈশিষ্ট্য`, `অবস্থান`, `নিয়ন্ত্রণ ও কাজ`],
+          rows: [
+            [`ঐচ্ছিক পেশী (Skeletal)`, `সিলিন্ড্রাকার, ডোরাকাটা (Striated), বহু নিউক্লিয়াসযুক্ত; দ্রুত সংকুচিত ও দ্রুত ক্লান্ত হয়`, `কঙ্কাল/অস্থি (হাত, পা, পিঠ, জিহ্বা, চোখ, গলবিল)`, `ইচ্ছাধীন নিয়ন্ত্রণ; দেহের চলন, ভঙ্গি ও ভারসাম্য রক্ষা`],
+            [`অনৈচ্ছিক পেশী (Smooth)`, `মাকু আকৃতির (Spindle), ডোরাবিহীন, একক নিউক্লিয়াস; ধীর ও দীর্ঘস্থায়ী`, `পৌষ্টিকনালী, রক্তনালী, মূত্রথলি, জরায়ুর প্রাচীর`, `স্বয়ংক্রিয় স্নায়ুতন্ত্র; অভ্যন্তরীণ অঙ্গের সংকোচন ও পদার্থ চালনা`],
+            [`হৃৎপেশী (Cardiac)`, `শাখান্বিত, ডোরাকাটা, ইন্টারক্যালেটেড ডিস্কযুক্ত (কোষগুলোকে একসাথে বেঁধে রাখে)`, `কেবলমাত্র হৃৎপিণ্ডের প্রাচীর`, `বিশেষ ধরনের অনৈচ্ছিক; SA নোড ছন্দে ক্লান্তিহীন রক্ত পাম্প`]
+          ]
+        },
+        accordions: [
+          {
+            title: `পেশী সংকোচন ও রোগ (মাসকুলার ডিস্ট্রফি ও ধনুষ্টংকার)`,
+            bullets: [
+              `<strong>পেশী সংকোচন রসায়ন:</strong> পেশীতে সঞ্চিত গ্লাইকোজেন ভেঙে গ্লুকোজ ও পরবর্তীতে ATP তৈরি হয়। কঠিন পরিশ্রমে অবাত শ্বসনে ল্যাকটিক অ্যাসিড জমে পেশী অবসাদগ্রস্ত হয়।`,
+              `<strong>চোখ ও জিহ্বার পেশী:</strong> চোখের পেশী, জিহ্বা ও গলবিলের পেশী ঐচ্ছিক পেশীর অন্তর্ভুক্ত।`,
+              `<strong>পেশীর রোগ:</strong> মাসকুলার ডিস্ট্রফি ও ধনুষ্টংকার (টিটেনাস—এ রোগে পেশী শক্ত হয়ে যায়)।`
+            ]
+          }
+        ],
+        summary: [
+          `পেশী অ্যাকটিন-মায়োসিনে গড়া ও ATP-তে চলে; হৃৎপেশী ডোরাকাটা হওয়া সত্ত্বেও ইন্টারক্যালেটেড ডিস্ক ও অনৈচ্ছিক স্পন্দনের কারণে অনন্য।`,
+          `কঙ্কাল পেশী টেনডনের মাধ্যমে হাড়ে আটকে থাকে।`
+        ],
+        examBox: [
+          `<strong>হৃৎপিণ্ড কোন ধরনের পেশি দ্বারা গঠিত?</strong> (৩৫তম বিসিএস) → বিশেষ ধরনের অনৈচ্ছিক পেশি (হৃৎপেশি)।`,
+          `<strong>পেশীতে ক্লান্তি জমে কেন?</strong> → অক্সিজেন ঘাটতিতে ল্যাকটিক অ্যাসিড জমার কারণে।`,
+          `<strong>বৃহত্তম, দীর্ঘতম, ক্ষুদ্রতম ও শক্তিশালী পেশী?</strong> → গ্লুটিয়াস ম্যাক্সিমাস, সার্টোরিয়াস, স্ট্যাপিডিয়াস ও ম্যাসেটার।`
+        ]
+      },
+      {
+        id: `circulatory`,
+        tabLabel: `সংবহন ও লসিকা`,
+        title: `রক্তসংবহনতন্ত্র ও লসিকাতন্ত্র`,
+        subtitle: `হৃৎপিণ্ড, ধমনি-শিরা ব্যতিক্রম, রক্তকণিকা, রোগ ও প্লীহা`,
+        svgTitle: `ধমনি-শিরা প্রবাহ ও হৃৎপিণ্ডের ৪ প্রকোষ্ঠ`,
+        svgMarkup: `<svg viewBox="0 0 420 210" role="img" aria-label="রক্তসংবহনতন্ত্র ও ধমনি-শিরার দিক নির্দেশনা">
+          <rect x="8" y="8" width="404" height="194" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <rect x="148" y="24" width="124" height="100" rx="12" fill="var(--surface-container)" stroke="var(--error)" stroke-width="2.5"/>
+          <line x1="210" y1="24" x2="210" y2="124" stroke="var(--error)" stroke-width="2"/>
+          <line x1="148" y1="68" x2="272" y2="68" stroke="var(--error)" stroke-width="2"/>
+          <text x="179" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">ডান অলিন্দ</text>
+          <text x="241" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">বাম অলিন্দ</text>
+          <text x="179" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">ডান নিলয়</text>
+          <text x="241" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface)">বাম নিলয়</text>
+          <path d="M148 92 H42" stroke="var(--data-2)" stroke-width="4"/>
+          <path d="M272 92 H378" stroke="var(--error)" stroke-width="4"/>
+          <text x="86" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--data-2)">ফুসফুসীয় ধমনি (CO₂)</text>
+          <text x="334" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">মহাধমনি (O₂)</text>
+          <rect x="26" y="142" width="368" height="44" rx="6" fill="var(--primary-container)"/>
+          <text x="210" y="161" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-primary-container)">ধমনি ধায় দূরে (হৃৎপিণ্ড → বাইরে), শিরা ফেরে ঘরে (বাইরে → হৃৎপিণ্ড)</text>
+          <text x="210" y="177" text-anchor="middle" font-size="10" fill="var(--on-primary-container)">আবরণী: হৃৎপিণ্ড (পেরিকার্ডিয়াম) • রক্তনালি আদান-প্রদান: ১ কোষ পুরু কৈশিকনালি</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `রক্ত: উপাদান ও কণিকা`,
+            bullets: [
+              `<strong>রক্তের পরিমাণ ও প্রকৃতি:</strong> পূর্ণবয়স্ক দেহে ৫–৬ লিটার; রক্ত এক ধরনের <strong>তরল যোজক কলা</strong>।`,
+              `<strong>দুই উপাদান:</strong> রক্তরস বা প্লাজমা (৫৫%) ও রক্তকণিকা (৪৫%—লোহিত, শ্বেত ও অণুচক্রিকা)।`,
+              `<strong>লোহিত রক্তকণিকা (RBC):</strong> গড় আয়ু <strong>১২০ দিন</strong>; <strong>প্লীহাতে</strong> সঞ্চিত থাকে ('লোহিত কণিকার কবরস্থান')।`,
+              `<strong>হিমোগ্লোবিনের কাজ:</strong> রক্তে <strong>অক্সিজেন পরিবহন</strong> করা। (রক্তের কাজ নয়: এনজাইম/জারক রস বিতরণ করা—১৫তম বিসিএস)।`
+            ]
+          },
+          {
+            heading: `হৃৎপিণ্ড ও রক্তনালি`,
+            bullets: [
+              `<strong>হৃৎপিণ্ডের গঠন:</strong> <strong>৪ প্রকোষ্ঠের</strong> পাম্প, প্রাচীর ৩ স্তরবিশিষ্ট, আবরণী <strong>পেরিকার্ডিয়াম</strong>, ওজন ~৩০০ গ্রাম, স্পন্দন ~৭২ বার/মিনিট।`,
+              `<strong>কৃত্রিম পেসমেকার:</strong> এতে <strong>লিথিয়াম (Li)</strong> ব্যাটারি ব্যবহৃত হয়। জন্মগত ত্রুটি: Ventricular Septal Defect।`,
+              `<strong>ধমনি বনাম শিরা:</strong> ধমনি হৃৎপিণ্ড থেকে রক্ত বাইরে নেয় (পুরু ও স্থিতিস্থাপক দেয়াল); শিরা রক্ত হৃৎপিণ্ডে ফেরত আনে (কপাটিকা থাকে)।`,
+              `<strong>বিখ্যাত ২ ব্যতিক্রম:</strong> ফুসফুসীয় ধমনি CO₂-সমৃদ্ধ এবং ফুসফুসীয় শিরা O₂-সমৃদ্ধ রক্ত বহন করে।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `হৃদ্রোগ, চিকিৎসা ও রক্তচাপ`,
+            bullets: [
+              `<strong>উচ্চ রক্তচাপ (হাইপারটেনশন):</strong> ১৪০/৯০ mmHg বা বেশি; লক্ষণ ছাড়াই ক্ষতি করে বলে 'নীরব ঘাতক'।`,
+              `<strong>অ্যাথেরোস্ক্লেরোসিস ও অ্যানজাইনা:</strong> ধমনিতে চর্বির প্লাক জমে সরু হওয়া (অ্যাথেরোস্ক্লেরোসিস); করোনারি ধমনি সরু হয়ে বুকে ব্যথা (অ্যানজাইনা পেক্টোরিস)।`,
+              `<strong>হার্ট অ্যাটাক (মায়োকার্ডিয়াল ইনফার্কশন):</strong> করোনারি ধমনি বন্ধ হয়ে হৃৎপেশির অংশ মরে যাওয়া; কার্ডিয়াক অ্যারেস্টে পাম্প হঠাৎ থেমে যায়।`,
+              `<strong>এনজিওপ্লাস্টি ও বাইপাস:</strong> ক্যাথেটারে বেলুন/স্টেন্ট দিয়ে সরু ধমনি খোলা হলো এনজিওপ্লাস্টি (৩০তম বিসিএস)।`
+            ]
+          },
+          {
+            title: `লসিকা ও প্রতিরক্ষাতন্ত্র`,
+            bullets: [
+              `<strong>প্রধান কাজ:</strong> টিস্যুর বাড়তি রস রক্তে ফেরানো, অন্ত্র থেকে চর্বি শোষণ ও লিম্ফোসাইট দিয়ে রোগ প্রতিরোধ।`,
+              `<strong>অঙ্গ:</strong> <strong>প্লীহা</strong> (বৃহত্তম লসিকা অঙ্গ ও রক্তের ভাণ্ডার), <strong>থাইমাস</strong> (T-লিম্ফোসাইট পরিপক্ক করে) ও লসিকা গ্রন্থি।`,
+              `<strong>রোগ:</strong> লসিকানালি বন্ধ হয়ে গোদ বা ফাইলেরিয়া রোগ হয়; লিম্ফোমা লসিকা তন্ত্রের ক্যান্সার।`
+            ]
+          }
+        ],
+        summary: [
+          `রক্তের নামকরণ হয় প্রবাহের দিক দিয়ে (অক্সিজেন দিয়ে নয়)—হৃৎপিণ্ড থেকে বের হলেই ধমনি, ফিরলেই শিরা।`,
+          `কোষ ও রক্তের মধ্যে O₂, খাদ্যসার ও বর্জ্যের বিনিময় ঘটে মাত্র এক কোষ পুরু কৈশিকনালিতে।`
+        ],
+        examBox: [
+          `<strong>মানবদেহে লোহিত কণিকার আয়ুষ্কাল ও সঞ্চয়স্থল?</strong> (৪১ ও ৩৬তম বিসিএস) → ১২০ দিন; প্লীহাতে।`,
+          `<strong>হৃৎপিণ্ড কয় প্রকোষ্ঠবিশিষ্ট ও আবরণ?</strong> (২৭তম বিসিএস) → ৪ প্রকোষ্ঠ; পেরিকার্ডিয়াম।`,
+          `<strong>রক্তে হিমোগ্লোবিনের কাজ কী?</strong> (৩৪ ও ২৫তম বিসিএস) → অক্সিজেন পরিবহন।`,
+          `<strong>কৃত্রিম পেসমেকারে কোন ব্যাটারি ও ব্লক খুলতে কী হয়?</strong> → লিথিয়াম (Li) ব্যাটারি; এনজিওপ্লাস্টি (৩০তম বিসিএস)।`
+        ]
+      },
+      {
+        id: `glands`,
+        tabLabel: `গ্রন্থি ও হরমোন`,
+        title: `মানবদেহের গ্রন্থি ও অন্তঃক্ষরা তন্ত্র`,
+        subtitle: `বহিঃক্ষরা, অন্তঃক্ষরা (হরমোন), মিশ্র গ্রন্থি ও যকৃতের কার্যাবলি`,
+        svgTitle: `গ্রন্থির শ্রেণিবিভাগ ও প্রধান হরমোন উৎস`,
+        svgMarkup: `<svg viewBox="0 0 420 205" role="img" aria-label="মানবদেহের প্রধান গ্রন্থিসমূহ">
+          <rect x="8" y="8" width="404" height="189" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <rect x="20" y="24" width="120" height="156" rx="8" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2"/>
+          <text x="80" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">বহিঃক্ষরা (নালিযুক্ত)</text>
+          <text x="80" y="72" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">এনজাইম, লালা, ঘাম,</text>
+          <text x="80" y="88" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">পিত্তরস নিঃসরণ</text>
+          <text x="80" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--data-1)">• যকৃৎ (বৃহত্তম)</text>
+          <text x="80" y="138" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">• লালাগ্রন্থি (৩ জোড়া)</text>
+          <text x="80" y="156" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">• গ্যাস্ট্রিক ও ঘর্মগ্রন্থি</text>
+
+          <rect x="150" y="24" width="120" height="156" rx="8" fill="var(--secondary-container)" stroke="var(--data-2)" stroke-width="2"/>
+          <text x="210" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-secondary-container)">অন্তঃক্ষরা (নালিহীন)</text>
+          <text x="210" y="72" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">সরাসরি রক্তে হরমোন</text>
+          <text x="210" y="88" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">ক্ষরণ করে</text>
+          <text x="210" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--data-2)">• পিটুইটারি (প্রভু)</text>
+          <text x="210" y="138" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">• থাইরয়েড (বৃহত্তম)</text>
+          <text x="210" y="156" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">• অ্যাড্রিনাল, জনন</text>
+
+          <rect x="280" y="24" width="120" height="156" rx="8" fill="var(--highlight-bg)" stroke="var(--highlight-border)" stroke-width="2"/>
+          <text x="340" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--tertiary)">মিশ্র গ্রন্থি (উভয়)</text>
+          <text x="340" y="72" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">এনজাইম (বহিঃ) ও</text>
+          <text x="340" y="88" text-anchor="middle" font-size="10.5" fill="var(--on-surface)">হরমোন (অন্তঃ) ক্ষরণ</text>
+          <text x="340" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">• অগ্ন্যাশয়</text>
+          <text x="340" y="140" text-anchor="middle" font-size="10" fill="var(--on-surface)">ইনসুলিন, গ্লুকাগন +</text>
+          <text x="340" y="156" text-anchor="middle" font-size="10" fill="var(--on-surface)">ট্রিপসিন, অ্যামাইলেজ</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `অন্তঃক্ষরা গ্রন্থি ও প্রধান হরমোন`,
+            bullets: [
+              `<strong>পিটুইটারি গ্রন্থি:</strong> মস্তিষ্কের তলদেশে মটরদানার মতো; বৃদ্ধি হরমোন ও ট্রপিক হরমোন ক্ষরণে অন্য গ্রন্থি নিয়ন্ত্রণ করে—তাই <strong>'প্রভু গ্রন্থি / মাস্টার গ্ল্যান্ড'</strong>।`,
+              `<strong>থাইরয়েড গ্রন্থি:</strong> গলায় প্রজাপতি আকৃতির <strong>বৃহত্তম অন্তঃক্ষরা গ্রন্থি</strong>; থাইরক্সিন তৈরিতে আয়োডিন লাগে (অভাবে গলগণ্ড—৩৭তম বিসিএস)।`,
+              `<strong>অ্যাড্রিনাল গ্রন্থি:</strong> বৃক্কের মাথায় টুপির মতো; <strong>অ্যাড্রিনালিন</strong> হলো বিপদের 'জরুরি হরমোন', <strong>অ্যালডোস্টেরন</strong> 'জীবন রক্ষাকারী হরমোন'।`,
+              `<strong>জনন গ্রন্থি ও অমরা:</strong> শুক্রাশয়ে টেস্টোস্টেরন; ডিম্বাশয়ে ইস্ট্রোজেন ও প্রোজেস্টেরন; অমরায় গোনাডোট্রপিন।`,
+              `<strong>মৌলিক উপাদান:</strong> এনজাইম, অ্যান্টিবডি ও বেশিরভাগ হরমোনের মৌলিক উপাদান <strong>প্রোটিন</strong> (৪৪তম বিসিএস; তবে যৌন হরমোন স্টেরয়েড)।`
+            ]
+          },
+          {
+            heading: `যকৃৎ (দেহের জৈব রসায়নাগার) ও অগ্ন্যাশয়`,
+            bullets: [
+              `<strong>যকৃৎ (Liver):</strong> মানবদেহের <strong>সর্ববৃহৎ গ্রন্থি</strong> ও বৃহত্তম অভ্যন্তরীণ অঙ্গ; ওজন ১.৫–২ কেজি; ৪টি খণ্ড (ডান খণ্ড সবচেয়ে বড়)।`,
+              `<strong>যকৃতের কাজ:</strong> বাড়তি গ্লুকোজ <strong>গ্লাইকোজেন</strong> রূপে সঞ্চয় (৩৪তম বিসিএস); পিত্তরস তৈরি (পিত্তরসে ৯৭–৯৮% পানি, কোনো এনজাইম নেই); লৌহ, পটাশিয়াম ও ভিটামিন (A, D, E, K, B12) সঞ্চয়।`,
+              `<strong>বিলিরুবিন ও জন্ডিস:</strong> লোহিত কণিকা ভেঙে প্লীহা-যকৃতে বিলিরুবিন তৈরি হয়; রক্তে মাত্রা (০.২–১.০) বাড়লে জন্ডিস ও প্রদাহে হেপাটাইটিস।`,
+              `<strong>অগ্ন্যাশয় (মিশ্র গ্রন্থি):</strong> আইলেটস অব ল্যাঙ্গারহ্যান্সের <strong>বিটা কোষ</strong> থেকে <strong>ইনসুলিন</strong> (রক্তে গ্লুকোজ কমায়; আবিষ্কার ১৯২১—ব্যান্টিং ও বেস্ট) ও গ্লুকাগন নিঃসৃত হয়।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `ডায়াবেটিস ও ইনসুলিন সংক্রান্ত গুরুত্বপূর্ণ তথ্য`,
+            bullets: [
+              `<strong>ডায়াবেটিস কারণ:</strong> অগ্ন্যাশয় থেকে নিঃসৃত <strong>ইনসুলিন</strong> হরমোনের অভাবে রক্তে গ্লুকোজ বেড়ে ডায়াবেটিস (বহুমূত্র) হয়—চিনি বেশি খেলে এই রোগ হয় না।`,
+              `<strong>স্নায়ু বনাম হরমোন:</strong> স্নায়ু দ্রুত বৈদ্যুতিক-রাসায়নিক বার্তা পাঠায় ('টেলিফোন'); হরমোন রক্তের মাধ্যমে ধীরে কিন্তু দীর্ঘস্থায়ী প্রভাব ফেলে ('ডাকে পাঠানো চিঠি')।`
+            ]
+          }
+        ],
+        summary: [
+          `অগ্ন্যাশয় একটি মিশ্র গ্রন্থি—একই সাথে পরিপাকীয় এনজাইম (বহিঃক্ষরা) ও ইনসুলিন-গ্লুকাগন হরমোন (অন্তঃক্ষরা) নিঃসরণ করে।`,
+          `যকৃৎ অতিরিক্ত গ্লুকোজ গ্লাইকোজেন হিসেবে জমা রাখে এবং জন্ডিসে যকৃৎ আক্রান্ত হয়।`
+        ],
+        examBox: [
+          `<strong>ইনসুলিন কোথা থেকে নিঃসৃত হয় ও কোন রোগ প্রতিরোধ করে?</strong> (২৮, ৩৪, ২৩, ২০তম বিসিএস) → অগ্ন্যাশয় (আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ); ডায়াবেটিস।`,
+          `<strong>অতিরিক্ত খাদ্য থেকে লিভারে সঞ্চিত সুগার কী?</strong> (৩৪তম বিসিএস) → গ্লাইকোজেন।`,
+          `<strong>জন্ডিসে আক্রান্ত হয় কোন অঙ্গ?</strong> (৩৩, ৩২তম বিসিএস) → যকৃৎ; বিলিরুবিন তৈরি হয় প্লীহায় (২৭তম বিসিএস)।`,
+          `<strong>বিপদকালীন হরমোন ও প্রভু গ্রন্থি?</strong> → অ্যাড্রিনালিন ও পিটুইটারি গ্রন্থি।`
+        ]
+      },
+      {
+        id: `digestive`,
+        tabLabel: `পৌষ্টিক ও প্রজনন`,
+        title: `পৌষ্টিকতন্ত্র ও প্রজননতন্ত্র`,
+        subtitle: `৮–১০ মিটার পরিপাক পথ, এনজাইম, দাঁতের সূত্র এবং প্রজনন ও টেস্টটিউব শিশু`,
+        svgTitle: `খাদ্য পরিপাকের ধাপ ও প্রোডাক্ট প্রবাহ`,
+        svgMarkup: `<svg viewBox="0 0 420 200" role="img" aria-label="পৌষ্টিকতন্ত্রের পরিপাক প্রবাহ">
+          <rect x="8" y="8" width="404" height="184" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <rect x="18" y="34" width="84" height="58" rx="6" fill="var(--primary-container)" stroke="var(--data-1)"/>
+          <text x="60" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-1)">মুখগহ্বর</text>
+          <text x="60" y="74" text-anchor="middle" font-size="9.5" fill="var(--on-surface)">টায়ালিন: শর্করা</text>
+          <path d="M104 63 H118" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="120" y="34" width="88" height="58" rx="6" fill="var(--secondary-container)" stroke="var(--data-2)"/>
+          <text x="164" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--data-2)">পাকস্থলী</text>
+          <text x="164" y="74" text-anchor="middle" font-size="9.5" fill="var(--on-surface)">HCl, পেপসিন, রেনিন</text>
+          <path d="M210 63 H224" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="226" y="34" width="94" height="58" rx="6" fill="var(--highlight-bg)" stroke="var(--highlight-border)"/>
+          <text x="273" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">ক্ষুদ্রান্ত্র (৬-৭মি.)</text>
+          <text x="273" y="74" text-anchor="middle" font-size="9.5" fill="var(--on-surface)">চূড়ান্ত পরিপাক ও ভিলাই</text>
+          <path d="M322 63 H336" stroke="var(--outline)" stroke-width="2"/>
+          <rect x="338" y="34" width="66" height="58" rx="6" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+          <text x="371" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">বৃহদন্ত্র</text>
+          <text x="371" y="74" text-anchor="middle" font-size="9.5" fill="var(--on-surface-variant)">পানি শোষণ</text>
+          <rect x="18" y="114" width="386" height="60" rx="6" fill="var(--surface-container)"/>
+          <text x="211" y="136" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">পাকস্থলীতে শর্করা পরিপাকের এনজাইম নেই — এখানে প্রধানত আমিষ পরিপাক হয়</text>
+          <text x="211" y="156" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">দাঁতের সূত্র (স্থায়ী): (২-১-২-৩) × ৪ = ৩২টি • দুধদাঁত ২০টি • এনামেল সবচেয়ে কঠিন</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `মুখগহ্বর, গলবিল ও পাকস্থলী`,
+            bullets: [
+              `<strong>পৌষ্টিক নালী:</strong> প্রায় ৮–১০ মিটার লম্বা। ধাপ ৫টি: গ্রহণ → যান্ত্রিক পরিপাক → রাসায়নিক পরিপাক → শোষণ → বর্জ্য অপসারণ।`,
+              `<strong>দাঁত ও লালাগ্রন্থি:</strong> স্থায়ী দাঁত ৩২টি (দুধদাঁত ২০); এনামেল দেহের সবচেয়ে কঠিন পদার্থ। ৩ জোড়া লালাগ্রন্থি (বৃহত্তম <strong>প্যারোটিড</strong>, সাবম্যান্ডিবুলার, সাবলিঙ্গুয়াল); লালা ১২০০–১৫০০ মি.লি./দিন, pH ৬.২–৭.৪, টায়ালিন ও লাইসোজাইম থাকে।`,
+              `<strong>অন্ননালি:</strong> ~২৫ সেমি দীর্ঘ; পেরিস্টালসিস প্রক্রিয়ায় খাদ্য নামায় (কোনো এনজাইম নেই)।`,
+              `<strong>পাকস্থলী:</strong> ৩০×১৫ সেমি; খাদ্য ২–৬ ঘণ্টা থাকে। প্যারাইটাল কোষ থেকে <strong>HCl</strong>, <strong>পেপসিন</strong> (আমিষ) ও <strong>রেনিন</strong> (দুগ্ধ জমাট বাঁধায়) ক্ষরিত হয়। আলসারের কারণ <em>H. pylori</em> (নির্ণয়: এন্ডোস্কপি)।`
+            ]
+          },
+          {
+            heading: `ক্ষুদ্রান্ত্র, বৃহদন্ত্র ও অগ্ন্যাশয় এনজাইম`,
+            bullets: [
+              `<strong>ক্ষুদ্রান্ত্র:</strong> পরিপাকনালির দীর্ঘতম অংশ (৬–৭ মিটার)। ৩ ভাগ: <strong>ডিওডেনাম</strong> (U-আকৃতি), <strong>জেজুনাম</strong> ও <strong>ইলিয়াম</strong>।`,
+              `<strong>ভিলাই ও চূড়ান্ত পরিপাক:</strong> সব খাদ্যের চূড়ান্ত পরিপাক ও <strong>ভিলাই</strong> দিয়ে রক্তে শোষণ ঘটে।`,
+              `<strong>অগ্ন্যাশয় রস:</strong> ট্রিপসিন ও কাইমোট্রিপসিন (আমিষ), অ্যামাইলেজ (শর্করা), লাইপেজ (চর্বি/লিপিড)।`,
+              `<strong>বৃহদন্ত্র:</strong> ১.৫–২ মিটার (সিকাম, কোলন, মলাশয়); সিকামের গায়ে <strong>অ্যাপেন্ডিক্স</strong> একটি লুপ্তপ্রায় অঙ্গ। এখানে পানি, আয়ন ও সেলুলোজ পরিপাক হয়।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `প্রজননতন্ত্র, টেস্টটিউব শিশু ও প্রজনন রোগ`,
+            bullets: [
+              `<strong>মৌলিক তথ্য:</strong> শুক্রাণু ও ডিম্বাণুর মিলন = <strong>নিষেক</strong>; উৎপন্ন কোষ = <strong>জাইগোট</strong>; গর্ভাবস্থা সাধারণত ~৪০ সপ্তাহ (পূর্ণ মেয়াদ ৩৭–৪২ সপ্তাহ)। ৪০–৫০ বছরে ঋতুস্রাব বন্ধ হওয়াকে মেনোপজ বলে।`,
+              `<strong>মুখ্য অঙ্গ ও নালি:</strong> পুরুষ: শুক্রাশয়, এপিডিডাইমিস, ভাস ডিফারেন্স, সেমিনাল ভেসিকল, প্রোস্টেট ও কাওপার গ্রন্থি। স্ত্রী: ডিম্বাশয়, ফেলোপিয়ান নালি, জরায়ু, যোনি।`,
+              `<strong>টেস্টটিউব শিশু:</strong> জনক <strong>রবার্ট এডওয়ার্ডস</strong>; বিশ্বের প্রথম শিশু <strong>লুইস ব্রাউন</strong> (১৯৭৮, ইংল্যান্ড)। বাংলাদেশে প্রথম জন্ম <strong>৩০ মে ২০০১</strong>—মা <strong>ফিরোজা বেগম</strong> (হিরা, মনি, মুক্তা; তত্ত্বাবধানে ডা. পারভীন ফাতেমা)।`,
+              `<strong>রোগ:</strong> সার্ভিক্স ক্যান্সার (HPV ভাইরাস), সিফিলিস (<em>Treponema pallidum</em>), গনোরিয়া (<em>Neisseria gonorrhoeae</em>)।`
+            ]
+          }
+        ],
+        summary: [
+          `শর্করা পরিপাক শুরু হয় মুখগহ্বরে (টায়ালিন), আমিষ পরিপাক শুরু হয় পাকস্থলীতে (পেপসিন), আর সব খাদ্যের চূড়ান্ত পরিপাক হয় ক্ষুদ্রান্ত্রে।`,
+          `পিত্তথলি পিত্তরস জমা রাখে (তৈরি হয় যকৃতে) এবং চর্বি ইমালসিফিকেশনে সাহায্য করে।`
+        ],
+        examBox: [
+          `<strong>কোনটি আমিষ জাতীয় খাদ্য হজমে সাহায্য করে?</strong> (৩৬তম বিসিএস) → ট্রিপসিন।`,
+          `<strong>কোন জারক রস পাকস্থলীতে দুগ্ধ জমাট বাঁধায়?</strong> (১৯তম বিসিএস) → রেনিন।`,
+          `<strong>শর্করা পরিপাকের এনজাইম নেই কোন রসে?</strong> → পাকস্থলীর গ্যাস্ট্রিক রসে।`,
+          `<strong>বাংলাদেশে সর্বপ্রথম টেস্টটিউব শিশুর মা কে ও কবে ভূমিষ্ঠ হয়?</strong> (২৭ ও ২৪তম বিসিএস) → ফিরোজা বেগম (৩০ মে, ২০০১)।`
+        ]
+      },
+      {
+        id: `nervous`,
+        tabLabel: `স্নায়ু ও পঞ্চইন্দ্রিয়`,
+        title: `স্নায়ুতন্ত্র ও পঞ্চইন্দ্রিয়`,
+        subtitle: `নিউরন, মস্তিষ্কের ভাগ, সুষুম্নাকাণ্ড ও চোখ-কান-ত্বকের খুঁটিনাটি`,
+        svgTitle: `মস্তিষ্কের প্রধান অংশ ও ইন্দ্রিয়ের সংযোগ`,
+        svgMarkup: `<svg viewBox="0 0 420 205" role="img" aria-label="মস্তিষ্কের প্রধান অংশ ও সুষুম্নাকাণ্ড">
+          <rect x="8" y="8" width="404" height="189" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)"/>
+          <path d="M90 112 C75 70 115 30 185 32 C245 34 268 72 252 108 C230 118 190 114 165 112 Z" fill="var(--primary-container)" stroke="var(--data-1)" stroke-width="2.5"/>
+          <ellipse cx="226" cy="130" rx="34" ry="22" fill="var(--secondary-container)" stroke="var(--data-2)" stroke-width="2"/>
+          <path d="M175 114 L182 184" stroke="var(--data-3)" stroke-width="10" stroke-linecap="round"/>
+          <text x="168" y="72" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary-container)">সেরিব্রাম (গুরুমস্তিষ্ক)</text>
+          <text x="168" y="88" text-anchor="middle" font-size="9.5" fill="var(--on-primary-container)">চিন্তা, বুদ্ধি, অনুভূতি</text>
+          <text x="275" y="134" font-size="10.5" font-weight="700" fill="var(--data-2)">সেরিবেলাম (ভারসাম্য)</text>
+          <text x="198" y="176" font-size="10.5" font-weight="700" fill="var(--tertiary)">সুষুম্নাকাণ্ড (~১৮ ইঞ্চি, ৩১ জোড়া)</text>
+          <rect x="275" y="28" width="126" height="72" rx="6" fill="var(--surface-container)"/>
+          <text x="338" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--on-surface)">মস্তিষ্ক: ১.৩৬ কেজি</text>
+          <text x="338" y="66" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">আবরণ: মেনিনজেস</text>
+          <text x="338" y="84" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">করোটিক স্নায়ু: ১২ জোড়া</text>
+        </svg>`,
+        cards: [
+          {
+            heading: `কেন্দ্রীয় ও প্রান্তীয় স্নায়ুতন্ত্র`,
+            bullets: [
+              `<strong>একক ও মস্তিষ্ক:</strong> স্নায়ুতন্ত্রের গঠন ও কাজের একক <strong>নিউরন</strong> (২৫তম বিসিএস)। মস্তিষ্কের গড় ওজন <strong>১.৩৬ কেজি</strong>; তিন স্তরের পর্দা <strong>মেনিনজেস</strong> দিয়ে ঢাকা।`,
+              `<strong>মস্তিষ্কের ৩ অংশ:</strong> <strong>সেরিব্রাম</strong> (চিন্তা, স্মৃতি, শীত-গ্রীষ্ম-ভয় অনুভূতি), <strong>সেরিবেলাম</strong> (দেহের ভারসাম্য) ও <strong>মেডুলা অবলংগাটা</strong> (শ্বাস-হৃৎস্পন্দন)। পনসকে 'মস্তিষ্কের বোঁটা' বলে।`,
+              `<strong>সুষুম্নাকাণ্ড:</strong> দৈর্ঘ্য প্রায় <strong>১৮ ইঞ্চি (৪৫ সেমি)</strong>; প্রতিবর্ত ক্রিয়ার কেন্দ্র; ৩১ জোড়া সুষুম্না স্নায়ু বের হয়।`,
+              `<strong>করোটিক ও দীর্ঘতম স্নায়ু:</strong> ১২ জোড়া করোটিক স্নায়ু; দেহের দীর্ঘতম স্নায়ু <strong>সায়াটিক</strong> (ঊরুর পেছনে)।`,
+              `<strong>স্নায়ুরোগ:</strong> <strong>ডোপামিন</strong>-তৈরির কোষ নষ্ট হলে <strong>পারকিনসন</strong> (৩৮তম বিসিএস); মস্তিষ্কে রক্তক্ষরণ বা রক্তপ্রবাহে বাধা হলো <strong>স্ট্রোক</strong> (১৫তম বিসিএস)।`
+            ]
+          },
+          {
+            heading: `পঞ্চইন্দ্রিয়: চোখ, কান, ত্বক ও জিহ্বা`,
+            bullets: [
+              `<strong>চোখ:</strong> সামনের সাদা অংশ <strong>স্ক্লেরা</strong>; জীবাণুনাশক অশ্রুর এনজাইম <strong>লাইসোজাইম</strong>; রেটিনায় <strong>রড কোষ</strong> (মৃদু আলোয়) ও <strong>কোন কোষ</strong> (উজ্জ্বল আলো ও রঙ শনাক্ত)।`,
+              `<strong>কান:</strong> শ্রবণ ও দেহের ভারসাম্য রক্ষা করে। মধ্যকর্ণে ক্ষুদ্রতম অস্থি <strong>স্টেপিস</strong>; অন্তঃকর্ণে <strong>ককলিয়া</strong> (অর্গান অব কর্টি — শ্রবণ) এবং স্যাকুলাস ও ইউট্রিকুলাস (ভারসাম্য)।`,
+              `<strong>ত্বক:</strong> দেহের বৃহত্তম অঙ্গ (১.৫–২ বর্গমিটার); প্রধান প্রোটিন <strong>কোলাজেন</strong>; স্তর ৩টি (এপিডার্মিস, ডার্মিস, হাইপোডার্মিস); <strong>মেলানোসাইট</strong> কোষের <strong>মেলানিন</strong> গায়ের রঙ ঠিক করে (২৭তম বিসিএস) ও সূর্যালোকে ভিটামিন ডি তৈরি করে।`,
+              `<strong>জিহ্বা:</strong> গড় দৈর্ঘ্য প্রায় <strong>৩ ইঞ্চি</strong>; স্বাদগ্রন্থি ছাড়াও কথা বলায় সহায়ক।`
+            ]
+          }
+        ],
+        accordions: [
+          {
+            title: `চার অঙ্গের চার আবরণী ও স্নায়ু সংক্রান্ত বাড়তি প্রশ্ন`,
+            bullets: [
+              `<strong>আবরণী মনে রাখার সূত্র ("পেরি হার্ট, প্লুরা লাংস, মেনিন মাথা, ক্যাপসুল কিডনি"):</strong> হৃৎপিণ্ড → পেরিকার্ডিয়াম; ফুসফুস → প্লুরা; মস্তিষ্ক → মেনিনজেস; বৃক্ক → রেনাল ক্যাপসুল (হাড় → পেরিঅস্টিয়াম, পেটের ভেতর → পেরিটোনিয়াম)।`,
+              `<strong>মস্তিষ্কের ক্ষয়:</strong> স্নায়ুকোষের এক-চতুর্থাংশ ধ্বংস হয়ে গেলে মস্তিষ্কের ক্ষমতা ক্ষয় পেতে থাকে (২৪তম বিসিএস)।`,
+              `<strong>পাকস্থলীতে স্নায়ু:</strong> পাকস্থলীতে ১০ম করোটিক স্নায়ু <strong>ভেগাস</strong>-এর কার্যক্রম বিদ্যমান।`
+            ]
+          }
+        ],
+        summary: [
+          `নিউরন স্নায়ুতন্ত্রের একক; চিন্তা ও অনুভূতি নিয়ন্ত্রণ করে সেরিব্রাম, আর ভারসাম্য রক্ষা করে সেরিবেলাম ও অন্তঃকর্ণ।`,
+          `মেলানিন ত্বকের রঙ নির্ধারণ করে এবং রড-কোন কোষ রেটিনায় আলো ও রঙ শনাক্ত করে।`
+        ],
+        examBox: [
+          `<strong>মস্তিষ্কের ডোপামিন তৈরি কোষ নষ্ট হলে কী রোগ হয়?</strong> (৩৮তম বিসিএস) → পারকিনসন।`,
+          `<strong>মানুষের স্পাইনাল কর্ডের দৈর্ঘ্য কত?</strong> (২৮তম বিসিএস) → প্রায় ১৮ ইঞ্চি (৩১ জোড়া স্নায়ু)।`,
+          `<strong>মানুষের গায়ের রঙ কোন উপাদানের ওপর নির্ভর করে?</strong> (২৭তম বিসিএস) → মেলানিন।`,
+          `<strong>মস্তিষ্ক কোন তন্ত্রের অঙ্গ ও নার্ভাস সিস্টেমের একক কী?</strong> (৩৬ ও ২৫তম বিসিএস) → স্নায়ুতন্ত্র; নিউরন।`
+        ]
+      }
+    ];
+
+    // 24 Interactive Flashcards
+    const FLASHCARDS_DATA = [
+      { id: 1, cat: `শ্বসন`, q: `ডান ও বাম ফুসফুসে কয়টি করে লোব (খণ্ড) থাকে?`, a: `ডান ফুসফুসে ৩টি এবং হৃৎপিণ্ডের জায়গা ছাড়ার কারণে বাম ফুসফুসে ২টি লোব থাকে।` },
+      { id: 2, cat: `শ্বসন`, q: `খাদ্য গেলার সময় শ্বাসনালির মুখ ঢেকে রাখে কে?`, a: `নাসা-গলবিলে অবস্থিত এপিগ্লটিস (উপজিহ্বা)।` },
+      { id: 3, cat: `শ্বসন`, q: `কোষীয় শ্বসন কোথায় ঘটে এবং এর শক্তি-মুদ্রা কী?`, a: `কোষের মাইটোকন্ড্রিয়ায় ঘটে; উৎপন্ন শক্তি-মুদ্রা হলো ATP (৩৪তম বিসিএস অনুযায়ী শক্তি উৎপাদনের প্রধান উৎস শ্বসন)।` },
+      { id: 4, cat: `রেচন`, q: `বৃক্কের গঠন ও কার্যকরী একক কী এবং প্রতি বৃক্কে কতটি থাকে?`, a: `নেফ্রন; প্রতিটি বৃক্কে প্রায় ১০–১২ লাখ নেফ্রন থাকে (লম্বা ৩–৫ সেমি)।` },
+      { id: 5, cat: `রেচন`, q: `কোন বৃক্কটি তুলনামূলকভাবে সামান্য নিচে অবস্থান করে ও কেন?`, a: `ডান বৃক্কটি যকৃতের অবস্থানের কারণে বাম বৃক্কের চেয়ে কিছুটা নিচে থাকে।` },
+      { id: 6, cat: `রেচন`, q: `বৃক্ক বিকল হলে রক্তে কোন আয়ন জমে ও কোন প্রক্রিয়ায় রক্ত শোধন করা হয়?`, a: `রক্তে পটাশিয়াম আয়ন জমে যায়; কৃত্রিম শোধন প্রক্রিয়ার নাম ডায়ালাইসিস।` },
+      { id: 7, cat: `কঙ্কাল ও পেশী`, q: `টেনডন ও লিগামেন্টের মধ্যে পার্থক্য কী?`, a: `টেনডন পেশিকে অস্থির সাথে যুক্ত করে (৫০তম বিসিএস); লিগামেন্ট অস্থিকে অস্থির সাথে যুক্ত করে।` },
+      { id: 8, cat: `কঙ্কাল ও পেশী`, q: `অক্ষীয় ও উপাঙ্গীয় কঙ্কালের হাড়ের সংখ্যা কত?`, a: `অক্ষীয় কঙ্কাল ৮০টি (করোটি ২৯ + মেরুদণ্ড ২৬ + বক্ষপিঞ্জর ২৫) এবং উপাঙ্গীয় ১২৬টি; মোট ২০৬টি।` },
+      { id: 9, cat: `কঙ্কাল ও পেশী`, q: `মানবদেহের সবচেয়ে বড়, দীর্ঘ ও ছোট পেশী কোনগুলো?`, a: `বৃহত্তম: গ্লুটিয়াস ম্যাক্সিমাস (নিতম্ব); দীর্ঘতম: সার্টোরিয়াস (ঊরু); ক্ষুদ্রতম: স্ট্যাপিডিয়াস (মধ্যকর্ণ, ~১ মিমি)।` },
+      { id: 10, cat: `কঙ্কাল ও পেশী`, q: `হৃৎপেশী কেন বিশেষ ধরনের অনৈচ্ছিক পেশী?`, a: `এটি কঙ্কাল পেশীর মতো ডোরাকাটা হওয়া সত্ত্বেও শাখান্বিত, ইন্টারক্যালেটেড ডিস্কযুক্ত এবং ইচ্ছার বাইরে ছন্দবদ্ধভাবে স্পন্দিত হয় (৩৫তম বিসিএস)।` },
+      { id: 11, cat: `কঙ্কাল ও পেশী`, q: `কঠোর পরিশ্রমে পেশীতে ক্লান্তি ও ব্যথা আসে কেন?`, a: `অক্সিজেনের ঘাটতিতে অবাত শ্বসনের ফলে পেশীতে ল্যাকটিক অ্যাসিড জমে যায়।` },
+      { id: 12, cat: `সংবহন`, q: `লোহিত রক্তকণিকার গড় আয়ু কত দিন ও কোথায় সঞ্চিত থাকে?`, a: `গড় আয়ু ১২০ দিন (৪১তম বিসিএস) এবং প্লীহাতে সঞ্চিত থাকে (৩৬তম বিসিএস); প্লীহা 'লোহিত কণিকার কবরস্থান'।` },
+      { id: 13, cat: `সংবহন`, q: `চারটি প্রধান অঙ্গের আবরণীর নাম কী কী?`, a: `হৃৎপিণ্ড: পেরিকার্ডিয়াম; ফুসফুস: প্লুরা; মস্তিষ্ক: মেনিনজেস; বৃক্ক: রেনাল ক্যাপসুল।` },
+      { id: 14, cat: `সংবহন`, q: `কোন ধমনি CO₂-সমৃদ্ধ ও কোন শিরা O₂-সমৃদ্ধ রক্ত বহন করে?`, a: `ফুসফুসীয় ধমনি CO₂-সমৃদ্ধ রক্ত এবং ফুসফুসীয় শিরা O₂-সমৃদ্ধ রক্ত বহন করে।` },
+      { id: 15, cat: `সংবহন`, q: `এনজিওপ্লাস্টি কী এবং কৃত্রিম পেসমেকারে কোন ব্যাটারি থাকে?`, a: `ক্যাথেটারে বেলুন/স্টেন্ট দিয়ে সরু করোনারি ধমনি খোলা হলো এনজিওপ্লাস্টি (৩০তম বিসিএস); পেসমেকারে লিথিয়াম (Li) ব্যাটারি থাকে।` },
+      { id: 16, cat: `গ্রন্থি ও পরিপাক`, q: `প্রভু গ্রন্থি ও বৃহত্তম অন্তঃক্ষরা গ্রন্থি কোনগুলো?`, a: `প্রভু গ্রন্থি (মাস্টার গ্ল্যান্ড): পিটুইটারি; বৃহত্তম অন্তঃক্ষরা গ্রন্থি: থাইরয়েড; সর্ববৃহৎ গ্রন্থি (বহিঃক্ষরা): যকৃৎ।` },
+      { id: 17, cat: `গ্রন্থি ও পরিপাক`, q: `ইনসুলিন কোথা থেকে নিঃসৃত হয় ও এর কাজ কী?`, a: `অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ থেকে; রক্তে গ্লুকোজের মাত্রা কমায় (অভাবে ডায়াবেটিস)।` },
+      { id: 18, cat: `গ্রন্থি ও পরিপাক`, q: `অতিরিক্ত গ্লুকোজ যকৃতে কী হিসেবে জমা থাকে?`, a: `গ্লাইকোজেন হিসেবে জমা থাকে (৩৪তম বিসিএস); রক্তে গ্লুকোজ কমলে আবার গ্লুকোজে পরিণত হয়।` },
+      { id: 19, cat: `গ্রন্থি ও পরিপাক`, q: `পাকস্থলীতে দুগ্ধ জমাট বাঁধায় কোন জারক রস ও শর্করা পরিপাকের এনজাইম আছে কি?`, a: `রেনিন দুগ্ধ জমাট বাঁধায় (১৯তম বিসিএস); পাকস্থলীর গ্যাস্ট্রিক রসে শর্করা পরিপাকের কোনো এনজাইম নেই।` },
+      { id: 20, cat: `গ্রন্থি ও পরিপাক`, q: `বাংলাদেশের প্রথম টেস্টটিউব শিশুর মা কে ও কবে জন্ম হয়?`, a: `ফিরোজা বেগম; ৩০ মে ২০০১ সালে একসাথে তিন কন্যাসন্তান (হিরা, মনি, মুক্তা) জন্ম নেয় (ডা. পারভীন ফাতেমার তত্ত্বাবধানে)।` },
+      { id: 21, cat: `স্নায়ু ও ইন্দ্রিয়`, q: `সুষুম্নাকাণ্ডের দৈর্ঘ্য কত ও কয় জোড়া সুষুম্না স্নায়ু বের হয়?`, a: `প্রায় ১৮ ইঞ্চি বা ৪৫ সেমি (২৮তম বিসিএস); এখান থেকে ৩১ জোড়া সুষুম্না স্নায়ু বের হয় (করোটিক স্নায়ু ১২ জোড়া)।` },
+      { id: 22, cat: `স্নায়ু ও ইন্দ্রিয়`, q: `মস্তিষ্কের ডোপামিন উৎপাদনকারী কোষ নষ্ট হলে কী রোগ হয়?`, a: `পারকিনসন রোগ (৩৮তম বিসিএস)।` },
+      { id: 23, cat: `স্নায়ু ও ইন্দ্রিয়`, q: `মানুষের গায়ের রঙ কিসের ওপর নির্ভর করে এবং ত্বকের প্রধান প্রোটিন কী?`, a: `ত্বকের মেলানোসাইট কোষের মেলানিন রঞ্জকের পরিমাণের ওপর (২৭তম বিসিএস); ত্বকের প্রধান প্রোটিন কোলাজেন।` },
+      { id: 24, cat: `স্নায়ু ও ইন্দ্রিয়`, q: `রেটিনার রড ও কোন কোষের কাজ কী?`, a: `রড কোষ অন্ধকারে বা মৃদু আলোতে দেখতে এবং কোন কোষ উজ্জ্বল আলোতে দেখতে ও রঙ শনাক্ত করতে সাহায্য করে।` }
+    ];
+
+    // 42 Key-Facts Table Rows
+    const KEY_FACTS_DATA = [
+      { sys: `শ্বসনতন্ত্র`, topic: `ট্রাকিয়া (শ্বাসনালি)`, val: `দৈর্ঘ্য ১০–১২ সেমি; 'C' আকৃতির তরুণাস্থি বলয়`, note: `নালী চুপসে যাওয়া রোধ করে` },
+      { sys: `শ্বসনতন্ত্র`, topic: `ফুসফুসের লোব ও আবরণী`, val: `ডানে ৩ খণ্ড, বামে ২ খণ্ড; আবরণী: প্লুরা (সেরাস ফ্লুইড)`, note: `হৃৎপিণ্ডের কারণে বামটি ছোট` },
+      { sys: `শ্বসনতন্ত্র`, topic: `অ্যালভিওলাস`, val: `ফুসফুসে ৩০ কোটির বেশি; গ্যাসীয় বিনিময় স্থান`, note: `শ্বসনতন্ত্রের কার্যকরী একক` },
+      { sys: `শ্বসনতন্ত্র`, topic: `কোষীয় শ্বসন`, val: `মাইটোকন্ড্রিয়ায় গ্লুকোজ জারিত হয়ে ATP উৎপন্ন`, note: `৩৪তম বিসিএস: শক্তির প্রধান উৎস` },
+      { sys: `শ্বসনতন্ত্র`, topic: `ফুসফুসের ধারণক্ষমতা`, val: `পূর্ণবয়স্কে প্রায় ৬ লিটার; নিঃশ্বাসে পানি ৪০০–৬০০ মি.লি./দিন`, note: `শ্বাস ১২–২০ বার/মিনিট` },
+      { sys: `শ্বসনতন্ত্র`, topic: `যক্ষ্মা ও নিউমোনিয়া`, val: `যক্ষ্মা: M. tuberculosis (টিকা BCG); নিউমোনিয়া: Pneumococcus`, note: `২৬ ও ২৫তম বিসিএস: ফুসফুস` },
+      { sys: `রেচনতন্ত্র`, topic: `বৃক্ক (কিডনি)`, val: `গড় ওজন ১৫০ গ্রাম, দৈর্ঘ্য ১০–১২ সেমি; আবরণী: রেনাল ক্যাপসুল`, note: `ডান বৃক্ক সামান্য নিচে` },
+      { sys: `রেচনতন্ত্র`, topic: `নেফ্রন`, val: `প্রতি বৃক্কে ১০–১২ লাখ (৩–৫ সেমি); বোম্যান্স ক্যাপসুল + গ্লোমেরুলাস`, note: `১৮৪২: স্যার উইলিয়াম বোম্যান` },
+      { sys: `রেচনতন্ত্র`, topic: `ছাঁকন ও মূত্র`, val: `মিনিটে ১২৫ ঘন সেমি ছাঁকন (~১৮০ লি./দিন); মূত্র ১–১.৫ লি./দিন`, note: `৯৫% পানি; pH ৫.০–৬.৫` },
+      { sys: `রেচনতন্ত্র`, topic: `মূত্রথলি ও মূত্রনালী`, val: `মূত্রথলি ধারণ: ৭০০–৭৫০ মি.লি.; ইউরেটার ২৫ সেমি`, note: `পুরুষ মূত্রনালী ১৮–১৯ সেমি, নারী ৩–৪ সেমি` },
+      { sys: `রেচনতন্ত্র`, topic: `ইউরিয়া ও ক্রিয়েটিনিন`, val: `যকৃতে অরনিথিন চক্রে অ্যামোনিয়া → ইউরিয়া; ক্রিয়েটিনিন রোগ নির্দেশক`, note: `বৃক্ক বিকলে পটাশিয়াম জমে` },
+      { sys: `কঙ্কালতন্ত্র`, topic: `মোট অস্থি`, val: `প্রাপ্তবয়স্কে ২০৬টি (অক্ষীয় ৮০ + উপাঙ্গীয় ১২৬); নবজাতকে ~৩০০`, note: `১৩তম বিসিএস` },
+      { sys: `কঙ্কালতন্ত্র`, topic: `বড়, ছোট ও মুক্ত অস্থি`, val: `বৃহত্তম: ফিমার; ক্ষুদ্রতম: স্টেপিস (~৩ মিমি); সংযোগহীন: হাইঅয়েড`, note: `অস্থির প্রধান খনিজ: ক্যালসিয়াম ফসফেট` },
+      { sys: `কঙ্কালতন্ত্র`, topic: `টেনডন বনাম লিগামেন্ট`, val: `টেনডন: পেশী + অস্থি; লিগামেন্ট: অস্থি + অস্থি`, note: `৫০তম বিসিএস: টেনডন` },
+      { sys: `কঙ্কালতন্ত্র`, topic: `লাল অস্থিমজ্জা`, val: `লোহিত, শ্বেত কণিকা ও অণুচক্রিকা তৈরি হয়`, note: `রক্ত উৎপাদনের প্রধান টিস্যু` },
+      { sys: `কঙ্কালতন্ত্র`, topic: `অস্থি ও সন্ধির রোগ`, val: `অস্টিওপোরোসিস (ক্যালসিয়াম), রিকেটস (ভিটামিন ডি), গেঁটে বাত`, note: `সাইনোভিয়াল সন্ধি ১৭০+` },
+      { sys: `পেশীতন্ত্র`, topic: `মোট পেশী ও উপাদান`, val: `৬০০+ পেশী (ওজনের ৪০–৫০%); অ্যাকটিন ও মায়োসিন ফিলামেন্ট`, note: `একক: মায়োসাইট; শক্তি: ATP ও গ্লাইকোজেন` },
+      { sys: `পেশীতন্ত্র`, topic: `তিন ধরনের পেশী`, val: `ঐচ্ছিক (ডোরাকাটা, বহু নিউক্লিয়াস), অনৈচ্ছিক (মাকু, ডোরাহীন), হৃৎপেশী`, note: `৩৫তম বিসিএস: বিশেষ অনৈচ্ছিক` },
+      { sys: `পেশীতন্ত্র`, topic: `বিশেষ পেশী রেকর্ড`, val: `বড়: গ্লুটিয়াস ম্যাক্সিমাস; দীর্ঘ: সার্টোরিয়াস; ছোট: স্ট্যাপিডিয়াস; শক্তিশালী: ম্যাসেটার`, note: `ল্যাকটিক অ্যাসিডে পেশী ক্লান্ত হয়` },
+      { sys: `সংবহনতন্ত্র`, topic: `রক্ত ও লোহিত কণিকা`, val: `রক্ত ৫–৬ লিটার (প্লাজমা ৫৫%, কণিকা ৪৫%); RBC আয়ু ১২০ দিন`, note: `৪১ ও ৩৬তম বিসিএস: প্লীহায় সঞ্চিত` },
+      { sys: `সংবহনতন্ত্র`, topic: `হৃৎপিণ্ড`, val: `৪ প্রকোষ্ঠ, ~৩০০ গ্রাম, ৩ স্তর, ৭২ বার/মিনিট; আবরণ: পেরিকার্ডিয়াম`, note: `২৭তম বিসিএস; পেসমেকার: Li ব্যাটারি` },
+      { sys: `সংবহনতন্ত্র`, topic: `ধমনি ও শিরা ব্যতিক্রম`, val: `ফুসফুসীয় ধমনি (CO₂-সমৃদ্ধ); ফুসফুসীয় শিরা (O₂-সমৃদ্ধ)`, note: `কৈশিকনালি: ১ কোষ পুরু` },
+      { sys: `সংবহনতন্ত্র`, topic: `হৃদ্রোগ ও চিকিৎসা`, val: `উচ্চ রক্তচাপ ≥১৪০/৯০ mmHg; ব্লক খোলার পদ্ধতি এনজিওপ্লাস্টি`, note: `৩০তম বিসিএস: এনজিওপ্লাস্টি` },
+      { sys: `সংবহনতন্ত্র`, topic: `লসিকাতন্ত্র`, val: `প্লীহা বৃহত্তম লসিকা অঙ্গ; থাইমাস T-লিম্ফোসাইট পরিপক্ক করে`, note: `লসিকানালি বন্ধে গোদ/ফাইলেরিয়া` },
+      { sys: `গ্রন্থি ও হরমোন`, topic: `যকৃৎ (লিভার)`, val: `বৃহত্তম গ্রন্থি ও অভ্যন্তরীণ অঙ্গ (১.৫–২ কেজি); ৪ খণ্ড (ডান খণ্ড বড়)`, note: `৩৪তম বিসিএস: গ্লাইকোজেন সঞ্চয়` },
+      { sys: `গ্রন্থি ও হরমোন`, topic: `বিলিরুবিন ও জন্ডিস`, val: `স্বাভাবিক মাত্রা ০.২–১.০; বেড়ে গেলে জন্ডিস ও প্রদাহে হেপাটাইটিস`, note: `৩২, ৩৩, ২৭তম বিসিএস` },
+      { sys: `গ্রন্থি ও হরমোন`, topic: `অগ্ন্যাশয় ও ইনসুলিন`, val: `মিশ্র গ্রন্থি; আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ → ইনসুলিন`, note: `২৮, ৩৪, ২০তম বিসিএস; ১৯২১ আবিষ্কার` },
+      { sys: `গ্রন্থি ও হরমোন`, topic: `পিটুইটারি ও থাইরয়েড`, val: `পিটুইটারি: প্রভু গ্রন্থি; থাইরয়েড: বৃহত্তম অন্তঃক্ষরা গ্রন্থি (থাইরক্সিন)`, note: `৩৭তম বিসিএস: আয়োডিন অভাবে গলগণ্ড` },
+      { sys: `গ্রন্থি ও হরমোন`, topic: `অ্যাড্রিনাল গ্রন্থি`, val: `অ্যাড্রিনালিন (বিপদকালীন হরমোন); অ্যালডোস্টেরন (জীবন রক্ষাকারী)`, note: `বৃক্কের মাথায় অবস্থিত` },
+      { sys: `গ্রন্থি ও হরমোন`, topic: `হরমোনের মৌলিক উপাদান`, val: `এনজাইম, অ্যান্টিবডি ও বেশিরভাগ হরমোনের মৌলিক উপাদান প্রোটিন`, note: `৪৪তম বিসিএস (যৌন হরমোন স্টেরয়েড)` },
+      { sys: `পৌষ্টিক ও প্রজনন`, topic: `পৌষ্টিক নালী ও দাঁত`, val: `নালী ৮–১০ মিটার; স্থায়ী দাঁত ৩২টি (দুধদাঁত ২০); এনামেল কঠিনতম`, note: `দাঁতের সূত্র: ২-১-২-৩` },
+      { sys: `পৌষ্টিক ও প্রজনন`, topic: `লালাগ্রন্থি ও লালারস`, val: `৩ জোড়া (বৃহত্তম প্যারোটিড); ১২০০–১৫০০ মি.লি./দিন, pH ৬.২–৭.৪`, note: `টায়ালিন ও মলটেজ (শর্করা), লাইসোজাইম` },
+      { sys: `পৌষ্টিক ও প্রজনন`, topic: `পাকস্থলী ও জারক রস`, val: `দৈর্ঘ্য ৩০ সেমি, ২–৬ ঘণ্টা খাদ্য; HCl (প্যারাইটাল কোষ), পেপসিন, রেনিন`, note: `১৯তম বিসিএস: রেনিন; শর্করার এনজাইম নেই` },
+      { sys: `পৌষ্টিক ও প্রজনন`, topic: `ক্ষুদ্রান্ত্র ও বৃহদন্ত্র`, val: `ক্ষুদ্রান্ত্র ৬–৭ মিটার (ডিওডেনাম, জেজুনাম, ইলিয়াম; ভিলাই); বৃহদন্ত্র ১.৫–২ মি.`, note: `ট্রিপসিন আমিষ হজম করে (৩৬তম বিসিএস)` },
+      { sys: `পৌষ্টিক ও প্রজনন`, topic: `টেস্টটিউব শিশু`, val: `জনক রবার্ট এডওয়ার্ডস (১৯৭৮ লুইস ব্রাউন); বাংলাদেশ: ৩০ মে ২০০১`, note: `২৭তম বিসিএস: ফিরোজা বেগম (হিরা, মনি, মুক্তা)` },
+      { sys: `পৌষ্টিক ও প্রজনন`, topic: `প্রজনন রোগ`, val: `সার্ভিক্স ক্যান্সার (HPV), সিফিলিস (T. pallidum), গনোরিয়া (N. gonorrhoeae)`, note: `গর্ভাবস্থা গড়ে ~৪০ সপ্তাহ` },
+      { sys: `স্নায়ু ও পঞ্চইন্দ্রিয়`, topic: `মস্তিষ্ক ও নিউরন`, val: `ওজন ১.৩৬ কেজি; আবরণী: মেনিনজেস; স্নায়ুতন্ত্রের একক: নিউরন`, note: `৩৬ ও ২৫তম বিসিএস` },
+      { sys: `স্নায়ু ও পঞ্চইন্দ্রিয়`, topic: `সুষুম্নাকাণ্ড ও স্নায়ু`, val: `দৈর্ঘ্য ~১৮ ইঞ্চি (৪৫ সেমি); ১২ জোড়া করোটিক ও ৩১ জোড়া সুষুম্না স্নায়ু`, note: `২৮তম বিসিএস; দীর্ঘতম: সায়াটিক` },
+      { sys: `স্নায়ু ও পঞ্চইন্দ্রিয়`, topic: `পারকিনসন ও স্ট্রোক`, val: `ডোপামিন কোষ নষ্ট: পারকিনসন; রক্তক্ষরণ/বাধা: স্ট্রোক`, note: `৩৮ ও ১৫তম বিসিএস` },
+      { sys: `স্নায়ু ও পঞ্চইন্দ্রিয়`, topic: `চোখ (রেটিনা ও অশ্রু)`, val: `রড কোষ (মৃদু আলো), কোন কোষ (উজ্জ্বল/রঙ); অশ্রুতে লাইসোজাইম`, note: `সাদা অংশ: স্ক্লেরা` },
+      { sys: `স্নায়ু ও পঞ্চইন্দ্রিয়`, topic: `কান (শ্রবণ ও ভারসাম্য)`, val: `ককলিয়া/অর্গান অব কর্টি (শ্রবণ); স্যাকুলাস ও ইউট্রিকুলাস (ভারসাম্য)`, note: `ক্ষুদ্রতম অস্থি স্টেপিস মধ্যকর্ণে` },
+      { sys: `স্নায়ু ও পঞ্চইন্দ্রিয়`, topic: `ত্বক ও মেলানিন`, val: `দেহের বৃহত্তম অঙ্গ (১.৫–২ বর্গমি.), প্রোটিন: কোলাজেন; রঙ: মেলানিন`, note: `২৭তম বিসিএস: মেলানিন` }
+    ];
+
+    // 20 High-Yield MCQ Questions
+    const QUIZ_DATA = [
+      {
+        id: 1,
+        cat: `পেশী ও কঙ্কাল`,
+        source: `৩৫তম বিসিএস`,
+        q: `হৃৎপিণ্ড কোন ধরনের পেশি দ্বারা গঠিত?`,
+        options: [`ঐচ্ছিক পেশি`, `মসৃণ অনৈচ্ছিক পেশি`, `বিশেষ ধরনের অনৈচ্ছিক পেশি (হৃৎপেশি)`, `কঙ্কাল পেশি`],
+        ans: 2,
+        exp: `হৃৎপেশী ডোরাকাটা ও শাখান্বিত, তবে এর সংকোচন প্রাণীর ইচ্ছাধীন নয় এবং এতে ইন্টারক্যালেটেড ডিস্ক থাকে। তাই একে বিশেষ ধরনের অনৈচ্ছিক পেশি বলে (৩৫তম বিসিএস)।`
+      },
+      {
+        id: 2,
+        cat: `পেশী ও কঙ্কাল`,
+        source: `৫০তম বিসিএস`,
+        q: `কোন টিস্যু পেশিকে হাড়ের সঙ্গে যুক্ত রাখে?`,
+        options: [`লিগামেন্ট`, `টেনডন`, `তরুণাস্থি`, `সাইনোভিয়াল ঝিল্লি`],
+        ans: 1,
+        exp: `টেনডন (Tendon) পেশিকে হাড়ের সাথে যুক্ত করে (৫০তম বিসিএস)। অন্যদিকে লিগামেন্ট একটি হাড়কে অন্য হাড়ের সাথে যুক্ত করে।`
+      },
+      {
+        id: 3,
+        cat: `পেশী ও কঙ্কাল`,
+        source: `১৩তম বিসিএস`,
+        q: `একজন প্রাপ্তবয়স্ক মানুষের দেহে অক্ষীয় ও উপাঙ্গীয় কঙ্কাল মিলে মোট কতটি হাড় থাকে?`,
+        options: [`২০৬টি (অক্ষীয় ৮০ + উপাঙ্গীয় ১২৬)`, `২০৬টি (অক্ষীয় ১২০ + উপাঙ্গীয় ৮৬)`, `৩০০টি (অক্ষীয় ১০০ + উপাঙ্গীয় ২০০)`, `২১২টি (অক্ষীয় ৮২ + উপাঙ্গীয় ১৩০)`],
+        ans: 0,
+        exp: `প্রাপ্তবয়স্ক মানবদেহে মোট ২০৬টি হাড় রয়েছে—এর মধ্যে অক্ষীয় কঙ্কালে ৮০টি এবং উপাঙ্গীয় কঙ্কালে ১২৬টি হাড় থাকে (১৩তম বিসিএস)।`
+      },
+      {
+        id: 4,
+        cat: `পেশী ও কঙ্কাল`,
+        source: `সারাংশ-শিট`,
+        q: `কঠোর পরিশ্রমের সময় অক্সিজেনের ঘাটতিতে পেশীতে কোনটি জমা হওয়ার ফলে ব্যথা ও ক্লান্তি আসে?`,
+        options: [`গ্লাইকোজেন`, `ল্যাকটিক অ্যাসিড`, `ইউরিক অ্যাসিড`, `অ্যাকটিন প্রোটিন`],
+        ans: 1,
+        exp: `কঠোর পরিশ্রমে অক্সিজেন কম পড়লে পেশীতে অবাত শ্বসন ঘটে এবং ল্যাকটিক অ্যাসিড জমে পেশীতে ব্যথা ও অবসাদ তৈরি হয়।`
+      },
+      {
+        id: 5,
+        cat: `শ্বসন ও রেচন`,
+        source: `৩৪তম বিসিএস`,
+        q: `মানবদেহে শক্তি উৎপাদনের প্রধান উৎস কোনটি?`,
+        options: [`পরিপাক`, `রক্ত সংবহন`, `শ্বসন`, `রেচন`],
+        ans: 2,
+        exp: `কোষীয় শ্বসন প্রক্রিয়ায় মাইটোকন্ড্রিয়ায় গ্লুকোজ অক্সিজেন দ্বারা জারিত হয়ে ATP আকারে শক্তি উৎপন্ন হয় (৩৪তম বিসিএস)।`
+      },
+      {
+        id: 6,
+        cat: `শ্বসন ও রেচন`,
+        source: `বিসিএস ও নার্সিং`,
+        q: `ফুসফুসের ডান ও বাম অংশে যথাক্রমে কয়টি লোব এবং ফুসফুসের আবরণীর নাম কী?`,
+        options: [`ডানে ২টি, বামে ৩টি; পেরিকার্ডিয়াম`, `ডানে ৩টি, বামে ২টি; প্লুরা`, `উভয়ে ৩টি করে; মেনিনজেস`, `ডানে ৩টি, বামে ২টি; রেনাল ক্যাপসুল`],
+        ans: 1,
+        exp: `ডান ফুসফুস ৩টি লোবে এবং হৃৎপিণ্ডের জায়গা ছাড়ার কারণে বাম ফুসফুস ২টি লোবে বিভক্ত। ফুসফুসের দ্বিস্তরী আবরণীর নাম প্লুরা।`
+      },
+      {
+        id: 7,
+        cat: `শ্বসন ও রেচন`,
+        source: `বোর্ড বই ও নোট`,
+        q: `খাদ্য গ্রহণের সময় শ্বাসনালির মুখ ঢেকে রেখে খাদ্য প্রবেশ রোধ করে কোন অংশ?`,
+        options: [`ল্যারিংক্স`, `এপিগ্লটিস (উপজিহ্বা)`, `ট্রাকিয়া`, `ব্রংকাস`],
+        ans: 1,
+        exp: `নাসা-গলবিলে অবস্থিত এপিগ্লটিস (উপজিহ্বা) খাদ্য গেলার সময় শ্বাসনালির প্রবেশপথ ঢেকে রাখে।`
+      },
+      {
+        id: 8,
+        cat: `শ্বসন ও রেচন`,
+        source: `সারাংশ-শিট`,
+        q: `বৃক্ক নষ্ট বা বিকল হয়ে গেলে রক্তে কোন আয়নটি জমে যায় এবং কোন প্রক্রিয়ায় রক্ত শোধন করা হয়?`,
+        options: [`ক্যালসিয়াম আয়ন; এন্ডোস্কপি`, `পটাশিয়াম আয়ন; ডায়ালাইসিস`, `সোডিয়াম আয়ন; এনজিওপ্লাস্টি`, `আয়রন আয়ন; কেমোথেরাপি`],
+        ans: 1,
+        exp: `বৃক্ক ঠিকমতো কাজ না করলে রক্ত থেকে পটাশিয়াম আয়ন বের হতে না পেরে জমে যায়; কিডনি বিকল হলে ডায়ালাইসিস করা হয়।`
+      },
+      {
+        id: 9,
+        cat: `শ্বসন ও রেচন`,
+        source: `নার্সিং ও প্রমিত তথ্য`,
+        q: `নেফ্রনের ভেতরের যে সূক্ষ্ম রক্তজালিকা রক্ত ছেঁকে বর্জ্য ও তরল আলাদা করে, তার নাম কী?`,
+        options: [`হেনলির লুপ`, `গ্লোমেরুলাস`, `পেলভিস`, `হাইলাম`],
+        ans: 1,
+        exp: `নেফ্রনের রেনাল করপাসলের বোম্যান্স ক্যাপসুলের ভেতরে থাকা সূক্ষ্ম রক্তজালিকার গুচ্ছ হলো গ্লোমেরুলাস, যেখানে রক্ত পরিশ্রুত হয়।`
+      },
+      {
+        id: 10,
+        cat: `সংবহন ও গ্রন্থি`,
+        source: `৪১ ও ৩৬তম বিসিএস`,
+        q: `মানবদেহে লোহিত রক্তকণিকার গড় আয়ুষ্কাল কত দিন এবং এটি কোথায় সঞ্চিত থাকে?`,
+        options: [`৯০ দিন; যকৃতে`, `১২০ দিন; প্লীহাতে`, `১৮০ দিন; অগ্ন্যাশয়ে`, `১২০ দিন; বৃক্কে`],
+        ans: 1,
+        exp: `লোহিত রক্তকণিকার গড় আয়ু ১২০ দিন (৪১তম বিসিএস) এবং প্লীহাতে লোহিত কণিকা সঞ্চিত থাকে ও পুরোনো কণিকা ভাঙে (৩৬তম বিসিএস)।`
+      },
+      {
+        id: 11,
+        cat: `সংবহন ও গ্রন্থি`,
+        source: `সারাংশ-শিট`,
+        q: `নিচের কোন রক্তনালিতে অক্সিজেনস্বল্প (CO₂-সমৃদ্ধ) রক্ত প্রবাহিত হয়?`,
+        options: [`মহাধমনি`, `ফুসফুসীয় শিরা`, `ফুসফুসীয় ধমনি`, `করোনারি ধমনি`],
+        ans: 2,
+        exp: `সব ধমনি অক্সিজেনসমৃদ্ধ রক্ত বহন করলেও ফুসফুসীয় ধমনি (হৃৎপিণ্ড থেকে ফুসফুসে যায় বলে ধমনি) CO₂-সমৃদ্ধ রক্ত বহন করে।`
+      },
+      {
+        id: 12,
+        cat: `সংবহন ও গ্রন্থি`,
+        source: `৩০তম ও `,
+        q: `সরু করোনারি ধমনি ফুলিয়ে খোলার চিকিৎসা 'এনজিওপ্লাস্টি' ও কৃত্রিম পেসমেকারে ব্যবহৃত ব্যাটারি কোনটি?`,
+        options: [`ক্যাথেটার-বেলুন ও লিথিয়াম (Li) ব্যাটারি`, `বাইপাস ও Ni-Cd ব্যাটারি`, `ডায়ালাইসিস ও শুষ্ক ব্যাটারি`, `এন্ডোস্কপি ও Li-আয়ন`],
+        ans: 0,
+        exp: `ক্যাথেটারে বেলুন ঢুকিয়ে (ও স্টেন্ট বসিয়ে) ধমনি খোলাকে এনজিওপ্লাস্টি বলে (৩০তম বিসিএস) এবং কৃত্রিম পেসমেকারে লিথিয়াম (Li) ব্যাটারি ব্যবহার করা হয়।`
+      },
+      {
+        id: 13,
+        cat: `সংবহন ও গ্রন্থি`,
+        source: `২৮ ও ৩৪তম বিসিএস`,
+        q: `রক্তে গ্লুকোজ কমানো 'ইনসুলিন' হরমোন কোথা থেকে নিঃসৃত হয় এবং লিভারে বাড়তি গ্লুকোজ কী রূপে জমা থাকে?`,
+        options: [`যকৃৎ থেকে; স্টার্চ রূপে`, `অগ্ন্যাশয়ের বিটা কোষ থেকে; গ্লাইকোজেন রূপে`, `পিটুইটারি থেকে; ফ্রুক্টোজ রূপে`, `থাইরয়েড থেকে; সুক্রোজ রূপে`],
+        ans: 1,
+        exp: `অগ্ন্যাশয়ের আইলেটস অব ল্যাঙ্গারহ্যান্সের বিটা কোষ থেকে ইনসুলিন নিঃসৃত হয় এবং অতিরিক্ত গ্লুকোজ যকৃতে গ্লাইকোজেন রূপে সঞ্চিত থাকে।`
+      },
+      {
+        id: 14,
+        cat: `সংবহন ও গ্রন্থি`,
+        source: `৩৭ ও ৪৪তম বিসিএস`,
+        q: `আয়োডিনের অভাবে গলগণ্ড রোগ হয় কোন গ্রন্থির হরমোনের ঘাটতিতে, যা দেহের বৃহত্তম অন্তঃক্ষরা গ্রন্থি?`,
+        options: [`পিটুইটারি গ্রন্থি`, `থাইরয়েড গ্রন্থি`, `অ্যাড্রিনাল গ্রন্থি`, `থাইমাস গ্রন্থি`],
+        ans: 1,
+        exp: `গলায় অবস্থিত প্রজাপতি আকৃতির থাইরয়েড হলো বৃহত্তম অন্তঃক্ষরা গ্রন্থি; আয়োডিনের অভাবে থাইরক্সিন তৈরি ব্যাহত হয়ে গলগণ্ড হয় (৩৭তম বিসিএস)।`
+      },
+      {
+        id: 15,
+        cat: `সংবহন ও গ্রন্থি`,
+        source: `৩৩ ও ৩২তম বিসিএস`,
+        q: `জন্ডিস রোগে মূলত দেহের কোন অঙ্গ আক্রান্ত হয় এবং রক্তে কিসের মাত্রা বেড়ে যায়?`,
+        options: [`স্নায়ুতন্ত্র; ক্রিয়েটিনিন`, `যকৃৎ; বিলিরুবিন`, `বৃক্ক; ইউরিয়া`, `পাকস্থলী; পেপসিন`],
+        ans: 1,
+        exp: `জন্ডিস যকৃতের রোগ (৩২ ও ৩৩তম বিসিএস); রক্তে হলুদ রঞ্জক বিলিরুবিনের মাত্রা (স্বাভাবিক ০.২–১.০) বেড়ে গেলে জন্ডিস হয়।`
+      },
+      {
+        id: 16,
+        cat: `পৌষ্টিক ও স্নায়ু`,
+        source: `৩৬ ও ১৯তম বিসিএস`,
+        q: `আমিষ জাতীয় খাদ্য হজমে সহায়ক 'ট্রিপসিন' ও পাকস্থলীতে দুগ্ধ জমাট বাঁধায় 'রেনিন' — শর্করা পরিপাকের এনজাইম নেই কোন রসে?`,
+        options: [`লালারসে`, `অগ্ন্যাশয় রসে`, `পাকস্থলীর গ্যাস্ট্রিক রসে`, `আন্ত্রিক রসে`],
+        ans: 2,
+        exp: `পাকস্থলীর পাচক রসে পেপসিন, রেনিন ও HCl থাকলেও শর্করা পরিপাকের জন্য কোনো এনজাইম থাকে না।`
+      },
+      {
+        id: 17,
+        cat: `পৌষ্টিক ও স্নায়ু`,
+        source: `২৭ ও ২৪তম বিসিএস`,
+        q: `বাংলাদেশে সর্বপ্রথম কবে এবং কোন মহিলা টেস্টটিউব শিশুর মা হন?`,
+        options: [`৩০ মে ২০০১; ফিরোজা বেগম`, `২৭ মে ২০০০; পারভীন ফাতেমা`, `৩০ মে ১৯৭৮; লুইস ব্রাউন`, `২৪ মে ২০০১; রওশন জাহান`],
+        ans: 0,
+        exp: `২০০১ সালের ৩০ মে ডা. পারভীন ফাতেমার তত্ত্বাবধানে ফিরোজা বেগম বাংলাদেশের প্রথম টেস্টটিউব শিশুদের (হিরা, মনি, মুক্তা) মা হন।`
+      },
+      {
+        id: 18,
+        cat: `পৌষ্টিক ও স্নায়ু`,
+        source: `৩৮ ও ২৮তম বিসিএস`,
+        q: `মস্তিষ্কের ডোপামিন তৈরির কোষ নষ্ট হলে কোন রোগ হয় এবং মানুষের সুষুম্নাকাণ্ডের দৈর্ঘ্য কত?`,
+        options: [`স্ট্রোক; ১২ ইঞ্চি`, `পারকিনসন রোগ; প্রায় ১৮ ইঞ্চি`, `আলঝেইমার; ২৪ ইঞ্চি`, `মেনিনজাইটিস; ১০ ইঞ্চি`],
+        ans: 1,
+        exp: `ডোপামিন উৎপাদনকারী কোষ নষ্ট হলে পারকিনসন রোগ হয় (৩৮তম বিসিএস) এবং মানুষের সুষুম্নাকাণ্ড বা স্পাইনাল কর্ড প্রায় ১৮ ইঞ্চি / ৪৫ সেমি লম্বা (২৮তম বিসিএস)।`
+      },
+      {
+        id: 19,
+        cat: `পৌষ্টিক ও স্নায়ু`,
+        source: `২৭তম বিসিএস`,
+        q: `মানুষের গায়ের রঙ কোন উপাদানের পরিমাণের ওপর নির্ভর করে?`,
+        options: [`হিমোগ্লোবিন`, `ক্যারোটিন`, `মেলানিন`, `থায়ামিন`],
+        ans: 2,
+        exp: `ত্বকের মেলানোসাইট কোষের তৈরি মেলানিন রঞ্জকের পরিমাণের ওপর ভিত্তি করেই গায়ের রঙ নির্ধারিত হয় (২৭তম বিসিএস)।`
+      },
+      {
+        id: 20,
+        cat: `পৌষ্টিক ও স্নায়ু`,
+        source: `পঞ্চইন্দ্রিয় নোট`,
+        q: `মধ্যকর্ণের ক্ষুদ্রতম অস্থি 'স্টেপিস' এবং অন্তঃকর্ণে শ্রবণের সরাসরি অঙ্গ ও রেটিনার রঙ শনাক্তকারী কোষ কোনগুলো?`,
+        options: [`ককলিয়া ও কোন কোষ`, `স্যাকুলাস ও রড কোষ`, `স্ক্লেরা ও রড কোষ`, `অ্যাকুয়াস হিউমার ও কোন কোষ`],
+        ans: 0,
+        exp: `অন্তঃকর্ণের ককলিয়া (অর্গান অব কর্টিসহ) শ্রবণের সাথে সরাসরি সংশ্লিষ্ট এবং চোখের রেটিনায় কোন কোষ উজ্জ্বল আলো ও রঙ শনাক্ত করে।`
+      }
+    ];
+
+    // App State
+    let appState = {
+      theme: `light`,
+      activeSystemId: `respiratory`,
+      completedSystems: [],
+      fcFilter: `সবগুলো`,
+      fcFlipped: [],
+      fcMastered: [],
+      quizFilter: `সবগুলো`,
+      quizAnswers: {}
+    };
+
+    let fcOrder = FLASHCARDS_DATA.map(function(c) { return c.id; });
+
+    function updateStudyProgressPill() {
+      const pill = document.getElementById(`overall-study-pill`);
+      if (!pill) return;
+      const count = appState.completedSystems.length;
+      pill.textContent = `অধ্যায় সম্পন্ন: ` + toBn(count) + ` / ` + toBn(SYSTEMS_DATA.length);
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      if (theme === `dark`) {
+        document.documentElement.setAttribute(`data-theme`, `dark`);
+      } else {
+        document.documentElement.removeAttribute(`data-theme`);
+      }
+      const btn = document.getElementById(`theme-toggle-btn`);
+      const icon = document.getElementById(`theme-icon`);
+      const label = document.getElementById(`theme-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, theme === `dark` ? `true` : `false`);
+      const MOON_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>`;
+    const SUN_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`;
+    if (icon) icon.innerHTML = theme === `dark` ? SUN_ICON : MOON_ICON;
+      if (label) label.textContent = theme === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // ignore transient save error
+        }
+      }
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      persistState();
+    }
+
+    function setJumpActive(el) {
+      const chips = document.querySelectorAll(`.jump-chip`);
+      chips.forEach(function(c) { c.classList.remove(`active`); });
+      if (el) el.classList.add(`active`);
+    }
+
+    // Scroll progress bar
+    function handleScrollProgress() {
+      const bar = document.getElementById(`scroll-progress`);
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct.toFixed(1) + `%`;
+    }
+
+    // Render System Tabs & Active Panel
+    function renderSystemTabs() {
+      const bar = document.getElementById(`system-tabs-bar`);
+      if (!bar) return;
+      bar.innerHTML = SYSTEMS_DATA.map(function(sys, idx) {
+        const isActive = sys.id === appState.activeSystemId;
+        const isDone = appState.completedSystems.indexOf(sys.id) !== -1;
+        return `<button type="button" class="sys-tab-btn${isDone ? ` is-done` : ``}" role="tab" aria-selected="${isActive ? `true` : `false`}" onclick="selectSystem('${sys.id}')">
+          <span class="done-dot" aria-hidden="true"></span>
+          <span>${toBn(idx + 1)}. ${sys.tabLabel}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function selectSystem(id) {
+      appState.activeSystemId = id;
+      renderSystemTabs();
+      renderSystemPanel();
+      persistState();
+    }
+
+    function toggleSystemComplete(id) {
+      const idx = appState.completedSystems.indexOf(id);
+      if (idx === -1) {
+        appState.completedSystems.push(id);
+      } else {
+        appState.completedSystems.splice(idx, 1);
+      }
+      updateStudyProgressPill();
+      renderSystemTabs();
+      renderSystemPanel();
+      persistState();
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const content = btn.nextElementSibling;
+      if (content) {
+        if (expanded) {
+          content.classList.remove(`open`);
+        } else {
+          content.classList.add(`open`);
+        }
+      }
+    }
+
+    function renderSystemPanel() {
+      const container = document.getElementById(`system-panel-container`);
+      if (!container) return;
+      const sys = SYSTEMS_DATA.find(function(s) { return s.id === appState.activeSystemId; }) || SYSTEMS_DATA[0];
+      const isDone = appState.completedSystems.indexOf(sys.id) !== -1;
+
+      const cardsHtml = sys.cards.map(function(card) {
+        const lis = card.bullets.map(function(b) { return `<li>${b}</li>`; }).join(``);
+        return `<div class="info-card">
+          <h4>${card.heading}</h4>
+          <ul>${lis}</ul>
+        </div>`;
+      }).join(``);
+
+      let tableHtml = ``;
+      if (sys.table) {
+        const ths = sys.table.headers.map(function(h) { return `<th>${h}</th>`; }).join(``);
+        const trs = sys.table.rows.map(function(row) {
+          return `<tr>` + row.map(function(cell, ci) { return `<td data-label="${sys.table.headers[ci] || ''}">${cell}</td>`; }).join(``) + `</tr>`;
+        }).join(``);
+        tableHtml = `<div class="mini-table-wrap">
+          <table class="data-table">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>`;
+      }
+
+      const accHtml = sys.accordions.map(function(acc, idx) {
+        const lis = acc.bullets.map(function(b) { return `<li>${b}</li>`; }).join(``);
+        const openFirst = idx === 0;
+        return `<div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="${openFirst ? `true` : `false`}" onclick="toggleAccordion(this)">
+            <span>${acc.title}</span>
+            <span class="accordion-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="accordion-content${openFirst ? ` open` : ``}">
+            <ul>${lis}</ul>
+          </div>
+        </div>`;
+      }).join(``);
+
+      const summaryLis = sys.summary.map(function(s) { return `<li>${s}</li>`; }).join(``);
+      const examLis = sys.examBox.map(function(e) { return `<li>${e}</li>`; }).join(``);
+
+      container.innerHTML = `<article class="system-panel">
+        <div class="system-top-row">
+          <div class="system-heading">
+            <h3>${sys.title}</h3>
+            <p>${sys.subtitle}</p>
+          </div>
+          <button type="button" class="mark-read-btn${isDone ? ` completed` : ``}" onclick="toggleSystemComplete('${sys.id}')">
+            <span>${isDone ? `✓ পড়া সম্পন্ন হয়েছে` : `অধ্যয়ন সম্পন্ন চিহ্নিত করুন`}</span>
+          </button>
+        </div>
+
+        <div class="system-body-grid">
+          <div class="card-grid">${cardsHtml}</div>
+          <div class="diagram-box">
+            <span class="diagram-title">স্কিম্যাটিক চিত্র: ${sys.svgTitle}</span>
+            ${sys.svgMarkup}
+          </div>
+        </div>
+
+        ${tableHtml}
+
+        <div class="accordion-group">${accHtml}</div>
+
+        <div class="callout-pair">
+          <div class="core-summary-box">
+            <span class="box-badge">মূল কথা (সারসংক্ষেপ)</span>
+            <ul>${summaryLis}</ul>
+          </div>
+          <div class="exam-yield-box">
+            <span class="box-badge">পরীক্ষায় আসে (হাই-ইল্ড)</span>
+            <ul>${examLis}</ul>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    // Flashcards Logic
+    function getFlashcardCategories() {
+      const cats = [`সবগুলো`];
+      FLASHCARDS_DATA.forEach(function(c) {
+        if (cats.indexOf(c.cat) === -1) cats.push(c.cat);
+      });
+      return cats;
+    }
+
+    function renderFlashcardFilters() {
+      const bar = document.getElementById(`fc-filter-bar`);
+      if (!bar) return;
+      const cats = getFlashcardCategories();
+      bar.innerHTML = cats.map(function(cat) {
+        const active = cat === appState.fcFilter;
+        return `<button type="button" class="chip-btn${active ? ` active` : ``}" onclick="setFlashcardFilter('${cat}')">${cat}</button>`;
+      }).join(``);
+    }
+
+    function setFlashcardFilter(cat) {
+      appState.fcFilter = cat;
+      renderFlashcardFilters();
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleFlashcardFlip(id) {
+      const idx = appState.fcFlipped.indexOf(id);
+      if (idx === -1) {
+        appState.fcFlipped.push(id);
+      } else {
+        appState.fcFlipped.splice(idx, 1);
+      }
+      renderFlashcards();
+      persistState();
+    }
+
+    function toggleFlashcardMastered(ev, id) {
+      if (ev && typeof ev.stopPropagation === `function`) ev.stopPropagation();
+      const idx = appState.fcMastered.indexOf(id);
+      if (idx === -1) {
+        appState.fcMastered.push(id);
+      } else {
+        appState.fcMastered.splice(idx, 1);
+      }
+      renderFlashcards();
+      persistState();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = fcOrder[i];
+        fcOrder[i] = fcOrder[j];
+        fcOrder[j] = tmp;
+      }
+      renderFlashcards();
+    }
+
+    function resetFlashcardsView() {
+      appState.fcFlipped = [];
+      renderFlashcards();
+      persistState();
+    }
+
+    function handleFlashcardKey(ev, id) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        toggleFlashcardFlip(id);
+      }
+    }
+
+    function renderFlashcards() {
+      const grid = document.getElementById(`flashcards-grid`);
+      const countEl = document.getElementById(`fc-mastered-count`);
+      if (countEl) {
+        countEl.textContent = `আয়ত্ত হয়েছে: ` + toBn(appState.fcMastered.length) + ` / ` + toBn(FLASHCARDS_DATA.length);
+      }
+      if (!grid) return;
+
+      const ordered = fcOrder.map(function(id) {
+        return FLASHCARDS_DATA.find(function(c) { return c.id === id; });
+      }).filter(function(c) {
+        return c && (appState.fcFilter === `সবগুলো` || c.cat === appState.fcFilter);
+      });
+
+      grid.innerHTML = ordered.map(function(card, idx) {
+        const flipped = appState.fcFlipped.indexOf(card.id) !== -1;
+        const mastered = appState.fcMastered.indexOf(card.id) !== -1;
+        return `<div class="flashcard${flipped ? ` flipped` : ``}${mastered ? ` mastered` : ``}" tabindex="0" role="button" aria-pressed="${flipped ? `true` : `false`}" onclick="toggleFlashcardFlip(${card.id})" onkeydown="handleFlashcardKey(event, ${card.id})">
+          <div class="fc-meta">
+            <span class="fc-tag">${card.cat}</span>
+            <span>কার্ড #${toBn(idx + 1)} • ${flipped ? `উত্তর` : `প্রশ্ন`}</span>
+          </div>
+          <div class="fc-face">${flipped ? card.a : card.q}</div>
+          <div class="fc-footer">
+            <span class="fc-hint">${flipped ? `প্রশ্নে ফিরতে ক্লিক করুন` : `উত্তর দেখতে ক্লিক করুন`}</span>
+            <button type="button" class="fc-master-btn${mastered ? ` is-mastered` : ``}" onclick="toggleFlashcardMastered(event, ${card.id})">
+              ${mastered ? `✓ আয়ত্ত হয়েছে` : `আয়ত্ত চিহ্নিত`}
+            </button>
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    // Key-Facts Search & Table Logic
+    function filterKeyFacts() {
+      const searchEl = document.getElementById(`facts-search`);
+      const filterEl = document.getElementById(`facts-filter`);
+      const tbody = document.getElementById(`facts-tbody`);
+      const countBar = document.getElementById(`facts-count-bar`);
+      const emptyBox = document.getElementById(`facts-empty`);
+      const tableWrap = document.getElementById(`facts-table-wrap`);
+      if (!tbody) return;
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const cat = filterEl ? filterEl.value : `all`;
+
+      const filtered = KEY_FACTS_DATA.filter(function(row) {
+        const catMatch = cat === `all` || row.sys === cat;
+        if (!catMatch) return false;
+        if (!q) return true;
+        const hay = (row.sys + ` ` + row.topic + ` ` + row.val + ` ` + row.note).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (countBar) {
+        countBar.textContent = `মোট ` + toBn(KEY_FACTS_DATA.length) + `টি তথ্যের মধ্যে ` + toBn(filtered.length) + `টি প্রদর্শিত হচ্ছে`;
+      }
+
+      if (filtered.length === 0) {
+        if (tableWrap) tableWrap.style.display = `none`;
+        if (emptyBox) emptyBox.style.display = `block`;
+        tbody.innerHTML = ``;
+        return;
+      }
+
+      if (tableWrap) tableWrap.style.display = `block`;
+      if (emptyBox) emptyBox.style.display = `none`;
+
+      tbody.innerHTML = filtered.map(function(row) {
+        return `<tr>
+          <td data-label="অঙ্গতন্ত্র"><span class="badge-chip">${row.sys}</span></td>
+          <td data-label="বিষয় / অঙ্গ"><strong>${row.topic}</strong></td>
+          <td data-label="মূল তথ্য ও বৈজ্ঞানিক মান">${row.val}</td>
+          <td data-label="পরীক্ষার সূত্র / সতর্কতা" style="color:var(--on-surface-variant);">${row.note}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function clearFactsSearch() {
+      const searchEl = document.getElementById(`facts-search`);
+      const filterEl = document.getElementById(`facts-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (filterEl) filterEl.value = `all`;
+      filterKeyFacts();
+    }
+
+    // 20-Question MCQ Quiz Logic
+    function getQuizCategories() {
+      const cats = [`সবগুলো`];
+      QUIZ_DATA.forEach(function(q) {
+        if (cats.indexOf(q.cat) === -1) cats.push(q.cat);
+      });
+      return cats;
+    }
+
+    function renderQuizFilters() {
+      const bar = document.getElementById(`quiz-filter-bar`);
+      if (!bar) return;
+      const cats = getQuizCategories();
+      bar.innerHTML = cats.map(function(cat) {
+        const active = cat === appState.quizFilter;
+        return `<button type="button" class="chip-btn${active ? ` active` : ``}" onclick="setQuizFilter('${cat}')">${cat}</button>`;
+      }).join(``);
+    }
+
+    function setQuizFilter(cat) {
+      quizPageIdx = 0;
+      appState.quizFilter = cat;
+      renderQuizFilters();
+      renderQuizList();
+      persistState();
+    }
+
+    function selectQuizOption(qId, optIdx) {
+      if (typeof appState.quizAnswers[qId] !== `undefined`) return;
+      appState.quizAnswers[qId] = optIdx;
+      renderQuizList();
+      updateQuizAnalytics();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      quizPageIdx = 0;
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `কুইজ রিসেট করুন`;
+      appState.quizAnswers = {};
+      renderQuizList();
+      updateQuizAnalytics();
+      persistState();
+    }
+
+    
+    /* sci-quiz-pager: one question at a time (science lane) */
+    var quizPageIdx = 0;
+    var quizPageTotal = 20;
+    function sciQuizPager(total) {
+      quizPageTotal = total;
+      var prevDis = quizPageIdx <= 0 ? ' disabled' : '';
+      var nextDis = quizPageIdx >= total - 1 ? ' disabled' : '';
+      return '<div class="sci-quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">'
+        + '<button type="button" id="sci-quiz-prev-btn" onclick="quizPrevPage()"' + prevDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:1.5px solid var(--primary,#1f4e5f);background:transparent;color:var(--primary,#1f4e5f);cursor:pointer;">\u2190 \u0986\u0997\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8</button>'
+        + '<span style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;color:var(--on-surface,#17181a);">\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 ' + toBn(quizPageIdx + 1) + ' / ' + toBn(total) + '</span>'
+        + '<button type="button" id="sci-quiz-next-btn" onclick="quizNextPage()"' + nextDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:none;background:var(--primary,#1f4e5f);color:#ffffff;cursor:pointer;">\u09aa\u09b0\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 \u2192</button></div>';
+    }
+    function quizPrevPage() { if (quizPageIdx > 0) { quizPageIdx--; renderQuizList(); } }
+    function quizNextPage() { if (quizPageIdx < quizPageTotal - 1) { quizPageIdx++; renderQuizList(); } }
+function renderQuizList() {
+      const listEl = document.getElementById(`quiz-list`);
+      if (!listEl) return;
+
+      const visible = QUIZ_DATA.filter(function(q) {
+        return appState.quizFilter === `সবগুলো` || q.cat === appState.quizFilter;
+      });
+
+      const letters = [`ক`, `খ`, `গ`, `ঘ`];
+            var _qList = visible;
+      if (quizPageIdx >= _qList.length) quizPageIdx = _qList.length - 1;
+      if (quizPageIdx < 0) quizPageIdx = 0;
+      var _qItem = _qList[quizPageIdx];
+      listEl.innerHTML = (function(item) {
+        const chosen = appState.quizAnswers[item.id];
+        const answered = typeof chosen !== `undefined`;
+        const isRight = answered && chosen === item.ans;
+
+        const optsHtml = item.options.map(function(optText, idx) {
+          let cls = `quiz-opt-btn`;
+          if (answered) {
+            if (idx === item.ans) cls += ` opt-correct`;
+            else if (idx === chosen) cls += ` opt-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${answered ? `disabled` : ``} onclick="selectQuizOption(${item.id}, ${idx})">
+            <strong>${letters[idx]})</strong>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+
+        return `<article class="quiz-card">
+          <div class="quiz-q-header">
+            <span class="quiz-q-num">প্রশ্ন ${toBn(item.id)} • ${item.cat}</span>
+            <span class="dossier-meta">সূত্র: ${item.source}</span>
+          </div>
+          <h3 class="quiz-q-text">${item.q}</h3>
+          <div class="quiz-options">${optsHtml}</div>
+          <div class="quiz-feedback${answered ? ` show ` + (isRight ? `fb-correct` : `fb-wrong`) : ``}">
+            <strong>${isRight ? `✓ সঠিক উত্তর!` : `✕ ভুল উত্তর — সঠিক উত্তর: ` + letters[item.ans] + `) ` + item.options[item.ans]}</strong>
+            <p style="margin:4px 0 0 0;">${item.exp}</p>
+          </div>
+        </article>`;
+      })(_qItem, quizPageIdx) + sciQuizPager(_qList.length);
+
+    }
+
+    function updateQuizAnalytics() {
+      const total = QUIZ_DATA.length;
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      const topicMap = {};
+      QUIZ_DATA.forEach(function(item) {
+        if (!topicMap[item.cat]) topicMap[item.cat] = { total: 0, answered: 0, correct: 0 };
+        topicMap[item.cat].total += 1;
+        const chosen = appState.quizAnswers[item.id];
+        if (typeof chosen !== `undefined`) {
+          answeredCount += 1;
+          topicMap[item.cat].answered += 1;
+          if (chosen === item.ans) {
+            correctCount += 1;
+            topicMap[item.cat].correct += 1;
+          } else {
+            wrongCount += 1;
+          }
+        }
+      });
+
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+
+      const ansEl = document.getElementById(`q-answered`);
+      const corEl = document.getElementById(`q-correct`);
+      const wrgEl = document.getElementById(`q-wrong`);
+      const accEl = document.getElementById(`q-accuracy`);
+      if (ansEl) ansEl.textContent = toBn(answeredCount) + ` / ` + toBn(total);
+      if (corEl) corEl.textContent = toBn(correctCount);
+      if (wrgEl) wrgEl.textContent = toBn(wrongCount);
+      if (accEl) accEl.textContent = toBn(accuracy) + `%`;
+
+      const badge = document.getElementById(`quiz-verdict-badge`);
+      const text = document.getElementById(`quiz-verdict-text`);
+      if (badge && text) {
+        if (answeredCount === 0) {
+          badge.textContent = `অনুশীলন শুরু করুন`;
+          text.textContent = `নিচের প্রশ্নগুলোতে ক্লিক করে উত্তর দিন — প্রতিটি অধ্যায়ে আপনার নির্ভুলতা এখানে স্বয়ংক্রিয়ভাবে হিসাব হবে।`;
+        } else if (answeredCount < total) {
+          badge.textContent = `চলমান (${toBn(answeredCount)}/${toBn(total)})`;
+          text.textContent = `এখন পর্যন্ত আপনার সঠিকতার হার ${toBn(accuracy)}%। সব ২০টি প্রশ্ন শেষ করলে পূর্ণাঙ্গ বিশ্লেষণ পাওয়া যাবে।`;
+        } else if (accuracy >= 85) {
+          badge.textContent = `অসাধারণ প্রস্তুতি (${toBn(accuracy)}%)`;
+          text.textContent = `অভিনন্দন! ২০টির মধ্যে ${toBn(correctCount)}টি সঠিক হয়েছে। বিসিএস-এর অঙ্গ ও অঙ্গতন্ত্র অংশে আপনার প্রস্তুতি অত্যন্ত মজবুত।`;
+        } else if (accuracy >= 60) {
+          badge.textContent = `ভালো অগ্রগতি (${toBn(accuracy)}%)`;
+          text.textContent = `২০টির মধ্যে ${toBn(correctCount)}টি সঠিক হয়েছে। যে অধ্যায়গুলোতে নম্বর কম এসেছে, তার ফ্ল্যাশকার্ড ও 'পরীক্ষায় আসে' বক্স পুনরায় দেখুন।`;
+        } else {
+          badge.textContent = `আরও অনুশীলন প্রয়োজন (${toBn(accuracy)}%)`;
+          text.textContent = `২০টির মধ্যে ${toBn(correctCount)}টি সঠিক হয়েছে। ওপরের ট্যাব থেকে প্রতিটি অঙ্গতন্ত্রের 'মূল কথা' ও 'কী-ফ্যাক্টস টেবিল' রিভিশন দিয়ে আবার চেষ্টা করুন।`;
+        }
+      }
+
+      const barsEl = document.getElementById(`quiz-topic-bars`);
+      if (barsEl) {
+        barsEl.innerHTML = Object.keys(topicMap).map(function(cat) {
+          const st = topicMap[cat];
+          const pct = st.answered > 0 ? Math.round((st.correct / st.answered) * 100) : 0;
+          return `<div class="topic-bar-item">
+            <div class="tb-top">
+              <span>${cat}</span>
+              <span>${toBn(st.correct)}/${toBn(st.total)} (${toBn(pct)}%)</span>
+            </div>
+            <div class="tb-track">
+              <div class="tb-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    // Initialization with Notebook Shim API
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (typeof saved.activeSystemId === `string`) appState.activeSystemId = saved.activeSystemId;
+            if (Array.isArray(saved.completedSystems)) appState.completedSystems = saved.completedSystems;
+            if (typeof saved.fcFilter === `string`) appState.fcFilter = saved.fcFilter;
+            if (Array.isArray(saved.fcFlipped)) appState.fcFlipped = saved.fcFlipped;
+            if (Array.isArray(saved.fcMastered)) appState.fcMastered = saved.fcMastered;
+            if (typeof saved.quizFilter === `string`) appState.quizFilter = saved.quizFilter;
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+          }
+        } catch (e) {
+          // fallback to defaults
+        }
+      }
+
+      applyTheme(appState.theme);
+      updateStudyProgressPill();
+      renderSystemTabs();
+      renderSystemPanel();
+      renderFlashcardFilters();
+      renderFlashcards();
+      filterKeyFacts();
+      renderQuizFilters();
+      renderQuizList();
+      updateQuizAnalytics();
+
+      window.addEventListener(`scroll`, handleScrollProgress, { passive: true });
+      handleScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>
+/* Science lane scrollspy (added 2026-12-11): active chip follows scroll. */
+function setupScrollSpy() {
+  var chips = document.querySelectorAll('.sticky-jump-nav a.jump-chip');
+  var sections = document.querySelectorAll('.study-section');
+  if (!chips.length || !sections.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var id = entry.target.id;
+      chips.forEach(function(chip) {
+        var t = (chip.getAttribute('href') || '').replace('#', '');
+        chip.classList.toggle('active', t === id);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  sections.forEach(function(sec) { observer.observe(sec); });
+}
+setupScrollSpy();
+</script>
+
+</body>
+</html>

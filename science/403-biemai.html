@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>বিএমআই</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Warm paper-like light palette with deep teal + soft warm highlight */
+      --background: #faf7f0;
+      --surface: #ffffff;
+      --surface-container-low: #f2ede2;
+      --surface-container: #e3f1f2;
+      --surface-container-high: #d3e8ea;
+
+      --on-surface: #18272e;
+      --on-surface-variant: #465a62;
+
+      --outline: #798f96;
+      --outline-variant: #d9d3c5;
+
+      --primary: #0d6e7a;
+      --on-primary: #ffffff;
+      --primary-container: #dff0f2;
+      --on-primary-container: #094f58;
+      --secondary: #1e5e3c;
+      --tertiary: #287a4e;
+
+      --highlight-bg: #fef6e4;
+      --highlight-border: #c77b09;
+      --highlight-text: #5f3a00;
+
+      --error: #b3261e;
+      --on-error: #ffffff;
+      --positive: #287a4e;
+      --warning: #b86e00;
+      --focus: #0d6e7a;
+
+      --data-1: #0d6e7a;
+      --data-2: #287a4e;
+      --data-3: #b86e00;
+      --data-4: #4d559e;
+      --data-context: #b8c7ca;
+
+      /* Font roles */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subheading: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      --subhead-size: clamp(1.1rem, 1rem + 0.45vw, 1.325rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Radii & effects */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.9375rem;
+      --rounded-full: 9999px;
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 2px 6px rgba(24, 39, 46, 0.05), 0 8px 20px rgba(24, 39, 46, 0.04);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      --background: #141c20;
+      --surface: #1b262c;
+      --surface-container-low: #212e35;
+      --surface-container: #1d353b;
+      --surface-container-high: #26434b;
+
+      --on-surface: #edeae2;
+      --on-surface-variant: #b3c2c7;
+
+      --outline: #5d747c;
+      --outline-variant: #2f3e46;
+
+      --primary: #4cbac8;
+      --on-primary: #0c1d21;
+      --primary-container: #1b3b42;
+      --on-primary-container: #bfe8ed;
+      --secondary: #8cd4aa;
+      --tertiary: #58b882;
+
+      --highlight-bg: #2a2315;
+      --highlight-border: #e09f3e;
+      --highlight-text: #f7d89c;
+
+      --error: #f28b82;
+      --on-error: #2b0b08;
+      --positive: #58b882;
+      --warning: #e09f3e;
+      --focus: #4cbac8;
+
+      --data-1: #4cbac8;
+      --data-2: #58b882;
+      --data-3: #e09f3e;
+      --data-4: #9ea5eb;
+      --data-context: #3b4f57;
+
+      --card-lift: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      text-transform: none;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .bn-num {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: var(--surface-container-low);
+      z-index: 100;
+    }
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 80ms linear;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      padding-top: var(--space-xs);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .container * { min-width: 0; }
+
+    /* Header */
+    .hero-header {
+      background: var(--surface);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+    }
+    .pill-badge--green {
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--surface));
+      color: var(--secondary);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover { background: var(--surface-container); }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    h2 {
+      margin: 0 0 var(--space-sm) 0;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+    }
+    h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-subheading);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      font-size: clamp(1.03rem, 0.98rem + 0.25vw, 1.15rem);
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    /* Sticky jump chips */
+    .sticky-chips-nav {
+      position: sticky;
+      top: 6px;
+      z-index: 50;
+      background: color-mix(in srgb, var(--background) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+    .sticky-chips-label {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 36px;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .jump-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Tabs */
+    .study-workspace {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      overflow: hidden;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: var(--space-lg);
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-intro {
+      color: var(--on-surface-variant);
+      font-size: 1.02rem;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Card grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid--2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .info-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .info-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .info-card[data-status="warn"] { border-left-color: var(--warning); }
+    .info-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
+      font-family: var(--font-subheading);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+    .info-card[data-status="ok"] .card-title-row { color: var(--secondary); }
+    .info-card[data-status="warn"] .card-title-row { color: var(--warning); }
+    .info-card[data-status="alert"] .card-title-row { color: var(--error); }
+
+    /* Formula display box */
+    .formula-box {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .formula-equation {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+      color: var(--on-surface);
+      background: var(--surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      display: inline-block;
+    }
+
+    /* Soft highlight callout: পরীক্ষায় আসে */
+    .exam-callout {
+      background: var(--highlight-bg);
+      border: 1px solid color-mix(in srgb, var(--highlight-border) 45%, transparent);
+      border-left: 5px solid var(--highlight-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exam-callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-subheading);
+      font-weight: 700;
+      color: var(--highlight-text);
+      font-size: 1.05rem;
+    }
+    .exam-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Conflicting info / correction note box */
+    .correction-note {
+      background: color-mix(in srgb, var(--warning) 10%, var(--surface));
+      border: 1px dashed var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.96rem;
+    }
+    .correction-title {
+      font-family: var(--font-subheading);
+      font-weight: 700;
+      color: var(--highlight-text);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Summary takeaway: মূল কথা */
+    .mul-kotha {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-xs);
+      font-weight: 600;
+    }
+    .mul-kotha-tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    /* Tables (responsive stacked cards on mobile) */
+    .table-wrap {
+      width: 100%;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    table.data-table thead {
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    table.data-table th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+    }
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.data-table tbody tr:last-child td { border-bottom: none; }
+    table.data-table tr.highlight-row {
+      background: var(--highlight-bg);
+      font-weight: 600;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+    .status-chip--info { background: var(--primary-container); color: var(--on-primary-container); }
+    .status-chip--ok { background: color-mix(in srgb, var(--tertiary) 16%, var(--surface)); color: var(--secondary); }
+    .status-chip--warn { background: var(--highlight-bg); color: var(--highlight-text); }
+    .status-chip--alert { background: color-mix(in srgb, var(--error) 14%, var(--surface)); color: var(--error); }
+
+    /* Accordions */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: none;
+      color: var(--on-surface);
+      font-family: var(--font-subheading);
+      font-weight: 600;
+      font-size: 1rem;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface-container); }
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface);
+    }
+    .accordion-panel.is-open {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Calculators */
+    .calc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: 1fr 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"], input[type="search"], input[type="text"] {
+      min-height: 44px;
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .calc-result-bar {
+      background: var(--surface);
+      border: var(--card-border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .calc-score-big {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.75rem;
+      color: var(--primary);
+    }
+
+    /* SVG Scale container */
+    .viz-box {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .viz-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Timeline (for IQ 1905, 1916, Modern) */
+    .timeline {
+      display: grid;
+      gap: var(--space-md);
+      padding-left: var(--space-md);
+      border-left: 3px solid var(--primary);
+    }
+    .timeline-node {
+      position: relative;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .timeline-year {
+      display: inline-block;
+      padding: 0.1rem 0.55rem;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Standalone Practice Modules */
+    .module-card {
+      background: var(--surface);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Search box */
+    .search-bar-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover { background: var(--on-primary-container); color: var(--on-primary); }
+    .btn--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn--secondary:hover { background: var(--surface-container); }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1000px;
+    }
+    .flashcard {
+      width: 100%;
+      min-height: 220px;
+      border-radius: var(--rounded-lg);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      text-align: left;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard:hover { border-color: var(--primary); }
+    .flashcard.is-flipped {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .flashcard-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .flashcard-body {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .flashcard.is-flipped .flashcard-body {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 1.08rem;
+      color: var(--on-primary-container);
+    }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* MCQ Quiz */
+    .quiz-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 5%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .quiz-opt-btn.is-correct {
+      background: color-mix(in srgb, var(--tertiary) 16%, var(--surface));
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: color-mix(in srgb, var(--error) 12%, var(--surface));
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-left: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-ok { border-left-color: var(--tertiary); }
+    .quiz-feedback.is-err { border-left-color: var(--error); }
+
+    .breakdown-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .breakdown-row {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .breakdown-top {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+    }
+    .breakdown-bar {
+      height: 8px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      overflow: hidden;
+    }
+    .breakdown-bar-fill {
+      height: 100%;
+      background: var(--tertiary);
+    }
+
+    /* Footer source attribution */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Mobile-first 360px layout adaptations */
+    @media (max-width: 640px) {
+      .container {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-md);
+      }
+      .hero-header, .tab-panel.active, .module-card {
+        padding: var(--space-md);
+      }
+      .search-bar-row {
+        grid-template-columns: 1fr;
+      }
+      .btn-full-mobile {
+        width: 100%;
+      }
+      .flashcard-controls .btn {
+        width: 100%;
+      }
+      .slider-number-row {
+        grid-template-columns: 1fr 76px;
+      }
+
+      /* Tables become stacked cards on mobile */
+      table.data-table thead {
+        display: none;
+      }
+      table.data-table,
+      table.data-table tbody,
+      table.data-table tr,
+      table.data-table td {
+        display: block;
+        width: 100%;
+      }
+      table.data-table tr {
+        border-bottom: 2px solid var(--outline-variant);
+        padding: var(--space-sm);
+      }
+      table.data-table tr:last-child {
+        border-bottom: none;
+      }
+      table.data-table td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: var(--space-xs) 0;
+        display: grid;
+        gap: 0.15rem;
+      }
+      table.data-table td:last-child {
+        border-bottom: none;
+      }
+      table.data-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.8rem;
+        color: var(--on-surface-variant);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress"></div>
+  </div>
+
+  <div class="page-shell">
+    <main class="container">
+
+      <!-- 1. Header -->
+      <header class="hero-header" id="top-header">
+        <div class="hero-top-row">
+          <div class="badge-group">
+            <span class="pill-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              বিসিএস সাধারণ বিজ্ঞান: জীববিজ্ঞান
+            </span>
+            <span class="pill-badge pill-badge--green">নোট #২৭ • যাচাইকৃত সারাংশ</span>
+          </div>
+          <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span id="theme-toggle-label">গাঢ় মোড</span>
+          </button>
+        </div>
+
+        <h1>বিএমআই</h1>
+        <p class="hero-lede">
+          মানবদেহের ওজন ও উচ্চতার অনুপাত (দেহভর সূচক) এবং বুদ্ধিমত্তা পরিমাপের প্রমিত মানদণ্ড (বুদ্ধ্যঙ্ক)—এই দুইটি গুরুত্বপূর্ণ অধ্যায়ের পূর্ণাঙ্গ বিসিএস প্রস্তুতি নির্দেশিকা। প্রতিটি অংশে মূল সূত্র, বিশ্ব স্বাস্থ্য সংস্থা ও ওয়েক্সলার শ্রেণিবিভাগ, সংশোধিত তথ্য এবং অনুশীলন কুইজ সাজানো রয়েছে।
+        </p>
+      </header>
+
+      <!-- 9. Sticky Section Chips -->
+      <nav class="sticky-chips-nav" aria-label="অধ্যায়ে দ্রুত যাওয়ার চিপস">
+        <span class="sticky-chips-label">দ্রুত যেকোনো অংশে যান:</span>
+        <div class="chips-wrap" id="sticky-chips">
+          <button type="button" data-spy-target="overview" class="jump-chip is-active" data-jump="tab" data-target="overview" onclick="jumpToSection('tab', 'overview', this)">সারসংক্ষেপ</button>
+          <button type="button" data-spy-target="bmi-formula" class="jump-chip" data-jump="tab" data-target="bmi-formula" onclick="jumpToSection('tab', 'bmi-formula', this)">১. বিএমআই সূত্র</button>
+          <button type="button" data-spy-target="bmi-ranges" class="jump-chip" data-jump="tab" data-target="bmi-ranges" onclick="jumpToSection('tab', 'bmi-ranges', this)">২. বিএমআই শ্রেণিবিভাগ</button>
+          <button type="button" data-spy-target="bmi-factors" class="jump-chip" data-jump="tab" data-target="bmi-factors" onclick="jumpToSection('tab', 'bmi-factors', this)">৩. নির্ভরশীল বিষয়</button>
+          <button type="button" data-spy-target="iq-formula" class="jump-chip" data-jump="tab" data-target="iq-formula" onclick="jumpToSection('tab', 'iq-formula', this)">৪. আইকিউ সমীকরণ</button>
+          <button type="button" data-spy-target="iq-ranges" class="jump-chip" data-jump="tab" data-target="iq-ranges" onclick="jumpToSection('tab', 'iq-ranges', this)">৫. আইকিউ শ্রেণিবিভাগ</button>
+          <button type="button" data-spy-target="key-facts-explorer" class="jump-chip" data-jump="scroll" data-target="key-facts-explorer" onclick="jumpToSection('scroll', 'key-facts-explorer', this)">মূল তথ্য অনুসন্ধান</button>
+          <button type="button" data-spy-target="flashcards-section" class="jump-chip" data-jump="scroll" data-target="flashcards-section" onclick="jumpToSection('scroll', 'flashcards-section', this)">ফ্ল্যাশকার্ড (<span class="bn-num">১৫</span>)</button>
+          <button type="button" data-spy-target="mcq-section" class="jump-chip" data-jump="scroll" data-target="mcq-section" onclick="jumpToSection('scroll', 'mcq-section', this)">অনুশীলন কুইজ (<span class="bn-num">২০</span>)</button>
+        </div>
+      </nav>
+
+      <!-- 2. Section Tabs Workspace -->
+      <section class="study-workspace" id="study-workspace" aria-label="পাঠ্য অংশসমূহ">
+        <div class="tabs-bar" role="tablist" aria-label="উৎসের অধ্যায়সমূহ">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" onclick="activateTab('overview')">সারসংক্ষেপ</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bmi-formula" onclick="activateTab('bmi-formula')">১. বিএমআই ও সূত্র</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bmi-ranges" onclick="activateTab('bmi-ranges')">২. বিএমআই শ্রেণিবিভাগ</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="bmi-factors" onclick="activateTab('bmi-factors')">৩. নির্ভরশীল বিষয়</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="iq-formula" onclick="activateTab('iq-formula')">৪. আইকিউ ও সমীকরণ</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="iq-ranges" onclick="activateTab('iq-ranges')">৫. আইকিউ শ্রেণিবিভাগ</button>
+        </div>
+
+        <!-- TAB 0: সারসংক্ষেপ -->
+        <div class="tab-panel active" id="panel-overview" role="tabpanel">
+          <div>
+            <h2>অধ্যায়ের সারসংক্ষেপ ও পরীক্ষায় করণীয়</h2>
+            <p class="section-intro">
+              সাধারণ বিজ্ঞান ও জীববিজ্ঞানের খাদ্য, পুষ্টি এবং মানবদেহ অধ্যায়ে বিএমআই ও আইকিউ অত্যন্ত গুরুত্বপূর্ণ দুটি বিষয়। নিচে উৎসের সকল ৫টি মূল অধ্যায়ের একনজর কাঠামো দেওয়া হলো।
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-card">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                ১. বিএমআই (BMI) ও সূত্র
+              </div>
+              <p>উচ্চতা ও ওজনের অনুপাতের মাধ্যমে শরীরের ফ্যাটের মাত্রা মূল্যায়নের বৈজ্ঞানিক পরিমাপক।</p>
+              <p class="bn-num"><strong>সূত্র:</strong> ওজন (কেজি) ÷ [উচ্চতা (মিটার)]²</p>
+            </article>
+
+            <article class="info-card" data-status="ok">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                ২. WHO শ্রেণিবিভাগ
+              </div>
+              <p>প্রাপ্তবয়স্কদের ৪টি প্রধান শ্রেণি: কম ওজন, স্বাভাবিক ওজন, অতিরিক্ত ওজন ও স্থূলতা।</p>
+              <p class="bn-num"><strong>মূল কাট-অফ:</strong> ১৮.৫ / ২৫.০ / ৩০.০</p>
+            </article>
+
+            <article class="info-card" data-status="warn">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                ৩. নির্ভরশীল ৪টি বিষয়
+              </div>
+              <p>বয়স, লিঙ্গ, পেশির পরিমাণ এবং শারীরিক গঠন ও অস্থির ঘনত্ব বিএমআই মানকে প্রভাবিত করে।</p>
+              <p>এটি সাধারণ নির্দেশক, চূড়ান্ত রোগনির্ণয় নয়।</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.04"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.04"/></svg>
+                ৪. আইকিউ (IQ) সমীকরণ
+              </div>
+              <p>বুদ্ধিমত্তা, যৌক্তিক চিন্তন ও মানসিক সক্ষমতা পরিমাপের প্রমিত মানদণ্ড।</p>
+              <p class="bn-num"><strong>সূত্র:</strong> (মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</p>
+            </article>
+
+            <article class="info-card" data-status="ok">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                ৫. আইকিউ স্তর (Wechsler)
+              </div>
+              <p>১৩০+ প্রতিভাবান, ৯০–১০৯ গড় বুদ্ধিমত্তা (গড় ১০০) এবং ৬৯ বা তার নিচে বৌদ্ধিক প্রতিবন্ধকতা।</p>
+            </article>
+          </div>
+
+          <!-- বিএমআই বনাম আইকিউ তুলনা টেবিল -->
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>বৈশিষ্ট্য</th>
+                  <th>বিএমআই (BMI)</th>
+                  <th>আইকিউ (IQ)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য">পূর্ণরূপ ও বাংলা নাম</td>
+                  <td data-label="বিএমআই (BMI)">Body Mass Index (দেহভর সূচক)</td>
+                  <td data-label="আইকিউ (IQ)">Intelligence Quotient (বুদ্ধ্যঙ্ক)</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য">কী পরিমাপ করে</td>
+                  <td data-label="বিএমআই (BMI)">উচ্চতা ও ওজনের অনুপাতে শরীরের ফ্যাটের মাত্রা</td>
+                  <td data-label="আইকিউ (IQ)">বুদ্ধিমত্তা, যুক্তিপ্রয়োগ, বিশ্লেষণ ও স্মৃতিশক্তি</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য">প্রমিত সূত্র</td>
+                  <td data-label="বিএমআই (BMI)" class="bn-num">ওজন (কেজি) ÷ [উচ্চতা (মিটার)]²</td>
+                  <td data-label="আইকিউ (IQ)" class="bn-num">(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য">আদর্শ / গড় পরিসীমা</td>
+                  <td data-label="বিএমআই (BMI)" class="bn-num">১৮.৫ – ২৪.৯ (স্বাভাবিক ওজন)</td>
+                  <td data-label="আইকিউ (IQ)" class="bn-num">৯০ – ১০৯ (গড় বুদ্ধিমত্তা; গড় ১০০)</td>
+                </tr>
+                <tr>
+                  <td data-label="বৈশিষ্ট্য">মানদণ্ডদাতা সংস্থা/পদ্ধতি</td>
+                  <td data-label="বিএমআই (BMI)">বিশ্ব স্বাস্থ্য সংস্থা (WHO)</td>
+                  <td data-label="আইকিউ (IQ)">স্ট্যানফোর্ড-বিনে (চিরায়ত) ও ওয়েক্সলার (আধুনিক)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              পরীক্ষায় আসে (দ্রুত মনে রাখার ৫টি তথ্য)
+            </div>
+            <ul class="exam-list bn-num">
+              <li>বিএমআই সূত্র: ওজন (কেজি) ÷ উচ্চতা (মিটার)²।</li>
+              <li>WHO কাট-অফ: ১৮.৫ (কম ওজন), ২৫.০ (অতিরিক্ত ওজন), ৩০.০ (স্থূলতা)।</li>
+              <li>আইকিউ চিরায়ত সূত্র: (মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০।</li>
+              <li>গড় আইকিউ: ৯০–১০৯ (গড় মান ১০০, প্রমিত বিচ্যুতি ১৫)।</li>
+              <li>১৩০+ খুব উচ্চ মেধাবী বা প্রতিভাবান; ৭০-এর নিচে (৬৯ বা কম) বৌদ্ধিক প্রতিবন্ধকতা।</li>
+            </ul>
+          </div>
+
+          <!-- Accordions (all closed except the first) -->
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>হাবের নোটবুক ও বিষয়ভিত্তিক অবস্থান (উৎস নির্দেশিকা)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel is-open">
+                <p>উৎসের সারাংশ-শিট অনুযায়ী এটি <strong>সাধারণ বিজ্ঞান: জীববিজ্ঞান (নোট #২৭)</strong>-এর অন্তর্ভুক্ত। হাবের প্রস্তাবিত নোটবুকে এটি <em>খাদ্য ও পুষ্টি</em> অথবা <em>জেনেটিক্স ও মানবদেহ</em> টপিকের অধীনে পড়ে।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>মূল নোট বনাম সারাংশ-শিটে তথ্য সংশোধন প্রসঙ্গ</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>মূল নোটের আইকিউ শ্রেণিবিভাগ সারণিতে <strong>৯০–১০৯ (গড় বুদ্ধিমত্তা)</strong> ব্যান্ডটি বাদ পড়েছিল এবং ৭০ সংখ্যাটি দুটি সারিতে দ্বৈতভাবে আসছিল। এছাড়া বিএমআই-এর একটি গাণিতিক উদাহরণে পিডিএফ ফন্ট এনকোডিং বিভ্রাট ছিল। সংশ্লিষ্ট অধ্যায়গুলোতে সঠিক তথ্য মূল পাঠে ও সংশোধনের ব্যাখ্যা আলাদা নোটে যুক্ত করা হয়েছে।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা:</span>
+            <span>বিএমআই দেহের উচ্চতা-ওজন অনুপাতে ফ্যাটের মাত্রা মাপে, আর আইকিউ মানসিক ও প্রকৃত বয়সের অনুপাতে বুদ্ধিমত্তার প্রমিত স্কোর প্রকাশ করে।</span>
+          </div>
+        </div>
+
+        <!-- TAB 1: বিএমআই পরিচিতি ও সূত্র -->
+        <div class="tab-panel" id="panel-bmi-formula" role="tabpanel">
+          <div>
+            <h2>১. বিএমআই (BMI) পরিচিতি ও নির্ণয়ের সূত্র</h2>
+            <p class="section-intro">
+              বিএমআই (Body Mass Index বা দেহভর সূচক) হলো মানবদেহের উচ্চতা ও ওজনের অনুপাতের ভিত্তিতে শরীরের ফ্যাটের মাত্রা মূল্যায়নের একটি বৈজ্ঞানিক পরিমাপক। এর মাধ্যমে ওজন আদর্শ সীমায় আছে নাকি ঝুঁকিতে আছে তা সহজে নির্ধারণ করা যায়।
+            </p>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-label">আন্তর্জাতিক মান অনুযায়ী মেট্রিক পদ্ধতির বিএমআই সমীকরণ:</span>
+            <div class="formula-equation bn-num">বিএমআই = দেহের ওজন (কেজি) ÷ [দেহের উচ্চতা (মিটার)]²</div>
+            <p>অর্থাৎ, কিলোগ্রামে প্রকাশিত ওজনকে মিটারে প্রকাশিত উচ্চতার বর্গফল দিয়ে ভাগ করতে হয়।</p>
+          </div>
+
+          <div class="card-grid--2">
+            <article class="info-card" data-status="ok">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                সঠিক গাণিতিক উদাহরণ
+              </div>
+              <p class="bn-num">কারও ওজন <strong>৬০ কেজি</strong> ও উচ্চতা <strong>১.৭ মিটার</strong> হলে:</p>
+              <p class="bn-num">বিএমআই = ৬০ ÷ (১.৭)² = ৬০ ÷ ২.৮৯ ≈ <strong>২০.৮</strong></p>
+              <p class="bn-num">এই মানটি <strong>স্বাভাবিক ওজনের (১৮.৫ – ২৪.৯)</strong> সীমায় পড়ে।</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                বিএমআই কেন নির্ণয় করা হয়?
+              </div>
+              <p>কোনো ব্যক্তির ওজন তার উচ্চতার তুলনায় আদর্শ সীমায় আছে, নাকি তিনি কম ওজন, অতিরিক্ত ওজন কিংবা স্থূলতার ঝুঁকিতে রয়েছেন—তা সহজে যাচাই করা যায়।</p>
+            </article>
+          </div>
+
+          <div class="correction-note">
+            <div class="correction-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              তথ্য যাচাই ও সংশোধন নোট (উৎস: বিএমআই.pdf সারাংশ-শিট)
+            </div>
+            <p class="bn-num">
+              উৎস পিডিএফ-এর উদাহরণ অংশে ফন্ট এনকোডিং ত্রুটির কারণে ৬০ ও ১.৭-এর পরিবর্তে বিকৃত অক্ষর (<code>40 ÷ (8.9)²</code> এবং <code>$0.b</code>) মুদ্রিত হয়েছে। মূল সূত্র <strong>ওজন (কেজি) ÷ [উচ্চতা (মিটার)]²</strong> অনুযায়ী ৬০ কেজি ও ১.৭ মিটার উচ্চতায় প্রকৃত ফলাফল <strong>২০.৭৬ (প্রায় ২০.৮)</strong>, যা স্বাভাবিক ওজনের সীমায় পড়ে।
+            </p>
+          </div>
+
+          <!-- Interactive BMI Calculator -->
+          <div class="calc-panel" aria-label="বিএমআই ক্যালকুলেটর">
+            <h3>নিজে যাচাই করুন: ইন্টারেক্টিভ বিএমআই ক্যালকুলেটর</h3>
+            <div class="calc-controls">
+              <div class="field-group">
+                <label class="field-label" for="bmi-weight-num">দেহের ওজন (কেজি)</label>
+                <div class="slider-number-row">
+                  <input type="range" id="bmi-weight-range" min="30" max="150" step="1" value="60" oninput="syncBmiWeightFromSlider(this.value)" aria-label="দেহের ওজন স্লাইডার">
+                  <input type="number" id="bmi-weight-num" min="30" max="150" step="1" value="60" oninput="syncBmiWeightFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bmi-height-num">দেহের উচ্চতা (মিটার)</label>
+                <div class="slider-number-row">
+                  <input type="range" id="bmi-height-range" min="1.20" max="2.20" step="0.01" value="1.70" oninput="syncBmiHeightFromSlider(this.value)" aria-label="দেহের উচ্চতা স্লাইডার">
+                  <input type="number" id="bmi-height-num" min="1.20" max="2.20" step="0.01" value="1.70" oninput="syncBmiHeightFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+            <div class="calc-result-bar" id="bmi-result-bar">
+              <div>
+                <div class="field-label">গণনাকৃত বিএমআই মান</div>
+                <div class="calc-score-big bn-num" id="bmi-calc-value">২০.৮</div>
+                <div class="bn-num" id="bmi-calc-steps">৬০ ÷ (১.৭০)² = ৬০ ÷ ২.৮৯</div>
+              </div>
+              <div>
+                <span class="status-chip status-chip--ok" id="bmi-calc-status">স্বাভাবিক ওজন (Normal Weight)</span>
+                <p id="bmi-calc-advice" style="margin-top: 0.35rem; font-size: 0.92rem;">উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ পরিমাপ</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              পরীক্ষায় আসে
+            </div>
+            <ul class="exam-list bn-num">
+              <li>BMI-এর পূর্ণরূপ: Body Mass Index (বাংলায় দেহভর সূচক)।</li>
+              <li>মেট্রিক পদ্ধতিতে ওজন অবশ্যই <strong>কিলোগ্রামে (কেজি)</strong> এবং উচ্চতা <strong>মিটারে</strong> নিতে হয়।</li>
+              <li>সূত্রের হরে উচ্চতার <strong>বর্গফল</strong> অর্থাৎ [উচ্চতা (মিটার)]² বসে—শুধু উচ্চতা নয়।</li>
+              <li>উদাহরণ: ৬০ কেজি ও ১.৭ মিটার উচ্চতায় বিএমআই প্রায় ২০.৮ (স্বাভাবিক ওজন)।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>সেন্টিমিটারে উচ্চতা দেওয়া থাকলে কীভাবে অঙ্ক করবেন?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p class="bn-num">পরীক্ষায় উচ্চতা সেন্টিমিটারে থাকলে প্রথমে ১০০ দিয়ে ভাগ করে মিটারে রূপান্তর করতে হবে (যেমন: ১৭০ সেমি = ১.৭ মিটার), তারপর বর্গ করে ওজনকে ভাগ করতে হবে।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>বিএমআই দিয়ে মূলত কী নির্ধারণ করা হয়?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>শরীরের ফ্যাটের মাত্রা মূল্যায়ন করে বোঝা যায় কোনো ব্যক্তির ওজন আদর্শ সীমায় আছে নাকি তিনি কম ওজন, অতিরিক্ত ওজন বা স্থূলতার ঝুঁকিতে আছেন।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>মূল বিষয়</th>
+                  <th>তথ্য ও মান</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="মূল বিষয়">পূর্ণরূপ ও বাংলা নাম</td>
+                  <td data-label="তথ্য ও মান">Body Mass Index (দেহভর সূচক)</td>
+                </tr>
+                <tr>
+                  <td data-label="মূল বিষয়">পরিমাপ পদ্ধতি</td>
+                  <td data-label="তথ্য ও মান">মেট্রিক পদ্ধতি (আন্তর্জাতিক মান)</td>
+                </tr>
+                <tr>
+                  <td data-label="মূল বিষয়">সমীকরণ</td>
+                  <td data-label="তথ্য ও মান" class="bn-num">দেহের ওজন (কেজি) ÷ [দেহের উচ্চতা (মিটার)]²</td>
+                </tr>
+                <tr>
+                  <td data-label="মূল বিষয়">আদর্শ গাণিতিক নমুনা</td>
+                  <td data-label="তথ্য ও মান" class="bn-num">৬০ কেজি, ১.৭ মিটার → ২০.৮ (স্বাভাবিক)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা:</span>
+            <span class="bn-num">কিলোগ্রামে ওজনকে মিটারে প্রকাশিত উচ্চতার বর্গ দিয়ে ভাগ করলেই বিএমআই পাওয়া যায়।</span>
+          </div>
+        </div>
+
+        <!-- TAB 2: বিএমআই শ্রেণিবিভাগ -->
+        <div class="tab-panel" id="panel-bmi-ranges" role="tabpanel">
+          <div>
+            <h2>২. বিএমআই মান ও শারীরিক অবস্থা (WHO শ্রেণিবিভাগ)</h2>
+            <p class="section-intro">
+              বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর নির্দেশিকা অনুসারে প্রাপ্তবয়স্কদের বিএমআই মানকে চারটি প্রধান শ্রেণিতে ভাগ করা হয়েছে। প্রতিটি শ্রেণির সাথে নির্দিষ্ট স্বাস্থ্যঝুঁকি ও পরামর্শ জড়িত।
+            </p>
+          </div>
+
+          <!-- SVG Target Reference Range Band -->
+          <div class="viz-box">
+            <h3>বিএমআই মানের দৃশ্যমান পরিসীমা (আদর্শ সবুজ অঞ্চল: ১৮.৫ – ২৪.৯)</h3>
+            <svg viewBox="0 0 720 115" role="img" aria-label="বিএমআই শ্রেণিবিভাগ স্কেল: ১৮.৫-এর কম, ১৮.৫ থেকে ২৪.৯ স্বাভাবিক, ২৫.০ থেকে ২৯.৯ অতিরিক্ত, ৩০.০ বা তার বেশি স্থূলতা">
+              <rect x="20" y="34" width="160" height="32" rx="4" fill="var(--primary-container)"/>
+              <rect x="184" y="34" width="180" height="32" rx="4" fill="var(--tertiary)" fill-opacity="0.22" stroke="var(--tertiary)" stroke-width="1.5"/>
+              <rect x="368" y="34" width="160" height="32" rx="4" fill="var(--highlight-bg)" stroke="var(--highlight-border)" stroke-width="1"/>
+              <rect x="532" y="34" width="168" height="32" rx="4" fill="var(--error)" fill-opacity="0.16" stroke="var(--error)" stroke-width="1"/>
+
+              <text x="100" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary-container)">&lt; ১৮.৫ (কম)</text>
+              <text x="274" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--secondary)">১৮.৫ – ২৪.৯ (স্বাভাবিক)</text>
+              <text x="448" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--highlight-text)">২৫.০ – ২৯.৯ (অতিরিক্ত)</text>
+              <text x="616" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--error)">≥ ৩০.০ (স্থূলতা)</text>
+
+              <line x1="182" y1="24" x2="182" y2="76" stroke="var(--outline)" stroke-dasharray="4 3" stroke-width="1.5"/>
+              <line x1="366" y1="24" x2="366" y2="76" stroke="var(--outline)" stroke-dasharray="4 3" stroke-width="1.5"/>
+              <line x1="530" y1="24" x2="530" y2="76" stroke="var(--outline)" stroke-dasharray="4 3" stroke-width="1.5"/>
+
+              <text x="182" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">কাট-অফ: ১৮.৫</text>
+              <text x="366" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">২৫.০</text>
+              <text x="530" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">৩০.০</text>
+
+              <text x="274" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--secondary)">উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ সীমা</text>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>বিএমআই (BMI)-এর মান</th>
+                  <th>শারীরিক অবস্থা (Status)</th>
+                  <th>স্বাস্থ্যঝুঁকি ও পরামর্শ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বিএমআই মান" class="bn-num"><strong>১৮.৫-এর কম</strong></td>
+                  <td data-label="শারীরিক অবস্থা"><span class="status-chip status-chip--info">স্বাভাবিকের চেয়ে কম ওজন (Underweight)</span></td>
+                  <td data-label="স্বাস্থ্যঝুঁকি ও পরামর্শ">পুষ্টিহীনতা ও রোগ প্রতিরোধ ক্ষমতা কমে যাওয়ার ঝুঁকি থাকে।</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td data-label="বিএমআই মান" class="bn-num"><strong>১৮.৫ – ২৪.৯</strong></td>
+                  <td data-label="শারীরিক অবস্থা"><span class="status-chip status-chip--ok">স্বাভাবিক ওজন (Normal Weight)</span></td>
+                  <td data-label="স্বাস্থ্যঝুঁকি ও পরামর্শ">উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ পরিমাপ।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিএমআই মান" class="bn-num"><strong>২৫.০ – ২৯.৯</strong></td>
+                  <td data-label="শারীরিক অবস্থা"><span class="status-chip status-chip--warn">অতিরিক্ত ওজন (Overweight)</span></td>
+                  <td data-label="স্বাস্থ্যঝুঁকি ও পরামর্শ">হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়ে।</td>
+                </tr>
+                <tr>
+                  <td data-label="বিএমআই মান" class="bn-num"><strong>৩০.০ বা তার বেশি</strong></td>
+                  <td data-label="শারীরিক অবস্থা"><span class="status-chip status-chip--alert">স্থূলতা বা ওবেসিটি (Obesity)</span></td>
+                  <td data-label="স্বাস্থ্যঝুঁকি ও পরামর্শ">উচ্চ রক্তচাপ, হৃদরোগসহ বিভিন্ন জটিল অসংক্রামক ব্যাধির উচ্চ ঝুঁকি তৈরি হয়।</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              পরীক্ষায় আসে
+            </div>
+            <ul class="exam-list bn-num">
+              <li>WHO প্রাপ্তবয়স্ক শ্রেণিবিভাগের তিনটি মূল আন্তর্জাতিক কাট-অফ: <strong>১৮.৫</strong>, <strong>২৫.০</strong> ও <strong>৩০.০</strong>।</li>
+              <li>আদর্শ বা স্বাভাবিক ওজন: <strong>১৮.৫ – ২৪.৯</strong>।</li>
+              <li>১৮.৫-এর কম হলে পুষ্টিহীনতা ও রোগ প্রতিরোধ ক্ষমতা হ্রাসের ঝুঁকি।</li>
+              <li>২৫.০+ থেকে হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়তে থাকে; ৩০.০+ হলে জটিল অসংক্রামক ব্যাধির উচ্চ ঝুঁকি।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>অতিরিক্ত ওজন (Overweight) বনাম স্থূলতা (Obesity)-এর ঝুঁকির পার্থক্য</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p class="bn-num">২৫.০–২৯.৯ সীমায় হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়ে। অন্যদিকে ৩০.০ বা তার বেশি হলে উচ্চ রক্তচাপ, হৃদরোগসহ বিভিন্ন জটিল অসংক্রামক ব্যাধির <strong>উচ্চ ঝুঁকি</strong> তৈরি হয়।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>WHO শ্রেণিবিভাগটি কাদের জন্য প্রযোজ্য?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p class="bn-num">১৮.৫, ২৫.০ ও ৩০.০ কাট-অফযুক্ত এই শ্রেণিবিভাগটি বিশ্ব স্বাস্থ্য সংস্থা (WHO) কর্তৃক নির্ধারিত <strong>প্রাপ্তবয়স্কদের</strong> জন্য আন্তর্জাতিক মানক শ্রেণিবিভাগ।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা:</span>
+            <span class="bn-num">প্রাপ্তবয়স্কদের আদর্শ বিএমআই ১৮.৫ – ২৪.৯; ২৫.০ ছাড়ালে অতিরিক্ত ওজন এবং ৩০.০ বা তার বেশি হলে স্থূলতা।</span>
+          </div>
+        </div>
+
+        <!-- TAB 3: বিএমআই নির্ভরশীল বিষয় -->
+        <div class="tab-panel" id="panel-bmi-factors" role="tabpanel">
+          <div>
+            <h2>৩. বিএমআই যে বিষয়গুলোর ওপর নির্ভরশীল ও সীমাবদ্ধতা</h2>
+            <p class="section-intro">
+              বিএমআই শরীরের স্বাস্থ্য মূল্যায়নের একটি কার্যকর সাধারণ মাধ্যম হলেও সবার ক্ষেত্রে একই মানের অর্থ এক নয়। এর সার্বিক ফলাফল চারটি জৈবিক ও দৈহিক বিষয়ের ওপর নির্ভর করে।
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-card">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                ১. বয়স
+              </div>
+              <p>বয়স বৃদ্ধির সাথে সাথে শরীরের পেশি ও চর্বির প্রাকৃতিক ভারসাম্যে পরিবর্তন ঘটে, যা বিএমআই মানকে প্রভাবিত করে।</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>
+                ২. লিঙ্গ (Gender)
+              </div>
+              <p>পুরুষ ও নারীর শরীরের প্রাকৃতিক গঠন, পেশির ঘনত্ব এবং চর্বি জমার ধরনে ভিন্নতা থাকে।</p>
+            </article>
+
+            <article class="info-card" data-status="warn">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6.5 6.5h11v11h-11z"/><path d="M3 10h3.5M17.5 10H21M3 14h3.5M17.5 14H21"/></svg>
+                ৩. পেশির পরিমাণ (Muscle Mass)
+              </div>
+              <p>চর্বির তুলনায় পেশির ঘনত্ব ও ওজন বেশি। তাই অ্যাথলেট ও শরীরচর্চাবিদদের শরীরে ফ্যাটের মাত্রা কম থাকলেও অতিরিক্ত পেশির কারণে বিএমআই বেশি প্রদর্শিত হতে পারে।</p>
+            </article>
+
+            <article class="info-card">
+              <div class="card-title-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                ৪. শারীরিক গঠন ও অস্থির ঘনত্ব
+              </div>
+              <p>বিভিন্ন জাতিগোষ্ঠীভেদে হাড়ের ভারীত্ব ও দৈহিক কাঠামোর বৈচিত্র্যের কারণে বিএমআই মানে তারতম্য দেখা যায়।</p>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>প্রভাবক উপাদান</th>
+                  <th>শরীরবৃত্তীয় কারণ</th>
+                  <th>বিএমআই-তে প্রভাব</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="প্রভাবক উপাদান">বয়স</td>
+                  <td data-label="শরীরবৃত্তীয় কারণ">পেশি ও চর্বির প্রাকৃতিক ভারসাম্যে পরিবর্তন</td>
+                  <td data-label="বিএমআই-তে প্রভাব">বয়সভেদে মানের অর্থ পরিবর্তিত হয়</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রভাবক উপাদান">লিঙ্গ (Gender)</td>
+                  <td data-label="শরীরবৃত্তীয় কারণ">গঠন, পেশির ঘনত্ব ও চর্বি জমার ধরন ভিন্ন</td>
+                  <td data-label="বিএমআই-তে প্রভাব">নারী ও পুরুষের ফ্যাটের মাত্রা একরকম নয়</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রভাবক উপাদান">পেশির পরিমাণ</td>
+                  <td data-label="শরীরবৃত্তীয় কারণ">চর্বির তুলনায় পেশির ঘনত্ব ও ওজন বেশি</td>
+                  <td data-label="বিএমআই-তে প্রভাব">অ্যাথলেটদের ফ্যাট কম হলেও বিএমআই বেশি দেখায়</td>
+                </tr>
+                <tr>
+                  <td data-label="প্রভাবক উপাদান">শারীরিক গঠন ও অস্থির ঘনত্ব</td>
+                  <td data-label="শরীরবৃত্তীয় কারণ">জাতিগোষ্ঠীভেদে হাড়ের ভারীত্ব ও কাঠামোর বৈচিত্র্য</td>
+                  <td data-label="বিএমআই-তে প্রভাব">দৈহিক কাঠামো অনুযায়ী মানে তারতম্য ঘটে</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              পরীক্ষায় আসে
+            </div>
+            <ul class="exam-list">
+              <li>বিএমআই একটি <strong>সাধারণ নির্দেশক</strong>, কোনো চূড়ান্ত রোগনির্ণয় নয়।</li>
+              <li>চর্বির চেয়ে <strong>পেশির ঘনত্ব ও ওজন বেশি</strong> হওয়ায় শরীরচর্চাবিদদের বিএমআই বেশি আসতে পারে।</li>
+              <li><strong>পেশিবহুল ব্যক্তি, শিশু, গর্ভবতী নারী বা বয়স্কদের</strong> ক্ষেত্রে বিএমআই-কে একা ব্যাখ্যা করা ঠিক নয়।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>কেন অ্যাথলেটদের বিএমআই ২৫.০ ছাড়ালেও তারা স্থূল নন?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>বিএমআই কেবল মোট ওজন ও উচ্চতা বিবেচনা করে, ওজনের কতটুকু চর্বি আর কতটুকু পেশি তা আলাদা করে না। পেশির ঘনত্ব ও ওজন চর্বির তুলনায় বেশি হওয়ায় ফ্যাট কম থাকা সত্ত্বেও অ্যাথলেটদের বিএমআই বেশি দেখাতে পারে।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>কাদের ক্ষেত্রে বিএমআই এককভাবে ব্যাখ্যা করা অনুচিত?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>পেশিবহুল ব্যক্তি, শিশু, গর্ভবতী নারী এবং বয়স্কদের ক্ষেত্রে বিএমআই-কে একা ব্যাখ্যা না করে অন্যান্য ক্লিনিক্যাল তথ্য বিবেচনা করা প্রয়োজন।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা:</span>
+            <span>বয়স, লিঙ্গ, পেশির পরিমাণ ও অস্থির ঘনত্ব বিএমআই-কে প্রভাবিত করে—তাই এটি চূড়ান্ত রোগনির্ণয় নয়, একটি সাধারণ নির্দেশক।</span>
+          </div>
+        </div>
+
+        <!-- TAB 4: আইকিউ ও সমীকরণ -->
+        <div class="tab-panel" id="panel-iq-formula" role="tabpanel">
+          <div>
+            <h2>৪. আইকিউ (IQ) পরিচিতি, সমীকরণ ও ঐতিহাসিক ক্রমবিকাশ</h2>
+            <p class="section-intro">
+              আইকিউ বা বুদ্ধ্যঙ্ক (Intelligence Quotient) হলো একজন ব্যক্তির বুদ্ধিমত্তা, যৌক্তিক চিন্তন ও মানসিক সক্ষমতা পরিমাপের একটি প্রমিত মানদণ্ড। বিভিন্ন মনস্তাত্ত্বিক অভীক্ষার মাধ্যমে এই স্কোর নির্ধারণ করা হয়।
+            </p>
+          </div>
+
+          <div class="card-grid">
+            <article class="info-card">
+              <div class="card-title-row">বিশ্লেষণ ক্ষমতা</div>
+              <p>তথ্য ভেঙে পর্যবেক্ষণ ও সম্পর্ক নির্ণয়ের সক্ষমতা।</p>
+            </article>
+            <article class="info-card">
+              <div class="card-title-row">সমস্যা সমাধানের দক্ষতা</div>
+              <p>নতুন বা জটিল পরিস্থিতিতে কার্যকর উপায় উদ্ভাবন।</p>
+            </article>
+            <article class="info-card">
+              <div class="card-title-row">যুক্তিপ্রয়োগ ও স্মৃতিশক্তি</div>
+              <p>যৌক্তিক সিদ্ধান্ত গ্রহণ ও তথ্য ধারণের সামর্থ্য যাচাই।</p>
+            </article>
+          </div>
+
+          <div class="formula-box">
+            <span class="formula-label">চিরায়ত (Classical) আইকিউ সমীকরণ:</span>
+            <div class="formula-equation bn-num">বুদ্ধ্যঙ্ক (IQ) = (মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</div>
+            <p>ব্যক্তির মানসিক বয়স এবং প্রকৃত বা কালানুক্রমিক বয়সের অনুপাত থেকে এই আইকিউ নির্ধারণ করা হয়।</p>
+          </div>
+
+          <!-- Interactive IQ Calculator -->
+          <div class="calc-panel" aria-label="আইকিউ ক্যালকুলেটর">
+            <h3>চিরায়ত আইকিউ (IQ) ক্যালকুলেটর</h3>
+            <div class="calc-controls">
+              <div class="field-group">
+                <label class="field-label" for="iq-mental-num">মানসিক বয়স (বছর)</label>
+                <div class="slider-number-row">
+                  <input type="range" id="iq-mental-range" min="4" max="35" step="0.5" value="12" oninput="syncIqMentalFromSlider(this.value)" aria-label="মানসিক বয়স স্লাইডার">
+                  <input type="number" id="iq-mental-num" min="4" max="35" step="0.5" value="12" oninput="syncIqMentalFromNumber(this.value)">
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="iq-actual-num">প্রকৃত / কালানুক্রমিক বয়স (বছর)</label>
+                <div class="slider-number-row">
+                  <input type="range" id="iq-actual-range" min="4" max="30" step="0.5" value="10" oninput="syncIqActualFromSlider(this.value)" aria-label="প্রকৃত বয়স স্লাইডার">
+                  <input type="number" id="iq-actual-num" min="4" max="30" step="0.5" value="10" oninput="syncIqActualFromNumber(this.value)">
+                </div>
+              </div>
+            </div>
+            <div class="calc-result-bar">
+              <div>
+                <div class="field-label">গণনাকৃত বুদ্ধ্যঙ্ক (IQ)</div>
+                <div class="calc-score-big bn-num" id="iq-calc-value">১২০</div>
+                <div class="bn-num" id="iq-calc-steps">(১২ ÷ ১০) × ১০০</div>
+              </div>
+              <div>
+                <span class="status-chip status-chip--ok" id="iq-calc-status">উচ্চ মেধাবী (Superior)</span>
+                <p id="iq-calc-band" class="bn-num" style="margin-top: 0.35rem; font-size: 0.92rem;">পরিসীমা: ১২০ – ১২৯</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Timeline (since sources explicitly have 1905, 1916, modern WAIS/WISC) -->
+          <div>
+            <h3>আইকিউ পরিমাপ পদ্ধতির কালক্রম</h3>
+            <div class="timeline">
+              <div class="timeline-node">
+                <span class="timeline-year bn-num">১৯০৫</span>
+                <h4>বিঁনে-সিমোঁ অভীক্ষা (Binet–Simon)</h4>
+                <p>চিরায়ত স্ট্যানফোর্ড-বিনে সূত্রের প্রাথমিক ভিত্তি হিসেবে মনস্তাত্ত্বিক বুদ্ধি অভীক্ষার সূচনা হয়।</p>
+              </div>
+              <div class="timeline-node">
+                <span class="timeline-year bn-num">১৯১৬</span>
+                <h4>টারম্যানের স্ট্যানফোর্ড-বিনে সংস্করণ</h4>
+                <p>এই সংস্করণ থেকে চিরায়ত অনুপাত-সূত্র <code>(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</code> প্রতিষ্ঠিত হয়; পরীক্ষায় এই সূত্রটিই বেশি জিজ্ঞেস করা হয়।</p>
+              </div>
+              <div class="timeline-node">
+                <span class="timeline-year">আধুনিক অভীক্ষা (WAIS / WISC)</span>
+                <h4>বিচ্যুতি-আইকিউ (Deviation IQ)</h4>
+                <p class="bn-num">আধুনিক ওয়েক্সলার অভীক্ষাগুলো অনুপাত-সূত্র ব্যবহার করে না; তারা বিচ্যুতি-আইকিউ ব্যবহার করে, যেখানে <strong>গড় ১০০</strong> ও <strong>প্রমিত বিচ্যুতি ১৫</strong> ধরা হয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              পরীক্ষায় আসে
+            </div>
+            <ul class="exam-list bn-num">
+              <li>IQ-এর পূর্ণরূপ: Intelligence Quotient (বুদ্ধ্যঙ্ক)।</li>
+              <li>পরীক্ষায় আসা চিরায়ত সূত্র: <strong>(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</strong>।</li>
+              <li>ঐতিহাসিক সূত্রের উৎস: বিঁনে-সিমোঁ অভীক্ষা (১৯০৫) ও টারম্যানের স্ট্যানফোর্ড-বিনে সংস্করণ (১৯১৬)।</li>
+              <li>আধুনিক WAIS/WISC বিচ্যুতি-আইকিউতে গড় <strong>১০০</strong> এবং প্রমিত বিচ্যুতি <strong>১৫</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>চিরায়ত অনুপাত-সূত্র বনাম আধুনিক বিচ্যুতি-আইকিউ: পরীক্ষায় কোনটি আসে?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p class="bn-num">আধুনিক অভীক্ষাগুলো (যেমন WAIS/WISC) অনুপাত-সূত্রের পরিবর্তে বিচ্যুতি-আইকিউ (গড় ১০০, প্রমিত বিচ্যুতি ১৫) ব্যবহার করে। তবে প্রতিযোগিতামূলক পরীক্ষায় চিরায়ত সূত্র <strong>(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</strong> থেকেই প্রশ্ন ও গাণিতিক অঙ্ক বেশি আসে।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>আইকিউ অভীক্ষায় মানুষের কোন কোন দক্ষতা যাচাই করা হয়?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>বিভিন্ন মনস্তাত্ত্বিক অভীক্ষার মাধ্যমে মানুষের বিশ্লেষণ ক্ষমতা, সমস্যা সমাধানের দক্ষতা, যুক্তিপ্রয়োগ এবং স্মৃতিশক্তি যাচাই করে এই স্কোর নির্ধারণ করা হয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>আইকিউ-সংক্রান্ত বিষয়</th>
+                  <th>তথ্য ও মান</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="বিষয়">পূর্ণরূপ</td>
+                  <td data-label="তথ্য ও মান">Intelligence Quotient (বুদ্ধ্যঙ্ক)</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">যাচাইকৃত সক্ষমতা</td>
+                  <td data-label="তথ্য ও মান">বিশ্লেষণ ক্ষমতা, সমস্যা সমাধান, যুক্তিপ্রয়োগ ও স্মৃতিশক্তি</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">চিরায়ত সমীকরণ</td>
+                  <td data-label="তথ্য ও মান" class="bn-num">(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০</td>
+                </tr>
+                <tr>
+                  <td data-label="বিষয়">আধুনিক বিচ্যুতি-আইকিউ</td>
+                  <td data-label="তথ্য ও মান" class="bn-num">WAIS/WISC পদ্ধতি; গড় ১০০, প্রমিত বিচ্যুতি ১৫</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা:</span>
+            <span class="bn-num">আধুনিক অভীক্ষা বিচ্যুতি-আইকিউ (গড় ১০০, প্রমিত বিচ্যুতি ১৫) ব্যবহার করলেও পরীক্ষায় চিরায়ত সূত্র (মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০ আসে।</span>
+          </div>
+        </div>
+
+        <!-- TAB 5: আইকিউ শ্রেণিবিভাগ -->
+        <div class="tab-panel" id="panel-iq-ranges" role="tabpanel">
+          <div>
+            <h2>৫. আইকিউ শ্রেণিবিভাগ ও স্তর (Wechsler মানদণ্ড)</h2>
+            <p class="section-intro">
+              আইকিউ স্কোরের ভিত্তিতে মানুষের বুদ্ধিমত্তাকে ৭টি প্রমিত স্তরে বিভক্ত করা হয়। নিচে মানসম্মত ওয়েক্সলার (WAIS-IV/WISC-V) শ্রেণিবিভাগ অনুযায়ী সম্পূর্ণ সঠিক তালিকা দেওয়া হলো।
+            </p>
+          </div>
+
+          <!-- SVG Band Visual -->
+          <div class="viz-box">
+            <h3>আইকিউ স্তরের পরিসীমা (গড় বুদ্ধিমত্তা: ৯০ – ১০৯ ব্যান্ড চিহ্নিত)</h3>
+            <svg viewBox="0 0 720 115" role="img" aria-label="আইকিউ শ্রেণিবিভাগ স্কেল: ৬৯ বা নিচে বৌদ্ধিক প্রতিবন্ধকতা থেকে ১৩০ বা তার বেশি প্রতিভাবান পর্যন্ত">
+              <rect x="16" y="34" width="90" height="32" rx="4" fill="var(--error)" fill-opacity="0.16" stroke="var(--error)" stroke-width="1"/>
+              <rect x="110" y="34" width="90" height="32" rx="4" fill="var(--highlight-bg)" stroke="var(--highlight-border)" stroke-width="1"/>
+              <rect x="204" y="34" width="90" height="32" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <rect x="298" y="34" width="130" height="32" rx="4" fill="var(--tertiary)" fill-opacity="0.22" stroke="var(--tertiary)" stroke-width="2"/>
+              <rect x="432" y="34" width="90" height="32" rx="4" fill="var(--primary-container)"/>
+              <rect x="526" y="34" width="90" height="32" rx="4" fill="var(--primary)" fill-opacity="0.2"/>
+              <rect x="620" y="34" width="84" height="32" rx="4" fill="var(--primary)" fill-opacity="0.32"/>
+
+              <text x="61" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">≤ ৬৯</text>
+              <text x="155" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--highlight-text)">৭০–৭৯</text>
+              <text x="249" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">৮০–৮৯</text>
+              <text x="363" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="var(--secondary)">৯০–১০৯ (গড়)</text>
+              <text x="477" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">১১০–১১৯</text>
+              <text x="571" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">১২০–১২৯</text>
+              <text x="662" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">≥ ১৩০</text>
+
+              <text x="363" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">সবচেয়ে বড় ব্যান্ড (প্রায় অর্ধেক মানুষ, গড় ১০০)</text>
+              <text x="61" y="92" text-anchor="middle" font-size="11" fill="var(--error)">ঘাটতি</text>
+              <text x="662" y="92" text-anchor="middle" font-size="11" fill="var(--primary)">প্রতিভাবান</text>
+            </svg>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>আইকিউ (IQ) স্কোর পরিসীমা</th>
+                  <th>বুদ্ধিমত্তার স্তর বা শ্রেণি (Intelligence Level)</th>
+                  <th>অবস্থান</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>১৩০ বা তার বেশি</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর">খুব উচ্চ মেধাবী বা প্রতিভাবান (Very Superior / Gifted)</td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--ok">সর্বোচ্চ স্তর</span></td>
+                </tr>
+                <tr>
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>১২০ – ১২৯</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর">উচ্চ মেধাবী (Superior)</td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--ok">উচ্চতর</span></td>
+                </tr>
+                <tr>
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>১১০ – ১১৯</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর">গড়ের ওপরে বুদ্ধিমত্তা (High Average)</td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--info">গড়ের ঊর্ধ্বে</span></td>
+                </tr>
+                <tr class="highlight-row">
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>৯০ – ১০৯ (সংশোধিত/সংযোজিত)</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর"><strong>গড় বুদ্ধিমত্তা (Average)</strong></td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--ok">প্রধান গড় ব্যান্ড (গড় ১০০)</span></td>
+                </tr>
+                <tr>
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>৮০ – ৮৯</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর">গড়ের নিচে বুদ্ধিমত্তা (Low Average)</td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--info">গড়ের নিচে</span></td>
+                </tr>
+                <tr>
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>৭০ – ৭৯</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর">সীমান্তবর্তী বুদ্ধিমত্তা (Borderline Impairment)</td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--warn">সীমান্তবর্তী (৭০ এখানে পড়ে)</span></td>
+                </tr>
+                <tr>
+                  <td data-label="স্কোর পরিসীমা" class="bn-num"><strong>৭০-এর কম (অর্থাৎ ৬৯ বা তার নিচে)</strong></td>
+                  <td data-label="বুদ্ধিমত্তার স্তর">বৌদ্ধিক প্রতিবন্ধকতা বা বুদ্ধিমত্তার ঘাটতি (Intellectual Disability)</td>
+                  <td data-label="অবস্থান"><span class="status-chip status-chip--alert">বুদ্ধিমত্তার ঘাটতি</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mandatory Correction Box -->
+          <div class="correction-note">
+            <div class="correction-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              গুরুত্বপূর্ণ সংশোধন: মূল নোটের দুটি ঘাটতি ও সূত্র
+            </div>
+            <p class="bn-num">
+              <strong>১) অনুপস্থিত ৯০–১০৯ ব্যান্ড:</strong> মূল "বিএমআই (নোট).pdf"-এ ১১০–১১৯-এর পর সরাসরি ৮০–৮৯ লেখা হয়েছিল—মাঝের <strong>৯০–১০৯ (Average / গড় বুদ্ধিমত্তা)</strong> ব্যান্ডটি অনুপস্থিত ছিল, অথচ জনসংখ্যার প্রায় অর্ধেক মানুষ এই সীমায় পড়ে।
+            </p>
+            <p class="bn-num">
+              <strong>২) ৭০-এর সীমানা দ্বৈততা:</strong> মূল নোটে "৭০ - ৭৯" এবং "৭০ এর কম" থাকায় ৭০-এর অবস্থান নিয়ে অস্পষ্টতা ছিল; সঠিক সীমানা হলো ৭০ পড়ে <strong>৭০–৭৯</strong> ব্যান্ডে এবং <strong>৬৯ বা তার নিচে (৭০-এর কম)</strong> হলো বৌদ্ধিক প্রতিবন্ধকতা।
+            </p>
+            <p><strong>সংশোধনের সূত্র:</strong> বিএমআই সারাংশ-শিট (সাধারণ বিজ্ঞান: জীববিজ্ঞান) এবং মানসম্মত ওয়েক্সলার (WAIS-IV/WISC-V) শ্রেণিবিভাগ।</p>
+          </div>
+
+          <div class="exam-callout">
+            <div class="exam-callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              পরীক্ষায় আসে
+            </div>
+            <ul class="exam-list bn-num">
+              <li><strong>১৩০ বা তার বেশি:</strong> খুব উচ্চ মেধাবী বা প্রতিভাবান (Very Superior / Gifted)।</li>
+              <li><strong>১২০ – ১২৯:</strong> উচ্চ মেধাবী (Superior); <strong>১১০ – ১১৯:</strong> গড়ের ওপরে বুদ্ধিমত্তা।</li>
+              <li><strong>৯০ – ১০৯:</strong> গড় বুদ্ধিমত্তা (সবচেয়ে বড় ব্যান্ড, গড় ১০০)।</li>
+              <li><strong>৭০ – ৭৯:</strong> সীমান্তবর্তী বুদ্ধিমত্তা; <strong>৭০-এর নিচে (৬৯ বা কম):</strong> বৌদ্ধিক প্রতিবন্ধকতা।</li>
+            </ul>
+          </div>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>কেন ৯০–১০৯ ব্যান্ডটি পরীক্ষার জন্য সবচেয়ে গুরুত্বপূর্ণ?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p class="bn-num">প্রমিত বিচ্যুতি ১৫ ও গড় ১০০ ধরে গঠিত বন্টনে জনসংখ্যার প্রায় অর্ধেক মানুষ ৯০–১০৯ সীমায় অবস্থান করে, তাই "গড় বুদ্ধিমত্তা" কী—এই প্রশ্নটি প্রায়ই পরীক্ষায় আসে।</p>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>১১০–১১৯ এবং ১২০–১২৯ স্তরের নামের পার্থক্য কী?</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="accordion-panel">
+                <p class="bn-num">১১০–১১৯ হলো <strong>গড়ের ওপরে বুদ্ধিমত্তা (High Average)</strong> এবং ১২০–১২৯ হলো <strong>উচ্চ মেধাবী (Superior)</strong>।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা:</span>
+            <span class="bn-num">গড় আইকিউ ৯০–১০৯; ১৩০+ প্রতিভাবান এবং ৬৯ বা তার নিচে বৌদ্ধিক প্রতিবন্ধকতা নির্দেশ করে।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Key-facts table across all sections + one live search box -->
+      <section class="module-card" id="key-facts-explorer">
+        <div class="module-header">
+          <div>
+            <h2>সকল অধ্যায়ের মূল তথ্য ও লাইভ অনুসন্ধান</h2>
+            <p style="color: var(--on-surface-variant);">৫টি অধ্যায়ের গুরুত্বপূর্ণ তথ্য একসাথে খুঁজুন—যেকোনো শব্দ বা সংখ্যা লিখে তাৎক্ষণিক ফিল্টার করুন।</p>
+          </div>
+          <span class="pill-badge bn-num" id="facts-count-badge">মোট তথ্য: ২০টি</span>
+        </div>
+
+        <div class="search-bar-row">
+          <div class="field-group">
+            <label class="field-label" for="facts-search-input">মূল তথ্য অনুসন্ধান (শব্দ বা সংখ্যা লিখুন)</label>
+            <input type="search" id="facts-search-input" placeholder="যেমন: ১৮.৫, পেশি, ১৯১৬, ৯০–১০৯, হৃদরোগ..." oninput="filterKeyFacts()">
+          </div>
+          <button type="button" class="btn btn--secondary btn-full-mobile" onclick="clearFactsSearch()">অনুসন্ধান মুছুন</button>
+        </div>
+
+        <div class="chips-wrap" id="facts-section-filter">
+          <button type="button" class="jump-chip is-active" onclick="setFactsSectionFilter('all', this)">সব অধ্যায়</button>
+          <button type="button" class="jump-chip" onclick="setFactsSectionFilter('১. বিএমআই ও সূত্র', this)">বিএমআই ও সূত্র</button>
+          <button type="button" class="jump-chip" onclick="setFactsSectionFilter('২. বিএমআই শ্রেণিবিভাগ', this)">বিএমআই শ্রেণিবিভাগ</button>
+          <button type="button" class="jump-chip" onclick="setFactsSectionFilter('৩. নির্ভরশীল বিষয়', this)">নির্ভরশীল বিষয়</button>
+          <button type="button" class="jump-chip" onclick="setFactsSectionFilter('৪. আইকিউ সমীকরণ', this)">আইকিউ সমীকরণ</button>
+          <button type="button" class="jump-chip" onclick="setFactsSectionFilter('৫. আইকিউ শ্রেণিবিভাগ', this)">আইকিউ শ্রেণিবিভাগ</button>
+        </div>
+
+        <div class="table-wrap" id="facts-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>অধ্যায়</th>
+                <th>বিষয়বস্তু</th>
+                <th>মূল তথ্য / মান</th>
+              </tr>
+            </thead>
+            <tbody id="facts-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="facts-empty-state" style="display: none; padding: var(--space-md); background: var(--surface-container-low); border-radius: var(--rounded); text-align: center;">
+          <p style="margin: 0 auto var(--space-sm);">আপনার খোঁজা শব্দের সাথে কোনো তথ্য মেলেনি।</p>
+          <button type="button" class="btn btn--primary" onclick="clearFactsSearch()">সব তথ্য দেখুন</button>
+        </div>
+      </section>
+
+      <!-- 4. Flashcards (3 per section = 15 total) -->
+      <section class="module-card" id="flashcards-section">
+        <div class="module-header">
+          <div>
+            <h2>ফ্ল্যাশকার্ড অনুশীলন (প্রতি অধ্যায়ে ৩টি করে মোট ১৫টি)</h2>
+            <p style="color: var(--on-surface-variant);">কার্ডে ক্লিক করে উত্তর দেখুন এবং নিজের প্রস্তুতি যাচাই করুন।</p>
+          </div>
+          <span class="pill-badge pill-badge--green bn-num" id="flashcard-mastery-badge">আয়ত্ত হয়েছে: ০ / ১৫</span>
+        </div>
+
+        <div class="chips-wrap" id="flashcard-filter-chips">
+          <button type="button" class="jump-chip is-active" onclick="filterFlashcards('all', this)">সব অধ্যায় (১৫)</button>
+          <button type="button" class="jump-chip" onclick="filterFlashcards('১. বিএমআই ও সূত্র', this)">বিএমআই সূত্র (৩)</button>
+          <button type="button" class="jump-chip" onclick="filterFlashcards('২. বিএমআই শ্রেণিবিভাগ', this)">বিএমআই শ্রেণিবিভাগ (৩)</button>
+          <button type="button" class="jump-chip" onclick="filterFlashcards('৩. নির্ভরশীল বিষয়', this)">নির্ভরশীল বিষয় (৩)</button>
+          <button type="button" class="jump-chip" onclick="filterFlashcards('৪. আইকিউ সমীকরণ', this)">আইকিউ সমীকরণ (৩)</button>
+          <button type="button" class="jump-chip" onclick="filterFlashcards('৫. আইকিউ শ্রেণিবিভাগ', this)">আইকিউ শ্রেণিবিভাগ (৩)</button>
+        </div>
+
+        <div class="flashcard-stage">
+          <button type="button" class="flashcard" id="flashcard-btn" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন">
+            <div class="flashcard-meta">
+              <span id="fc-section-label">অধ্যায়: ১. বিএমআই ও সূত্র</span>
+              <span class="bn-num" id="fc-counter-label">কার্ড ১ / ১৫</span>
+            </div>
+            <div class="flashcard-body bn-num" id="fc-text-body">লোড হচ্ছে…</div>
+            <div class="flashcard-meta">
+              <span id="fc-side-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+              <span id="fc-mastered-tag"></span>
+            </div>
+          </button>
+        </div>
+
+        <div class="flashcard-controls">
+          <button type="button" class="btn btn--secondary" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+          <button type="button" class="btn btn--primary" id="fc-master-btn" onclick="toggleMasteredCard()">আয়ত্ত হয়েছে হিসেবে চিহ্নিত করুন</button>
+          <button type="button" class="btn btn--secondary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+        </div>
+      </section>
+
+      <!-- 3. 20-Question MCQ Quiz (4 per section = 20 total) -->
+      <section class="module-card" id="mcq-section">
+        <div class="module-header">
+          <div>
+            <h2>বিসিএস অনুশীলন কুইজ (২০টি প্রশ্ন)</h2>
+            <p style="color: var(--on-surface-variant);">প্রতিটি অধ্যায় থেকে সমানভাবে ৪টি করে মোট ২০টি বহুনির্বাচনি প্রশ্ন। উত্তর দেওয়ার সাথে সাথেই ব্যাখ্যা দেখতে পাবেন।</p>
+          </div>
+          <span class="pill-badge bn-num" id="quiz-score-pill">স্কোর: ০ / ২০</span>
+        </div>
+
+        <div id="quiz-active-view" style="display: grid; gap: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+            <span class="pill-badge pill-badge--green" id="quiz-section-tag">অধ্যায়: ১. বিএমআই ও সূত্র</span>
+            <span class="bn-num" style="font-weight: 600; color: var(--on-surface-variant);" id="quiz-progress-text">প্রশ্ন ১ / ২০</span>
+          </div>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <h3 class="bn-num" id="quiz-question-text">প্রশ্ন লোড হচ্ছে…</h3>
+
+          <div class="quiz-options" id="quiz-options-list"></div>
+
+          <div class="quiz-feedback" id="quiz-feedback-box" style="display: none;">
+            <strong id="quiz-feedback-title"></strong>
+            <p class="bn-num" id="quiz-feedback-exp"></p>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm);">
+            <button type="button" class="btn btn--secondary btn-full-mobile" id="quiz-reset-inline-btn" onclick="resetQuizInline(this)">প্রথম থেকে শুরু</button>
+            <button type="button" id="quiz-prev-btn" class="btn btn--primary btn-full-mobile" onclick="prevQuizQuestion()" disabled>আগের প্রশ্ন</button>
+          <button type="button" class="btn btn--primary btn-full-mobile" id="quiz-next-btn" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-view" style="display: none; gap: var(--space-md);">
+          <div class="calc-result-bar">
+            <div>
+              <div class="field-label">চূড়ান্ত ফলাফল</div>
+              <div class="calc-score-big bn-num" id="quiz-final-score">০ / ২০</div>
+              <p class="bn-num" id="quiz-final-percent">সঠিকতার হার: ০%</p>
+            </div>
+            <button type="button" class="btn btn--primary btn-full-mobile" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+          </div>
+
+          <div>
+            <h3>অধ্যায়ভিত্তিক দক্ষতা বিশ্লেষণ</h3>
+            <div class="breakdown-list" id="quiz-breakdown-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="source-footer">
+        <strong>তথ্যসূত্র:</strong>
+        <span>১. নোট বিজ্ঞান — বিএমআই (নোট #২৭, সাধারণ বিজ্ঞান: জীববিজ্ঞান)</span>
+        <span>২. বিএমআই (BMI) ও আইকিউ (IQ) সারাংশ-শিট — বিশ্ব স্বাস্থ্য সংস্থা (WHO) ও ওয়েক্সলার (WAIS-IV/WISC-V) যাচাইকৃত মানদণ্ড</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+
+    function toBn(val) {
+      return String(val).replace(/[0-9]/g, function (d) {
+        return BN_DIGITS[Number(d)];
+      });
+    }
+
+    const KEY_FACTS = [
+      { section: `১. বিএমআই ও সূত্র`, topic: `পূর্ণরূপ`, fact: `BMI = Body Mass Index (দেহভর সূচক)` },
+      { section: `১. বিএমআই ও সূত্র`, topic: `মূল কাজ`, fact: `উচ্চতা ও ওজনের অনুপাতে শরীরের ফ্যাটের মাত্রা মূল্যায়ন` },
+      { section: `১. বিএমআই ও সূত্র`, topic: `মেট্রিক সূত্র`, fact: `দেহের ওজন (কেজি) ÷ [দেহের উচ্চতা (মিটার)]²` },
+      { section: `১. বিএমআই ও সূত্র`, topic: `উদাহরণ হিসাব`, fact: `৬০ কেজি ও ১.৭ মিটার হলে ৬০ ÷ ২.৮৯ ≈ ২০.৮ (স্বাভাবিক)` },
+
+      { section: `২. বিএমআই শ্রেণিবিভাগ`, topic: `কম ওজন (Underweight)`, fact: `১৮.৫-এর কম; পুষ্টিহীনতা ও রোগ প্রতিরোধ ক্ষমতা কমার ঝুঁকি` },
+      { section: `২. বিএমআই শ্রেণিবিভাগ`, topic: `স্বাভাবিক ওজন (Normal)`, fact: `১৮.৫ – ২৪.৯; উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ পরিমাপ` },
+      { section: `২. বিএমআই শ্রেণিবিভাগ`, topic: `অতিরিক্ত ওজন (Overweight)`, fact: `২৫.০ – ২৯.৯; হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়ে` },
+      { section: `২. বিএমআই শ্রেণিবিভাগ`, topic: `স্থূলতা (Obesity)`, fact: `৩০.০ বা তার বেশি; জটিল অসংক্রামক ব্যাধির উচ্চ ঝুঁকি` },
+      { section: `২. বিএমআই শ্রেণিবিভাগ`, topic: `WHO কাট-অফ`, fact: `১৮.৫, ২৫.০ ও ৩০.০ — প্রাপ্তবয়স্কদের আন্তর্জাতিক মান` },
+
+      { section: `৩. নির্ভরশীল বিষয়`, topic: `বয়স`, fact: `বয়স বাড়লে পেশি ও চর্বির প্রাকৃতিক ভারসাম্য পরিবর্তিত হয়` },
+      { section: `৩. নির্ভরশীল বিষয়`, topic: `লিঙ্গ (Gender)`, fact: `পুরুষ ও নারীর গঠন, পেশির ঘনত্ব ও চর্বি জমার ধরন ভিন্ন` },
+      { section: `৩. নির্ভরশীল বিষয়`, topic: `পেশির পরিমাণ`, fact: `চর্বির চেয়ে পেশির ঘনত্ব ও ওজন বেশি, তাই অ্যাথলেটদের বিএমআই বেশি দেখায়` },
+      { section: `৩. নির্ভরশীল বিষয়`, topic: `গঠন ও অস্থির ঘনত্ব`, fact: `জাতিগোষ্ঠীভেদে হাড়ের ভারীত্ব ও কাঠামোয় বিএমআই তারতম্য ঘটে` },
+      { section: `৩. নির্ভরশীল বিষয়`, topic: `সীমাবদ্ধতা`, fact: `পেশিবহুল ব্যক্তি, শিশু, গর্ভবতী নারী ও বয়স্কদের ক্ষেত্রে একা ব্যাখ্যাযোগ্য নয়` },
+
+      { section: `৪. আইকিউ সমীকরণ`, topic: `পূর্ণরূপ`, fact: `IQ = Intelligence Quotient (বুদ্ধ্যঙ্ক)` },
+      { section: `৪. আইকিউ সমীকরণ`, topic: `চিরায়ত সূত্র`, fact: `(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০` },
+      { section: `৪. আইকিউ সমীকরণ`, topic: `ঐতিহাসিক সূত্র`, fact: `বিঁনে-সিমোঁ অভীক্ষা (১৯০৫) ও টারম্যানের স্ট্যানফোর্ড-বিনে (১৯১৬)` },
+      { section: `৪. আইকিউ সমীকরণ`, topic: `আধুনিক বিচ্যুতি-আইকিউ`, fact: `WAIS/WISC পদ্ধতি; গড় ১০০ ও প্রমিত বিচ্যুতি ১৫` },
+
+      { section: `৫. আইকিউ শ্রেণিবিভাগ`, topic: `গড় বুদ্ধিমত্তা (সংশোধিত)`, fact: `৯০ – ১০৯ (জনসংখ্যার প্রায় অর্ধেক; মূল নোটে অনুপস্থিত ছিল)` },
+      { section: `৫. আইকিউ শ্রেণিবিভাগ`, topic: `উচ্চ ও সর্বনিম্ন স্তর`, fact: `১৩০+ প্রতিভাবান; ৭০–৭৯ সীমান্তবর্তী; ৬৯ বা তার নিচে (৭০-এর কম) বৌদ্ধিক প্রতিবন্ধকতা` }
+    ];
+
+    const FLASHCARDS = [
+      { id: `fc1`, section: `১. বিএমআই ও সূত্র`, q: `বিএমআই (BMI)-এর পূর্ণরূপ ও বাংলা পরিভাষা কী?`, a: `Body Mass Index বা দেহভর সূচক। এটি উচ্চতা ও ওজনের অনুপাতের ভিত্তিতে শরীরের ফ্যাটের মাত্রা মূল্যায়নের বৈজ্ঞানিক পরিমাপক।` },
+      { id: `fc2`, section: `১. বিএমআই ও সূত্র`, q: `মেট্রিক পদ্ধতিতে বিএমআই নির্ণয়ের আন্তর্জাতিক সমীকরণটি কী?`, a: `বিএমআই = দেহের ওজন (কেজি) ÷ [দেহের উচ্চতা (মিটার)]²।` },
+      { id: `fc3`, section: `১. বিএমআই ও সূত্র`, q: `৬০ কেজি ওজন ও ১.৭ মিটার উচ্চতার একজন মানুষের বিএমআই কত?`, a: `৬০ ÷ (১.৭)² = ৬০ ÷ ২.৮৯ ≈ ২০.৮ (স্বাভাবিক ওজনের সীমা)।` },
+
+      { id: `fc4`, section: `২. বিএমআই শ্রেণিবিভাগ`, q: `WHO অনুযায়ী স্বাভাবিক ওজন (Normal Weight)-এর বিএমআই সীমা কত?`, a: `১৮.৫ – ২৪.৯। এটি উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ পরিমাপ।` },
+      { id: `fc5`, section: `২. বিএমআই শ্রেণিবিভাগ`, q: `বিশ্ব স্বাস্থ্য সংস্থার বিএমআই শ্রেণিবিভাগে তিনটি আন্তর্জাতিক কাট-অফ মান কী কী?`, a: `১৮.৫, ২৫.০ এবং ৩০.০।` },
+      { id: `fc6`, section: `২. বিএমআই শ্রেণিবিভাগ`, q: `২৫.০–২৯.৯ এবং ৩০.০+ বিএমআই-এর স্বাস্থ্যঝুঁকি কী?`, a: `২৫.০–২৯.৯ (অতিরিক্ত ওজন): হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়ে। ৩০.০+ (স্থূলতা): জটিল অসংক্রামক ব্যাধির উচ্চ ঝুঁকি তৈরি হয়।` },
+
+      { id: `fc7`, section: `৩. নির্ভরশীল বিষয়`, q: `বিএমআই মান কোন চারটি বিষয়ের ওপর নির্ভর করে?`, a: `১. বয়স, ২. লিঙ্গ (Gender), ৩. পেশির পরিমাণ (Muscle Mass) এবং ৪. শারীরিক গঠন ও অস্থির ঘনত্ব।` },
+      { id: `fc8`, section: `৩. নির্ভরশীল বিষয়`, q: `অ্যাথলেটদের শরীরে ফ্যাট কম থাকলেও বিএমআই বেশি দেখায় কেন?`, a: `কারণ চর্বির তুলনায় পেশির ঘনত্ব ও ওজন বেশি।` },
+      { id: `fc9`, section: `৩. নির্ভরশীল বিষয়`, q: `কোন কোন ব্যক্তির ক্ষেত্রে বিএমআই এককভাবে ব্যাখ্যা করা ঠিক নয়?`, a: `পেশিবহুল ব্যক্তি, শিশু, গর্ভবতী নারী এবং বয়স্কদের ক্ষেত্রে বিএমআই-কে একা ব্যাখ্যা করা ঠিক নয়; এটি সাধারণ নির্দেশক মাত্র।` },
+
+      { id: `fc10`, section: `৪. আইকিউ সমীকরণ`, q: `আইকিউ (IQ) কী এবং এটি কোন কোন মানসিক দিক যাচাই করে?`, a: `Intelligence Quotient (বুদ্ধ্যঙ্ক) হলো বুদ্ধিমত্তা পরিমাপের মানদণ্ড। এটি বিশ্লেষণ ক্ষমতা, সমস্যা সমাধান, যুক্তিপ্রয়োগ ও স্মৃতিশক্তি যাচাই করে।` },
+      { id: `fc11`, section: `৪. আইকিউ সমীকরণ`, q: `চিরায়ত স্ট্যানফোর্ড-বিনে সূত্রটি কী এবং কোন দুটি অভীক্ষা থেকে এসেছে?`, a: `বুদ্ধ্যঙ্ক (IQ) = (মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০। এটি বিঁনে-সিমোঁ অভীক্ষা (১৯০৫) ও টারম্যানের সংস্করণ (১৯১৬) থেকে এসেছে।` },
+      { id: `fc12`, section: `৪. আইকিউ সমীকরণ`, q: `আধুনিক WAIS/WISC অভীক্ষাগুলোতে গড় ও প্রমিত বিচ্যুতি কত ধরা হয়?`, a: `আধুনিক অভীক্ষা বিচ্যুতি-আইকিউ ব্যবহার করে, যেখানে গড় ১০০ এবং প্রমিত বিচ্যুতি ১৫ ধরা হয়।` },
+
+      { id: `fc13`, section: `৫. আইকিউ শ্রেণিবিভাগ`, q: `Wechsler মানদণ্ড অনুযায়ী গড় বুদ্ধিমত্তা (Average)-এর আইকিউ সীমা কত?`, a: `৯০ – ১০৯ (জনসংখ্যার প্রায় অর্ধেক মানুষ এই সীমায় পড়ে; মূল নোটে সারিটি বাদ পড়েছিল)।` },
+      { id: `fc14`, section: `৫. আইকিউ শ্রেণিবিভাগ`, q: `১৩০+ এবং ১২০–১২৯ আইকিউ স্কোর কোন কোন স্তরের অন্তর্ভুক্ত?`, a: `১৩০ বা তার বেশি: খুব উচ্চ মেধাবী বা প্রতিভাবান (Very Superior / Gifted)। ১২০–১২৯: উচ্চ মেধাবী (Superior)।` },
+      { id: `fc15`, section: `৫. আইকিউ শ্রেণিবিভাগ`, q: `৭০ সংখ্যাটি কোন স্তরে পড়ে এবং বৌদ্ধিক প্রতিবন্ধকতার সঠিক সীমা কী?`, a: `৭০ পড়ে ৭০–৭৯ (সীমান্তবর্তী বুদ্ধিমত্তা) ব্যান্ডে; আর ৭০-এর কম অর্থাৎ ৬৯ বা তার নিচে হলো বৌদ্ধিক প্রতিবন্ধকতা।` }
+    ];
+
+    const MCQ_QUESTIONS = [
+      // Section 1 (4 questions)
+      {
+        section: `১. বিএমআই ও সূত্র`,
+        q: `বিএমআই (BMI)-এর পূর্ণরূপ কী?`,
+        options: [`Body Muscle Index`, `Body Mass Index`, `Bone Mass Indicator`, `Basic Metabolic Index`],
+        answer: 1,
+        exp: `বিএমআই (Body Mass Index বা দেহভর সূচক) হলো মানবদেহের উচ্চতা ও ওজনের অনুপাতের ভিত্তিতে শরীরের ফ্যাটের মাত্রা মূল্যায়নের একটি বৈজ্ঞানিক পরিমাপক।`
+      },
+      {
+        section: `১. বিএমআই ও সূত্র`,
+        q: `আন্তর্জাতিক মান অনুযায়ী মেট্রিক পদ্ধতিতে বিএমআই নির্ণয়ের সঠিক সূত্র কোনটি?`,
+        options: [
+          `ওজন (গ্রাম) ÷ উচ্চতা (সেমি)²`,
+          `ওজন (কেজি) ÷ উচ্চতা (মিটার)`,
+          `দেহের ওজন (কেজি) ÷ [দেহের উচ্চতা (মিটার)]²`,
+          `[দেহের উচ্চতা (মিটার)]² ÷ দেহের ওজন (কেজি)`
+        ],
+        answer: 2,
+        exp: `কিলোগ্রামে প্রকাশিত ওজনকে মিটারে প্রকাশিত উচ্চতার বর্গফল দিয়ে ভাগ করে বিএমআই নির্ণয় করা হয়।`
+      },
+      {
+        section: `১. বিএমআই ও সূত্র`,
+        q: `কোনো ব্যক্তির ওজন ৬০ কেজি এবং উচ্চতা ১.৭ মিটার হলে তার বিএমআই প্রায় কত হবে?`,
+        options: [`১৮.৫`, `২০.৮`, `২৪.৯`, `৩৫.৩`],
+        answer: 1,
+        exp: `সূত্র অনুযায়ী, বিএমআই = ৬০ ÷ (১.৭)² = ৬০ ÷ ২.৮৯ ≈ ২০.৮, যা স্বাভাবিক ওজনের (১৮.৫ – ২৪.৯) সীমায় পড়ে।`
+      },
+      {
+        section: `১. বিএমআই ও সূত্র`,
+        q: `বিএমআই পরিমাপের মাধ্যমে মূলত শরীরের কোন উপাদানের মাত্রা মূল্যায়ন করা হয়?`,
+        options: [`অস্থির খনিজ ঘনত্ব`, `শরীরের ফ্যাটের মাত্রা`, `রক্তের হিমোগ্লোবিনের মাত্রা`, `পেশির নমনীয়তা`],
+        answer: 1,
+        exp: `বিএমআই হলো উচ্চতা ও ওজনের অনুপাতের ভিত্তিতে শরীরের ফ্যাটের মাত্রা মূল্যায়নের একটি বৈজ্ঞানিক পরিমাপক।`
+      },
+
+      // Section 2 (4 questions)
+      {
+        section: `২. বিএমআই শ্রেণিবিভাগ`,
+        q: `বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর মানদণ্ড অনুযায়ী প্রাপ্তবয়স্কদের স্বাভাবিক ওজনের (Normal Weight) বিএমআই সীমা কত?`,
+        options: [`১৮.৫-এর কম`, `১৮.৫ – ২৪.৯`, `২৫.০ – ২৯.৯`, `৩০.০ বা তার বেশি`],
+        answer: 1,
+        exp: `১৮.৫ – ২৪.৯ সীমাটি স্বাভাবিক ওজন (Normal Weight), যা উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ পরিমাপ হিসেবে বিবেচিত।`
+      },
+      {
+        section: `২. বিএমআই শ্রেণিবিভাগ`,
+        q: `বিএমআই ১৮.৫-এর কম হলে কোন ধরনের স্বাস্থ্যঝুঁকি দেখা দেয়?`,
+        options: [
+          `হৃদরোগ ও উচ্চ রক্তচাপ`,
+          `ডায়াবেটিস ও স্থূলতা`,
+          `পুষ্টিহীনতা ও রোগ প্রতিরোধ ক্ষমতা কমে যাওয়া`,
+          `অসংক্রামক ব্যাধির উচ্চ ঝুঁকি`
+        ],
+        answer: 2,
+        exp: `১৮.৫-এর কম বিএমআই স্বাভাবিকের চেয়ে কম ওজন (Underweight) নির্দেশ করে, যাতে পুষ্টিহীনতা ও রোগ প্রতিরোধ ক্ষমতা কমে যাওয়ার ঝুঁকি থাকে।`
+      },
+      {
+        section: `২. বিএমআই শ্রেণিবিভাগ`,
+        q: `কোন বিএমআই পরিসীমাটি অতিরিক্ত ওজন (Overweight) নির্দেশ করে?`,
+        options: [`১৮.৫ – ২৪.৯`, `২৫.০ – ২৯.৯`, `৩০.০ – ৩৪.৯`, `১৮.৫-এর কম`],
+        answer: 1,
+        exp: `২৫.০ – ২৯.৯ বিএমআই অতিরিক্ত ওজন (Overweight) নির্দেশ করে, যার ফলে হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়ে।`
+      },
+      {
+        section: `২. বিএমআই শ্রেণিবিভাগ`,
+        q: `বিশ্ব স্বাস্থ্য সংস্থার প্রাপ্তবয়স্কদের বিএমআই শ্রেণিবিভাগে আন্তর্জাতিক কাট-অফ মান কোন তিনটি?`,
+        options: [`১৮.০, ২৪.০ ও ২৯.০`, `১৮.৫, ২৫.০ ও ৩০.০`, `১৯.৫, ২৫.৫ ও ৩৫.০`, `১৭.৫, ২৩.৫ ও ২৮.৫`],
+        answer: 1,
+        exp: `WHO-র প্রাপ্তবয়স্কদের মানক শ্রেণিবিভাগে ১৮.৫, ২৫.০ ও ৩০.০—এই তিনটিই আন্তর্জাতিক কাট-অফ মান।`
+      },
+
+      // Section 3 (4 questions)
+      {
+        section: `৩. নির্ভরশীল বিষয়`,
+        q: `অ্যাথলেট ও শরীরচর্চাবিদদের শরীরে ফ্যাটের মাত্রা কম থাকা সত্ত্বেও বিএমআই বেশি দেখাতে পারে কেন?`,
+        options: [
+          `হাড়ের দৈর্ঘ্য বেশি হওয়ায়`,
+          `চর্বির তুলনায় পেশির ঘনত্ব ও ওজন বেশি হওয়ায়`,
+          `বয়স কম হওয়ায়`,
+          `পানি ধারণক্ষমতা বেশি হওয়ায়`
+        ],
+        answer: 1,
+        exp: `চর্বির তুলনায় পেশির ঘনত্ব ও ওজন বেশি। তাই অতিরিক্ত পেশির (Muscle Mass) কারণে অ্যাথলেটদের বিএমআই বেশি প্রদর্শিত হতে পারে।`
+      },
+      {
+        section: `৩. নির্ভরশীল বিষয়`,
+        q: `বয়স বৃদ্ধির সাথে সাথে বিএমআই মান প্রভাবিত হওয়ার কারণ কী?`,
+        options: [
+          `উচ্চতা দ্রুত বৃদ্ধি পাওয়া`,
+          `শরীরের পেশি ও চর্বির প্রাকৃতিক ভারসাম্যে পরিবর্তন ঘটা`,
+          `মানসিক বয়সের পরিবর্তন হওয়া`,
+          `রক্তের চাপ কমে যাওয়া`
+        ],
+        answer: 1,
+        exp: `বয়স বৃদ্ধির সাথে সাথে শরীরের পেশি ও চর্বির প্রাকৃতিক ভারসাম্যে পরিবর্তন ঘটে, যা বিএমআই মানকে প্রভাবিত করে।`
+      },
+      {
+        section: `৩. নির্ভরশীল বিষয়`,
+        q: `বিভিন্ন জাতিগোষ্ঠীভেদে বিএমআই মানে তারতম্য দেখা যাওয়ার অন্যতম কারণ কী?`,
+        options: [
+          `হাড়ের ভারীত্ব ও দৈহিক কাঠামোর বৈচিত্র্য`,
+          `বুদ্ধিমত্তার স্তরের পার্থক্য`,
+          `কেবল খাদ্যাভ্যাসের ভিন্নতা`,
+          `গড় আয়ুর তারতম্য`
+        ],
+        answer: 0,
+        exp: `বিভিন্ন জাতিগোষ্ঠীভেদে হাড়ের ভারীত্ব ও দৈহিক কাঠামোর (অস্থির ঘনত্ব) বৈচিত্র্যের কারণে বিএমআই মানে তারতম্য দেখা যায়।`
+      },
+      {
+        section: `৩. নির্ভরশীল বিষয়`,
+        q: `নিচের কোন ক্ষেত্রে বিএমআই-কে এককভাবে চূড়ান্ত রোগনির্ণয় হিসেবে ব্যাখ্যা করা ঠিক নয়?`,
+        options: [`পেশিবহুল ব্যক্তি ও শিশু`, `গর্ভবতী নারী`, `বয়স্ক ব্যক্তি`, `উপরের সবগুলো`],
+        answer: 3,
+        exp: `বিএমআই একটি সাধারণ নির্দেশক, চূড়ান্ত রোগনির্ণয় নয়—পেশিবহুল ব্যক্তি, শিশু, গর্ভবতী নারী বা বয়স্কদের ক্ষেত্রে একে একা ব্যাখ্যা করা ঠিক নয়।`
+      },
+
+      // Section 4 (4 questions)
+      {
+        section: `৪. আইকিউ সমীকরণ`,
+        q: `চিরায়ত পদ্ধতিতে বুদ্ধ্যঙ্ক (IQ) নির্ণয়ের সূত্র কোনটি?`,
+        options: [
+          `(প্রকৃত বয়স ÷ মানসিক বয়স) × ১০০`,
+          `(মানসিক বয়স ÷ প্রকৃত বয়স) × ১০০`,
+          `(মানসিক বয়স × প্রকৃত বয়স) ÷ ১০০`,
+          `(মানসিক বয়স + প্রকৃত বয়স) × ৫০`
+        ],
+        answer: 1,
+        exp: `চিরায়ত পদ্ধতিতে ব্যক্তির মানসিক বয়স এবং প্রকৃত (কালানুক্রমিক) বয়সের অনুপাতকে ১০০ দিয়ে গুণ করে আইকিউ নির্ণয় করা হয়।`
+      },
+      {
+        section: `৪. আইকিউ সমীকরণ`,
+        q: `একজন ১০ বছর বয়সী শিশুর মানসিক বয়স ১২ বছর হলে চিরায়ত সূত্র অনুযায়ী তার আইকিউ কত?`,
+        options: [`১০০`, `১১০`, `১২০`, `১৩০`],
+        answer: 2,
+        exp: `বুদ্ধ্যঙ্ক (IQ) = (১২ ÷ ১০) × ১০০ = ১২০, যা উচ্চ মেধাবী (Superior) স্তরে পড়ে।`
+      },
+      {
+        section: `৪. আইকিউ সমীকরণ`,
+        q: `চিরায়ত স্ট্যানফোর্ড-বিনে সূত্রের ভিত্তি হিসেবে কোন দুটি অভীক্ষা ও সালের উল্লেখ রয়েছে?`,
+        options: [
+          `বিঁনে-সিমোঁ অভীক্ষা (১৯০৫) ও টারম্যানের সংস্করণ (১৯১৬)`,
+          `ওয়েক্সলার অভীক্ষা (১৯০৫) ও বিঁনে অভীক্ষা (১৯২০)`,
+          `স্ট্যানফোর্ড অভীক্ষা (১৯১১) ও গ্যালটন অভীক্ষা (১৯১৬)`,
+          `বিনে-টারম্যান অভীক্ষা (১৯০০) ও সিমোঁ অভীক্ষা (১৯১৫)`
+        ],
+        answer: 0,
+        exp: `চিরায়ত সূত্রটি বিঁনে-সিমোঁ অভীক্ষা (১৯০৫) ও টারম্যানের স্ট্যানফোর্ড-বিনে সংস্করণ (১৯১৬) থেকে এসেছে।`
+      },
+      {
+        section: `৪. আইকিউ সমীকরণ`,
+        q: `আধুনিক WAIS/WISC অভীক্ষাগুলোতে ব্যবহৃত বিচ্যুতি-আইকিউ-তে গড় এবং প্রমিত বিচ্যুতি কত ধরা হয়?`,
+        options: [
+          `গড় ১০০ ও প্রমিত বিচ্যুতি ১০`,
+          `গড় ১০০ ও প্রমিত বিচ্যুতি ১৫`,
+          `গড় ৯০ ও প্রমিত বিচ্যুতি ১৫`,
+          `গড় ১১০ ও প্রমিত বিচ্যুতি ২০`
+        ],
+        answer: 1,
+        exp: `আধুনিক অভীক্ষাগুলো (WAIS/WISC) অনুপাত-সূত্রের বদলে বিচ্যুতি-আইকিউ ব্যবহার করে, যেখানে গড় ১০০ ও প্রমিত বিচ্যুতি ১৫ ধরা হয়।`
+      },
+
+      // Section 5 (4 questions)
+      {
+        section: `৫. আইকিউ শ্রেণিবিভাগ`,
+        q: `মানসম্মত Wechsler (WAIS-IV/WISC-V) শ্রেণিবিভাগ অনুযায়ী গড় বুদ্ধিমত্তার (Average) আইকিউ পরিসীমা কত?`,
+        options: [`৮০ – ৮৯`, `৯০ – ১০৯`, `১১০ – ১১৯`, `১২০ – ১২৯`],
+        answer: 1,
+        exp: `গড় বুদ্ধিমত্তার (Average) ব্যান্ড হলো ৯০ – ১০৯ (জনসংখ্যার প্রায় অর্ধেক মানুষ এই সীমায় পড়ে; গড় ১০০)। মূল নোটে এই সারিটি অনুপস্থিত ছিল।`
+      },
+      {
+        section: `৫. আইকিউ শ্রেণিবিভাগ`,
+        q: `আইকিউ স্কোর ১৩০ বা তার বেশি হলে বুদ্ধিমত্তার কোন স্তরকে নির্দেশ করে?`,
+        options: [
+          `উচ্চ মেধাবী (Superior)`,
+          `গড়ের ওপরে বুদ্ধিমত্তা (High Average)`,
+          `খুব উচ্চ মেধাবী বা প্রতিভাবান (Very Superior / Gifted)`,
+          `সীমান্তবর্তী বুদ্ধিমত্তা`
+        ],
+        answer: 2,
+        exp: `১৩০ বা তার বেশি আইকিউ স্কোর খুব উচ্চ মেধাবী বা প্রতিভাবান (Very Superior / Gifted) স্তরকে নির্দেশ করে।`
+      },
+      {
+        section: `৫. আইকিউ শ্রেণিবিভাগ`,
+        q: `সীমান্তবর্তী বুদ্ধিমত্তা (Borderline Impairment) এবং বৌদ্ধিক প্রতিবন্ধকতার সঠিক সীমা কোনটি?`,
+        options: [
+          `৭০–৭৯ সীমান্তবর্তী এবং ৬৯ বা তার নিচে (৭০-এর কম) বৌদ্ধিক প্রতিবন্ধকতা`,
+          `৮০–৮৯ সীমান্তবর্তী এবং ৭০–৭৯ বৌদ্ধিক প্রতিবন্ধকতা`,
+          `৬০–৬৯ সীমান্তবর্তী এবং ৭০-এর বেশি বৌদ্ধিক প্রতিবন্ধকতা`,
+          `৭৫–৮৫ সীমান্তবর্তী এবং ৭৫-এর নিচে বৌদ্ধিক প্রতিবন্ধকতা`
+        ],
+        answer: 0,
+        exp: `৭০ সংখ্যাটি ৭০–৭৯ (সীমান্তবর্তী বুদ্ধিমত্তা) ব্যান্ডে পড়ে; আর ৭০-এর কম অর্থাৎ ৬৯ বা তার নিচে বৌদ্ধিক প্রতিবন্ধকতা নির্দেশ করে।`
+      },
+      {
+        section: `৫. আইকিউ শ্রেণিবিভাগ`,
+        q: `আইকিউ স্কোর ১২০ – ১২৯ হলে তা নিচের কোন শ্রেণির অন্তর্ভুক্ত?`,
+        options: [
+          `গড়ের ওপরে বুদ্ধিমত্তা (High Average)`,
+          `উচ্চ মেধাবী (Superior)`,
+          `খুব উচ্চ মেধাবী বা প্রতিভাবান`,
+          `গড় বুদ্ধিমত্তা (Average)`
+        ],
+        answer: 1,
+        exp: `১২০ – ১২৯ পরিসীমা উচ্চ মেধাবী (Superior) এবং ১১০ – ১১৯ পরিসীমা গড়ের ওপরে বুদ্ধিমত্তা (High Average) নির্দেশ করে।`
+      }
+    ];
+
+    const appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      bmiWeight: 60,
+      bmiHeight: 1.7,
+      iqMental: 12,
+      iqActual: 10,
+      factsFilter: `all`,
+      fcFilter: `all`,
+      fcIndex: 0,
+      fcFlipped: false,
+      masteredIds: [],
+      quizIndex: 0,
+      quizAnswers: [],
+      quizFinished: false
+    };
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        window.notebookAppApi.setAppState({
+          theme: appState.theme,
+          activeTab: appState.activeTab,
+          bmiWeight: appState.bmiWeight,
+          bmiHeight: appState.bmiHeight,
+          iqMental: appState.iqMental,
+          iqActual: appState.iqActual,
+          masteredIds: appState.masteredIds,
+          quizIndex: appState.quizIndex,
+          quizAnswers: appState.quizAnswers,
+          quizFinished: appState.quizFinished
+        });
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = document.getElementById(`theme-toggle-label`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `আলো মোড` : `গাঢ় মোড`;
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === `dark` ? `light` : `dark`);
+      persistState();
+    }
+
+    function activateTab(tabId) {
+      appState.activeTab = tabId;
+      const tabBtns = document.querySelectorAll(`.tab-btn`);
+      tabBtns.forEach(function (btn) {
+        const isMatch = btn.getAttribute(`data-tab`) === tabId;
+        btn.classList.toggle(`active`, isMatch);
+        btn.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+      });
+
+      const panels = document.querySelectorAll(`.tab-panel`);
+      panels.forEach(function (panel) {
+        panel.classList.toggle(`active`, panel.id === `panel-` + tabId);
+      });
+
+      const chips = document.querySelectorAll(`#sticky-chips .jump-chip[data-jump="tab"]`);
+      chips.forEach(function (chip) {
+        chip.classList.toggle(`is-active`, chip.getAttribute(`data-target`) === tabId);
+      });
+      persistState();
+    }
+
+    function jumpToSection(mode, target, btn) {
+      const allChips = document.querySelectorAll(`#sticky-chips .jump-chip`);
+      allChips.forEach(function (c) { c.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+
+      if (mode === `tab`) {
+        activateTab(target);
+        const ws = document.getElementById(`study-workspace`);
+        if (ws) ws.scrollIntoView({ behavior: `smooth`, block: `start` });
+      } else {
+        const el = document.getElementById(target);
+        if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        panel.classList.toggle(`is-open`, !expanded);
+      }
+    }
+
+    /* BMI Calculator dual-input handlers */
+    function updateBmiDisplay() {
+      const w = Number(appState.bmiWeight) || 60;
+      const h = Number(appState.bmiHeight) || 1.7;
+      const hSq = h * h;
+      const bmi = w / hSq;
+      const bmiFixed = bmi.toFixed(1);
+
+      const valEl = document.getElementById(`bmi-calc-value`);
+      const stepsEl = document.getElementById(`bmi-calc-steps`);
+      const statusEl = document.getElementById(`bmi-calc-status`);
+      const adviceEl = document.getElementById(`bmi-calc-advice`);
+      const barEl = document.getElementById(`bmi-result-bar`);
+
+      if (valEl) valEl.textContent = toBn(bmiFixed);
+      if (stepsEl) stepsEl.textContent = toBn(w) + ` ÷ (` + toBn(h.toFixed(2)) + `)² = ` + toBn(w) + ` ÷ ` + toBn(hSq.toFixed(2));
+
+      let label = `স্বাভাবিক ওজন (Normal Weight)`;
+      let advice = `উত্তম স্বাস্থ্য ও দীর্ঘায়ুর আদর্শ পরিমাপ`;
+      let chipClass = `status-chip status-chip--ok`;
+      let barColor = `var(--tertiary)`;
+
+      if (bmi < 18.5) {
+        label = `স্বাভাবিকের চেয়ে কম ওজন (Underweight)`;
+        advice = `পুষ্টিহীনতা ও রোগ প্রতিরোধ ক্ষমতা কমে যাওয়ার ঝুঁকি থাকে।`;
+        chipClass = `status-chip status-chip--info`;
+        barColor = `var(--primary)`;
+      } else if (bmi >= 25.0 && bmi <= 29.9) {
+        label = `অতিরিক্ত ওজন (Overweight)`;
+        advice = `হৃদরোগ, ডায়াবেটিস ও উচ্চ রক্তচাপের ঝুঁকি বাড়ে।`;
+        chipClass = `status-chip status-chip--warn`;
+        barColor = `var(--warning)`;
+      } else if (bmi >= 30.0) {
+        label = `স্থূলতা বা ওবেসিটি (Obesity)`;
+        advice = `উচ্চ রক্তচাপ, হৃদরোগসহ বিভিন্ন জটিল অসংক্রামক ব্যাধির উচ্চ ঝুঁকি তৈরি হয়।`;
+        chipClass = `status-chip status-chip--alert`;
+        barColor = `var(--error)`;
+      }
+
+      if (statusEl) {
+        statusEl.className = chipClass;
+        statusEl.textContent = label;
+      }
+      if (adviceEl) adviceEl.textContent = advice;
+      if (barEl) barEl.style.borderLeftColor = barColor;
+    }
+
+    function syncBmiWeightFromSlider(val) {
+      appState.bmiWeight = Number(val);
+      const numEl = document.getElementById(`bmi-weight-num`);
+      if (numEl) numEl.value = val;
+      updateBmiDisplay();
+      persistState();
+    }
+
+    function syncBmiWeightFromNumber(val) {
+      const n = Math.max(30, Math.min(150, Number(val) || 60));
+      appState.bmiWeight = n;
+      const rangeEl = document.getElementById(`bmi-weight-range`);
+      if (rangeEl) rangeEl.value = n;
+      updateBmiDisplay();
+      persistState();
+    }
+
+    function syncBmiHeightFromSlider(val) {
+      appState.bmiHeight = Number(val);
+      const numEl = document.getElementById(`bmi-height-num`);
+      if (numEl) numEl.value = val;
+      updateBmiDisplay();
+      persistState();
+    }
+
+    function syncBmiHeightFromNumber(val) {
+      const n = Math.max(1.2, Math.min(2.2, Number(val) || 1.7));
+      appState.bmiHeight = n;
+      const rangeEl = document.getElementById(`bmi-height-range`);
+      if (rangeEl) rangeEl.value = n;
+      updateBmiDisplay();
+      persistState();
+    }
+
+    /* IQ Calculator dual-input handlers */
+    function updateIqDisplay() {
+      const m = Number(appState.iqMental) || 12;
+      const a = Number(appState.iqActual) || 10;
+      const iq = Math.round((m / a) * 100);
+
+      const valEl = document.getElementById(`iq-calc-value`);
+      const stepsEl = document.getElementById(`iq-calc-steps`);
+      const statusEl = document.getElementById(`iq-calc-status`);
+      const bandEl = document.getElementById(`iq-calc-band`);
+
+      if (valEl) valEl.textContent = toBn(iq);
+      if (stepsEl) stepsEl.textContent = `(` + toBn(m) + ` ÷ ` + toBn(a) + `) × ১০০`;
+
+      let label = `গড় বুদ্ধিমত্তা (Average)`;
+      let band = `পরিসীমা: ৯০ – ১০৯`;
+      let chipClass = `status-chip status-chip--ok`;
+
+      if (iq >= 130) {
+        label = `খুব উচ্চ মেধাবী বা প্রতিভাবান (Very Superior / Gifted)`;
+        band = `পরিসীমা: ১৩০ বা তার বেশি`;
+      } else if (iq >= 120) {
+        label = `উচ্চ মেধাবী (Superior)`;
+        band = `পরিসীমা: ১২০ – ১২৯`;
+      } else if (iq >= 110) {
+        label = `গড়ের ওপরে বুদ্ধিমত্তা (High Average)`;
+        band = `পরিসীমা: ১১০ – ১১৯`;
+        chipClass = `status-chip status-chip--info`;
+      } else if (iq >= 90) {
+        label = `গড় বুদ্ধিমত্তা (Average)`;
+        band = `পরিসীমা: ৯০ – ১০৯`;
+      } else if (iq >= 80) {
+        label = `গড়ের নিচে বুদ্ধিমত্তা (Low Average)`;
+        band = `পরিসীমা: ৮০ – ৮৯`;
+        chipClass = `status-chip status-chip--info`;
+      } else if (iq >= 70) {
+        label = `সীমান্তবর্তী বুদ্ধিমত্তা (Borderline Impairment)`;
+        band = `পরিসীমা: ৭০ – ৭৯`;
+        chipClass = `status-chip status-chip--warn`;
+      } else {
+        label = `বৌদ্ধিক প্রতিবন্ধকতা বা বুদ্ধিমত্তার ঘাটতি (Intellectual Disability)`;
+        band = `পরিসীমা: ৬৯ বা তার নিচে (৭০-এর কম)`;
+        chipClass = `status-chip status-chip--alert`;
+      }
+
+      if (statusEl) {
+        statusEl.className = chipClass;
+        statusEl.textContent = label;
+      }
+      if (bandEl) bandEl.textContent = band;
+    }
+
+    function syncIqMentalFromSlider(val) {
+      appState.iqMental = Number(val);
+      const numEl = document.getElementById(`iq-mental-num`);
+      if (numEl) numEl.value = val;
+      updateIqDisplay();
+      persistState();
+    }
+
+    function syncIqMentalFromNumber(val) {
+      const n = Math.max(4, Math.min(35, Number(val) || 12));
+      appState.iqMental = n;
+      const rangeEl = document.getElementById(`iq-mental-range`);
+      if (rangeEl) rangeEl.value = n;
+      updateIqDisplay();
+      persistState();
+    }
+
+    function syncIqActualFromSlider(val) {
+      appState.iqActual = Number(val);
+      const numEl = document.getElementById(`iq-actual-num`);
+      if (numEl) numEl.value = val;
+      updateIqDisplay();
+      persistState();
+    }
+
+    function syncIqActualFromNumber(val) {
+      const n = Math.max(4, Math.min(30, Number(val) || 10));
+      appState.iqActual = n;
+      const rangeEl = document.getElementById(`iq-actual-range`);
+      if (rangeEl) rangeEl.value = n;
+      updateIqDisplay();
+      persistState();
+    }
+
+    /* Key-Facts Explorer */
+    function renderKeyFacts() {
+      const input = document.getElementById(`facts-search-input`);
+      const q = input ? input.value.trim().toLowerCase() : ``;
+      const tbody = document.getElementById(`facts-tbody`);
+      const countBadge = document.getElementById(`facts-count-badge`);
+      const tableWrap = document.getElementById(`facts-table-wrap`);
+      const emptyBox = document.getElementById(`facts-empty-state`);
+      if (!tbody) return;
+
+      const filtered = KEY_FACTS.filter(function (row) {
+        const matchSec = appState.factsFilter === `all` || row.section === appState.factsFilter;
+        const text = (row.section + ` ` + row.topic + ` ` + row.fact).toLowerCase();
+        const matchQ = !q || text.indexOf(q) !== -1;
+        return matchSec && matchQ;
+      });
+
+      if (countBadge) countBadge.textContent = `মোট তথ্য: ` + toBn(filtered.length) + `টি`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = ``;
+        if (tableWrap) tableWrap.style.display = `none`;
+        if (emptyBox) emptyBox.style.display = `block`;
+        return;
+      }
+
+      if (tableWrap) tableWrap.style.display = `block`;
+      if (emptyBox) emptyBox.style.display = `none`;
+
+      tbody.innerHTML = filtered.map(function (row) {
+        return `<tr>
+          <td data-label="অধ্যায়"><span class="status-chip status-chip--info">` + row.section + `</span></td>
+          <td data-label="বিষয়বস্তু"><strong>` + row.topic + `</strong></td>
+          <td data-label="মূল তথ্য / মান" class="bn-num">` + row.fact + `</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function filterKeyFacts() {
+      renderKeyFacts();
+    }
+
+    function setFactsSectionFilter(sec, btn) {
+      appState.factsFilter = sec;
+      const btns = document.querySelectorAll(`#facts-section-filter .jump-chip`);
+      btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      renderKeyFacts();
+    }
+
+    function clearFactsSearch() {
+      const input = document.getElementById(`facts-search-input`);
+      if (input) input.value = ``;
+      appState.factsFilter = `all`;
+      const btns = document.querySelectorAll(`#facts-section-filter .jump-chip`);
+      btns.forEach(function (b, idx) { b.classList.toggle(`is-active`, idx === 0); });
+      renderKeyFacts();
+    }
+
+    /* Flashcards */
+    function getFilteredFlashcards() {
+      if (appState.fcFilter === `all`) return FLASHCARDS;
+      return FLASHCARDS.filter(function (c) { return c.section === appState.fcFilter; });
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      if (appState.fcIndex < 0) appState.fcIndex = list.length - 1;
+
+      const card = list[appState.fcIndex];
+      const cardBtn = document.getElementById(`flashcard-btn`);
+      const secEl = document.getElementById(`fc-section-label`);
+      const cntEl = document.getElementById(`fc-counter-label`);
+      const bodyEl = document.getElementById(`fc-text-body`);
+      const hintEl = document.getElementById(`fc-side-hint`);
+      const tagEl = document.getElementById(`fc-mastered-tag`);
+      const masterBtn = document.getElementById(`fc-master-btn`);
+      const badgeEl = document.getElementById(`flashcard-mastery-badge`);
+
+      const isMastered = appState.masteredIds.indexOf(card.id) !== -1;
+
+      if (cardBtn) cardBtn.classList.toggle(`is-flipped`, appState.fcFlipped);
+      if (secEl) secEl.textContent = `অধ্যায়: ` + card.section;
+      if (cntEl) cntEl.textContent = `কার্ড ` + toBn(appState.fcIndex + 1) + ` / ` + toBn(list.length);
+      if (bodyEl) bodyEl.textContent = appState.fcFlipped ? card.a : card.q;
+      if (hintEl) hintEl.textContent = appState.fcFlipped ? `প্রশ্ন দেখতে আবার ক্লিক করুন` : `উত্তর দেখতে কার্ডে ক্লিক করুন`;
+      if (tagEl) tagEl.textContent = isMastered ? `অবস্থা: আয়ত্ত হয়েছে` : ``;
+      if (masterBtn) masterBtn.textContent = isMastered ? `আয়ত্ত তালিকা থেকে সরান` : `আয়ত্ত হয়েছে হিসেবে চিহ্নিত করুন`;
+      if (badgeEl) badgeEl.textContent = `আয়ত্ত হয়েছে: ` + toBn(appState.masteredIds.length) + ` / ` + toBn(FLASHCARDS.length);
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function filterFlashcards(sec, btn) {
+      appState.fcFilter = sec;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      const btns = document.querySelectorAll(`#flashcard-filter-chips .jump-chip`);
+      btns.forEach(function (b) { b.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+      renderFlashcard();
+    }
+
+    function toggleMasteredCard() {
+      const list = getFilteredFlashcards();
+      const card = list[appState.fcIndex];
+      if (!card) return;
+      const idx = appState.masteredIds.indexOf(card.id);
+      if (idx === -1) {
+        appState.masteredIds.push(card.id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      renderFlashcard();
+      persistState();
+    }
+
+    /* 20-MCQ Quiz */
+    function getQuizCorrectCount() {
+      let c = 0;
+      for (let i = 0; i < MCQ_QUESTIONS.length; i++) {
+        if (appState.quizAnswers[i] === MCQ_QUESTIONS[i].answer) c++;
+      }
+      return c;
+    }
+
+    function renderQuiz() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const summaryView = document.getElementById(`quiz-summary-view`);
+      const scorePill = document.getElementById(`quiz-score-pill`);
+
+      const correctCount = getQuizCorrectCount();
+      if (scorePill) scorePill.textContent = `স্কোর: ` + toBn(correctCount) + ` / ` + toBn(MCQ_QUESTIONS.length);
+
+      if (appState.quizFinished) {
+        if (activeView) activeView.style.display = `none`;
+        if (summaryView) summaryView.style.display = `grid`;
+        renderQuizSummary();
+        return;
+      }
+
+      if (activeView) activeView.style.display = `grid`;
+      if (summaryView) summaryView.style.display = `none`;
+
+      const qObj = MCQ_QUESTIONS[appState.quizIndex];
+      const secTag = document.getElementById(`quiz-section-tag`);
+      const progText = document.getElementById(`quiz-progress-text`);
+      const progFill = document.getElementById(`quiz-progress-fill`);
+      const qText = document.getElementById(`quiz-question-text`);
+      const optsList = document.getElementById(`quiz-options-list`);
+      const fbBox = document.getElementById(`quiz-feedback-box`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbExp = document.getElementById(`quiz-feedback-exp`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+      var sciPrevBtn = document.getElementById('quiz-prev-btn');
+      if (sciPrevBtn) sciPrevBtn.disabled = (appState.quizIndex === 0);
+
+      if (secTag) secTag.textContent = `অধ্যায়: ` + qObj.section;
+      if (progText) progText.textContent = `প্রশ্ন ` + toBn(appState.quizIndex + 1) + ` / ` + toBn(MCQ_QUESTIONS.length);
+      if (progFill) progFill.style.width = (((appState.quizIndex + 1) / MCQ_QUESTIONS.length) * 100) + `%`;
+      if (qText) qText.textContent = toBn(appState.quizIndex + 1) + `. ` + qObj.q;
+
+      const userAns = appState.quizAnswers[appState.quizIndex];
+      const isAnswered = typeof userAns === `number`;
+      const labels = [`ক`, `খ`, `গ`, `ঘ`];
+
+      if (optsList) {
+        optsList.innerHTML = qObj.options.map(function (opt, idx) {
+          let cls = `quiz-opt-btn bn-num`;
+          if (isAnswered) {
+            if (idx === qObj.answer) cls += ` is-correct`;
+            else if (idx === userAns) cls += ` is-wrong`;
+          }
+          return `<button type="button" class="` + cls + `" ` + (isAnswered ? `disabled` : ``) + ` onclick="selectQuizOption(` + idx + `)">
+            <strong>` + labels[idx] + `)</strong>
+            <span>` + opt + `</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fbBox && fbTitle && fbExp) {
+        if (isAnswered) {
+          const isOk = userAns === qObj.answer;
+          fbBox.style.display = `grid`;
+          fbBox.className = `quiz-feedback ` + (isOk ? `is-ok` : `is-err`);
+          fbTitle.textContent = isOk ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক বিকল্প: ` + labels[qObj.answer] + `)`;
+          fbExp.textContent = qObj.exp;
+        } else {
+          fbBox.style.display = `none`;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !isAnswered;
+        nextBtn.textContent = appState.quizIndex === MCQ_QUESTIONS.length - 1 ? `চূড়ান্ত ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+    }
+
+    function selectQuizOption(idx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === `number`) return;
+      appState.quizAnswers[appState.quizIndex] = idx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < MCQ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizFinished = true;
+      }
+      renderQuiz();
+      persistState();
+    }
+    function prevQuizQuestion() {
+      if (appState.quizFinished) { appState.quizFinished = false; }
+      else if (appState.quizIndex >= MCQ_QUESTIONS.length) { appState.quizIndex = MCQ_QUESTIONS.length - 1; }
+      else if (appState.quizIndex > 0) { appState.quizIndex--; }
+      else { return; }
+      renderQuiz();
+      persistState();
+    }
+
+
+    function renderQuizSummary() {
+      const total = MCQ_QUESTIONS.length;
+      const correct = getQuizCorrectCount();
+      const pct = Math.round((correct / total) * 100);
+
+      const scoreEl = document.getElementById(`quiz-final-score`);
+      const pctEl = document.getElementById(`quiz-final-percent`);
+      const listEl = document.getElementById(`quiz-breakdown-list`);
+
+      if (scoreEl) scoreEl.textContent = toBn(correct) + ` / ` + toBn(total);
+      if (pctEl) pctEl.textContent = `সঠিকতার হার: ` + toBn(pct) + `%`;
+
+      const sections = [
+        `১. বিএমআই ও সূত্র`,
+        `২. বিএমআই শ্রেণিবিভাগ`,
+        `৩. নির্ভরশীল বিষয়`,
+        `৪. আইকিউ সমীকরণ`,
+        `৫. আইকিউ শ্রেণিবিভাগ`
+      ];
+
+      if (listEl) {
+        listEl.innerHTML = sections.map(function (sec) {
+          let secTotal = 0;
+          let secRight = 0;
+          for (let i = 0; i < MCQ_QUESTIONS.length; i++) {
+            if (MCQ_QUESTIONS[i].section === sec) {
+              secTotal++;
+              if (appState.quizAnswers[i] === MCQ_QUESTIONS[i].answer) secRight++;
+            }
+          }
+          const barW = secTotal ? Math.round((secRight / secTotal) * 100) : 0;
+          return `<div class="breakdown-row">
+            <div class="breakdown-top">
+              <span>` + sec + `</span>
+              <span class="bn-num">` + toBn(secRight) + ` / ` + toBn(secTotal) + ` (` + toBn(barW) + `%)</span>
+            </div>
+            <div class="breakdown-bar">
+              <div class="breakdown-bar-fill" style="width: ` + barW + `%;"></div>
+            </div>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function resetQuizInline(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `প্রথম থেকে শুরু`;
+      restartQuiz();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      appState.quizFinished = false;
+      const resetBtn = document.getElementById(`quiz-reset-inline-btn`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `প্রথম থেকে শুরু`;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function updateScrollProgress() {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop || 0;
+      const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
+      const pct = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100));
+      const fill = document.getElementById(`scroll-progress`);
+      if (fill) fill.style.width = pct.toFixed(1) + `%`;
+    }
+
+    async function initApp() {
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (typeof saved.bmiWeight === `number`) appState.bmiWeight = saved.bmiWeight;
+            if (typeof saved.bmiHeight === `number`) appState.bmiHeight = saved.bmiHeight;
+            if (typeof saved.iqMental === `number`) appState.iqMental = saved.iqMental;
+            if (typeof saved.iqActual === `number`) appState.iqActual = saved.iqActual;
+            if (Array.isArray(saved.masteredIds)) appState.masteredIds = saved.masteredIds;
+            if (typeof saved.quizIndex === `number`) appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers)) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizFinished === `boolean`) appState.quizFinished = saved.quizFinished;
+          }
+        } catch (err) {
+          /* ignore load failure and proceed with defaults */
+        }
+      }
+
+      applyTheme(appState.theme);
+      activateTab(appState.activeTab);
+
+      const bwR = document.getElementById(`bmi-weight-range`);
+      const bwN = document.getElementById(`bmi-weight-num`);
+      const bhR = document.getElementById(`bmi-height-range`);
+      const bhN = document.getElementById(`bmi-height-num`);
+      if (bwR) bwR.value = appState.bmiWeight;
+      if (bwN) bwN.value = appState.bmiWeight;
+      if (bhR) bhR.value = appState.bmiHeight;
+      if (bhN) bhN.value = appState.bmiHeight;
+      updateBmiDisplay();
+
+      const imR = document.getElementById(`iq-mental-range`);
+      const imN = document.getElementById(`iq-mental-num`);
+      const iaR = document.getElementById(`iq-actual-range`);
+      const iaN = document.getElementById(`iq-actual-num`);
+      if (imR) imR.value = appState.iqMental;
+      if (imN) imN.value = appState.iqMental;
+      if (iaR) iaR.value = appState.iqActual;
+      if (iaN) iaN.value = appState.iqActual;
+      updateIqDisplay();
+
+      renderKeyFacts();
+      renderFlashcard();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<script>
+/* Science lane stacked-section spy (added 2026-12-11): stacked chips follow scroll;
+   the tab chip is restored when the tab area is in view. */
+function setupStackedSpy() {
+  var chips = document.querySelectorAll('.sticky-chips-nav button.jump-chip');
+  var targets = document.querySelectorAll('.tab-panel, #key-facts-explorer, #flashcards-section, #mcq-section');
+  if (!chips.length || !targets.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var key;
+      key = el.classList.contains('tab-panel') ? el.id.replace(/^panel-/, '') : el.id;
+      chips.forEach(function(chip) {
+        chip.classList.toggle('is-active', chip.getAttribute('data-spy-target') === key);
+      });
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  targets.forEach(function(t) { observer.observe(t); });
+}
+setupStackedSpy();
+</script>
+
+</body>
+</html>
