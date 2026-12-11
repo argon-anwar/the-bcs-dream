@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>মূল্যবোধ ও সুশাসনের সংজ্ঞা</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.maateen.me/solaiman-lipi/font.css">
+  <link rel="stylesheet" href="https://fonts.maateen.me/kalpurush/font.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* কাগজের মতো উষ্ণ হালকা ব্যাকগ্রাউন্ড ও গভীর টিল অ্যাকসেন্ট প্যালেট */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #52555a;
+
+      --outline: #1f4e5f;
+      --outline-variant: #dcd7cb;
+
+      --primary: #1f4e5f;
+      --on-primary: #faf9f5;
+      --primary-container: #f5e6c4;
+      --on-primary-container: #17181a;
+
+      --secondary: #183d4b;
+      --highlight-badge: #f2b705;
+      --on-highlight-badge: #17181a;
+      --tertiary: #785008;
+
+      --positive: #1f6f50;
+      --positive-bg: #e7f4ee;
+      --warning: #8a5a00;
+      --warning-bg: #fcf3db;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-bg: #fdeceb;
+      --focus: #1f4e5f;
+
+      /* ফন্ট */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+      /* টাইপ স্কেল */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.875rem;
+
+      /* স্পেসিং স্কেল */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* আকার ও নিয়ম */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 999px;
+      --section-rule: 2px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-sm: 0 2px 6px rgba(23, 24, 26, 0.08);
+
+      /* গতি */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+
+      /* একই উষ্ণ প্যালেটের গাঢ় সংস্করণ — কখনোই কড়া কালো নয় */
+      --background: #14181c;
+      --surface-container-low: #1b2128;
+      --surface-container: #222932;
+      --surface-container-high: #2b3440;
+
+      --on-surface: #efece4;
+      --on-surface-variant: #aeb5be;
+
+      --outline: #79bfd4;
+      --outline-variant: #323c48;
+
+      --primary: #79bfd4;
+      --on-primary: #14181c;
+      --primary-container: #38311f;
+      --on-primary-container: #f5e6c4;
+
+      --secondary: #9dd4e4;
+      --highlight-badge: #e6b220;
+      --on-highlight-badge: #14181c;
+      --tertiary: #f0c451;
+
+      --positive: #5ec299;
+      --positive-bg: #183329;
+      --warning: #f0c451;
+      --warning-bg: #332a16;
+      --error: #f08078;
+      --on-error: #14181c;
+      --error-bg: #3a1d1c;
+      --focus: #79bfd4;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: var(--font-label);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    h1, h2 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    h3, h4 {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--secondary);
+    }
+
+    .bn-num {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* স্ক্রল প্রগ্রেস বার */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 100;
+    }
+
+    .scroll-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-micro) linear;
+    }
+
+    /* মূল লেআউট গ্রিড */
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    }
+
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* হেডার */
+    .site-header {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .dossier-tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--highlight-badge);
+      color: var(--on-highlight-badge);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .theme-toggle-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .theme-toggle-btn:active {
+      transform: translateY(1px);
+    }
+
+    .site-title {
+      font-size: var(--display-size);
+      margin-bottom: var(--space-sm);
+    }
+
+    .site-intro {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 72ch;
+      margin-bottom: var(--space-md);
+    }
+
+    .header-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .stat-mini {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .stat-mini-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .stat-mini-val {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* প্রধান অধ্যায় ট্যাব বার */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded-lg);
+      border: var(--card-border);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* স্টিকি সেকশন চিপস */
+    .sticky-chips-bar {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-bottom: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .chips-prefix {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      padding-right: var(--space-xs);
+    }
+
+    .section-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-pill);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .section-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .section-chip.active-chip {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* ট্যাব প্যানেল */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: panelFade var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes panelFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* সেকশন ও কার্ড স্টাইল */
+    .content-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-bottom: 0;
+    }
+
+    .section-badge {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .short-para {
+      max-width: 68ch;
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .info-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .info-card h3 {
+      font-size: var(--subhead-size);
+      margin-bottom: var(--space-xs);
+    }
+
+    .info-card p, .info-card ul {
+      margin-bottom: 0;
+      font-size: 0.96875rem;
+    }
+
+    .clean-list {
+      padding-left: 1.25rem;
+      margin-bottom: var(--space-md);
+    }
+
+    .clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* অধ্যায়-কার্ড (সারসংক্ষেপ তালিকার জন্য) */
+    .chapter-index-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .chapter-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      color: var(--primary);
+    }
+
+    .chapter-source-list {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    .goto-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .goto-tab-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* বিভ্রান্তিকর তথ্য সতর্কতা নোট */
+    .conflict-note {
+      background: var(--warning-bg);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .conflict-note h4 {
+      color: var(--warning);
+      margin-bottom: var(--space-xs);
+      font-size: 1.0625rem;
+    }
+
+    .conflict-note p {
+      margin-bottom: var(--space-xs);
+      font-size: 0.95rem;
+    }
+
+    .conflict-source {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* "পরীক্ষায় আসে" কলআউট */
+    .exam-callout {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .exam-callout-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-sm);
+    }
+
+    .exam-callout ul {
+      margin: 0;
+      padding-left: 1.25rem;
+    }
+
+    .exam-callout li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* এক লাইনের মূল কথা সারাংশ */
+    .takeaway-line {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .takeaway-tag {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* টেবিল ও লাইভ সার্চ বক্স */
+    .search-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .input-group {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .search-input, .filter-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    .filter-select {
+      padding-right: var(--space-xl);
+    }
+
+    .search-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-xs);
+    }
+
+    .table-wrap {
+      width: 100%;
+    }
+
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+    }
+
+    .facts-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .facts-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    .facts-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      text-align: center;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    /* অ্যাকর্ডিয়ন */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: none;
+      color: var(--on-surface);
+      font-family: var(--font-subhead);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    /* ফ্ল্যাশকার্ড (ক্লিক করলে ফ্লিপ হবে) */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flashcard-btn {
+      perspective: 1000px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      width: 100%;
+      min-height: 205px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 205px;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+
+    .flashcard-btn.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .flashcard-front {
+      background: var(--surface-container);
+      border-top: 4px solid var(--primary);
+      color: var(--on-surface);
+    }
+
+    .flashcard-back {
+      background: var(--primary);
+      color: var(--on-primary);
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .flashcard-main {
+      font-family: var(--font-subhead);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: var(--space-sm) 0;
+    }
+
+    .flashcard-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      opacity: 0.85;
+    }
+
+    /* কালানুক্রমিক টাইমলাইন */
+    .timeline-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: var(--space-lg);
+      border-left: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 8px);
+      top: 1.15rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--highlight-badge);
+      border: 2px solid var(--primary);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-xs);
+    }
+
+    .timeline-title {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* এমসিকিউ (MCQ) অনুশীলন সেকশন */
+    .quiz-section {
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .chapter-score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .chapter-score-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .chapter-score-name {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    .chapter-score-val {
+      display: block;
+      font-family: var(--font-digit);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .quiz-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .quiz-question-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-q-text {
+      font-family: var(--font-subhead);
+      font-size: 1.1875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .quiz-opt-btn:disabled {
+      cursor: default;
+    }
+
+    .quiz-opt-btn.opt-correct {
+      background: var(--positive-bg);
+      color: var(--on-surface);
+      box-shadow: inset 0 0 0 2px var(--positive);
+      font-weight: 700;
+    }
+
+    .quiz-opt-btn.opt-wrong {
+      background: var(--error-bg);
+      color: var(--on-surface);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.fb-correct {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+
+    .quiz-feedback.fb-wrong {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: none;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .quiz-summary-card {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+      display: none;
+    }
+
+    .quiz-summary-card.show {
+      display: block;
+    }
+
+    /* ফুটার */
+    .site-footer {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* মোবাইল রেসপন্সিভ (৩৬০ পিক্সেলসহ) */
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      }
+
+      .site-header, .content-section, .quiz-section {
+        padding: var(--space-md);
+      }
+
+      .theme-toggle-btn,
+      .goto-tab-btn,
+      .btn-primary,
+      .btn-secondary,
+      .tab-btn {
+        width: 100%;
+      }
+
+      .sticky-chips-bar {
+        position: static;
+      }
+
+      /* টেবিল থেকে স্ট্যাকড কার্ড */
+      .facts-table,
+      .facts-table thead,
+      .facts-table tbody,
+      .facts-table th,
+      .facts-table td,
+      .facts-table tr {
+        display: block;
+        width: 100%;
+      }
+
+      .facts-table {
+        border: none;
+        background: transparent;
+      }
+
+      .facts-table thead {
+        display: none;
+      }
+
+      .facts-table tbody tr {
+        background: var(--background);
+        border: var(--card-border);
+        border-left: 3px solid var(--primary);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+      }
+
+      .facts-table tbody td {
+        border-bottom: 1px solid var(--outline-variant);
+        padding: var(--space-xs) 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .facts-table tbody td:last-child {
+        border-bottom: none;
+      }
+
+      .facts-table tbody td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-size: 0.8125rem;
+        font-weight: 700;
+        color: var(--tertiary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <div class="page-shell">
+    <!-- হেডার -->
+    <header class="site-header">
+      <div class="header-top-row">
+        <div class="dossier-tag-group">
+          <span class="dossier-pill">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            বিসিএস প্রিলিমিনারি ও লিখিত সহায়িকা
+          </span>
+          <span class="dossier-meta">নোটবুকের সব উৎস-অধ্যায় ও বিগত প্রশ্ন বিশ্লেষণ</span>
+        </div>
+        <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()">
+          <svg id="theme-icon-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label-text">গাঢ় মোড</span>
+        </button>
+      </div>
+
+      <h1 class="site-title">মূল্যবোধ ও সুশাসনের সংজ্ঞা</h1>
+      <p class="site-intro">
+        নৈতিকতা, মূল্যবোধ এবং সুশাসন একে অপরের পরিপূরক ধারণা। নোটবুকের সব উৎস-পাঠ একত্রে সাজিয়ে সংজ্ঞা, উৎস, প্রকারভেদ, দার্শনিক তত্ত্ব ও প্রামাণিক প্রশ্ন এখানে তুলে ধরা হয়েছে।
+      </p>
+
+      <div class="header-stats-row">
+        <div class="stat-mini">
+          <span class="stat-mini-label">উৎস-অধ্যায়</span>
+          <span class="stat-mini-val bn-num">৫টি পূর্ণ অধ্যায়</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-label">ফ্ল্যাশকার্ড অনুশীলন</span>
+          <span class="stat-mini-val bn-num">১৫টি (প্রতি অধ্যায়ে ৩টি)</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-label">মূল্যায়ন প্রশ্ন (MCQ)</span>
+          <span class="stat-mini-val bn-num">২০টি (সমান বণ্টন)</span>
+        </div>
+        <div class="stat-mini">
+          <span class="stat-mini-label">অর্জনকৃত স্কোর</span>
+          <span class="stat-mini-val bn-num" id="header-score-display">০ / ২০</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- প্রধান অধ্যায় ট্যাব -->
+    <nav class="tabs-nav" role="tablist" aria-label="অধ্যায় নির্বাচন">
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-overview" aria-selected="true" aria-controls="panel-overview" onclick="switchTab('overview')">সারসংক্ষেপ</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-ch1" aria-selected="false" aria-controls="panel-ch1" onclick="switchTab('ch1')">অধ্যায় ১: নীতিবিদ্যা ও নৈতিকতা</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-ch2" aria-selected="false" aria-controls="panel-ch2" onclick="switchTab('ch2')">অধ্যায় ২: মূল্যবোধের সংজ্ঞা</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-ch3" aria-selected="false" aria-controls="panel-ch3" onclick="switchTab('ch3')">অধ্যায় ৩: সুশাসনের সংজ্ঞা</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-ch4" aria-selected="false" aria-controls="panel-ch4" onclick="switchTab('ch4')">অধ্যায় ৪: দর্শন ও নোটসমূহ</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-ch5" aria-selected="false" aria-controls="panel-ch5" onclick="switchTab('ch5')">অধ্যায় ৫: শ্রেণিবিভাগ ও বিসিএস</button>
+    </nav>
+
+    <!-- স্টিকি সেকশন চিপস -->
+    <div class="sticky-chips-bar" id="sticky-chips-bar" aria-label="দ্রুত সেকশন নেভিগেশন">
+      <span class="chips-prefix">দ্রুত যান:</span>
+      <button type="button" class="section-chip active-chip" onclick="jumpToTarget('top-of-active', this)">ভূমিকা ও সংজ্ঞা</button>
+      <button type="button" class="section-chip" onclick="jumpToTarget('table-of-active', this)">মূল তথ্যের টেবিল</button>
+      <button type="button" class="section-chip" onclick="jumpToTarget('accordion-of-active', this)">বিস্তারিত (অ্যাকর্ডিয়ন)</button>
+      <button type="button" class="section-chip" onclick="jumpToTarget('flash-of-active', this)">ফ্ল্যাশকার্ড</button>
+      <button type="button" class="section-chip" onclick="jumpToTarget('callout-of-active', this)">পরীক্ষায় আসে</button>
+      <button type="button" class="section-chip" onclick="jumpToTarget('quiz-section-main', this)">এমসিকিউ যাচাই (২০টি)</button>
+    </div>
+
+    <!-- ==================== প্যানেল ০: সারসংক্ষেপ ==================== -->
+    <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+      <!-- ১. উৎস-অধ্যায়ের পূর্ণ তালিকা -->
+      <article class="content-section" data-section-role="top">
+        <div class="section-header">
+          <h2 class="section-title">নোটবুকের উৎস-অধ্যায়গুলোর তালিকা</h2>
+          <span class="section-badge bn-num">মোট ৫টি অধ্যায়</span>
+        </div>
+        <p class="short-para">
+          নোটবুকের সবগুলো মূল পাঠ, সারাংশ-শিট এবং ক্লাস লেকচারকে নিচের ৫টি পূর্ণাঙ্গ অধ্যায়ে সাজানো হয়েছে। প্রতিটি ট্যাবে অধ্যায়ভিত্তিক বিস্তারিত আলোচনা, টেবিল, ফ্ল্যাশকার্ড ও প্রশ্ন রয়েছে।
+        </p>
+
+        <div class="card-grid">
+          <div class="chapter-index-card">
+            <div>
+              <span class="chapter-num">অধ্যায় ১</span>
+              <h3>নীতিবিদ্যা ও নৈতিকতা</h3>
+              <ul class="chapter-source-list">
+                <li>Ethics.pdf (পাঠ ৪৪৮)</li>
+                <li>নৈতিকতা (Ethics, মূল্যবোধ ও সুশাসন) (সামারি).pdf</li>
+              </ul>
+            </div>
+            <button type="button" class="goto-tab-btn" onclick="switchTab('ch1')">অধ্যায় ১ পড়ুন</button>
+          </div>
+
+          <div class="chapter-index-card">
+            <div>
+              <span class="chapter-num">অধ্যায় ২</span>
+              <h3>মূল্যবোধের সংজ্ঞা, উৎস ও ধরন</h3>
+              <ul class="chapter-source-list">
+                <li>Values.pdf (পাঠ ৪৪৯)</li>
+                <li>মূল্যবোধ (Values) (সামারি).pdf</li>
+                <li>মূল্যবোধের ধারণা, বৈশিষ্ট্য ও প্রকারভেদ.pdf</li>
+                <li>নৈতিকতা ও মূল্যবোধ: মৌলিক ধারণা.pdf</li>
+              </ul>
+            </div>
+            <button type="button" class="goto-tab-btn" onclick="switchTab('ch2')">অধ্যায় ২ পড়ুন</button>
+          </div>
+
+          <div class="chapter-index-card">
+            <div>
+              <span class="chapter-num">অধ্যায় ৩</span>
+              <h3>সুশাসনের সংজ্ঞা, সংস্থা ও স্তম্ভ</h3>
+              <ul class="chapter-source-list">
+                <li>Good Governance.pdf (পাঠ ৪৫০)</li>
+                <li>সুশাসন (Good Governance) (সামারি).pdf</li>
+                <li>সু-শাসনের ধারণা, প্রামাণ্য সংজ্ঞা ও পটভূমি.pdf</li>
+                <li>নৈতিকতা, মূল্যবোধ ও সু-শাসন.pdf</li>
+              </ul>
+            </div>
+            <button type="button" class="goto-tab-btn" onclick="switchTab('ch3')">অধ্যায় ৩ পড়ুন</button>
+          </div>
+
+          <div class="chapter-index-card">
+            <div>
+              <span class="chapter-num">অধ্যায় ৪</span>
+              <h3>দর্শন, নীতিবিদ্যার ধারা ও নোটসমূহ</h3>
+              <ul class="chapter-source-list">
+                <li>নীতিবিদ্যার ধারণা, বৈশিষ্ট্য, প্রকারভেদ ও আদর্শ.pdf</li>
+                <li>নৈতিকতা, মূল্যবোধ ও দর্শন (নোট).pdf</li>
+                <li>নৈতিকতা, মূল্যবোধ ও দর্শন.pdf</li>
+                <li>সিলেবাস, মানবণ্টন ও কোর্স পরিচিতি.pdf</li>
+              </ul>
+            </div>
+            <button type="button" class="goto-tab-btn" onclick="switchTab('ch4')">অধ্যায় ৪ পড়ুন</button>
+          </div>
+
+          <div class="chapter-index-card">
+            <div>
+              <span class="chapter-num">অধ্যায় ৫</span>
+              <h3>শ্রেণিবিভাগ ও বিগত বিসিএস বিশ্লেষণ</h3>
+              <ul class="chapter-source-list">
+                <li>নৈতিকতা, মূল্যবোধ ও সুশাসন.pdf (লেকচার ১)</li>
+                <li>মূল্যবোধ.pdf (লেকচার ২)</li>
+                <li>সুশাসন.pdf (লেকচার ৩)</li>
+                <li>নৈতিকতা.pdf (লেকচার ৪)</li>
+              </ul>
+            </div>
+            <button type="button" class="goto-tab-btn" onclick="switchTab('ch5')">অধ্যায় ৫ পড়ুন</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ২. বিভ্রান্তিকর বা পরস্পরবিরোধী তথ্যের সংশোধনী নোট -->
+      <article class="content-section" data-section-role="accordion">
+        <div class="section-header">
+          <h2 class="section-title">বিভ্রান্তিকর ও পরস্পরবিরোধী তথ্যের সূত্র-সতর্কতা</h2>
+          <span class="section-badge">সঠিক সংস্করণ যাচাই</span>
+        </div>
+        <p class="short-para">
+          উৎস-পাঠগুলোর মধ্যে যে তথ্যগুলো নিয়ে পরীক্ষার্থীদের বিভ্রান্তি হয় বা যেখানে মুদ্রণ/ব্যাখ্যাগত ভিন্নতা আছে, সেগুলোর সঠিক সংস্করণ ও কারণ নিচে দেওয়া হলো।
+        </p>
+
+        <div class="accordion-list" data-accordion-group="overview">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. সংবিধানের অনুচ্ছেদ ১৮, ২১ ও ২৯ সংক্রান্ত ভুল বনাম সঠিক তথ্য</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel open">
+              <div class="conflict-note">
+                <h4>ভুল ধারণা: অনুচ্ছেদ ১৮ ও ২৯ দুটোই দ্বিতীয় ভাগের মূলনীতি</h4>
+                <p><strong>সঠিক তথ্য:</strong> অনুচ্ছেদ ১৮ (জনস্বাস্থ্য ও নৈতিকতা) দ্বিতীয় ভাগের 'রাষ্ট্র পরিচালনার মূলনীতি'-র অংশ। কিন্তু অনুচ্ছেদ ২৯ হলো তৃতীয় ভাগের ('মৌলিক অধিকার') অন্তর্ভুক্ত, দ্বিতীয় ভাগের নয়। আর অনুচ্ছেদ ২১(১)-এ নাগরিকের কর্তব্য এবং ২১(২)-এ সরকারি কর্মচারীর জনগণের সেবার চেষ্টার কথা বলা হয়েছে।</p>
+                <span class="conflict-source">সূত্র: Ethics.pdf (বিভাগ ৯: অনুচ্ছেদ ১৮ ও ২৯ সংশোধনী বক্স)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. 'পৌরনীতিবিদ্যা' বনাম 'পরানীতিবিদ্যা' এবং নীতিবিদ্যার শাখার সংখ্যা</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="conflict-note">
+                <h4>ভুল মুদ্রণ: 'পৌরনীতিবিদ্যার সূচনাকারী জি. ই. ম্যুর'</h4>
+                <p><strong>সঠিক তথ্য:</strong> 'নৈতিকতা, মূল্যবোধ ও সুশাসন.pdf'-এ ছাপার ভুলে 'পৌরনীতিবিদ্যা' লেখা হয়েছে। সঠিক পরিভাষা হলো <strong>পরানীতিবিদ্যা (Meta-ethics)</strong>, যার সূচনাকারী জি. ই. ম্যুর। এছাড়া -এ মূল শাখা ৩টি (পরানীতিবিদ্যা, আদর্শমূলক, ব্যবহারিক) এবং লাইভ ক্লাস-৪-এ 'বর্ণনামূলক নীতিবিদ্যা' যোগ করে ৪টি ধারা দেখানো হয়েছে।</p>
+                <span class="conflict-source">সূত্র: Ethics.pdf ও নীতিবিদ্যার ধারণা...pdf বনাম নৈতিকতা, মূল্যবোধ ও সুশাসন.pdf</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. 'উদ্দেশ্যমুখী' (Teleological) মানে 'উদ্দেশ্য' নয়, 'ফলাফল'</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="conflict-note">
+                <h4>বিভ্রান্তি: শব্দ দেখে 'উদ্দেশ্য' অপশন বেছে নেওয়া</h4>
+                <p><strong>সঠিক তথ্য:</strong> গ্রিক telos শব্দের অর্থ লক্ষ্য বা পরিণাম। ৪৭তম বিসিএস-এ প্রমাণিত, উদ্দেশ্যমুখী বা পরিণামবাদ (Teleological) কাজকে বিচার করে তার <strong>ফলাফল বা পরিণাম</strong> দিয়ে। এর বিপরীত হলো কর্তব্যমুখী (Deontological) মতবাদ।</p>
+                <span class="conflict-source">সূত্র: Ethics.pdf (বিভাগ ৪)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৪. জাতিসংঘের সুশাসনের উপাদান: ৯টি নাকি ৮টি?</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="conflict-note">
+                <h4>উৎসভেদে সংখ্যা পার্থক্য: UNDP (৯টি) বনাম UN ESCAP (৮টি)</h4>
+                <p><strong>সঠিক তথ্য:</strong> ১৯৯৭ সালে UNDP সুশাসনের <strong>৯টি</strong> বৈশিষ্ট্য প্রকাশ করে, কিন্তু জাতিসংঘের আঞ্চলিক সংস্থা UN ESCAP-এর তালিকায় রয়েছে <strong>৮টি</strong> উপাদান। লেকচার শিটের এমসিকিউতে 'জাতিসংঘের মতে ৮টি' (ESCAP অনুসারে) উত্তর ধরা হয়; তাই সংস্থার নাম দেখে উত্তর করা জরুরি।</p>
+                <span class="conflict-source">সূত্র: সুশাসন (সামারি).pdf বনাম নৈতিকতা, মূল্যবোধ ও সুশাসন.pdf</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৫. সুশাসনের 'পূর্বশর্ত' ও 'ভিত্তি' নিয়ে তথ্যের পার্থক্য</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="conflict-note">
+                <h4>ভিন্নতা: সুশাসন.pdf-এ 'পূর্বশর্ত জবাবদিহিতা', অন্য উৎসে 'মতপ্রকাশের স্বাধীনতা'</h4>
+                <p><strong>সঠিক তথ্য:</strong> Good Governance.pdf ও লাইভ ক্লাস-২ অনুযায়ী সুশাসনের <strong>মূল ভিত্তি</strong> আইনের শাসন (৪৩ ও ৪৫তম বিসিএস), <strong>চাবিকাঠি</strong> জবাবদিহিতা, এবং <strong>পূর্বশর্ত</strong> মত প্রকাশের স্বাধীনতা।</p>
+                <span class="conflict-source">সূত্র: Good Governance.pdf ও সু-শাসনের ধারণা...pdf বনাম সুশাসন.pdf</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৬. লেখক-দার্শনিকের নামের বানান সংশোধনী (William Lillie, Francis Fukuyama, Mac Corney)</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <div class="conflict-note">
+                <h4>বানান ও উৎস সতর্কতা</h4>
+                <p><strong>সঠিক তথ্য:</strong> (ক) An Introduction to Ethics (১৯৪৮) গ্রন্থের লেখকের সঠিক বানান <strong>William Lillie</strong> (William Lilly নয়)। (খ) Political Order and Political Decay-এর লেখকের সঠিক বানান <strong>Francis Fukuyama</strong> (Franchis Fukuyama নয়)। (গ) 'ম্যাককরনী' (Mac Corney) নামের ইংরেজি বানান মূল স্লাইডে অস্পষ্ট থাকায় তাঁর উক্তিটির মূল ভাবার্থ মনে রাখা নিরাপদ।</p>
+                <span class="conflict-source">সূত্র: নৈতিকতা, মূল্যবোধ ও দর্শন.pdf, সু-শাসনের ধারণা...pdf ও নৈতিকতা, মূল্যবোধ ও সু-শাসন.pdf</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ৩. কালানুক্রমিক টাইমলাইন -->
+      <article class="content-section">
+        <div class="section-header">
+          <h2 class="section-title">উৎস-ভিত্তিক কালানুক্রমিক টাইমলাইন</h2>
+          <span class="section-badge bn-num">খ্রিপূ ৫৫১ — ২০২৩</span>
+        </div>
+        <p class="short-para">
+          নোটবুকের উৎসগুলোতে উল্লিখিত ঐতিহাসিক দার্শনিক কাল, সমাজ সংস্কার, আইন এবং আন্তর্জাতিক সুশাসন ঘোষণার তারিখসমূহ।
+        </p>
+        <div class="timeline-filter-row" role="group" aria-label="টাইমলাইন বিভাগ ফিল্টার">
+          <button type="button" class="section-chip active-chip" onclick="filterTimeline('all', this)">সব তারিখ</button>
+          <button type="button" class="section-chip" onclick="filterTimeline('philosophy', this)">দর্শন ও নীতিবিদ্যা</button>
+          <button type="button" class="section-chip" onclick="filterTimeline('governance', this)">সুশাসন ও সংস্থা</button>
+          <button type="button" class="section-chip" onclick="filterTimeline('reform', this)">আইন ও সমাজ সংস্কার</button>
+        </div>
+        <div class="timeline-list" id="timeline-container"></div>
+      </article>
+
+      <!-- ৪. সর্বজনীন লাইভ সার্চ টেবিল -->
+      <article class="content-section" data-section-role="table">
+        <div class="section-header">
+          <h2 class="section-title">সব অধ্যায়ের মূল তথ্যের সমন্বিত সারণি</h2>
+          <span class="section-badge">তাৎক্ষণিক অনুসন্ধান</span>
+        </div>
+        <div class="search-toolbar">
+          <div class="input-group">
+            <label for="global-search-input" class="input-label">শব্দ, চিন্তক, সাল বা সংজ্ঞা দিয়ে খুঁজুন</label>
+            <input type="search" id="global-search-input" class="search-input" placeholder="যেমন: কান্ট, বিশ্বব্যাংক, অনুচ্ছেদ ১৮, ডড..." oninput="renderGlobalTable()">
+          </div>
+          <div class="input-group">
+            <label for="global-chapter-filter" class="input-label">অধ্যায় অনুযায়ী ছাঁকনি</label>
+            <select id="global-chapter-filter" class="filter-select" onchange="renderGlobalTable()">
+              <option value="all">সব অধ্যায়</option>
+              <option value="ch1">অধ্যায় ১: নীতিবিদ্যা ও নৈতিকতা</option>
+              <option value="ch2">অধ্যায় ২: মূল্যবোধ</option>
+              <option value="ch3">অধ্যায় ৩: সুশাসন</option>
+              <option value="ch4">অধ্যায় ৪: দর্শন ও নোট</option>
+              <option value="ch5">অধ্যায় ৫: শ্রেণিবিভাগ ও বিসিএস</option>
+            </select>
+          </div>
+          <span class="search-count bn-num" id="global-search-count">মোট তথ্য দেখাচ্ছে</span>
+        </div>
+        <div class="table-wrap" id="global-table-container"></div>
+      </article>
+
+      <!-- ৫. সারসংক্ষেপ ফ্ল্যাশকার্ড প্রিভিউ ও পরীক্ষায় আসে -->
+      <article class="content-section" data-section-role="flash">
+        <div class="section-header">
+          <h2 class="section-title">মৌলিক ধারণার দ্রুত ফ্ল্যাশকার্ড</h2>
+          <span class="section-badge">ক্লিক করলে উল্টাবে</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards-overview"></div>
+      </article>
+
+      <article class="content-section" data-section-role="callout">
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            পরীক্ষায় আসে: মূল পার্থক্যের ৫ সূত্র
+          </div>
+          <ul>
+            <li><strong>নীতিবিদ্যা (Ethics):</strong> গ্রিক Ethos (চরিত্র/রীতি) থেকে; মানুষের ঐচ্ছিক ক্রিয়া বিচারকারী আদর্শনিষ্ঠ বিজ্ঞান; আদর্শ 'শুভ' বা কল্যাণ।</li>
+            <li><strong>নৈতিকতা (Morality):</strong> ল্যাটিন Moralitas (Mores) থেকে; মানুষের ভেতরের বোধ ও অলিখিত আচরণবিধি; শাস্তি হলো বিবেকের দংশন।</li>
+            <li><strong>মূল্যবোধ (Values):</strong> ল্যাটিন valere থেকে; আচরণ পরিচালনাকারী নীতি ও মানদণ্ড (ভুল-শুদ্ধের পার্থক্য নির্ণায়ক); প্রাথমিক উৎস পরিবার।</li>
+            <li><strong>সুশাসন (Good Governance):</strong> বিশ্বব্যাংক (১৯৮৯ প্রত্যয়, ১৯৯২ সংজ্ঞা); ভিত্তি আইনের শাসন, চাবিকাঠি জবাবদিহিতা, পূর্বশর্ত মতপ্রকাশের স্বাধীনতা।</li>
+            <li><strong>আইন বনাম নৈতিকতা:</strong> আইন বাহ্যিক আচরণ নিয়ন্ত্রণ করে (রাষ্ট্রীয় শাস্তি); নৈতিকতা মন ও কাজ উভয়ই বিচার করে (রাষ্ট্রীয় শাস্তি নেই)।</li>
+          </ul>
+        </div>
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা</span>
+          <span>মূল্যবোধ মানুষের ভেতরের মানদণ্ড, নৈতিকতা সেই মানদণ্ডের আচরণগত চর্চা, আর সুশাসন হলো রাষ্ট্র পরিচালনায় এই মূল্যবোধ ও আইনের শাসনের প্রাতিষ্ঠানিক রূপ।</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== প্যানেল ১: অধ্যায় ১ ==================== -->
+    <section class="tab-panel" id="panel-ch1" role="tabpanel" aria-labelledby="tab-btn-ch1">
+      <article class="content-section" data-section-role="top">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ১: নীতিবিদ্যা ও নৈতিকতা (Ethics &amp; Morality)</h2>
+          <span class="section-badge">Ethics.pdf ও সামারি</span>
+        </div>
+        <p class="short-para">
+          কেউ দেখছে না, তবু কেন সঠিক কাজটি করা উচিত? এই প্রশ্নের সুশৃঙ্খল উত্তর দেয় নীতিবিদ্যা। এটি মানুষের জেনে-বুঝে করা ঐচ্ছিক ক্রিয়ার ভালো-মন্দ বিচার করে এবং সেই বিচারের মাপকাঠি নির্ধারণ করে।
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>শব্দমূল ও তিন আদর্শনিষ্ঠ বিজ্ঞান</h3>
+            <p>ইংরেজি Ethics এসেছে গ্রিক <strong>Ethos</strong> (চরিত্র, রীতি) থেকে এবং Morality এসেছে ল্যাটিন <strong>Moralitas</strong> (Mores = রীতিনীতি) থেকে। দর্শনের মূল্যবিদ্যা (Axiology) শাখায় যুক্তিবিদ্যা খোঁজে <strong>সত্য</strong>, নন্দনতত্ত্ব খোঁজে <strong>সুন্দর</strong>, আর নীতিবিদ্যা খোঁজে <strong>শুভ (কল্যাণ)</strong>।</p>
+          </div>
+          <div class="info-card">
+            <h3>ঐচ্ছিক ক্রিয়ার তিন শর্ত ও হিউমের নীতি</h3>
+            <p>নীতিবিদ্যা শুধু ঐচ্ছিক ক্রিয়া বিচার করে, যার তিন শর্ত: <strong>জ্ঞান (জানি), স্বাধীনতা (পারি), ইচ্ছা (চাই)</strong>। ডেভিড হিউম (১৭৩৯) দেখিয়েছিলেন, 'যা আছে' (is) থেকে সরাসরি 'যা উচিত' (ought) প্রমাণ হয় না।</p>
+          </div>
+          <div class="info-card">
+            <h3>নীতিবিদ্যার তিন প্রধান শাখা</h3>
+            <ul class="clean-list">
+              <li><strong>পরানীতিবিদ্যা:</strong> 'ভালো' শব্দের অর্থ কী? (জি. ই. ম্যুর: 'শুভ' সরল গুণ)।</li>
+              <li><strong>আদর্শমূলক:</strong> ফল (মিল), কর্তব্য (কান্ট), চরিত্র (অ্যারিস্টটল)।</li>
+              <li><strong>ব্যবহারিক:</strong> জনপ্রশাসন, শুদ্ধাচার ও পেশাগত আচরণবিধি।</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="table">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ১-এর মূল তথ্যের সারণি</h2>
+          <span class="section-badge">লাইভ সার্চ</span>
+        </div>
+        <div class="search-toolbar">
+          <div class="input-group">
+            <label for="search-ch1" class="input-label">অধ্যায় ১-এর তথ্য খুঁজুন</label>
+            <input type="search" id="search-ch1" class="search-input" placeholder="যেমন: কান্ট, কোলবার্গ, নোলান, অনুচ্ছেদ..." oninput="renderChapterTable('ch1', 'search-ch1', 'table-ch1')">
+          </div>
+        </div>
+        <div class="table-wrap" id="table-ch1"></div>
+      </article>
+
+      <article class="content-section" data-section-role="accordion">
+        <div class="section-header">
+          <h2 class="section-title">গভীরতর পাঠ: বিকাশ, তিন বড় তত্ত্ব ও জনসেবা</h2>
+          <span class="section-badge">বিস্তারিত অংশ</span>
+        </div>
+        <div class="accordion-list" data-accordion-group="ch1">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. নৈতিকতার উৎস, কোলবার্গের স্তর ও সুবর্ণ নিয়ম</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel open">
+              <p class="short-para">নৈতিকতার প্রাথমিক প্রতিষ্ঠান <strong>পরিবার</strong>, নিয়ন্ত্রক <strong>বিবেক ও মূল্যবোধ</strong>, শাস্তি <strong>বিবেকের দংশন</strong>, ভিত্তি <strong>সমাজ</strong> এবং নিবিড় সম্পর্ক <strong>ধর্ম</strong>।</p>
+              <ul class="clean-list">
+                <li><strong>কোলবার্গ (১৯৫৮) — হাইঞ্জের দ্বিধা:</strong> প্রাক-প্রথাগত (শাস্তি এড়ানো ও নিজের লাভ), প্রথাগত (স্বীকৃতি ও আইন-শৃঙ্খলা), উত্তর-প্রথাগত (সামাজিক চুক্তি ও সর্বজনীন নীতি)। পাঠ্যবইয়ে এটি প্রবৃত্তি → প্রথা → বিবেক।</li>
+                <li><strong>সুবর্ণ নিয়ম (Golden Rule):</strong> কনফুসিয়াস, বাইবেল ও হাদিসে পাওয়া সর্বজনীন নীতি — নিজের জন্য যা চাও না, অন্যের প্রতি তা কোরো না।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. তিন বড় তত্ত্ব: উপযোগবাদ, কর্তব্যবাদ ও সদগুণ নীতি</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>উপযোগবাদ (বেন্থাম ও মিল):</strong> সর্বোচ্চ সংখ্যক মানুষের সর্বোচ্চ সুখ। বেন্থাম (১৭৮৯) সুখ মাপার ৭টি মাপ (Felicific calculus: তীব্রতা, স্থায়িত্ব, নিশ্চয়তা, নৈকট্য, উর্বরতা, বিশুদ্ধতা, বিস্তার) দেন; মিল (১৮৬১) যোগ করেন সুখের গুণগত মান।</li>
+                <li><strong>কর্তব্যবাদ (ইমানুয়েল কান্ট, ১৭৮৫):</strong> একমাত্র শর্তহীন শুভ হলো <strong>সৎ ইচ্ছা</strong>; কর্তব্য করতে হবে কর্তব্যের জন্যই। শর্তহীন আদেশের (Categorical Imperative) দুটি সূত্র: সর্বজনীন নিয়মের সূত্র এবং মানুষকে শুধু উপায় নয়, লক্ষ্য হিসেবে দেখা।</li>
+                <li><strong>সদগুণ নীতি (অ্যারিস্টটল):</strong> জীবনের চূড়ান্ত লক্ষ্য <strong>ইউডাইমোনিয়া</strong> (পূর্ণ বিকাশ)। প্রতিটি সদগুণ দুই চরম দোষের মাঝখানে — <strong>সুবর্ণ মধ্যক</strong> (যেমন ভীরুতা ও হঠকারিতার মাঝে সাহস)।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. নৈতিক দ্বিধা, আইন অমান্য ও অধিকার-কর্তব্য</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>ট্রলি সমস্যা (ফিলিপা ফুট, ১৯৬৭) ও দরজায় খুনি (কান্ট, ১৭৯৭):</strong> উপযোগবাদ ফলাফল দেখে, কান্ট সর্বজনীন নিয়ম দেখে (মিথ্যা না বলা), সদগুণ বিচক্ষণতা (ফ্রোনেসিস) দেখে। স্পিড মানি ও নিয়োগ বোর্ডে স্বার্থের সংঘাতে তিন তত্ত্বই 'না' বলে।</li>
+                <li><strong>আইন অমান্য (Civil Disobedience):</strong> হেনরি ডেভিড থোরো (১৮৪৯) ও গান্ধীর লবণ সত্যাগ্রহ (১৯৩০) — অন্যায় আইন প্রকাশ্যে ও অহিংসভাবে ভাঙা।</li>
+                <li><strong>অধিকার ও কর্তব্য:</strong> নৈতিক অধিকারের আইনগত ভিত্তি বা প্রতিকার নেই (দুস্থের সাহায্য পাওয়া)। কর দেওয়া অর্থনৈতিক কর্তব্য, ভোট দেওয়া রাজনৈতিক কর্তব্য, আর রাষ্ট্রের প্রতি আনুগত্য নাগরিকের প্রধান কর্তব্য।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৪. জনসেবায় নৈতিকতা: নোলানের ৭ নীতি, শুদ্ধাচার ও সংবিধান</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>নোলানের সাত নীতি (যুক্তরাজ্য, ১৯৯৫):</strong> নিঃস্বার্থতা, সততা ও শুদ্ধতা (Integrity), বস্তুনিষ্ঠতা, জবাবদিহি, উন্মুক্ততা, সত্যবাদিতা, নেতৃত্ব।</li>
+                <li><strong>বাংলাদেশের আইনি কাঠামো:</strong> সংবিধান অনুচ্ছেদ ১৮ (জনস্বাস্থ্য ও নৈতিকতা), ২০(২) (অনুপার্জিত আয় রোধ), ২১(১) ও ২১(২) (জনগণের সেবা), সরকারি কর্মচারী (আচরণ) বিধিমালা ১৯৭৯, দুদক আইন ২০০৪, তথ্য অধিকার আইন ২০০৯ (সাধারণত ২০ কার্যদিবসে তথ্য), জনস্বার্থসংশ্লিষ্ট তথ্য প্রকাশ আইন ২০১১, জাতীয় শুদ্ধাচার কৌশল ২০১২।</li>
+                <li><strong>সরকারি চাকরিতে সততার মাপকাঠি (৩৭তম BCS):</strong> নির্মোহ ও নিরপেক্ষভাবে অর্পিত দায়িত্ব যথাবিধি সম্পন্ন করা।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="flash">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ১-এর ফ্ল্যাশকার্ড</h2>
+          <span class="section-badge bn-num">৩টি কার্ড</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards-ch1"></div>
+      </article>
+
+      <article class="content-section" data-section-role="callout">
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            পরীক্ষায় আসে (অধ্যায় ১)
+          </div>
+          <ul>
+            <li>নীতিবিদ্যা মানুষের <strong>ঐচ্ছিক ক্রিয়া</strong> বিচার করে; অনৈচ্ছিক বা ইচ্ছা-নিরপেক্ষ ক্রিয়া এর আওতার বাইরে (৩৫ ও ৪৬তম BCS)।</li>
+            <li>নৈতিক শক্তির প্রধান উপাদান <strong>সততা ও নিষ্ঠা</strong>; যোগ্য প্রশাসকের শ্রেষ্ঠ গুণ <strong>নৈতিকতা</strong> (৩৭তম BCS)।</li>
+            <li>প্লেটোর চার সদগুণ: প্রজ্ঞা, সাহস, মিতাচার (আত্মনিয়ন্ত্রণ) ও <strong>ন্যায়</strong> (সর্বোচ্চ)।</li>
+            <li>আইন ভঙ্গ করলে রাষ্ট্রীয় শাস্তি হয়, কিন্তু নৈতিকতা ভঙ্গ করলে রাষ্ট্রীয় শাস্তি নেই — শাস্তি হলো <strong>বিবেকের দংশন</strong>।</li>
+          </ul>
+        </div>
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা</span>
+          <span>নীতিবিদ্যা ফলাফল, কর্তব্য ও চরিত্রের মাপকাঠিতে মানুষের সচেতন ঐচ্ছিক ক্রিয়াকে শুভ বা কল্যাণের দিকে পরিচালিত করে।</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== প্যানেল ২: অধ্যায় ২ ==================== -->
+    <section class="tab-panel" id="panel-ch2" role="tabpanel" aria-labelledby="tab-btn-ch2">
+      <article class="content-section" data-section-role="top">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ২: মূল্যবোধের সংজ্ঞা, উৎস ও ধরন (Values)</h2>
+          <span class="section-badge">Values.pdf ও মৌলিক ধারণা</span>
+        </div>
+        <p class="short-para">
+          ভালো-মন্দ, ন্যায়-অন্যায় ও 'ভুল'-'শুদ্ধ' মাপার ভেতরের অদৃশ্য মানদণ্ডই মূল্যবোধ। ইংরেজি Value শব্দটি এসেছে ল্যাটিন <strong>valere</strong> থেকে, যার অর্থ 'মূল্যবান হওয়া' বা 'শক্তিশালী হওয়া'।
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>মূল সংজ্ঞা ও সারসত্তা</h3>
+            <p>মূল্যবোধ হলো <strong>মানুষের আচরণ পরিচালনাকারী নীতি ও মানদণ্ড</strong> (আচরণ — চালায় — মাপে)। ৫০তম বিসিএস অনুযায়ী এটি কর্তৃপক্ষের আরোপিত নিয়ম নয়, বরং <strong>নৈতিক আচরণ নির্দেশক বিশ্বাস ও নীতি</strong>।</p>
+          </div>
+          <div class="info-card">
+            <h3>উৎস, প্রক্রিয়া ও চালিকাশক্তি</h3>
+            <ul class="clean-list">
+              <li><strong>প্রাথমিক শিক্ষাকেন্দ্র / বিকাশ:</strong> পরিবার (৪৪তম BCS)।</li>
+              <li><strong>নৈতিক মূল্যবোধের উৎস:</strong> নৈতিক চেতনা (৪৩ ও ৪৫তম BCS)।</li>
+              <li><strong>চালিকাশক্তি:</strong> সংস্কৃতি (৪০তম BCS); দৃঢ় হয় <strong>শিক্ষায়</strong>; প্রক্রিয়া <strong>সামাজিকীকরণ</strong>।</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>আপেক্ষিকতা, বিভিন্নতা ও পরিবর্তনশীলতা</h3>
+            <p>স্থান-কাল-পাত্রভেদে ভিন্ন হওয়া = <strong>আপেক্ষিকতা</strong>; সংস্কৃতিভেদে খাদ্যাভ্যাস বা পোশাক = <strong>বিভিন্নতা</strong>; সময়ের সঙ্গে বদলানো (সতীদাহ ১৮২৯, বিধবা বিবাহ ১৮৫৬) = <strong>পরিবর্তনশীলতা</strong> (৪১তম BCS: সবগুলোই)।</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="table">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ২-এর প্রামাণ্য সংজ্ঞা ও মূল তথ্যের সারণি</h2>
+          <span class="section-badge">লাইভ সার্চ</span>
+        </div>
+        <div class="search-toolbar">
+          <div class="input-group">
+            <label for="search-ch2" class="input-label">অধ্যায় ২-এর সংজ্ঞা বা তথ্য খুঁজুন</label>
+            <input type="search" id="search-ch2" class="search-input" placeholder="যেমন: ডড, মেরিল, উইলিয়ামস, পরমতসহিষ্ণুতা..." oninput="renderChapterTable('ch2', 'search-ch2', 'table-ch2')">
+          </div>
+        </div>
+        <div class="table-wrap" id="table-ch2"></div>
+      </article>
+
+      <article class="content-section" data-section-role="accordion">
+        <div class="section-header">
+          <h2 class="section-title">মূল্যবোধের উপাদান, রকমভেদ ও নর্মস</h2>
+          <span class="section-badge">বিস্তারিত অংশ</span>
+        </div>
+        <div class="accordion-list" data-accordion-group="ch2">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. মূল্যবোধের ৮টি উপাদান ও ৬টি বিপরীত (উল্টো) গুণ</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel open">
+              <p class="short-para"><strong>৮টি মূল উপাদান:</strong> (১) শিষ্টাচার ও সৌজন্যবোধ, (২) সততা ও ন্যায়পরায়ণতা, (৩) সহনশীলতা ও পরমতসহিষ্ণুতা, (৪) সহমর্মিতা ও মানবিকতা, (৫) শৃঙ্খলাবোধ, (৬) কর্তব্যবোধ ও নাগরিক চেতনা, (৭) শ্রমের মর্যাদা এবং (৮) নীতি ও ঔচিত্যবোধ (সর্বাপেক্ষা গুরুত্বপূর্ণ উপাদান)।</p>
+              <p class="short-para"><strong>উল্টো গুণ (উপাদান নয়):</strong> দুর্নীতি, অমানবিকতা, অসহনশীলতা / অসহিষ্ণুতা প্রভৃতি।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. ক্ষেত্রভেদে মূল্যবোধের রকমভেদ ও বাস্তব উদাহরণ</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>নৈতিক মূল্যবোধ:</strong> ভালো-মন্দ বিচার, দুঃস্থকে ও ঋণগ্রস্তকে সহায়তা, সত্যকে সত্য ও মিথ্যাকে মিথ্যা বলা।</li>
+                <li><strong>সামাজিক মূল্যবোধ:</strong> বড়দের সম্মান, শ্রমের মর্যাদা, আতিথেয়তা, সাম্য (ভিত্তি: আইনের শাসন, নৈতিকতা, সাম্য)।</li>
+                <li><strong>গণতান্ত্রিক ও রাজনৈতিক মূল্যবোধ:</strong> ভিন্নমত শোনা ও সহ্য করা (পরমতসহিষ্ণুতা — গণতন্ত্রের প্রাণ, ৪৪তম BCS), গঠনমূলক সমালোচনা মেনে নেওয়া, বিরোধী দলের শান্তিপূর্ণ সমাবেশের অনুমতি।</li>
+                <li><strong>ধর্মীয়, সাংস্কৃতিক, অর্থনৈতিক ও আধুনিক:</strong> সব ধর্মের প্রতি শ্রদ্ধা (ধর্মীয়), খাদ্যাভ্যাস-পোশাক-উৎসব (সাংস্কৃতিক), মানসম্মত পণ্য ও সেবা (অর্থনৈতিক), সতীদাহ বন্ধ ১৮২৯ ও বিধবা বিবাহ ১৮৫৬ (আধুনিক)।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. মূল্যবোধ (Values) ও আদর্শ/নিয়ম (Norms)-এর সম্পর্ক</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <p class="short-para">মূল্যবোধ হলো ধারণ করা অভ্যন্তরীণ নীতি ও মানদণ্ড (Rules of the Game)। আর মূল্যবোধের বাস্তব প্রয়োগ যখন সামাজিক আচরণের নিয়মে রূপ নেয়, তখন তাকে <strong>আদর্শ বা নিয়ম (Norms)</strong> বলে।</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="flash">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ২-এর ফ্ল্যাশকার্ড</h2>
+          <span class="section-badge bn-num">৩টি কার্ড</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards-ch2"></div>
+      </article>
+
+      <article class="content-section" data-section-role="callout">
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            পরীক্ষায় আসে (অধ্যায় ২)
+          </div>
+          <ul>
+            <li>যে গুণের মাধ্যমে মানুষ 'ভুল' ও 'শুদ্ধ'-এর পার্থক্য করে তা হলো <strong>মূল্যবোধ</strong> (৪৪তম BCS)।</li>
+            <li>গণতান্ত্রিক মূল্যবোধের সবচেয়ে গুরুত্বপূর্ণ উপাদান <strong>পরমতসহিষ্ণুতা</strong>; শ্রেষ্ঠ উপাদান সহনশীলতা; ভিত্তি উদারতাবাদ।</li>
+            <li><strong>ডড</strong> = ব্যক্তি ও সমাজের দেওয়া-নেওয়া; <strong>মেরিল</strong> = দলীয় কল্যাণে আচরণ সংরক্ষণ; <strong>উইলিয়ামস</strong> = ইচ্ছার মানদণ্ড।</li>
+            <li>জনপ্রশাসকের মৌলিক মূল্যবোধ হলো <strong>জনকল্যাণ</strong> (সংবিধান অনুচ্ছেদ ২১(২))।</li>
+          </ul>
+        </div>
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা</span>
+          <span>মূল্যবোধ হলো পরিবার ও সমাজে অর্জিত কিন্তু ব্যক্তির ভেতরে লালিত সেই বিশ্বাস ও মানদণ্ড, যা তার দৈনন্দিন আচরণ ও সুশাসনকে চালিত করে।</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== প্যানেল ৩: অধ্যায় ৩ ==================== -->
+    <section class="tab-panel" id="panel-ch3" role="tabpanel" aria-labelledby="tab-btn-ch3">
+      <article class="content-section" data-section-role="top">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৩: সুশাসনের সংজ্ঞা, সংস্থা ও স্তম্ভ (Good Governance)</h2>
+          <span class="section-badge">Good Governance.pdf ও সামারি</span>
+        </div>
+        <p class="short-para">
+          দেশ কে চালায় তার চেয়েও বড় প্রশ্ন — কীভাবে চালায়। <strong>Government</strong> হলো প্রতিষ্ঠান (কারা শাসন করে), আর <strong>Governance</strong> হলো প্রক্রিয়া (কীভাবে সিদ্ধান্ত হয় ও বাস্তবায়িত হয়)।
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>ক্ষমতা থেকে সুশাসনের সমীকরণ</h3>
+            <p><strong>Power + Legitimacy = Authority</strong>। Authority হতে পারে Positive ও Negative। <strong>Positive Authority = Good Governance</strong> (রাজনৈতিক ইতিবাচক কর্তৃত্ব প্রয়োগের প্রক্রিয়া), আর Negative Authority = Bad Governance।</p>
+          </div>
+          <div class="info-card">
+            <h3>সাল মনে রাখার ছড়া</h3>
+            <p>"উননব্বইয়ে নাম দিল, বিরানব্বইয়ে মানে দিল; পঁচানব্বইয়ে এডিবি, সাতানব্বইয়ে ইউএনডিপি।" অর্থাৎ <strong>১৯৮৯</strong> বিশ্বব্যাংকের প্রত্যয় ব্যবহার, <strong>১৯৯২</strong> সংজ্ঞা, <strong>১৯৯৫</strong> ADB, <strong>১৯৯৭</strong> UNDP-র ৯ বৈশিষ্ট্য।</p>
+          </div>
+          <div class="info-card">
+            <h3>সুশাসনের চার মেরু</h3>
+            <ul class="clean-list">
+              <li><strong>মূল ভিত্তি:</strong> আইনের শাসন (৪৩ ও ৪৫তম BCS)।</li>
+              <li><strong>চাবিকাঠি:</strong> জবাবদিহিতা।</li>
+              <li><strong>পূর্বশর্ত:</strong> মতপ্রকাশের স্বাধীনতা।</li>
+              <li><strong>প্রাণ:</strong> সামাজিক মূল্যবোধ।</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="table">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৩-এর প্রামাণ্য সংজ্ঞা ও আন্তর্জাতিক সংস্থার সারণি</h2>
+          <span class="section-badge">লাইভ সার্চ</span>
+        </div>
+        <div class="search-toolbar">
+          <div class="input-group">
+            <label for="search-ch3" class="input-label">অধ্যায় ৩-এর সংস্থা বা সংজ্ঞা খুঁজুন</label>
+            <input type="search" id="search-ch3" class="search-input" placeholder="যেমন: বিশ্বব্যাংক, ADB, কফি আনান, কৌটিল্য, WGI..." oninput="renderChapterTable('ch3', 'search-ch3', 'table-ch3')">
+          </div>
+        </div>
+        <div class="table-wrap" id="table-ch3"></div>
+      </article>
+
+      <article class="content-section" data-section-role="accordion">
+        <div class="section-header">
+          <h2 class="section-title">সংস্থার উপাদান, জবাবদিহি, ন্যায়পাল ও গ্রন্থতালিকা</h2>
+          <span class="section-badge">বিস্তারিত অংশ</span>
+        </div>
+        <div class="accordion-list" data-accordion-group="ch3">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. বিশ্বব্যাংক, UNDP, ADB, IMF ও IDA-র সুশাসন ধারণা</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel open">
+              <ul class="clean-list">
+                <li><strong>বিশ্বব্যাংক:</strong> ১৯৮৯ সালে আফ্রিকা সমীক্ষায় প্রথম প্রত্যয়; ১৯৯২ সালে <em>Governance and Development</em> রিপোর্টে সংজ্ঞা ও <strong>৪ স্তম্ভ</strong> (দায়িত্বশীলতা, স্বচ্ছতা, আইনি কাঠামো, অংশগ্রহণ); WGI সূচকের <strong>৬টি মাত্রা</strong> (স্কোর ০.০০ মানে বিশ্বের গড়)।</li>
+                <li><strong>UNDP:</strong> ১৯৯০ সালে মানব উন্নয়ন সূচক; ১৯৯৭ সালে <strong>৯টি বৈশিষ্ট্য</strong> ও <strong>৩টি অংশীজন</strong> (রাষ্ট্র, বেসরকারি খাত, সুশীল সমাজ)। UN ESCAP-এ বৈশিষ্ট্য <strong>৮টি</strong>।</li>
+                <li><strong>ADB (১৯৯৫):</strong> <em>Sound Development Management</em> — ৪টি উপাদান, যার মধ্যে অনন্য হলো <strong>পূর্বানুমেয়তা (Predictability)</strong>।</li>
+                <li><strong>IMF (১৯৯৬), UNO (১৯৯৭) ও IDA (১৯৯৮):</strong> IMF এজেন্ডা গ্রহণ করে; UNO "শাসক ও ক্রমবর্ধমান মানবিক উন্নয়ন" প্রতিবেদন প্রকাশ করে; IDA ধারণা দেয়।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. সুশাসনের চার দিক ও জবাবদিহির তিন ধরন</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <p class="short-para"><strong>চারটি দিক:</strong> রাজনৈতিক (গণতন্ত্র ও স্বচ্ছতা), অর্থনৈতিক (মুক্তবাজার ও বেসরকারিকরণ), সামাজিক-সাংস্কৃতিক, তথ্য ও প্রযুক্তি।</p>
+              <p class="short-para"><strong>জবাবদিহির তিন ধরন:</strong> উল্লম্ব (ভোট), আনুভূমিক (সংসদ, আদালত, নিরীক্ষা, দুদক), এবং সামাজিক (গণমাধ্যম, সুশীল সমাজ)।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. ন্যায়পাল (Ombudsman), ম্যাগনাকার্টা ও গুরুত্বপূর্ণ গ্রন্থ</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>ন্যায়পাল:</strong> ধারণা সুইডেনের (১৮০৯); বাংলাদেশ সংবিধানের <strong>অনুচ্ছেদ ৭৭</strong>-এ বিধান; ন্যায়পাল আইন পাশ হয় <strong>১৯৮০</strong> সালে।</li>
+                <li><strong>ম্যাগনাকার্টা (১২১৫):</strong> রাজাও আইনের অধীন — আধুনিক আইনের শাসনের প্রথম লিখিত রূপগুলোর একটি।</li>
+                <li><strong>গুরুত্বপূর্ণ বই:</strong> <em>Leviathan</em> (Thomas Hobbes), <em>Political Man</em> (Seymour Martin Lipset), <em>Misbehaving</em> (Richard H. Thaler), <em>Political Order and Political Decay</em> (Francis Fukuyama), <em>On Tyranny</em> (Timothy Snyder)।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="flash">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৩-এর ফ্ল্যাশকার্ড</h2>
+          <span class="section-badge bn-num">৩টি কার্ড</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards-ch3"></div>
+      </article>
+
+      <article class="content-section" data-section-role="callout">
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            পরীক্ষায় আসে (অধ্যায় ৩)
+          </div>
+          <ul>
+            <li>'রাষ্ট্রের সকল ক্ষেত্রে উন্নয়নের জন্য সুশাসন আবশ্যক' — <strong>মিশেল ক্যামডেসাস</strong> (৪১তম BCS)।</li>
+            <li>কৌটিল্য (অর্থশাস্ত্র): "প্রজার সুখেই রাজার সুখ, প্রজার কল্যাণেই রাজার কল্যাণ" — সুশাসনের <strong>৪টি উপাদান</strong>।</li>
+            <li>সুশাসনে অংশগ্রহণের উদ্দেশ্য <strong>টেকসই মানবাধিকার উন্নয়ন</strong>; এটি জনপ্রশাসনের একটি নব্য সংস্কৃতি।</li>
+            <li>সুশাসনের বৈশিষ্ট্য নয়: গোপনীয়তা, কেন্দ্রীকরণ, স্বেচ্ছাচারিতা ও সামরিক শাসন।</li>
+          </ul>
+        </div>
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা</span>
+          <span>সুশাসন হলো আইনের শাসন, স্বচ্ছতা, জবাবদিহিতা ও নাগরিক অংশগ্রহণের ভিত্তিতে জনকল্যাণমুখী ইতিবাচক শাসনব্যবস্থা।</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== প্যানেল ৪: অধ্যায় ৪ ==================== -->
+    <section class="tab-panel" id="panel-ch4" role="tabpanel" aria-labelledby="tab-btn-ch4">
+      <article class="content-section" data-section-role="top">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৪: দর্শন, নীতিবিদ্যার ধারা ও নোটসমূহ</h2>
+          <span class="section-badge">লাইভ ক্লাস ও নোট</span>
+        </div>
+        <p class="short-para">
+          দর্শন শব্দটি গ্রিক <strong>Philosophia</strong> থেকে এসেছে, যার অর্থ 'জ্ঞানের প্রতি ভালোবাসা'। নীতিবিদ্যাকে Moral Philosophy-ও বলা হয়; <strong>সোফিস্টরা</strong> একে সর্বপ্রথম জনসম্মুখে আনেন।
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>সোফিস্ট ও ধ্রুপদি সংজ্ঞা</h3>
+            <p>সোফিস্টদের মূলমন্ত্র: <strong>"মানুষ সব কিছুর পরিমাপক"</strong> (প্রোটাগোরাস)। অধ্যাপক <strong>ম্যাকেঞ্জি</strong>: নীতিবিদ্যা হলো আচরণের মঙ্গল বা ঔচিত্যের বিজ্ঞান। <strong>উইলিয়াম লিলি (William Lillie, ১৯৪৮)</strong>: সমাজে বসবাসকারী মানুষের আচরণ সম্পর্কীয় আদর্শনিষ্ঠ বিজ্ঞান।</p>
+          </div>
+          <div class="info-card">
+            <h3>নীতিবিদ্যার ৪ ধারা ও ৪ আদর্শ</h3>
+            <p><strong>৪টি ধারা:</strong> পরানীতিবিদ্যা, আদর্শনিষ্ঠ নীতিবিদ্যা, বর্ণনামূলক নীতিবিদ্যা ও ব্যবহারিক নীতিবিদ্যা। <strong>৪টি আদর্শ:</strong> সুখবাদ, বিচারবাদ, পূর্ণতাবাদ ও প্রজ্ঞাবাদ।</p>
+          </div>
+          <div class="info-card">
+            <h3>নৈতিকতার বৈশিষ্ট্য ও Code of Ethics</h3>
+            <p>নৈতিকতা ব্যক্তিগত ও সার্বজনীন বিষয়, প্রাপ্তি-অপ্রাপ্তির সাথে সম্পর্কহীন এবং অভ্যন্তরীণ ও বাহ্যিক আচরণ নিয়ন্ত্রণ করে। <strong>Code of Ethics</strong>-এ মূল বচন, আচরণের মানদণ্ড ও দৈনন্দিন নিয়ম তিনটিই অন্তর্ভুক্ত (৩৬তম BCS)।</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="table">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৪-এর দার্শনিক ও সংজ্ঞার সারণি</h2>
+          <span class="section-badge">লাইভ সার্চ</span>
+        </div>
+        <div class="search-toolbar">
+          <div class="input-group">
+            <label for="search-ch4" class="input-label">অধ্যায় ৪-এর দার্শনিক বা সংজ্ঞা খুঁজুন</label>
+            <input type="search" id="search-ch4" class="search-input" placeholder="যেমন: লিলি, ম্যাকেঞ্জি, গোবিন্দ চন্দ্র দেব, রাসেল..." oninput="renderChapterTable('ch4', 'search-ch4', 'table-ch4')">
+          </div>
+        </div>
+        <div class="table-wrap" id="table-ch4"></div>
+      </article>
+
+      <article class="content-section" data-section-role="accordion">
+        <div class="section-header">
+          <h2 class="section-title">উপযোগবাদের পটভূমি, সংজ্ঞা ও দেশীয় দার্শনিক</h2>
+          <span class="section-badge">বিস্তারিত অংশ</span>
+        </div>
+        <div class="accordion-list" data-accordion-group="ch4">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. জি. ই. ম্যুর, জন স্টুয়ার্ট মিল ও দৈনিক ইত্তেফাক-প্রথম আলোর সংজ্ঞা</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel open">
+              <ul class="clean-list">
+                <li><strong>জর্জ এডওয়ার্ড ম্যুর (G. E. Moore):</strong> "নৈতিকতা হলো সেই সব মূল্যবোধ ও আদর্শ যা সমাজের ভালো-মন্দ নির্ধারণে কাজ করে।"</li>
+                <li><strong>জন স্টুয়ার্ট মিল:</strong> "নৈতিকতা হলো ন্যায়সঙ্গত আচরণের নিয়মাবলি, যা সমাজের মঙ্গলকে উৎসাহিত করে।"</li>
+                <li><strong>প্রথম আলো / দৈনিক ইত্তেফাক (২০২৩):</strong> "নৈতিকতা হলো প্রাত্যহিক জীবনে সততা, মানবিকতা, জবাবদিহিতা ও সহনশীলতা।"</li>
+                <li><strong>জন লক:</strong> ব্রিটিশ দার্শনিক জন লক নীতিবিদ্যাকে সবচেয়ে প্রয়োজনীয় বিষয় হিসেবে উল্লেখ করেছেন।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. উপযোগবাদের আর্থসামাজিক পটভূমি (শিল্প বিপ্লব)</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <p class="short-para">আঠারো ও উনিশ শতকে ইউরোপে শিল্প বিপ্লবের ফলে পুঁজিপতি ও শ্রমিক শ্রেণির উত্থান ঘটে। অধিকারহীন শ্রমিক শ্রেণির দুর্গতি লাঘব ও পক্ষ অবলম্বন করতে ইংল্যান্ডের বুদ্ধিজীবী গোষ্ঠী উপযোগবাদ (Utilitarianism) দর্শনের সূচনা করেন।</p>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. দেশীয় ও পাশ্চাত্য দার্শনিক পরিচয়</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>গোবিন্দ চন্দ্র দেব:</strong> দেশীয় দার্শনিক (প্রাচ্যের সক্রেটিস); মানবিক দর্শন; গ্রন্থ: <em>Idealism and Progress</em>।</li>
+                <li><strong>আরজ আলী মাতুব্বর:</strong> দেশীয় যুক্তিবাদী দার্শনিক; নব্য-নৈতিকতা; গ্রন্থ: <em>সত্যের সন্ধানে</em>, <em>সৃষ্টির রহস্য</em>।</li>
+                <li><strong>বার্ট্রান্ড রাসেল:</strong> ব্রিটিশ বিশ্লেষণধর্মী দার্শনিক; গ্রন্থ: <em>Power: A New Social Analysis</em>, <em>Political Ideals</em>, <em>The Problems of Philosophy</em>।</li>
+                <li><strong>কার্ল মার্কস:</strong> জন্ম ১৮১৮ (জার্মানি); এঙ্গেলসের সাথে মার্কসবাদ প্রতিষ্ঠা; মূল কথা সাম্যবাদী সমাজব্যবস্থা।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="flash">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৪-এর ফ্ল্যাশকার্ড</h2>
+          <span class="section-badge bn-num">৩টি কার্ড</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards-ch4"></div>
+      </article>
+
+      <article class="content-section" data-section-role="callout">
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            পরীক্ষায় আসে (অধ্যায় ৪)
+          </div>
+          <ul>
+            <li>সোফিস্টরা নীতিবিদ্যাকে প্রথম জনসম্মুখে আনেন; মূলমন্ত্র: <strong>"মানুষ সব কিছুর পরিমাপক"</strong>।</li>
+            <li><strong>সততার জন্য সদিচ্ছা</strong> (শর্তহীন শুভ) — ইমানুয়েল কান্ট (৪৪তম BCS)।</li>
+            <li>ন্যায়পরায়ণতার নৈতিক মূলনীতি নয়: <strong>উচ্চ শিক্ষিত কর্মকর্তা নিয়োগ</strong> (৩৭তম BCS)।</li>
+            <li><strong>নৈতিক আচরণবিধি (Code of Ethics)</strong>-এ বচন, মানদণ্ড ও দৈনন্দিন নিয়ম তিনটিই পড়ে (৩৬তম BCS)।</li>
+          </ul>
+        </div>
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা</span>
+          <span>সোফিস্ট থেকে আধুনিক দর্শন পর্যন্ত নীতিবিদ্যার চার ধারা ও চার আদর্শ মানুষের আচরণের ঔচিত্য ও সামাজিক কল্যাণকে তাত্ত্বিক ভিত্তি দিয়েছে।</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== প্যানেল ৫: অধ্যায় ৫ ==================== -->
+    <section class="tab-panel" id="panel-ch5" role="tabpanel" aria-labelledby="tab-btn-ch5">
+      <article class="content-section" data-section-role="top">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৫: শ্রেণিবিভাগ ও বিগত বিসিএস বিশ্লেষণ</h2>
+          <span class="section-badge">লেকচার ১–৪</span>
+        </div>
+        <p class="short-para">
+          বিভিন্ন দৃষ্টিকোণ থেকে মূল্যবোধের শ্রেণিবিভাগ, সুশাসনের প্রাতিষ্ঠানিক-সাংবিধানিক ভিত্তি এবং ৩৫তম থেকে ৫০তম বিসিএস পরীক্ষার প্রামাণ্য প্রশ্নাবলি এই অধ্যায়ে একত্রিত করা হয়েছে।
+        </p>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3>পাঁচ মৌলিক শব্দের একনজর অর্থ</h3>
+            <ul class="clean-list">
+              <li><strong>নীতিশাস্ত্র (Ethics):</strong> ঐচ্ছিক আচরণ।</li>
+              <li><strong>নৈতিকতা (Morality):</strong> ভালো আচরণ, উত্তম চরিত্র।</li>
+              <li><strong>মূল্যবোধ (Values):</strong> নীতি, আদর্শ ও আচরণের মানদণ্ড।</li>
+              <li><strong>সুশাসন (Good Governance):</strong> নির্ভুল, দক্ষ ও কার্যকরী শাসন।</li>
+              <li><strong>দুর্নীতি (Corruption):</strong> পঁচা, ঘুষ, ভেজাল, কৃত্রিম ও নকল।</li>
+            </ul>
+          </div>
+          <div class="info-card">
+            <h3>ইচ্ছার স্বাধীনতা ও সামাজিক মূলধন</h3>
+            <p>নিয়ন্ত্রণবাদ, অদৃষ্টবাদ, অনিয়ন্ত্রণবাদ ও আত্মনিয়ন্ত্রণবাদ হলো ইচ্ছার স্বাধীনতা বিষয়ক মতবাদ; <strong>অনিয়ন্ত্রণবাদ</strong> বলে মানুষ স্বাধীন বলেই নৈতিক বিচার সম্ভব। <strong>Social Capital</strong> = Trust, Norms, Network।</p>
+          </div>
+          <div class="info-card">
+            <h3>মাইলফলক ও প্রতিষ্ঠান</h3>
+            <p>জাতিসংঘ সনদ কার্যকর <strong>২৪ অক্টোবর ১৯৪৫</strong>; বাংলাদেশ সংবিধান কার্যকর <strong>১৬ ডিসেম্বর ১৯৭২</strong>; যৌতুক নিরোধ আইন <strong>১৯৮০</strong>; সরকারি কর্ম কমিশন সংবিধানের <strong>১৩৭ নং অনুচ্ছেদ</strong>; ছায়া সরকার = <strong>সংবাদমাধ্যম</strong>।</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="table">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৫-এর শ্রেণিবিভাগ ও বিসিএস তথ্যের সারণি</h2>
+          <span class="section-badge">লাইভ সার্চ</span>
+        </div>
+        <div class="search-toolbar">
+          <div class="input-group">
+            <label for="search-ch5" class="input-label">অধ্যায় ৫-এর তথ্য বা প্রশ্ন খুঁজুন</label>
+            <input type="search" id="search-ch5" class="search-input" placeholder="যেমন: পার্কার, রঙ্গলাল, বিসিএস, মিনোগ, পোপেনো..." oninput="renderChapterTable('ch5', 'search-ch5', 'table-ch5')">
+          </div>
+        </div>
+        <div class="table-wrap" id="table-ch5"></div>
+      </article>
+
+      <article class="content-section" data-section-role="accordion">
+        <div class="section-header">
+          <h2 class="section-title">মূল্যবোধের শ্রেণিবিভাগ, উক্তি ও সুশাসনের প্রতিবন্ধকতা</h2>
+          <span class="section-badge">বিস্তারিত অংশ</span>
+        </div>
+        <div class="accordion-list" data-accordion-group="ch5">
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+              <span>১. বিভাজনের বিভিন্ন মাপকাঠিতে মূল্যবোধের প্রকারভেদ</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel open">
+              <ul class="clean-list">
+                <li><strong>সাধারণ দৃষ্টিতে ৫ প্রকার:</strong> ব্যক্তিগত, প্রাতিষ্ঠানিক, দলীয় (শৃঙ্খলা ও ভ্রাতৃত্ববোধ), পেশাগত, সমষ্টিগত/সামাজিক।</li>
+                <li><strong>প্রভাবগত মাত্রায় ৩ প্রকার:</strong> চরম, মাধ্যমিক, সুনির্দিষ্ট।</li>
+                <li><strong>উদ্দেশ্যের ভিত্তিতে ৪ প্রকার:</strong> উপায়গত, উদ্দেশ্যগত, সুস্পষ্ট, চাপহীন।</li>
+                <li><strong>ব্যবহারিক ভিত্তিতে ২ প্রকার:</strong> ইতিবাচক ও নেতিবাচক। <strong>গুরুত্বের ভিত্তিতে ২ প্রকার:</strong> মুখ্য ও গৌণ।</li>
+                <li><strong>ড্যানিয়েল এইচ. পার্কার ২ প্রকার:</strong> বাস্তব জীবনভিত্তিক ও বন্ধনপ্রসূত। <strong>পেশাগত দিক থেকে ৮ প্রকার</strong>; মোট ভিত্তি <strong>১০টি</strong> ও প্রচলিত প্রকার <strong>৯টি</strong>।</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>২. গুরুত্বপূর্ণ উক্তি ও সংজ্ঞাদাতা (রঙ্গলাল, মিনোগ, পোপেনো, শেফার)</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>কবি রঙ্গলাল বন্দ্যোপাধ্যায়:</strong> "লোকনিন্দা এবং বিবেকের দংশনই নৈতিক নিয়ম ভঙ্গকারীর শাস্তি।"</li>
+                <li><strong>মার্টিন মিনোগ:</strong> সুশাসন হলো কতিপয় উদ্যোগের সমাহার ও সংস্কার কৌশল, যা সরকারকে গণতান্ত্রিক, মুক্তমনা, স্বচ্ছ ও জবাবদিহিমূলক করতে সুশীল সমাজকে সক্রিয় করে।</li>
+                <li><strong>ডেভিড পোপেনো ও আর. টি. শেফার:</strong> ভালো-মন্দ, ঠিক-বেঠিক, কাঙ্ক্ষিত-অনাকাঙ্ক্ষিত বিষয় সম্পর্কে সমাজের সদস্যদের ধারণাই মূল্যবোধ।</li>
+                <li><strong>এম. ডব্লিউ. পামফ্রে:</strong> "মূল্যবোধ হলো ব্যক্তি বা সামাজিক দলের অভিপ্রেত ব্যবহারের সুবিন্যস্ত প্রকাশ।"</li>
+                <li><strong>অ্যান্থনি জি. ক্যাটান্স:</strong> "কোনো সত্তা বা বিশ্বাসের অন্তর্নিহিত মূল্য হলো মূল্যবোধ।"</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+              <span>৩. সুশাসনের প্রতিবন্ধকতা, ই-গভর্নেন্স ও সাংবিধানিক সংস্থা</span>
+              <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="accordion-panel">
+              <ul class="clean-list">
+                <li><strong>প্রতিবন্ধকতা:</strong> দুর্নীতি (অনুকূল পরিবেশ বিনষ্টকারী), দারিদ্র্য, রাজনৈতিক অস্থিতিশীলতা, অদক্ষ নেতৃত্ব।</li>
+                <li><strong>সহায়ক উপাদান:</strong> ই-গভর্নেন্স, স্থানীয় সরকার ব্যবস্থায় ক্ষমতা বিকেন্দ্রীকরণ, সুশীল সমাজ (জাতি ও দেশের অভিভাবক/পরামর্শদাতা), টিআইবি (TI গঠিত ১৯৯৩)।</li>
+                <li><strong>সাংবিধানিক সংস্থা:</strong> নির্বাচন কমিশন (EC) সাংবিধানিক সংস্থা; UGC ও দুদক (ACC) সংবিধিবদ্ধ/বিধিবদ্ধ সংস্থা।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="content-section" data-section-role="flash">
+        <div class="section-header">
+          <h2 class="section-title">অধ্যায় ৫-এর ফ্ল্যাশকার্ড</h2>
+          <span class="section-badge bn-num">৩টি কার্ড</span>
+        </div>
+        <div class="flashcard-grid" id="flashcards-ch5"></div>
+      </article>
+
+      <article class="content-section" data-section-role="callout">
+        <div class="exam-callout">
+          <div class="exam-callout-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            পরীক্ষায় আসে (অধ্যায় ৫)
+          </div>
+          <ul>
+            <li>জাতীয় শুদ্ধাচার কৌশল নীতিমালা পাশ হয় <strong>২০১২ সালে</strong> (১৮ অক্টোবর) — ৪৬তম বিসিএস; শুদ্ধাচারের অর্থ <strong>চরিত্রনিষ্ঠা</strong>।</li>
+            <li>সহস্রাব্দ উন্নয়ন লক্ষ্য অর্জনে সুশাসনের <strong>অর্থনৈতিক দিকের</strong> ওপর গুরুত্ব দেওয়া হয়েছে — ৪৫তম বিসিএস।</li>
+            <li>অর্থনৈতিক ক্ষেত্রে সুশাসন প্রতিষ্ঠিত হলে <strong>বিনিয়োগ বৃদ্ধি পায়</strong>; নাগরিকের কর্তব্য <strong>নিয়মিত কর প্রদান</strong> — ৪০তম বিসিএস।</li>
+            <li>জোহানেসবার্গ প্ল্যান অব ইমপ্লিমেন্টেশন সুশাসনের সাথে <strong>টেকসই উন্নয়ন</strong>কে গুরুত্ব দেয়।</li>
+          </ul>
+        </div>
+        <div class="takeaway-line">
+          <span class="takeaway-tag">মূল কথা</span>
+          <span>বহুমাত্রিক শ্রেণিবিভাগ, সুশীল সমাজ, বিকেন্দ্রীকরণ ও সংবিধানসম্মত জবাবদিহিতাই বাংলাদেশে সুশাসন প্রতিষ্ঠার কার্যকর পথ।</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== এমসিকিউ (MCQ) যাচাই সেকশন ==================== -->
+    <section class="quiz-section" id="quiz-section-main" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="quiz-heading">বিসিএস অনুশীলন পরীক্ষা (২০টি এমসিকিউ)</h2>
+        <span class="section-badge bn-num">প্রতি অধ্যায় ৪টি করে প্রশ্ন</span>
+      </div>
+      <p class="short-para">
+        সবগুলো উৎস-অধ্যায় থেকে সমানভাবে ৪টি করে মোট ২০টি প্রশ্ন সাজানো হয়েছে। একবারে একটি করে প্রশ্ন আসবে এবং উত্তর নির্বাচনের সাথে সাথেই ব্যাখ্যাসহ ফিডব্যাক পাবেন।
+      </p>
+
+      <!-- অধ্যায়ভিত্তিক স্কোর বোর্ড -->
+      <div class="chapter-score-grid" id="chapter-score-grid"></div>
+
+      <!-- সক্রিয় কুইজ কার্ড -->
+      <div id="quiz-active-container">
+        <div class="quiz-meta-bar">
+          <span class="dossier-pill bn-num" id="quiz-progress-badge">প্রশ্ন ১ / ২০</span>
+          <span class="dossier-meta" id="quiz-chapter-tag">অধ্যায় ১: নীতিবিদ্যা ও নৈতিকতা</span>
+          <span class="dossier-meta bn-num" id="quiz-live-score">মোট সঠিক: ০</span>
+        </div>
+
+        <div class="quiz-question-box">
+          <p class="quiz-q-text" id="quiz-question-text">লোড হচ্ছে…</p>
+          <div class="quiz-options" id="quiz-options-container"></div>
+          <div class="quiz-feedback" id="quiz-feedback-box" aria-live="polite"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button type="button" class="btn-secondary" id="quiz-restart-btn" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+          <button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <!-- কুইজ চূড়ান্ত ফলাফল কার্ড -->
+      <div class="quiz-summary-card" id="quiz-summary-card">
+        <h3 id="quiz-final-title">মূল্যায়ন সম্পন্ন হয়েছে</h3>
+        <p class="bn-num" id="quiz-final-score-line" style="font-size: 1.35rem; font-weight: 700; margin-bottom: var(--space-sm);"></p>
+        <p id="quiz-final-remark" style="margin-bottom: var(--space-md);"></p>
+        <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      তথ্যসূত্র: নোটবুকের অন্তর্ভুক্ত উৎসসমূহ — পাঠ (eth.448, eth.449, eth.450), লাইভ ক্লাস সারাংশ-শিট (ক্লাস ১, ২, ৪, ৬), নোট এবং লেকচার শিট (লেকচার ১–৪)।
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const OPT_LETTERS = ['ক', 'খ', 'গ', 'ঘ'];
+
+    function toBn(num) {
+      return String(num).replace(/\d/g, function (d) {
+        return BN_DIGITS[Number(d)];
+      });
+    }
+
+    const CHAPTER_NAMES = {
+      ch1: `অধ্যায় ১: নীতিবিদ্যা ও নৈতিকতা`,
+      ch2: `অধ্যায় ২: মূল্যবোধের সংজ্ঞা`,
+      ch3: `অধ্যায় ৩: সুশাসনের সংজ্ঞা`,
+      ch4: `অধ্যায় ৪: দর্শন ও নোটসমূহ`,
+      ch5: `অধ্যায় ৫: শ্রেণিবিভাগ ও বিসিএস`
+    };
+
+    const TIMELINE_DATA = [
+      { year: `খ্রিপূ ৫৫১`, cat: `philosophy`, title: `কনফুসিয়াস (জন্ম)`, desc: `চীনের দার্শনিক; সুবর্ণ নিয়মের প্রাচীন রূপ: "নিজের জন্য যা চাও না, অন্যের প্রতি তা কোরো না"।` },
+      { year: `খ্রিপূ ৪৭০`, cat: `philosophy`, title: `সক্রেটিস (জন্ম, মৃত্যু খ্রিপূ ৩৯৯)`, desc: `"সৎ গুণই জ্ঞান", "নিজেকে জানো"; যাচাই-না-করা জীবন যাপনের যোগ্য নয়।` },
+      { year: `খ্রিপূ ৪২৮`, cat: `philosophy`, title: `প্লেটো — দ্য রিপাবলিক`, desc: `চার মূল সদগুণ (প্রজ্ঞা, সাহস, মিতাচার, ন্যায়); ন্যায় ব্যক্তি ও রাষ্ট্রের সর্বোচ্চ সদগুণ।` },
+      { year: `খ্রিপূ ৩৮৪`, cat: `philosophy`, title: `অ্যারিস্টটল — নিকোমেকিয়ান এথিক্স`, desc: `সুবর্ণ মধ্যক (Golden Mean), ইউডাইমোনিয়া; নীতিবিদ্যাকে আলাদা বিদ্যা হিসেবে সাজান।` },
+      { year: `খ্রিপূ ৪র্থ শতক`, cat: `governance`, title: `কৌটিল্য — অর্থশাস্ত্র`, desc: `"প্রজার সুখেই রাজার সুখ, প্রজার কল্যাণেই রাজার কল্যাণ" — সুশাসনের ৪টি উপাদান।` },
+      { year: `১২১৫`, cat: `governance`, title: `ম্যাগনাকার্টা (ইংল্যান্ড)`, desc: `রাজাও আইনের অধীন — আইনের শাসনের প্রথম লিখিত রূপগুলোর একটি।` },
+      { year: `১৫১৩`, cat: `philosophy`, title: `ম্যাকিয়াভেলি — দ্য প্রিন্স (ছাপা ১৫৩২)`, desc: `রাজনীতি ও নৈতিকতার মধ্যে প্রথম পার্থক্য করেন।` },
+      { year: `১৬৫১`, cat: `philosophy`, title: `টমাস হবস — লেভিয়াথান`, desc: `সামাজিক চুক্তিবাদের ভিত্তি: নিরাপত্তার জন্য মানুষ চুক্তি করে শাসকের হাতে ক্ষমতা দেয়।` },
+      { year: `১৭৩৯`, cat: `philosophy`, title: `ডেভিড হিউমের নীতি`, desc: `'যা আছে' (is) থেকে সরাসরি 'যা উচিত' (ought) প্রমাণ হয় না।` },
+      { year: `১৭৮৫`, cat: `philosophy`, title: `ইমানুয়েল কান্ট — গ্রাউন্ডওয়ার্ক`, desc: `সৎ ইচ্ছা, কর্তব্যের জন্য কর্তব্য ও শর্তহীন আদেশ (১৭৮৮-এ ক্রিটিক অব প্র্যাকটিক্যাল রিজন)।` },
+      { year: `১৭৮৯`, cat: `philosophy`, title: `জেরেমি বেন্থাম`, desc: `সর্বোচ্চ সংখ্যকের সর্বোচ্চ সুখ; সুখ মাপার সাতটি মাপ (Felicific calculus)।` },
+      { year: `১৮০৯`, cat: `governance`, title: `সুইডেনে ন্যায়পাল প্রবর্তন`, desc: `বিশ্বের প্রথম ন্যায়পাল (Ombudsman) ধারণার প্রচলন।` },
+      { year: `১৮১৮`, cat: `philosophy`, title: `কার্ল মার্কস (জন্ম, জার্মানি)`, desc: `এঙ্গেলসের সাথে মার্কসবাদ ও সাম্যবাদী সমাজব্যবস্থার তত্ত্ব প্রতিষ্ঠা।` },
+      { year: `১৮২৯`, cat: `reform`, title: `সতীদাহ প্রথা নিষিদ্ধ`, desc: `বেন্টিঙ্ক ও রামমোহন রায়ের উদ্যোগে — মূল্যবোধের পরিবর্তনশীলতার দৃষ্টান্ত।` },
+      { year: `১৮৪৯`, cat: `reform`, title: `হেনরি ডেভিড থোরো — আইন অমান্য`, desc: `Civil Disobedience প্রবন্ধ প্রকাশ।` },
+      { year: `১৮৫৬`, cat: `reform`, title: `বিধবা বিবাহ আইন`, desc: `ঈশ্বরচন্দ্র বিদ্যাসাগরের উদ্যোগে প্রবর্তন — আধুনিক মূল্যবোধের উদাহরণ।` },
+      { year: `১৮৬১`, cat: `philosophy`, title: `জন স্টুয়ার্ট মিল — Utilitarianism`, desc: `সুখের পরিমাণ নয়, গুণগত তফাতের সংযোজন; ১৮৪৮-এ Principles of Political Economy।` },
+      { year: `১৯০৩`, cat: `philosophy`, title: `জি. ই. ম্যুর — Principia Ethica`, desc: `পরানীতিবিদ্যার সূচনা; 'শুভ' সরল ও সংজ্ঞাহীন গুণ।` },
+      { year: `১৯৩০`, cat: `reform`, title: `গান্ধীর লবণ সত্যাগ্রহ (এপ্রিল)`, desc: `ডান্ডির সৈকতে ব্রিটিশ লবণ আইন ভেঙে শান্তিপূর্ণ আইন অমান্য।` },
+      { year: `১৯৪৫`, cat: `governance`, title: `জাতিসংঘ সনদ কার্যকর (২৪ অক্টোবর)`, desc: `আন্তর্জাতিকভাবে সুশাসনের প্রাতিষ্ঠানিক ভিত্তির সূচনা।` },
+      { year: `১৯৫৮`, cat: `philosophy`, title: `লরেন্স কোলবার্গ`, desc: `হাইঞ্জের দ্বিধা অবলম্বনে নৈতিক বিকাশের তিন স্তর ও ছয় ধাপ।` },
+      { year: `১৯৬৭`, cat: `philosophy`, title: `ফিলিপা ফুট — ট্রলি সমস্যা`, desc: `ফলবাদ বনাম কর্তব্যবাদের নৈতিক দ্বিধা পরীক্ষা।` },
+      { year: `১৯৭১`, cat: `philosophy`, title: `জন রলস — A Theory of Justice`, desc: `'অজ্ঞতার পর্দা' (Veil of Ignorance) তত্ত্ব।` },
+      { year: `১৯৭২`, cat: `governance`, title: `বাংলাদেশ সংবিধান কার্যকর (১৬ ডিসেম্বর)`, desc: `বাংলাদেশে সুশাসন প্রতিষ্ঠার সাংবিধানিক দ্বার উন্মোচন।` },
+      { year: `১৯৭৯`, cat: `reform`, title: `সরকারি কর্মচারী (আচরণ) বিধিমালা`, desc: `উপহার, ঋণ, সম্পদ ঘোষণা ও সরকারি কর্মচারীর আচরণের নিয়মাবলি।` },
+      { year: `১৯৮০`, cat: `reform`, title: `ন্যায়পাল আইন ও যৌতুক নিরোধ আইন`, desc: `সংবিধানের ৭৭ অনুচ্ছেদ অনুযায়ী ন্যায়পাল আইন এবং সামাজিক সংস্কারমূলক যৌতুক নিরোধ আইন।` },
+      { year: `১৯৮৯`, cat: `governance`, title: `বিশ্বব্যাংকের প্রথম 'সুশাসন' প্রত্যয় ব্যবহার`, desc: `আফ্রিকা সমীক্ষা প্রতিবেদনে সুশাসন ধারণাটির প্রথম প্রাতিষ্ঠানিক উদ্ভব।` },
+      { year: `১৯৯২`, cat: `governance`, title: `বিশ্বব্যাংকের প্রথম বিস্তারিত সংজ্ঞা`, desc: `Governance and Development প্রতিবেদনে সুশাসনের সংজ্ঞা ও ৪টি স্তম্ভ।` },
+      { year: `১৯৯৩`, cat: `governance`, title: `ট্রান্সপারেন্সি ইন্টারন্যাশনাল (TI) প্রতিষ্ঠা`, desc: `দুর্নীতিবিরোধী আন্তর্জাতিক সংস্থা গঠন।` },
+      { year: `১৯৯৫`, cat: `governance`, title: `ADB (Sound Development Management) ও নোলান কমিটি`, desc: `এডিবি-র সুশাসন ধারণা (৪ উপাদান) এবং যুক্তরাজ্যে নোলান কমিটির ৭ নীতি।` },
+      { year: `১৯৯৭`, cat: `governance`, title: `UNDP-র ৯টি বৈশিষ্ট্য ও UNO প্রতিবেদন`, desc: `UNDP সুশাসনের ৯টি মূলনীতি ও ৩টি অংশীজন ঘোষণা করে।` },
+      { year: `২০০৯`, cat: `reform`, title: `তথ্য অধিকার আইন`, desc: `নাগরিকের তথ্য পাওয়ার অধিকার (সাধারণত ২০ কার্যদিবসে তথ্য প্রদান)।` },
+      { year: `২০১২`, cat: `reform`, title: `জাতীয় শুদ্ধাচার কৌশল (১৮ অক্টোবর)`, desc: `নৈতিকতা ও সততা দ্বারা প্রভাবিত আচরণগত উৎকর্ষ অর্জনের জাতীয় রূপরেখা।` }
+    ];
+
+    const FACTS_DATA = [
+      { ch: `ch1`, key: `নীতিবিদ্যা ও শব্দমূল`, val: `গ্রিক Ethos (চরিত্র, অভ্যাস) ও ল্যাটিন Mores (রীতিনীতি)`, ref: `আদর্শনিষ্ঠ বিজ্ঞান; লক্ষ্য শুভ বা কল্যাণ` },
+      { ch: `ch1`, key: `ঐচ্ছিক ক্রিয়ার শর্ত`, val: `৩টি: জ্ঞান (জানি), স্বাধীনতা (পারি), ইচ্ছা (চাই)`, ref: `৩৫ ও ৪৬তম BCS; অনৈচ্ছিক ক্রিয়া আওতার বাইরে` },
+      { ch: `ch1`, key: `তিন আদর্শনিষ্ঠ বিজ্ঞান`, val: `যুক্তিবিদ্যা (সত্য), নন্দনতত্ত্ব (সুন্দর), নীতিবিদ্যা (শুভ)`, ref: `দর্শনের মূল্যবিদ্যা (Axiology) শাখা` },
+      { ch: `ch1`, key: `বেন্থামের ৭ সুখ-মাপ`, val: `তীব্রতা, স্থায়িত্ব, নিশ্চয়তা, নৈকট্য, উর্বরতা, বিশুদ্ধতা, বিস্তার`, ref: `Felicific calculus (১৭৮৯)` },
+      { ch: `ch1`, key: `কান্টের কর্তব্যবাদ`, val: `একমাত্র শর্তহীন শুভ হলো সৎ ইচ্ছা; শর্তহীন আদেশ`, ref: `Groundwork (১৭৮৫); সর্বজনীন নিয়ম ও মানুষ লক্ষ্য` },
+      { ch: `ch1`, key: `অ্যারিস্টটলের সদগুণ`, val: `সুবর্ণ মধ্যক (Golden Mean) ও চূড়ান্ত লক্ষ্য ইউডাইমোনিয়া`, ref: `ভীরুতা ও হঠকারিতার মাঝে সাহস` },
+      { ch: `ch1`, key: `নোলানের সাত নীতি (১৯৯৫)`, val: `নিঃস্বার্থতা, সততা, বস্তুনিষ্ঠতা, জবাবদিহি, উন্মুক্ততা, সত্যবাদিতা, নেতৃত্ব`, ref: `যুক্তরাজ্যের জনজীবনের মানদণ্ড` },
+      { ch: `ch1`, key: `সংবিধানে নৈতিকতা ও কর্তব্য`, val: `অনুচ্ছেদ ১৮ (জনস্বাস্থ্য ও নৈতিকতা), ২০(২), ২১(১) ও ২১(২)`, ref: `অনুচ্ছেদ ২৯ মৌলিক অধিকার (তৃতীয় ভাগ)` },
+
+      { ch: `ch2`, key: `Value শব্দের উৎস`, val: `ল্যাটিন valere (মূল্যবান হওয়া বা শক্তিশালী হওয়া)`, ref: `আচরণ পরিচালনাকারী নীতি ও মানদণ্ড` },
+      { ch: `ch2`, key: `মূল্যবোধের প্রাথমিক উৎস`, val: `পরিবার (প্রাথমিক শিক্ষাকেন্দ্র ও প্রথম বিকাশ)`, ref: `৪৪তম BCS; নৈতিক মূল্যবোধের উৎস: নৈতিক চেতনা` },
+      { ch: `ch2`, key: `স্টুয়ার্ট সি. ডডের সংজ্ঞা`, val: `ব্যক্তি সমাজের নিকট হতে আশা করে এবং সমাজ ব্যক্তির নিকট হতে লাভ করে`, ref: `দেওয়া ও নেওয়ার সম্পর্ক` },
+      { ch: `ch2`, key: `ফ্রান্সিস ই. মেরিলের সংজ্ঞা`, val: `সামাজিক আচরণ সংরক্ষণকারী বিশ্বাসের সমষ্টি যা দলীয় কল্যাণে কাজে লাগে`, ref: `দলীয় কল্যাণ ও আচরণ সংরক্ষণ` },
+      { ch: `ch2`, key: `আর. এম. উইলিয়ামস`, val: `মূল্যবোধ মানুষের ইচ্ছার একটি প্রধান মানদণ্ড`, ref: `প্রামাণ্য সংজ্ঞা` },
+      { ch: `ch2`, key: `গণতান্ত্রিক মূল্যবোধ`, val: `প্রাণ: পরমতসহিষ্ণুতা; শ্রেষ্ঠ: সহনশীলতা; ভিত্তি: উদারতাবাদ`, ref: `৪৪তম BCS` },
+      { ch: `ch2`, key: `মূল্যবোধের বৈশিষ্ট্য`, val: `পরিবর্তনশীলতা, আপেক্ষিকতা, বিভিন্নতা, অর্জিত ও সামাজিক`, ref: `৪১তম BCS: সবগুলোই` },
+      { ch: `ch2`, key: `আদর্শ বা নিয়ম (Norms)`, val: `মূল্যবোধের বাস্তব প্রয়োগ যখন আচরণের নিয়মে রূপ নেয়`, ref: `মূল্যবোধ = Rules of the Game` },
+
+      { ch: `ch3`, key: `Governance শব্দমূল`, val: `গ্রিক শব্দ থেকে আগত; Government (প্রতিষ্ঠান) বনাম Governance (প্রক্রিয়া)`, ref: `৪৩তম BCS` },
+      { ch: `ch3`, key: `বিশ্বব্যাংকের ভূমিকা`, val: `১৯৮৯ প্রথম প্রত্যয়; ১৯৯২ সংজ্ঞা (Governance and Development) ও ৪ স্তম্ভ`, ref: `স্তম্ভ: দায়িত্বশীলতা, স্বচ্ছতা, আইনি কাঠামো, অংশগ্রহণ` },
+      { ch: `ch3`, key: `UNDP (১৯৯৭) ও ESCAP`, val: `UNDP-তে ৯টি বৈশিষ্ট্য ও ৩ অংশীজন; UN ESCAP-এ ৮টি বৈশিষ্ট্য`, ref: `অংশীজন: রাষ্ট্র, বেসরকারি খাত, সুশীল সমাজ` },
+      { ch: `ch3`, key: `ADB (১৯৯৫)`, val: `Sound Development Management; ৪ উপাদানের অনন্য উপাদান পূর্বানুমেয়তা`, ref: `Predictability অন্য তালিকায় নেই` },
+      { ch: `ch3`, key: `মিশেল ক্যামডেসাস`, val: `রাষ্ট্রের সকল ক্ষেত্রে উন্নয়নের জন্য সুশাসন আবশ্যক`, ref: `৪১তম BCS (IMF-এর সাবেক এমডি)` },
+      { ch: `ch3`, key: `কফি আনান`, val: `দারিদ্র্য দূরীকরণ ও উন্নয়নের একক গুরুত্বপূর্ণ উপাদান; সামরিক শাসন সুশাসন নয়`, ref: `মানবাধিকার ও আইনের শাসন রক্ষা` },
+      { ch: `ch3`, key: `কৌটিল্যের অর্থশাস্ত্র`, val: `প্রজার সুখেই রাজার সুখ; সুশাসনের ৪টি উপাদান`, ref: `উপমহাদেশে প্রাচীন রূপ` },
+      { ch: `ch3`, key: `ভিত্তি, চাবিকাঠি, পূর্বশর্ত`, val: `ভিত্তি: আইনের শাসন; চাবিকাঠি: জবাবদিহিতা; পূর্বশর্ত: মতপ্রকাশের স্বাধীনতা`, ref: `৪৩ ও ৪৫তম BCS; ন্যায়পাল অনুচ্ছেদ ৭৭` },
+
+      { ch: `ch4`, key: `সোফিস্ট ও প্রোটাগোরাস`, val: `নীতিবিদ্যাকে প্রথম জনসম্মুখে আনেন; মূলমন্ত্র: মানুষ সব কিছুর পরিমাপক`, ref: `লাইভ ক্লাস-৪` },
+      { ch: `ch4`, key: `উইলিয়াম লিলি (William Lillie)`, val: `An Introduction to Ethics (১৯৪৮): আচরণের সঠিকতা-অসঠিকতা বিচারের বিজ্ঞান`, ref: `বানান সতর্কতা: Lilly নয়, Lillie` },
+      { ch: `ch4`, key: `অধ্যাপক ম্যাকেঞ্জি`, val: `নীতিবিদ্যা হলো আচরণের মঙ্গল বা ঔচিত্যের আলোচনা / বিজ্ঞান`, ref: `প্রামাণ্য সংজ্ঞা` },
+      { ch: `ch4`, key: `নীতিবিদ্যার ৪ ধারা ও ৪ আদর্শ`, val: `ধারা: পরা, আদর্শনিষ্ঠ, বর্ণনামূলক, ব্যবহারিক; আদর্শ: সুখবাদ, বিচারবাদ, পূর্ণতাবাদ, প্রজ্ঞাবাদ`, ref: `লাইভ ক্লাস-৪` },
+      { ch: `ch4`, key: `জি. ই. ম্যুর ও মিল`, val: `ম্যুর: ভালো-মন্দ নির্ধারক আদর্শ; মিল: সমাজের মঙ্গল উৎসাহিতকারী ন্যায়সঙ্গত নিয়ম`, ref: `নোট` },
+      { ch: `ch4`, key: `গোবিন্দ চন্দ্র দেব`, val: `বাঙালি দার্শনিক (প্রাচ্যের সক্রেটিস); গ্রন্থ: Idealism and Progress`, ref: `মানবিক দর্শন` },
+      { ch: `ch4`, key: `আরজ আলী মাতুব্বর`, val: `বাংলাদেশে নব্য-নৈতিকতার প্রবর্তক; গ্রন্থ: সত্যের সন্ধানে, সৃষ্টির রহস্য`, ref: `৪৬তম BCS` },
+      { ch: `ch4`, key: `Code of Ethics`, val: `মূল্যবোধের সাধারণ বচন + নির্দিষ্ট মানদণ্ড + দৈনন্দিন কাজের নিয়ম (তিনটিই)`, ref: `৩৬তম BCS` },
+
+      { ch: `ch5`, key: `দুর্নীতি ও শুদ্ধাচার`, val: `দুর্নীতি: ঘুষ, ভেজাল, কৃত্রিম, নকল; শুদ্ধাচার: চরিত্রনিষ্ঠা (২০১২)`, ref: `৪৫ ও ৪৬তম BCS` },
+      { ch: `ch5`, key: `রঙ্গলাল বন্দ্যোপাধ্যায়`, val: `লোকনিন্দা এবং বিবেকের দংশনই নৈতিক নিয়ম ভঙ্গকারীর শাস্তি`, ref: `লেকচার` },
+      { ch: `ch5`, key: `মার্টিন মিনোগ ও ম্যাককরনী`, val: `মিনোগ: সংস্কার কৌশল; ম্যাককরনী: রাষ্ট্র-সুশীল সমাজ ও শাসক-শাসিতের সম্পর্ক`, ref: `সুশাসনের প্রামাণ্য সংজ্ঞা` },
+      { ch: `ch5`, key: `মূল্যবোধের বহুবিধ ভাগ`, val: `সাধারণ ৫; প্রভাব ৩; উদ্দেশ্য ৪; আচরণ ২; গুরুত্ব ২; পার্কার ২; পেশাগত ৮; প্রচলিত ৯`, ref: `লেকচার ১ ও ৪` },
+      { ch: `ch5`, key: `সাংবিধানিক ও বিধিবদ্ধ সংস্থা`, val: `নির্বাচন কমিশন (EC) সাংবিধানিক সংস্থা; UGC ও দুদক (ACC) সাংবিধানিক নয়`, ref: `সরকারি কর্ম কমিশন: অনুচ্ছেদ ১৩৭` },
+      { ch: `ch5`, key: `আইনের শাসন ও স্বাধীনতার রক্ষাকবচ`, val: `প্রথম রক্ষাকবচ আইন, কিন্তু সর্বশ্রেষ্ঠ রক্ষাকবচ সদাজাগ্রত জনমত`, ref: `আইনের শাসন: এ. ভি. ডাইসি` },
+      { ch: `ch5`, key: `WGI ও জবাবদিহির ধরন`, val: `বিশ্বব্যাংকের সূচক ৬টি (০.০০ বিশ্বের গড়); জবাবদিহি: উল্লম্ব, আনুভূমিক ও সামাজিক`, ref: `ছায়া সরকার = সংবাদমাধ্যম` }
+    ];
+
+    const FLASHCARDS_DATA = {
+      overview: [
+        { k: `শব্দমূল পার্থক্য`, q: `Ethics ও Morality যথাক্রমে কোন দুটি শব্দ থেকে এসেছে?`, a: `Ethics এসেছে গ্রিক Ethos (চরিত্র/রীতি) থেকে এবং Morality এসেছে ল্যাটিন Moralitas (Mores = রীতিনীতি) থেকে।` },
+        { k: `মূল্যবোধ বনাম আইন`, q: `মূল্যবোধ কি কর্তৃপক্ষের আরোপিত কোনো আইন?`, a: `না। মূল্যবোধ হলো ব্যক্তির অর্জিত ও ভেতরের নৈতিক আচরণ নির্দেশক বিশ্বাস ও নীতি (৫০তম বিসিএস)।` },
+        { k: `সুশাসনের মূল স্তম্ভ`, q: `সুশাসনের মূল ভিত্তি, চাবিকাঠি ও পূর্বশর্ত কী কী?`, a: `ভিত্তি: আইনের শাসন; চাবিকাঠি: জবাবদিহিতা; পূর্বশর্ত: মতপ্রকাশের স্বাধীনতা; প্রাণ: সামাজিক মূল্যবোধ।` }
+      ],
+      ch1: [
+        { k: `ঐচ্ছিক ক্রিয়া`, q: `নৈতিক দায়ের জন্য ঐচ্ছিক ক্রিয়ার তিনটি শর্ত কী কী?`, a: `জ্ঞান (জানি), স্বাধীনতা (পারি) ও ইচ্ছা (চাই)। হাঁচি বা ঘুমের ঘোরে নড়াচড়া অনৈচ্ছিক ক্রিয়া।` },
+        { k: `তিন দার্শনিক তত্ত্ব`, q: `মিল, কান্ট ও অ্যারিস্টটল কোন তিনটি বিষয়ের ওপর জোর দেন?`, a: `মিল (উপযোগবাদ) মাপেন ফলাফল, কান্ট (কর্তব্যবাদ) মাপেন সৎ ইচ্ছা ও নিয়ম, আর অ্যারিস্টটল মাপেন চরিত্র ও সুবর্ণ মধ্যক।` },
+        { k: `হেনরি থোরো ও গান্ধী`, q: `আইন অমান্য (Civil Disobedience) কাকে বলে?`, a: `অন্যায় আইনকে প্রকাশ্যে, অহিংসভাবে ও শাস্তি মেনে নিয়ে অমান্য করা (থোরো ১৮৪৯, গান্ধীর লবণ সত্যাগ্রহ ১৯৩০)।` }
+      ],
+      ch2: [
+        { k: `ভুল ও শুদ্ধ`, q: `কোন গুণের মাধ্যমে মানুষ 'ভুল' ও 'শুদ্ধ'-এর পার্থক্য নির্ধারণ করে?`, a: `মূল্যবোধ (৪৪তম বিসিএস)। আর মূল্যবোধের বাস্তব আচরণগত নিয়মই হলো নর্মস (Norms)।` },
+        { k: `ডড বনাম মেরিল`, q: `স্টুয়ার্ট সি. ডড ও ফ্রান্সিস ই. মেরিলের সংজ্ঞার মূল পার্থক্য কী?`, a: `ডডের সংজ্ঞায় ব্যক্তি ও সমাজের দেওয়া-নেওয়া, আর মেরিলের সংজ্ঞায় দলীয় কল্যাণে আচরণ সংরক্ষণ বোঝায়।` },
+        { k: `পরিবর্তনের দৃষ্টান্ত`, q: `মূল্যবোধের পরিবর্তনশীলতার তিনটি ঐতিহাসিক প্রমাণ কী?`, a: `সতীদাহ প্রথা নিষিদ্ধ (১৮২৯), বিধবা বিবাহ আইন (১৮৫৬) ও বাল্যবিবাহ নিরোধ আইন (১৯২৯, ২০১৭)।` }
+      ],
+      ch3: [
+        { k: `ADB-র অনন্য উপাদান`, q: `ADB (১৯৯৫)-র দেওয়া কোন উপাদানটি বিশ্বব্যাংক বা UNDP-র তালিকায় নেই?`, a: `পূর্বানুমেয়তা (Predictability)। ADB-র প্রতিবেদনটির নাম Sound Development Management।` },
+        { k: `শাসনের সমীকরণ`, q: `Authority থেকে কীভাবে Good Governance গঠিত হয়?`, a: `Power + Legitimacy = Authority; আর Positive Authority (রাজনৈতিক ইতিবাচক কর্তৃত্ব)-ই হলো Good Governance।` },
+        { k: `কৌটিল্য ও অ্যারিস্টটল`, q: `কৌটিল্য তাঁর অর্থশাস্ত্রে সুশাসন সম্পর্কে কী বলেছেন?`, a: `"প্রজার সুখেই রাজার সুখ, প্রজার কল্যাণেই রাজার কল্যাণ" — তিনি সুশাসনের ৪টি উপাদানের কথা বলেছেন।` }
+      ],
+      ch4: [
+        { k: `সোফিস্ট ও প্রোটাগোরাস`, q: `নীতিবিদ্যাকে সর্বপ্রথম কারা জনসম্মুখে আনেন এবং তাদের মূলমন্ত্র কী ছিল?`, a: `সোফিস্টরা; মূলমন্ত্র ছিল: "মানুষ সব কিছুর পরিমাপক" (প্রোটাগোরাসের উক্তি)।` },
+        { k: `উইলিয়াম লিলি বনাম ম্যাকেঞ্জি`, q: `উইলিয়াম লিলি ও অধ্যাপক ম্যাকেঞ্জির সংজ্ঞার মূল পার্থক্য কী?`, a: `ম্যাকেঞ্জি বলেন আচরণের মঙ্গল বা ঔচিত্যের বিজ্ঞান; লিলি (An Introduction to Ethics, ১৯৪৮) বলেন সমাজে বসবাসকারী মানুষের আচরণের আদর্শনিষ্ঠ বিজ্ঞান।` },
+        { k: `ইত্তেফাক-প্রথম আলো`, q: `দৈনিক ইত্তেফাক ও প্রথম আলোর (২০২৩) প্রাত্যহিক নৈতিকতার সংজ্ঞা কী?`, a: `"নৈতিকতা হলো প্রাত্যহিক জীবনে সততা, মানবিকতা, জবাবদিহিতা ও সহনশীলতা।"` }
+      ],
+      ch5: [
+        { k: `শুদ্ধাচার ও তারিখ`, q: `জাতীয় শুদ্ধাচার কৌশল কবে পাশ হয় এবং শুদ্ধাচারের অর্থ কী?`, a: `১৮ অক্টোবর ২০১২ সালে (৪৬তম বিসিএস); শুদ্ধাচারের অর্থ চরিত্রনিষ্ঠা (নৈতিকতা ও সততা দ্বারা প্রভাবিত আচরণগত উৎকর্ষ)।` },
+        { k: `পার্কার ও প্রকারভেদ`, q: `ড্যানিয়েল এইচ. পার্কার মূল্যবোধকে কয় ভাগে ও কী কী নামে ভাগ করেছেন?`, a: `দুই ভাগে: বাস্তব জীবনভিত্তিক মূল্যবোধ এবং বন্ধনপ্রসূত মূল্যবোধ।` },
+        { k: `ইচ্ছার স্বাধীনতা`, q: `মানুষ ইচ্ছার ক্ষেত্রে স্বাধীন বলেই কাজের নৈতিক বিচার সম্ভব — এটি কোন মতবাদ?`, a: `অনিয়ন্ত্রণবাদ (ইচ্ছার স্বাধীনতা বিষয়ক মতবাদ)। আর Trust, Norms, Network হলো Social Capital।` }
+      ]
+    };
+
+    const MCQ_QUESTIONS = [
+      // অধ্যায় ১ (৪টি)
+      { ch: `ch1`, q: `মানুষের কোন ক্রিয়া নীতিবিদ্যার আলোচ্য বিষয়?`, opts: [`ঐচ্ছিক ক্রিয়া`, `অনৈচ্ছিক ক্রিয়া`, `ইচ্ছা-নিরপেক্ষ ক্রিয়া`, `স্বয়ংক্রিয় ক্রিয়া`], ans: 0, exp: `৩৫ ও ৪৬তম বিসিএস: নীতিবিদ্যা শুধু জেনে-বুঝে ও স্বাধীন ইচ্ছায় করা ঐচ্ছিক ক্রিয়া বিচার করে (Ethics.pdf)।` },
+      { ch: `ch1`, q: `'উদ্দেশ্যমুখী' (Teleological) নৈতিকতা কাজের কোন দিকটিকে প্রধান্য দিয়ে বিচার করে?`, opts: [`ব্যক্তির উদ্দেশ্য`, `ফলাফল বা পরিণাম`, `ধর্মীয় আদেশ`, `সামাজিক প্রথা`], ans: 1, exp: `৪৭তম বিসিএস: গ্রিক telos অর্থ লক্ষ্য বা পরিণাম; তাই উদ্দেশ্যমুখী নৈতিকতা কাজের ফলাফল দেখে বিচার করে (Ethics.pdf)।` },
+      { ch: `ch1`, q: `নৈতিক শক্তির প্রধান উপাদান কোনটি?`, opts: [`ধনসম্পদ ও ক্ষমতা`, `সততা ও নিষ্ঠা`, `ঊর্ধ্বতনের যেকোনো নির্দেশ মানা`, `কঠোর আইন প্রয়োগ`], ans: 1, exp: `৩৭তম বিসিএস: চাপ বা লোভের মুখেও ঠিক কাজে থাকার ভেতরের জোর হলো নৈতিক শক্তি, যার প্রধান উপাদান সততা ও নিষ্ঠা।` },
+      { ch: `ch1`, q: `প্লেটোর মতে ব্যক্তি ও রাষ্ট্রের চারটি সদগুণের মধ্যে সর্বোচ্চ সদগুণ কোনটি?`, opts: [`প্রজ্ঞা`, `সাহস`, `মিতাচার`, `ন্যায়`], ans: 3, exp: `প্লেটো তাঁর রিপাবলিকে প্রজ্ঞা, সাহস, মিতাচার ও ন্যায়ের মধ্যে 'ন্যায়'-কে সর্বোচ্চ সদগুণ বলেছেন (Ethics.pdf)।` },
+      { ch: `ch2`, q: `যে গুণের মাধ্যমে মানুষ 'ভুল' ও 'শুদ্ধ'-এর পার্থক্য নির্ধারণ করতে পারে, তা কী?`, opts: [`সততা`, `সদাচার`, `কর্তব্যবোধ`, `মূল্যবোধ`], ans: 3, exp: `৪৪তম বিসিএস: মূল্যবোধ মানুষের ভেতরের মানদণ্ড, যা দিয়ে মানুষ ভালো-মন্দ ও ভুল-শুদ্ধের পার্থক্য নির্ধারণ করে (Values.pdf)।` },
+      { ch: `ch2`, q: `গণতান্ত্রিক মূল্যবোধের সবচেয়ে গুরুত্বপূর্ণ উপাদান কোনটি?`, opts: [`পরমতসহিষ্ণুতা`, `শৃঙ্খলাবোধ`, `সঞ্চয়প্রবণতা`, `ভ্রাতৃত্ববোধ`], ans: 0, exp: `৪৪তম বিসিএস: ভিন্নমত শোনা ও সহ্য করার ক্ষমতা বা পরমতসহিষ্ণুতাই গণতান্ত্রিক মূল্যবোধের প্রাণ ও প্রধান উপাদান।` },
+      { ch: `ch2`, q: `'সামাজিক মূল্যবোধ হলো সেসব রীতিনীতির সমষ্টি, যা ব্যক্তি সমাজের নিকট হতে আশা করে এবং যা সমাজ ব্যক্তির নিকট হতে লাভ করে' — সংজ্ঞাটি কার?`, opts: [`স্টুয়ার্ট সি. ডড`, `আর. এম. উইলিয়ামস`, `ডেভিড পোপেনো`, `এফ. ই. মেরিল`], ans: 0, exp: `ব্যক্তি আশা করে ও সমাজ লাভ করে — এই দেওয়া-নেওয়ার সংজ্ঞাটি সমাজবিজ্ঞানী স্টুয়ার্ট সি. ডডের (Values.pdf ও )।` },
+      { ch: `ch2`, q: `মূল্যবোধের চালিকাশক্তি কোনটি?`, opts: [`উন্নয়ন`, `গণতন্ত্র`, `সংস্কৃতি`, `আমলাতন্ত্র`], ans: 2, exp: `৪০তম বিসিএস: মূল্যবোধের চালিকাশক্তি হলো সংস্কৃতি এবং এর প্রাথমিক শিক্ষাকেন্দ্র হলো পরিবার (মূল্যবোধ সামারি ও নৈতিকতা.pdf)।` },
+      { ch: `ch3`, q: `উৎপত্তিগত অর্থে 'Governance' শব্দটি কোন ভাষা থেকে এসেছে?`, opts: [`ল্যাটিন`, `গ্রিক`, `হিব্রু`, `ফারসি`], ans: 1, exp: `৪৩তম বিসিএস: উৎপত্তিগত অর্থে Governance শব্দটি গ্রিক ভাষা থেকে এসেছে (নৈতিকতা.pdf)।` },
+      { ch: `ch3`, q: `'রাষ্ট্রের সকল ক্ষেত্রে উন্নয়নের জন্য সুশাসন আবশ্যক' — উক্তিটি কার?`, opts: [`কফি আনান`, `মিশেল ক্যামডেসাস`, `এ. ভি. ডাইসি`, `মার্টিন মিনোগ`], ans: 1, exp: `৪১তম বিসিএস: IMF-এর সাবেক ব্যবস্থাপনা পরিচালক মিশেল ক্যামডেসাস এই উক্তিটি করেছেন (Good Governance.pdf)।` },
+      { ch: `ch3`, q: `এশীয় উন্নয়ন ব্যাংক (ADB, ১৯৯৫)-এর দেওয়া সুশাসনের কোন উপাদানটি বিশ্বব্যাংক বা UNDP-র তালিকায় নেই?`, opts: [`স্বচ্ছতা`, `জবাবদিহিতা`, `অংশগ্রহণ`, `পূর্বানুমেয়তা`], ans: 3, exp: `ADB (১৯৯৫)-র Sound Development Management-এ পূর্বানুমেয়তা (Predictability) উপাদানটি স্বতন্ত্রভাবে রয়েছে (সুশাসন সামারি)।` },
+      { ch: `ch3`, q: `সুশাসনের মূল ভিত্তি ও চাবিকাঠি যথাক্রমে কী?`, opts: [`আইনের শাসন ও জবাবদিহিতা`, `গণতন্ত্র ও স্বচ্ছতা`, `মূল্যবোধ ও ক্ষমতা`, `আমলাতন্ত্র ও আইন`], ans: 0, exp: `৪৩ ও ৪৫তম বিসিএস অনুযায়ী সুশাসনের মূল ভিত্তি আইনের শাসন, আর ক্ষমতার সাথে দায় যুক্ত করায় জবাবদিহিতা এর চাবিকাঠি।` },
+      { ch: `ch4`, q: `'মানুষ সব কিছুর পরিমাপক' — এই মূলমন্ত্রটি কাদের ছিল?`, opts: [`উপযোগবাদীদের`, `পূর্ণতাবাদীদের`, `স্টোয়িকদের`, `সোফিস্টদের`], ans: 3, exp: `সোফিস্টরা নীতিবিদ্যাকে প্রথম জনসম্মুখে আনেন এবং প্রোটাগোরাসের এই উক্তিটি তাঁদের মূলমন্ত্র ছিল (লাইভ ক্লাস-৪)।` },
+      { ch: `ch4`, q: `'নীতিবিদ্যা হলো আচরণের মঙ্গল বা ঔচিত্যের আলোচনা বা বিজ্ঞান' — সংজ্ঞাটি কার?`, opts: [`অধ্যাপক ম্যাকেঞ্জি`, `উইলিয়াম লিলি`, `জন লক`, `বার্ট্রান্ড রাসেল`], ans: 0, exp: `অধ্যাপক ম্যাকেঞ্জি নীতিবিদ্যাকে আচরণের মঙ্গল বা ঔচিত্যের বিজ্ঞান/আলোচনা হিসেবে সংজ্ঞায়িত করেছেন (দর্শন নোট ও ক্লাস-৪)।` },
+      { ch: `ch4`, q: `'সততার জন্য সদিচ্ছা'-র কথা কে বলেছেন?`, opts: [`ডেকার্ট`, `ডেভিড হিউম`, `ইমানুয়েল কান্ট`, `জন লক`], ans: 2, exp: `৪৪তম বিসিএস: ইমানুয়েল কান্টের মতে জগতে একমাত্র শর্তহীন শুভ হলো সৎ ইচ্ছা বা সদিচ্ছা (Ethics.pdf ও নৈতিকতা.pdf)।` },
+      { ch: `ch4`, q: `নৈতিক আচরণবিধি (Code of Ethics) বলতে নিচের কোনটি বোঝায়?`, opts: [`মৌলিক মূল্যবোধের সাধারণ বচন`, `নির্দিষ্ট আচরণের মানদণ্ড`, `দৈনন্দিন কাজের নৈতিক নিয়ম`, `উপরের তিনটিই সঠিক`], ans: 3, exp: `৩৬তম বিসিএস: Code of Ethics-এ সাধারণ বচন, নির্দিষ্ট আচরণের মানদণ্ড এবং দৈনন্দিন কাজের নিয়ম — তিনটিই অন্তর্ভুক্ত (ক্লাস-৪)।` },
+      { ch: `ch5`, q: `জাতীয় শুদ্ধাচার কৌশল নীতিমালা কত সালে পাশ হয়?`, opts: [`২০১০ সালে`, `২০১১ সালে`, `২০১২ সালে`, `২০১৮ সালে`], ans: 2, exp: `৪৬তম বিসিএস: ১৮ অক্টোবর ২০১২ সালে জাতীয় শুদ্ধাচার কৌশল পাশ হয়; শুদ্ধাচারের অর্থ চরিত্রনিষ্ঠা (নৈতিকতা.pdf ও Values.pdf)।` },
+      { ch: `ch5`, q: `বাংলাদেশ সংবিধানের কোন অনুচ্ছেদে প্রজাতন্ত্রের কর্মে নিযুক্ত প্রত্যেকের সব সময় জনগণের সেবার চেষ্টাকে কর্তব্য বলা হয়েছে?`, opts: [`অনুচ্ছেদ ১৮`, `অনুচ্ছেদ ২১(১)`, `অনুচ্ছেদ ২১(২)`, `অনুচ্ছেদ ২৯`], ans: 2, exp: `অনুচ্ছেদ ২১(১) প্রত্যেক নাগরিকের কর্তব্য, আর ২১(২)-এ প্রজাতন্ত্রের কর্মে নিযুক্ত ব্যক্তির জনগণের সেবার চেষ্টার কথা বলা হয়েছে (Ethics.pdf)।` },
+      { ch: `ch5`, q: `প্লেটোর 'The Republic'-এর পাশাপাশি আর কোন দুটি গ্রন্থে রাষ্ট্রব্যবস্থা নিয়ে আলোচনা রয়েছে?`, opts: [`Leviathan ও On Tyranny`, `The Statesman ও The Laws`, `The Prince ও Misbehaving`, `Idealism ও Politics`], ans: 1, exp: `প্লেটোর The Republic, The Statesman এবং The Laws গ্রন্থগুলোতে রাষ্ট্রব্যবস্থা সম্পর্কে আলোচনা করা হয়েছে (নৈতিকতা.pdf)।` },
+      { ch: `ch5`, q: `বাংলাদেশে 'নব্য-নৈতিকতা'-র প্রবর্তক হিসেবে ৪৬তম বিসিএস-এ কার নাম উল্লেখিত হয়েছে?`, opts: [`গোবিন্দ চন্দ্র দেব`, `রঙ্গলাল বন্দ্যোপাধ্যায়`, `আরজ আলী মাতুব্বর`, `কাজী মোতাহার হোসেন`], ans: 2, exp: `৪৬তম বিসিএস: বরিশালের যুক্তিবাদী লেখক আরজ আলী মাতুব্বরকে বাংলাদেশে নব্য-নৈতিকতার প্রবর্তক হিসেবে উল্লেখ করা হয়েছে।` }
+    ];
+
+    let appState = {
+      theme: `light`,
+      activeTab: `overview`,
+      timelineFilter: `all`,
+      flippedCards: {},
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    function safeGetEl(id) {
+      return document.getElementById(id);
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // সংরক্ষণে সাময়িক ত্রুটি হলে অ্যাপ সচল থাকবে
+        }
+      }
+    }
+
+    function applyTheme(theme) {
+      appState.theme = theme === `dark` ? `dark` : `light`;
+      document.documentElement.setAttribute(`data-theme`, appState.theme);
+      const label = safeGetEl(`theme-label-text`);
+      const icon = safeGetEl(`theme-icon-svg`);
+      if (label) {
+        label.textContent = appState.theme === `dark` ? `হালকা মোড` : `গাঢ় মোড`;
+      }
+      if (icon) {
+        icon.innerHTML = appState.theme === `dark`
+          ? `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`
+          : `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+      }
+    }
+
+    function toggleTheme() {
+      const next = appState.theme === `dark` ? `light` : `dark`;
+      applyTheme(next);
+      persistState();
+    }
+
+    function switchTab(tabId) {
+      appState.activeTab = tabId;
+      const allTabs = document.querySelectorAll(`.tab-btn`);
+      const allPanels = document.querySelectorAll(`.tab-panel`);
+      allTabs.forEach(function (btn) {
+        const isSel = btn.id === `tab-btn-${tabId}`;
+        btn.setAttribute(`aria-selected`, isSel ? `true` : `false`);
+      });
+      allPanels.forEach(function (panel) {
+        if (panel.id === `panel-${tabId}`) {
+          panel.classList.add(`active`);
+        } else {
+          panel.classList.remove(`active`);
+        }
+      });
+      persistState();
+    }
+
+    function jumpToTarget(targetRole, btn) {
+      const chipsBar = safeGetEl(`sticky-chips-bar`);
+      if (chipsBar && btn) {
+        const allChips = chipsBar.querySelectorAll(`.section-chip`);
+        allChips.forEach(function (c) { c.classList.remove(`active-chip`); });
+        btn.classList.add(`active-chip`);
+      }
+      if (targetRole === `quiz-section-main`) {
+        const qEl = safeGetEl(`quiz-section-main`);
+        if (qEl) qEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+        return;
+      }
+      const activePanel = document.querySelector(`.tab-panel.active`);
+      if (!activePanel) return;
+      const roleMap = {
+        'top-of-active': `[data-section-role="top"]`,
+        'table-of-active': `[data-section-role="table"]`,
+        'accordion-of-active': `[data-section-role="accordion"]`,
+        'flash-of-active': `[data-section-role="flash"]`,
+        'callout-of-active': `[data-section-role="callout"]`
+      };
+      const selector = roleMap[targetRole];
+      if (!selector) return;
+      const targetEl = activePanel.querySelector(selector);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      const panel = btn.nextElementSibling;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      if (panel) {
+        if (expanded) {
+          panel.classList.remove(`open`);
+        } else {
+          panel.classList.add(`open`);
+        }
+      }
+    }
+
+    function renderTableHTML(rows, showChapterCol) {
+      if (!rows || rows.length === 0) {
+        return `<div class="empty-state">আপনার অনুসন্ধানের সাথে মিলে যায় এমন কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন।</div>`;
+      }
+      let headCols = `<th>বিষয় / চিন্তক</th><th>মূল তথ্য ও সংজ্ঞা</th><th>পরীক্ষার নোট / প্রাসঙ্গিকতা</th>`;
+      if (showChapterCol) {
+        headCols = `<th>অধ্যায়</th>` + headCols;
+      }
+      const bodyRows = rows.map(function (r) {
+        const chCell = showChapterCol ? `<td data-label="অধ্যায়">${CHAPTER_NAMES[r.ch]}</td>` : ``;
+        return `<tr>
+          ${chCell}
+          <td data-label="বিষয় / চিন্তক"><strong>${r.key}</strong></td>
+          <td data-label="মূল তথ্য ও সংজ্ঞা">${r.val}</td>
+          <td data-label="পরীক্ষার নোট">${r.ref}</td>
+        </tr>`;
+      }).join(``);
+
+      return `<table class="facts-table">
+        <thead><tr>${headCols}</tr></thead>
+        <tbody>${bodyRows}</tbody>
+      </table>`;
+    }
+
+    function renderGlobalTable() {
+      const inputEl = safeGetEl(`global-search-input`);
+      const filterEl = safeGetEl(`global-chapter-filter`);
+      const containerEl = safeGetEl(`global-table-container`);
+      const countEl = safeGetEl(`global-search-count`);
+      if (!containerEl) return;
+
+      const q = inputEl ? inputEl.value.trim().toLowerCase() : ``;
+      const ch = filterEl ? filterEl.value : `all`;
+
+      const filtered = FACTS_DATA.filter(function (item) {
+        const matchCh = ch === `all` || item.ch === ch;
+        const text = `${item.key} ${item.val} ${item.ref} ${CHAPTER_NAMES[item.ch]}`.toLowerCase();
+        const matchQ = !q || text.indexOf(q) !== -1;
+        return matchCh && matchQ;
+      });
+
+      if (countEl) {
+        countEl.textContent = `মোট ${toBn(filtered.length)}টি তথ্য প্রদর্শিত হচ্ছে`;
+      }
+      containerEl.innerHTML = renderTableHTML(filtered, true);
+    }
+
+    function renderChapterTable(chId, inputId, containerId) {
+      const inputEl = safeGetEl(inputId);
+      const containerEl = safeGetEl(containerId);
+      if (!containerEl) return;
+      const q = inputEl ? inputEl.value.trim().toLowerCase() : ``;
+      const filtered = FACTS_DATA.filter(function (item) {
+        if (item.ch !== chId) return false;
+        const text = `${item.key} ${item.val} ${item.ref}`.toLowerCase();
+        return !q || text.indexOf(q) !== -1;
+      });
+      containerEl.innerHTML = renderTableHTML(filtered, false);
+    }
+
+    function renderTimeline() {
+      const container = safeGetEl(`timeline-container`);
+      if (!container) return;
+      const filtered = TIMELINE_DATA.filter(function (item) {
+        return appState.timelineFilter === `all` || item.cat === appState.timelineFilter;
+      });
+      container.innerHTML = filtered.map(function (item) {
+        return `<div class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="timeline-year">${item.year}</span>
+          <div class="timeline-title">${item.title}</div>
+          <p style="margin-bottom: 0;">${item.desc}</p>
+        </div>`;
+      }).join(``);
+    }
+
+    function filterTimeline(cat, btn) {
+      appState.timelineFilter = cat;
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        const chips = parent.querySelectorAll(`.section-chip`);
+        chips.forEach(function (c) { c.classList.remove(`active-chip`); });
+      }
+      if (btn) btn.classList.add(`active-chip`);
+      renderTimeline();
+    }
+
+    function renderFlashcards() {
+      Object.keys(FLASHCARDS_DATA).forEach(function (key) {
+        const container = safeGetEl(`flashcards-${key}`);
+        if (!container) return;
+        const list = FLASHCARDS_DATA[key];
+        container.innerHTML = list.map(function (card, idx) {
+          const cardId = `${key}-${idx}`;
+          const isFlipped = Boolean(appState.flippedCards[cardId]);
+          return `<button type="button" class="flashcard-btn ${isFlipped ? `flipped` : ``}" aria-pressed="${isFlipped ? `true` : `false`}" onclick="flipFlashcard('${cardId}', this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="flashcard-kicker">প্রশ্ন • ${card.k}</span>
+                <div class="flashcard-main">${card.q}</div>
+                <span class="flashcard-hint">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+                  উত্তর দেখতে ক্লিক করুন
+                </span>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="flashcard-kicker">সঠিক উত্তর • ${card.k}</span>
+                <div class="flashcard-main">${card.a}</div>
+                <span class="flashcard-hint">আবার উল্টাতে ক্লিক করুন</span>
+              </div>
+            </div>
+          </button>`;
+        }).join(``);
+      });
+    }
+
+    function flipFlashcard(cardId, btn) {
+      const next = !appState.flippedCards[cardId];
+      appState.flippedCards[cardId] = next;
+      if (btn) {
+        if (next) {
+          btn.classList.add(`flipped`);
+          btn.setAttribute(`aria-pressed`, `true`);
+        } else {
+          btn.classList.remove(`flipped`);
+          btn.setAttribute(`aria-pressed`, `false`);
+        }
+      }
+      persistState();
+    }
+
+    function computeScores() {
+      const chStats = {
+        ch1: { total: 0, correct: 0, answered: 0 },
+        ch2: { total: 0, correct: 0, answered: 0 },
+        ch3: { total: 0, correct: 0, answered: 0 },
+        ch4: { total: 0, correct: 0, answered: 0 },
+        ch5: { total: 0, correct: 0, answered: 0 }
+      };
+      let totalCorrect = 0;
+      let totalAnswered = 0;
+      MCQ_QUESTIONS.forEach(function (q, idx) {
+        chStats[q.ch].total += 1;
+        const chosen = appState.quizAnswers[String(idx)];
+        if (chosen !== undefined && chosen !== null) {
+          chStats[q.ch].answered += 1;
+          totalAnswered += 1;
+          if (Number(chosen) === q.ans) {
+            chStats[q.ch].correct += 1;
+            totalCorrect += 1;
+          }
+        }
+      });
+      return { chStats: chStats, totalCorrect: totalCorrect, totalAnswered: totalAnswered };
+    }
+
+    function renderScoreboard() {
+      const grid = safeGetEl(`chapter-score-grid`);
+      const headerScore = safeGetEl(`header-score-display`);
+      const liveScore = safeGetEl(`quiz-live-score`);
+      const { chStats, totalCorrect } = computeScores();
+
+      if (headerScore) {
+        headerScore.textContent = `${toBn(totalCorrect)} / ${toBn(MCQ_QUESTIONS.length)}`;
+      }
+      if (liveScore) {
+        liveScore.textContent = `মোট সঠিক: ${toBn(totalCorrect)}`;
+      }
+      if (!grid) return;
+
+      grid.innerHTML = Object.keys(chStats).map(function (chKey) {
+        const s = chStats[chKey];
+        return `<div class="chapter-score-card">
+          <span class="chapter-score-name">${CHAPTER_NAMES[chKey]}</span>
+          <span class="chapter-score-val">${toBn(s.correct)} / ${toBn(s.total)} সঠিক</span>
+        </div>`;
+      }).join(``);
+    }
+
+    function renderQuiz() {
+      renderScoreboard();
+      const activeBox = safeGetEl(`quiz-active-container`);
+      const summaryBox = safeGetEl(`quiz-summary-card`);
+      const { totalCorrect, totalAnswered } = computeScores();
+
+      if (appState.quizIndex >= MCQ_QUESTIONS.length) {
+        if (activeBox) activeBox.style.display = `none`;
+        if (summaryBox) {
+          summaryBox.classList.add(`show`);
+          const scoreLine = safeGetEl(`quiz-final-score-line`);
+          const remark = safeGetEl(`quiz-final-remark`);
+          const pct = Math.round((totalCorrect / MCQ_QUESTIONS.length) * 100);
+          if (scoreLine) {
+            scoreLine.textContent = `মোট স্কোর: ${toBn(totalCorrect)} / ${toBn(MCQ_QUESTIONS.length)} (${toBn(pct)}%)`;
+          }
+          if (remark) {
+            remark.textContent = totalCorrect >= 16
+              ? `চমৎকার প্রস্তুতি! বিসিএস-এর মূল্যবোধ ও সুশাসন অংশে আপনার ধারণা অত্যন্ত সুদৃঢ়।`
+              : totalCorrect >= 10
+                ? `ভালো প্রচেষ্টা! যে অধ্যায়গুলোতে ভুল হয়েছে, তার ফ্ল্যাশকার্ড ও টেবিল আরেকবার ঝালিয়ে নিন।`
+                : `আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের 'পরীক্ষায় আসে' বক্স ও ফ্ল্যাশকার্ডগুলো মনোযোগ দিয়ে পড়ুন।`;
+          }
+        }
+        return;
+      }
+
+      if (activeBox) activeBox.style.display = `block`;
+      if (summaryBox) summaryBox.classList.remove(`show`);
+
+      const qObj = MCQ_QUESTIONS[appState.quizIndex];
+      const badgeEl = safeGetEl(`quiz-progress-badge`);
+      const chEl = safeGetEl(`quiz-chapter-tag`);
+      const qTextEl = safeGetEl(`quiz-question-text`);
+      const optsContainer = safeGetEl(`quiz-options-container`);
+      const fbBox = safeGetEl(`quiz-feedback-box`);
+      const nextBtn = safeGetEl(`quiz-next-btn`);
+
+      if (badgeEl) badgeEl.textContent = `প্রশ্ন ${toBn(appState.quizIndex + 1)} / ${toBn(MCQ_QUESTIONS.length)}`;
+      if (chEl) chEl.textContent = CHAPTER_NAMES[qObj.ch];
+      if (qTextEl) qTextEl.textContent = `${toBn(appState.quizIndex + 1)}. ${qObj.q}`;
+
+      const savedChoice = appState.quizAnswers[String(appState.quizIndex)];
+      const hasAnswered = savedChoice !== undefined && savedChoice !== null;
+
+      if (optsContainer) {
+        optsContainer.innerHTML = qObj.opts.map(function (optText, i) {
+          let cls = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (i === qObj.ans) cls += ` opt-correct`;
+            else if (i === Number(savedChoice)) cls += ` opt-wrong`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectOption(${i})">
+            <span class="opt-letter">${OPT_LETTERS[i]}</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (fbBox) {
+        if (hasAnswered) {
+          const isRight = Number(savedChoice) === qObj.ans;
+          fbBox.className = `quiz-feedback show ${isRight ? `fb-correct` : `fb-wrong`}`;
+          fbBox.innerHTML = `<strong>${isRight ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর (${OPT_LETTERS[qObj.ans]}): ${qObj.opts[qObj.ans]}`}</strong><p style="margin: var(--space-xs) 0 0;">${qObj.exp}</p>`;
+        } else {
+          fbBox.className = `quiz-feedback`;
+          fbBox.innerHTML = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered;
+        nextBtn.textContent = appState.quizIndex === MCQ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+    }
+
+    function selectOption(optIndex) {
+      const key = String(appState.quizIndex);
+      if (appState.quizAnswers[key] !== undefined && appState.quizAnswers[key] !== null) return;
+      appState.quizAnswers[key] = optIndex;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < MCQ_QUESTIONS.length) {
+        appState.quizIndex += 1;
+        renderQuiz();
+        persistState();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    function updateScrollProgress() {
+      const fill = safeGetEl(`scroll-progress-fill`);
+      if (!fill) return;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+      const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+      fill.style.width = `${pct}%`;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.theme) appState.theme = saved.theme;
+            if (saved.activeTab && (saved.activeTab === `overview` || CHAPTER_NAMES[saved.activeTab])) {
+              appState.activeTab = saved.activeTab;
+            }
+            if (saved.flippedCards && typeof saved.flippedCards === 'object') {
+              appState.flippedCards = saved.flippedCards;
+            }
+            if (typeof saved.quizIndex === 'number') {
+              appState.quizIndex = saved.quizIndex;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') {
+              appState.quizAnswers = saved.quizAnswers;
+            }
+          }
+        } catch (e) {
+          // ডিফল্ট অবস্থায় শুরু হবে
+        }
+      }
+
+      applyTheme(appState.theme);
+      switchTab(appState.activeTab);
+      renderTimeline();
+      renderGlobalTable();
+      renderChapterTable(`ch1`, `search-ch1`, `table-ch1`);
+      renderChapterTable(`ch2`, `search-ch2`, `table-ch2`);
+      renderChapterTable(`ch3`, `search-ch3`, `table-ch3`);
+      renderChapterTable(`ch4`, `search-ch4`, `table-ch4`);
+      renderChapterTable(`ch5`, `search-ch5`, `table-ch5`);
+      renderFlashcards();
+      renderQuiz();
+      updateScrollProgress();
+
+      window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
