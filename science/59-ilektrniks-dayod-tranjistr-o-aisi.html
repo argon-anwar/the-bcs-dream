@@ -1,0 +1,2690 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>ইলেকট্রনিক্স: ডায়োড, ট্রানজিস্টর ও আইসি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Briefing-inspired warm paper palette with deep teal & soft amber highlight */
+  --background: #faf8f2;
+  --surface-container-low: #ffffff;
+  --surface-container: #f2efe5;
+  --surface-container-high: #e7e2d3;
+
+  --on-surface: #17191c;
+  --on-surface-variant: #51565e;
+
+  --outline: #17191c;
+  --outline-variant: #dad4c5;
+
+  --primary: #145364;
+  --on-primary: #faf8f2;
+  --primary-container: #f4c430;
+  --on-primary-container: #17191c;
+  --secondary: #145364;
+  --tertiary: #7c4d08;
+  --highlight-soft: #fdf3d1;
+  --callout-bg: #ebf4f6;
+  --callout-border: #145364;
+  --error: #b42318;
+  --error-soft: #fdecea;
+  --on-error: #ffffff;
+
+  /* Data series */
+  --data-1: #145364;
+  --data-2: #c9820a;
+  --data-3: #236c51;
+  --data-4: #a84232;
+  --data-context: #c4bfb2;
+
+  /* Typography requested by user */
+  --font-headline: 'Noto Serif Bengali', serif;
+  --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', serif;
+  --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-digits: 'Noto Sans Bengali', sans-serif;
+
+  /* Shape & Effects */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.5rem;
+  --rounded-pill: 999px;
+  --badge-radius: 0.25rem;
+  --section-rule: 2px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+  --card-shadow: 0 2px 8px color-mix(in srgb, var(--on-surface) 6%, transparent);
+  --heading-tracking: 0;
+  --label-tracking: 0;
+
+  /* Semantic & Focus */
+  --positive: #166534;
+  --positive-soft: #e8f5ee;
+  --warning: #8a5300;
+  --focus: #145364;
+  --shadow-ink: #000000;
+
+  /* Type Scale (Dashboard/Study Explorer) */
+  --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+  --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem);
+  --subhead-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.2rem);
+  --body-size: clamp(0.975rem, 0.94rem + 0.16vw, 1.05rem);
+  --label-size: 0.8125rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.25rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 400ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #111417;
+  --surface-container-low: #181c21;
+  --surface-container: #20262d;
+  --surface-container-high: #2a313a;
+
+  --on-surface: #f1efe8;
+  --on-surface-variant: #aab1bb;
+
+  --outline: #dcd8cd;
+  --outline-variant: #313842;
+
+  --primary: #5cbcd1;
+  --on-primary: #0c171b;
+  --primary-container: #f4c430;
+  --on-primary-container: #141619;
+  --secondary: #68c5da;
+  --tertiary: #f2be49;
+  --highlight-soft: #2b2412;
+  --callout-bg: #15282f;
+  --callout-border: #5cbcd1;
+  --error: #f28b82;
+  --error-soft: #331919;
+  --on-error: #1a0c0b;
+
+  --data-1: #5cbcd1;
+  --data-2: #f4c430;
+  --data-3: #57c496;
+  --data-4: #ee7d6d;
+  --data-context: #474f5a;
+
+  --positive: #6dd599;
+  --positive-soft: #132d20;
+  --warning: #f2be49;
+  --focus: #5cbcd1;
+  --card-shadow: 0 2px 10px color-mix(in srgb, var(--shadow-ink) 35%, transparent);
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.68;
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Scroll Progress Bar */
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--surface-container-high);
+  z-index: 1000;
+}
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-container));
+  transition: width 80ms linear;
+}
+
+/* Page Shell */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1180px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.page-grid * { min-width: 0; }
+
+/* Header */
+.site-header {
+  border-top: 4px solid var(--primary);
+  padding-top: var(--space-md);
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--badge-radius);
+}
+.dossier-meta {
+  font-family: var(--font-digits);
+  font-weight: 600;
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.header-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.header-copy {
+  flex: 1 1 560px;
+}
+.site-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--display-size);
+  line-height: 1.22;
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+}
+.site-intro {
+  font-family: var(--font-subhead);
+  font-weight: 400;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.btn:hover {
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+  border-color: var(--primary);
+}
+.btn-accent {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary-container);
+}
+.btn-accent:hover {
+  background: color-mix(in srgb, var(--primary-container) 88%, var(--on-primary-container));
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Quick Stats Ribbon */
+.stats-ribbon {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.stat-tile {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+}
+.stat-value {
+  font-family: var(--font-digits);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sticky Navigation Chips */
+.sticky-chips-wrap {
+  position: sticky;
+  top: 4px;
+  z-index: 90;
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--outline-variant);
+  border-bottom: 1px solid var(--outline-variant);
+  padding: var(--space-sm) 0;
+}
+.chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--rounded-pill);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.nav-chip:hover {
+  background: var(--surface-container);
+  border-color: var(--primary);
+}
+.nav-chip.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.chip-num {
+  font-family: var(--font-digits);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--rounded-pill);
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.nav-chip.is-active .chip-num {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+/* Main Tab Bar */
+.tabs-container {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xs);
+}
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+.tab-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--rounded);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+.tab-btn[aria-selected="true"] {
+  background: var(--surface-container-low);
+  color: var(--primary);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--outline-variant);
+}
+
+/* Tab Panels */
+.tab-panel {
+  display: none;
+  animation: panelFade var(--dur-short) var(--ease-out);
+}
+.tab-panel.is-active {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Heading & "মূল কথা" One-liner */
+.section-head {
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.section-kicker {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--badge-radius);
+  margin-bottom: var(--space-xs);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  font-size: var(--headline-size);
+  margin: 0;
+  line-height: 1.28;
+  color: var(--on-surface);
+}
+.mul-kotha {
+  background: var(--highlight-soft);
+  border-left: 4px solid var(--primary-container);
+  border-radius: 0 var(--rounded) var(--rounded) 0;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-subhead);
+  font-weight: 600;
+  color: var(--on-surface);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.mul-kotha-tag {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--badge-radius);
+}
+
+/* Callouts ("পরীক্ষায় আসে" and "সংশোধন ও টীকা") */
+.callout {
+  background: var(--callout-bg);
+  border-left: 5px solid var(--callout-border);
+  border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+  padding: var(--space-md) var(--space-lg);
+}
+.callout-warn {
+  background: var(--highlight-soft);
+  border-left: 5px solid var(--tertiary);
+}
+.callout-title {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.callout-warn .callout-title {
+  color: var(--tertiary);
+}
+.callout p {
+  margin: 0;
+}
+
+/* Cards & Grids */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--card-shadow);
+}
+.card-title {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  margin: 0 0 var(--space-sm) 0;
+  color: var(--secondary);
+}
+.card p:last-child, .card ul:last-child {
+  margin-bottom: 0;
+}
+.clean-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.clean-list li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Subheadings */
+.subhead {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: var(--subhead-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+/* Digits utility */
+.bn-num {
+  font-family: var(--font-digits);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive Diagrams & Calculators */
+.interactive-panel {
+  background: var(--surface-container-low);
+  border: 1.5px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.interactive-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--outline-variant);
+}
+.svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+}
+
+/* Form Controls */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.field-label {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--on-surface);
+}
+.field-input {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border: 1.5px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-digits);
+  font-size: 1rem;
+  width: 100%;
+}
+.field-input:focus {
+  border-color: var(--primary);
+}
+.calc-output-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.calc-out-box {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.calc-out-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.calc-out-val {
+  font-family: var(--font-digits);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+/* Searchable Key Facts Table */
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.search-box-wrap {
+  flex: 1 1 280px;
+}
+.table-count {
+  font-family: var(--font-digits);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  padding-bottom: var(--space-sm);
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.facts-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+}
+.facts-table th {
+  text-align: left;
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--secondary);
+  background: var(--surface-container);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 2px solid var(--outline);
+}
+.facts-table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.facts-table tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-container) 55%, transparent);
+}
+.table-empty {
+  padding: var(--space-lg);
+  text-align: center;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  color: var(--on-surface-variant);
+}
+
+/* Accordions */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.accordion-item {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--space-md) var(--space-lg);
+  background: transparent;
+  border: none;
+  color: var(--on-surface);
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.accordion-trigger:hover {
+  background: var(--surface-container);
+}
+.accordion-icon {
+  font-family: var(--font-digits);
+  font-weight: 700;
+  color: var(--primary);
+  transition: transform var(--dur-short) var(--ease-out);
+  flex-shrink: 0;
+}
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  transform: rotate(180deg);
+}
+.accordion-body {
+  display: none;
+  padding: 0 var(--space-lg) var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--outline-variant);
+}
+.accordion-body.is-open {
+  display: block;
+  padding-top: var(--space-md);
+}
+
+/* Flashcards */
+.flashcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.flashcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.flashcard {
+  perspective: 1000px;
+  min-height: 220px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  transition: transform 0.5s var(--ease-out);
+  transform-style: preserve-3d;
+}
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  border: var(--card-border);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.flashcard-front {
+  background: var(--surface-container-low);
+  border-top: 4px solid var(--primary);
+}
+.flashcard-back {
+  background: var(--callout-bg);
+  border-top: 4px solid var(--primary-container);
+  transform: rotateY(180deg);
+}
+.fc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+.fc-question {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+.fc-answer {
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  color: var(--on-surface);
+  margin: 0;
+}
+.fc-hint {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+}
+.fc-master-btn {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--rounded-pill);
+  border: 1px solid var(--outline-variant);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fc-master-btn.is-mastered {
+  background: var(--positive-soft);
+  color: var(--positive);
+  border-color: var(--positive);
+}
+
+/* Quiz UI */
+.quiz-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+}
+.quiz-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.quiz-sec-pill {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.875rem;
+}
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.quiz-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--card-shadow);
+}
+.quiz-q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+.quiz-q-title {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin: 0 0 var(--space-md) 0;
+  color: var(--on-surface);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.quiz-opt {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+  border-radius: var(--rounded);
+  border: 1.5px solid var(--outline-variant);
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--surface-container);
+}
+.quiz-opt.is-correct {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+  color: var(--on-surface);
+  font-weight: 700;
+}
+.quiz-opt.is-wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.quiz-opt:disabled {
+  cursor: default;
+}
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+}
+.quiz-feedback.is-right {
+  background: var(--positive-soft);
+  border-left: 4px solid var(--positive);
+}
+.quiz-feedback.is-wrong {
+  background: var(--error-soft);
+  border-left: 4px solid var(--error);
+}
+
+/* Footer */
+.site-footer {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--section-rule);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* Mobile Responsive & 360px Table Stacking */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-sm);
+    gap: var(--space-md);
+  }
+  .card, .interactive-panel, .quiz-card {
+    padding: var(--space-md);
+  }
+  .sticky-chips-wrap {
+    padding: var(--space-xs) 0;
+  }
+  .facts-table {
+    border: none;
+    background: transparent;
+  }
+  .facts-table thead {
+    display: none;
+  }
+  .facts-table, .facts-table tbody, .facts-table tr, .facts-table td {
+    display: block;
+    width: 100%;
+  }
+  .facts-table tr {
+    margin-bottom: var(--space-sm);
+    border: var(--card-border);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--surface-container-low);
+    box-shadow: var(--card-shadow);
+  }
+  .facts-table td {
+    border-bottom: 1px dashed var(--outline-variant);
+    padding: var(--space-xs) 0;
+  }
+  .facts-table td:last-child {
+    border-bottom: none;
+  }
+  .facts-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--secondary);
+    margin-bottom: 2px;
+  }
+  .flashcard {
+    min-height: 245px;
+  }
+  .flashcard-inner {
+    min-height: 245px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress-track" aria-hidden="true">
+  <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+</div>
+
+<div class="page-grid">
+  <!-- Header -->
+  <header class="site-header" id="top-header">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">বিসিএস সাধারণ বিজ্ঞান • পদার্থবিজ্ঞান</span>
+        <span class="dossier-meta">নোটবুক: স্থির ও চলতড়িৎ ও পরমাণু • ৫ অধ্যায় • ২০ এমসিকিউ</span>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="btn" id="theme-toggle-btn" onclick="toggleTheme()" aria-pressed="false">
+          <span id="theme-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg></span>
+          <span id="theme-toggle-label">ডার্ক মোড</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="header-copy">
+        <h1 class="site-title">ইলেকট্রনিক্স: ডায়োড, ট্রানজিস্টর ও আইসি</h1>
+        <p class="site-intro">বিসিএস ও বিভিন্ন চাকরির পরীক্ষার প্রস্তুতির জন্য অর্ধপরিবাহী, ব্যান্ড তত্ত্ব, ডোপিং, p-n জংশন ডায়োড, রেকটিফায়ার, ট্রানজিস্টর, অ্যামপ্লিফায়ার, আইসি ও পাওয়ার ডিভাইসের সুবিন্যস্ত ইন্টারেক্টিভ নির্দেশিকা।</p>
+      </div>
+    </div>
+
+    <div class="stats-ribbon" aria-label="প্রস্তুতি সারসংক্ষেপ">
+      <div class="stat-tile">
+        <span class="stat-label">অধ্যায় ও টপিক</span>
+        <span class="stat-value">৫টি মূল অংশ</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">কুইজ অগ্রগতি</span>
+        <span class="stat-value" id="header-quiz-stat">০ / ২০ উত্তরিত</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">মাস্টার্ড ফ্ল্যাশকার্ড</span>
+        <span class="stat-value" id="header-fc-stat">০ / ১৫টি</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">বিগত প্রশ্নব্যাংক</span>
+        <span class="stat-value">২৫+ যাচাইকৃত প্রশ্ন</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Navigation Chips -->
+  <nav class="sticky-chips-wrap" aria-label="দ্রুত নেভিগেশন চিপস">
+    <div class="chips-row" id="sticky-chips">
+      <button type="button" class="nav-chip is-active" data-target-tab="tab-overview" onclick="switchTab('tab-overview', true)">
+        <span class="chip-num">০১</span> সারসংক্ষেপ ও পরিবাহিতা
+      </button>
+      <button type="button" class="nav-chip" data-target-tab="tab-diode" onclick="switchTab('tab-diode', true)">
+        <span class="chip-num">০২</span> ডায়োড ও ডোপিং
+      </button>
+      <button type="button" class="nav-chip" data-target-tab="tab-transistor" onclick="switchTab('tab-transistor', true)">
+        <span class="chip-num">০৩</span> ট্রানজিস্টর ও অ্যামপ্লিফায়ার
+      </button>
+      <button type="button" class="nav-chip" data-target-tab="tab-ic" onclick="switchTab('tab-ic', true)">
+        <span class="chip-num">০৪</span> আইসি ও মাইক্রোপ্রসেসর
+      </button>
+      <button type="button" class="nav-chip" data-target-tab="tab-power" onclick="switchTab('tab-power', true)">
+        <span class="chip-num">০৫</span> পাওয়ার, যন্ত্র ও বিসিএস প্রশ্ন
+      </button>
+      <button type="button" class="nav-chip" data-target-tab="tab-flashcards" onclick="switchTab('tab-flashcards', true)">
+        <span class="chip-num"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg></span> ফ্ল্যাশকার্ড (<span class="bn-num">১৫</span>)
+      </button>
+      <button type="button" class="nav-chip" data-target-tab="tab-quiz" onclick="switchTab('tab-quiz', true)">
+        <span class="chip-num"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span> কুইজ (<span class="bn-num">২০</span>)
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Tabbed Navigation -->
+  <div class="tabs-container">
+    <div class="tab-list" role="tablist" aria-label="অধ্যায় ও অনুশীলন ট্যাব">
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-overview" aria-selected="true" aria-controls="tab-overview" onclick="switchTab('tab-overview', false)">সারসংক্ষেপ</button>
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-diode" aria-selected="false" aria-controls="tab-diode" onclick="switchTab('tab-diode', false)">ডায়োড</button>
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-transistor" aria-selected="false" aria-controls="tab-transistor" onclick="switchTab('tab-transistor', false)">ট্রানজিস্টর</button>
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-ic" aria-selected="false" aria-controls="tab-ic" onclick="switchTab('tab-ic', false)">আইসি ও প্রসেসর</button>
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-power" aria-selected="false" aria-controls="tab-power" onclick="switchTab('tab-power', false)">পাওয়ার ও যন্ত্রপাতি</button>
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-flashcards" aria-selected="false" aria-controls="tab-flashcards" onclick="switchTab('tab-flashcards', false)">ফ্ল্যাশকার্ড</button>
+      <button type="button" role="tab" class="tab-btn" id="btn-tab-quiz" aria-selected="false" aria-controls="tab-quiz" onclick="switchTab('tab-quiz', false)">মডেল কুইজ</button>
+    </div>
+  </div>
+
+  <main id="main-workspace">
+
+    <!-- ==================== TAB 1: OVERVIEW ==================== -->
+    <section id="tab-overview" class="tab-panel is-active" role="tabpanel" aria-labelledby="btn-tab-overview">
+      <div class="section-head">
+        <span class="section-kicker">অধ্যায় ০১</span>
+        <h2 class="section-title">ইলেকট্রনিক্সের ভিত্তি, পরিবাহিতা ও ব্যান্ড তত্ত্ব</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>সেমিকন্ডাক্টর (বিশেষত সিলিকন ও জার্মেনিয়াম) আধুনিক ইলেকট্রনিক্সের ভিত্তি — তাপমাত্রা বাড়ালে পরিবাহীর রোধ বাড়ে, কিন্তু সেমিকন্ডাক্টরের রোধ কমে ও পরিবাহিতা বাড়ে।</span>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">পরীক্ষায় আসে — তাপমাত্রা ও পরিবাহিতা</p>
+        <p><strong>বিসিএস ও চাকরির পরীক্ষার নিয়মিত প্রশ্ন:</strong> তাপমাত্রা বাড়ালে <strong>পরিবাহীর (Conductor)</strong> রোধ বৃদ্ধি পায় (পরিবাহিতা কমে), কিন্তু <strong>অর্ধপরিবাহী বা সেমিকন্ডাক্টরের (Semiconductor)</strong> রোধ হ্রাস পায় (তড়িৎ পরিবাহিতা বাড়ে)। পরম শূন্য তাপমাত্রায় (<span class="bn-num">০ K</span>) বিশুদ্ধ অর্ধপরিবাহী অপরিবাহীর মতো আচরণ করে।</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">পরিবাহী (Conductor)</h3>
+          <ul class="clean-list">
+            <li>প্রচুর মুক্ত ইলেকট্রন থাকে; সহজে তড়িৎ প্রবাহিত হয়।</li>
+            <li>আপেক্ষিক রোধ অত্যন্ত কম (প্রায় <span class="bn-num">১০⁻⁸</span> থেকে <span class="bn-num">১০⁻⁴ Ω·m</span>)।</li>
+            <li>উদাহরণ: রূপা (Ag — <strong>সর্বোত্তম পরিবাহী</strong>), তামা (Cu), সোনা (Au), অ্যালুমিনিয়াম (Al), লোহা (Fe), গ্রাফাইট।</li>
+            <li>ব্যান্ড ব্যবধান (<span class="bn-num">E<sub>g</sub></span>): <strong><span class="bn-num">০ eV</span></strong> (যোজন ও পরিবহন ব্যান্ডের উপরিপাতন)।</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">অর্ধপরিবাহী (Semiconductor)</h3>
+          <ul class="clean-list">
+            <li>তড়িৎ পরিবাহিতা পরিবাহী ও অপরিবাহীর মাঝামাঝি (<span class="bn-num">১০⁻⁵</span> থেকে <span class="bn-num">১০³ Ω·m</span>)।</li>
+            <li>তাপমাত্রা বৃদ্ধি বা ডোপিং করলে পরিবাহিতা বহুগুণ বাড়ে।</li>
+            <li>উদাহরণ: <strong>সিলিকন (Si)</strong>, <strong>জার্মেনিয়াম (Ge)</strong>, গ্যালিয়াম আর্সেনাইড (GaAs), ক্যাডমিয়াম সালফাইড (CdS)।</li>
+            <li>ব্যান্ড ব্যবধান (<span class="bn-num">E<sub>g</sub></span>): প্রায় <span class="bn-num">১ eV</span> (<strong>Si: <span class="bn-num">১.১ eV</span></strong>, <strong>Ge: <span class="bn-num">০.৬৭ eV</span></strong>)।</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">অপরিবাহী / অন্তরক (Insulator)</h3>
+          <ul class="clean-list">
+            <li>মুক্ত ইলেকট্রন থাকে না বললেই চলে; তড়িৎ প্রবাহ চলে না।</li>
+            <li>আপেক্ষিক রোধ অনেক বেশি (<span class="bn-num">১০¹²</span> থেকে <span class="bn-num">১০¹⁷ Ω·m</span>)।</li>
+            <li>উদাহরণ: কাচ, রাবার, প্লাস্টিক, কাঠ, হীরা (ডায়মন্ড), শুকনো বাতাস, মাইকা (অভ্র), সিরামিক, চীনামাটি।</li>
+            <li>ব্যান্ড ব্যবধান (<span class="bn-num">E<sub>g</sub></span>): প্রায় <strong><span class="bn-num">৫ eV</span> বা তার বেশি</strong>।</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout callout-warn">
+        <p class="callout-title">সতর্কতা ও সংশোধন — "সাধারণ পানি" বনাম "বিশুদ্ধ পানি"</p>
+        <p>বিশুদ্ধ পানি আসলে <strong>অপরিবাহী</strong>। নলকূপ বা সাধারণ পানি তড়িৎ পরিবহন করে কেবল তাতে দ্রবীভূত লবণ বা আয়নের কারণে। তাই “আয়নযুক্ত সাধারণ পানি (অশুদ্ধ পানি) দুর্বলভাবে তড়িৎ পরিবহন করে” — এটিই সঠিক বক্তব্য।</p>
+      </div>
+
+      <!-- Visual Band Theory SVG -->
+      <div class="interactive-panel">
+        <div class="interactive-header">
+          <h3 class="subhead" style="margin:0;">ব্যান্ড তত্ত্ব: নিষিদ্ধ শক্তি ব্যবধান (<span class="bn-num">E<sub>g</sub></span>) তুলনামূলক চিত্র</h3>
+          <span class="dossier-meta">যোজন ব্যান্ড (Valence Band) বনাম পরিবহন ব্যান্ড (Conduction Band)</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 760 220" role="img" aria-label="পরিবাহী, অর্ধপরিবাহী এবং অন্তরকের শক্তি ব্যান্ডের তুলনা">
+            <!-- Conductor -->
+            <g transform="translate(30,20)">
+              <rect x="0" y="18" width="190" height="72" rx="4" fill="var(--data-1)" opacity="0.28" stroke="var(--data-1)" stroke-width="2"/>
+              <rect x="0" y="76" width="190" height="72" rx="4" fill="var(--data-2)" opacity="0.32" stroke="var(--data-2)" stroke-width="2"/>
+              <text x="95" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">পরিবহন ব্যান্ড</text>
+              <text x="95" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">যোজন ব্যান্ড</text>
+              <text x="95" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">উপরিপাতন (Eg = ০ eV)</text>
+              <text x="95" y="176" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">১. পরিবাহী (Conductor)</text>
+            </g>
+            <!-- Semiconductor -->
+            <g transform="translate(285,20)">
+              <rect x="0" y="18" width="190" height="58" rx="4" fill="var(--data-1)" opacity="0.28" stroke="var(--data-1)" stroke-width="2"/>
+              <rect x="0" y="100" width="190" height="58" rx="4" fill="var(--data-2)" opacity="0.32" stroke="var(--data-2)" stroke-width="2"/>
+              <line x1="95" y1="78" x2="95" y2="98" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="3,2"/>
+              <text x="95" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">পরিবহন ব্যান্ড</text>
+              <text x="95" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tertiary)">Eg ≈ ১ eV (Si: ১.১, Ge: ০.৬৭)</text>
+              <text x="95" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">যোজন ব্যান্ড</text>
+              <text x="95" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">২. অর্ধপরিবাহী (Semiconductor)</text>
+            </g>
+            <!-- Insulator -->
+            <g transform="translate(540,20)">
+              <rect x="0" y="8" width="190" height="44" rx="4" fill="var(--data-1)" opacity="0.28" stroke="var(--data-1)" stroke-width="2"/>
+              <rect x="0" y="118" width="190" height="44" rx="4" fill="var(--data-2)" opacity="0.32" stroke="var(--data-2)" stroke-width="2"/>
+              <line x1="95" y1="54" x2="95" y2="116" stroke="var(--error)" stroke-width="2" stroke-dasharray="4,3"/>
+              <text x="95" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">পরিবহন ব্যান্ড</text>
+              <text x="95" y="89" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">বড় ব্যবধান (Eg ≥ ৫ eV)</text>
+              <text x="95" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">যোজন ব্যান্ড</text>
+              <text x="95" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">৩. অন্তরক (Insulator)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Searchable Key Facts Table for Tab 1 -->
+      <div class="card">
+        <h3 class="card-title">মূল তথ্য সারণি — সারসংক্ষেপ ও পরিবাহিতা</h3>
+        <div class="table-toolbar">
+          <div class="field-group search-box-wrap">
+            <label class="field-label" for="search-overview">এই অধ্যায়ের তথ্য খুঁজুন</label>
+            <input type="search" id="search-overview" class="field-input" placeholder="যেমন: অ্যানালগ, ডিজিটাল, সিলিকন, হোল, ১৮৮৩..." oninput="filterFactsTable('overview', this.value)">
+          </div>
+          <span class="table-count" id="count-overview"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="facts-table" id="table-overview">
+            <thead>
+              <tr>
+                <th>বিষয় / ধারণা</th>
+                <th>বৈশিষ্ট্য ও মান</th>
+                <th>উদাহরণ / পরীক্ষার তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-overview"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Accordions for Long Content -->
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+            <span>ইলেকট্রিক্যাল বনাম ইলেকট্রনিক্স — পূর্ণ তুলনামূলক বিশ্লেষণ</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body is-open">
+            <p><strong>ইলেকট্রিক্যাল:</strong> বিদ্যুৎ উৎপাদন, সঞ্চালন ও বিতরণ সংক্রান্ত প্রকৌশল শাখা। এতে সাধারণত উচ্চ ভোল্টেজ (High Voltage) এবং মূলত <strong>AC (Alternating Current)</strong> ব্যবহৃত হয়। মূল উপাদান: মোটর, জেনারেটর, ট্রান্সফরমার, সার্কিট ব্রেকার। ব্যবহার ক্ষেত্র: পাওয়ার প্ল্যান্ট, ট্রান্সমিশন লাইন, সাবস্টেশন, শিল্পকারখানা, রেলওয়ে, বিমান, বিদ্যুৎকেন্দ্র।</p>
+            <p><strong>ইলেকট্রনিক্স:</strong> ছোট ইলেকট্রনিক ডিভাইস ও সংকেত প্রক্রিয়াকরণ সংক্রান্ত শাখা। এতে সাধারণত নিম্ন ভোল্টেজ (Low Voltage) এবং প্রধানত <strong>DC (Direct Current)</strong> ব্যবহৃত হয়। মূল উপাদান: ট্রানজিস্টর, ডায়োড, রেজিস্টর, ক্যাপাসিটর, IC। ব্যবহার ক্ষেত্র: কম্পিউটার, মোবাইল, মাইক্রোকন্ট্রোলার, মাইক্রোওয়েভ, টেলিভিশন, সেন্সর, মেডিকেল ইকুইপমেন্ট।</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>ইলেকট্রনিক্সের ৩টি পদ্ধতি (অ্যানালগ, ডিজিটাল ও হাইব্রিড) ও বিকাশের ইতিহাস</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <ul class="clean-list">
+              <li><strong>অ্যানালগ পদ্ধতি:</strong> নিরবচ্ছিন্নভাবে পরিবর্তনশীল মান (সাইন তরঙ্গ); যেমন টেলিফোন, রেডিও, টিভি সম্প্রচার, অডিও ও ভিডিও ভোল্টেজ।</li>
+              <li><strong>ডিজিটাল পদ্ধতি:</strong> বিচ্ছিন্ন তড়িৎ সংকেত; বাইনারি কোড (<span class="bn-num">০</span> ও <span class="bn-num">১</span> — ‘অন’ = <span class="bn-num">১</span>, ‘অফ’ = <span class="bn-num">০</span>)। অধিক দূরত্বে সংকেত প্রেরণে উত্তম। মডেম বা কোডেকের সাহায্যে অ্যানালগ ↔ ডিজিটাল রূপান্তর করা হয়।</li>
+              <li><strong>মিশ্র পদ্ধতি (Hybrid System):</strong> অ্যানালগ ও ডিজিটাল বর্তনীর সংমিশ্রণ; শিল্পকারখানায় প্রক্রিয়া নিয়ন্ত্রণে এবং চিকিৎসাক্ষেত্রে (চাপ, তাপমাত্রা, রক্তচাপ, হৃদযন্ত্রের ক্রিয়া) ব্যবহৃত হয়।</li>
+              <li><strong>বিকাশের কালপঞ্জি:</strong> <span class="bn-num">১৮৮৩</span> (এডিসন ক্রিয়া/থার্মায়নিক এমিশন) → <span class="bn-num">১৯০৪</span> (ফ্লেমিংয়ের ভ্যাকুয়াম ডায়োড — ২ ইলেকট্রোড) → <span class="bn-num">১৯০৬</span> (ডি ফরেস্টের ট্রায়োড — গ্রিডসহ ৩ ইলেকট্রোড, অ্যাম্প্লিফায়ার) → <span class="bn-num">১৯৪৭/১৯৪৮</span> (ট্রানজিস্টর) → <span class="bn-num">১৯৫৮</span> (প্রথম আইসি — জ্যাক কিলবি) → <span class="bn-num">১৯৭১</span> (ইন্টেল ৪০০৪ মাইক্রোপ্রসেসর)।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>আধান বাহক: মুক্ত ইলেকট্রন ও হোল (Charge Carriers)</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>সিলিকন ও জার্মেনিয়ামের সর্ববহিঃস্থ কক্ষে <span class="bn-num">৪</span>টি যোজন ইলেকট্রন থাকে এবং এরা সমযোজী বন্ধনে আবদ্ধ। তাপীয় শক্তিতে কোনো ইলেকট্রন বন্ধন থেকে বেরিয়ে এলে সেখানে একটি শূন্যস্থান সৃষ্টি হয়, একে <strong>হোল (Hole)</strong> বলে।</p>
+            <p>হোলের আধান <strong>ধনাত্মক</strong> এবং এর মান ইলেকট্রনের আধানের সমান (<span class="bn-num">১.৬ × ১০⁻¹⁹ কুলম্ব</span>)। ইলেকট্রনের বিপরীত দিকে হোলের প্রবাহ ঘটে। নিজস্ব বা বিশুদ্ধ (Intrinsic) অর্ধপরিবাহীতে মুক্ত ইলেকট্রন ও হোলের সংখ্যা সমান থাকে।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DIODE & DOPING ==================== -->
+    <section id="tab-diode" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-diode">
+      <div class="section-head">
+        <span class="section-kicker">অধ্যায় ০২</span>
+        <h2 class="section-title">সেমিকন্ডাক্টর ডোপিং, p-n জংশন ডায়োড ও রেকটিফিকেশন</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>পঞ্চযোজী মৌল মেশালে n-টাইপ (ইলেকট্রন) ও ত্রিযোজী মৌল মেশালে p-টাইপ (হোল) তৈরি হয়; আর এদের সংযোগে তৈরি ডায়োড কেবল একমুখী প্রবাহ দেয় বলে AC-কে DC করার রেকটিফায়ারে ব্যবহৃত হয়।</span>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">পরীক্ষায় আসে — ডোপিং ও ডায়োডের ব্যবহার</p>
+        <p><strong>বিসিএস (৪০তম, ৩২তম) ও চাকরির প্রশ্ন:</strong> সিলিকনের সাথে <strong>বোরন (ত্রিযোজী)</strong> যোগ করলে p-টাইপ তৈরি হয়। ডায়োড সবচেয়ে বেশি ব্যবহৃত হয় <strong>রেকটিফায়ার (AC → DC)</strong> হিসেবে। সিলিকন ডায়োডের ব্যারিয়ার পটেনশিয়াল বা নী ভোল্টেজ প্রায় <strong><span class="bn-num">০.৭ V</span></strong> এবং জার্মেনিয়ামের প্রায় <strong><span class="bn-num">০.৩ V</span></strong> (নী ভোল্টেজ <span class="bn-num">০.২ V</span>)।</p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card">
+          <h3 class="card-title">n-টাইপ সেমিকন্ডাক্টর</h3>
+          <ul class="clean-list">
+            <li><strong>ডোপিং মৌল (পঞ্চযোজী):</strong> ফসফরাস (P), আর্সেনিক (As), অ্যান্টিমনি (Sb), বিসমাথ (Bi)।</li>
+            <li><strong>মেজরিটি চার্জ ক্যারিয়ার:</strong> ইলেকট্রন (ঋণাত্মক)।</li>
+            <li><strong>মাইনরিটি চার্জ ক্যারিয়ার:</strong> হোল (ছিদ্র)।</li>
+            <li>প্রতিটি পঞ্চযোজী পরমাণু একটি করে মুক্ত ইলেকট্রন সরবরাহ করে।</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">p-টাইপ সেমিকন্ডাক্টর</h3>
+          <ul class="clean-list">
+            <li><strong>ডোপিং মৌল (ত্রিযোজী):</strong> বোরন (B), অ্যালুমিনিয়াম (Al), গ্যালিয়াম (Ga), ইন্ডিয়াম (In)।</li>
+            <li><strong>মেজরিটি চার্জ ক্যারিয়ার:</strong> হোল (ধনাত্মক ছিদ্র)।</li>
+            <li><strong>মাইনরিটি চার্জ ক্যারিয়ার:</strong> ইলেকট্রন।</li>
+            <li>প্রতিটি ত্রিযোজী পরমাণু একটি করে হোল সৃষ্টি করে।</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout callout-warn">
+        <p class="callout-title">গুরুত্বপূর্ণ সংশোধন — ডায়োডের অ্যানোড (+) ও ক্যাথোড (-)</p>
+        <p>ডায়োডের দুটি প্রান্তের মধ্যে <strong>অ্যানোড (+) ধনাত্মক</strong> প্রান্ত (p-পাশ) এবং <strong>ক্যাথোড (-) ঋণাত্মক</strong> প্রান্ত (n-পাশ)। কোনো কোনো গাইড/পিডিএফে চিহ্ন দুটি উল্টো লেখা থাকে — সম্মুখ বায়াসে তড়িৎপ্রবাহ অ্যানোড থেকে ক্যাথোডের দিকে প্রবাহিত হয়।</p>
+      </div>
+
+      <!-- Interactive p-n Junction Bias Simulator -->
+      <div class="interactive-panel">
+        <div class="interactive-header">
+          <div>
+            <h3 class="subhead" style="margin:0;">ইন্টারেক্টিভ সিমুলেটর: p-n জংশন ডায়োড বায়াসিং</h3>
+            <span class="dossier-meta">বাটনে ক্লিক করে সম্মুখী ও বিমুখী ঝোঁকের পার্থক্য দেখুন</span>
+          </div>
+          <div class="header-controls">
+            <button type="button" class="btn btn-primary" id="btn-bias-forward" onclick="setDiodeBias('forward')">সম্মুখী বায়াস (Forward)</button>
+            <button type="button" class="btn" id="btn-bias-reverse" onclick="setDiodeBias('reverse')">বিমুখী বায়াস (Reverse)</button>
+          </div>
+        </div>
+
+        <div class="svg-wrap">
+          <svg viewBox="0 0 720 190" role="img" aria-label="p-n জংশন ডায়োড বায়াসিং চিত্র">
+            <!-- Battery terminal left -->
+            <rect x="35" y="65" width="70" height="60" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text id="svg-bat-left" x="70" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="var(--positive)">+</text>
+            <text x="70" y="112" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ব্যাটারি</text>
+
+            <!-- Wire left -->
+            <line x1="105" y1="95" x2="180" y2="95" stroke="var(--outline)" stroke-width="3"/>
+
+            <!-- p-region -->
+            <rect x="180" y="42" width="165" height="106" fill="var(--data-4)" opacity="0.22" stroke="var(--data-4)" stroke-width="2"/>
+            <text x="245" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on-surface)">p-টাইপ (অ্যানোড +)</text>
+            <text x="245" y="100" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">মেজরিটি: হোল (+)</text>
+
+            <!-- n-region -->
+            <rect x="375" y="42" width="165" height="106" fill="var(--data-1)" opacity="0.22" stroke="var(--data-1)" stroke-width="2"/>
+            <text x="475" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="var(--on-surface)">n-টাইপ (ক্যাথোড -)</text>
+            <text x="475" y="100" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">মেজরিটি: ইলেকট্রন (-)</text>
+
+            <!-- Depletion layer -->
+            <rect id="svg-depletion-box" x="342" y="40" width="36" height="110" fill="var(--primary-container)" opacity="0.65" stroke="var(--tertiary)" stroke-width="2"/>
+            <text id="svg-depletion-text" x="360" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="var(--tertiary)">ডিপ্লিশন স্তর: সরু (বিভব বাঁধা হ্রাস)</text>
+
+            <!-- Wire right -->
+            <line x1="540" y1="95" x2="615" y2="95" stroke="var(--outline)" stroke-width="3"/>
+
+            <!-- Battery terminal right -->
+            <rect x="615" y="65" width="70" height="60" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text id="svg-bat-right" x="650" y="92" text-anchor="middle" font-size="20" font-weight="700" fill="var(--error)">−</text>
+            <text x="650" y="112" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">ব্যাটারি</text>
+
+            <!-- Current flow arrow -->
+            <text id="svg-flow-status" x="360" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--positive)">অবস্থা: তড়িৎ প্রবাহিত হচ্ছে (রোধ কম, অ্যানোড → ক্যাথোড)</text>
+          </svg>
+        </div>
+        <p id="diode-bias-desc" style="margin: var(--space-sm) 0 0 0;"><strong>সম্মুখী বায়াস:</strong> p-প্রান্তে (+) এবং n-প্রান্তে (−) যুক্ত করলে হোল ও ইলেকট্রন জংশনের দিকে ধাবিত হয়। ফলে ডিপ্লিশন স্তর সরু হয়, রোধ কমে যায় এবং তড়িৎ প্রবাহ চলে।</p>
+      </div>
+
+      <!-- Searchable Key Facts Table for Tab 2 -->
+      <div class="card">
+        <h3 class="card-title">মূল তথ্য সারণি — ডোপিং, ডায়োড ও রেকটিফিকেশন</h3>
+        <div class="table-toolbar">
+          <div class="field-group search-box-wrap">
+            <label class="field-label" for="search-diode">এই অধ্যায়ের তথ্য খুঁজুন</label>
+            <input type="search" id="search-diode" class="field-input" placeholder="যেমন: জিনার, এলইডি, ফটোডায়োড, ৪০.৬%, ০.৭..." oninput="filterFactsTable('diode', this.value)">
+          </div>
+          <span class="table-count" id="count-diode"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="facts-table" id="table-diode">
+            <thead>
+              <tr>
+                <th>যন্ত্র / ধারণা</th>
+                <th>কার্যনীতি ও বায়াস</th>
+                <th>ব্যবহার ও গুরুত্বপূর্ণ মান</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-diode"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>একমুখীকরণ: Half-wave বনাম Full-wave রেকটিফায়ার</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <ul class="clean-list">
+              <li><strong>রেকটিফিকেশন কেন প্রয়োজন?</strong> বিদ্যুৎকেন্দ্র থেকে সরবরাহকৃত বিদ্যুৎ AC, কিন্তু টিভি, রেডিও, মোবাইল চার্জারসহ অধিকাংশ ইলেকট্রনিক যন্ত্র DC-তে চলে। AC-কে DC-তে রূপান্তরের প্রক্রিয়াই রেকটিফিকেশন।</li>
+              <li><strong>অর্ধতরঙ্গ (Half-wave) রেকটিফায়ার:</strong> একটি মাত্র ডায়োড ব্যবহৃত হয়; কেবল ধনাত্মক অর্ধচক্রে প্রবাহ দেয়; দক্ষতা কম (প্রায় <strong><span class="bn-num">৪০.৬%</span></strong>)।</li>
+              <li><strong>পূর্ণতরঙ্গ (Full-wave) রেকটিফায়ার:</strong> দুটি ডায়োড (সেন্টার-ট্যাপ ট্রান্সফরমারসহ) বা চারটি ডায়োড (ব্রিজ রেকটিফায়ার) ব্যবহৃত হয়; উভয় অর্ধচক্রে প্রবাহ দেয়; দক্ষতা প্রায় দ্বিগুণ (প্রায় <strong><span class="bn-num">৮১.২%</span></strong>)।</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>বিশেষ ডায়োড: জিনার ডায়োড, LED ও ফটোডায়োড</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <ul class="clean-list">
+              <li><strong>জিনার ডায়োড (Zener Diode):</strong> বিপরীত বায়াসে নির্দিষ্ট ব্রেকডাউন ভোল্টেজে কাজ করে; <strong>ভোল্টেজ নিয়ন্ত্রক (Voltage Regulator)</strong> হিসেবে ব্যবহৃত হয়।</li>
+              <li><strong>এলইডি (LED — Light Emitting Diode):</strong> সম্মুখ বায়াসে আলোক শক্তি বিকিরণ করে; বিকিরিত আলোর রঙ ব্যান্ড গ্যাপের ওপর নির্ভর করে। LCD প্যানেলে LED কেবল ব্যাকলাইট দেয়, আর OLED/AMOLED প্যানেলে প্রতিটি পিক্সেলই ক্ষুদ্র অর্গানিক LED।</li>
+              <li><strong>ফটোডায়োড (Photodiode):</strong> আলো আপতিত হলে তড়িৎ সংকেত উৎপন্ন করে; বিভিন্ন অপটিক্যাল সেন্সরে ব্যবহৃত হয়।</li>
+              <li><strong>গতীয় রোধ (Dynamic Resistance):</strong> <span class="bn-num">r = ΔV / ΔI</span>।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TRANSISTOR ==================== -->
+    <section id="tab-transistor" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-transistor">
+      <div class="section-head">
+        <span class="section-kicker">অধ্যায় ০৩</span>
+        <h2 class="section-title">ট্রানজিস্টর, গাণিতিক সূত্রাবলী ও অ্যামপ্লিফায়ার</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>দুটি ডায়োডের সমন্বয়ে গঠিত তিন প্রান্তের (ইমিটর, বেস, কালেক্টর) ট্রানজিস্টর প্রধানত বিবর্ধক (Amplifier) ও সুইচ হিসেবে কাজ করে — যেখানে বেস সবচেয়ে পাতলা অঞ্চল এবং I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub>।</span>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">পরীক্ষায় আসে — ট্রানজিস্টরের তথ্য ও আবিষ্কার</p>
+        <p>১৯৪৭ সালের ডিসেম্বরে <strong>জন বার্ডিন, ওয়াল্টার ব্র্যাটেইন ও উইলিয়াম শকলি</strong> ট্রানজিস্টর আবিষ্কার করেন (১৯৪৮ সালে ঘোষণা; ১৯৫৬ সালে নোবেল)। সর্বাধিক ব্যবহৃত ট্রানজিস্টর হলো <strong>MOSFET</strong>। ট্রানজিস্টরের সবচেয়ে ছোট অংশ <strong>বেস (Base)</strong> এবং মূলত এটি <strong>অ্যামপ্লিফায়ার ও সুইচ</strong> হিসেবে ব্যবহৃত হয়।</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">১. ইমিটর / নিঃসারক (Emitter - E)</h3>
+          <ul class="clean-list">
+            <li><strong>আকার ও ডোপিং:</strong> মাঝারি আকারের; <strong>সর্বাধিক ডোপিংযুক্ত</strong>।</li>
+            <li><strong>কাজ:</strong> প্রধান চার্জ ক্যারিয়ার (ইলেকট্রন বা হোল) নিঃসরণ করে।</li>
+            <li><strong>বায়াস:</strong> বেইসের সাপেক্ষে সর্বদা <strong>সম্মুখী বায়াস</strong>।</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="card-title">২. বেস / পীঠ / ভূমি (Base - B)</h3>
+          <ul class="clean-list">
+            <li><strong>আকার ও ডোপিং:</strong> মাঝখানের <strong>সবচেয়ে ছোট/অত্যন্ত পাতলা</strong>; স্বল্প ডোপিংযুক্ত।</li>
+            <li><strong>কাজ:</strong> ইমিটর থেকে নির্গত চার্জ প্রবাহ নিয়ন্ত্রণ করে।</li>
+            <li>n-p-n ট্রানজিস্টরের “p” অংশটিই হলো ভিত্তি (Base)।</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 class="card-title">৩. সংগ্রাহক / কালেক্টর (Collector - C)</h3>
+          <ul class="clean-list">
+            <li><strong>আকার ও ডোপিং:</strong> <strong>সবচেয়ে বড় আকারের</strong>; মাঝারি ডোপিংযুক্ত।</li>
+            <li><strong>কাজ:</strong> ইমিটর থেকে আসা চার্জ ক্যারিয়ারগুলো সংগ্রহ করে।</li>
+            <li><strong>বায়াস:</strong> বেইস-সংগ্রাহক জাংশনে <strong>বিপরীত বায়াস</strong>।</li>
+          </ul>
+        </article>
+      </div>
+
+      
+<!-- sci-visual: fig-transistor-59 -->
+<div class="sci-fig" id="fig-transistor-59" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: ট্রানজিস্টরের গঠন (ইমিটর, বেস, কালেক্টর)</h3>
+<svg viewBox="0 0 680 380" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ট্রানজিস্টরের গঠন-চিত্র (ইমিটর, বেস, কালেক্টর)" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <text x="340" y="26" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>n-p-n ট্রানজিস্টর — দুটি ডায়োডের সমন্বয়ে গঠিত তিন প্রান্তের যন্ত্র</text>
+  <!-- semiconductor bar: E (n, medium) / B (p, thinnest) / C (n, largest) -->
+  <rect x="300" y="46" width="80" height="64" fill="#dceef2" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <text x="340" y="82" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="15" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>n</text>
+  <rect x="300" y="110" width="80" height="22" fill="#fde8d7" stroke="var(--data-2,#d99000)" stroke-width="2"/>
+  <text x="340" y="126" text-anchor="middle" fill="var(--data-2,#d99000)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>p</text>
+  <rect x="300" y="132" width="80" height="96" fill="#dceef2" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <text x="340" y="184" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="15" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>n</text>
+  <!-- current arrows -->
+  <line x1="340" y1="14" x2="340" y2="42" stroke="var(--data-4,#b84a39)" stroke-width="2.5" marker-end="url(#ar59)"/>
+  <text x="352" y="30" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>IE</text>
+  <line x1="384" y1="121" x2="430" y2="121" stroke="var(--data-4,#b84a39)" stroke-width="2.5" marker-end="url(#ar59)"/>
+  <text x="434" y="126" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>IB</text>
+  <line x1="340" y1="232" x2="340" y2="262" stroke="var(--data-4,#b84a39)" stroke-width="2.5" marker-end="url(#ar59)"/>
+  <text x="352" y="254" fill="var(--data-4,#b84a39)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>IC</text>
+  <defs><marker id="ar59" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--data-4,#b84a39)"/></marker></defs>
+  <!-- terminal leads -->
+  <line x1="300" y1="78" x2="238" y2="78" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="232" cy="78" r="5" fill="var(--on-surface,#17181a)"/>
+  <line x1="380" y1="121" x2="430" y2="121" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <line x1="300" y1="180" x2="238" y2="180" stroke="var(--on-surface,#17181a)" stroke-width="2"/>
+  <circle cx="232" cy="180" r="5" fill="var(--on-surface,#17181a)"/>
+  <!-- labels left/right -->
+  <text x="222" y="82" text-anchor="end" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ইমিটর (E)</text>
+  <text x="222" y="100" text-anchor="end" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>মাঝারি · সর্বাধিক ডোপিং</text>
+  <text x="222" y="116" text-anchor="end" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>চার্জ নিঃসরণ · সম্মুখী বায়াস</text>
+  <text x="446" y="112" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বেস (B)</text>
+  <text x="446" y="130" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>সবচেয়ে ছোট ও পাতলা · স্বল্প ডোপিং</text>
+  <text x="446" y="146" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>চার্জ প্রবাহ নিয়ন্ত্রণ করে</text>
+  <text x="222" y="184" text-anchor="end" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>কালেক্টর (C)</text>
+  <text x="222" y="202" text-anchor="end" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>সবচেয়ে বড় · মাঝারি ডোপিং</text>
+  <text x="222" y="218" text-anchor="end" fill="var(--on-surface-variant,#56585c)" font-size="11.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>চার্জ সংগ্রহ · বিপরীত বায়াস</text>
+  <!-- formula strip -->
+  <rect x="120" y="286" width="440" height="40" rx="8" fill="var(--surface-container,#f1efe8)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="340" y="312" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>IE = IB + IC &nbsp;·&nbsp; α = IC / IE &nbsp;·&nbsp; β = IC / IB</text>
+  <text x="340" y="352" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>বিবর্ধক (Amplifier) ও সুইচ হিসেবে কাজ করে · আবিষ্কার ১৯৪৭: বার্ডিন, ব্র্যাটেইন ও শকলি · সর্বাধিক ব্যবহৃত: MOSFET</text>
+</svg>
+<p class="sci-fig-cap" style="margin:8px 4px 0;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13px;color:var(--on-surface-variant,#56585c);text-align:center;">বেস সবচেয়ে পাতলা অঞ্চল; n-p-n ট্রানজিস্টরের “p” অংশটিই ভিত্তি (Base)</p></div>
+<!-- Interactive Transistor Current & Gain Calculator -->
+      <div class="interactive-panel">
+        <div class="interactive-header">
+          <div>
+            <h3 class="subhead" style="margin:0;">ইন্টারেক্টিভ ট্রানজিস্টর গাণিতিক ক্যালকুলেটর</h3>
+            <span class="dossier-meta">সূত্র: I<sub>E</sub> = I<sub>B</sub> + I<sub>C</sub> · α = I<sub>C</sub>/I<sub>E</sub> · β = I<sub>C</sub>/I<sub>B</sub> · β = α/(1−α)</span>
+          </div>
+          <button type="button" class="btn" onclick="resetTransistorCalc()">নোটের উদাহরণ লোড করুন (I<sub>E</sub>=10, I<sub>B</sub>=0.2)</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="field-group">
+            <label class="field-label" for="calc-ie">ইমিটর কারেন্ট I<sub>E</sub> (mA)</label>
+            <input type="number" step="0.1" min="0.2" max="500" id="calc-ie" class="field-input" value="10" oninput="updateTransistorCalc()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="calc-ib">বেস কারেন্ট I<sub>B</sub> (mA)</label>
+            <input type="number" step="0.01" min="0.01" max="50" id="calc-ib" class="field-input" value="0.2" oninput="updateTransistorCalc()">
+          </div>
+        </div>
+
+        <div id="calc-error-msg" style="color: var(--error); font-weight: 600; margin-top: var(--space-sm); display: none;"></div>
+
+        <div class="calc-output-grid">
+          <div class="calc-out-box">
+            <div class="calc-out-label">কালেক্টর কারেন্ট (I<sub>C</sub> = I<sub>E</sub> − I<sub>B</sub>)</div>
+            <div class="calc-out-val" id="out-ic">৯.৮০ mA</div>
+          </div>
+          <div class="calc-out-box">
+            <div class="calc-out-label">কমন বেস গেইন (α = I<sub>C</sub> / I<sub>E</sub>)</div>
+            <div class="calc-out-val" id="out-alpha">০.৯৮০০</div>
+          </div>
+          <div class="calc-out-box">
+            <div class="calc-out-label">কমন ইমিটর গেইন (β = I<sub>C</sub> / I<sub>B</sub>)</div>
+            <div class="calc-out-val" id="out-beta">৪৯.০০</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <p class="callout-title">সংশোধন — ক্লাস-এ (Class A) অ্যামপ্লিফায়ারের কার্যক্ষমতা ও জার্মেনিয়াম/সিলিকন</p>
+        <p><strong>১) অ্যামপ্লিফায়ার সংশোধন:</strong> ক্লাস-এ অ্যামপ্লিফায়ারের কার্যক্ষমতা সবচেয়ে বেশি (প্রায় ৯০%) নয়, বরং <strong>সবচেয়ে কম</strong> (তাত্ত্বিক সর্বোচ্চ <span class="bn-num">৫০%</span>, বাস্তবে <span class="bn-num">২০–৩০%</span>); এর সুবিধা হলো সর্বনিম্ন বিকৃতি ও সর্বোচ্চ রৈখিকতা। প্রায় <strong><span class="bn-num">৯০%</span> বা তার বেশি</strong> দক্ষতা পাওয়া যায় <strong>ক্লাস-সি ও ক্লাস-ডি</strong> অ্যামপ্লিফায়ারে।<br>
+        <strong>২) উপাদান টীকা:</strong> প্রথম দিকের ট্রানজিস্টরগুলো <strong>জার্মেনিয়াম</strong> দিয়ে তৈরি হতো, তবে আধুনিক ট্রানজিস্টরে প্রধানত <strong>সিলিকন</strong> ব্যবহৃত হয় (বেশি তাপমাত্রায় স্থিতিশীল ও সস্তা)।</p>
+      </div>
+
+      <!-- Searchable Key Facts Table for Tab 3 -->
+      <div class="card">
+        <h3 class="card-title">মূল তথ্য সারণি — ট্রানজিস্টর ও অ্যামপ্লিফায়ার</h3>
+        <div class="table-toolbar">
+          <div class="field-group search-box-wrap">
+            <label class="field-label" for="search-transistor">এই অধ্যায়ের তথ্য খুঁজুন</label>
+            <input type="search" id="search-transistor" class="field-input" placeholder="যেমন: MOSFET, BJT, আলফা, বিটা, ক্লাস D..." oninput="filterFactsTable('transistor', this.value)">
+          </div>
+          <span class="table-count" id="count-transistor"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="facts-table" id="table-transistor">
+            <thead>
+              <tr>
+                <th>বিষয় / শ্রেণি</th>
+                <th>বৈশিষ্ট্য / মান</th>
+                <th>কাজ ও পরীক্ষার তথ্য</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-transistor"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>ট্রানজিস্টরের ধরন: n-p-n, p-n-p, BJT, FET ও UJT</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <ul class="clean-list">
+              <li><strong>n-p-n ট্রানজিস্টর:</strong> একটি p-টাইপ স্তরের উভয় পাশে দুটি n-টাইপ স্তর; প্রধান চার্জ বাহক <strong>ইলেকট্রন</strong>।</li>
+              <li><strong>p-n-p ট্রানজিস্টর:</strong> একটি n-টাইপ স্তরের উভয় পাশে দুটি p-টাইপ স্তর; প্রধান চার্জ বাহক <strong>হোল</strong>।</li>
+              <li><strong>BJT (Bipolar Junction Transistor):</strong> হোল ও ইলেকট্রন উভয়ই বিদ্যুৎ পরিবহনে অংশ নেয়।</li>
+              <li><strong>FET (Field Effect Transistor):</strong> একে unipolar transistor বলে — শুধু এক ধরনের বাহক (ইলেকট্রন বা হোল) অংশ নেয়। <strong>MOSFET</strong> সর্বাধিক ব্যবহৃত।</li>
+              <li><strong>UJT (Uni Junction Transistor):</strong> একটিমাত্র জাংশনবিশিষ্ট ট্রানজিস্টর।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: IC & MICROPROCESSOR ==================== -->
+    <section id="tab-ic" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-ic">
+      <div class="section-head">
+        <span class="section-kicker">অধ্যায় ০৪</span>
+        <h2 class="section-title">সমন্বিত বর্তনী (IC), মাইক্রোপ্রসেসর ও প্রদর্শন প্রযুক্তি</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>সিলিকন চিপের ওপর অসংখ্য ট্রানজিস্টর, ডায়োড, রেজিস্টর ও ক্যাপাসিটর একত্রিত করে তৈরি হয় আইসি (IC); আর একটি VLSI আইসি চিপই হলো কম্পিউটারের মস্তিষ্ক বা মাইক্রোপ্রসেসর।</span>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">পরীক্ষায় আসে — আইসি ও মাইক্রোপ্রসেসর</p>
+        <p><strong>IC (Integrated Circuit)</strong>-এর মূল উপাদান <strong>সিলিকন (Si)</strong>। ১৯৫৮ সালে <strong>জ্যাক কিলবি</strong> প্রথম IC তৈরি করেন এবং ১৯৫৯ সালে <strong>রবার্ট নয়েস</strong> সিলিকনভিত্তিক IC উদ্ভাবন করেন। ১৯৭১ সালে ইন্টেল প্রথম মাইক্রোপ্রসেসর <strong>Intel 4004</strong> তৈরি করে। ডিজিটাল ঘড়ি ও ক্যালকুলেটরে কালো বর্ণের লেখা ফোটে <strong>LCD (Liquid Crystal Display)</strong>-এর ভিত্তিতে (২৬তম ও ১৫তম বিসিএস)।</p>
+      </div>
+
+      <div class="card-grid-2">
+        <article class="card">
+          <h3 class="card-title">সমন্বিত বর্তনী (IC) — মূল বৈশিষ্ট্য</h3>
+          <ul class="clean-list">
+            <li><strong>পূর্ণরূপ:</strong> Integrated Circuit (সমন্বিত বর্তনী)।</li>
+            <li><strong>পার্থক্য:</strong> স্বতন্ত্র সার্কিটের (discrete circuit) উপাদান পৃথক করা যায়, কিন্তু IC-র উপাদান পৃথক করা যায় না।</li>
+            <li><strong>সুবিধা:</strong> আকারে ছোট, ওজনে হালকা, নির্ভরযোগ্যতা বেশি, কম বিদ্যুৎ খরচ, ব্যাপক উৎপাদনে সস্তা।</li>
+            <li><strong>প্রকারভেদ (ডিভাইস অনুযায়ী):</strong> বাইপোলার আইসি (ইলেকট্রন ও হোল উভয়ে চলে) ও ইউনিপোলার আইসি (FET/MOSFET — এক ধরনের বাহক)।</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">মাইক্রোপ্রসেসর ও LCD ডিসপ্লে</h3>
+          <ul class="clean-list">
+            <li><strong>মাইক্রোপ্রসেসর:</strong> একক <strong>VLSI</strong> সিলিকন চিপ; মাইক্রোকম্পিউটারের CPU বা মস্তিষ্ক।</li>
+            <li><strong>প্রথম মাইক্রোপ্রসেসর:</strong> ইন্টেল ৪০০৪ (Intel 4004), আমেরিকার ইন্টেল কোম্পানি, <strong>১৯৭১ সাল</strong>।</li>
+            <li><strong>গঠন উপাদান (ব্লক):</strong> ALU, Control Unit, Register Array, Memory Unit, Input ও Output।</li>
+            <li><strong>LCD:</strong> Liquid Crystal Display — তরল স্ফটিক পদার্থ, বিদ্যুৎপ্রবাহের মাধ্যমে ডিজিটাল ঘড়ি ও ক্যালকুলেটরে কালো বর্ণ প্রদর্শন করে।</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- IC Microprocessor Architecture SVG -->
+      <div class="interactive-panel">
+        <div class="interactive-header">
+          <h3 class="subhead" style="margin:0;">মাইক্রোপ্রসেসর স্থাপত্য ব্লক চিত্র (উৎস চিত্র ৫ অনুযায়ী)</h3>
+          <span class="dossier-meta">VLSI চিপের অভ্যন্তরীণ অংশসমূহ</span>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 720 190" role="img" aria-label="মাইক্রোপ্রসেসরের ব্লক ডায়াগ্রাম">
+            <!-- Input -->
+            <rect x="25" y="65" width="110" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="80" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">Input</text>
+            <line x1="135" y1="92" x2="180" y2="92" stroke="var(--primary)" stroke-width="2.5"/>
+
+            <!-- Microprocessor Outer Box -->
+            <rect x="180" y="15" width="360" height="160" rx="8" fill="var(--callout-bg)" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="360" y="37" text-anchor="middle" font-size="14" font-weight="700" fill="var(--secondary)">Microprocessor (CPU)</text>
+
+            <!-- ALU -->
+            <rect x="200" y="52" width="145" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="1.5"/>
+            <text x="272" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">ALU</text>
+
+            <!-- Register Array -->
+            <rect x="375" y="52" width="145" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+            <text x="447" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Register Array</text>
+
+            <!-- Control Unit -->
+            <rect x="200" y="112" width="145" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="1.5"/>
+            <text x="272" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Control Unit</text>
+
+            <!-- Memory Unit -->
+            <rect x="375" y="112" width="145" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1.5"/>
+            <text x="447" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-surface)">Memory Unit</text>
+
+            <!-- Output -->
+            <line x1="540" y1="92" x2="585" y2="92" stroke="var(--primary)" stroke-width="2.5"/>
+            <rect x="585" y="65" width="110" height="54" rx="6" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="640" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-surface)">Output</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Searchable Key Facts Table for Tab 4 -->
+      <div class="card">
+        <h3 class="card-title">মূল তথ্য সারণি — IC শ্রেণিবিভাগ (SSI থেকে ULSI) ও মাইক্রোপ্রসেসর</h3>
+        <div class="table-toolbar">
+          <div class="field-group search-box-wrap">
+            <label class="field-label" for="search-ic">এই অধ্যায়ের তথ্য খুঁজুন</label>
+            <input type="search" id="search-ic" class="field-input" placeholder="যেমন: VLSI, কিলবি, নয়েস, ইন্টেল, LCD..." oninput="filterFactsTable('ic', this.value)">
+          </div>
+          <span class="table-count" id="count-ic"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="facts-table" id="table-ic">
+            <thead>
+              <tr>
+                <th>শ্রেণি / বিষয়</th>
+                <th>পূর্ণরূপ / তথ্য</th>
+                <th>ট্রানজিস্টরের সংখ্যা / বিবরণ</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-ic"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>আইসি আবিষ্কারের সাল ও বাণিজ্যিক ব্যবহার নিয়ে সূক্ষ্ম সংশোধন</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <p>কোনো কোনো নোট/পিডিএফে ১৯৬০ সালকে আইসি আবিষ্কারের বছর বলা হলেও প্রকৃত তথ্য হলো: <strong>১৯৫৮ সালে জ্যাক কিলবি</strong> (টেক্সাস ইনস্ট্রুমেন্টসে) প্রথম ইন্টিগ্রেটেড সার্কিট তৈরি করেন এবং <strong>১৯৫৯ সালে রবার্ট নয়েস</strong> সিলিকনভিত্তিক আইসি তৈরি করেন। <strong>১৯৬০ সাল</strong> থেকে আইসির বাণিজ্যিক ব্যবহার শুরু হয়। কিলবি ও নয়েস উভয়েই “IC-এর জনক” হিসেবে স্বীকৃত।</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: POWER, DEVICES & BCS ==================== -->
+    <section id="tab-power" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-power">
+      <div class="section-head">
+        <span class="section-kicker">অধ্যায় ০৫</span>
+        <h2 class="section-title">পাওয়ার ব্যাকআপ, ট্রান্সফরমার, দৈনন্দিন যন্ত্র ও বিসিএস প্রশ্নব্যাংক</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>ট্রান্সফরমার পারস্পরিক আবেশে কেবল AC ভোল্টেজ বদলায়; অপটিক্যাল ফাইবার পূর্ণ অভ্যন্তরীণ প্রতিফলনে কাজ করে এবং রঙিন CRT টিভি থেকে ক্ষতিকর এক্স-রে নির্গত হয়।</span>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">পরীক্ষায় আসে — যন্ত্রপাতি ও রূপান্তর</p>
+        <p>ডায়নামো যান্ত্রিক শক্তিকে বিদ্যুৎ শক্তিতে রূপান্তর করে (ফ্যারাডের তাড়িৎচৌম্বক আবেশ নীতি), আর বৈদ্যুতিক মোটর তড়িৎ শক্তিকে যান্ত্রিক শক্তিতে রূপান্তর করে। রঙিন টেলিভিশন থেকে ক্ষতিকর <strong>রঞ্জন রশ্মি (এক্স-রে)</strong> বের হয় (৩০তম বিসিএস)।</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">পাওয়ার ব্যাকআপ ও সুরক্ষা</h3>
+          <ul class="clean-list">
+            <li><strong>ভোল্টেজ স্ট্যাবিলাইজার:</strong> ইনপুট ভোল্টেজের হ্রাস-বৃদ্ধি সত্ত্বেও আউটপুটে স্থির ভোল্টেজ রাখে।</li>
+            <li><strong>আইপিএস (IPS):</strong> বাংলাদেশে প্রচলিত নাম "Instant Power Supply" (আন্তর্জাতিকভাবে ইনভার্টার/UPS); ইনভার্টার দিয়ে ব্যাটারির DC-কে AC করে।</li>
+            <li><strong>ইউপিএস (UPS):</strong> Uninterruptible Power Supply; সুইচিং টাইম প্রায় শূন্য (কম্পিউটার রিবুট বা বন্ধ হওয়া আটকায় — Offline ও Online UPS)।</li>
+            <li><strong>ফিউজ ও সার্কিট ব্রেকার:</strong> ফিউজ তার টিন ও সীসার সংকর; বাড়ির সংযোগ সমান্তরালভাবে হয়।</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">সলিনয়েড, ডায়নামো ও ট্রান্সফরমার</h3>
+          <ul class="clean-list">
+            <li><strong>সলিনয়েড:</strong> সিলিন্ডারে পেঁচানো অন্তরিত তারের কুণ্ডলী; তড়িৎ প্রবাহে ভেতরে সুষম চৌম্বক ক্ষেত্র তৈরি হয়।</li>
+            <li><strong>ডায়নামো / জেনারেটর:</strong> যান্ত্রিক → বিদ্যুৎ শক্তি; আবিষ্কারক মাইকেল ফ্যারাডে।</li>
+            <li><strong>ট্রান্সফরমার:</strong> পারস্পরিক আবেশ নীতি; শুধু AC-তে কাজ করে। স্টেপ-আপ (<span class="bn-num">N<sub>S</sub> &gt; N<sub>P</sub></span>), স্টেপ-ডাউন (<span class="bn-num">N<sub>P</sub> &gt; N<sub>S</sub></span>)। সূত্র: <span class="bn-num">V<sub>P</sub>/V<sub>S</sub> = N<sub>P</sub>/N<sub>S</sub> = I<sub>S</sub>/I<sub>P</sub></span>।</li>
+          </ul>
+        </article>
+<!-- sci-visual: fig-transformer-59 -->
+<div class="sci-fig" id="fig-transformer-59" style="margin:18px 0;padding:14px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:10px;background:var(--surface-container-low,#ffffff);">
+<h3 style="margin:0 0 10px;font-family:'Noto Serif Bengali',serif;font-size:17px;font-weight:700;color:var(--secondary,#1f4e5f);text-align:center;">চিত্র: ট্রান্সফরমারের গঠন</h3>
+<svg viewBox="0 0 680 330" class="diagram-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ট্রান্সফরমারের গঠন-চিত্র" style="display:block;width:100%;max-width:680px;height:auto;margin:0 auto;">
+  <text x="340" y="26" text-anchor="middle" fill="var(--on-surface-variant,#56585c)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>ট্রান্সফরমার — পারস্পরিক আবেশ নীতি · শুধু AC-তে কাজ করে</text>
+  <!-- iron core -->
+  <path d="M 250 70 H 430 V 250 H 250 Z" fill="none" stroke="var(--data-1,#1f4e5f)" stroke-width="10"/>
+  <!-- primary coil loops (left limb) -->
+  <g fill="none" stroke="var(--data-2,#d99000)" stroke-width="3">
+    <path d="M 222 100 Q 278 100 278 118 Q 278 136 222 136"/>
+    <path d="M 222 142 Q 278 142 278 160 Q 278 178 222 178"/>
+    <path d="M 222 184 Q 278 184 278 202 Q 278 220 222 220"/>
+  </g>
+  <!-- secondary coil loops (right limb) -->
+  <g fill="none" stroke="var(--data-3,#2b6e52)" stroke-width="3">
+    <path d="M 458 100 Q 402 100 402 118 Q 402 136 458 136"/>
+    <path d="M 458 142 Q 402 142 402 160 Q 402 178 458 178"/>
+    <path d="M 458 184 Q 402 184 402 202 Q 402 220 458 220"/>
+  </g>
+  <!-- AC source -->
+  <circle cx="140" cy="160" r="26" fill="var(--surface-container-low,#ffffff)" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <text x="140" y="166" text-anchor="middle" fill="var(--data-1,#1f4e5f)" font-size="16" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>AC</text>
+  <line x1="166" y1="160" x2="222" y2="160" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <!-- load -->
+  <rect x="500" y="138" width="52" height="44" fill="var(--surface-container-low,#ffffff)" stroke="var(--data-3,#2b6e52)" stroke-width="2"/>
+  <text x="526" y="165" text-anchor="middle" fill="var(--data-3,#2b6e52)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>লোড</text>
+  <line x1="458" y1="160" x2="500" y2="160" stroke="var(--data-3,#2b6e52)" stroke-width="2"/>
+  <line x1="526" y1="182" x2="526" y2="230" stroke="var(--data-3,#2b6e52)" stroke-width="2"/>
+  <line x1="140" y1="186" x2="140" y2="230" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <line x1="140" y1="230" x2="526" y2="230" stroke="var(--data-1,#1f4e5f)" stroke-width="2"/>
+  <!-- labels -->
+  <text x="250" y="92" text-anchor="middle" fill="var(--data-2,#d99000)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>NP কুণ্ডলী</text>
+  <text x="430" y="92" text-anchor="middle" fill="var(--data-3,#2b6e52)" font-size="13" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>NS কুণ্ডলী</text>
+  <text x="140" y="120" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>VP · IP</text>
+  <text x="526" y="120" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>VS · IS</text>
+  <text x="340" y="66" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-weight="600" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>লোহার কোর</text>
+  <rect x="90" y="262" width="500" height="40" rx="8" fill="var(--surface-container,#f1efe8)" stroke="var(--outline-variant,#dedad0)" stroke-width="1.5"/>
+  <text x="340" y="288" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="14" font-weight="700" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>VP / VS = NP / NS = IS / IP</text>
+  <text x="340" y="320" text-anchor="middle" fill="var(--on-surface,#17181a)" font-size="12.5" font-family='Hind Siliguri','Noto Sans Bengali',sans-serif>স্টেপ-আপ: NS &gt; NP &nbsp;·&nbsp; স্টেপ-ডাউন: NP &gt; NS</text>
+</svg>
+</div>
+
+
+        <article class="card">
+          <h3 class="card-title">দৈনন্দিন ডিভাইস ও টেলিভিশন</h3>
+          <ul class="clean-list">
+            <li><strong>রাডার (RADAR):</strong> Radio Detection and Ranging — রেডিও তরঙ্গের প্রতিফলনে বস্তুর অবস্থান ও গতি নির্ণয়।</li>
+            <li><strong>ফ্যাক্স (FAX):</strong> Facsimile — টেলিফোন লাইনে ছবি/দলিলের অনুলিপি পাঠানো।</li>
+            <li><strong>অপটিক্যাল ফাইবার:</strong> আলোর <strong>পূর্ণ অভ্যন্তরীণ প্রতিফলন</strong> নীতিতে সংকেত প্রেরণ।</li>
+            <li><strong>টেলিভিশন:</strong> জন লগি বেয়ার্ড (১৯২৬); CRT টিভিতে ফসফর কোটিং ও লাল-সবুজ-নীল ৩টি ইলেকট্রন গান থাকে।</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Searchable Key Facts Table for Tab 5 -->
+      <div class="card">
+        <h3 class="card-title">মূল তথ্য সারণি — পাওয়ার ডিভাইস, যন্ত্র ও বিগত পরীক্ষার প্রশ্নোত্তর</h3>
+        <div class="table-toolbar">
+          <div class="field-group search-box-wrap">
+            <label class="field-label" for="search-power">তথ্য বা বিগত প্রশ্ন খুঁজুন</label>
+            <input type="search" id="search-power" class="field-input" placeholder="যেমন: বিসিএস, রাডার, এক্স-রে, ফিউজ, কমিউটেটর..." oninput="filterFactsTable('power', this.value)">
+          </div>
+          <span class="table-count" id="count-power"></span>
+        </div>
+        <div class="table-scroll">
+          <table class="facts-table" id="table-power">
+            <thead>
+              <tr>
+                <th>প্রশ্ন / ডিভাইস</th>
+                <th>সঠিক উত্তর / মূলনীতি</th>
+                <th>পরীক্ষার রেফারেন্স / টীকা</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-power"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+            <span>একই নোটবুকের স্থির-চলতড়িৎ ও এক্স-রে-তেজস্ক্রিয়তা থেকে সংযুক্ত বিগত প্রশ্ন</span>
+            <span class="accordion-icon" aria-hidden="true">▼</span>
+          </button>
+          <div class="accordion-body">
+            <ul class="clean-list">
+              <li><strong>জীবজগতের জন্য সবচেয়ে ক্ষতিকর রশ্মি:</strong> গামা রশ্মি (৩৬তম ও ২৮তম বিসিএস); গামা রশ্মি চার্জ নিরপেক্ষ।</li>
+              <li><strong>এক্স-রশ্মি আবিষ্কারক:</strong> রন্টজেন (রন্টজেন এক্সপোজারের একক); গোয়েন্দা বিভাগে X-রশ্মি ব্যবহৃত হয় (৩৫তম বিসিএস)।</li>
+              <li><strong>তেজস্ক্রিয়তার একক:</strong> বেকেরেল; পারমাণবিক চুল্লির জ্বালানি ইউরেনিয়াম (২৯তম বিসিএস); লৌহ তেজস্ক্রিয় নয় (২০তম বিসিএস)।</li>
+              <li><strong>ওহমের সূত্র ও রোধ:</strong> <span class="bn-num">V = IR</span>; রোধ দৈর্ঘ্যের সমানুপাতিক ও প্রস্থচ্ছেদের ব্যস্তানুপাতিক (মোটা তারের রোধ কম, চিকন তারের বেশি)। শ্রেণি সংযোগে তড়িৎ প্রবাহ এক এবং সমান্তরালে বিভব পার্থক্য এক থাকে।</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-flashcards">
+      <div class="section-head">
+        <span class="section-kicker">অনুশীলন ও স্মরণ</span>
+        <h2 class="section-title">ক্লিক-টু-ফ্লিপ ফ্ল্যাশকার্ড (প্রতি অধ্যায়ে ৩টি করে মোট ১৫টি)</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>কার্ডে ক্লিক করে উত্তর যাচাই করুন এবং শেখা শেষ হলে “আয়ত্ত হয়েছে” চিহ্ন দিন — আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে সংরক্ষিত থাকবে।</span>
+      </div>
+
+      <div class="flashcard-controls">
+        <div class="chips-row" role="group" aria-label="ফ্ল্যাশকার্ড অধ্যায় ফিল্টার">
+          <button type="button" class="nav-chip is-active" data-fc-filter="all" onclick="filterFlashcards('all', this)">সব (<span class="bn-num">১৫</span>)</button>
+          <button type="button" class="nav-chip" data-fc-filter="1" onclick="filterFlashcards('1', this)">অধ্যায় ১ (<span class="bn-num">৩</span>)</button>
+          <button type="button" class="nav-chip" data-fc-filter="2" onclick="filterFlashcards('2', this)">অধ্যায় ২ (<span class="bn-num">৩</span>)</button>
+          <button type="button" class="nav-chip" data-fc-filter="3" onclick="filterFlashcards('3', this)">অধ্যায় ৩ (<span class="bn-num">৩</span>)</button>
+          <button type="button" class="nav-chip" data-fc-filter="4" onclick="filterFlashcards('4', this)">অধ্যায় ৪ (<span class="bn-num">৩</span>)</button>
+          <button type="button" class="nav-chip" data-fc-filter="5" onclick="filterFlashcards('5', this)">অধ্যায় ৫ (<span class="bn-num">৩</span>)</button>
+        </div>
+        <button type="button" class="btn" onclick="resetFlashcards()">সব কার্ড রিসেট করুন</button>
+      </div>
+
+      <div class="flashcard-grid" id="flashcard-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 7: MCQ QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel" role="tabpanel" aria-labelledby="btn-tab-quiz">
+      <div class="section-head">
+        <span class="section-kicker">মূল্যায়ন পরীক্ষা</span>
+        <h2 class="section-title">বিসিএস মডেল এমসিকিউ কুইজ (৫ অধ্যায় × ৪ প্রশ্ন = ২০টি)</h2>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-tag">মূল কথা</span>
+        <span>প্রতিটি উত্তরের সাথে সাথেই সঠিকতা, উৎসভিত্তিক ব্যাখ্যা ও অধ্যায়ওয়ারি নম্বর বিশ্লেষণ দেখতে পাবেন।</span>
+      </div>
+
+      <div class="quiz-summary-bar">
+        <div>
+          <div class="stat-label">মোট ফলাফল ও অগ্রগতি</div>
+          <div class="stat-value" id="quiz-score-main">সঠিক: ০ / ২০ (উত্তরিত: ০)</div>
+        </div>
+        <div class="header-controls">
+          <button type="button" class="btn btn-accent" id="quiz-retry-btn" onclick="retryQuiz(this)">আবার চেষ্টা করি</button>
+        </div>
+      </div>
+
+      <div class="quiz-breakdown-grid" id="quiz-breakdown-grid" aria-label="অধ্যায়ভিত্তিক স্কোর বিশ্লেষণ"></div>
+
+      <div class="quiz-list" id="quiz-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>তথ্যসূত্র: সংযুক্ত পদার্থবিজ্ঞান ও ইলেকট্রনিক্স নোটবুক (স্থির ও চলতড়িৎ, ডায়োড, ট্রানজিস্টর ও আইসি অংশ)।</span>
+    <span>বিসিএস প্রস্তুতি সহায়িকা • সম্পূর্ণ বাংলা সংস্করণ</span>
+  </footer>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== BENGALI NUMBER HELPER ====================
+function toBn(val) {
+  const digits = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+  return String(val).replace(/[0-9]/g, function(d) {
+    return digits[Number(d)];
+  });
+}
+
+// ==================== FACTS DATA (STRICTLY GROUNDED IN SOURCES) ====================
+const FACTS_DATA = {
+  overview: [
+    { col1: `ইলেকট্রনিক্সের ভিত্তি`, col2: `অর্ধপরিবাহী (সেমিকন্ডাক্টর)`, col3: `কম ভোল্টেজ ও প্রধানত DC-তে কাজ করে` },
+    { col1: `সর্বোত্তম পরিবাহী`, col2: `রূপা (Ag)`, col3: `অন্যান্য: তামা (Cu), সোনা (Au), অ্যালুমিনিয়াম, লোহা, গ্রাফাইট` },
+    { col1: `তাপমাত্রার প্রভাব (পরিবাহী)`, col2: `তাপমাত্রা বাড়লে রোধ বাড়ে`, col3: `তড়িৎ পরিবাহিতা হ্রাস পায়` },
+    { col1: `তাপমাত্রার প্রভাব (অর্ধপরিবাহী)`, col2: `তাপমাত্রা বাড়লে রোধ কমে`, col3: `তড়িৎ পরিবাহিতা বৃদ্ধি পায় (বিসিএসের নিয়মিত প্রশ্ন)` },
+    { col1: `বিশুদ্ধ পানি বনাম সাধারণ পানি`, col2: `বিশুদ্ধ পানি অপরিবাহী`, col3: `আয়নযুক্ত অশুদ্ধ সাধারণ পানি দুর্বলভাবে তড়িৎ পরিবহন করে` },
+    { col1: `নিষিদ্ধ শক্তি ব্যবধান (Eg)`, col2: `পরিবাহী: ০ eV · অন্তরক: ≥ ৫ eV`, col3: `অর্ধপরিবাহী: ≈ ১ eV (সিলিকন ১.১ eV, জার্মেনিয়াম ০.৬৭ eV)` },
+    { col1: `হোল ও ইলেকট্রনের আধান`, col2: `১.৬ × ১০⁻¹⁹ কুলম্ব`, col3: `ইলেকট্রন ঋণাত্মক, হোল ধনাত্মক; বিশুদ্ধ সেমিকন্ডাক্টরে সংখ্যা সমান` },
+    { col1: `ইলেকট্রনিক্স পদ্ধতি (৩টি)`, col2: `অ্যানালগ, ডিজিটাল, মিশ্র (Hybrid)`, col3: `ডিজিটাল (০ ও ১) অধিক দূরত্বে প্রেরণের জন্য উত্তম` },
+    { col1: `এডিসন ক্রিয়া ও ভ্যাকুয়াম টিউব`, col2: `১৮৮৩ এডিসন ক্রিয়া · ১৯০৪ ডায়োড`, col3: `১৯০৬ ডি ফরেস্টের ট্রায়োড (গ্রিডসহ, অ্যাম্প্লিফায়ার)` }
+  ],
+  diode: [
+    { col1: `ডোপিং (Doping)`, col2: `১ কোটি পরমাণুতে ~১টি অপদ্রব্য`, col3: `পরিবাহিতা বহুগুণ বাড়ানোর প্রক্রিয়া (বহিরাগত অর্ধপরিবাহী)` },
+    { col1: `n-টাইপ সেমিকন্ডাক্টর`, col2: `পঞ্চযোজী মৌল (P, As, Sb, Bi)`, col3: `মেজরিটি: ইলেকট্রন · মাইনরিটি: হোল` },
+    { col1: `p-টাইপ সেমিকন্ডাক্টর`, col2: `ত্রিযোজী মৌল (B, Al, Ga, In)`, col3: `মেজরিটি: হোল · মাইনরিটি: ইলেকট্রন (বিটিআরসি ২১)` },
+    { col1: `ডায়োডের প্রান্ত ও শব্দতত্ত্ব`, col2: `অ্যানোড (+) ও ক্যাথোড (−)`, col3: `গ্রিক "di" (দুই) + "ode" (পথ); কেবল একমুখী প্রবাহ দেয়` },
+    { col1: `সম্মুখী বায়াস (Forward Bias)`, col2: `p-প্রান্তে (+), n-প্রান্তে (−)`, col3: `ডিপ্লিশন স্তর সরু হয়, রোধ কমে, বিদ্যুৎ প্রবাহিত হয়` },
+    { col1: `বিমুখী বায়াস (Reverse Bias)`, col2: `p-প্রান্তে (−), n-প্রান্তে (+)`, col3: `ডিপ্লিশন স্তর প্রশস্ত হয়, প্রবাহ বন্ধ থাকে (ক্ষুদ্র লিকেজ ছাড়া)` },
+    { col1: `ব্যারিয়ার পটেনশিয়াল / নী ভোল্টেজ`, col2: `সিলিকন: ~০.৭ V · জার্মেনিয়াম: ~০.৩ V`, col3: `নী ভোল্টেজ: সিলিকন ০.৭ V, জার্মেনিয়াম ~০.২ V; গতীয় রোধ r = ΔV/ΔI` },
+    { col1: `রেকটিফায়ার (Rectifier)`, col2: `AC-কে DC-তে রূপান্তর করে`, col3: `৪০তম ও ৩২তম বিসিএস; Half-wave দক্ষতা ৪০.৬%, Full-wave ৮১.২%` },
+    { col1: `জিনার ডায়োড (Zener Diode)`, col2: `বিপরীত বায়াসে ব্রেকডাউন ভোল্টেজে কাজ`, col3: `ভোল্টেজ নিয়ন্ত্রক (Voltage Regulator) হিসেবে ব্যবহৃত` },
+    { col1: `LED ও ফটোডায়োড`, col2: `LED (সম্মুখ বায়াস) · ফটোডায়োড (আলো)`, col3: `LED ব্যাকলাইট (LCD) বা পিক্সেল (OLED); ফটোডায়োড অপটিক্যাল সেন্সরে` }
+  ],
+  transistor: [
+    { col1: `আবিষ্কার ও নোবেল`, col2: `১৯৪৭ (ঘোষণা ১৯৪৮), ১৯৫৬ নোবেল`, col3: `জন বার্ডিন, ওয়াল্টার ব্র্যাটেইন ও উইলিয়াম শকলি` },
+    { col1: `ইমিটর / নিঃসারক (E)`, col2: `মাঝারি আকার, সর্বাধিক ডোপিং`, col3: `চার্জ ক্যারিয়ার নিঃসরণ করে (সর্বদা সম্মুখী বায়াস)` },
+    { col1: `বেস / পীঠ / ভূমি (B)`, col2: `সবচেয়ে ছোট ও পাতলা, স্বল্প ডোপিং`, col3: `চার্জ প্রবাহ নিয়ন্ত্রণ করে (বিটিআরসি ২১, আরইবি ২১)` },
+    { col1: `কালেক্টর / সংগ্রাহক (C)`, col2: `সবচেয়ে বড় আকার, মাঝারি ডোপিং`, col3: `চার্জ সংগ্রহ করে (বেইস-কালেক্টর বিপরীত বায়াস)` },
+    { col1: `কারেন্ট সমীকরণ ও উদাহরণ`, col2: `IE = IB + IC · IC = IE − IB`, col3: `IE=10 mA, IB=0.2 mA হলে IC = 9.8 mA` },
+    { col1: `কারেন্ট গেইন α ও β`, col2: `α = IC/IE (০.৯৫–০.৯৯) · β = IC/IB (২০–৫০০)`, col3: `β = α/(1−α) অথবা α = β/(1+β)` },
+    { col1: `প্রধান ব্যবহার ও প্রকারভেদ`, col2: `অ্যামপ্লিফায়ার ও সুইচ (MOSFET সর্বাধিক)`, col3: `BJT (বাইপোলার), FET (ইউনিপোলার), UJT (এক জাংশন)` },
+    { col1: `অ্যামপ্লিফায়ার ক্লাস A ও B`, col2: `ক্লাস A: সর্বোচ্চ ৫০% (বাস্তবে ২০–৩০%)`, col3: `ক্লাস A সবচেয়ে কম বিকৃতি; ক্লাস B ৭৮.৫% (ক্রসওভার বিকৃতি)` },
+    { col1: `অ্যামপ্লিফায়ার ক্লাস AB, C, D`, col2: `AB: ৫০–৭৮.৫% · C: ~৯০% · D: ≥ ৯০%`, col3: `ক্লাস D সুইচিং পদ্ধতিতে চলে — সবচেয়ে বেশি কার্যক্ষম` }
+  ],
+  ic: [
+    { col1: `আইসি (IC) পূর্ণরূপ ও উপাদান`, col2: `Integrated Circuit (সমন্বিত বর্তনী)`, col3: `মূল উপাদান সিলিকন (Si); উপাদান পৃথক করা যায় না` },
+    { col1: `আইসি আবিষ্কারক`, col2: `জ্যাক কিলবি (১৯৫৮) ও রবার্ট নয়েস (১৯৫৯)`, col3: `১৯৬০ সাল থেকে বাণিজ্যিক ব্যবহার শুরু` },
+    { col1: `SSI (Small Scale)`, col2: `Small Scale Integration`, col3: `এক চিপে ১০-এর কম ট্রানজিস্টর` },
+    { col1: `MSI (Medium Scale)`, col2: `Medium Scale Integration`, col3: `এক চিপে ১০ থেকে ১০০টি ট্রানজিস্টর` },
+    { col1: `LSI (Large Scale)`, col2: `Large Scale Integration`, col3: `এক চিপে ১০০ থেকে ১০,০০০টি ট্রানজিস্টর` },
+    { col1: `VLSI (Very Large Scale)`, col2: `Very Large Scale Integration`, col3: `১০,০০০ থেকে ১০,০০,০০০ ট্রানজিস্টর; মাইক্রোপ্রসেসর একক VLSI চিপ` },
+    { col1: `ULSI (Ultra Large Scale)`, col2: `Ultra Large Scale Integration`, col3: `এক চিপে ১০ লক্ষের বেশি ট্রানজিস্টর` },
+    { col1: `প্রথম মাইক্রোপ্রসেসর`, col2: `ইন্টেল ৪০০৪ (Intel 4004), ১৯৭১`, col3: `মাইক্রোপ্রসেসরকে কম্পিউটারের মস্তিষ্ক বা CPU বলা হয়` },
+    { col1: `ডিজিটাল প্রদর্শন (LCD)`, col2: `Liquid Crystal Display`, col3: `ডিজিটাল ঘড়ি ও ক্যালকুলেটরে কালো লেখা (২৬তম ও ১৫তম বিসিএস)` }
+  ],
+  power: [
+    { col1: `সলিনয়েড (Solenoid)`, col2: `সিলিন্ডারে ঘন করে পেঁচানো অন্তরিত তার`, col3: `বিদ্যুৎ প্রবাহে শক্তিশালী তড়িৎ-চৌম্বক ও সুষম চৌম্বক ক্ষেত্র` },
+    { col1: `ডায়নামো / জেনারেটর`, col2: `যান্ত্রিক শক্তি → বিদ্যুৎ শক্তি`, col3: `আবিষ্কারক: মাইকেল ফ্যারাডে (তাড়িৎচৌম্বক আবেশ)` },
+    { col1: `বৈদ্যুতিক মোটর ও কমিউটেটর`, col2: `তড়িৎ শক্তি → যান্ত্রিক শক্তি`, col3: `ডিসি মোটরে কমিউটেটর ব্যবহৃত হয়` },
+    { col1: `ট্রান্সফরমার (AC যন্ত্র)`, col2: `পারস্পরিক আবেশ; VP/VS = NP/NS = IS/IP`, col3: `স্টেপ-আপ (NS > NP) · স্টেপ-ডাউন (NP > NS)` },
+    { col1: `স্ট্যাবিলাইজার, IPS ও UPS`, col2: `IPS: ব্যাটারির DC → AC · UPS: সুইচিং শূন্য`, col3: `স্ট্যাবিলাইজার আউটপুটে স্থির ভোল্টেজ বজায় রাখে` },
+    { col1: `রাডার (RADAR) ও ফ্যাক্স (FAX)`, col2: `Radio Detection and Ranging · Facsimile`, col3: `রাডার রেডিও তরঙ্গে অবস্থান/গতি মাপে; ফ্যাক্স দলিল পাঠায়` },
+    { col1: `অপটিক্যাল ফাইবার`, col2: `পূর্ণ অভ্যন্তরীণ প্রতিফলন নীতি`, col3: `অতি সূক্ষ্ম কাচতন্তু দিয়ে আলোর সংকেত প্রেরণ` },
+    { col1: `রঙিন টেলিভিশন ও CRT`, col2: `জন লগি বেয়ার্ড (১৯২৬); ৩টি ইলেকট্রন গান`, col3: `রঙিন টিভি থেকে ক্ষতিকর রঞ্জন রশ্মি (এক্স-রে) বের হয় (৩০তম বিসিএস)` },
+    { col1: `ফিউজ তার ও সার্কিট ব্রেকার`, col2: `টিন ও সীসার সংকর; সমান্তরাল বাড়ি সংযোগ`, col3: `অতিমাত্রায় প্রবাহ দুর্ঘটনা থেকে রক্ষায় সার্কিট ব্রেকার` }
+  ]
+};
+
+// ==================== FLASHCARDS DATA (15 CARDS: 3 PER SECTION) ====================
+const FLASHCARDS_DATA = [
+  { id: `fc1`, section: `1`, secName: `অধ্যায় ১: পরিবাহিতা`, q: `তাপমাত্রা বাড়ালে পরিবাহী ও অর্ধপরিবাহীর রোধে কী পরিবর্তন হয়?`, a: `তাপমাত্রা বাড়ালে পরিবাহীর রোধ বৃদ্ধি পায় (পরিবাহিতা কমে), কিন্তু অর্ধপরিবাহীর রোধ হ্রাস পায় (পরিবাহিতা বাড়ে)।` },
+  { id: `fc2`, section: `1`, secName: `অধ্যায় ১: ব্যান্ড তত্ত্ব`, q: `পরিবাহী, সিলিকন, জার্মেনিয়াম ও অন্তরকের নিষিদ্ধ শক্তি ব্যবধান (Eg) কত?`, a: `পরিবাহী: ০ eV (উপরিপাতন); সিলিকন: ~১.১ eV; জার্মেনিয়াম: ~০.৬৭ eV; অন্তরক: ≥ ৫ eV।` },
+  { id: `fc3`, section: `1`, secName: `অধ্যায় ১: পানি ও আধান`, q: `বিশুদ্ধ পানি কি তড়িৎ পরিবাহী? হোলের আধানের মান ও প্রকৃতি কী?`, a: `বিশুদ্ধ পানি অপরিবাহী; আয়নযুক্ত অশুদ্ধ সাধারণ পানি দুর্বল পরিবাহী। হোলের আধান ধনাত্মক ও মান ১.৬ × ১০⁻¹⁹ কুলম্ব।` },
+
+  { id: `fc4`, section: `2`, secName: `অধ্যায় ২: ডোপিং`, q: `n-টাইপ ও p-টাইপ অর্ধপরিবাহীতে কোন যোজ্যতার মৌল মেশানো হয় ও মেজরিটি বাহক কারা?`, a: `n-টাইপে পঞ্চযোজী (P, As, Sb, Bi) → মেজরিটি ইলেকট্রন। p-টাইপে ত্রিযোজী (B, Al, Ga, In) → মেজরিটি হোল।` },
+  { id: `fc5`, section: `2`, secName: `অধ্যায় ২: ডায়োড বায়াস`, q: `ডায়োডের অ্যানোড ও ক্যাথোড কোনটি? সম্মুখী ও বিমুখী বায়াসে ডিপ্লিশন স্তর কেমন হয়?`, a: `অ্যানোড (+) হলো p-প্রান্ত, ক্যাথোড (−) হলো n-প্রান্ত। সম্মুখী বায়াসে ডিপ্লিশন স্তর সরু হয়ে প্রবাহ চলে; বিমুখী বায়াসে প্রশস্ত হয়ে প্রবাহ বন্ধ থাকে।` },
+  { id: `fc6`, section: `2`, secName: `অধ্যায় ২: রেকটিফায়ার ও বিশেষ ডায়োড`, q: `Half-wave ও Full-wave রেকটিফায়ারের দক্ষতা কত? জিনার ডায়োডের প্রধান কাজ কী?`, a: `Half-wave দক্ষতা ~৪০.৬%, Full-wave ~৮১.২%। জিনার ডায়োড বিপরীত বায়াসে ভোল্টেজ নিয়ন্ত্রক (Voltage Regulator) হিসেবে ব্যবহৃত হয়।` },
+
+  { id: `fc7`, section: `3`, secName: `অধ্যায় ৩: ট্রানজিস্টর গঠন`, q: `ট্রানজিস্টরের তিনটি অংশের আকার ও ডোপিংয়ের তুলনা কী?`, a: `ইমিটর: মাঝারি আকার, সর্বাধিক ডোপিং; বেস: সবচেয়ে ছোট/পাতলা, স্বল্প ডোপিং; কালেক্টর: সবচেয়ে বড় আকার, মাঝারি ডোপিং।` },
+  { id: `fc8`, section: `3`, secName: `অধ্যায় ৩: কারেন্ট সূত্র`, q: `ট্রানজিস্টরের কারেন্ট সমীকরণ ও α, β-এর সম্পর্ক লেখো।`, a: `IE = IB + IC; α = IC/IE (০.৯৫–০.৯৯); β = IC/IB (২০–৫০০); β = α/(1−α) এবং α = β/(1+β)।` },
+  { id: `fc9`, section: `3`, secName: `অধ্যায় ৩: অ্যামপ্লিফায়ার`, q: `ক্লাস A ও ক্লাস D অ্যামপ্লিফায়ারের কার্যক্ষমতার মূল পার্থক্য কী?`, a: `ক্লাস A-র কার্যক্ষমতা সবচেয়ে কম (তাত্ত্বিক ৫০%, বাস্তবে ২০–৩০%) কিন্তু বিকৃতি সর্বনিম্ন; ক্লাস D সুইচিংয়ে চলে ও দক্ষতা ≥ ৯০% (সর্বাধিক)।` },
+
+  { id: `fc10`, section: `4`, secName: `অধ্যায় ৪: আইসি আবিষ্কার`, q: `IC-এর পূর্ণরূপ, আবিষ্কারকদ্বয় এবং মূল উপাদান কী?`, a: `Integrated Circuit; আবিষ্কারক জ্যাক কিলবি (১৯৫৮) ও রবার্ট নয়েস (১৯৫৯); মূল উপাদান সিলিকন (Si)।` },
+  { id: `fc11`, section: `4`, secName: `অধ্যায় ৪: IC শ্রেণিবিভাগ`, q: `SSI, MSI, LSI, VLSI ও ULSI-তে ট্রানজিস্টরের সংখ্যা কত?`, a: `SSI: <১০; MSI: ১০–১০০; LSI: ১০০–১০,০০০; VLSI: ১০,০০০–১০,০০,০০০; ULSI: ১০ লক্ষের বেশি।` },
+  { id: `fc12`, section: `4`, secName: `অধ্যায় ৪: মাইক্রোপ্রসেসর ও LCD`, q: `প্রথম মাইক্রোপ্রসেসর কোনটি ও কবে তৈরি হয়? ক্যালকুলেটরের কালো লেখা কিসে ফোটে?`, a: `ইন্টেল ৪০০৪ (Intel 4004), ১৯৭১ সালে। ডিজিটাল ঘড়ি ও ক্যালকুলেটরের কালো লেখা LCD-তে ফোটে।` },
+
+  { id: `fc13`, section: `5`, secName: `অধ্যায় ৫: ট্রান্সফরমার`, q: `ট্রান্সফরমার কোন নীতিতে ও কোন প্রবাহে কাজ করে? এর ভোল্টেজ-পাকসংখ্যা সূত্র কী?`, a: `পারস্পরিক আবেশ (Mutual Induction) নীতিতে শুধুমাত্র AC-তে কাজ করে। সূত্র: VP/VS = NP/NS = IS/IP।` },
+  { id: `fc14`, section: `5`, secName: `অধ্যায় ৫: পাওয়ার ব্যাকআপ`, q: `UPS ও IPS-এর মূল পার্থক্য কী? ফিউজ তার কিসের তৈরি?`, a: `UPS-এর সুইচিং টাইম প্রায় শূন্য (কম্পিউটার বন্ধ হওয়া আটকায়); IPS/ইনভার্টার ব্যাটারির DC-কে AC করে। ফিউজ তার টিন ও সীসার সংকর।` },
+  { id: `fc15`, section: `5`, secName: `অধ্যায় ৫: ডিভাইস ও টিভি`, q: `অপটিক্যাল ফাইবারের মূলনীতি ও রঙিন টিভি থেকে নির্গত ক্ষতিকর রশ্মির নাম কী?`, a: `অপটিক্যাল ফাইবার আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন নীতিতে কাজ করে। রঙিন টিভি থেকে রঞ্জন রশ্মি (এক্স-রে) নির্গত হয়।` }
+];
+
+// ==================== 20 MCQ QUIZ DATA (4 PER SECTION) ====================
+const QUIZ_DATA = [
+  // Section 1 (Q1-Q4)
+  {
+    id: `q1`, section: `1`, secName: `অধ্যায় ১: পরিবাহিতা`,
+    q: `তাপমাত্রা বাড়ালে সেমিকন্ডাক্টর (অর্ধপরিবাহী)-এর তড়িৎ পরিবাহিতা ও রোধের কী পরিবর্তন হয়?`,
+    options: [`রোধ বাড়ে ও পরিবাহিতা কমে`, `রোধ কমে ও তড়িৎ পরিবাহিতা বাড়ে`, `উভয়ই অপরিবর্তিত থাকে`, `সম্পূর্ণ অপরিবাহীতে পরিণত হয়`],
+    ans: 1,
+    exp: `তাপমাত্রা বাড়ালে পরিবাহীর রোধ বাড়ে, কিন্তু অর্ধপরিবাহী বা সেমিকন্ডাক্টরের রোধ হ্রাস পায় এবং তড়িৎ পরিবাহিতা বাড়ে।`
+  },
+  {
+    id: `q2`, section: `1`, secName: `অধ্যায় ১: পরিবাহিতা`,
+    q: `নিচের কোনটি সর্বোত্তম তড়িৎ পরিবাহী?`,
+    options: [`তামা (Cu)`, `সোনা (Au)`, `রূপা (Ag)`, `অ্যালুমিনিয়াম (Al)`],
+    ans: 2,
+    exp: `প্রদত্ত নোট অনুযায়ী রূপা (Ag) হলো সর্বোত্তম তড়িৎ পরিবাহী।`
+  },
+  {
+    id: `q3`, section: `1`, secName: `অধ্যায় ১: পরিবাহিতা`,
+    q: `ব্যান্ড তত্ত্ব অনুযায়ী সিলিকনের (Si) যোজন ব্যান্ড ও পরিবহন ব্যান্ডের মধ্যে নিষিদ্ধ শক্তি ব্যবধান প্রায় কত?`,
+    options: [`০ eV`, `০.৬৭ eV`, `১.১ eV`, `৫ eV`],
+    ans: 2,
+    exp: `সিলিকনের নিষিদ্ধ শক্তি ব্যবধান প্রায় ১.১ eV এবং জার্মেনিয়ামের প্রায় ০.৬৭ eV; অন্তরকের ক্ষেত্রে তা প্রায় ৫ eV বা বেশি।`
+  },
+  {
+    id: `q4`, section: `1`, secName: `অধ্যায় ১: পরিবাহিতা`,
+    q: `নিচের কোনটি অর্ধপরিবাহী (Semiconductor) নয়?`,
+    options: [`সিলিকন (Si)`, `জার্মেনিয়াম (Ge)`, `গ্যালিয়াম আর্সেনাইড (GaAs)`, `ইন্ডিয়াম (In)`],
+    ans: 3,
+    exp: `ইন্ডিয়াম একটি ত্রিযোজী ধাতু (ডোপিং অপদ্রব্য হিসেবে ব্যবহৃত হয়), অর্ধপরিবাহী নয়।`
+  },
+
+  // Section 2 (Q5-Q8)
+  {
+    id: `q5`, section: `2`, secName: `অধ্যায় ২: ডোপিং ও ডায়োড`,
+    q: `সিলিকনের সাথে কোন মৌল যোগ করলে তা p-টাইপ অর্ধপরিবাহীতে রূপান্তরিত হয়?`,
+    options: [`ফসফরাস (P)`, `বোরন (B)`, `আর্সেনিক (As)`, `অ্যান্টিমনি (Sb)`],
+    ans: 1,
+    exp: `p-টাইপ অর্ধপরিবাহী তৈরির জন্য ত্রিযোজী মৌল (বোরন, অ্যালুমিনিয়াম, গ্যালিয়াম, ইন্ডিয়াম) মেশানো হয়।`
+  },
+  {
+    id: `q6`, section: `2`, secName: `অধ্যায় ২: ডোপিং ও ডায়োড`,
+    q: `ডায়োড সবচেয়ে বেশি ব্যবহৃত হয় কোনটি হিসেবে?`,
+    options: [`ভোল্টেজ স্ট্যাবিলাইজার হিসেবে`, `অ্যামপ্লিফায়ার হিসেবে`, `রেকটিফায়ার হিসেবে`, `অসিলেটর হিসেবে`],
+    ans: 2,
+    exp: `৩২তম ও ৪০তম বিসিএসের তথ্য অনুযায়ী ডায়োড সবচেয়ে বেশি ব্যবহৃত হয় রেকটিফায়ার (AC-কে DC করার যন্ত্র) হিসেবে।`
+  },
+  {
+    id: `q7`, section: `2`, secName: `অধ্যায় ২: ডোপিং ও ডায়োড`,
+    q: `সিলিকন (Si) ডায়োডের ব্যারিয়ার পটেনশিয়াল বা নী (Knee) ভোল্টেজ প্রায় কত?`,
+    options: [`০.২ V`, `০.৩ V`, `০.৭ V`, `১.৫ V`],
+    ans: 2,
+    exp: `সিলিকন ডায়োডের ব্যারিয়ার পটেনশিয়াল/নী ভোল্টেজ প্রায় ০.৭ V এবং জার্মেনিয়াম ডায়োডের প্রায় ০.৩ V (নী ভোল্টেজ ০.২ V)।`
+  },
+  {
+    id: `q8`, section: `2`, secName: `অধ্যায় ২: ডোপিং ও ডায়োড`,
+    q: `বিপরীত বায়াসে নির্দিষ্ট ব্রেকডাউন ভোল্টেজে কাজ করে ভোল্টেজ নিয়ন্ত্রক (Voltage Regulator) হিসেবে কোনটি ব্যবহৃত হয়?`,
+    options: [`এলইডি (LED)`, `জিনার ডায়োড (Zener Diode)`, `ফটোডায়োড (Photodiode)`, `ভ্যাকুয়াম ট্রায়োড`],
+    ans: 1,
+    exp: `জিনার ডায়োড বিপরীত বায়াসে নির্দিষ্ট ব্রেকডাউন ভোল্টেজে কাজ করে এবং ভোল্টেজ নিয়ন্ত্রক হিসেবে ব্যবহৃত হয়।`
+  },
+
+  // Section 3 (Q9-Q12)
+  {
+    id: `q9`, section: `3`, secName: `অধ্যায় ৩: ট্রানজিস্টর`,
+    q: `একটি ট্রানজিস্টরের সবচেয়ে ছোট ও পাতলা অঞ্চল কোনটি?`,
+    options: [`ইমিটর (Emitter)`, `বেস (Base)`, `কালেক্টর (Collector)`, `জংশন স্তর`],
+    ans: 1,
+    exp: `ট্রানজিস্টরের মাঝখানের অংশ বেস (Base) সবচেয়ে ছোট, অত্যন্ত পাতলা ও স্বল্প ডোপিংযুক্ত। কালেক্টর সবচেয়ে বড়।`
+  },
+  {
+    id: `q10`, section: `3`, secName: `অধ্যায় ৩: ট্রানজিস্টর`,
+    q: `কোনো ট্রানজিস্টরের ইমিটর কারেন্ট IE = 10 mA এবং বেস কারেন্ট IB = 0.2 mA হলে কালেক্টর কারেন্ট IC কত হবে?`,
+    options: [`১০.২ mA`, `৯.৮ mA`, `৫.০ mA`, `২.০ mA`],
+    ans: 1,
+    exp: `সূত্র অনুযায়ী IE = IB + IC বা IC = IE − IB = 10 − 0.2 = 9.8 mA।`
+  },
+  {
+    id: `q11`, section: `3`, secName: `অধ্যায় ৩: ট্রানজিস্টর`,
+    q: `ইলেকট্রনিক সার্কিটে ট্রানজিস্টর প্রধানত কী কাজে ব্যবহৃত হয়?`,
+    options: [`এসি থেকে ডিসি করতে`, `বিবর্ধক (Amplifier) ও সুইচ হিসেবে`, `ভোল্টেজ স্টেপ-আপ করতে`, `আলো বিকিরণ করতে`],
+    ans: 1,
+    exp: `ট্রানজিস্টর দুর্বল তড়িৎ সংকেতকে বিবর্ধন করতে (Amplifier) এবং উচ্চগতির সুইচ (লজিক গেটের ভিত্তি) হিসেবে ব্যবহৃত হয়।`
+  },
+  {
+    id: `q12`, section: `3`, secName: `অধ্যায় ৩: ট্রানজিস্টর`,
+    q: `নিচের কোন শ্রেণির অ্যামপ্লিফায়ারের কার্যক্ষমতা সবচেয়ে বেশি (৯০% বা তার বেশি)?`,
+    options: [`ক্লাস-এ (Class A)`, `ক্লাস-বি (Class B)`, `ক্লাস-এবি (Class AB)`, `ক্লাস-ডি (Class D)`],
+    ans: 3,
+    exp: `ক্লাস-ডি অ্যামপ্লিফায়ার সুইচিং পদ্ধতিতে কাজ করে এবং এর দক্ষতা ৯০% বা তার বেশি (সর্বাধিক)। ক্লাস-এ-র দক্ষতা সবচেয়ে কম (২০–৩০%)।`
+  },
+
+  // Section 4 (Q13-Q16)
+  {
+    id: `q13`, section: `4`, secName: `অধ্যায় ৪: আইসি ও প্রসেসর`,
+    q: `১৯৫৮ সালে সর্বপ্রথম ইন্টিগ্রেটেড সার্কিট (IC) কে তৈরি করেন?`,
+    options: [`রবার্ট নয়েস`, `জ্যাক কিলবি`, `লি ডি ফরেস্ট`, `উইলিয়াম শকলি`],
+    ans: 1,
+    exp: `১৯৫৮ সালে জ্যাক কিলবি প্রথম IC তৈরি করেন; পরবর্তীতে ১৯৫৯ সালে রবার্ট নয়েস সিলিকনভিত্তিক IC উদ্ভাবন করেন।`
+  },
+  {
+    id: `q14`, section: `4`, secName: `অধ্যায় ৪: আইসি ও প্রসেসর`,
+    q: `একটি একক সিলিকন চিপে ১০,০০০ থেকে ১০,০০,০০০টি ট্রানজিস্টর থাকলে তাকে কোন শ্রেণির IC বলা হয়?`,
+    options: [`SSI`, `MSI`, `LSI`, `VLSI`],
+    ans: 3,
+    exp: `VLSI (Very Large Scale Integration)-তে প্রায় ১০,০০০ থেকে ১০,০০,০০০ ট্রানজিস্টর থাকে; ১০ লক্ষের বেশি হলে ULSI।`
+  },
+  {
+    id: `q15`, section: `4`, secName: `অধ্যায় ৪: আইসি ও প্রসেসর`,
+    q: `১৯৭১ সালে ইন্টেল কোম্পানি তৈরি বিশ্বের প্রথম মাইক্রোপ্রসেসর কোনটি?`,
+    options: [`ইন্টেল ৮০৮৬`, `ইন্টেল ৪০০৪`, `ইন্টেল পেন্টিয়াম`, `ইন্টেল ২০০২`],
+    ans: 1,
+    exp: `১৯৭১ সালে আমেরিকার ইন্টেল কোম্পানি সর্বপ্রথম ‘ইন্টেল ৪০০৪’ (Intel 4004) নামের মাইক্রোপ্রসেসর তৈরি করে।`
+  },
+  {
+    id: `q16`, section: `4`, secName: `অধ্যায় ৪: আইসি ও প্রসেসর`,
+    q: `ডিজিটাল ঘড়ি বা ক্যালকুলেটরে কালো বর্ণের যে লেখা ফুটে ওঠে, তা কিসের ভিত্তিতে তৈরি?`,
+    options: [`LED`, `LCD`, `CRT`, `OLED`],
+    ans: 1,
+    exp: `২৬তম ও ১৫তম বিসিএস অনুযায়ী ডিজিটাল ঘড়ি ও ক্যালকুলেটরের কালো লেখা LCD (Liquid Crystal Display)-এর ভিত্তিতে তৈরি।`
+  },
+
+  // Section 5 (Q17-Q20)
+  {
+    id: `q17`, section: `5`, secName: `অধ্যায় ৫: পাওয়ার ও যন্ত্র`,
+    q: `রঙিন টেলিভিশন থেকে কোন ক্ষতিকর রশ্মি বের হয়?`,
+    options: [`আলফা রশ্মি`, `বিটা রশ্মি`, `রঞ্জন রশ্মি (এক্স-রে)`, `অতিবেগুনি রশ্মি`],
+    ans: 2,
+    exp: `৩০তম বিসিএসের প্রশ্ন অনুযায়ী রঙিন টেলিভিশন (CRT) থেকে ক্ষতিকর রঞ্জন রশ্মি (এক্স-রে) বের হয়।`
+  },
+  {
+    id: `q18`, section: `5`, secName: `অধ্যায় ৫: পাওয়ার ও যন্ত্র`,
+    q: `অপটিক্যাল ফাইবার আলোর কোন নীতির ওপর ভিত্তি করে সংকেত প্রেরণ করে?`,
+    options: [`প্রতিসরণ`, `ব্যতিচার`, `অপবর্তন`, `পূর্ণ অভ্যন্তরীণ প্রতিফলন`],
+    ans: 3,
+    exp: `অপটিক্যাল ফাইবার অতি সূক্ষ্ম কাচতন্তুর মধ্য দিয়ে আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন (Total Internal Reflection) নীতিতে সংকেত প্রেরণ করে।`
+  },
+  {
+    id: `q19`, section: `5`, secName: `অধ্যায় ৫: পাওয়ার ও যন্ত্র`,
+    q: `স্টেপ-আপ ট্রান্সফরমার সম্পর্কে নিচের কোন তথ্যটি সঠিক?`,
+    options: [`NP > NS এবং এটি DC-তে কাজ করে`, `NS > NP এবং নিম্ন ভোল্টেজকে উচ্চ ভোল্টেজে রূপান্তর করে`, `ভোল্টেজ বাড়লে তড়িৎপ্রবাহও বাড়ে`, `স্ব-আবেশ নীতিতে চলে`],
+    ans: 1,
+    exp: `স্টেপ-আপ ট্রান্সফরমার পারস্পরিক আবেশে শুধু AC-তে কাজ করে এবং গৌণ কুণ্ডলীর পাকসংখ্যা বেশি (NS > NP) থাকায় নিম্ন ভোল্টেজকে উচ্চ ভোল্টেজে নেয়।`
+  },
+  {
+    id: `q20`, section: `5`, secName: `অধ্যায় ৫: পাওয়ার ও যন্ত্র`,
+    q: `আবাসিক বাড়ির বৈদ্যুতিক সংযোগ কীভাবে করা হয় এবং ফিউজ তার কোন কোন ধাতুর সংকর?`,
+    options: [`শ্রেণি সংযোগ; তামা ও দস্তা`, `সমান্তরাল সংযোগ; টিন ও সীসা`, `শ্রেণি সংযোগ; টিন ও লোহা`, `সমান্তরাল সংযোগ; অ্যালুমিনিয়াম ও নিকেল`],
+    ans: 1,
+    exp: `বাড়ির বৈদ্যুতিক সংযোগ সমান্তরালভাবে করা হয় (সব উপাদানে বিভব পার্থক্য এক থাকে) এবং ফিউজ তার টিন ও সীসার সংকর।`
+  }
+];
+
+// ==================== APP STATE ====================
+const appState = {
+  theme: `light`,
+  activeTab: `tab-overview`,
+  quizAnswers: {},
+  masteredCards: {},
+  fcFilter: `all`
+};
+
+// ==================== INITIALIZATION & SHIM API ====================
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+        if (saved.activeTab) appState.activeTab = saved.activeTab;
+        if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+        if (saved.masteredCards && typeof saved.masteredCards === `object`) appState.masteredCards = saved.masteredCards;
+        if (saved.fcFilter) appState.fcFilter = saved.fcFilter;
+      }
+    } catch (e) {
+      // Fallback safely to defaults
+    }
+  }
+
+  applyTheme(appState.theme);
+  renderAllFactsTables();
+  renderFlashcards();
+  renderQuiz();
+  updateHeaderStats();
+  switchTab(appState.activeTab, false, true);
+  setupScrollProgress();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+async function persistState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState({
+        theme: appState.theme,
+        activeTab: appState.activeTab,
+        quizAnswers: appState.quizAnswers,
+        masteredCards: appState.masteredCards,
+        fcFilter: appState.fcFilter
+      });
+    } catch (e) {
+      // Ignore persistence failures gracefully
+    }
+  }
+}
+
+// ==================== THEME TOGGLE ====================
+function applyTheme(theme) {
+  document.documentElement.setAttribute(`data-theme`, theme);
+  const btn = document.getElementById(`theme-toggle-btn`);
+  const icon = document.getElementById(`theme-toggle-icon`);
+  const label = document.getElementById(`theme-toggle-label`);
+  if (btn) btn.setAttribute(`aria-pressed`, theme === `dark` ? `true` : `false`);
+  if (icon) icon.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>';
+  if (label) label.textContent = theme === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === `dark` ? `light` : `dark`;
+  applyTheme(appState.theme);
+  persistState();
+}
+
+// ==================== SCROLL PROGRESS BAR ====================
+function setupScrollProgress() {
+  window.addEventListener(`scroll`, function() {
+    const fill = document.getElementById(`scroll-progress-fill`);
+    if (!fill) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+    fill.style.width = pct + `%`;
+  }, { passive: true });
+}
+
+// ==================== TAB & CHIP NAVIGATION ====================
+function switchTab(tabId, shouldScroll, skipPersist) {
+  const panels = document.querySelectorAll(`.tab-panel`);
+  const targetPanel = document.getElementById(tabId);
+  if (!targetPanel) return;
+
+  panels.forEach(function(p) {
+    p.classList.remove(`is-active`);
+  });
+  targetPanel.classList.add(`is-active`);
+
+  const tabBtns = document.querySelectorAll(`.tab-btn`);
+  tabBtns.forEach(function(b) {
+    const isMatch = b.getAttribute(`aria-controls`) === tabId;
+    b.setAttribute(`aria-selected`, isMatch ? `true` : `false`);
+  });
+
+  const chips = document.querySelectorAll(`.nav-chip[data-target-tab]`);
+  chips.forEach(function(c) {
+    if (c.getAttribute(`data-target-tab`) === tabId) {
+      c.classList.add(`is-active`);
+    } else {
+      c.classList.remove(`is-active`);
+    }
+  });
+
+  appState.activeTab = tabId;
+  if (!skipPersist) persistState();
+
+  if (shouldScroll) {
+    const mainEl = document.getElementById(`main-workspace`);
+    if (mainEl) {
+      mainEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+  }
+}
+
+// ==================== ACCORDIONS ====================
+function toggleAccordion(btn) {
+  if (!btn) return;
+  const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+  btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+  const body = btn.nextElementSibling;
+  if (body) {
+    if (expanded) {
+      body.classList.remove(`is-open`);
+    } else {
+      body.classList.add(`is-open`);
+    }
+  }
+}
+
+// ==================== DIODE BIAS SIMULATOR ====================
+function setDiodeBias(mode) {
+  const btnFwd = document.getElementById(`btn-bias-forward`);
+  const btnRev = document.getElementById(`btn-bias-reverse`);
+  const batLeft = document.getElementById(`svg-bat-left`);
+  const batRight = document.getElementById(`svg-bat-right`);
+  const depBox = document.getElementById(`svg-depletion-box`);
+  const depText = document.getElementById(`svg-depletion-text`);
+  const flowStatus = document.getElementById(`svg-flow-status`);
+  const desc = document.getElementById(`diode-bias-desc`);
+
+  if (!batLeft || !batRight || !depBox || !depText || !flowStatus || !desc) return;
+
+  if (mode === `forward`) {
+    if (btnFwd) btnFwd.classList.add(`btn-primary`);
+    if (btnRev) btnRev.classList.remove(`btn-primary`);
+    batLeft.textContent = `+`;
+    batLeft.setAttribute(`fill`, `var(--positive)`);
+    batRight.textContent = `−`;
+    batRight.setAttribute(`fill`, `var(--error)`);
+    depBox.setAttribute(`x`, `346`);
+    depBox.setAttribute(`width`, `28`);
+    depText.textContent = `ডিপ্লিশন স্তর: সরু (বিভব বাঁধা হ্রাস)`;
+    flowStatus.textContent = `অবস্থা: তড়িৎ প্রবাহিত হচ্ছে (রোধ কম, অ্যানোড → ক্যাথোড)`;
+    flowStatus.setAttribute(`fill`, `var(--positive)`);
+    desc.innerHTML = `<strong>সম্মুখী বায়াস:</strong> p-প্রান্তে (+) এবং n-প্রান্তে (−) যুক্ত করলে হোল ও ইলেকট্রন জংশনের দিকে ধাবিত হয়। ফলে ডিপ্লিশন স্তর সরু হয়, রোধ কমে যায় এবং তড়িৎ প্রবাহ চলে।`;
+  } else {
+    if (btnRev) btnRev.classList.add(`btn-primary`);
+    if (btnFwd) btnFwd.classList.remove(`btn-primary`);
+    batLeft.textContent = `−`;
+    batLeft.setAttribute(`fill`, `var(--error)`);
+    batRight.textContent = `+`;
+    batRight.setAttribute(`fill`, `var(--positive)`);
+    depBox.setAttribute(`x`, `315`);
+    depBox.setAttribute(`width`, `90`);
+    depText.textContent = `ডিপ্লিশন স্তর: প্রশস্ত (বিভব প্রাচীর বৃদ্ধি)`;
+    flowStatus.textContent = `অবস্থা: বিদ্যুৎ প্রবাহ বন্ধ (কেবল অতি ক্ষুদ্র লিকেজ প্রবাহ)`;
+    flowStatus.setAttribute(`fill`, `var(--error)`);
+    desc.innerHTML = `<strong>বিমুখী বায়াস:</strong> p-প্রান্তে (−) এবং n-প্রান্তে (+) যুক্ত করলে হোল ও ইলেকট্রন জংশন থেকে দূরে সরে যায়। ফলে ডিপ্লিশন স্তর প্রশস্ত হয় এবং তড়িৎ প্রবাহ বন্ধ থাকে।`;
+  }
+}
+
+// ==================== TRANSISTOR CALCULATOR ====================
+function updateTransistorCalc() {
+  const ieEl = document.getElementById(`calc-ie`);
+  const ibEl = document.getElementById(`calc-ib`);
+  const icOut = document.getElementById(`out-ic`);
+  const alphaOut = document.getElementById(`out-alpha`);
+  const betaOut = document.getElementById(`out-beta`);
+  const errEl = document.getElementById(`calc-error-msg`);
+  if (!ieEl || !ibEl || !icOut || !alphaOut || !betaOut || !errEl) return;
+
+  const ie = parseFloat(ieEl.value);
+  const ib = parseFloat(ibEl.value);
+
+  if (isNaN(ie) || isNaN(ib) || ie <= 0 || ib <= 0) {
+    errEl.textContent = `দয়া করে IE এবং IB-এর জন্য শূন্যের চেয়ে বড় বৈধ সংখ্যা দিন।`;
+    errEl.style.display = `block`;
+    return;
+  }
+  if (ib >= ie) {
+    errEl.textContent = `বেস কারেন্ট (IB) অবশ্যই ইমিটর কারেন্ট (IE)-এর চেয়ে কম হতে হবে, কারণ IE = IB + IC।`;
+    errEl.style.display = `block`;
+    return;
+  }
+
+  errEl.style.display = `none`;
+  const ic = ie - ib;
+  const alpha = ic / ie;
+  const beta = ic / ib;
+
+  icOut.textContent = toBn(ic.toFixed(2)) + ` mA`;
+  alphaOut.textContent = toBn(alpha.toFixed(4));
+  betaOut.textContent = toBn(beta.toFixed(2));
+}
+
+function resetTransistorCalc() {
+  const ieEl = document.getElementById(`calc-ie`);
+  const ibEl = document.getElementById(`calc-ib`);
+  if (ieEl) ieEl.value = `10`;
+  if (ibEl) ibEl.value = `0.2`;
+  updateTransistorCalc();
+}
+
+// ==================== SEARCHABLE KEY FACTS TABLES ====================
+const TABLE_HEADERS = {
+  overview: [`বিষয় / ধারণা`, `বৈশিষ্ট্য ও মান`, `উদাহরণ / পরীক্ষার তথ্য`],
+  diode: [`যন্ত্র / ধারণা`, `কার্যনীতি ও বায়াস`, `ব্যবহার ও গুরুত্বপূর্ণ মান`],
+  transistor: [`বিষয় / শ্রেণি`, `বৈশিষ্ট্য / মান`, `কাজ ও পরীক্ষার তথ্য`],
+  ic: [`শ্রেণি / বিষয়`, `পূর্ণরূপ / তথ্য`, `ট্রানজিস্টরের সংখ্যা / বিবরণ`],
+  power: [`প্রশ্ন / ডিভাইস`, `সঠিক উত্তর / মূলনীতি`, `পরীক্ষার রেফারেন্স / টীকা`]
+};
+
+function renderAllFactsTables() {
+  Object.keys(FACTS_DATA).forEach(function(sec) {
+    filterFactsTable(sec, ``);
+  });
+}
+
+function filterFactsTable(sec, query) {
+  const tbody = document.getElementById(`tbody-` + sec);
+  const countEl = document.getElementById(`count-` + sec);
+  if (!tbody) return;
+
+  const rows = FACTS_DATA[sec] || [];
+  const q = (query || ``).trim().toLowerCase();
+  const filtered = rows.filter(function(r) {
+    if (!q) return true;
+    return (r.col1 + ` ` + r.col2 + ` ` + r.col3).toLowerCase().indexOf(q) !== -1;
+  });
+
+  if (countEl) {
+    countEl.textContent = `মোট ` + toBn(filtered.length) + `টি তথ্য (সর্বমোট ` + toBn(rows.length) + `টি)`;
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3" class="table-empty">“${escapeHtml(query)}” এর সাথে মিল রয়েছে এমন কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</td></tr>`;
+    return;
+  }
+
+  const labels = TABLE_HEADERS[sec] || [`কলাম ১`, `কলাম ২`, `কলাম ৩`];
+  tbody.innerHTML = filtered.map(function(r) {
+    return `<tr>
+      <td data-label="${labels[0]}"><strong>${escapeHtml(r.col1)}</strong></td>
+      <td data-label="${labels[1]}">${escapeHtml(r.col2)}</td>
+      <td data-label="${labels[2]}">${escapeHtml(r.col3)}</td>
+    </tr>`;
+  }).join(``);
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+// ==================== FLASHCARDS ====================
+function renderFlashcards() {
+  const grid = document.getElementById(`flashcard-grid`);
+  if (!grid) return;
+
+  const filter = appState.fcFilter || `all`;
+  const cards = FLASHCARDS_DATA.filter(function(c) {
+    return filter === `all` || c.section === filter;
+  });
+
+  grid.innerHTML = cards.map(function(c) {
+    const mastered = !!appState.masteredCards[c.id];
+    return `<div class="flashcard-wrap">
+      <div class="flashcard" id="card-${c.id}" role="button" tabindex="0" aria-label="ফ্ল্যাশকার্ড উল্টাতে ক্লিক করুন: ${escapeHtml(c.q)}" onclick="flipCard('${c.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipCard('${c.id}');}">
+        <div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <div class="fc-meta">
+              <span>${escapeHtml(c.secName)}</span>
+              <span>প্রশ্ন</span>
+            </div>
+            <p class="fc-question">${escapeHtml(c.q)}</p>
+            <span class="fc-hint">উত্তর দেখতে কার্ডে ক্লিক করুন ↻</span>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="fc-meta">
+              <span>${escapeHtml(c.secName)}</span>
+              <span>সঠিক উত্তর</span>
+            </div>
+            <p class="fc-answer">${escapeHtml(c.a)}</p>
+            <button type="button" class="fc-master-btn ${mastered ? `is-mastered` : ``}" onclick="event.stopPropagation();toggleMasterCard('${c.id}')">
+              ${mastered ? `আয়ত্ত হয়েছে` : `আয়ত্ত হিসেবে চিহ্নিত করুন`}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join(``);
+
+  const chipEls = document.querySelectorAll(`.nav-chip[data-fc-filter]`);
+  chipEls.forEach(function(ch) {
+    if (ch.getAttribute(`data-fc-filter`) === filter) {
+      ch.classList.add(`is-active`);
+    } else {
+      ch.classList.remove(`is-active`);
+    }
+  });
+}
+
+function flipCard(id) {
+  const el = document.getElementById(`card-` + id);
+  if (el) el.classList.toggle(`is-flipped`);
+}
+
+function toggleMasterCard(id) {
+  if (appState.masteredCards[id]) {
+    delete appState.masteredCards[id];
+  } else {
+    appState.masteredCards[id] = true;
+  }
+  renderFlashcards();
+  updateHeaderStats();
+  persistState();
+}
+
+function filterFlashcards(sec, btn) {
+  appState.fcFilter = sec;
+  renderFlashcards();
+  persistState();
+}
+
+function resetFlashcards() {
+  appState.masteredCards = {};
+  renderFlashcards();
+  updateHeaderStats();
+  persistState();
+}
+
+// ==================== 20 MCQ QUIZ ====================
+
+    /* sci-quiz-pager: one question at a time (science lane) */
+    var quizPageIdx = 0;
+    var quizPageTotal = 20;
+    function sciQuizPager(total) {
+      quizPageTotal = total;
+      var prevDis = quizPageIdx <= 0 ? ' disabled' : '';
+      var nextDis = quizPageIdx >= total - 1 ? ' disabled' : '';
+      return '<div class="sci-quiz-pager" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">'
+        + '<button type="button" id="sci-quiz-prev-btn" onclick="quizPrevPage()"' + prevDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:1.5px solid var(--primary,#1f4e5f);background:transparent;color:var(--primary,#1f4e5f);cursor:pointer;">\u2190 \u0986\u0997\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8</button>'
+        + '<span style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;color:var(--on-surface,#17181a);">\u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 ' + toBn(quizPageIdx + 1) + ' / ' + toBn(total) + '</span>'
+        + '<button type="button" id="sci-quiz-next-btn" onclick="quizNextPage()"' + nextDis + ' style="font-family:\'Hind Siliguri\',\'Noto Sans Bengali\',sans-serif;font-size:15px;font-weight:700;padding:10px 16px;border-radius:8px;border:none;background:var(--primary,#1f4e5f);color:#ffffff;cursor:pointer;">\u09aa\u09b0\u09c7\u09b0 \u09aa\u09cd\u09b0\u09b6\u09cd\u09a8 \u2192</button></div>';
+    }
+    function quizPrevPage() { if (quizPageIdx > 0) { quizPageIdx--; renderQuiz(); } }
+    function quizNextPage() { if (quizPageIdx < quizPageTotal - 1) { quizPageIdx++; renderQuiz(); } }
+function renderQuiz() {
+  const listEl = document.getElementById(`quiz-list`);
+  if (!listEl) return;
+
+  const optPrefixes = [`ক`, `খ`, `গ`, `ঘ`];
+        var _qList = QUIZ_DATA;
+      if (quizPageIdx >= _qList.length) quizPageIdx = _qList.length - 1;
+      if (quizPageIdx < 0) quizPageIdx = 0;
+      var _qItem = _qList[quizPageIdx];
+      listEl.innerHTML = (function(item, idx) {
+    const userChoice = appState.quizAnswers[item.id];
+    const hasAnswered = typeof userChoice === `number`;
+    const isCorrect = hasAnswered && userChoice === item.ans;
+
+    const optionsHtml = item.options.map(function(opt, oIdx) {
+      let cls = `quiz-opt`;
+      if (hasAnswered) {
+        if (oIdx === item.ans) cls += ` is-correct`;
+        else if (oIdx === userChoice) cls += ` is-wrong`;
+      }
+      return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="answerQuiz('${item.id}', ${oIdx})">
+        <span class="bn-num" style="font-weight:700;">${optPrefixes[oIdx]})</span>
+        <span>${escapeHtml(opt)}</span>
+      </button>`;
+    }).join(``);
+
+    const feedbackHtml = hasAnswered
+      ? `<div class="quiz-feedback ${isCorrect ? `is-right` : `is-wrong`}">
+          <strong>${isCorrect ? `সঠিক উত্তর!` : `ভুল উত্তর। সঠিক উত্তর: ${optPrefixes[item.ans]}) ${escapeHtml(item.options[item.ans])}`}</strong><br>
+          <span>${escapeHtml(item.exp)}</span>
+        </div>`
+      : ``;
+
+    return `<article class="quiz-card" id="quiz-card-${item.id}">
+      <div class="quiz-q-head">
+        <span class="dossier-pill">প্রশ্ন ${toBn(idx + 1)} / ${toBn(QUIZ_DATA.length)}</span>
+        <span class="dossier-meta">${escapeHtml(item.secName)}</span>
+      </div>
+      <h3 class="quiz-q-title">${escapeHtml(item.q)}</h3>
+      <div class="quiz-options">${optionsHtml}</div>
+      ${feedbackHtml}
+    </article>`;
+  })(_qItem, quizPageIdx) + sciQuizPager(_qList.length);
+
+
+  updateQuizSummary();
+}
+
+function answerQuiz(qId, optIndex) {
+  if (typeof appState.quizAnswers[qId] === `number`) return;
+  appState.quizAnswers[qId] = optIndex;
+  renderQuiz();
+  updateHeaderStats();
+  persistState();
+}
+
+function updateQuizSummary() {
+  const mainScoreEl = document.getElementById(`quiz-score-main`);
+  const breakdownEl = document.getElementById(`quiz-breakdown-grid`);
+  if (!mainScoreEl || !breakdownEl) return;
+
+  let totalAnswered = 0;
+  let totalCorrect = 0;
+  const secStats = {
+    '1': { name: `অধ্যায় ১: পরিবাহিতা`, correct: 0, total: 4 },
+    '2': { name: `অধ্যায় ২: ডায়োড`, correct: 0, total: 4 },
+    '3': { name: `অধ্যায় ৩: ট্রানজিস্টর`, correct: 0, total: 4 },
+    '4': { name: `অধ্যায় ৪: আইসি`, correct: 0, total: 4 },
+    '5': { name: `অধ্যায় ৫: পাওয়ার ও যন্ত্র`, correct: 0, total: 4 }
+  };
+
+  QUIZ_DATA.forEach(function(item) {
+    const ans = appState.quizAnswers[item.id];
+    if (typeof ans === `number`) {
+      totalAnswered++;
+      if (ans === item.ans) {
+        totalCorrect++;
+        if (secStats[item.section]) secStats[item.section].correct++;
+      }
+    }
+  });
+
+  mainScoreEl.textContent = `সঠিক: ` + toBn(totalCorrect) + ` / ` + toBn(QUIZ_DATA.length) + ` (উত্তরিত: ` + toBn(totalAnswered) + `)`;
+
+  breakdownEl.innerHTML = Object.keys(secStats).map(function(k) {
+    const s = secStats[k];
+    return `<div class="quiz-sec-pill">
+      <span>${escapeHtml(s.name)}</span>
+      <strong class="bn-num" style="color:var(--primary);">${toBn(s.correct)} / ${toBn(s.total)}</strong>
+    </div>`;
+  }).join(``);
+}
+
+function retryQuiz(btn) {
+  if (btn && btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = `false`;
+    btn.textContent = `আবার চেষ্টা করি`;
+  }
+  appState.quizAnswers = {};
+  renderQuiz();
+  updateHeaderStats();
+  persistState();
+}
+
+function updateHeaderStats() {
+  const quizStat = document.getElementById(`header-quiz-stat`);
+  const fcStat = document.getElementById(`header-fc-stat`);
+
+  const answeredCount = Object.keys(appState.quizAnswers).length;
+  const masteredCount = Object.keys(appState.masteredCards).length;
+
+  if (quizStat) quizStat.textContent = toBn(answeredCount) + ` / ২০ উত্তরিত`;
+  if (fcStat) fcStat.textContent = toBn(masteredCount) + ` / ১৫টি`;
+}
+
+// Start app
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>
