@@ -1,0 +1,3169 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="briefing">
+<title>ক্লায়েন্ট-সার্ভার ম্যানেজমেন্ট</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* ১. Briefing স্টাইলের মূল রঙ ও সারফেস টোকেন */
+  --background: #faf9f5;
+  --surface-container-low: #ffffff;
+  --surface-container: #f1efe8;
+  --surface-container-high: #e6e2d6;
+
+  --on-surface: #17181a;
+  --on-surface-variant: #4f5459;
+
+  --outline: #17181a;
+  --outline-variant: #dbd6ca;
+
+  --primary: #1a4756;
+  --on-primary: #faf9f5;
+  --primary-container: #f2b705;
+  --on-primary-container: #17181a;
+  --secondary: #1f4e5f;
+  --indigo: #2b3a67;
+  --tertiary: #785008;
+  --error: #b42318;
+  --on-error: #ffffff;
+
+  /* সফট হাইলাইট ও শেড টোকেন */
+  --highlight-soft: #fdf4d4;
+  --highlight-border: #e5c65c;
+  --teal-soft: #e7f0f3;
+  --indigo-soft: #ebedf5;
+  --error-soft: #fbeae8;
+  --positive-soft: #e6f4ec;
+  --card-shadow: 0 2px 10px rgba(23, 24, 26, 0.04);
+  --card-shadow-hover: 0 6px 20px rgba(26, 71, 86, 0.09);
+
+  /* ডেটা সিরিজ */
+  --data-1: #1f4e5f;
+  --data-2: #d99000;
+  --data-3: #2b6e52;
+  --data-4: #b84a39;
+  --data-context: #c4bfb2;
+
+  /* ২. ব্যবহারকারীর অনুরোধকৃত বাংলা ফন্ট স্ট্যাক */
+  --font-headline: 'Noto Serif Bengali', serif;
+  --font-subhead: 'SolaimanLipi', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-body: 'Kalpurush', 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+  --font-num: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+
+  /* আকার ও রেডিয়াস */
+  --rounded: 0.375rem;
+  --rounded-lg: 0.625rem;
+  --rounded-full: 9999px;
+  --badge-radius: 0.25rem;
+
+  /* বর্ডার ও রুল */
+  --section-rule: 1.5px solid var(--outline);
+  --card-border: 1px solid var(--outline-variant);
+
+  /* ৩. শেয়ার্ড ফাউন্ডেশন টোকেন */
+  --positive: #1f6e49;
+  --warning: #9a5d04;
+  --focus: #1f4e5f;
+
+  --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.35rem);
+  --headline-size: clamp(1.35rem, 1.15rem + 0.75vw, 1.75rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --body-size: clamp(0.96875rem, 0.93rem + 0.18vw, 1.0625rem);
+  --label-size: 0.8125rem;
+
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 140ms;
+  --dur-short: 240ms;
+  --dur-long: 420ms;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #131619;
+  --surface-container-low: #1b2026;
+  --surface-container: #222830;
+  --surface-container-high: #2b323d;
+
+  --on-surface: #efede6;
+  --on-surface-variant: #a7b0ba;
+
+  --outline: #d9d6cd;
+  --outline-variant: #313944;
+
+  --primary: #63b4c9;
+  --on-primary: #0f171b;
+  --primary-container: #e3ad12;
+  --on-primary-container: #131619;
+  --secondary: #7cc4d8;
+  --indigo: #9aaef5;
+  --tertiary: #f2c249;
+  --error: #f17970;
+  --on-error: #1a1111;
+
+  --highlight-soft: #292416;
+  --highlight-border: #6c571d;
+  --teal-soft: #1a2d34;
+  --indigo-soft: #21273d;
+  --error-soft: #361d1c;
+  --positive-soft: #173024;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
+
+  --data-1: #7cc4d8;
+  --data-2: #f2b705;
+  --data-3: #5ec796;
+  --data-4: #f17970;
+  --data-context: #4b5563;
+
+  --positive: #5ec796;
+  --warning: #f2b705;
+  --focus: #7cc4d8;
+}
+
+/* বেস রিসেট */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.68;
+  transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+}
+header { position: static !important; }
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+h1, h2, h3, h4, p, ul, ol { margin-top: 0; }
+
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ফোকাস রিং */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* স্ক্রল অগ্রগতি বার */
+.scroll-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--surface-container-high);
+  z-index: 60;
+  pointer-events: none;
+}
+.scroll-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-container));
+  transition: width var(--dur-micro) linear;
+}
+
+/* মূল পেজ কন্টেইনার */
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.page-grid * { min-width: 0; }
+
+/* হেডার ডসিয়ের শৈলী */
+.hero-header {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-top: 4px solid var(--primary);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-shadow);
+}
+.dossier-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.dossier-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.dossier-pill {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--badge-radius);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.dossier-meta {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  font-weight: 500;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 40px;
+  padding: var(--space-xs) var(--space-md);
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.theme-toggle:hover {
+  background: var(--surface-container-high);
+}
+.theme-toggle:active {
+  transform: translateY(1px);
+}
+
+.hero-title {
+  font-family: var(--font-headline);
+  font-size: var(--display-size);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.hero-standfirst {
+  font-family: var(--font-subhead);
+  font-size: var(--subhead-size);
+  font-weight: 600;
+  color: var(--secondary);
+  margin-bottom: var(--space-sm);
+}
+.hero-intro {
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+  margin-bottom: var(--space-md);
+}
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.stat-tile {
+  background: var(--surface-container);
+  border-left: 3px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.stat-label {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--on-surface-variant);
+  display: block;
+}
+.stat-val {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--on-surface);
+}
+
+/* স্টিকি ন্যাভিগেশন ও ট্যাব বার */
+.sticky-nav-shell {
+  position: sticky;
+  top: 4px;
+  z-index: 40;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-sm) var(--space-md);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.nav-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.tabs-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rounded);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.tab-btn:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.scroll-readout {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--teal-soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--rounded-full);
+  white-space: nowrap;
+}
+
+.jump-chips-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow-x: visible;
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--outline-variant);
+  scrollbar-width: thin;
+  flex-wrap: wrap;
+}
+.jump-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--on-surface-variant);
+  white-space: nowrap;
+  margin-right: var(--space-xs);
+}
+.jump-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--rounded-full);
+  border: var(--card-border);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.jump-chip:hover {
+  background: var(--teal-soft);
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+/* সেকশন প্যানেল */
+.tab-panel {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.tab-panel.active {
+  display: flex;
+  animation: fadeSlideIn var(--dur-short) var(--ease-out);
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-card {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.section-header {
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 700;
+  color: var(--secondary);
+  margin-bottom: var(--space-xs);
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--on-surface);
+  margin-bottom: var(--space-xs);
+}
+.section-intro {
+  color: var(--on-surface-variant);
+  max-width: 68ch;
+  margin-bottom: 0;
+}
+
+.subhead {
+  font-family: var(--font-subhead);
+  font-size: var(--subhead-size);
+  font-weight: 700;
+  color: var(--indigo);
+  margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* গ্রিড ও কী কার্ড */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.info-card {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+}
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
+}
+.info-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.info-card-title {
+  font-family: var(--font-subhead);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+.index-num {
+  font-family: var(--font-num);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--teal-soft);
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--badge-radius);
+}
+.info-card p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* সংশোধন / সতর্কতা কলআউট */
+.correction-box {
+  background: var(--indigo-soft);
+  border: 1px solid var(--outline-variant);
+  border-left: 4px solid var(--indigo);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.correction-box strong {
+  font-family: var(--font-subhead);
+  color: var(--indigo);
+}
+.note-quote {
+  background: var(--surface-container-low);
+  border: 1px dashed var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+}
+
+/* পরীক্ষায় আসে বক্স */
+.exam-box {
+  background: var(--highlight-soft);
+  border: 1px solid var(--highlight-border);
+  border-left: 5px solid var(--primary-container);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.exam-box-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: 1.08rem;
+  color: var(--tertiary);
+  margin-bottom: var(--space-sm);
+}
+.exam-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.exam-list li {
+  line-height: 1.55;
+}
+.source-tag {
+  display: inline-block;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--secondary);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--badge-radius);
+  padding: 0.05rem 0.4rem;
+  margin-left: 0.25rem;
+}
+
+/* মূল কথা সামারি লাইন */
+.mul-kotha {
+  background: var(--teal-soft);
+  border: 1px solid var(--outline-variant);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  font-weight: 600;
+}
+.mul-kotha-badge {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.15rem 0.55rem;
+  border-radius: var(--badge-radius);
+  white-space: nowrap;
+  margin-top: 0.15rem;
+}
+
+/* সার্চ ও ফিল্টার সহ টেবিল */
+.table-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.search-field {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.search-field label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem 0.5rem 2.3rem;
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  font-size: 0.94rem;
+  color: var(--on-surface);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+.search-input:focus {
+  border-color: var(--primary);
+}
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+.match-count {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  color: var(--on-surface-variant);
+  padding-bottom: 0.65rem;
+}
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+.data-table th {
+  background: var(--surface-container);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1.5px solid var(--outline);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--outline-variant);
+  vertical-align: top;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.data-table tbody tr:hover {
+  background: var(--surface-container);
+}
+.table-empty {
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--on-surface-variant);
+  font-size: 0.92rem;
+}
+
+/* অ্যাকর্ডিয়ন */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.accordion-item {
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  background: var(--surface-container-low);
+  overflow: hidden;
+}
+.accordion-trigger {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding: 0.75rem var(--space-md);
+  background: var(--surface-container);
+  border: none;
+  text-align: left;
+  font-family: var(--font-subhead);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+.accordion-trigger:hover {
+  background: var(--surface-container-high);
+}
+.accordion-chevron {
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.accordion-item.open .accordion-chevron {
+  transform: rotate(180deg);
+}
+.accordion-body {
+  display: none;
+  padding: var(--space-md);
+  border-top: 1px solid var(--outline-variant);
+}
+.accordion-item.open .accordion-body {
+  display: block;
+}
+
+/* ফ্ল্যাশকার্ড */
+.flashcard-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.flashcard {
+  perspective: 1000px;
+  min-height: 190px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  transform-style: preserve-3d;
+  transition: transform var(--dur-long) var(--ease-out);
+}
+.flashcard.flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  box-shadow: var(--card-shadow);
+}
+.flashcard-front {
+  background: var(--surface-container-low);
+  border-top: 3px solid var(--secondary);
+}
+.flashcard-back {
+  background: var(--teal-soft);
+  border-top: 3px solid var(--primary-container);
+  transform: rotateY(180deg);
+}
+.flashcard-tag {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--secondary);
+}
+.flashcard-q {
+  font-family: var(--font-subhead);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.45;
+}
+.flashcard-a {
+  font-size: 0.94rem;
+  color: var(--on-surface);
+  line-height: 1.55;
+}
+.flashcard-hint {
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ইন্টারেক্টিভ মডেল সিমুলেটর (SVG) */
+.diagram-box {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.diagram-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.sim-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--rounded);
+  border: var(--card-border);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.sim-btn.active, .sim-btn:hover {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.svg-wrap {
+  width: 100%;
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+  overflow-x: auto;
+}
+.sim-caption {
+  background: var(--surface-container-low);
+  border-left: 3px solid var(--primary-container);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.93rem;
+}
+
+/* টপোলজি তুলনা কার্ড */
+.topo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+}
+.topo-card {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.topo-svg {
+  width: 100%;
+  height: 145px;
+  background: var(--surface-container-low);
+  border-radius: var(--rounded);
+  border: var(--card-border);
+}
+
+/* কালক্রম (Timeline) */
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.timeline-item {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-left: 3px solid var(--secondary);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+}
+.timeline-year {
+  font-family: var(--font-num);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  display: inline-block;
+  margin-bottom: 0.2rem;
+}
+.timeline-title {
+  font-family: var(--font-subhead);
+  font-weight: 700;
+  font-size: 0.96rem;
+  margin-bottom: 0.2rem;
+}
+.timeline-desc {
+  font-size: 0.88rem;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+
+/* কুইজ ইন্টারফেস */
+.quiz-shell {
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.quiz-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  border-bottom: var(--section-rule);
+  padding-bottom: var(--space-sm);
+}
+.quiz-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--primary);
+  transition: width var(--dur-short) var(--ease-out);
+}
+.quiz-q-text {
+  font-family: var(--font-headline);
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--on-surface);
+}
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+.quiz-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-height: 48px;
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem var(--space-md);
+  background: var(--surface-container);
+  border: 1.5px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.quiz-opt-btn:hover:not(:disabled) {
+  background: var(--teal-soft);
+  border-color: var(--secondary);
+}
+.quiz-opt-btn:disabled {
+  cursor: default;
+}
+.quiz-opt-btn.correct {
+  background: var(--positive-soft);
+  border-color: var(--positive);
+  color: var(--on-surface);
+}
+.quiz-opt-btn.wrong {
+  background: var(--error-soft);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.opt-letter {
+  font-family: var(--font-label);
+  font-weight: 700;
+  min-width: 26px;
+  height: 26px;
+  border-radius: var(--badge-radius);
+  background: var(--surface-container-low);
+  border: var(--card-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.quiz-feedback {
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  border-left: 4px solid var(--primary);
+  background: var(--surface-container);
+}
+.quiz-feedback.is-correct {
+  background: var(--positive-soft);
+  border-left-color: var(--positive);
+}
+.quiz-feedback.is-wrong {
+  background: var(--error-soft);
+  border-left-color: var(--error);
+}
+.quiz-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.btn-primary {
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn-primary:hover:not(:disabled) { opacity: 0.92; }
+.btn-primary:active:not(:disabled) { transform: translateY(1px); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-secondary {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  font-family: var(--font-label);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.btn-secondary:hover { background: var(--surface-container-high); }
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.breakdown-card {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.bar-track {
+  height: 8px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+  margin-top: var(--space-xs);
+}
+.bar-fill {
+  height: 100%;
+  background: var(--secondary);
+}
+
+/* ফুটার */
+.source-footer {
+  background: var(--surface-container);
+  border: var(--card-border);
+  border-top: var(--section-rule);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md) var(--space-lg);
+  font-size: 0.88rem;
+  color: var(--on-surface-variant);
+}
+.source-footer ul {
+  margin: var(--space-xs) 0 0;
+  padding-left: 1.2rem;
+}
+
+/* কন্টেইনার কুয়েরি ও মোবাইল রেসপনসিভনেস (৩৬০ পিক্সেল পর্যন্ত) */
+.card-wrapper { container-type: inline-size; }
+@container (min-width: 520px) {
+  .split-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+}
+@container (max-width: 519px) {
+  .split-two { display: grid; grid-template-columns: 1fr; gap: var(--space-md); }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-sm) var(--space-sm) var(--space-xl);
+    gap: var(--space-md);
+  }
+  .hero-header, .section-card, .quiz-shell {
+    padding: var(--space-md);
+  }
+  .sticky-nav-shell {
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .data-table th, .data-table td {
+    padding: 0.55rem 0.6rem;
+    font-size: 0.86rem;
+  }
+}
+
+
+  .tabs-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .jump-chips-row {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  .btn-primary, .btn-secondary {
+    width: 100%;
+  }
+  .data-table thead {
+    display: none;
+  }
+  .data-table, .data-table tbody, .data-table tr, .data-table td {
+    display: block;
+    width: 100%;
+  }
+  .data-table tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--rounded);
+    overflow: hidden;
+  }
+  .data-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    text-align: right;
+  }
+  .data-table td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    text-align: left;
+    font-family: var(--font-label);
+    flex-shrink: 0;
+  }
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<style>
+.ict-visual{margin:22px auto;padding:16px 12px;border:1px solid var(--outline-variant,#dedad0);border-radius:12px;background:var(--surface-container-low,#ffffff)}
+.ict-visual-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;color:var(--primary,#174957);margin:0 0 10px;text-align:center}
+.ict-visual-note{font-size:.92rem;color:var(--on-surface-variant,#4d5156);text-align:center;max-width:720px;margin:10px auto 0}
+.ict-table{width:100%;max-width:760px;margin:0 auto;border-collapse:collapse;font-size:.95rem}
+.ict-table th,.ict-table td{border:1px solid var(--outline-variant,#dedad0);padding:8px 10px;text-align:left}
+.ict-table th{background:var(--primary,#174957);color:#fff;font-family:'Hind Siliguri',sans-serif}
+.ict-table td{font-family:'Kalpurush',sans-serif}
+</style>
+
+
+<style>
+.nav-chip.is-active,.nav-tab.is-active,.jump-chip.is-active,.tab-chip.is-active,.tab-btn.is-active,.chip-btn.is-active,.main-tab-btn.is-active{background:var(--primary,#174957);color:#fff;border-color:var(--primary,#174957)}
+</style>
+
+</head>
+<body>
+
+<div class="scroll-progress-wrap" aria-hidden="true">
+  <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+</div>
+
+<div class="page-grid">
+
+  <!-- হেডার -->
+  <header class="hero-header">
+    <div class="dossier-bar">
+      <div class="dossier-left">
+        <span class="dossier-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+          বিসিএস প্রস্তুতি নোট
+        </span>
+        <span class="dossier-meta">তথ্য ও যোগাযোগ প্রযুক্তি • প্রিলিমিনারি ও লিখিত সহায়িকা</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" aria-label="রাতের মোড পরিবর্তন">
+          <svg id="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span id="theme-label">রাতের মোড</span>
+        </button>
+      </div>
+    </div>
+
+    <h1 class="hero-title">ক্লায়েন্ট-সার্ভার ম্যানেজমেন্ট</h1>
+    <p class="hero-standfirst">মেইনফ্রেম থেকে ক্লাউড — নেটওয়ার্ক কাঠামো, টার্মিনাল, সার্ভারের প্রকারভেদ ও বিসিএস পরীক্ষার পূর্ণাঙ্গ প্রস্তুতি</p>
+    <p class="hero-intro">কম্পিউটার নেটওয়ার্কের অধ্যায় ৩ ও ক্লাউড কম্পিউটিং নোটের ভিত্তিতে সাজানো ইন্টারেক্টিভ পাঠ-সহায়িকা। সংক্ষিপ্ত পয়েন্ট, তুলনামূলক ছক, ভুল উদাহরণের সংশোধন, ফ্ল্যাশকার্ড ও ২০ প্রশ্নের কুইজের মাধ্যমে দ্রুত অনুশীলন করুন।</p>
+
+    <div class="hero-stats">
+      <div class="stat-tile">
+        <span class="stat-label">পাঠ্য অধ্যায়</span>
+        <span class="stat-val" id="stat-sections">৪টি মূল অধ্যায়</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">ফ্ল্যাশকার্ড</span>
+        <span class="stat-val" id="stat-cards-flipped">উল্টানো: ০ / ১২</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">সর্বশেষ কুইজ স্কোর</span>
+        <span class="stat-val" id="stat-quiz-score">এখনো দেওয়া হয়নি</span>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-label">বিসিএস প্রশ্ন সূত্র</span>
+        <span class="stat-val">৩৫তম ও ৪৬তম</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- স্টিকি ন্যাভিগেশন ও দ্রুত লাফানোর চিপ -->
+  <nav class="sticky-nav-shell" aria-label="অধ্যায় ন্যাভিগেশন">
+    <div class="nav-top-row">
+      <div class="tabs-row" role="tablist" aria-label="মূল বিভাগসমূহ">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tab-btn-overview" onclick="switchTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-sec1" onclick="switchTab('sec1')">১. মূল ধারণা</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-sec2" onclick="switchTab('sec2')">২. মডেল ও টার্মিনাল</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-sec3" onclick="switchTab('sec3')">৩. সার্ভার ও সুবিধা</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-sec4" onclick="switchTab('sec4')">৪. বিবর্তন ও ক্লাউড</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-bcs" onclick="switchTab('bcs')">বিসিএস ও ফ্ল্যাশকার্ড</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-quiz" onclick="switchTab('quiz')">কুইজ (২০ প্রশ্ন)</button>
+      </div>
+      <span class="scroll-readout" id="scroll-readout">পড়ার অগ্রগতি: ০%</span>
+    </div>
+    <div class="jump-chips-row" aria-label="দ্রুত অধ্যায়ে যান">
+      <span class="jump-label">দ্রুত যান:</span>
+      <button type="button" class="jump-chip" onclick="jumpToSection('overview', 'overview-top')">একনজরে সারসংক্ষেপ</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('sec1', 'sec1-top')">উপাদান ও সংশোধন</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('sec2', 'sec2-diagram')">রিকোয়েস্ট-রেসপন্স চিত্র</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('sec2', 'sec2-terminals')">টার্মিনাল প্রকারভেদ</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('sec3', 'sec3-servers')">৭ ধরনের সার্ভার</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('sec4', 'sec4-topo')">তিন নেটওয়ার্ক ও P2P</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('sec4', 'sec4-timeline')">১৯৬১–২০২৫ কালক্রম</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('bcs', 'bcs-qa')">৩৫তম বিসিএস প্রশ্ন</button>
+      <button type="button" class="jump-chip" onclick="jumpToSection('quiz', 'quiz-top')">২০ প্রশ্নের পরীক্ষা</button>
+    </div>
+  </nav>
+
+  <!-- ==================== ট্যাব ০: সারসংক্ষেপ ==================== -->
+  <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+    <div class="section-card" id="overview-top">
+      <div class="section-header">
+        <span class="section-kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          সম্পূর্ণ অধ্যায়ের সারসংক্ষেপ
+        </span>
+        <h2 class="section-title">একনজরে ক্লায়েন্ট-সার্ভার ও ক্লাউড কম্পিউটিং</h2>
+        <p class="section-intro">ক্লায়েন্ট সেবা চায় এবং সার্ভার কেন্দ্রীয়ভাবে রিসোর্স ও নিরাপত্তা বজায় রেখে সেবা দেয়। মেইনফ্রেম যুগ থেকে আধুনিক ক্লাউড ও জেনারেটিভ এআই ডেটা সেন্টার পর্যন্ত বিসিএস পরীক্ষার সব মূল তথ্য নিচে সংকলিত হলো।</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">১. মূল ধারণা ও সংশোধন</span>
+            <span class="index-num">০১</span>
+          </div>
+          <p>সার্ভার রিসোর্স শেয়ার করে; ক্লায়েন্টের অপর নাম ওয়ার্কস্টেশন। সংযোগ পরীক্ষায় Ping কমান্ড ব্যবহৃত হয় ও পেনড্রাইভের ভুল উদাহরণ সংশোধিত।</p>
+          <button type="button" class="btn-secondary" onclick="switchTab('sec1')">অধ্যায় ১ পড়ুন</button>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">২. কাজের ধারা ও টার্মিনাল</span>
+            <span class="index-num">০২</span>
+          </div>
+          <p>রিকোয়েস্ট-রেসপন্স মডেল (HTTP GET/POST), থিন ও থিক ক্লায়েন্ট, NOS এবং ডাম্ব, স্মার্ট ও ইন্টেলিজেন্ট টার্মিনালের প্রসেসিং ক্ষমতা।</p>
+          <button type="button" class="btn-secondary" onclick="switchTab('sec2')">অধ্যায় ২ পড়ুন</button>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">৩. সার্ভার ও সুবিধা-অসুবিধা</span>
+            <span class="index-num">০৩</span>
+          </div>
+          <p>ওয়েব, ফাইল, ডেটাবেজ, মেইল, DNS, প্রিন্ট ও অ্যাপ্লিকেশন — এই ৭ ধরনের সার্ভার, প্রোটোকলসমূহ এবং দক্ষ অ্যাডমিনিস্ট্রেটরের প্রয়োজনীয়তা।</p>
+          <button type="button" class="btn-secondary" onclick="switchTab('sec3')">অধ্যায় ৩ পড়ুন</button>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">৪. বিবর্তন, P2P ও ক্লাউড</span>
+            <span class="index-num">০৪</span>
+          </div>
+          <p>মেইনফ্রেম, ক্লায়েন্ট-সার্ভার ও পিয়ার-টু-পিয়ার তুলনা, ডিস্ট্রিবিউটেডসহ ৪টি কম্পিউটিং ধারণা এবং ১৯৬১ থেকে ২০২৫ পর্যন্ত ১২টি মাইলফলক।</p>
+          <button type="button" class="btn-secondary" onclick="switchTab('sec4')">অধ্যায় ৪ পড়ুন</button>
+        </div>
+      </div>
+
+      <div class="table-block">
+        <h3 class="subhead">অধ্যায়ভিত্তিক মূল তথ্যের সমন্বিত ছক</h3>
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-overview">সমন্বিত ছকে খুঁজুন (বিষয়, উদাহরণ বা মূল শব্দ লিখুন)</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-overview" class="search-input" placeholder="যেমন: Ping, P2P, DNS, কালিয়াকৈর, থিন ক্লায়েন্ট..." oninput="filterTable('search-overview', 'table-overview', 'count-overview')">
+            </div>
+          </div>
+          <span class="match-count num" id="count-overview">মোট ৮টি সারসংক্ষেপ সারি</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-overview">
+            <thead>
+              <tr>
+                <th>বিষয় / পরিভাষা</th>
+                <th>সংক্ষিপ্ত পরিচয় ও কাজ</th>
+                <th>পরীক্ষার জন্য বিশেষ উদাহরণ</th>
+                <th>উৎস</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>সার্ভার ও ক্লায়েন্ট</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">সার্ভার কেন্দ্রীয়ভাবে রিসোর্স দেয়; ক্লায়েন্ট (ওয়ার্কস্টেশন) ব্যবহার করে।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">ওয়েব সার্ভার ও ব্রাউজার (পেনড্রাইভ নয়)</td>
+                <td data-label="উৎস">অধ্যায় ৩ নোট ও সারাংশ</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>Ping (পিং) কমান্ড</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা ও স্থাপন করে।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">নেটওয়ার্ক সংযোগ যাচাই কমান্ড</td>
+                <td data-label="উৎস">নোট</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>Thin Client</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">সার্ভারের মেমোরি ও প্রসেসর ব্যবহার করে; শুধু ইনপুট/আউটপুট।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">হালকা ও কম ক্ষমতার ক্লায়েন্ট পিসি</td>
+                <td data-label="উৎস">অধ্যায় ৩ নোট</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>টার্মিনাল (৩ প্রকার)</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">হোস্ট কম্পিউটারে ডেটা প্রবেশ ও প্রদর্শন ডিভাইস।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">ডাম্ব (নেই), স্মার্ট (ATM/POS), ইন্টেলিজেন্ট (মাইক্রোকম্পিউটার)</td>
+                <td data-label="উৎস">নোট</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>মেইল ও DNS সার্ভার</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">মেইল পাঠায় ও জমা রাখে; DNS ডোমেইন থেকে IP বের করে।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">SMTP, POP3/IMAP এবং ডোমেইন-IP অনুবাদ</td>
+                <td data-label="উৎস">ক্লাউড অংশ নোট</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>P2P নেটওয়ার্ক</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">কেন্দ্রীয় সার্ভার নেই; সবাই একই সাথে ক্লায়েন্ট ও সার্ভার।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">BitTorrent, ব্লকচেইন (বিসিএস প্রিলি প্রশ্ন)</td>
+                <td data-label="উৎস">ক্লাউড অংশ নোট</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>ডিস্ট্রিবিউটেড কম্পিউটিং</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">বড় কাজ নেটওয়ার্কের অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করা।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">ক্লাউড এরই দৃষ্টান্ত (৪৬তম বিসিএস)</td>
+                <td data-label="উৎস">ক্লাউড অংশ নোট</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয় / পরিভাষা"><strong>জাতীয় ডেটা সেন্টার</strong></td>
+                <td data-label="সংক্ষিপ্ত পরিচয় ও কাজ">বাংলাদেশের টায়ার-৪ মানের কেন্দ্রীয় ডেটা সেন্টার।</td>
+                <td data-label="পরীক্ষার জন্য বিশেষ উদাহরণ">গাজীপুরের কালিয়াকৈর (নভেম্বর ২০১৯)</td>
+                <td data-label="উৎস">ক্লাউড অংশ নোট</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="true">
+            <span>বিস্তারিত নোট: নোট বনাম সারাংশ-শিটের কাঠামো</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>এই সহায়িকাটি ের 'কম্পিউটার নেটওয়ার্ক (অধ্যায় ৩, ব্যাচ ৮৬, নোট ৫)' এবং 'ক্লায়েন্ট-সার্ভার ও ক্লাউড কম্পিউটিং' নোটের সকল তথ্যের সমন্বয়ে তৈরি। ৩৫তম বিসিএস লিখিত ও ৪৬তম বিসিএসের গুরুত্বপূর্ণ প্রশ্নসহ নোটের ভুল উদাহরণের সংশোধন এখানে স্পষ্টভাবে যুক্ত করা হয়েছে।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="false">
+            <span>দ্রুত প্রস্তুতির কৌশল: কীভাবে এই পেজটি ব্যবহার করবেন?</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>১. প্রথমে উপরের ৪টি অধ্যায় পর্যায়ক্রমে পড়ুন এবং প্রতিটি ছকে শব্দ লিখে খুঁজে রিভিশন দিন।<br>২. প্রতিটি অধ্যায়ের শেষে থাকা ফ্ল্যাশকার্ড উল্টে নিজেকে যাচাই করুন।<br>৩. শেষে 'কুইজ (২০ প্রশ্ন)' ট্যাবে গিয়ে অধ্যায়ভিত্তিক পূর্ণাঙ্গ মূল্যায়ন দিন।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (উচ্চ-গুরুত্বপূর্ণ সারসংক্ষেপ)
+        </div>
+        <ul class="exam-list">
+          <li><strong>৩৫তম বিসিএস (লিখিত):</strong> ক্লায়েন্ট/সার্ভার হলো 'সার্ভার-বেজড নেটওয়ার্ক'; সাধারণত LAN-এ ব্যবহৃত হয় এবং এতে অন্তত ১টি সার্ভার ও ১টি ক্লায়েন্ট থাকে। <span class="source-tag">অধ্যায় ৩ নোট</span></li>
+          <li><strong>বিসিএস প্রিলি প্রশ্ন:</strong> কোন নেটওয়ার্কে সব কম্পিউটার একই সময়ে সার্ভার ও ক্লায়েন্ট? উত্তর: <strong>পিয়ার-টু-পিয়ার (P2P)</strong>। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>৪৬তম বিসিএস:</strong> একটি বড় কাজ নেটওয়ার্কের অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করাকে <strong>ডিস্ট্রিবিউটেড কম্পিউটিং</strong> বলে। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>সঠিক উদাহরণ সতর্কতা:</strong> পেনড্রাইভ ক্লায়েন্ট নয়, এটি স্টোরেজ ডিভাইস; ওয়েব ব্রাউজার ক্লায়েন্ট এবং ওয়েব সার্ভার হলো সার্ভার। <span class="source-tag">সারাংশ-শিট সংশোধন</span></li>
+        </ul>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>মেইনফ্রেমে মাথা একটা, ক্লায়েন্ট-সার্ভারে কেন্দ্রীয় সার্ভার সেবা দেয় ও ক্লায়েন্ট সেবা নেয়, আর P2P-তে সবাই সমান ও একই সাথে ক্লায়েন্ট-সার্ভার।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ট্যাব ১: মূল ধারণা ও উপাদান ==================== -->
+  <section class="tab-panel" id="panel-sec1" role="tabpanel" aria-labelledby="tab-btn-sec1">
+    <div class="section-card" id="sec1-top">
+      <div class="section-header">
+        <span class="section-kicker">অধ্যায় ১ • মূল ধারণা ও উপাদানসমূহ</span>
+        <h2 class="section-title">সার্ভার, ক্লায়েন্ট, রিসোর্স ও পেনড্রাইভ উদাহরণ সংশোধন</h2>
+        <p class="section-intro">ক্লায়েন্ট-সার্ভার নেটওয়ার্ক তিনটি মৌলিক স্তম্ভের ওপর দাঁড়িয়ে থাকে: সার্ভার, ক্লায়েন্ট এবং রিসোর্স। এই অংশে এদের ভূমিকা, সংযোগ পরীক্ষার কমান্ড এবং মূল নোটের একটি প্রচলিত ভুল উদাহরণের সংশোধন তুলে ধরা হলো।</p>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">সার্ভার (Server)</span>
+            <span class="index-num">০১</span>
+          </div>
+          <p>যে কেন্দ্রীয় কম্পিউটারে সংরক্ষিত রিসোর্সসমূহ একই সময়ে একাধিক ব্যবহারকারী ব্যবহার করতে পারে। এটি রিসোর্স শেয়ার করে এবং এতে উচ্চ সিকিউরিটি থাকে।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">ক্লায়েন্ট (Client)</span>
+            <span class="index-num">০২</span>
+          </div>
+          <p>অপর নাম <strong>ওয়ার্কস্টেশন (Workstation)</strong>। সার্ভারের সাথে সংযুক্ত যে সকল কম্পিউটার প্রয়োজনীয় তথ্য ব্যবহার করে (সাধারণত মাইক্রোকম্পিউটার, পিসি, ফোন বা ব্রাউজার)।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">রিসোর্স (Resource)</span>
+            <span class="index-num">০৩</span>
+          </div>
+          <p>ক্লায়েন্টের ব্যবহারের জন্য দেওয়া সকল সুযোগ-সুবিধা। উদাহরণ: নেটওয়ার্কে সংযুক্ত প্রিন্টার, ফ্যাক্স, ডেটাবেজ বা ফাইলসমূহ।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">সংযোগ ও হার্ডওয়্যার</span>
+            <span class="index-num">০৪</span>
+          </div>
+          <p><strong>Ping (পিং)</strong> কমান্ডের মাধ্যমে সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা ও স্থাপিত করা হয়। সার্ভারের হার্ডওয়্যার ক্লায়েন্টের তুলনায় অধিক শক্তিশালী।</p>
+        </div>
+      </div>
+
+      <!-- পেনড্রাইভ সংশোধন বাক্স -->
+      <div class="correction-box">
+        <strong>সংশোধন — পেনড্রাইভের উদাহরণ (ব্যাচ ৮৬ সারাংশ-শিট অনুযায়ী):</strong>
+        <p style="margin:0;">মূল নোটের উদাহরণটি উল্টো ছিল — পেনড্রাইভ কোনো ক্লায়েন্ট নয়, এটি একটি স্টোরেজ ডিভাইস; আর পেনড্রাইভ ঢোকানো কম্পিউটারও এখানে সার্ভার নয়। <strong>সঠিক উদাহরণ:</strong> ওয়েব ব্রাউজার হলো ক্লায়েন্ট (সেবা চায়) এবং ওয়েব সার্ভার হলো সার্ভার (ওয়েবপেজ দিয়ে সেবা দেয়)। একইভাবে ইমেইল ক্লায়েন্ট সেবা চায়, মেইল সার্ভার সেবা দেয়।</p>
+        <div class="note-quote">মূল নোটে এভাবে লেখা ছিল: "কম্পিউটারে পেনড্রাইভ লাগিয়ে ডেটা ট্রান্সফার করার সময় পিসি হলো সার্ভার এবং পেনড্রাইভটি হলো ক্লায়েন্ট।" — <span class="source-tag">নোট বনাম সারাংশ-শিট</span></div>
+      </div>
+
+      <div class="table-block">
+        <h3 class="subhead">অধ্যায় ১: উপাদান ও তথ্যের তুলনামূলক ছক</h3>
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-sec1">উপাদান ও তথ্য খুঁজুন</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-sec1" class="search-input" placeholder="যেমন: ওয়ার্কস্টেশন, Ping, প্রিন্টার..." oninput="filterTable('search-sec1', 'table-sec1', 'count-sec1')">
+            </div>
+          </div>
+          <span class="match-count num" id="count-sec1">মোট ৫টি সারি</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-sec1">
+            <thead>
+              <tr>
+                <th>উপাদান / বিষয়</th>
+                <th>মূল ভূমিকা ও বৈশিষ্ট্য</th>
+                <th>সঠিক উদাহরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="উপাদান / বিষয়"><strong>সার্ভার (Server)</strong></td>
+                <td data-label="মূল ভূমিকা ও বৈশিষ্ট্য">কেন্দ্রীয় কম্পিউটার; একই সময়ে একাধিক ব্যবহারকারীকে উচ্চ সিকিউরিটিসহ রিসোর্স শেয়ার করে।</td>
+                <td data-label="সঠিক উদাহরণ">ওয়েব সার্ভার, মেইল সার্ভার (বড় প্রতিষ্ঠানে মেইনফ্রেমও সার্ভার হয়)</td>
+              </tr>
+              <tr>
+                <td data-label="উপাদান / বিষয়"><strong>ক্লায়েন্ট (Client)</strong></td>
+                <td data-label="মূল ভূমিকা ও বৈশিষ্ট্য">অপর নাম ওয়ার্কস্টেশন; সার্ভার থেকে তথ্য ও সেবা গ্রহণ করে।</td>
+                <td data-label="সঠিক উদাহরণ">মাইক্রোকম্পিউটার, ওয়েব ব্রাউজার, ইমেইল-অ্যাপ, ফোন</td>
+              </tr>
+              <tr>
+                <td data-label="উপাদান / বিষয়"><strong>রিসোর্স (Resource)</strong></td>
+                <td data-label="মূল ভূমিকা ও বৈশিষ্ট্য">ক্লায়েন্টের ব্যবহারের জন্য প্রদত্ত সুযোগ-সুবিধা।</td>
+                <td data-label="সঠিক উদাহরণ">সংযুক্ত প্রিন্টার, ফ্যাক্স, ডেটাবেজ ও ফাইলসমূহ</td>
+              </tr>
+              <tr>
+                <td data-label="উপাদান / বিষয়"><strong>কানেকশন যাচাই</strong></td>
+                <td data-label="মূল ভূমিকা ও বৈশিষ্ট্য">সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা ও স্থাপন।</td>
+                <td data-label="সঠিক উদাহরণ">Ping (পিং) কমান্ড</td>
+              </tr>
+              <tr>
+                <td data-label="উপাদান / বিষয়"><strong>হার্ডওয়্যার ক্ষমতা</strong></td>
+                <td data-label="মূল ভূমিকা ও বৈশিষ্ট্য">ক্লায়েন্ট পিসির চেয়ে সার্ভারের হার্ডওয়্যার অধিক শক্তিশালী।</td>
+                <td data-label="সঠিক উদাহরণ">উচ্চ র‍্যাম, প্রসেসর ও স্টোরেজসমৃদ্ধ কেন্দ্রীয় মেশিন</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="true">
+            <span>বিস্তারিত নোট: কেন ওয়েব ব্রাউজার ক্লায়েন্ট এবং পেনড্রাইভ নয়?</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>ক্লায়েন্ট-সার্ভার মডেলে উভয় প্রান্তেই সফটওয়্যার বা প্রসেসিং ক্ষমতাযুক্ত কম্পিউটিং নোড থাকতে হয় যারা অনুরোধ (Request) ও উত্তর (Response) বিনিময় করে। পেনড্রাইভ নিজে অনুরোধ পাঠাতে বা নেটওয়ার্ক প্রোটোকল চালাতে পারে না — এটি কেবল ইউএসবি স্টোরেজ ডিভাইস। অন্যদিকে ওয়েব ব্রাউজার HTTP অনুরোধ পাঠায় এবং ওয়েব সার্ভার ওয়েবপেজ দিয়ে উত্তর দেয়।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="false">
+            <span>বিস্তারিত নোট: ক্লায়েন্ট হিসেবে মাইক্রোকম্পিউটার ও ওয়ার্কস্টেশন</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>অফিস বা ল্যাবের LAN নেটওয়ার্কে সাধারণত ডেস্কটপ বা ল্যাপটপ মাইক্রোকম্পিউটারগুলো ক্লায়েন্ট (ওয়ার্কস্টেশন) হিসেবে কাজ করে। ব্যবহারকারী নিজ পিসি থেকে কেন্দ্রীয় সার্ভারের ফাইল, প্রিন্টার বা ডেটাবেজ ব্যবহার করেন।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (অধ্যায় ১)
+        </div>
+        <ul class="exam-list">
+          <li>ক্লায়েন্ট কম্পিউটারের অপর নাম <strong>ওয়ার্কস্টেশন (Workstation)</strong>। <span class="source-tag">নোট §১</span></li>
+          <li><strong>Ping (পিং)</strong> কমান্ডের মাধ্যমে সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা/স্থাপিত করা হয়। <span class="source-tag">নোট §১</span></li>
+          <li>সার্ভার কম্পিউটারের হার্ডওয়্যার ক্লায়েন্টের তুলনায় <strong>অধিক শক্তিশালী</strong> ও উচ্চ সিকিউরিটিযুক্ত। <span class="source-tag">নোট §১</span></li>
+          <li>সঠিক উদাহরণ: ওয়েব ব্রাউজার ক্লায়েন্ট, ওয়েব সার্ভার সার্ভার (পেনড্রাইভ ক্লায়েন্ট নয়)। <span class="source-tag">সারাংশ-শিট</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="subhead">অনুশীলন ফ্ল্যাশকার্ড (অধ্যায় ১ — উল্টাতে কার্ডে ক্লিক করুন)</h3>
+        <div class="flashcard-deck-grid" id="fc-grid-sec1"></div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>কেন্দ্রীয় শক্তিশালী সার্ভার থেকে ওয়ার্কস্টেশন (ক্লায়েন্ট) রিসোর্স ব্যবহার করে এবং Ping কমান্ড দিয়ে এদের সংযোগ পরীক্ষা করা হয়।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ট্যাব ২: কাজের ধারা ও টার্মিনাল ==================== -->
+  <section class="tab-panel" id="panel-sec2" role="tabpanel" aria-labelledby="tab-btn-sec2">
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-kicker">অধ্যায় ২ • কাজের ধারা, ক্লায়েন্ট ধরন ও টার্মিনাল</span>
+        <h2 class="section-title">রিকোয়েস্ট-রেসপন্স মডেল, NOS ও টার্মিনালের প্রকারভেদ</h2>
+        <p class="section-intro">ক্লায়েন্ট পিসি থেকে সার্ভারে অনুরোধ (Request) যায় এবং সার্ভার প্রসেস করে ফলাফল (Response) ফেরত পাঠায়। সামঞ্জস্য না থাকলে ক্লায়েন্ট রেসপন্স পায় না।</p>
+      </div>
+
+      <!-- ইন্টারেক্টিভ SVG চিত্র -->
+      <div class="diagram-box" id="sec2-diagram">
+        <div class="subhead" style="margin-bottom:0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 3v18M7 3v18M3 9h18M3 15h18"/></svg>
+          ইন্টারেক্টিভ চিত্র: ক্লায়েন্ট-সার্ভার রিকোয়েস্ট ও রেসপন্স মডেল
+        </div>
+        <div class="diagram-controls">
+          <button type="button" class="sim-btn active" id="sim-btn-get" onclick="setDiagramMode('get')">HTTP GET (তথ্য চাওয়া)</button>
+          <button type="button" class="sim-btn" id="sim-btn-post" onclick="setDiagramMode('post')">HTTP POST (ফর্ম জমা)</button>
+          <button type="button" class="sim-btn" id="sim-btn-ping" onclick="setDiagramMode('ping')">Ping (সংযোগ পরীক্ষা)</button>
+          <button type="button" class="sim-btn" id="sim-btn-mismatch" onclick="setDiagramMode('mismatch')">অসামঞ্জস্য (রেসপন্স নেই)</button>
+        </div>
+        <div class="svg-wrap">
+          <svg id="req-res-svg" viewBox="0 0 680 190" width="100%" style="min-width:520px; height:auto; display:block;" role="img" aria-label="ক্লায়েন্ট-সার্ভার রিকোয়েস্ট ও রেসপন্স ডায়াগ্রাম">
+            <!-- বাম বাক্স: ক্লায়েন্ট -->
+            <rect x="20" y="34" width="185" height="118" rx="10" fill="var(--teal-soft)" stroke="var(--secondary)" stroke-width="2"/>
+            <rect x="78" y="48" width="68" height="40" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.8"/>
+            <line x1="94" y1="98" x2="130" y2="98" stroke="var(--secondary)" stroke-width="2.5"/>
+            <text x="112" y="122" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Hind Siliguri, sans-serif">Client</text>
+            <text x="112" y="140" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5" font-family="Hind Siliguri, sans-serif">(ওয়ার্কস্টেশন / ব্রাউজার)</text>
+
+            <!-- ডান বাক্স: সার্ভার -->
+            <rect x="475" y="34" width="185" height="118" rx="10" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="2"/>
+            <rect x="536" y="46" width="62" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--indigo)" stroke-width="1.8"/>
+            <line x1="544" y1="60" x2="590" y2="60" stroke="var(--indigo)" stroke-width="1.8"/>
+            <line x1="544" y1="74" x2="590" y2="74" stroke="var(--indigo)" stroke-width="1.8"/>
+            <text x="567" y="122" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700" font-family="Hind Siliguri, sans-serif">Server</text>
+            <text x="567" y="140" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5" font-family="Hind Siliguri, sans-serif">(কেন্দ্রীয় শক্তি / Central Power)</text>
+
+            <!-- অনুরোধ তীর (উপরে) -->
+            <line x1="215" y1="66" x2="460" y2="66" stroke="var(--primary)" stroke-width="2.5"/>
+            <polygon points="465,66 454,60 454,72" fill="var(--primary)"/>
+            <rect x="260" y="42" width="160" height="22" rx="4" fill="var(--primary-container)"/>
+            <text id="svg-req-label" x="340" y="57" text-anchor="middle" fill="var(--on-primary-container)" font-size="11.5" font-weight="700" font-family="Hind Siliguri, sans-serif">Request: HTTP GET</text>
+
+            <!-- রেসপন্স তীর (নিচে) -->
+            <line id="svg-res-line" x1="465" y1="122" x2="220" y2="122" stroke="var(--positive)" stroke-width="2.5"/>
+            <polygon id="svg-res-arrow" points="215,122 226,116 226,128" fill="var(--positive)"/>
+            <rect id="svg-res-pill" x="255" y="132" width="170" height="22" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="1"/>
+            <text id="svg-res-label" x="340" y="147" text-anchor="middle" fill="var(--on-surface)" font-size="11.5" font-weight="700" font-family="Hind Siliguri, sans-serif">Response: ওয়েবপেজ প্রেরণ</text>
+          </svg>
+        </div>
+        <div class="sim-caption" id="sim-caption">
+          <strong>HTTP GET (তথ্য চাওয়া):</strong> ব্রাউজার (ক্লায়েন্ট) ওয়েবপেজ খোলার জন্য সার্ভারে GET অনুরোধ পাঠায় এবং সার্ভার প্রক্রিয়াজাত করে ওয়েবপেজ ফেরত পাঠায়।
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Thin Client (থিন ক্লায়েন্ট)</span>
+            <span class="index-num">০১</span>
+          </div>
+          <p>হালকা বা কম ক্ষমতার কম্পিউটার, যা নিজস্ব হার্ডওয়্যারের বদলে কেন্দ্রীয় সার্ভারের মেমোরি ও প্রসেসর ব্যবহার করে। শুধু ইনপুট পাঠায় ও আউটপুট নেয়।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Thick Client (থিক ক্লায়েন্ট)</span>
+            <span class="index-num">০২</span>
+          </div>
+          <p>সার্ভারের ওপর পুরোপুরি নির্ভর না করে নিজস্ব হার্ডওয়্যারেই অনেক কাজ প্রক্রিয়াজাত করতে সক্ষম ক্লায়েন্ট কম্পিউটার।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">Network OS (NOS)</span>
+            <span class="index-num">০৩</span>
+          </div>
+          <p>ক্লায়েন্ট-সার্ভার নেটওয়ার্ক পরিচালনার বিশেষ অপারেটিং সিস্টেম। উদাহরণ: Windows NT/2000 Server, OS/2 Server, UNIX/Linux Server।</p>
+        </div>
+      </div>
+
+      <div class="table-block" id="sec2-terminals">
+        <h3 class="subhead">টার্মিনাল (Terminal) ও এর প্রকারভেদ — খুঁজুন ও তুলনা করুন</h3>
+        <p style="margin:0; color:var(--on-surface-variant);">টার্মিনাল হলো এমন ইলেকট্রনিক ডিভাইস যার মাধ্যমে কম্পিউটারে ডেটা প্রবেশ করানো ও প্রদর্শন করা হয়; এটি সেন্ট্রাল (হোস্ট) কম্পিউটারে (যেমন মেইনফ্রেমে) একসাথে একাধিক ব্যক্তিকে যুক্ত করে।</p>
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-sec2">টার্মিনাল ও কাজের ধারা খুঁজুন</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-sec2" class="search-input" placeholder="যেমন: ডাম্ব, ATM, POS, প্রসেসিং ক্ষমতা..." oninput="filterTable('search-sec2', 'table-sec2', 'count-sec2')">
+            </div>
+          </div>
+          <span class="match-count num" id="count-sec2">মোট ৩টি টার্মিনাল প্রকারভেদ</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-sec2">
+            <thead>
+              <tr>
+                <th>টার্মিনাল প্রকারভেদ</th>
+                <th>প্রসেসিং ক্ষমতা</th>
+                <th>বৈশিষ্ট্য ও ব্যবহার</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="টার্মিনাল প্রকারভেদ"><strong>ডাম্ব টার্মিনাল (Dumb Terminal)</strong></td>
+                <td data-label="প্রসেসিং ক্ষমতা">নেই</td>
+                <td data-label="বৈশিষ্ট্য ও ব্যবহার">প্রসেসিং ক্ষমতা নেই; তাই ডেটা প্রক্রিয়াকরণ করতে পারে না। সম্পূর্ণভাবে কেন্দ্রীয় কম্পিউটারের ওপর নির্ভরশীল। ব্যবহার: ডেটা এন্ট্রি ও সংরক্ষণে।</td>
+              </tr>
+              <tr>
+                <td data-label="টার্মিনাল প্রকারভেদ"><strong>স্মার্ট টার্মিনাল (Smart Terminal)</strong></td>
+                <td data-label="প্রসেসিং ক্ষমতা">সীমিত</td>
+                <td data-label="বৈশিষ্ট্য ও ব্যবহার">ইনপুট প্রদান ও আউটপুট প্রদর্শনসহ সীমিত প্রসেস করতে পারে। উদাহরণ: এটিএম (ATM) বুথ এবং Point of Sale (POS) সিস্টেম।</td>
+              </tr>
+              <tr>
+                <td data-label="টার্মিনাল প্রকারভেদ"><strong>ইন্টেলিজেন্ট টার্মিনাল (Intelligent Terminal)</strong></td>
+                <td data-label="প্রসেসিং ক্ষমতা">অধিক</td>
+                <td data-label="বৈশিষ্ট্য ও ব্যবহার">কীবোর্ড, মনিটরসহ নিজস্ব মেমোরি ও প্রসেসর থাকে। সফটওয়্যারের মাধ্যমে ইনপুট, প্রসেসিং ও আউটপুট দিতে পারে। উদাহরণ: দূরবর্তী সার্ভারের সাথে যুক্ত মাইক্রোকম্পিউটার।</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="true">
+            <span>বিস্তারিত নোট: HTTP-র দুটি প্রধান পদ্ধতি (GET ও POST)</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>ওয়ার্ল্ড ওয়াইড ওয়েব পুরোটাই ক্লায়েন্ট-সার্ভার কাঠামোয় চলে। ব্রাউজার সার্ভারকে HTTP-তে অনুরোধ পাঠায়। এর দুটি প্রধান পদ্ধতি হলো: <strong>GET</strong> (তথ্য চাওয়া বা পেজ খোলা) এবং <strong>POST</strong> (সার্ভারে নতুন তথ্য পাঠানো বা ফর্ম জমা দেওয়া)।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="false">
+            <span>বিস্তারিত নোট: Network Operating System (NOS)-এর উদাহরণ</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>সাধারণ পিসির অপারেটিং সিস্টেম থেকে ভিন্ন, নেটওয়ার্ক পরিচালনা ও রিসোর্স বণ্টনের জন্য সার্ভার-কেন্দ্রিক বিশেষ OS ব্যবহৃত হয়, যাকে NOS বলে। প্রধান উদাহরণ: <strong>Windows NT/2000 Server</strong>, <strong>OS/2 Server</strong>, এবং <strong>UNIX/Linux Server</strong>।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (অধ্যায় ২)
+        </div>
+        <ul class="exam-list">
+          <li><strong>থিন ক্লায়েন্ট:</strong> কেন্দ্রীয় সার্ভারের মেমোরি ও প্রসেসর ব্যবহার করে, নিজে শুধু ইনপুট দেয় ও আউটপুট গ্রহণ করে। <span class="source-tag">নোট §৩</span></li>
+          <li><strong>এটিএম (ATM) ও POS:</strong> সীমিত প্রসেসিং ক্ষমতাসম্পন্ন <strong>স্মার্ট টার্মিনাল</strong>-এর উদাহরণ। <span class="source-tag">নোট §৪</span></li>
+          <li><strong>ডাম্ব টার্মিনাল:</strong> কোনো প্রসেসিং ক্ষমতা নেই; সম্পূর্ণভাবে কেন্দ্রীয় কম্পিউটারের ওপর নির্ভরশীল (ডেটা এন্ট্রি)। <span class="source-tag">নোট §৪</span></li>
+          <li><strong>NOS উদাহরণ:</strong> Windows NT/2000 Server, OS/2 Server, UNIX/Linux Server। <span class="source-tag">নোট §৩</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="subhead">অনুশীলন ফ্ল্যাশকার্ড (অধ্যায় ২ — উল্টাতে কার্ডে ক্লিক করুন)</h3>
+        <div class="flashcard-deck-grid" id="fc-grid-sec2"></div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>ক্লায়েন্ট Request পাঠায় ও সামঞ্জস্য থাকলে সার্ভার Response দেয়; টার্মিনালের প্রসেসিং ক্ষমতা ডাম্বে নেই, স্মার্টে সীমিত ও ইন্টেলিজেন্টে অধিক।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ট্যাব ৩: সার্ভারের প্রকারভেদ ও সুবিধা-অসুবিধা ==================== -->
+  <section class="tab-panel" id="panel-sec3" role="tabpanel" aria-labelledby="tab-btn-sec3">
+    <div class="section-card" id="sec3-servers">
+      <div class="section-header">
+        <span class="section-kicker">অধ্যায় ৩ • সার্ভারের প্রকারভেদ, প্রোটোকল ও সুবিধা-অসুবিধা</span>
+        <h2 class="section-title">৭ ধরনের সার্ভার, নেটওয়ার্ক প্রোটোকল ও ব্যবস্থাপনা</h2>
+        <p class="section-intro">কাজের ধরন অনুযায়ী সার্ভার ৭ রকমের হয়ে থাকে। কেন্দ্রীয় নিরাপত্তা ও সহজ ব্যাকআপের পাশাপাশি এর খরচ, জটিলতা এবং দক্ষ নেটওয়ার্ক অ্যাডমিনিস্ট্রেটরের ভূমিকা পরীক্ষার জন্য অত্যন্ত জরুরি।</p>
+      </div>
+
+      <div class="table-block">
+        <h3 class="subhead">সার্ভারের ৭টি প্রকারভেদ ও তাদের কাজ</h3>
+<!-- VISUAL-ICT: servers -->
+<div class="ict-visual" data-visual="servers">
+<h3 class="ict-visual-title">চিত্র: ৭ ধরনের সার্ভারের চিত্র</h3>
+<svg viewBox="0 0 760 238" width="100%" role="img" aria-label="৭ ধরনের সার্ভারের চিত্র" style="max-width:760px;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="364" height="62" rx="9" fill="#174957" fill-opacity="0.10" stroke="#174957" stroke-width="1.4"/><text x="20" y="38" font-size="14" font-weight="600" fill="#17181a">অনুশীলন ফ্ল্যাশকার্ড (অধ্যায় ৩</text><rect x="388" y="12" width="364" height="62" rx="9" fill="#d99000" fill-opacity="0.10" stroke="#d99000" stroke-width="1.4"/><text x="400" y="38" font-size="14" font-weight="600" fill="#17181a">ওয়েব সার্ভার সফটওয়্যার</text><rect x="8" y="86" width="364" height="62" rx="9" fill="#2b6e52" fill-opacity="0.10" stroke="#2b6e52" stroke-width="1.4"/><text x="20" y="112" font-size="14" font-weight="600" fill="#17181a">মেইল সার্ভার প্রোটোকল</text><rect x="388" y="86" width="364" height="62" rx="9" fill="#b84a39" fill-opacity="0.10" stroke="#b84a39" stroke-width="1.4"/><text x="400" y="112" font-size="14" font-weight="600" fill="#17181a">DNS সার্ভার</text><rect x="8" y="160" width="364" height="62" rx="9" fill="#2f3e75" fill-opacity="0.10" stroke="#2f3e75" stroke-width="1.4"/><text x="20" y="186" font-size="14" font-weight="600" fill="#17181a">দক্ষ কর্মী নোট</text></svg>
+</div>
+
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-sec3">সার্ভারের নাম বা প্রোটোকল খুঁজুন</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-sec3" class="search-input" placeholder="যেমন: Apache, SMTP, DNS, প্রিন্টার..." oninput="filterTable('search-sec3', 'table-sec3', 'count-sec3')">
+            </div>
+          </div>
+          <span class="match-count num" id="count-sec3">মোট ৭টি সার্ভার ধরন</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-sec3">
+            <thead>
+              <tr>
+                <th>সার্ভারের ধরন</th>
+                <th>মূল কাজ ও ভূমিকা</th>
+                <th>উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>ওয়েব সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">ক্লায়েন্ট ব্রাউজারকে ওয়েবপেজ পাঠায়।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">Apache, Nginx, IIS (HTTP)</td>
+              </tr>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>ফাইল সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">নেটওয়ার্কে শেয়ার করা ফাইল সংরক্ষণ করে রাখে।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">FTP ও ফাইল শেয়ারিং সেবা</td>
+              </tr>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>ডেটাবেজ সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">ডেটাবেজ সংরক্ষণ করে এবং কুয়েরির উত্তর দেয়।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">কেন্দ্রীয় ডেটাবেজ ব্যবস্থাপনা</td>
+              </tr>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>মেইল সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">ইমেইল পাঠায় এবং ইনবক্সে জমা রাখে।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">SMTP (পাঠানো), POP3/IMAP (জমা রাখা)</td>
+              </tr>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>DNS সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">ডোমেইন নাম থেকে আইপি-ঠিকানা (IP Address) বের করে।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">DNS প্রোটোকল</td>
+              </tr>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>প্রিন্ট সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">অফিসের প্রিন্টার সবার মাঝে ভাগ করে দেয়।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">নেটওয়ার্ক প্রিন্টার শেয়ারিং</td>
+              </tr>
+              <tr>
+                <td data-label="সার্ভারের ধরন"><strong>অ্যাপ্লিকেশন সার্ভার</strong></td>
+                <td data-label="মূল কাজ ও ভূমিকা">ব্যবসার প্রোগ্রাম চালায় ও ফলাফল ক্লায়েন্টকে দেয়।</td>
+                <td data-label="উল্লেখযোগ্য সফটওয়্যার / প্রোটোকল">এন্টারপ্রাইজ অ্যাপ্লিকেশন সেবা</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">সুবিধাসমূহ (৬টি প্রধান দিক)</span>
+            <span class="index-num">সুবিধা</span>
+          </div>
+          <p><strong>১. Backup:</strong> সার্ভার থেকে ডেটা পুনরুদ্ধার সহজ।<br>
+             <strong>২. গুণগত মান:</strong> শক্তিশালী হার্ডওয়্যারে কার্যক্ষমতা উন্নত।<br>
+             <strong>৩. নিয়ন্ত্রণ:</strong> অ্যাকাউন্ট ও পারমিশন কেন্দ্রীয়ভাবে নিয়ন্ত্রিত।<br>
+             <strong>৪. নিরাপত্তা:</strong> ইউজার লেভেল অ্যাক্সেস কন্ট্রোল।<br>
+             <strong>৫. শেয়ার ও ব্যবস্থাপনা:</strong> শক্তিশালী হার্ডওয়্যার শেয়ার; ইউজারকে আলাদা ম্যানেজমেন্ট করতে হয় না।</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card-head">
+            <span class="info-card-title">অসুবিধাসমূহ ও বিশেষ দ্রষ্টব্য</span>
+            <span class="index-num">অসুবিধা</span>
+          </div>
+          <p><strong>১. ব্যয়বহুল:</strong> সার্ভারের হার্ডওয়্যার ও সফটওয়্যারের মূল্য অনেক বেশি (P2P-র চেয়ে খরচ বেশি)।<br>
+             <strong>২. জটিলতা:</strong> প্ল্যানিং, ডিজাইন ও ম্যানেজমেন্ট বেশ জটিল।<br>
+             <strong>৩. নির্ভরতা:</strong> সার্ভার বন্ধ হলে সেবা বন্ধ হয়ে যায়।<br>
+             <strong>নোট:</strong> পরিচালনার জন্য দক্ষ <strong>'নেটওয়ার্ক অ্যাডমিনিস্ট্রেটর'</strong> প্রয়োজন।</p>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="true">
+            <span>বিস্তারিত নোট: ক্লায়েন্ট-সার্ভার মডেলের প্রোটোকলসমূহ</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>ক্লায়েন্ট-সার্ভার মডেলের মাধ্যমে বিভিন্ন প্রোটোকল ব্যবহার করে তথ্য আদান-প্রদান করা হয়। নোট অনুযায়ী প্রধান ৫টি উদাহরণ হলো: <strong>HTTP</strong> (ওয়েবপেজ), <strong>DNS</strong> (ডোমেইন-IP অনুবাদ), <strong>SMTP</strong> (ইমেইল প্রেরণ), <strong>Telnet</strong> (দূরবর্তী লগইন) এবং <strong>FTP</strong> (ফাইল ট্রান্সফার)।</p>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="false">
+            <span>বিস্তারিত নোট: বড় প্রতিষ্ঠান ও ব্যাংকে সার্ভারের ব্যবহার</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>সাধারণ অফিসে মাইক্রোকম্পিউটার বা ডেডিকেটেড সার্ভার ব্যবহৃত হলেও বড় প্রতিষ্ঠান ও ব্যাংকে বিশাল লেনদেন ও ডেটাবেজ পরিচালনার জন্য <strong>মেইনফ্রেম</strong> কম্পিউটারও সার্ভার হিসেবে ব্যবহৃত হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (অধ্যায় ৩)
+        </div>
+        <ul class="exam-list">
+          <li><strong>ওয়েব সার্ভার সফটওয়্যার:</strong> Apache, Nginx ও IIS। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>মেইল সার্ভার প্রোটোকল:</strong> ইমেইল পাঠায় <strong>SMTP</strong> দিয়ে, জমা রাখে <strong>POP3/IMAP</strong> দিয়ে। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>DNS সার্ভার:</strong> ডোমেইন নাম থেকে আইপি-ঠিকানা বের করে। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>দক্ষ কর্মী নোট:</strong> সার্ভার পরিচালনা ও নিয়ন্ত্রণের জন্য দক্ষ <strong>'নেটওয়ার্ক অ্যাডমিনিস্ট্রেটর'</strong> প্রয়োজন হয়; এটি P2P নেটওয়ার্কের চেয়ে ব্যয়বহুল। <span class="source-tag">নোট §৫</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="subhead">অনুশীলন ফ্ল্যাশকার্ড (অধ্যায় ৩ — উল্টাতে কার্ডে ক্লিক করুন)</h3>
+        <div class="flashcard-deck-grid" id="fc-grid-sec3"></div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>সার্ভারের ৭টি বিশেষায়িত ধরন ও HTTP/DNS/SMTP/Telnet/FTP প্রোটোকল উচ্চ নিরাপত্তা দিলেও এর খরচ বেশি এবং দক্ষ নেটওয়ার্ক অ্যাডমিনিস্ট্রেটর আবশ্যক।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ট্যাব ৪: বিবর্তন, P2P ও ক্লাউড ==================== -->
+  <section class="tab-panel" id="panel-sec4" role="tabpanel" aria-labelledby="tab-btn-sec4">
+    <div class="section-card" id="sec4-topo">
+      <div class="section-header">
+        <span class="section-kicker">অধ্যায় ৪ • মেইনফ্রেম থেকে ক্লাউড, P2P ও কালক্রম</span>
+        <h2 class="section-title">তিন নেটওয়ার্ক টপোলজি, চার কম্পিউটিং ধারণা ও ১৯৬১–২০২৫ ইতিহাস</h2>
+        <p class="section-intro">১৯৬০-এর দশকে বড় মেইনফ্রেম ভাগাভাগি থেকে ১৯৮০-৯০-এর ক্লায়েন্ট-সার্ভার এবং বর্তমানের বিশ্বব্যাপী ক্লাউড ডেটা সেন্টার — কম্পিউটিং যেন ঘুরে আবার এক জায়গায় ফিরেছে, তবে এখন ভাগাভাগি হয় ইন্টারনেটে, চাহিদামতো।</p>
+      </div>
+
+      <!-- তিন নেটওয়ার্ক SVG চিত্র -->
+      <div class="topo-grid">
+        <div class="topo-card">
+          <div class="info-card-head">
+            <span class="info-card-title">১. কেন্দ্রীয় (মেইনফ্রেম)</span>
+            <span class="index-num">মাথা ১টা</span>
+          </div>
+          <svg class="topo-svg" viewBox="0 0 240 130" role="img" aria-label="মেইনফ্রেম কেন্দ্রীয় টপোলজি: মাঝে মেইনফ্রেম ও চারপাশে ৫টি টার্মিনাল">
+            <line x1="120" y1="65" x2="120" y2="20" stroke="var(--outline-variant)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="190" y2="42" stroke="var(--outline-variant)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="170" y2="108" stroke="var(--outline-variant)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="70" y2="108" stroke="var(--outline-variant)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="50" y2="42" stroke="var(--outline-variant)" stroke-width="2"/>
+            <circle cx="120" cy="65" r="21" fill="var(--indigo)" />
+            <text x="120" y="68" text-anchor="middle" fill="var(--on-primary)" font-size="9" font-weight="700" font-family="Hind Siliguri, sans-serif">মেইনফ্রেম</text>
+            <circle cx="120" cy="20" r="10" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <circle cx="190" cy="42" r="10" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <circle cx="170" cy="108" r="10" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <circle cx="70" cy="108" r="10" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5"/>
+            <circle cx="50" cy="42" r="10" fill="var(--surface-container-high)" stroke="var(--secondary)" stroke-width="1.5"/>
+          </svg>
+          <p style="margin:0; font-size:0.9rem;">একটি শক্তিশালী যন্ত্রে সব প্রক্রিয়া; চারপাশে ৫টি "বোকা" টার্মিনাল। <strong>সুবিধা:</strong> সহজ নিয়ন্ত্রণ। <strong>অসুবিধা:</strong> কেন্দ্রীয় যন্ত্র বিকল হলে সব অচল, ব্যয়বহুল।</p>
+        </div>
+
+        <div class="topo-card">
+          <div class="info-card-head">
+            <span class="info-card-title">২. ক্লায়েন্ট-সার্ভার</span>
+            <span class="index-num">সার্ভার-ভিত্তিক</span>
+          </div>
+          <svg class="topo-svg" viewBox="0 0 240 130" role="img" aria-label="ক্লায়েন্ট-সার্ভার টপোলজি: মাঝে সার্ভার ও চারপাশে ৫টি ক্লায়েন্ট">
+            <line x1="120" y1="65" x2="120" y2="20" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="190" y2="42" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="170" y2="108" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="70" y2="108" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="120" y1="65" x2="50" y2="42" stroke="var(--primary)" stroke-width="2"/>
+            <rect x="98" y="45" width="44" height="40" rx="6" fill="var(--primary)"/>
+            <text x="120" y="69" text-anchor="middle" fill="var(--on-primary)" font-size="10" font-weight="700" font-family="Hind Siliguri, sans-serif">সার্ভার</text>
+            <circle cx="120" cy="20" r="10" fill="var(--teal-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+            <circle cx="190" cy="42" r="10" fill="var(--teal-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+            <circle cx="170" cy="108" r="10" fill="var(--teal-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+            <circle cx="70" cy="108" r="10" fill="var(--teal-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+            <circle cx="50" cy="42" r="10" fill="var(--teal-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+          </svg>
+          <p style="margin:0; font-size:0.9rem;">মাঝের সার্ভার সেবা দেয়, চারপাশের ৫টি ক্লায়েন্ট সেবা চায়। <strong>সুবিধা:</strong> কেন্দ্রীয় নিরাপত্তা ও ব্যাকআপ। <strong>অসুবিধা:</strong> সার্ভার বন্ধ হলে সেবা বন্ধ, খরচ।</p>
+        </div>
+
+        <div class="topo-card">
+          <div class="info-card-head">
+            <span class="info-card-title">৩. পিয়ার-টু-পিয়ার (P2P)</span>
+            <span class="index-num">সবাই মাথা</span>
+          </div>
+          <svg class="topo-svg" viewBox="0 0 240 130" role="img" aria-label="পিয়ার-টু-পিয়ার টপোলজি: কেন্দ্র নেই, ৫টি পিয়ার জালের মতো যুক্ত">
+            <line x1="120" y1="20" x2="190" y2="42" stroke="var(--tertiary)" stroke-width="1.6"/>
+            <line x1="190" y1="42" x2="170" y2="108" stroke="var(--tertiary)" stroke-width="1.6"/>
+            <line x1="170" y1="108" x2="70" y2="108" stroke="var(--tertiary)" stroke-width="1.6"/>
+            <line x1="70" y1="108" x2="50" y2="42" stroke="var(--tertiary)" stroke-width="1.6"/>
+            <line x1="50" y1="42" x2="120" y2="20" stroke="var(--tertiary)" stroke-width="1.6"/>
+            <line x1="120" y1="20" x2="170" y2="108" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="120" y1="20" x2="70" y2="108" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <line x1="50" y1="42" x2="190" y2="42" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3,2"/>
+            <circle cx="120" cy="20" r="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="190" cy="42" r="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="170" cy="108" r="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="70" cy="108" r="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="50" cy="42" r="11" fill="var(--primary-container)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          </svg>
+          <p style="margin:0; font-size:0.9rem;">কেন্দ্র নেই; সবাই সমান ও একই সাথে ক্লায়েন্ট-সার্ভার (BitTorrent, ব্লকচেইন)। <strong>সুবিধা:</strong> সস্তা। <strong>অসুবিধা:</strong> কেন্দ্রীয় নিরাপত্তা-ব্যাকআপ নেই।</p>
+        </div>
+      </div>
+
+      <div class="table-block">
+        <h3 class="subhead">অনেক কম্পিউটার মিলে কাজ — চার কম্পিউটিং ধারণা</h3>
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-sec4">কম্পিউটিং ধারণা খুঁজুন</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-sec4" class="search-input" placeholder="যেমন: ডিস্ট্রিবিউটেড, গ্রিড, ক্লাস্টার, ক্লাউড..." oninput="filterTable('search-sec4', 'table-sec4', 'count-sec4')">
+            </div>
+          </div>
+          <span class="match-count num" id="count-sec4">মোট ৪টি ধারণা</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-sec4">
+            <thead>
+              <tr>
+                <th>কম্পিউটিং ধারণা</th>
+                <th>কীভাবে কাজ করে?</th>
+                <th>বৈশিষ্ট্য / পরীক্ষাসূত্র</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="কম্পিউটিং ধারণা"><strong>ডিস্ট্রিবিউটেড কম্পিউটিং</strong></td>
+                <td data-label="কীভাবে কাজ করে?">একটি বড় কাজ নেটওয়ার্কে যুক্ত অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করা।</td>
+                <td data-label="বৈশিষ্ট্য / পরীক্ষাসূত্র">ক্লাউড এরই দৃষ্টান্ত (<strong>৪৬তম বিসিএস</strong>)</td>
+              </tr>
+              <tr>
+                <td data-label="কম্পিউটিং ধারণা"><strong>ক্লাস্টার কম্পিউটিং</strong></td>
+                <td data-label="কীভাবে কাজ করে?">একই জায়গায় কাছাকাছি যুক্ত কম্পিউটারের দল, এক কম্পিউটারের মতো কাজ করে।</td>
+                <td data-label="বৈশিষ্ট্য / পরীক্ষাসূত্র">একক অবস্থানে উচ্চ সমন্বয়</td>
+              </tr>
+              <tr>
+                <td data-label="কম্পিউটিং ধারণা"><strong>গ্রিড কম্পিউটিং</strong></td>
+                <td data-label="কীভাবে কাজ করে?">ভিন্ন জায়গার, ভিন্ন মালিকের কম্পিউটারের অলস ক্ষমতা জুড়ে বড় গবেষণা।</td>
+                <td data-label="বৈশিষ্ট্য / পরীক্ষাসূত্র">ভৌগোলিকভাবে ছড়ানো অব্যবহৃত শক্তি</td>
+              </tr>
+              <tr>
+                <td data-label="কম্পিউটিং ধারণা"><strong>ক্লাউড কম্পিউটিং</strong></td>
+                <td data-label="কীভাবে কাজ করে?">সেবাদাতার ডেটা সেন্টার থেকে চাহিদামতো ভাড়া — ব্যবসায়িক সেবা হিসেবে।</td>
+                <td data-label="বৈশিষ্ট্য / পরীক্ষাসূত্র">চাহিদা অনুযায়ী ইন্টারনেটে সেবা</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ১২টি মাইলফলক কালক্রম -->
+      <div id="sec4-timeline">
+        <h3 class="subhead">মেইনফ্রেম থেকে ক্লাউড: ১২টি ঐতিহাসিক মাইলফলক (১৯৬১–২০২৫)</h3>
+        <div class="timeline-grid">
+          <div class="timeline-item">
+            <span class="timeline-year">১/১২ • ১৯৬১</span>
+            <div class="timeline-title">ম্যাকার্থির "ইউটিলিটি কম্পিউটিং"</div>
+            <p class="timeline-desc">MIT-র শতবর্ষ অনুষ্ঠানে জন ম্যাকার্থি (AI-এর জনক) বলেন, কম্পিউটিং টেলিফোন/বিদ্যুতের মতো জনসেবা হবে — ক্লাউডের ধারণার শুরু।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">২/১২ • ১৯৬৪</span>
+            <div class="timeline-title">IBM System/360 ও টাইম-শেয়ারিং</div>
+            <p class="timeline-desc">মেইনফ্রেম যুগ: এক বিশাল যন্ত্র অনেক ব্যবহারকারী টার্মিনাল থেকে পালা করে ব্যবহার করতেন। ক্লাউডের আদিরূপ।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৩/১২ • ১৯৮০–৯০ দশক</span>
+            <div class="timeline-title">পিসি ও ক্লায়েন্ট-সার্ভার</div>
+            <p class="timeline-desc">অফিসে LAN-এ যুক্ত পিসি (ক্লায়েন্ট) ও কেন্দ্রীয় সার্ভার; পরে ওয়েবও একই কাঠামোয় গড়ে ওঠে।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৪/১২ • ১৯৯৯</span>
+            <div class="timeline-title">Salesforce (SaaS-এর পথিকৃৎ)</div>
+            <p class="timeline-desc">ইনস্টল ছাড়া ব্রাউজারেই ব্যবসার সফটওয়্যার (CRM), মাসিক ভাড়ায়।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৫/১২ • ২০০৬</span>
+            <div class="timeline-title">AWS (S3, EC2) ও এরিক শ্মিট</div>
+            <p class="timeline-desc">মার্চে S3 (স্টোরেজ), আগস্টে EC2 (ভার্চুয়াল সার্ভার); একই মাসে গুগলের এরিক শ্মিট "cloud computing" শব্দটি জনপ্রিয় করেন।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৬/১২ • ২০০৮</span>
+            <div class="timeline-title">Google App Engine ও Dropbox</div>
+            <p class="timeline-desc">গুগলের প্রথম ক্লাউড সেবা (PaaS) এবং Dropbox ক্লাউড স্টোরেজ চালু।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৭/১২ • ২০১০</span>
+            <div class="timeline-title">Microsoft Azure ও OpenStack</div>
+            <p class="timeline-desc">সেপ্টেম্বরে মাইক্রোসফটের Azure (শুরুতে PaaS); জুলাইয়ে NASA ও Rackspace-এর উন্মুক্ত প্রাইভেট ক্লাউড OpenStack।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৮/১২ • ২০১১</span>
+            <div class="timeline-title">NIST-এর সংজ্ঞা ও iCloud</div>
+            <p class="timeline-desc">যুক্তরাষ্ট্রের NIST ক্লাউডের ৫ বৈশিষ্ট্য, ৩ সেবা-মডেল ও ৪ স্থাপনা-মডেলের মানক সংজ্ঞা দেয়; অক্টোবরে অ্যাপলের iCloud।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">৯/১২ • ২০১৪</span>
+            <div class="timeline-title">AWS Lambda (সার্ভারলেস)</div>
+            <p class="timeline-desc">চলে যতক্ষণ, বিল ততক্ষণ (২০১৩ সালে কনটেইনারের Docker আসে)।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">১০/১২ • নভেম্বর ২০১৯</span>
+            <div class="timeline-title">বাংলাদেশের জাতীয় ডেটা সেন্টার</div>
+            <p class="timeline-desc">গাজীপুরের কালিয়াকৈরে টায়ার-৪ মানের জাতীয় ডেটা সেন্টার উদ্বোধন।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">১১/১২ • ২০২৩</span>
+            <div class="timeline-title">ক্লাউডে জেনারেটিভ AI</div>
+            <p class="timeline-desc">Amazon Bedrock, Azure OpenAI ও Google Vertex AI — বড় ভাষা মডেল এখন ভাড়ার সেবা।</p>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-year">১২/১২ • জানুয়ারি ২০২৫</span>
+            <div class="timeline-title">Stargate (৫০ হাজার কোটি ডলার)</div>
+            <p class="timeline-desc">OpenAI, SoftBank ও Oracle মিলে যুক্তরাষ্ট্রে বিশাল AI ডেটা সেন্টার উদ্যোগ; প্রথমটি টেক্সাসের অ্যাবিলিনে।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="true">
+            <span>বিস্তারিত নোট: NIST-এর ক্লাউড সংজ্ঞা ও জন ম্যাকার্থির অবদান</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>১৯৬১ সালে জন ম্যাকার্থি ক্লাউড কম্পিউটিংয়ের ধারণাদাতা হিসেবে পরিচিত হন (তিনি AI-এরও জনক)। পরবর্তী সময়ে ২০১১ সালে যুক্তরাষ্ট্রের NIST ক্লাউড কম্পিউটিংয়ের মানক সংজ্ঞা নির্ধারণ করে: <strong>৫টি বৈশিষ্ট্য</strong>, <strong>৩টি সেবা-মডেল</strong> এবং <strong>৪টি স্থাপনা-মডেল</strong>।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (অধ্যায় ৪)
+        </div>
+        <ul class="exam-list">
+          <li><strong>৪৬তম বিসিএস:</strong> বড় কাজ নেটওয়ার্কের অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করাকে বলে <strong>ডিস্ট্রিবিউটেড কম্পিউটিং</strong>। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>গুরুত্বপূর্ণ প্রিলি প্রশ্ন:</strong> কোন নেটওয়ার্কে সব কম্পিউটার একই সময়ে সার্ভার ও ক্লায়েন্ট? উত্তর: <strong>P2P</strong> (যেমন BitTorrent, ব্লকচেইন)। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>জাতীয় ডেটা সেন্টার:</strong> গাজীপুরের কালিয়াকৈরে টায়ার-৪ মানের ডেটা সেন্টার উদ্বোধন হয় <strong>নভেম্বর ২০১৯</strong>। <span class="source-tag">ক্লাউড অংশ</span></li>
+          <li><strong>ক্লাউড শব্দ ও সূচনা:</strong> ১৯৬১-তে জন ম্যাকার্থির ধারণা; ২০০৬-এ AWS (S3 ও EC2) ও এরিক শ্মিটের "cloud computing" জনপ্রিয়করণ। <span class="source-tag">ক্লাউড অংশ</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="subhead">অনুশীলন ফ্ল্যাশকার্ড (অধ্যায় ৪ — উল্টাতে কার্ডে ক্লিক করুন)</h3>
+        <div class="flashcard-deck-grid" id="fc-grid-sec4"></div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>১৯৬৪-র IBM System/360 থেকে ১৯৮০-৯০-এর ক্লায়েন্ট-সার্ভার হয়ে আজকের ডিস্ট্রিবিউটেড ক্লাউড ও ২০২৫-এর Stargate — সবই শেয়ার্ড কম্পিউটিংয়ের বিবর্তন।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ট্যাব ৫: বিগত বিসিএস ও ফ্ল্যাশকার্ড ==================== -->
+  <section class="tab-panel" id="panel-bcs" role="tabpanel" aria-labelledby="tab-btn-bcs">
+    <div class="section-card" id="bcs-qa">
+      <div class="section-header">
+        <span class="section-kicker">বিভাগ ৫ • বিগত বিসিএস প্রশ্নোত্তর ও পূর্ণাঙ্গ ফ্ল্যাশকার্ড</span>
+        <h2 class="section-title">৩৫তম ও ৪৬তম বিসিএস প্রশ্ন ও ১২টি ইন্টারেক্টিভ ফ্ল্যাশকার্ড</h2>
+        <p class="section-intro">বিসিএস লিখিত ও প্রিলিমিনারি পরীক্ষার আসল প্রশ্নোত্তর এবং সবগুলো অধ্যায় মিলিয়ে ১২টি রিভিশন ফ্ল্যাশকার্ড একত্রে অনুশীলন করুন।</p>
+      </div>
+
+      <div class="correction-box" style="border-left-color: var(--primary); background: var(--teal-soft);">
+        <strong>৩৫তম বিসিএস (লিখিত) প্রশ্ন: ক্লায়েন্ট/সার্ভার নেটওয়ার্ক কি? এই নেটওয়ার্কের প্রয়োজনীয়তা লিখুন।</strong>
+        <p style="margin:0;"><strong>উত্তর:</strong> ক্লায়েন্ট/সার্ভার নেটওয়ার্ক এমন একটি নেটওয়ার্ক মডেল যেখানে এক বা একাধিক কেন্দ্রীয় ডেডিকেটেড (Dedicated) সার্ভার কম্পিউটার থাকে, যা রিসোর্স (ফাইল, ডেটাবেজ, প্রিন্টার, অ্যাপ্লিকেশন ইত্যাদি) সংরক্ষণ ও পরিচালনা করে এবং ক্লায়েন্ট কম্পিউটারগুলো সেই রিসোর্স ব্যবহার করে। এটি <strong>'সার্ভার-বেজড নেটওয়ার্ক'</strong> নামেও পরিচিত। এই নেটওয়ার্কে অন্তত একটি সার্ভার ও একটি ক্লায়েন্ট কম্পিউটার থাকে। সাধারণত <strong>LAN (Local Area Network)</strong>-এ এই মডেল ব্যবহৃত হয়।</p>
+        <p style="margin:0;"><strong>প্রয়োজনীয়তা:</strong><br>১. ফাইল ও ডেটা কেন্দ্রীয়ভাবে নিয়ন্ত্রণ করা যায়।<br>২. বিভিন্ন ইউজার একই অ্যাপ্লিকেশন ও ডেটা নিয়ে কাজ করার সুবিধা পায়।</p>
+      </div>
+
+      <div class="table-block">
+        <h3 class="subhead">বিগত বিসিএস পরীক্ষার প্রশ্নসূত্র ছক</h3>
+        <div class="search-row">
+          <div class="search-field">
+            <label for="search-bcs">বিসিএস প্রশ্নোত্তরে খুঁজুন</label>
+            <div class="search-input-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="search-bcs" class="search-input" placeholder="যেমন: ৩৫তম, ৪৬তম, LAN, P2P..." oninput="filterTable('search-bcs', 'table-bcs', 'count-bcs')">
+            </div>
+          </div>
+          <span class="match-count num" id="count-bcs">মোট ৩টি প্রশ্নসূত্র</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="table-bcs">
+            <thead>
+              <tr>
+                <th>পরীক্ষা / ধরন</th>
+                <th>প্রশ্ন / মূল বিষয়</th>
+                <th>সঠিক উত্তর ও উৎস</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="পরীক্ষা / ধরন"><strong>৩৫তম বিসিএস (লিখিত)</strong></td>
+                <td data-label="প্রশ্ন / মূল বিষয়">ক্লায়েন্ট/সার্ভার নেটওয়ার্ক কী ও প্রয়োজনীয়তা কী?</td>
+                <td data-label="সঠিক উত্তর ও উৎস">ডেডিকেটেড সার্ভার ও ক্লায়েন্টযুক্ত 'সার্ভার-বেজড নেটওয়ার্ক' (LAN); কেন্দ্রীয় নিয়ন্ত্রণ ও যৌথ ডেটা ব্যবহার। <span class="source-tag">নোট §২</span></td>
+              </tr>
+              <tr>
+                <td data-label="পরীক্ষা / ধরন"><strong>৪৬তম বিসিএস</strong></td>
+                <td data-label="প্রশ্ন / মূল বিষয়">বড় কাজ নেটওয়ার্কে যুক্ত অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করা কী?</td>
+                <td data-label="সঠিক উত্তর ও উৎস">ডিস্ট্রিবিউটেড কম্পিউটিং (ক্লাউড এরই দৃষ্টান্ত)। <span class="source-tag">ক্লাউড অংশ</span></td>
+              </tr>
+              <tr>
+                <td data-label="পরীক্ষা / ধরন"><strong>প্রিলি নমুনা প্রশ্ন</strong></td>
+                <td data-label="প্রশ্ন / মূল বিষয়">কোন নেটওয়ার্কে সব কম্পিউটার একই সময়ে সার্ভার ও ক্লায়েন্ট?</td>
+                <td data-label="সঠিক উত্তর ও উৎস">পিয়ার-টু-পিয়ার (P2P)। <span class="source-tag">ক্লাউড অংশ</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="accordion-list">
+        <div class="accordion-item open">
+          <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)" aria-expanded="true">
+            <span>বিস্তারিত নোট: লিখিত পরীক্ষায় পূর্ণ নম্বর পাওয়ার টিপস</span>
+            <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="accordion-body">
+            <p>৩৫তম বিসিএসের উত্তরের মতো লিখিত পরীক্ষায় অবশ্যই 'ডেডিকেটেড সার্ভার', 'সার্ভার-বেজড নেটওয়ার্ক', 'অন্তত ১টি সার্ভার ও ১টি ক্লায়েন্ট', এবং 'LAN'-এর কথা উল্লেখ করবেন। সাথে বামে Client (Workstation) ও ডানে Server (Central Power)-এর রিকোয়েস্ট-রেসপন্স চিত্র এঁকে দিলে উত্তরটি আরও সমৃদ্ধ হয়।</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <div class="exam-box-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          পরীক্ষায় আসে (বিসিএস রিভিশন)
+        </div>
+        <ul class="exam-list">
+          <li>ক্লায়েন্ট-সার্ভার নেটওয়ার্কের অপর নাম <strong>সার্ভার-বেজড নেটওয়ার্ক</strong> এবং এটি সাধারণত <strong>LAN</strong>-এ ব্যবহৃত হয়। <span class="source-tag">৩৫তম বিসিএস</span></li>
+          <li>এই নেটওয়ার্কে <strong>অন্তত ১টি সার্ভার ও ১টি ক্লায়েন্ট</strong> কম্পিউটার থাকতে হয়। <span class="source-tag">৩৫তম বিসিএস</span></li>
+          <li>ডিস্ট্রিবিউটেড কম্পিউটিংয়ে বড় কাজ অনেক কম্পিউটারে ভাগ হয় — ক্লাউড এর দৃষ্টান্ত। <span class="source-tag">৪৬তম বিসিএস</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="search-row" style="margin-bottom: var(--space-sm);">
+          <h3 class="subhead" style="margin:0;">সকল ফ্ল্যাশকার্ড (১২টি কার্ড — ক্লিক করে উল্টান)</h3>
+          <button type="button" class="btn-secondary" onclick="resetAllFlashcards()">সব কার্ড সোজা করুন</button>
+        </div>
+        <div class="flashcard-deck-grid" id="fc-grid-all"></div>
+      </div>
+
+      <div class="mul-kotha">
+        <span class="mul-kotha-badge">মূল কথা</span>
+        <span>বিসিএস প্রিলিতে টার্মিনাল, প্রোটোকল, P2P ও ক্লাউড কালক্রম এবং লিখিতে সার্ভার-বেজড LAN মডেলের সংজ্ঞা ও প্রয়োজনীয়তা সবচেয়ে বেশি গুরুত্বপূর্ণ।</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ট্যাব ৬: ২০ প্রশ্নের কুইজ ==================== -->
+  <section class="tab-panel" id="panel-quiz" role="tabpanel" aria-labelledby="tab-btn-quiz">
+    <div class="quiz-shell" id="quiz-top">
+      <div class="quiz-top-meta">
+        <div>
+          <span class="section-kicker" style="margin-bottom:0;">বিসিএস মডেল টেস্ট • ২০টি বহুনির্বাচনী প্রশ্ন</span>
+          <h2 class="section-title" style="margin-bottom:0;">ক্লায়েন্ট-সার্ভার ম্যানেজমেন্ট কুইজ</h2>
+        </div>
+        <div class="header-actions">
+          <span class="scroll-readout num" id="quiz-live-score">বর্তমান স্কোর: ০ / ২০</span>
+        </div>
+      </div>
+
+      <!-- সক্রিয় কুইজ কন্টেইনার -->
+      <div id="quiz-active-view" style="display:flex; flex-direction:column; gap: var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs);">
+          <span class="dossier-pill num" id="quiz-q-counter">প্রশ্ন ১ / ২০</span>
+          <span class="source-tag" id="quiz-section-badge">বিভাগ ১: মূল ধারণা ও উপাদান</span>
+        </div>
+
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 5%;"></div>
+        </div>
+
+        <div class="quiz-q-text" id="quiz-q-text">প্রশ্ন লোড হচ্ছে...</div>
+
+        <div class="quiz-options" id="quiz-options"></div>
+
+        <div class="quiz-feedback" id="quiz-feedback" style="display:none;"></div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn-secondary" id="quiz-restart-inline" onclick="restartQuiz()">নতুন করে শুরু</button>
+          <button type="button" class="btn-primary" id="quiz-prev-btn" onclick="prevQuestion()" disabled>পূর্ববর্তী প্রশ্ন</button>
+<button type="button" class="btn-primary" id="quiz-next-btn" onclick="nextQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <!-- চূড়ান্ত ফলাফল কন্টেইনার -->
+      <div id="quiz-result-view" style="display:none; flex-direction:column; gap: var(--space-lg);">
+        <div class="exam-box" style="background: var(--teal-soft); border-color: var(--outline-variant); border-left-color: var(--primary);">
+          <div class="exam-box-title" style="color: var(--primary); font-size:1.2rem;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            পরীক্ষা সম্পন্ন! আপনার চূড়ান্ত ফলাফল
+          </div>
+          <p style="font-size:1.15rem; font-weight:700; margin-bottom:0.35rem;" class="num" id="result-headline">প্রাপ্ত নম্বর: ০ / ২০ (০%)</p>
+          <p style="margin:0; color:var(--on-surface-variant);" id="result-comment"></p>
+        </div>
+
+        <div>
+          <h3 class="subhead">বিভাগভিত্তিক স্কোর বিশ্লেষণ</h3>
+          <div class="breakdown-grid" id="result-breakdown"></div>
+        </div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn-primary" onclick="restartQuiz()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            আবার চেষ্টা করি
+          </button>
+          <button type="button" class="btn-secondary" onclick="switchTab('overview')">সারসংক্ষেপে ফিরে যান</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- উৎস নোট ফুটার -->
+  <footer class="source-footer">
+    <strong>তথ্যসূত্র ও নোট পরিচিতি (সকল তথ্য প্রদত্ত নোটবুক উৎস থেকে সংকলিত):</strong>
+    <ul>
+      <li>কম্পিউটার নেটওয়ার্ক — ক্লায়েন্ট-সার্ভার (অধ্যায় ৩) সারাংশ-শিট (ব্যাচ ৮৬, নোট ৫; পেনড্রাইভ উদাহরণ সংশোধনসহ)।</li>
+      <li>কম্পিউটার নেটওয়ার্ক: ক্লায়েন্ট-সার্ভার (নোট) — নোট, তথ্য ও যোগাযোগ প্রযুক্তি (৩৫তম বিসিএস লিখিত প্রশ্নসহ)।</li>
+      <li>ক্লায়েন্ট-সার্ভার ও ক্লাউড কম্পিউটিং (ক্লায়েন্ট-সার্ভার ম্যানেজমেন্ট ও সামারি অংশ) — সার্ভার প্রকারভেদ, তিন নেটওয়ার্ক, ৪৬তম বিসিএস ও ১৯৬১–২০২৫ কালক্রম।</li>
+    </ul>
+  </footer>
+
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== বাংলা সংখ্যা রূপান্তর ও সহায়ক ফাংশন ====================
+const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+function toBn(val) {
+  return String(val).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+}
+
+// ==================== ডেটা: ১২টি ফ্ল্যাশকার্ড (প্রতি বিভাগে >= ২টি) ====================
+const FLASHCARDS = [
+  {
+    id: `fc1`,
+    section: `sec1`,
+    secLabel: `অধ্যায় ১: মূল ধারণা`,
+    q: `সার্ভার ও ক্লায়েন্টের (ওয়ার্কস্টেশন) মধ্যে মূল পার্থক্য কী?`,
+    a: `সার্ভার কেন্দ্রীয়ভাবে উচ্চ সিকিউরিটিসহ রিসোর্স শেয়ার করে; ক্লায়েন্ট (ওয়ার্কস্টেশন) সার্ভারের সাথে যুক্ত হয়ে সেই তথ্য ও সেবা ব্যবহার করে।`
+  },
+  {
+    id: `fc2`,
+    section: `sec1`,
+    secLabel: `অধ্যায় ১: মূল ধারণা`,
+    q: `সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা ও স্থাপন করতে কোন কমান্ড ব্যবহৃত হয়?`,
+    a: `Ping (পিং) কমান্ডের মাধ্যমে সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা বা স্থাপিত করা হয়।`
+  },
+  {
+    id: `fc3`,
+    section: `sec1`,
+    secLabel: `অধ্যায় ১: সংশোধন`,
+    q: `পেনড্রাইভ কি ক্লায়েন্ট? ক্লায়েন্ট-সার্ভারের সঠিক উদাহরণ কী?`,
+    a: `না, পেনড্রাইভ কেবল একটি স্টোরেজ ডিভাইস (ক্লায়েন্ট নয়)। সঠিক উদাহরণ: ওয়েব ব্রাউজার হলো ক্লায়েন্ট এবং ওয়েব সার্ভার হলো সার্ভার।`
+  },
+  {
+    id: `fc4`,
+    section: `sec2`,
+    secLabel: `অধ্যায় ২: ক্লায়েন্ট ধরন`,
+    q: `Thin Client (থিন ক্লায়েন্ট) কীভাবে কাজ করে?`,
+    a: `যে হালকা কম্পিউটার নিজস্ব হার্ডওয়্যারের বদলে কেন্দ্রীয় সার্ভারের মেমোরি ও প্রসেসর ব্যবহার করে; শুধু ইনপুট পাঠায় ও আউটপুট নেয়।`
+  },
+  {
+    id: `fc5`,
+    section: `sec2`,
+    secLabel: `অধ্যায় ২: টার্মিনাল`,
+    q: `ডাম্ব, স্মার্ট ও ইন্টেলিজেন্ট টার্মিনালের প্রসেসিং ক্ষমতা ও উদাহরণ কী কী?`,
+    a: `ডাম্ব: প্রসেসিং ক্ষমতা নেই (ডেটা এন্ট্রি); স্মার্ট: সীমিত ক্ষমতা (ATM ও POS সিস্টেম); ইন্টেলিজেন্ট: অধিক ক্ষমতা, নিজস্ব মেমোরি ও প্রসেসর (মাইক্রোকম্পিউটার)।`
+  },
+  {
+    id: `fc6`,
+    section: `sec2`,
+    secLabel: `অধ্যায় ২: NOS`,
+    q: `Network Operating System (NOS) কী এবং এর ৩টি উদাহরণ কী?`,
+    a: `ক্লায়েন্ট-সার্ভার নেটওয়ার্ক পরিচালনার বিশেষ OS। উদাহরণ: Windows NT/2000 Server, OS/2 Server, UNIX/Linux Server।`
+  },
+  {
+    id: `fc7`,
+    section: `sec3`,
+    secLabel: `অধ্যায় ৩: সার্ভার`,
+    q: `DNS সার্ভার ও মেইল সার্ভারের কাজ ও প্রোটোকল কী?`,
+    a: `DNS সার্ভার ডোমেইন নাম থেকে আইপি-ঠিকানা বের করে; মেইল সার্ভার SMTP দিয়ে ইমেইল পাঠায় ও POP3/IMAP দিয়ে জমা রাখে।`
+  },
+  {
+    id: `fc8`,
+    section: `sec3`,
+    secLabel: `অধ্যায় ৩: সুবিধা-অসুবিধা`,
+    q: `ক্লায়েন্ট-সার্ভারের প্রধান সুবিধা ও একটি বড় অসুবিধা কী?`,
+    a: `সুবিধা: সহজ ব্যাকআপ, কেন্দ্রীয় নিয়ন্ত্রণ ও ইউজার লেভেল নিরাপত্তা। অসুবিধা: P2P-র চেয়ে খরচ বেশি, জটিল ম্যানেজমেন্ট ও দক্ষ নেটওয়ার্ক অ্যাডমিনিস্ট্রেটরের প্রয়োজন।`
+  },
+  {
+    id: `fc9`,
+    section: `sec4`,
+    secLabel: `অধ্যায় ৪: টপোলজি`,
+    q: `পিয়ার-টু-পিয়ার (P2P) নেটওয়ার্ক কেন আলাদা? উদাহরণ কী?`,
+    a: `P2P-তে কোনো কেন্দ্রীয় সার্ভার নেই; প্রতিটি কম্পিউটার একই সাথে ক্লায়েন্ট ও সার্ভার। উদাহরণ: BitTorrent, ব্লকচেইন।`
+  },
+  {
+    id: `fc10`,
+    section: `sec4`,
+    secLabel: `অধ্যায় ৪: কম্পিউটিং`,
+    q: `ক্লাস্টার কম্পিউটিং বনাম গ্রিড কম্পিউটিংয়ের পার্থক্য কী?`,
+    a: `ক্লাস্টার: একই জায়গায় কাছাকাছি যুক্ত কম্পিউটার দল, এক কম্পিউটারের মতো কাজ করে। গ্রিড: ভিন্ন জায়গার, ভিন্ন মালিকের কম্পিউটারের অলস ক্ষমতা জুড়ে বড় গবেষণা।`
+  },
+  {
+    id: `fc11`,
+    section: `bcs`,
+    secLabel: `বিভাগ ৫: ৩৫তম বিসিএস`,
+    q: `৩৫তম বিসিএস অনুযায়ী ক্লায়েন্ট/সার্ভার নেটওয়ার্কের ২টি প্রয়োজনীয়তা কী?`,
+    a: `১. ফাইল ও ডেটা কেন্দ্রীয়ভাবে নিয়ন্ত্রণ করা যায়; ২. বিভিন্ন ইউজার একই অ্যাপ্লিকেশন ও ডেটা নিয়ে কাজ করার সুবিধা পায়।`
+  },
+  {
+    id: `fc12`,
+    section: `bcs`,
+    secLabel: `বিভাগ ৫: কালক্রম`,
+    q: `বাংলাদেশের জাতীয় ডেটা সেন্টার কবে, কোথায় ও কোন মানে নির্মিত হয়?`,
+    a: `নভেম্বর ২০১৯ সালে গাজীপুরের কালিয়াকৈরে টায়ার-৪ মানের বাংলাদেশের জাতীয় ডেটা সেন্টার উদ্বোধন করা হয়।`
+  }
+];
+
+// ==================== ডেটা: ২০টি বিসিএস মানের MCQ ====================
+const QUIZ_QUESTIONS = [
+  {
+    secId: `sec1`,
+    secName: `বিভাগ ১: মূল ধারণা ও উপাদান`,
+    q: `সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা বা স্থাপিত করতে কোন কমান্ড ব্যবহার করা হয়?`,
+    opts: [`Trace`, `Ping`, `Telnet`, `Netstat`],
+    ans: 1,
+    exp: `নোট (অধ্যায় ৩) অনুযায়ী, Ping (পিং) কমান্ডের মাধ্যমে সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ পরীক্ষা ও স্থাপিত করা হয়।`
+  },
+  {
+    secId: `sec1`,
+    secName: `বিভাগ ১: মূল ধারণা ও উপাদান`,
+    q: `ক্লায়েন্ট কম্পিউটারের অপর নাম কী?`,
+    opts: [`হোস্ট কম্পিউটার`, `মেইনফ্রেম`, `ওয়ার্কস্টেশন`, `রিসোর্স নোড`],
+    ans: 2,
+    exp: `সার্ভারের সাথে সংযুক্ত যে সকল কম্পিউটার প্রয়োজনীয় তথ্য ব্যবহার করে তাদের ক্লায়েন্ট বলে, যার অপর নাম ওয়ার্কস্টেশন (Workstation)। সাধারণত মাইক্রোকম্পিউটার ক্লায়েন্ট হিসেবে কাজ করে।`
+  },
+  {
+    secId: `sec1`,
+    secName: `বিভাগ ১: মূল ধারণা ও উপাদান`,
+    q: `কম্পিউটারে পেনড্রাইভ লাগিয়ে ডেটা ট্রান্সফার করার উদাহরণ সম্পর্কে নিচের কোন বক্তব্যটি সঠিক?`,
+    opts: [
+      `পিসি সার্ভার এবং পেনড্রাইভ ক্লায়েন্ট`,
+      `পেনড্রাইভ সার্ভার এবং পিসি ক্লায়েন্ট`,
+      `পেনড্রাইভ একটি স্টোরেজ ডিভাইস, এটি ক্লায়েন্ট নয়`,
+      `উভয়ই পিয়ার-টু-পিয়ার নেটওয়ার্ক নোড`
+    ],
+    ans: 2,
+    exp: `ব্যাচ ৮৬ সারাংশ-শিট সংশোধন অনুযায়ী, পেনড্রাইভ কোনো ক্লায়েন্ট নয়, এটি কেবল একটি স্টোরেজ ডিভাইস; পেনড্রাইভ ঢোকানো কম্পিউটারও এখানে সার্ভার নয়। সঠিক উদাহরণ হলো ওয়েব ব্রাউজার (ক্লায়েন্ট) ও ওয়েব সার্ভার।`
+  },
+  {
+    secId: `sec1`,
+    secName: `বিভাগ ১: মূল ধারণা ও উপাদান`,
+    q: `ক্লায়েন্ট-সার্ভার নেটওয়ার্কে 'রিসোর্স (Resource)' বলতে কী বোঝায়?`,
+    opts: [
+      `কেবল সেন্ট্রাল প্রসেসর`,
+      `সংযুক্ত প্রিন্টার, ফ্যাক্স, ডেটাবেজ বা ফাইলসমূহ`,
+      `কেবল ইন্টারনেট ক্যাবল`,
+      `নেটওয়ার্ক অপারেটিং সিস্টেম`
+    ],
+    ans: 1,
+    exp: `ক্লায়েন্টের ব্যবহারের জন্য দেওয়া সকল সুযোগ-সুবিধাই রিসোর্স। উদাহরণ: সংযুক্ত প্রিন্টার, ফ্যাক্স, ডেটাবেজ বা ফাইলসমূহ।`
+  },
+  {
+    secId: `sec2`,
+    secName: `বিভাগ ২: মডেল ও টার্মিনাল`,
+    q: `কোন ধরনের কম্পিউটার নিজস্ব হার্ডওয়্যারের পরিবর্তে কেন্দ্রীয় সার্ভারের মেমোরি ও প্রসেসর ব্যবহার করে?`,
+    opts: [`থিক ক্লায়েন্ট`, `থিন ক্লায়েন্ট`, `ইন্টেলিজেন্ট টার্মিনাল`, `ডেডিকেটেড সার্ভার`],
+    ans: 1,
+    exp: `Thin Client (থিন ক্লায়েন্ট) হলো হালকা বা কম ক্ষমতার কম্পিউটার যা নিজস্ব হার্ডওয়্যারের পরিবর্তে কেন্দ্রীয় সার্ভারের মেমোরি ও প্রসেসর ব্যবহার করে; শুধু ইনপুট পাঠায় ও আউটপুট নেয়।`
+  },
+  {
+    secId: `sec2`,
+    secName: `বিভাগ ২: মডেল ও টার্মিনাল`,
+    q: `নিচের কোনটি ক্লায়েন্ট-সার্ভার নেটওয়ার্ক পরিচালনার বিশেষ Network Operating System (NOS)-এর উদাহরণ নয়?`,
+    opts: [`Windows NT/2000 Server`, `OS/2 Server`, `UNIX/Linux Server`, `MS-DOS 6.22`],
+    ans: 3,
+    exp: `নোটের ৩য় অধ্যায় অনুযায়ী NOS-এর উদাহরণ হলো Windows NT/2000 Server, OS/2 Server এবং UNIX/Linux Server। MS-DOS কোনো সার্ভার NOS নয়।`
+  },
+  {
+    secId: `sec2`,
+    secName: `বিভাগ ২: মডেল ও টার্মিনাল`,
+    q: `এটিএম (ATM) বুথ এবং Point of Sale (POS) সিস্টেম কোন ধরনের টার্মিনালের উদাহরণ?`,
+    opts: [`ডাম্ব টার্মিনাল`, `স্মার্ট টার্মিনাল`, `ইন্টেলিজেন্ট টার্মিনাল`, `থিন হোস্ট`],
+    ans: 1,
+    exp: `স্মার্ট টার্মিনালের (Smart Terminal) প্রসেসিং ক্ষমতা সীমিত। এটি ইনপুট ও আউটপুটসহ সীমিত প্রসেস করতে পারে; এর উদাহরণ এটিএম (ATM) বুথ ও POS সিস্টেম।`
+  },
+  {
+    secId: `sec2`,
+    secName: `বিভাগ ২: মডেল ও টার্মিনাল`,
+    q: `ওয়েব ব্রাউজার থেকে সার্ভারে নতুন তথ্য পাঠানো বা ফর্ম জমা দেওয়ার সময় HTTP-র কোন প্রধান পদ্ধতি ব্যবহৃত হয়?`,
+    opts: [`GET`, `POST`, `PING`, `TELNET`],
+    ans: 1,
+    exp: `HTTP-র দুটি প্রধান পদ্ধতি হলো GET (তথ্য চাওয়া / পেজ খোলা) এবং POST (তথ্য পাঠানো / ফর্ম জমা দেওয়া)।`
+  },
+  {
+    secId: `sec3`,
+    secName: `বিভাগ ৩: সার্ভার ও সুবিধা-অসুবিধা`,
+    q: `ডোমেইন নাম থেকে আইপি-ঠিকানা (IP Address) বের করার কাজটি কোন সার্ভার করে থাকে?`,
+    opts: [`ওয়েব সার্ভার`, `ফাইল সার্ভার`, `DNS সার্ভার`, `অ্যাপ্লিকেশন সার্ভার`],
+    ans: 2,
+    exp: `সার্ভারের প্রকারভেদ ছক অনুযায়ী, DNS সার্ভার ডোমেইন নাম থেকে আইপি-ঠিকানা বের করে দেয়।`
+  },
+  {
+    secId: `sec3`,
+    secName: `বিভাগ ৩: সার্ভার ও সুবিধা-অসুবিধা`,
+    q: `মেইল সার্ভার ইমেইল পাঠানোর জন্য এবং জমা রাখার জন্য যথাক্রমে কোন প্রোটোকল ব্যবহার করে?`,
+    opts: [`HTTP ও FTP`, `SMTP ও POP3/IMAP`, `DNS ও Telnet`, `FTP ও SMTP`],
+    ans: 1,
+    exp: `মেইল সার্ভার ইমেইল পাঠায় SMTP-র মাধ্যমে এবং জমা রাখে POP3 অথবা IMAP প্রোটোকলের মাধ্যমে।`
+  },
+  {
+    secId: `sec3`,
+    secName: `বিভাগ ৩: সার্ভার ও সুবিধা-অসুবিধা`,
+    q: `নিচের কোনগুলো ওয়েব সার্ভার সফটওয়্যারের সঠিক উদাহরণ?`,
+    opts: [`Oracle, MySQL, MongoDB`, `Apache, Nginx, IIS`, `BitTorrent, Docker, Lambda`, `OS/2, Telnet, FTP`],
+    ans: 1,
+    exp: `ওয়েব সার্ভার ওয়েবপেজ পাঠায় এবং নোট অনুযায়ী এর প্রধান উদাহরণ হলো Apache, Nginx এবং IIS।`
+  },
+  {
+    secId: `sec3`,
+    secName: `বিভাগ ৩: সার্ভার ও সুবিধা-অসুবিধা`,
+    q: `ক্লায়েন্ট-সার্ভার নেটওয়ার্ক পরিচালনা ও নিয়ন্ত্রণের জন্য কোন ধরনের দক্ষ কর্মীর প্রয়োজন হয়?`,
+    opts: [`ডেটা এন্ট্রি অপারেটর`, `নেটওয়ার্ক অ্যাডমিনিস্ট্রেটর`, `হার্ডওয়্যার বিক্রেতা`, `গ্রাফিক ডিজাইনার`],
+    ans: 1,
+    exp: `নোটের ৫ম অংশের বিশেষ নোট অনুযায়ী, সার্ভার পরিচালনা ও নিয়ন্ত্রণের জন্য দক্ষ 'নেটওয়ার্ক অ্যাডমিনিস্ট্রেটর' বা দক্ষ কর্মীর প্রয়োজন হয়।`
+  },
+  {
+    secId: `sec4`,
+    secName: `বিভাগ ৪: বিবর্তন ও P2P`,
+    q: `কোন নেটওয়ার্কে সব কম্পিউটার একই সময়ে সার্ভার ও ক্লায়েন্ট হিসেবে কাজ করে?`,
+    opts: [`কেন্দ্রীয় (মেইনফ্রেম)`, `ক্লায়েন্ট-সার্ভার`, `পিয়ার-টু-পিয়ার (P2P)`, `টার্মিনাল নেটওয়ার্ক`],
+    ans: 2,
+    exp: `P2P নেটওয়ার্কে কোনো কেন্দ্রীয় সার্ভার নেই; সবাই সমান (peer) এবং প্রতিটি কম্পিউটার একই সঙ্গে ক্লায়েন্ট ও সার্ভার। যেমন: BitTorrent ও ব্লকচেইন।`
+  },
+  {
+    secId: `sec4`,
+    secName: `বিভাগ ৪: বিবর্তন ও P2P`,
+    q: `একটি বড় কাজ নেটওয়ার্কে যুক্ত অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করাকে কী বলে? (৪৬তম বিসিএস)`,
+    opts: [`ডিস্ট্রিবিউটেড কম্পিউটিং`, `ক্লাস্টার কম্পিউটিং`, `গ্রিড কম্পিউটিং`, `টাইম-শেয়ারিং`],
+    ans: 0,
+    exp: `একটি বড় কাজ নেটওয়ার্কে যুক্ত অনেক কম্পিউটারে ভাগ করে দ্রুত শেষ করার পদ্ধতিকে ডিস্ট্রিবিউটেড কম্পিউটিং বলে; ক্লাউড এরই দৃষ্টান্ত (৪৬তম বিসিএস)।`
+  },
+  {
+    secId: `sec4`,
+    secName: `বিভাগ ৪: বিবর্তন ও P2P`,
+    q: `ভিন্ন জায়গার, ভিন্ন মালিকের কম্পিউটারের অলস ক্ষমতা জুড়ে বড় গবেষণা করার পদ্ধতি কোনটি?`,
+    opts: [`ক্লাস্টার কম্পিউটিং`, `গ্রিড কম্পিউটিং`, `ডাম্ব টার্মিনাল`, `সার্ভার-বেজড LAN`],
+    ans: 1,
+    exp: `ভিন্ন স্থানে অবস্থিত ভিন্ন মালিকের কম্পিউটারের অলস ক্ষমতা যুক্ত করে বড় গবেষণা করার নাম গ্রিড কম্পিউটিং। পক্ষান্তরে একই জায়গায় কাছাকাছি যুক্ত দলের নাম ক্লাস্টার কম্পিউটিং।`
+  },
+  {
+    secId: `sec4`,
+    secName: `বিভাগ ৪: বিবর্তন ও P2P`,
+    q: `কোন নেটওয়ার্ক কাঠামোতে কেন্দ্রীয় যন্ত্র বিকল হলেও বাকি কম্পিউটারগুলো সচল থাকে এবং খরচও তুলনামূলক সস্তা?`,
+    opts: [`মেইনফ্রেম কেন্দ্রীয় নেটওয়ার্ক`, `সার্ভার-বেজড নেটওয়ার্ক`, `পিয়ার-টু-পিয়ার (P2P)`, `ডাম্ব টার্মিনাল নেটওয়ার্ক`],
+    ans: 2,
+    exp: `P2P নেটওয়ার্কে কোনো কেন্দ্রীয় সার্ভার না থাকায় এটি সস্তা এবং একটি নোড বিকল হলেও বাকিরা চলে; তবে বড় নেটওয়ার্কে কেন্দ্রীয় নিরাপত্তার অভাবে বিশৃঙ্খল হয়।`
+  },
+  {
+    secId: `bcs`,
+    secName: `বিভাগ ৫: কালক্রম ও বিসিএস`,
+    q: `১৯৬১ সালে MIT-র শতবর্ষ অনুষ্ঠানে কে কম্পিউটিংকে টেলিফোনের মতো "ইউটিলিটি" জনসেবা হিসেবে কল্পনা করেন?`,
+    opts: [`এরিক শ্মিট`, `জন ম্যাকার্থি`, `অ্যালান টুরিং`, `টিম বার্নার্স-লি`],
+    ans: 1,
+    exp: `১৯৬১ সালে জন ম্যাকার্থি (যিনি AI-এর জনকও বটে) কম্পিউটিং একদিন বিদ্যুৎ-পানি বা টেলিফোনের মতো ইউটিলিটি সেবা হবে বলে উল্লেখ করেন; তিনি ক্লাউডের ধারণাদাতা।`
+  },
+  {
+    secId: `bcs`,
+    secName: `বিভাগ ৫: কালক্রম ও বিসিএস`,
+    q: `৩৫তম বিসিএস লিখিত উত্তর অনুযায়ী, ক্লায়েন্ট/সার্ভার নেটওয়ার্ক সাধারণত কোথায় ব্যবহৃত হয় এবং কমপক্ষে কয়টি কম্পিউটার থাকে?`,
+    opts: [
+      `WAN; কমপক্ষে ৩টি`,
+      `LAN; অন্তত ১টি সার্ভার ও ১টি ক্লায়েন্ট`,
+      `MAN; কমপক্ষে ৫টি`,
+      `PAN; কমপক্ষে ২টি সার্ভার`
+    ],
+    ans: 1,
+    exp: `৩৫তম বিসিএস লিখিত উত্তর অনুযায়ী, ক্লায়েন্ট/সার্ভার নেটওয়ার্কে অন্তত একটি সার্ভার ও একটি ক্লায়েন্ট কম্পিউটার থাকে এবং এটি সাধারণত LAN (Local Area Network)-এ ব্যবহৃত হয়।`
+  },
+  {
+    secId: `bcs`,
+    secName: `বিভাগ ৫: কালক্রম ও বিসিএস`,
+    q: `বাংলাদেশের গাজীপুরের কালিয়াকৈরে টায়ার-৪ মানের জাতীয় ডেটা সেন্টার কবে উদ্বোধন করা হয়?`,
+    opts: [`জানুয়ারি ২০১৪`, `নভেম্বর ২০১৯`, `মার্চ ২০০৬`, `জুলাই ২০১০`],
+    ans: 1,
+    exp: `ক্লাউড কালক্রম অনুযায়ী, নভেম্বর ২০১৯ সালে গাজীপুরের কালিয়াকৈরে টায়ার-৪ মানের বাংলাদেশের জাতীয় ডেটা সেন্টার উদ্বোধন করা হয়।`
+  },
+  {
+    secId: `bcs`,
+    secName: `বিভাগ ৫: কালক্রম ও বিসিএস`,
+    q: `২০০৬ সালে প্রথম বড় বাণিজ্যিক ক্লাউড হিসেবে Amazon Web Services (AWS) কোন দুটি সেবা চালু করে?`,
+    opts: [`Lambda ও Bedrock`, `Azure ও OpenStack`, `S3 ও EC2`, `App Engine ও iCloud`],
+    ans: 2,
+    exp: `২০০৬ সালের মার্চে Amazon S3 (স্টোরেজ) ও আগস্টে EC2 (ভাড়ার ভার্চুয়াল সার্ভার) চালু হয়; একই মাসে গুগলের এরিক শ্মিট "cloud computing" শব্দটি জনপ্রিয় করেন।`
+  }
+];
+
+// ==================== অ্যাপ্লিকেশন স্টেট ====================
+let appState = {
+  theme: `light`,
+  activeTab: `overview`,
+  flippedCards: [],
+  quiz: {
+    currentIdx: 0,
+    answers: [], // নির্বাচিত ইন্ডেক্স বা null
+    finished: false
+  },
+  lastSavedScore: null
+};
+
+// ==================== স্টেট পারসিস্টেন্স হেল্পার ====================
+async function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+    } catch (e) {
+      // স্যান্ডবক্স ত্রুটি নীরবে এড়ানো
+    }
+  }
+}
+
+function applyTheme(theme) {
+  const htmlEl = document.documentElement;
+  if (htmlEl) htmlEl.setAttribute(`data-theme`, theme);
+  const label = document.getElementById(`theme-label`);
+  if (label) {
+    label.textContent = theme === `dark` ? `দিনের মোড` : `রাতের মোড`;
+  }
+}
+
+// ==================== থিম টগল ====================
+function toggleTheme() {
+  appState.theme = appState.theme === `dark` ? `light` : `dark`;
+  applyTheme(appState.theme);
+  saveState();
+}
+
+// ==================== ট্যাব ও স্ক্রল জাম্প ====================
+function switchTab(tabId) {
+  const validTabs = [`overview`, `sec1`, `sec2`, `sec3`, `sec4`, `bcs`, `quiz`];
+  if (!validTabs.includes(tabId)) tabId = `overview`;
+  appState.activeTab = tabId;
+
+  validTabs.forEach(id => {
+    const btn = document.getElementById(`tab-btn-${id}`);
+    const panel = document.getElementById(`panel-${id}`);
+    const isActive = id === tabId;
+    if (btn) {
+      btn.classList.toggle(`active`, isActive);
+      btn.setAttribute(`aria-selected`, isActive ? `true` : `false`);
+    }
+    if (panel) {
+      panel.classList.toggle(`active`, isActive);
+    }
+  });
+
+  saveState();
+  updateScrollProgress();
+}
+
+function jumpToSection(tabId, elementId) {
+  switchTab(tabId);
+  setTimeout(() => {
+    const target = document.getElementById(elementId);
+    if (target) {
+      target.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+  }, 40);
+}
+
+// ==================== স্ক্রল প্রোগ্রেস বার ====================
+function updateScrollProgress() {
+  const docEl = document.documentElement;
+  const scrollTop = window.scrollY || docEl.scrollTop || 0;
+  const scrollHeight = docEl.scrollHeight - docEl.clientHeight;
+  const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, Math.round((scrollTop / scrollHeight) * 100))) : 0;
+
+  const fill = document.getElementById(`scroll-progress-fill`);
+  if (fill) fill.style.width = `${pct}%`;
+
+  const readout = document.getElementById(`scroll-readout`);
+  if (readout) readout.textContent = `পড়ার অগ্রগতি: ${toBn(pct)}%`;
+}
+
+// ==================== অ্যাকর্ডিয়ন ====================
+function toggleAccordion(triggerBtn) {
+  if (!triggerBtn) return;
+  const item = triggerBtn.closest(`.accordion-item`);
+  if (!item) return;
+  const isOpen = item.classList.toggle(`open`);
+  triggerBtn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+}
+
+// ==================== লাইভ টেবিল সার্চ ফিল্টার ====================
+function filterTable(inputId, tableId, countId) {
+  const input = document.getElementById(inputId);
+  const table = document.getElementById(tableId);
+  const countEl = document.getElementById(countId);
+  if (!input || !table) return;
+
+  const q = input.value.trim().toLowerCase();
+  const tbody = table.querySelector(`tbody`);
+  if (!tbody) return;
+
+  const rows = Array.from(tbody.querySelectorAll(`tr:not(.no-match-row)`));
+  let visible = 0;
+
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const match = !q || text.includes(q);
+    row.style.display = match ? `` : `none`;
+    if (match) visible++;
+  });
+
+  let emptyRow = tbody.querySelector(`.no-match-row`);
+  if (visible === 0) {
+    if (!emptyRow) {
+      emptyRow = document.createElement(`tr`);
+      emptyRow.className = `no-match-row`;
+      const td = document.createElement(`td`);
+      td.colSpan = table.querySelectorAll(`thead th`).length || 3;
+      td.className = `table-empty`;
+      td.textContent = `খোঁজা শব্দের সাথে কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন।`;
+      emptyRow.appendChild(td);
+      tbody.appendChild(emptyRow);
+    }
+    emptyRow.style.display = ``;
+  } else if (emptyRow) {
+    emptyRow.style.display = `none`;
+  }
+
+  if (countEl) {
+    countEl.textContent = q
+      ? `পাওয়া গেছে: ${toBn(visible)}টি সারি`
+      : `মোট ${toBn(rows.length)}টি সারি`;
+  }
+}
+
+// ==================== ইন্টারেক্টিভ রিকোয়েস্ট-রেসপন্স ডায়াগ্রাম ====================
+function setDiagramMode(mode) {
+  const modes = [`get`, `post`, `ping`, `mismatch`];
+  modes.forEach(m => {
+    const btn = document.getElementById(`sim-btn-${m}`);
+    if (btn) btn.classList.toggle(`active`, m === mode);
+  });
+
+  const reqLabel = document.getElementById(`svg-req-label`);
+  const resLabel = document.getElementById(`svg-res-label`);
+  const resLine = document.getElementById(`svg-res-line`);
+  const resArrow = document.getElementById(`svg-res-arrow`);
+  const resPill = document.getElementById(`svg-res-pill`);
+  const caption = document.getElementById(`sim-caption`);
+  if (!reqLabel || !resLabel || !resLine || !resArrow || !resPill || !caption) return;
+
+  if (mode === `get`) {
+    reqLabel.textContent = `Request: HTTP GET`;
+    resLabel.textContent = `Response: ওয়েবপেজ প্রেরণ`;
+    resLine.setAttribute(`stroke`, `var(--positive)`);
+    resLine.removeAttribute(`stroke-dasharray`);
+    resArrow.setAttribute(`fill`, `var(--positive)`);
+    resPill.setAttribute(`fill`, `var(--positive-soft)`);
+    resPill.setAttribute(`stroke`, `var(--positive)`);
+    caption.innerHTML = `<strong>HTTP GET (তথ্য চাওয়া):</strong> ব্রাউজার (ক্লায়েন্ট) ওয়েবপেজ খোলার জন্য সার্ভারে GET অনুরোধ পাঠায় এবং সার্ভার প্রক্রিয়াজাত করে ওয়েবপেজ ফেরত পাঠায়।`;
+  } else if (mode === `post`) {
+    reqLabel.textContent = `Request: HTTP POST`;
+    resLabel.textContent = `Response: ফর্ম গৃহীত`;
+    resLine.setAttribute(`stroke`, `var(--positive)`);
+    resLine.removeAttribute(`stroke-dasharray`);
+    resArrow.setAttribute(`fill`, `var(--positive)`);
+    resPill.setAttribute(`fill`, `var(--positive-soft)`);
+    resPill.setAttribute(`stroke`, `var(--positive)`);
+    caption.innerHTML = `<strong>HTTP POST (তথ্য পাঠানো):</strong> ব্যবহারকারী ফর্ম পূরণ করে জমা দিলে ক্লায়েন্ট POST পদ্ধতিতে ডেটা সার্ভারে পাঠায় এবং সার্ভার নিশ্চিতকরণ উত্তর দেয়।`;
+  } else if (mode === `ping`) {
+    reqLabel.textContent = `Request: Ping পরীক্ষা`;
+    resLabel.textContent = `Response: সংযোগ সচল`;
+    resLine.setAttribute(`stroke`, `var(--secondary)`);
+    resLine.removeAttribute(`stroke-dasharray`);
+    resArrow.setAttribute(`fill`, `var(--secondary)`);
+    resPill.setAttribute(`fill`, `var(--teal-soft)`);
+    resPill.setAttribute(`stroke`, `var(--secondary)`);
+    caption.innerHTML = `<strong>Ping (পিং কমান্ড):</strong> সার্ভারের সাথে ক্লায়েন্ট পিসির সংযোগ সচল আছে কি না তা পরীক্ষা ও স্থাপন করতে Ping কমান্ড পাঠানো হয়।`;
+  } else {
+    reqLabel.textContent = `Request: অসামঞ্জস্যপূর্ণ`;
+    resLabel.textContent = `Response পাওয়া যায়নি`;
+    resLine.setAttribute(`stroke`, `var(--error)`);
+    resLine.setAttribute(`stroke-dasharray`, `5,4`);
+    resArrow.setAttribute(`fill`, `var(--error)`);
+    resPill.setAttribute(`fill`, `var(--error-soft)`);
+    resPill.setAttribute(`stroke`, `var(--error)`);
+    caption.innerHTML = `<strong>সামঞ্জস্যের অভাব:</strong> ক্লায়েন্ট ও সার্ভারের মধ্যে প্রোটোকল বা অনুমতির সামঞ্জস্য না থাকলে ক্লায়েন্ট সার্ভার থেকে কোনো রেসপন্স পাবে না।`;
+  }
+}
+
+// ==================== ফ্ল্যাশকার্ড রেন্ডার ও ফ্লিপ ====================
+function renderFlashcards() {
+  const containers = {
+    sec1: document.getElementById(`fc-grid-sec1`),
+    sec2: document.getElementById(`fc-grid-sec2`),
+    sec3: document.getElementById(`fc-grid-sec3`),
+    sec4: document.getElementById(`fc-grid-sec4`),
+    all: document.getElementById(`fc-grid-all`)
+  };
+
+  Object.values(containers).forEach(el => {
+    if (el) el.innerHTML = ``;
+  });
+
+  FLASHCARDS.forEach((card, idx) => {
+    const isFlipped = appState.flippedCards.includes(card.id);
+    const makeBtn = () => {
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `flashcard${isFlipped ? ` flipped` : ``}`;
+      btn.setAttribute(`data-fc-id`, card.id);
+      btn.setAttribute(`aria-pressed`, isFlipped ? `true` : `false`);
+      btn.onclick = function() { toggleFlashcard(card.id); };
+
+      btn.innerHTML = `
+        <div class="flashcard-inner">
+          <div class="flashcard-face flashcard-front">
+            <span class="flashcard-tag">${card.secLabel} • কার্ড ${toBn(idx + 1)}</span>
+            <div class="flashcard-q">${card.q}</div>
+            <div class="flashcard-hint">
+              <span>প্রশ্ন দিক</span>
+              <span>উত্তর দেখতে ক্লিক করুন</span>
+            </div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="flashcard-tag">সঠিক উত্তর</span>
+            <div class="flashcard-a">${card.a}</div>
+            <div class="flashcard-hint">
+              <span>পুনরায় প্রশ্নে ফিরতে ক্লিক করুন</span>
+            </div>
+          </div>
+        </div>
+      `;
+      return btn;
+    };
+
+    if (containers[card.section]) containers[card.section].appendChild(makeBtn());
+    if (containers.all) containers.all.appendChild(makeBtn());
+  });
+
+  updateFlashcardStats();
+}
+
+function toggleFlashcard(cardId) {
+  const idx = appState.flippedCards.indexOf(cardId);
+  if (idx === -1) {
+    appState.flippedCards.push(cardId);
+  } else {
+    appState.flippedCards.splice(idx, 1);
+  }
+  const isFlipped = appState.flippedCards.includes(cardId);
+  document.querySelectorAll(`[data-fc-id="${cardId}"]`).forEach(el => {
+    el.classList.toggle(`flipped`, isFlipped);
+    el.setAttribute(`aria-pressed`, isFlipped ? `true` : `false`);
+  });
+  updateFlashcardStats();
+  saveState();
+}
+
+function resetAllFlashcards() {
+  appState.flippedCards = [];
+  renderFlashcards();
+  saveState();
+}
+
+function updateFlashcardStats() {
+  const stat = document.getElementById(`stat-cards-flipped`);
+  if (stat) {
+    stat.textContent = `উল্টানো: ${toBn(appState.flippedCards.length)} / ${toBn(FLASHCARDS.length)}`;
+  }
+}
+
+// ==================== ২০ প্রশ্নের কুইজ ইঞ্জিন ====================
+const OPT_LETTERS = [`ক`, `খ`, `গ`, `ঘ`];
+
+function computeCurrentScore() {
+  let score = 0;
+  QUIZ_QUESTIONS.forEach((item, i) => {
+    if (appState.quiz.answers[i] === item.ans) score++;
+  });
+  return score;
+}
+
+function renderQuiz() {
+  const activeView = document.getElementById(`quiz-active-view`);
+  const resultView = document.getElementById(`quiz-result-view`);
+  const liveScore = document.getElementById(`quiz-live-score`);
+  if (!activeView || !resultView) return;
+
+  const currentScore = computeCurrentScore();
+  if (liveScore) {
+    liveScore.textContent = `বর্তমান স্কোর: ${toBn(currentScore)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+  }
+
+  if (appState.quiz.finished) {
+    activeView.style.display = `none`;
+    resultView.style.display = `flex`;
+    renderQuizResults();
+    return;
+  }
+
+  activeView.style.display = `flex`;
+  resultView.style.display = `none`;
+
+  const idx = Math.min(Math.max(0, appState.quiz.currentIdx), QUIZ_QUESTIONS.length - 1);
+  const qObj = QUIZ_QUESTIONS[idx];
+  const selected = appState.quiz.answers[idx];
+  const isAnswered = selected !== undefined && selected !== null;
+
+  const qCounter = document.getElementById(`quiz-q-counter`);
+  const secBadge = document.getElementById(`quiz-section-badge`);
+  const progFill = document.getElementById(`quiz-progress-fill`);
+  const qText = document.getElementById(`quiz-q-text`);
+  const optsWrap = document.getElementById(`quiz-options`);
+  const feedbackEl = document.getElementById(`quiz-feedback`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+
+  if (qCounter) qCounter.textContent = `প্রশ্ন ${toBn(idx + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+  if (secBadge) secBadge.textContent = qObj.secName;
+  if (progFill) progFill.style.width = `${Math.round(((idx + 1) / QUIZ_QUESTIONS.length) * 100)}%`;
+  if (qText) qText.textContent = qObj.q;
+
+  if (optsWrap) {
+    optsWrap.innerHTML = ``;
+    qObj.opts.forEach((optText, optIdx) => {
+      const btn = document.createElement(`button`);
+      btn.type = `button`;
+      btn.className = `quiz-opt-btn`;
+      if (isAnswered) {
+        btn.disabled = true;
+        if (optIdx === qObj.ans) {
+          btn.classList.add(`correct`);
+        } else if (optIdx === selected) {
+          btn.classList.add(`wrong`);
+        }
+      }
+      btn.onclick = function() { selectQuizOption(optIdx); };
+      btn.innerHTML = `<span class="opt-letter">${OPT_LETTERS[optIdx]}</span><span>${optText}</span>`;
+      optsWrap.appendChild(btn);
+    });
+  }
+
+  if (feedbackEl) {
+    if (isAnswered) {
+      const isRight = selected === qObj.ans;
+      feedbackEl.style.display = `block`;
+      feedbackEl.className = `quiz-feedback ${isRight ? `is-correct` : `is-wrong`}`;
+      feedbackEl.innerHTML = `
+        <strong>${isRight ? `সঠিক উত্তর!` : `ভুল উত্তর — সঠিক উত্তর: ${OPT_LETTERS[qObj.ans]}) ${qObj.opts[qObj.ans]}`}</strong>
+        <p style="margin:0.35rem 0 0;">${qObj.exp}</p>
+      `;
+    } else {
+      feedbackEl.style.display = `none`;
+      feedbackEl.innerHTML = ``;
+    }
+  }
+
+  if (nextBtn) {
+    nextBtn.disabled = !isAnswered;
+    nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+  }
+      var prevBtn = document.getElementById('quiz-prev-btn');
+      if (prevBtn) { prevBtn.disabled = idx === 0; }
+
+}
+
+function selectQuizOption(optIdx) {
+  const idx = appState.quiz.currentIdx;
+  if (appState.quiz.answers[idx] !== undefined && appState.quiz.answers[idx] !== null) return;
+  appState.quiz.answers[idx] = optIdx;
+  renderQuiz();
+  saveState();
+}
+
+function nextQuestion() {
+  if (appState.quiz.currentIdx < QUIZ_QUESTIONS.length - 1) {
+    appState.quiz.currentIdx++;
+  } else {
+    appState.quiz.finished = true;
+    appState.lastSavedScore = computeCurrentScore();
+    updateHeaderQuizStat();
+  }
+  renderQuiz();
+  saveState();
+}
+    function prevQuestion() {
+      if (appState.quiz.currentIdx > 0) { appState.quiz.currentIdx -= 1; }
+      renderQuiz();
+      saveState()
+    }
+
+
+function renderQuizResults() {
+  const total = QUIZ_QUESTIONS.length;
+  const score = computeCurrentScore();
+  const pct = Math.round((score / total) * 100);
+
+  const headline = document.getElementById(`result-headline`);
+  const comment = document.getElementById(`result-comment`);
+  const breakdownWrap = document.getElementById(`result-breakdown`);
+
+  if (headline) {
+    headline.textContent = `প্রাপ্ত নম্বর: ${toBn(score)} / ${toBn(total)} (${toBn(pct)}%)`;
+  }
+  if (comment) {
+    if (pct >= 85) {
+      comment.textContent = `অসাধারণ প্রস্তুতি! বিসিএস প্রিলিমিনারি ও লিখিত উভয় পরীক্ষার জন্য আপনার ধারণা অত্যন্ত সুদৃঢ়।`;
+    } else if (pct >= 60) {
+      comment.textContent = `ভালো ফলাফল! যে বিভাগগুলোতে নম্বর কম এসেছে, সেই অধ্যায়ের ছক ও ফ্ল্যাশকার্ড আরেকবার দেখে নিন।`;
+    } else {
+      comment.textContent = `আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের "পরীক্ষায় আসে" বক্স ও ফ্ল্যাশকার্ডগুলো পড়ে আবার পরীক্ষা দিন।`;
+    }
+  }
+
+  if (breakdownWrap) {
+    const sections = [
+      { id: `sec1`, name: `বিভাগ ১: মূল ধারণা ও সংশোধন` },
+      { id: `sec2`, name: `বিভাগ ২: মডেল ও টার্মিনাল` },
+      { id: `sec3`, name: `বিভাগ ৩: সার্ভার ও সুবিধা` },
+      { id: `sec4`, name: `বিভাগ ৪: বিবর্তন ও P2P` },
+      { id: `bcs`,  name: `বিভাগ ৫: কালক্রম ও বিসিএস` }
+    ];
+    breakdownWrap.innerHTML = ``;
+    sections.forEach(sec => {
+      const qs = QUIZ_QUESTIONS.map((q, i) => ({ q, i })).filter(x => x.q.secId === sec.id);
+      const secScore = qs.filter(x => appState.quiz.answers[x.i] === x.q.ans).length;
+      const secPct = qs.length ? Math.round((secScore / qs.length) * 100) : 0;
+
+      const card = document.createElement(`div`);
+      card.className = `breakdown-card`;
+      card.innerHTML = `
+        <div style="font-weight:700; font-family:var(--font-subhead); font-size:0.95rem;">${sec.name}</div>
+        <div class="num" style="margin-top:0.25rem; color:var(--secondary); font-weight:700;">স্কোর: ${toBn(secScore)} / ${toBn(qs.length)} (${toBn(secPct)}%)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${secPct}%;"></div></div>
+      `;
+      breakdownWrap.appendChild(card);
+    });
+  }
+
+  appState.lastSavedScore = score;
+  updateHeaderQuizStat();
+}
+
+function updateHeaderQuizStat() {
+  const el = document.getElementById(`stat-quiz-score`);
+  if (!el) return;
+  if (appState.lastSavedScore !== null && appState.lastSavedScore !== undefined) {
+    el.textContent = `${toBn(appState.lastSavedScore)} / ${toBn(QUIZ_QUESTIONS.length)} নম্বর`;
+  } else {
+    el.textContent = `এখনো দেওয়া হয়নি`;
+  }
+}
+
+function restartQuiz() {
+  appState.quiz = {
+    currentIdx: 0,
+    answers: [],
+    finished: false
+  };
+  renderQuiz();
+  saveState();
+}
+
+// ==================== অ্যাপ ইনিশিয়ালাইজেশন ====================
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === `object`) {
+        if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+        if (typeof saved.activeTab === `string`) appState.activeTab = saved.activeTab;
+        if (Array.isArray(saved.flippedCards)) appState.flippedCards = saved.flippedCards;
+        if (saved.quiz && typeof saved.quiz === `object`) {
+          appState.quiz.currentIdx = Number(saved.quiz.currentIdx) || 0;
+          appState.quiz.answers = Array.isArray(saved.quiz.answers) ? saved.quiz.answers : [];
+          appState.quiz.finished = Boolean(saved.quiz.finished);
+        }
+        if (saved.lastSavedScore !== undefined) {
+          appState.lastSavedScore = saved.lastSavedScore;
+        }
+      }
+    } catch (e) {
+      // ডিফল্ট স্টেট দিয়ে শুরু
+    }
+  }
+
+  applyTheme(appState.theme);
+  renderFlashcards();
+  renderQuiz();
+  updateHeaderQuizStat();
+  switchTab(appState.activeTab);
+  setDiagramMode(`get`);
+
+  window.addEventListener(`scroll`, updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+
+<script>
+function setupScrollSpy() {
+  var nav = document.querySelector("nav.sticky-nav-shell");
+  if (!nav || typeof IntersectionObserver === 'undefined') return;
+  function resolve(arg) {
+    if (!arg) return null;
+    var cands = [arg, 'sec-' + arg, 'panel-' + arg, 'tab-' + arg];
+    for (var i = 0; i < cands.length; i++) {
+      if (document.getElementById(cands[i])) return cands[i];
+    }
+    return null;
+  }
+  var pairs = [];
+  var chips = nav.querySelectorAll('a, button');
+  chips.forEach(function (chip) {
+    var id = null;
+    var href = chip.getAttribute('href');
+    if (href && href.charAt(0) === '#') id = href.slice(1);
+    if (!id) id = resolve(chip.getAttribute('data-target') || chip.getAttribute('data-nav') || chip.getAttribute('data-jump'));
+    if (!id) id = resolve(chip.getAttribute('data-tab') || chip.getAttribute('data-jump-tab'));
+    if (!id) {
+      var oc = chip.getAttribute('onclick') || '';
+      var m = oc.match(/jumpToSection\((\d+)\)/);
+      if (m) id = resolve('sec-' + m[1]);
+      if (!id) {
+        m = oc.match(/\(\s*'([^']+)'/);
+        if (m) id = resolve(m[1]);
+      }
+    }
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) pairs.push({ chip: chip, el: el });
+    }
+  });
+  if (!pairs.length) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        pairs.forEach(function (p) {
+          var on = p.el === entry.target;
+          p.chip.classList.toggle('is-active', on);
+          p.chip.classList.toggle('active', on);
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  pairs.forEach(function (p) { observer.observe(p.el); });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupScrollSpy);
+} else {
+  setupScrollSpy();
+}
+</script>
+
+</body>
+</html>
