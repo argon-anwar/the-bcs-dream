@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>প্রশাসনিক পুনর্গঠন ও সংস্কার</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* উষ্ণ কাগজের মতো হালকা পটভূমি ও গভীর টিল অ্যাকসেন্ট */
+      --background: #f9f6ee;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1ece0;
+      --surface-container-high: #e6dfd0;
+
+      --on-surface: #1b2226;
+      --on-surface-variant: #4f585d;
+
+      --outline: #23383e;
+      --outline-variant: #d9d1c0;
+
+      /* গভীর টিল ও কোমল সোনালি হাইলাইট */
+      --primary: #114b56;
+      --on-primary: #f9f6ee;
+      --primary-container: #f2dc9b;
+      --on-primary-container: #2b2106;
+      --secondary: #1b6573;
+      --tertiary: #75510c;
+      --soft-highlight: #fbf0cf;
+      --soft-highlight-border: #d9b552;
+
+      --positive: #1f6b48;
+      --positive-bg: #e5f3ec;
+      --warning: #8a5a08;
+      --warning-bg: #fcf2dc;
+      --error: #a62622;
+      --error-bg: #fbeaea;
+      --on-error: #ffffff;
+
+      --data-1: #114b56;
+      --data-2: #b88214;
+      --data-3: #1f6b48;
+      --data-4: #a62622;
+      --data-context: #c7bfae;
+
+      --focus: #114b56;
+
+      /* ফন্ট স্ট্যাক */
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Serif Bengali', 'Hind Siliguri', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-ui: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digit: 'Noto Sans Bengali', sans-serif;
+
+      /* টাইপ স্কেল */
+      --display-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+      --headline-size: clamp(1.3125rem, 1.12rem + 0.7vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* স্পেসিং স্কেল */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* আকার ও রেখা */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.625rem;
+      --rounded-pill: 999px;
+      --section-rule: 2px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --shadow-card: 0 2px 10px rgba(27, 34, 38, 0.05);
+      --shadow-elevated: 0 8px 24px rgba(17, 75, 86, 0.1);
+
+      /* গতি */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+
+      /* একই প্যালেটের কোমল ডার্ক সংস্করণ — কখনোই কঠোর কালো নয় */
+      --background: #171d20;
+      --surface-container-low: #1f272b;
+      --surface-container: #263035;
+      --surface-container-high: #303c42;
+
+      --on-surface: #efeae0;
+      --on-surface-variant: #b7c2c7;
+
+      --outline: #79b8c2;
+      --outline-variant: #37454c;
+
+      --primary: #5cc0cc;
+      --on-primary: #132024;
+      --primary-container: #4a3b14;
+      --on-primary-container: #f5df9c;
+      --secondary: #83d2dc;
+      --tertiary: #e8c468;
+      --soft-highlight: #2d291a;
+      --soft-highlight-border: #8d712c;
+
+      --positive: #6ed3a1;
+      --positive-bg: #173427;
+      --warning: #ecc468;
+      --warning-bg: #342b14;
+      --error: #f08a85;
+      --error-bg: #3b1e1e;
+      --on-error: #1f1212;
+
+      --data-1: #5cc0cc;
+      --data-2: #e8c468;
+      --data-3: #6ed3a1;
+      --data-4: #f08a85;
+      --data-context: #4b5a61;
+
+      --focus: #83d2dc;
+      --shadow-card: 0 2px 12px rgba(10, 14, 16, 0.28);
+      --shadow-elevated: 0 10px 28px rgba(10, 14, 16, 0.42);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: var(--font-ui);
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    h4, .subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.35;
+      color: var(--primary);
+    }
+
+    p {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 68ch;
+    }
+
+    .digit {
+      font-family: var(--font-digit);
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .app-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .app-shell * { min-width: 0; }
+
+    /* মাস্টহেড */
+    .masthead {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .dossier-tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .masthead-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .title-main {
+      font-size: var(--display-size);
+      margin-bottom: var(--space-xs);
+    }
+
+    .standfirst {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .study-progress-pill {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-width: 210px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .progress-label {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-pill);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* স্টিকি বিভাগ চিপস ও ট্যাব নেভিগেশন */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--background);
+      border-bottom: 2px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+    }
+
+    .chip-tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .tab-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      color: var(--on-surface);
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-chip:hover {
+      background: var(--surface-container-high);
+    }
+
+    .tab-chip[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .tab-chip .chip-num {
+      font-family: var(--font-digit);
+      font-size: 0.75rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--rounded-pill);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .tab-chip[aria-selected="true"] .chip-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* ট্যাব প্যানেল */
+    .tab-panel {
+      display: none;
+      gap: var(--space-lg);
+      animation: fadeInPanel var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: grid;
+    }
+
+    @keyframes fadeInPanel {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* সেকশন হেডার ও মূল কার্ড */
+    .section-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .section-header {
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+    }
+
+    .section-subtitle {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* সারসংক্ষেপ মেট্রিক কার্ড */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .kpi-note {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* জরিপ ভিজ্যুয়াল বার */
+    .survey-bars {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .survey-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .survey-row-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .survey-pct {
+      font-family: var(--font-digit);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .survey-track {
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+    }
+
+    .survey-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: var(--rounded-pill);
+    }
+
+    .survey-fill.highlight { background: var(--tertiary); }
+
+    /* পরীক্ষায় আসে কলআউট */
+    .exam-callout {
+      background: var(--soft-highlight);
+      border: 1px solid var(--soft-highlight-border);
+      border-left: 5px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .callout-head {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-primary-container);
+    }
+
+    html[data-theme="dark"] .callout-head {
+      color: var(--tertiary);
+    }
+
+    .callout-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* সতর্কতা ও তথ্য যাচাই বক্স */
+    .verify-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .verify-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    /* অ্যাকর্ডিয়ন */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .accordion-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      text-align: left;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.03125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-high);
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: var(--space-md);
+      border-top: var(--card-border);
+    }
+
+    .accordion-panel.open {
+      display: block;
+    }
+
+    /* কনসাইজ প্যারাগ্রাফ ও পয়েন্ট কার্ড */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .concept-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .concept-card h4 {
+      font-size: 1.03125rem;
+    }
+
+    /* লাইভ সার্চ ও তথ্যসারণি */
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .search-field {
+      flex: 1 1 260px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .search-label {
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-sm);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md) var(--space-xs) 2.35rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .search-count {
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .facts-table thead th {
+      text-align: left;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-top: 2px solid var(--outline);
+      border-bottom: 2px solid var(--outline);
+    }
+
+    .facts-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .facts-table tbody tr:hover {
+      background: var(--surface-container);
+    }
+
+    .empty-table-msg {
+      display: none;
+      padding: var(--space-lg);
+      text-align: center;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-ui);
+    }
+
+    /* ফ্লিপ ফ্ল্যাশকার্ড */
+    .flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .flashcard {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .flashcard-inner {
+      display: grid;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+      min-height: 170px;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      align-content: space-between;
+      gap: var(--space-sm);
+      border: var(--card-border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .flashcard-front {
+      background: var(--surface-container);
+      border-top: 4px solid var(--primary);
+    }
+
+    .flashcard-back {
+      background: var(--soft-highlight);
+      border: 1px solid var(--soft-highlight-border);
+      border-top: 4px solid var(--tertiary);
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-tag {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .flashcard-back .flashcard-tag {
+      color: var(--tertiary);
+    }
+
+    .flashcard-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    .flashcard-hint {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* মূল কথা ব্যানার */
+    .mul-kotha {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mul-kotha-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .mul-kotha-text {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 0.975rem;
+      line-height: 1.45;
+    }
+
+    /* ইন্টারেক্টিভ টাইমলাইন */
+    .timeline-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      border: var(--card-border);
+      background: var(--surface-container);
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 1.75rem;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 0.55rem;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      width: 2px;
+      background: var(--outline-variant);
+    }
+
+    .timeline-node {
+      position: relative;
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .timeline-node::before {
+      content: "";
+      position: absolute;
+      left: -1.55rem;
+      top: 1.1rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--background);
+    }
+
+    .timeline-year {
+      display: inline-block;
+      width: fit-content;
+      font-family: var(--font-digit);
+      font-weight: 700;
+      font-size: var(--label-size);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* কুইজ ইন্টারফেস */
+    .quiz-shell {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .quiz-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: var(--card-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-pill);
+      font-family: var(--font-ui);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .quiz-question-text {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.45;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+
+    .quiz-option-letter {
+      font-family: var(--font-ui);
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-option.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+
+    .quiz-option.correct .quiz-option-letter {
+      background: var(--positive);
+      color: var(--on-error);
+      border-color: var(--positive);
+    }
+
+    .quiz-option.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+
+    .quiz-option.wrong .quiz-option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      gap: var(--space-xs);
+    }
+
+    .quiz-feedback.show {
+      display: grid;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .breakdown-card {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* সূত্র পাদটীকা */
+    .source-footer {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* মোবাইল রেসপন্সিভ (৩৬০ পিক্সেল ও ৬৪০ পিক্সেলের নিচে) */
+    @media (max-width: 640px) {
+      .app-shell {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+
+      .masthead, .section-card {
+        padding: var(--space-md);
+      }
+
+      .masthead-body {
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions .btn-ghost {
+        flex: 1 1 100%;
+        width: 100%;
+      }
+
+      .btn-primary, .btn-ghost {
+        width: 100%;
+      }
+
+      /* মোবাইল স্ক্রিনে টেবিল স্ট্যাকড কার্ড আকারে রূপান্তর */
+      .facts-table thead {
+        display: none;
+      }
+
+      .facts-table, .facts-table tbody, .facts-table tr, .facts-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .facts-table tr {
+        background: var(--surface-container);
+        border: var(--card-border);
+        border-radius: var(--rounded);
+        margin-bottom: var(--space-sm);
+        padding: var(--space-sm);
+      }
+
+      .facts-table tbody td {
+        border-bottom: 1px dashed var(--outline-variant);
+        padding: var(--space-xs) 0;
+      }
+
+      .facts-table tbody td:last-child {
+        border-bottom: 0;
+      }
+
+      .facts-table tbody td::before {
+        content: attr(data-label) " : ";
+        display: block;
+        font-family: var(--font-ui);
+        font-weight: 700;
+        font-size: var(--label-size);
+        color: var(--secondary);
+        margin-bottom: 0.125rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style id="bdviz-style">
+  /* bdviz: coded visuals (maps/charts/diagrams/sketches) */
+  .bdviz-block{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid var(--outline-variant,#d9d3c5);border-radius:.625rem;background:var(--surface-container-low,#fff)}
+  .bdviz-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;margin:.1rem 0 .5rem;color:var(--on-surface,#17191c)}
+  .bdviz-note{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.9rem;color:var(--on-surface-variant,#4f545c);margin:.2rem 0 .7rem}
+  .bdviz-map{height:420px;width:100%;border-radius:.5rem;border:1px solid var(--outline-variant,#d9d3c5);z-index:1}
+  .bdviz-legend{margin-top:.7rem;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.92rem}
+  .bdviz-legend summary{cursor:pointer;font-weight:600}
+  .bdviz-legend ul{margin:.4rem 0 .2rem;padding-left:1.2rem}
+  .bdviz-legend li{margin:.15rem 0}
+  .bdviz-src{font-size:.82rem;color:var(--on-surface-variant,#4f545c);margin:.6rem 0 0}
+  .bdviz-chart-wrap{position:relative;max-width:640px;margin:.4rem auto}
+  .bdviz-svg{width:100%;height:auto;display:block}
+  .bdviz-flow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;justify-content:center}
+  .bdviz-node{border:1.5px solid var(--primary,#0f4c5c);border-radius:.5rem;padding:.6rem .8rem;background:var(--primary-container,#e0f0f2);color:var(--on-primary-container,#0a3642);font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;text-align:center;max-width:220px}
+  .bdviz-node b{display:block;font-family:'Noto Serif Bengali',serif;font-size:1rem}
+  .bdviz-arrow{align-self:center;font-size:1.3rem;color:var(--primary,#0f4c5c)}
+  .bdviz-table{width:100%;border-collapse:collapse;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.92rem}
+  .bdviz-table th,.bdviz-table td{border:1px solid var(--outline-variant,#d9d3c5);padding:.45rem .6rem;text-align:left}
+  .bdviz-table th{background:var(--surface-container,#f1ede3);font-family:'Noto Serif Bengali',serif}
+  .bdviz-table td.num,.bdviz-table th.num{font-family:'Noto Sans Bengali',sans-serif;text-align:right}
+  .bdviz-cycle{position:relative;max-width:560px;margin:.5rem auto}
+  .bdviz-pill{display:inline-block;border:1px solid var(--outline-variant,#d9d3c5);border-radius:9999px;padding:.2rem .7rem;margin:.15rem;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.88rem}
+  </style>
+
+
+  <style id="bdspy-style">
+  /* bdspy: sticky section-chip nav + scrollspy (437 pattern) */
+  .sticky-nav{position:sticky;top:4px;z-index:40;background:var(--background,#faf7f0);border-bottom:1px solid var(--outline-variant,#dad2c3);padding:var(--space-sm,0.5rem) 0;margin-top:var(--space-md,1rem);margin-bottom:var(--space-xl,1.5rem)}
+  .nav-scroll{display:flex;flex-wrap:wrap;gap:0.45rem;padding-bottom:2px}
+  .nav-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0.35rem 0.85rem;border-radius:var(--rounded,.5rem);border:var(--card-border,1px solid var(--outline-variant,#dad2c3));background:var(--surface-container-low,#fff);color:var(--on-surface,#1b2226);font-family:var(--font-label,'Hind Siliguri','Noto Sans Bengali',sans-serif);font-size:var(--label-size,.9rem);font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro,.15s) var(--ease-out,ease),color var(--dur-micro,.15s) var(--ease-out,ease),border-color var(--dur-micro,.15s) var(--ease-out,ease)}
+  .nav-chip:hover{background:var(--surface-container,#f2ede2)}
+  .nav-chip.is-active{background:var(--secondary,#1b6578);color:var(--on-secondary,#faf7f0);border-color:var(--secondary,#1b6578)}
+  .study-section{scroll-margin-top:76px}
+  </style>
+
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="dossier-tag-group">
+          <span class="dossier-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            বিসিএস প্রিলিমিনারি স্টাডি নোট
+          </span>
+          <span class="dossier-meta">বাংলাদেশের সরকার ব্যবস্থা · স্বাধীনতা থেকে ২০২৫</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="btn-ghost" onclick="toggleTheme()" aria-pressed="false">
+            <svg id="theme-icon-svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <span id="theme-label">ডার্ক মোড</span>
+          </button>
+          <button type="button" id="reset-progress-btn" class="btn-ghost" onclick="handleResetProgress(this)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>অগ্রগতি রিসেট</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-body">
+        <div>
+          <h1 class="title-main">প্রশাসনিক পুনর্গঠন ও সংস্কার</h1>
+          <p class="standfirst">স্বাধীনতা-পরবর্তী সংস্কার কমিশন, কাঠামোগত পরিবর্তন, ২০২৪ সালের সুপারিশ ও বিসিএস মডেল অনুশীলন</p>
+          <p>বাংলাদেশের প্রশাসনিক সংস্কারের ধারা, প্রধান কমিশনসমূহ ও পরীক্ষায় আসার মতো গুরুত্বপূর্ণ তথ্যসমূহ সহজ অধ্যায়, তথ্যসারণি, ফ্ল্যাশকার্ড ও কুইজে সাজানো হয়েছে।</p>
+        </div>
+        <div class="study-progress-pill" aria-live="polite">
+          <div class="progress-label">
+            <span>অধ্যয়ন অগ্রগতি</span>
+            <span id="overall-progress-text" class="digit">০%</span>
+          </div>
+          <div class="progress-track">
+            <div id="overall-progress-fill" class="progress-fill"></div>
+          </div>
+          <div class="progress-label">
+            <span>কুইজ স্কোর</span>
+            <span id="header-quiz-score" class="digit">০ / ২০</span>
+          </div>
+        </div>
+      </div>
+    </header>
+  <nav class="sticky-nav" aria-label="বিভাগ নেভিগেশন">
+    <div class="nav-scroll" id="section-nav">
+      <a class="nav-chip is-active" href="#panel-summary" data-bdtab="summary" onclick="switchTab('summary'); setTimeout(bdspySyncTabs,150); return false;">সারসংক্ষেপ</a>
+      <a class="nav-chip" href="#panel-sec1" data-bdtab="sec1" onclick="switchTab('sec1'); setTimeout(bdspySyncTabs,150); return false;">১ সংস্কার কী ও কেন</a>
+      <a class="nav-chip" href="#panel-sec2" data-bdtab="sec2" onclick="switchTab('sec2'); setTimeout(bdspySyncTabs,150); return false;">২ কমিশনসমূহ</a>
+      <a class="nav-chip" href="#panel-sec3" data-bdtab="sec3" onclick="switchTab('sec3'); setTimeout(bdspySyncTabs,150); return false;">৩ কাঠামোগত সংস্কার</a>
+      <a class="nav-chip" href="#panel-sec4" data-bdtab="sec4" onclick="switchTab('sec4'); setTimeout(bdspySyncTabs,150); return false;">৪ ২০২৪ কমিশন</a>
+      <a class="nav-chip" href="#panel-sec5" data-bdtab="sec5" onclick="switchTab('sec5'); setTimeout(bdspySyncTabs,150); return false;">৫ বাস্তবায়নের বাধা</a>
+      <a class="nav-chip" href="#panel-sec6" data-bdtab="sec6" onclick="switchTab('sec6'); setTimeout(bdspySyncTabs,150); return false;">৬ তথ্যসারণি</a>
+      <a class="nav-chip" href="#panel-quiz" data-bdtab="quiz" onclick="switchTab('quiz'); setTimeout(bdspySyncTabs,150); return false;">২০ মডেল কুইজ</a>
+    </div>
+  </nav>
+
+
+    <nav class="sticky-nav" aria-label="অধ্যায় নেভিগেশন">
+      <div class="chip-tablist" role="tablist" aria-label="প্রশাসনিক সংস্কার অধ্যায়">
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-summary" aria-selected="true" aria-controls="panel-summary" onclick="switchTab('summary')">
+          <span>সারসংক্ষেপ</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-sec1" aria-selected="false" aria-controls="panel-sec1" onclick="switchTab('sec1')">
+          <span class="chip-num">১</span>
+          <span>সংস্কার কী ও কেন</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-sec2" aria-selected="false" aria-controls="panel-sec2" onclick="switchTab('sec2')">
+          <span class="chip-num">২</span>
+          <span>কমিশনসমূহ</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-sec3" aria-selected="false" aria-controls="panel-sec3" onclick="switchTab('sec3')">
+          <span class="chip-num">৩</span>
+          <span>কাঠামোগত সংস্কার</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-sec4" aria-selected="false" aria-controls="panel-sec4" onclick="switchTab('sec4')">
+          <span class="chip-num">৪</span>
+          <span>২০২৪ কমিশন</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-sec5" aria-selected="false" aria-controls="panel-sec5" onclick="switchTab('sec5')">
+          <span class="chip-num">৫</span>
+          <span>বাস্তবায়নের বাধা</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-sec6" aria-selected="false" aria-controls="panel-sec6" onclick="switchTab('sec6')">
+          <span class="chip-num">৬</span>
+          <span>তথ্যসারণি</span>
+        </button>
+        <button type="button" role="tab" class="tab-chip" id="tab-btn-quiz" aria-selected="false" aria-controls="panel-quiz" onclick="switchTab('quiz')">
+          <span class="chip-num">২০</span>
+          <span>মডেল কুইজ</span>
+        </button>
+      </div>
+    </nav>
+
+    <main id="main-content">
+      <!-- ==================== সারসংক্ষেপ ট্যাব ==================== -->
+      <section id="panel-summary" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-summary">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">একনজরে পুরো অধ্যায়ের সারসংক্ষেপ</h2>
+            <span class="section-subtitle">গুরুত্বপূর্ণ সংখ্যা ও কালানুক্রমিক ধারা</span>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-value">৪৯৫টি</div>
+              <div class="kpi-label">বর্তমান উপজেলা পরিষদ</div>
+              <div class="kpi-note">১৯৮২ সালে থানা থেকে উপজেলায় উন্নীত</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-value">২৬টি</div>
+              <div class="kpi-label">বর্তমান বিসিএস ক্যাডার</div>
+              <div class="kpi-note">২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসনে একীভূত</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-value">১ নভেম্বর ২০০৭</div>
+              <div class="kpi-label">বিচার বিভাগ পৃথকীকরণ</div>
+              <div class="kpi-note">মাসদার হোসেন মামলার (১৯৯৯) রায়ের ভিত্তিতে</div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-value">২০০+ সুপারিশ</div>
+              <div class="kpi-label">২০২৪ জনপ্রশাসন সংস্কার কমিশন</div>
+              <div class="kpi-note">১৭ অধ্যায়ে বিভক্ত; প্রতিবেদন ৫ ফেব্রুয়ারি ২০২৫</div>
+            </article>
+          </div>
+
+          <div class="survey-bars">
+            <h3 class="subhead">২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের জরিপের চিত্র</h3>
+            <div class="survey-row">
+              <div class="survey-row-head">
+                <span>জনপ্রশাসনে সংস্কার প্রয়োজন বলে মনে করেন</span>
+                <span class="survey-pct">৮৪.৪%</span>
+              </div>
+              <div class="survey-track"><div class="survey-fill" style="width: 84.4%;"></div></div>
+            </div>
+            <div class="survey-row">
+              <div class="survey-row-head">
+                <span>প্রশাসনকে জনবান্ধব নয় বলে মনে করেন</span>
+                <span class="survey-pct">৮০%</span>
+              </div>
+              <div class="survey-track"><div class="survey-fill" style="width: 80%;"></div></div>
+            </div>
+            <div class="survey-row">
+              <div class="survey-row-head">
+                <span>সরকারি কর্মচারীরা শাসকের মতো আচরণ করেন</span>
+                <span class="survey-pct">৬৪.৪%</span>
+              </div>
+              <div class="survey-track"><div class="survey-fill highlight" style="width: 64.4%;"></div></div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span>পরীক্ষায় আসে: পুরো অধ্যায়ের শীর্ষ ৫টি তথ্য</span>
+            </div>
+            <ul class="callout-list">
+              <li>স্বাধীনতার পর প্রথম কমিটি: <strong class="digit">সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR), ১৯৭১</strong> (সভাপতি: এম এম জামান)।</li>
+              <li>১৯৭২ সালের <strong class="digit">ASRC</strong>-এর সভাপতি ছিলেন অধ্যাপক মুজাফফর আহমেদ চৌধুরী; প্রতিবেদন প্রকাশিত হয়নি।</li>
+              <li>১৯৭৬ সালের <strong class="digit">পে অ্যান্ড সার্ভিস কমিশন (P&amp;SC)</strong> (এম এ রশিদ) ২৮ ক্যাডার ও ৪ স্তরের প্রস্তাব দেয়।</li>
+              <li>১৯৮২ সালে থানা উপজেলায় উন্নীত হয় এবং <strong class="digit">১ নভেম্বর ২০০৭</strong> বিচার বিভাগ নির্বাহী বিভাগ থেকে পৃথক হয়।</li>
+              <li>২০২৪ সালের <strong class="digit">জনপ্রশাসন সংস্কার কমিশন</strong> (৩ অক্টোবর ২০২৪ গঠিত; ১১ সদস্য; আবদুল মুয়ীদ চৌধুরী) ৫ ফেব্রুয়ারি ২০২৫ প্রতিবেদন দেয়।</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- কালানুক্রমিক টাইমলাইন -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">কালানুক্রমিক সংস্কার টাইমলাইন (১৮৮৬–২০২৫)</h2>
+            <span class="section-subtitle">সময়কাল অনুযায়ী ফিল্টার করুন</span>
+          </div>
+
+          <div class="timeline-filters" role="group" aria-label="সময়কাল ফিল্টার">
+            <button type="button" class="filter-chip active" onclick="filterTimeline('all', this)">সব সময়কাল</button>
+            <button type="button" class="filter-chip" onclick="filterTimeline('british', this)">ব্রিটিশ আমল (১৮৮৬–১৯৩০)</button>
+            <button type="button" class="filter-chip" onclick="filterTimeline('early', this)">স্বাধীনতা ও ১৯৭১–১৯৮৫</button>
+            <button type="button" class="filter-chip" onclick="filterTimeline('mid', this)">১৯৯১–২০১৮ পর্ব</button>
+            <button type="button" class="filter-chip" onclick="filterTimeline('recent', this)">২০২৪–২০২৫ পর্ব</button>
+          </div>
+
+          <div id="timeline-container" class="timeline-list"></div>
+        </div>
+
+        <!-- দ্রুত অ্যাকশন ও সারসংক্ষেপ সার্চ টেবিল -->
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">দ্রুত অনুশীলন ও অধ্যায়ভিত্তিক সূচি</h2>
+            <span class="section-subtitle">সরাসরি যেকোনো অধ্যায় বা কুইজে যান</span>
+          </div>
+          <div class="concept-grid">
+            <div class="concept-card">
+              <h4>অধ্যায় ১: সংস্কার কী ও কেন</h4>
+              <p>প্রশাসনিক সংস্কারের উদ্দেশ্য এবং ব্রিটিশ আমলের ৪টি ঐতিহাসিক কমিশন সম্পর্কে পড়ুন।</p>
+              <button type="button" class="btn-ghost" onclick="switchTab('sec1')">অধ্যায় ১ খুলুন</button>
+            </div>
+            <div class="concept-card">
+              <h4>অধ্যায় ২: কমিশনসমূহ</h4>
+              <p>১৯৭১ থেকে ২০২৪ পর্যন্ত সকল সংস্কার কমিশন ও কমিটির ধারাবাহিক বিবরণ দেখুন।</p>
+              <button type="button" class="btn-ghost" onclick="switchTab('sec2')">অধ্যায় ২ খুলুন</button>
+            </div>
+            <div class="concept-card">
+              <h4>অধ্যায় ৩–৫: কাঠামো ও বাধা</h4>
+              <p>উপজেলা, বিসিএস ক্যাডার, বিচার বিভাগ পৃথকীকরণ, ২০২৪ সুপারিশ ও বাস্তবায়নের বাধা পড়ুন।</p>
+              <button type="button" class="btn-ghost" onclick="switchTab('sec3')">অধ্যায় ৩ খুলুন</button>
+            </div>
+            <div class="concept-card">
+              <h4>২০ প্রশ্নের মডেল কুইজ</h4>
+              <p>৬টি অধ্যায় থেকে বাছাইকৃত ২০টি প্রশ্নে তাৎক্ষণিক ব্যাখ্যাসহ নিজের প্রস্তুতি যাচাই করুন।</p>
+              <button type="button" class="btn-primary" onclick="switchTab('quiz')">কুইজ শুরু করি</button>
+            </div>
+          </div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">স্বাধীনতার পর থেকে এক ডজনেরও বেশি কমিশন গঠিত হলেও বেশিরভাগ সুপারিশ বাস্তবায়িত না হওয়াই বাংলাদেশের প্রশাসনিক সংস্কারের প্রধান বাস্তবতা।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== অধ্যায় ১: সংস্কার কী ও কেন ==================== -->
+      <section id="panel-sec1" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sec1">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">১. প্রশাসনিক সংস্কার কী ও কেন</h2>
+            <span class="section-subtitle">ধারণা, লক্ষ্য ও ব্রিটিশ আমলের পটভূমি</span>
+          </div>
+
+          <p>প্রশাসনিক পুনর্গঠন ও সংস্কার বলতে বোঝায় সরকারের কাঠামো, কার্যপদ্ধতি, জনবল ব্যবস্থাপনা ও সেবা প্রদানের ধরনে পরিবর্তন আনা। এর মূল লক্ষ্য হলো প্রশাসনকে আরও দক্ষ, স্বচ্ছ, জবাবদিহিমূলক ও জনবান্ধব করে তোলা।</p>
+          <p>বাংলাদেশে প্রশাসনিক সংস্কারের ইতিহাস দীর্ঘ এবং এর শিকড় ব্রিটিশ ঔপনিবেশিক আমলে প্রোথিত। স্বাধীনতার পর থেকে এক ডজনেরও বেশি কমিশন ও কমিটি গঠিত হলেও বেশিরভাগ সুপারিশই বাস্তবায়িত হয়নি—এটাই বাংলাদেশের প্রশাসনিক সংস্কারের প্রধান বাস্তবতা।</p>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>ক. প্রশাসনিক সংস্কারের ৪টি মূল লক্ষ্য</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <div class="concept-grid">
+                  <div class="concept-card">
+                    <h4>১. সরকারের কাঠামো পরিবর্তন</h4>
+                    <p>মন্ত্রণালয়, দপ্তর ও মাঠ প্রশাসনের সাংগঠনিক বিন্যাস যুগোপযোগী করা।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>২. কার্যপদ্ধতি আধুনিকায়ন</h4>
+                    <p>সিদ্ধান্ত গ্রহণ ও নথি ব্যবস্থাপনার নিয়মকানুন সহজ ও গতিশীল করা।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>৩. জনবল ব্যবস্থাপনা</h4>
+                    <p>নিয়োগ, প্রশিক্ষণ, পদোন্নতি ও মূল্যায়নে দক্ষতা ও মেধাভিত্তিক নীতি নিশ্চিত করা।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>৪. জনবান্ধব সেবা প্রদান</h4>
+                    <p>নাগরিকদের জন্য স্বচ্ছ, জবাবদিহিমূলক ও দ্রুত সেবা প্রদানের ব্যবস্থা গড়ে তোলা।</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>খ. ব্রিটিশ আমলের সংস্কার উদ্যোগসমূহ (১৮৮৬–১৯৩০)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>ব্রিটিশ শাসনামলে ঔপনিবেশিক প্রশাসনকে ঢেলে সাজানোর লক্ষ্যে চারটি উল্লেখযোগ্য কমিশন গঠিত হয়েছিল। এই কমিশনগুলোর সাল ও নাম বিসিএস প্রিলিমিনারি পরীক্ষায় প্রায়ই আসে।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>পরীক্ষায় আসে: অধ্যায় ১</span>
+            </div>
+            <ul class="callout-list">
+              <li>ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসন সংস্কারের প্রথম উদ্যোগ: <strong class="digit">এইচিসন কমিশন (১৮৮৬)</strong>।</li>
+              <li>ইসলিংটন কমিশন গঠিত হয় <strong class="digit">১৯১২ সালে</strong> এবং লি কমিশন গঠিত হয় <strong class="digit">১৯২৪ সালে</strong>।</li>
+              <li><strong class="digit">সাইমন কমিশন</strong> গঠিত হয় <strong class="digit">১৯৩০ সালে</strong>।</li>
+              <li>স্বাধীনতার পর <strong class="digit">এক ডজনেরও বেশি</strong> কমিশন ও কমিটি গঠিত হলেও বেশিরভাগ সুপারিশ বাস্তবায়িত হয়নি।</li>
+            </ul>
+          </div>
+
+          <!-- সার্চযোগ্য তথ্যসারণি -->
+          <div class="table-tools">
+            <div class="search-field">
+              <label for="search-sec1" class="search-label">তথ্যসারণিতে খুঁজুন (যেমন: ১৮৮৬, সাইমন, লি)</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="search-sec1" type="search" class="search-input" placeholder="কীওয়ার্ড লিখুন..." oninput="filterTable('sec1')">
+              </div>
+            </div>
+            <div id="count-sec1" class="search-count">মোট ৫টি তথ্য দেখানো হচ্ছে</div>
+          </div>
+
+          <table class="facts-table" id="table-sec1">
+            <thead>
+              <tr>
+                <th>সাল / সময়</th>
+                <th>কমিশন / বিষয়</th>
+                <th>মূল তথ্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="সাল / সময়" class="digit">১৮৮৬</td>
+                <td data-label="কমিশন / বিষয়">এইচিসন কমিশন</td>
+                <td data-label="মূল তথ্য">ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসনকে ঢেলে সাজানোর প্রথম উদ্যোগ</td>
+              </tr>
+              <tr>
+                <td data-label="সাল / সময়" class="digit">১৯১২</td>
+                <td data-label="কমিশন / বিষয়">ইসলিংটন কমিশন</td>
+                <td data-label="মূল তথ্য">ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসনিক সংস্কার কমিশন</td>
+              </tr>
+              <tr>
+                <td data-label="সাল / সময়" class="digit">১৯২৪</td>
+                <td data-label="কমিশন / বিষয়">লি কমিশন</td>
+                <td data-label="মূল তথ্য">ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসন সংস্কারের উদ্যোগ</td>
+              </tr>
+              <tr>
+                <td data-label="সাল / সময়" class="digit">১৯৩০</td>
+                <td data-label="কমিশন / বিষয়">সাইমন কমিশন</td>
+                <td data-label="মূল তথ্য">ব্রিটিশ আমলের শেষদিকের প্রশাসনিক ও শাসনতান্ত্রিক উদ্যোগ</td>
+              </tr>
+              <tr>
+                <td data-label="সাল / সময়" class="digit">১৯৭১–বর্তমান</td>
+                <td data-label="কমিশন / বিষয়">প্রধান বাস্তবতা</td>
+                <td data-label="মূল তথ্য">এক ডজনেরও বেশি কমিশন ও কমিটি গঠিত; বেশিরভাগ সুপারিশ অবাস্তবায়িত</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty-sec1" class="empty-table-msg">আপনার অনুসন্ধানের সাথে কোনো তথ্য মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+
+          <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (ট্যাপ বা ক্লিক করে উল্টান)</h3>
+          <div id="flashcards-sec1" class="flashcards-grid"></div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">দক্ষ, স্বচ্ছ ও জনবান্ধব প্রশাসন গড়ার লক্ষ্য থাকলেও ব্রিটিশ আমল থেকে বর্তমান পর্যন্ত সংস্কারের বড় অংশ কাগজেই সীমাবদ্ধ থেকেছে।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== অধ্যায় ২: সংস্কার কমিশনসমূহ ==================== -->
+      <section id="panel-sec2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sec2">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">২. স্বাধীনতা-পরবর্তী সংস্কার কমিশনসমূহের ধারাবাহিক বিবরণ</h2>
+            <span class="section-subtitle">১৯৭১ থেকে ২০২৪ পর্যন্ত ১৩টি প্রধান উদ্যোগ</span>
+          </div>
+
+          <p>স্বাধীনতার পরপরই যুদ্ধবিধ্বস্ত প্রশাসন পুনর্গঠন থেকে শুরু করে ২০২৪ সালের জনপ্রশাসন সংস্কার কমিশন পর্যন্ত প্রতিটি সরকারই বিভিন্ন কমিশন ও কমিটি গঠন করেছে। নিচে সময়ের ক্রম অনুযায়ী কমিশনগুলোকে তিনটি পর্বে ভাগ করে সাজানো হলো।</p>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>প্রথম পর্ব (১৯৭১–১৯৮৩): যুদ্ধবিধ্বস্ত প্রশাসন পুনর্গঠন ও বিকেন্দ্রীকরণ</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <p><strong class="digit">১৯৭১:</strong> এম এম জামানের নেতৃত্বে সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR) গঠিত হয়, যা সীমিত সাফল্য পায়। <strong class="digit">১৯৭২:</strong> অধ্যাপক মুজাফফর আহমেদ চৌধুরীর নেতৃত্বে ASRC মন্ত্রণালয় পুনর্গঠন, বিকেন্দ্রীকরণ ও মেধাভিত্তিক ব্যবস্থার সুপারিশ করে, তবে প্রতিবেদন প্রকাশিত হয়নি।</p>
+                <p>একই বছর (<strong class="digit">১৯৭২</strong>) জাতীয় বেতন স্কেল কমিশন নতুন বেতন কাঠামো প্রণয়ন করে। <strong class="digit">১৯৭৬</strong> সালে এম এ রশিদের পে অ্যান্ড সার্ভিস কমিশন (P&amp;SC) ৪ স্তরের সিভিল সার্ভিস ও ২৮ ক্যাডারের প্রস্তাব দেয়; সিনিয়র সার্ভিস পুল বাস্তবায়িত হয়নি। এরপর <strong class="digit">১৯৮২</strong> সালে CARC ও <strong class="digit">১৯৮২-৮৩</strong> সালে এরশাদ আমলে CARR ও মার্শাল ল কমিটি (মোট ১০টি কমিশন) থানাকে উপজেলায় উন্নীত করে।</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>দ্বিতীয় পর্ব (১৯৯১–২০০৯): গণতান্ত্রিক ও তত্ত্বাবধায়ক সরকারের উদ্যোগ</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p><strong class="digit">১৯৯১</strong> সালে বিএনপি সরকারের প্রশাসনিক পুনর্গঠন কমিটি কোনো সুপারিশ জমা দিতে ব্যর্থ হয়। <strong class="digit">১৯৯৩</strong> সালের ARC-এর সুপারিশ রাজনৈতিক পরিবর্তন ও আমলাতান্ত্রিক প্রতিরোধে থমকে যায়। <strong class="digit">১৯৯৬-৯৭</strong> সালে আওয়ামী লীগ সরকার ARC ও PARC গঠন করে।</p>
+                <p><strong class="digit">২০০৫</strong> সালে আইনগত উদ্যোগের পর <strong class="digit">২০০৭</strong> সালে ড. আকবর আলি খানের নেতৃত্বে রেগুলেটরি রিফর্ম কমিশন (RRC) বিধি সরলীকরণের প্রস্তাব দেয় এবং ১ নভেম্বর ২০০৭ বিচার বিভাগ পৃথকীকরণ বাস্তবায়িত হয়। <strong class="digit">২০০৯</strong> সালে কর্মসম্পাদন-ভিত্তিক মূল্যায়ন (PBES) চালুর চেষ্টা হয়।</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>তৃতীয় পর্ব (২০২৪–২০২৫): অন্তর্বর্তী সরকারের জনপ্রশাসন সংস্কার কমিশন</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>অন্তর্বর্তী সরকার <strong class="digit">৩ অক্টোবর ২০২৪</strong> তারিখে আবদুল মুয়ীদ চৌধুরীর নেতৃত্বে <strong class="digit">১১ সদস্যের</strong> জনপ্রশাসন সংস্কার কমিশন গঠন করে। কমিশন <strong class="digit">৫ ফেব্রুয়ারি ২০২৫</strong> তারিখে ১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশসংবলিত প্রতিবেদন জমা দেয়।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <div class="verify-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>সতর্কতা ও তথ্য যাচাই (ARC ও PARC-এর সাল বিভ্রান্তি)</span>
+            </div>
+            <p><strong>সঠিক তথ্য:</strong> ১৯৯৩ সালে গঠিত হয়েছিল <em>অ্যাডমিনিস্ট্রেটিভ রি-অর্গানাইজেশন কমিটি (ARC)</em>। অন্যদিকে ১৯৯৬-৯৭ পর্বে আওয়ামী লীগ সরকার গঠন করে <em>অ্যাডমিনিস্ট্রেটিভ রিফর্ম কমিশন (ARC)</em> ও <em>পাবলিক অ্যাডমিনিস্ট্রেশন রিফর্ম কমিশন (PARC)</em>—যার মধ্যে <strong>PARC গঠিত হয় ১৯৯৭ সালে</strong>।</p>
+            <p>অনেক সময় ১৯৯৬ সালে PARC গঠিত হয়েছিল বলে ভুল ধারণা করা হয়; কারণ মূল সারণিতে দুটি কমিশনকে একসাথে ১৯৯৬-৯৭ ঘরে রাখা হয়েছে, কিন্তু একনজরে তথ্যসারণিতে স্পষ্টভাবে ১৯৯৭ উল্লেখ আছে (সূত্র: প্রদত্ত নোটের ধারা ২ ও ধারা ৬)।</p>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>পরীক্ষায় আসে: অধ্যায় ২</span>
+            </div>
+            <ul class="callout-list">
+              <li>প্রথম কমিটি: <strong class="digit">CAR (১৯৭১)</strong> — সভাপতি এম এম জামান।</li>
+              <li><strong class="digit">ASRC (১৯৭২)</strong> — সভাপতি অধ্যাপক মুজাফফর আহমেদ চৌধুরী (প্রতিবেদন প্রকাশিত হয়নি)।</li>
+              <li><strong class="digit">P&amp;SC (১৯৭৬)</strong> — সভাপতি এম এ রশিদ (৪ স্তর, ২৮ ক্যাডার প্রস্তাব)।</li>
+              <li>এরশাদ আমলে (<strong class="digit">১৯৮২-৮৩</strong>) মোট <strong class="digit">১০টি</strong> সংস্কার কমিশন গঠিত হয়।</li>
+              <li><strong class="digit">RRC (২০০৭)</strong>-এর সভাপতি ছিলেন ড. আকবর আলি খান।</li>
+            </ul>
+          </div>
+
+          <!-- সার্চযোগ্য পূর্ণ কমিশন সারণি -->
+          <div class="table-tools">
+            <div class="search-field">
+              <label for="search-sec2" class="search-label">কমিশন বা সাল খুঁজুন (যেমন: ১৯৭৬, আকবর, এরশাদ, PARC)</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="search-sec2" type="search" class="search-input" placeholder="কমিশনের নাম, সাল বা সভাপতি লিখুন..." oninput="filterTable('sec2')">
+              </div>
+            </div>
+            <div id="count-sec2" class="search-count">মোট ১৩টি তথ্য দেখানো হচ্ছে</div>
+          </div>
+
+          <table class="facts-table" id="table-sec2">
+            <thead>
+              <tr>
+                <th>সাল</th>
+                <th>কমিশন / কমিটি</th>
+                <th>সভাপতি / প্রেক্ষাপট</th>
+                <th>মূল সুপারিশ / ফল</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৭১</td>
+                <td data-label="কমিশন / কমিটি">সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">এম এম জামান; স্বাধীনতার পরপরই যুদ্ধবিধ্বস্ত প্রশাসন পুনর্গঠন</td>
+                <td data-label="মূল সুপারিশ / ফল">প্রশাসন পুনরুদ্ধারের উদ্যোগ; সীমিত সাফল্য</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৭২</td>
+                <td data-label="কমিশন / কমিটি">অ্যাডমিনিস্ট্রেটিভ রি-অর্গানাইজেশন কমিটি / অ্যাডমিনিস্ট্রেশন অ্যান্ড সার্ভিসেস রি-অর্গানাইজেশন কমিটি (ASRC)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">অধ্যাপক মুজাফফর আহমেদ চৌধুরী</td>
+                <td data-label="মূল সুপারিশ / ফল">মন্ত্রণালয় পুনর্গঠন, বিকেন্দ্রীকরণ ও মেধাভিত্তিক ব্যবস্থার সুপারিশ; প্রতিবেদন প্রকাশিত হয়নি</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৭২</td>
+                <td data-label="কমিশন / কমিটি">জাতীয় বেতন স্কেল কমিশন</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">স্বাধীনতার পর বেতন কাঠামো সংস্কার</td>
+                <td data-label="মূল সুপারিশ / ফল">নতুন বেতন কাঠামো প্রণয়ন; সাংবিধানিক প্রতিষ্ঠান গঠনে সহায়তা</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৭৬</td>
+                <td data-label="কমিশন / কমিটি">পে অ্যান্ড সার্ভিস কমিশন (P&amp;SC)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">এম এ রশিদ</td>
+                <td data-label="মূল সুপারিশ / ফল">চার স্তরবিশিষ্ট সিভিল সার্ভিস ও ২৮টি ক্যাডারের প্রস্তাব; সিনিয়র সার্ভিস পুল গঠনের সুপারিশ বাস্তবায়িত হয়নি</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৮২</td>
+                <td data-label="কমিশন / কমিটি">সিভিল অ্যাডমিনিস্ট্রেশন রিফর্ম কমিশন (CARC)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">সামরিক শাসনামলের প্রাথমিক সংস্কার</td>
+                <td data-label="মূল সুপারিশ / ফল">দক্ষতা ও জবাবদিহি বাড়ানোর সুপারিশ</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৮২-৮৩</td>
+                <td data-label="কমিশন / কমিটি">অ্যাডমিনিস্ট্রেটিভ রিফর্ম অ্যান্ড রি-অর্গানাইজেশন কমিটি (CARR) ও মার্শাল ল কমিটি</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">এরশাদ আমল; মোট ১০টি সংস্কার কমিশন গঠিত হয়</td>
+                <td data-label="মূল সুপারিশ / ফল">থানা থেকে উপজেলা উন্নীতকরণ; বেতন কাঠামো সংশোধন</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৯১</td>
+                <td data-label="কমিশন / কমিটি">প্রশাসনিক পুনর্গঠন কমিটি</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">গণতন্ত্র পুনরুদ্ধারের পর বিএনপি সরকার</td>
+                <td data-label="মূল সুপারিশ / ফল">কোনো সুপারিশ জমা দিতে ব্যর্থ হয়</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৯৩</td>
+                <td data-label="কমিশন / কমিটি">অ্যাডমিনিস্ট্রেটিভ রি-অর্গানাইজেশন কমিটি (ARC)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">৯০-এর দশকের প্রাথমিক উদ্যোগ</td>
+                <td data-label="মূল সুপারিশ / ফল">দক্ষতা ও জবাবদিহির সুপারিশ; রাজনৈতিক পরিবর্তন ও আমলাতান্ত্রিক প্রতিরোধে থমকে যায়</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">১৯৯৬-৯৭</td>
+                <td data-label="কমিশন / কমিটি">অ্যাডমিনিস্ট্রেটিভ রিফর্ম কমিশন (ARC) ও পাবলিক অ্যাডমিনিস্ট্রেশন রিফর্ম কমিশন (PARC)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">আওয়ামী লীগ সরকার (PARC গঠিত হয় ১৯৯৭ সালে)</td>
+                <td data-label="মূল সুপারিশ / ফল">স্বচ্ছতা, জবাবদিহি ও দক্ষতা বৃদ্ধির লক্ষ্য; বিচার বিভাগ পৃথকীকরণের মতো কিছু সাফল্য; পূর্ণ রূপান্তর হয়নি</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">২০০৫</td>
+                <td data-label="কমিশন / কমিটি">জনপ্রশাসন সংস্কার আইনগত উদ্যোগ</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">বিএনপি সরকার</td>
+                <td data-label="মূল সুপারিশ / ফল">সংস্কারমূলক আইন প্রণয়নের উদ্যোগ</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">২০০৭</td>
+                <td data-label="কমিশন / কমিটি">রেগুলেটরি রিফর্ম কমিশন (RRC)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">ড. আকবর আলি খান; তত্ত্বাবধায়ক সরকার</td>
+                <td data-label="মূল সুপারিশ / ফল">বিধি-বিধান সরলীকরণের সাহসী প্রস্তাব; বিচার বিভাগ পৃথকীকরণ (১ নভেম্বর ২০০৭) বাস্তবায়িত; ২০০৯ সালে সরকার পরিবর্তনে উদ্যোগ থমকে যায়</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">২০০৯</td>
+                <td data-label="কমিশন / কমিটি">পারফরম্যান্স-ভিত্তিক মূল্যায়ন পদ্ধতি (PBES)</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">আওয়ামী লীগ সরকার</td>
+                <td data-label="মূল সুপারিশ / ফল">জনঅংশগ্রহণ ও দক্ষতা বৃদ্ধির লক্ষ্যে কর্মসম্পাদন-ভিত্তিক মূল্যায়ন চালুর চেষ্টা</td>
+              </tr>
+              <tr>
+                <td data-label="সাল" class="digit">২০২৪</td>
+                <td data-label="কমিশন / কমিটি">জনপ্রশাসন সংস্কার কমিশন</td>
+                <td data-label="সভাপতি / প্রেক্ষাপট">আবদুল মুয়ীদ চৌধুরী; অন্তর্বর্তী সরকার, ৩ অক্টোবর ২০২৪ গঠিত; ১১ সদস্য</td>
+                <td data-label="মূল সুপারিশ / ফল">প্রতিবেদন ৫ ফেব্রুয়ারি ২০২৫; ১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশ – স্বল্প (৬ মাস), মধ্য (১ বছর) ও দীর্ঘমেয়াদি</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty-sec2" class="empty-table-msg">আপনার অনুসন্ধানের সাথে কোনো কমিশন মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+
+          <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (ট্যাপ বা ক্লিক করে উল্টান)</h3>
+          <div id="flashcards-sec2" class="flashcards-grid"></div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">১৯৭১-এর CAR থেকে ২০২৪-এর মুয়ীদ চৌধুরী কমিশন পর্যন্ত প্রতিটি যুগান্তকারী সন্ধিক্ষণেই বড় সংস্কার কমিশন গঠিত হয়েছে।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== অধ্যায় ৩: গুরুত্বপূর্ণ কাঠামোগত সংস্কার ==================== -->
+      <section id="panel-sec3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sec3">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">৩. গুরুত্বপূর্ণ কাঠামোগত সংস্কার</h2>
+            <span class="section-subtitle">উপজেলা, সিভিল সার্ভিস, বিচার বিভাগ ও সেবামুখী আইন</span>
+          </div>
+
+          <p>কমিশনের অনেক সুপারিশ বাস্তবায়িত না হলেও সময়ের সাথে সাথে বাংলাদেশের প্রশাসনে চারটি গুরুত্বপূর্ণ কাঠামোগত ও আইনগত সংস্কার ঘটেছে। বিসিএস পরীক্ষার অধিকাংশ প্রশ্ন এই চারটি উপ-অধ্যায় থেকেই আসে।</p>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>৩.১ বিকেন্দ্রীকরণ ও উপজেলা ব্যবস্থা (১৯৮২–বর্তমান)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <p><strong class="digit">১৯৮২ সালে</strong> এরশাদ সরকার থানাকে উপজেলায় উন্নীত করে—যা প্রশাসনকে জনগণের দরজায় পৌঁছে দেওয়ার সবচেয়ে বড় কাঠামোগত সংস্কার। <strong class="digit">১৯৮৫ সালে</strong> প্রথম উপজেলা পরিষদ নির্বাচন অনুষ্ঠিত হয়।</p>
+                <p><strong class="digit">১৯৯১ সালে</strong> উপজেলা ব্যবস্থা বাতিল করা হয় এবং <strong class="digit">১৯৯৮ সালের</strong> উপজেলা পরিষদ আইনে তা পুনঃপ্রবর্তিত হয়। বর্তমানে দেশে <strong class="digit">৪৯৫টি</strong> উপজেলা পরিষদ রয়েছে।</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>৩.২ সিভিল সার্ভিস কাঠামো (২৮ থেকে ২৬ ক্যাডার)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>১৯৭৬ সালের পে অ্যান্ড সার্ভিস কমিশন ২৮টি ক্যাডারের প্রস্তাব দিয়েছিল। বর্তমানে বাংলাদেশ সিভিল সার্ভিসে (বিসিএস) <strong class="digit">২৬টি ক্যাডার</strong> রয়েছে (<strong class="digit">২০১৮ সালে</strong> অর্থনৈতিক ক্যাডার প্রশাসন ক্যাডারে একীভূত হওয়ার পর)।</p>
+                <p>বিসিএস (প্রশাসন) ক্যাডার মাঠ প্রশাসনের মেরুদণ্ড হিসেবে কাজ করে: বিভাগীয় কমিশনার, জেলা প্রশাসক (ডিসি) এবং উপজেলা নির্বাহী কর্মকর্তা (ইউএনও)।</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>৩.৩ বিচার বিভাগ পৃথকীকরণ (১ নভেম্বর ২০০৭)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>সংবিধানের <strong class="digit">২২ অনুচ্ছেদে</strong> বিচার বিভাগের স্বাধীনতার কথা বলা আছে। দীর্ঘদিন পর <strong class="digit">১ নভেম্বর ২০০৭</strong> তারিখে নির্বাহী বিভাগ থেকে বিচার বিভাগ পৃথক করা হয় <strong class="digit">মাসদার হোসেন মামলার (১৯৯৯)</strong> রায়ের ভিত্তিতে।</p>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>৩.৪ স্বচ্ছতা ও সেবামুখী সংস্কার (আইন ও উদ্যোগসমূহ)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <div class="concept-grid">
+                  <div class="concept-card">
+                    <h4>তথ্য অধিকার আইন, ২০০৯</h4>
+                    <p>নাগরিকের তথ্য পাওয়ার আইনগত অধিকার নিশ্চিত করে।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>সিটিজেন চার্টার</h4>
+                    <p>সেবার মান ও সেবা প্রদানের নির্দিষ্ট সময়সীমা ঘোষণা।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>জাতীয় শুদ্ধাচার কৌশল, ২০১২</h4>
+                    <p>দুর্নীতি প্রতিরোধে প্রাতিষ্ঠানিক কাঠামো গড়ে তোলা।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>ডিজিটাল / স্মার্ট বাংলাদেশ</h4>
+                    <p>অনলাইন সেবা, ই-গভর্ন্যান্স ও ইউনিয়ন ডিজিটাল সেন্টার।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>সরকারি ক্রয় আইন, ২০০৬ ও বিধিমালা, ২০০৮</h4>
+                    <p>সরকারি ক্রয়ে স্বচ্ছতা নিশ্চিত করার আইনগত কাঠামো।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>সরকারি কর্মচারী আচরণ ও শৃঙ্খলা বিধি</h4>
+                    <p>কর্মকর্তা-কর্মচারীদের পেশাগত জবাবদিহি নিশ্চিত করা।</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <div class="verify-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>সতর্কতা ও তথ্য যাচাই (২৮ বনাম ২৬ ক্যাডার)</span>
+            </div>
+            <p><strong>সঠিক তথ্য:</strong> বর্তমানে বিসিএসে <strong>২৬টি</strong> ক্যাডার রয়েছে (২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসন ক্যাডারে একীভূত হওয়ার পর)। ১৯৭৬ সালের P&amp;SC কমিশন ২৮টি ক্যাডারের প্রস্তাব দিয়েছিল—যা পুরোনো সংখ্যা, বর্তমান নয় (সূত্র: প্রদত্ত নোটের ধারা ৩.২ ও ধারা ৬)।</p>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>পরীক্ষায় আসে: অধ্যায় ৩</span>
+            </div>
+            <ul class="callout-list">
+              <li>উপজেলা ব্যবস্থা: <strong class="digit">১৯৮২</strong> সালে প্রবর্তন, <strong class="digit">১৯৮৫</strong>-এ নির্বাচন, <strong class="digit">১৯৯১</strong>-এ বাতিল, <strong class="digit">১৯৯৮</strong>-এ পুনঃপ্রবর্তন; মোট <strong class="digit">৪৯৫টি</strong> উপজেলা পরিষদ।</li>
+              <li>বর্তমান বিসিএস ক্যাডার সংখ্যা <strong class="digit">২৬টি</strong> (২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসনে একীভূত)।</li>
+              <li>সংবিধানের <strong class="digit">২২ অনুচ্ছেদ</strong> ও মাসদার হোসেন মামলা (<strong class="digit">১৯৯৯</strong>)-এর ভিত্তিতে <strong class="digit">১ নভেম্বর ২০০৭</strong> বিচার বিভাগ পৃথক হয়।</li>
+              <li><strong class="digit">তথ্য অধিকার আইন, ২০০৯</strong> ও <strong class="digit">জাতীয় শুদ্ধাচার কৌশল, ২০১২</strong>।</li>
+              <li><strong class="digit">সরকারি ক্রয় আইন, ২০০৬</strong> এবং বিধিমালা <strong class="digit">২০০৮</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="table-tools">
+            <div class="search-field">
+              <label for="search-sec3" class="search-label">কাঠামোগত সংস্কার খুঁজুন (যেমন: ২০০৭, ২৬, ৪৯৫, শুদ্ধাচার)</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="search-sec3" type="search" class="search-input" placeholder="আইন, সাল বা বিষয়ের নাম লিখুন..." oninput="filterTable('sec3')">
+              </div>
+            </div>
+            <div id="count-sec3" class="search-count">মোট ৮টি তথ্য দেখানো হচ্ছে</div>
+          </div>
+
+          <table class="facts-table" id="table-sec3">
+            <thead>
+              <tr>
+                <th>সংস্কার ক্ষেত্র</th>
+                <th>গুরুত্বপূর্ণ সাল / সংখ্যা</th>
+                <th>মূল বিবরণ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">উপজেলা ব্যবস্থা প্রবর্তন ও নির্বাচন</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">১৯৮২ ও ১৯৮৫</td>
+                <td data-label="মূল বিবরণ">১৯৮২ সালে থানা উপজেলায় উন্নীত; ১৯৮৫ সালে উপজেলা পরিষদ নির্বাচন</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">উপজেলা বাতিল ও পুনঃপ্রবর্তন</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">১৯৯১, ১৯৯৮ ও ৪৯৫টি</td>
+                <td data-label="মূল বিবরণ">১৯৯১ সালে বাতিল; ১৯৯৮ সালের আইনে পুনঃপ্রবর্তন; বর্তমানে ৪৯৫টি উপজেলা পরিষদ</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">বিসিএস ক্যাডার ও মাঠ প্রশাসন</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">২৬টি (২০১৮)</td>
+                <td data-label="মূল বিবরণ">২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসনে একীভূত; মাঠ প্রশাসনে ডিসি, ইউএনও, বিভাগীয় কমিশনার</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">বিচার বিভাগ পৃথকীকরণ</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">২২ অনুচ্ছেদ, ১৯৯৯, ১ নভেম্বর ২০০৭</td>
+                <td data-label="মূল বিবরণ">সংবিধানের ২২ অনুচ্ছেদ ও মাসদার হোসেন মামলার (১৯৯৯) রায়ের ভিত্তিতে ১ নভেম্বর ২০০৭ পৃথকীকরণ</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">তথ্য অধিকার আইন</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">২০০৯</td>
+                <td data-label="মূল বিবরণ">নাগরিকের তথ্য পাওয়ার অধিকার</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">জাতীয় শুদ্ধাচার কৌশল</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">২০১২</td>
+                <td data-label="মূল বিবরণ">দুর্নীতি প্রতিরোধে প্রাতিষ্ঠানিক কাঠামো</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">সরকারি ক্রয় আইন ও বিধিমালা</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">২০০৬ ও ২০০৮</td>
+                <td data-label="মূল বিবরণ">সরকারি ক্রয়ে স্বচ্ছতা বিধান (আইন ২০০৬, বিধিমালা ২০০৮)</td>
+              </tr>
+              <tr>
+                <td data-label="সংস্কার ক্ষেত্র">সেবামুখী ডিজিটাল ও নীতিগত উদ্যোগ</td>
+                <td data-label="গুরুত্বপূর্ণ সাল / সংখ্যা" class="digit">সিটিজেন চার্টার ও আচরণ বিধি</td>
+                <td data-label="মূল বিবরণ">সিটিজেন চার্টার (মান ও সময়সীমা), ডিজিটাল/স্মার্ট বাংলাদেশ (ইউনিয়ন ডিজিটাল সেন্টার), কর্মচারী আচরণ ও শৃঙ্খলা বিধি</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty-sec3" class="empty-table-msg">আপনার অনুসন্ধানের সাথে কোনো তথ্য মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+
+          <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (ট্যাপ বা ক্লিক করে উল্টান)</h3>
+          <div id="flashcards-sec3" class="flashcards-grid"></div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">উপজেলা বিকেন্দ্রীকরণ, ২৬ ক্যাডার কাঠামো, বিচার বিভাগ পৃথকীকরণ ও তথ্য অধিকার আইন বাংলাদেশের প্রশাসনিক কাঠামোর প্রধান মাইলফলক।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== অধ্যায় ৪: ২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের প্রধান সুপারিশ ==================== -->
+      <section id="panel-sec4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sec4">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">৪. ২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের প্রধান সুপারিশ</h2>
+            <span class="section-subtitle">আবদুল মুয়ীদ চৌধুরী কমিশন · গঠন ৩ অক্টোবর ২০২৪ · প্রতিবেদন ৫ ফেব্রুয়ারি ২০২৫</span>
+          </div>
+
+          <p>অন্তর্বর্তী সরকার <strong class="digit">২০২৪ সালের ৩ অক্টোবর</strong> সাবেক উপদেষ্টা <strong class="digit">আবদুল মুয়ীদ চৌধুরীর</strong> নেতৃত্বে <strong class="digit">১১ সদস্যের</strong> জনপ্রশাসন সংস্কার কমিশন গঠন করে।</p>
+          <p>কমিশন <strong class="digit">১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশ</strong> প্রণয়ন করে এবং <strong class="digit">৫ ফেব্রুয়ারি ২০২৫</strong> তারিখে প্রতিবেদন জমা দেয়; সুপারিশগুলো স্বল্প (৬ মাস), মধ্য (১ বছর) ও দীর্ঘমেয়াদি ভাগে বিভক্ত।</p>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>ক. জনমত জরিপের চমকপ্রদ ফলাফল (৩টি মূল পরিসংখ্যান)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <div class="kpi-grid">
+                  <div class="kpi-card">
+                    <div class="kpi-value">৮৪.৪%</div>
+                    <div class="kpi-label">মানুষ মনে করেন জনপ্রশাসনে সংস্কার প্রয়োজন</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-value">৮০%</div>
+                    <div class="kpi-label">প্রশাসনকে জনবান্ধব নয় বলে মনে করেন</div>
+                  </div>
+                  <div class="kpi-card">
+                    <div class="kpi-value">৬৪.৪%</div>
+                    <div class="kpi-label">মনে করেন সরকারি কর্মচারীরা শাসকের মতো আচরণ করেন</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>খ. কাঠামোগত ও ভৌগোলিক পুনর্বিন্যাস (প্রদেশ, বিভাগ ও নগর সরকার)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <ul class="callout-list">
+                  <li>মন্ত্রণালয়ের সংখ্যা কমানো ও <strong>পাঁচটি গুচ্ছে</strong> একত্রীকরণ এবং <strong>দুটি নতুন বিভাগ</strong> সৃষ্টি।</li>
+                  <li>দেশকে <strong>চারটি প্রদেশে (প্রভিন্স)</strong> ভাগ করার প্রস্তাব।</li>
+                  <li>ঢাকার জন্য <strong>দিল্লি-ধাঁচের রাজধানী নগর সরকার (capital city government)</strong> গঠন।</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>গ. সিভিল সার্ভিস, পদবি ও জবাবদিহির সুপারিশ</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <ul class="callout-list">
+                  <li>জেলা প্রশাসক (ডিসি) ও উপজেলা নির্বাহী কর্মকর্তার (ইউএনও) <strong>পদবি পরিবর্তন</strong>।</li>
+                  <li>সিভিল সার্ভিস পুনর্গঠন ও <strong>ওএসডি (বিশেষ ভারপ্রাপ্ত কর্মকর্তা) ব্যবস্থা বিলোপ</strong>।</li>
+                  <li>নিয়োগে <strong>ন্যায়পাল (Ombudsman)</strong> নিয়োগের সুপারিশ।</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="verify-box">
+            <div class="verify-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+              <span>সতর্কতা ও তথ্য যাচাই (গঠন ও প্রতিবেদন তারিখ)</span>
+            </div>
+            <p><strong>সঠিক তথ্য:</strong> কমিশন <strong>গঠিত হয় ৩ অক্টোবর ২০২৪</strong> এবং <strong>প্রতিবেদন জমা দেয় ৫ ফেব্রুয়ারি ২০২৫</strong>। প্রশ্নে গঠনের তারিখ চাইলে ৩ অক্টোবর ২০২৪ এবং প্রতিবেদন দাখিলের তারিখ চাইলে ৫ ফেব্রুয়ারি ২০২৫ উত্তর হবে (সূত্র: প্রদত্ত নোটের ধারা ২, ৪ ও ৬)।</p>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>পরীক্ষায় আসে: অধ্যায় ৪</span>
+            </div>
+            <ul class="callout-list">
+              <li>সভাপতি: <strong class="digit">আবদুল মুয়ীদ চৌধুরী</strong> (সাবেক উপদেষ্টা); ১১ সদস্য; গঠিত <strong class="digit">৩ অক্টোবর ২০২৪</strong>।</li>
+              <li>প্রতিবেদন দাখিল: <strong class="digit">৫ ফেব্রুয়ারি ২০২৫</strong>; <strong class="digit">১৭ অধ্যায়ে ২০০-এর বেশি</strong> সুপারিশ।</li>
+              <li>দেশকে <strong class="digit">৪টি প্রদেশে</strong> ভাগ, <strong class="digit">২টি নতুন বিভাগ</strong> ও <strong class="digit">৫টি গুচ্ছে</strong> মন্ত্রণালয় একত্রীকরণের প্রস্তাব।</li>
+              <li>ঢাকার জন্য <strong class="digit">দিল্লি-ধাঁচের রাজধানী নগর সরকার</strong> ও <strong class="digit">ওএসডি ব্যবস্থা বিলোপ</strong>-এর সুপারিশ।</li>
+            </ul>
+          </div>
+
+          <div class="table-tools">
+            <div class="search-field">
+              <label for="search-sec4" class="search-label">সুপারিশ বা পরিসংখ্যান খুঁজুন (যেমন: প্রদেশ, ওএসডি, ৮৪.৪%, ন্যায়পাল)</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="search-sec4" type="search" class="search-input" placeholder="সুপারিশ বা সংখ্যা লিখুন..." oninput="filterTable('sec4')">
+              </div>
+            </div>
+            <div id="count-sec4" class="search-count">মোট ৮টি তথ্য দেখানো হচ্ছে</div>
+          </div>
+
+          <table class="facts-table" id="table-sec4">
+            <thead>
+              <tr>
+                <th>বিষয়</th>
+                <th>সুনির্দিষ্ট সংখ্যা / নাম</th>
+                <th>বিস্তারিত তথ্য</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="বিষয়">কমিশনের গঠন ও প্রতিবেদন</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম" class="digit">৩ অক্টোবর ২০২৪ ও ৫ ফেব্রুয়ারি ২০২৫</td>
+                <td data-label="বিস্তারিত তথ্য">আবদুল মুয়ীদ চৌধুরীর নেতৃত্বে ১১ সদস্য; ১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশ (স্বল্প ৬ মাস, মধ্য ১ বছর, দীর্ঘমেয়াদি)</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">কমিশনের জরিপ ফলাফল</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম" class="digit">৮৪.৪%, ৮০%, ৬৪.৪%</td>
+                <td data-label="বিস্তারিত তথ্য">৮৪.৪% সংস্কার চান; ৮০% জনবান্ধব মনে করেন না; ৬৪.৪% কর্মচারীদের শাসকের মতো আচরণকারী মনে করেন</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">মন্ত্রণালয় ও বিভাগ পুনর্গঠন</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম" class="digit">৫টি গুচ্ছ ও ২টি নতুন বিভাগ</td>
+                <td data-label="বিস্তারিত তথ্য">মন্ত্রণালয়ের সংখ্যা কমানো ও পাঁচটি গুচ্ছে একত্রীকরণ; দুটি নতুন বিভাগ সৃষ্টি</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">প্রদেশ গঠন</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম" class="digit">৪টি প্রদেশ (প্রভিন্স)</td>
+                <td data-label="বিস্তারিত তথ্য">দেশকে চারটি প্রদেশে ভাগ করার প্রস্তাব</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">ঢাকার শাসন কাঠামো</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম">দিল্লি-ধাঁচের নগর সরকার</td>
+                <td data-label="বিস্তারিত তথ্য">ঢাকার জন্য দিল্লি-ধাঁচের রাজধানী নগর সরকার (capital city government) গঠন</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">মাঠ প্রশাসনের পদবি</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম">ডিসি ও ইউএনও</td>
+                <td data-label="বিস্তারিত তথ্য">জেলা প্রশাসক ও উপজেলা নির্বাহী কর্মকর্তার পদবি পরিবর্তন</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">ওএসডি ও সিভিল সার্ভিস</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম">ওএসডি বিলোপ</td>
+                <td data-label="বিস্তারিত তথ্য">সিভিল সার্ভিস পুনর্গঠন ও ওএসডি (বিশেষ ভারপ্রাপ্ত কর্মকর্তা) ব্যবস্থা বিলোপ</td>
+              </tr>
+              <tr>
+                <td data-label="বিষয়">নিয়োগে তদারকি</td>
+                <td data-label="সুনির্দিষ্ট সংখ্যা / নাম">ন্যায়পাল (Ombudsman)</td>
+                <td data-label="বিস্তারিত তথ্য">নিয়োগ প্রক্রিয়ায় স্বচ্ছতার জন্য ন্যায়পাল (Ombudsman) নিয়োগের সুপারিশ</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty-sec4" class="empty-table-msg">আপনার অনুসন্ধানের সাথে কোনো সুপারিশ মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+
+          <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (ট্যাপ বা ক্লিক করে উল্টান)</h3>
+          <div id="flashcards-sec4" class="flashcards-grid"></div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">২০২৪-এর কমিশন প্রদেশ গঠন, নগর সরকার, ওএসডি বিলোপ ও ন্যায়পাল নিয়োগসহ ১৭ অধ্যায়ে ২০০-এর বেশি কাঠামোগত সুপারিশ দিয়েছে।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== অধ্যায় ৫: সংস্কার কেন বাস্তবায়িত হয় না – প্রধান বাধা ==================== -->
+      <section id="panel-sec5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sec5">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">৫. সংস্কার কেন বাস্তবায়িত হয় না – প্রধান বাধা</h2>
+            <span class="section-subtitle">বাস্তবায়ন না হওয়ার ৫টি কাঠামোগত ও রাজনৈতিক কারণ</span>
+          </div>
+
+          <p>কমিশন গঠন ও প্রতিবেদন দাখিল নিয়মিত ঘটলেও সুপারিশের কার্যকর বাস্তবায়ন বারবার আটকে গেছে। বিশ্লেষকদের মতে এর পেছনে প্রধান পাঁচটি প্রতিবন্ধকতা সক্রিয় রয়েছে।</p>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>ক. রাজনৈতিক সদিচ্ছা ও আমলাতান্ত্রিক প্রতিরোধ</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <div class="concept-grid">
+                  <div class="concept-card">
+                    <h4>১. রাজনৈতিক সদিচ্ছার অভাব</h4>
+                    <p>কমিশন গঠিত হয় ও প্রতিবেদন জমা হয়, কিন্তু রাজনৈতিক নেতৃত্বের অনাগ্রহের কারণে তা বাস্তবায়ন করা হয় না।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>২. আমলাতান্ত্রিক প্রতিরোধ</h4>
+                    <p>সংস্কার অনেক সময় প্রশাসনের প্রচলিত ক্ষমতা ও স্বার্থের বিরুদ্ধে যায় বলে আমলাতন্ত্র থেকেই প্রতিরোধ আসে।</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>খ. রাজনীতিকীকরণ, সরকার পরিবর্তন ও সক্ষমতার ঘাটতি</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <div class="concept-grid">
+                  <div class="concept-card">
+                    <h4>৩. প্রশাসনের রাজনীতিকীকরণ</h4>
+                    <p>বিশ্লেষকরা মনে করেন, ১৯৯১-এর পর থেকে, বিশেষ করে ২০০৮-এর পর প্রশাসনের নিরপেক্ষতা ক্ষুণ্ণ হয়েছে।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>৪. সরকার পরিবর্তন</h4>
+                    <p>নতুন সরকার এসে আগের সরকারের সংস্কার উদ্যোগ থামিয়ে দেয়—যেমন ২০০৭ সালের রেগুলেটরি রিফর্ম কমিশনের (RRC) ক্ষেত্রে ঘটেছে।</p>
+                  </div>
+                  <div class="concept-card">
+                    <h4>৫. অর্থ ও সক্ষমতার ঘাটতি</h4>
+                    <p>সুপারিশ বাস্তবায়নে প্রয়োজনীয় আর্থিক সম্পদ ও প্রশিক্ষিত জনবলের অভাব বড় বাধা হয়ে দাঁড়ায়।</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>পরীক্ষায় আসে: অধ্যায় ৫</span>
+            </div>
+            <ul class="callout-list">
+              <li>প্রশাসনের রাজনীতিকীকরণের ফলে <strong class="digit">১৯৯১-এর পর</strong>, বিশেষ করে <strong class="digit">২০০৮-এর পর</strong> নিরপেক্ষতা ক্ষুণ্ণ হয়েছে বলে বিশ্লেষকরা মনে করেন।</li>
+              <li>সরকার পরিবর্তনে সংস্কার থেমে যাওয়ার অন্যতম উদাহরণ: <strong class="digit">২০০৭ সালের রেগুলেটরি রিফর্ম কমিশন (RRC)</strong> (২০০৯ সালে থমকে যায়)।</li>
+              <li>সংস্কার অনেক সময় প্রশাসনের স্বার্থের বিরুদ্ধে যাওয়ায় <strong class="digit">আমলাতান্ত্রিক প্রতিরোধ</strong> তৈরি হয়।</li>
+              <li>পাঁচটি প্রধান বাধা: রাজনৈতিক সদিচ্ছার অভাব, আমলাতান্ত্রিক প্রতিরোধ, রাজনীতিকীকরণ, সরকার পরিবর্তন এবং অর্থ ও সক্ষমতার ঘাটতি।</li>
+            </ul>
+          </div>
+
+          <div class="table-tools">
+            <div class="search-field">
+              <label for="search-sec5" class="search-label">বাধার কারণ খুঁজুন (যেমন: ২০০৮, আমলাতান্ত্রিক, সদিচ্ছা)</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="search-sec5" type="search" class="search-input" placeholder="বাধার নাম বা উদাহরণ লিখুন..." oninput="filterTable('sec5')">
+              </div>
+            </div>
+            <div id="count-sec5" class="search-count">মোট ৫টি তথ্য দেখানো হচ্ছে</div>
+          </div>
+
+          <table class="facts-table" id="table-sec5">
+            <thead>
+              <tr>
+                <th>প্রধান বাধা</th>
+                <th>কারণ / প্রেক্ষাপট</th>
+                <th>নির্দিষ্ট উদাহরণ / সময়কাল</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="প্রধান বাধা">রাজনৈতিক সদিচ্ছার অভাব</td>
+                <td data-label="কারণ / প্রেক্ষাপট">কমিশন গঠিত হয়, প্রতিবেদন জমা হয়, কিন্তু বাস্তবায়ন হয় না</td>
+                <td data-label="নির্দিষ্ট উদাহরণ / সময়কাল">১৯৭২ সালের ASRC প্রতিবেদন প্রকাশিত না হওয়া; ১৯৯১-এর কমিটি ব্যর্থ হওয়া</td>
+              </tr>
+              <tr>
+                <td data-label="প্রধান বাধা">আমলাতান্ত্রিক প্রতিরোধ</td>
+                <td data-label="কারণ / প্রেক্ষাপট">সংস্কার অনেক সময় প্রশাসনের স্বার্থের বিরুদ্ধে যায়</td>
+                <td data-label="নির্দিষ্ট উদাহরণ / সময়কাল">১৯৯৩ সালের ARC-এর সুপারিশ থমকে যাওয়া</td>
+              </tr>
+              <tr>
+                <td data-label="প্রধান বাধা">প্রশাসনের রাজনীতিকীকরণ</td>
+                <td data-label="কারণ / প্রেক্ষাপট">দলীয় প্রভাবে প্রশাসনের পেশাগত নিরপেক্ষতা ক্ষুণ্ণ হওয়া</td>
+                <td data-label="নির্দিষ্ট উদাহরণ / সময়কাল">১৯৯১-এর পর থেকে, বিশেষ করে ২০০৮-এর পর (বিশ্লেষকদের মতে)</td>
+              </tr>
+              <tr>
+                <td data-label="প্রধান বাধা">সরকার পরিবর্তন</td>
+                <td data-label="কারণ / প্রেক্ষাপট">নতুন সরকার এসে আগের সরকারের সংস্কার উদ্যোগ থামিয়ে দেয়</td>
+                <td data-label="নির্দিষ্ট উদাহরণ / সময়কাল">২০০৭ সালের RRC-এর উদ্যোগ ২০০৯ সালে সরকার পরিবর্তনে থমকে যায়</td>
+              </tr>
+              <tr>
+                <td data-label="প্রধান বাধা">অর্থ ও সক্ষমতার ঘাটতি</td>
+                <td data-label="কারণ / প্রেক্ষাপট">বাস্তবায়নে প্রয়োজনীয় সম্পদ ও প্রশিক্ষণের অভাব</td>
+                <td data-label="নির্দিষ্ট উদাহরণ / সময়কাল">কাঠামোগত ও কর্মসম্পাদন-ভিত্তিক সংস্কারে সীমাবদ্ধতা</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty-sec5" class="empty-table-msg">আপনার অনুসন্ধানের সাথে কোনো তথ্য মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+
+          <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (ট্যাপ বা ক্লিক করে উল্টান)</h3>
+          <div id="flashcards-sec5" class="flashcards-grid"></div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">রাজনৈতিক সদিচ্ছার অভাব, আমলাতান্ত্রিক প্রতিরোধ, রাজনীতিকীকরণ ও সরকার পরিবর্তনের ধারাবাহিকতাহীনতাই সংস্কার ব্যর্থতার মূল কারণ।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== অধ্যায় ৬: বিসিএসের জন্য একনজরে তথ্যসারণি ==================== -->
+      <section id="panel-sec6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sec6">
+        <div class="section-card">
+          <div class="section-header">
+            <h2 class="section-title">৬. বিসিএসের জন্য একনজরে তথ্যসারণি</h2>
+            <span class="section-subtitle">সর্বাধিক সম্ভাব্য ১০টি প্রশ্নোত্তর ও বিভ্রান্তি নিরসন</span>
+          </div>
+
+          <p>বিসিএস প্রিলিমিনারি পরীক্ষায় সরাসরি এক লাইনে আসতে পারে এমন ১০টি প্রশ্নের উত্তর নিচে দেওয়া হলো। সারণির নিচে দ্রুত রিভিশনের জন্য ফ্ল্যাশকার্ড এবং অ্যাকর্ডিয়ন যুক্ত করা হয়েছে।</p>
+
+          <div class="accordion-group">
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <span>ক. প্রিলিমিনারি পরীক্ষার ৩টি সাধারণ ফাঁদ ও সঠিক উত্তর</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel open">
+                <ul class="callout-list">
+                  <li><strong>ফাঁদ ১ (PARC গঠন):</strong> মূল টেবিলে ১৯৯৬-৯৭ লেখা থাকলেও নির্দিষ্ট প্রশ্নে <strong>PARC গঠিত হয় ১৯৯৭ সালে</strong>।</li>
+                  <li><strong>ফাঁদ ২ (ক্যাডার সংখ্যা):</strong> ১৯৭৬ সালের প্রস্তাব ছিল ২৮টি; কিন্তু বর্তমানে বিসিএস ক্যাডার <strong>২৬টি</strong>।</li>
+                  <li><strong>ফাঁদ ৩ (২০২৪ কমিশন):</strong> গঠিত ৩ অক্টোবর ২০২৪, কিন্তু প্রতিবেদন জমা হয় <strong>৫ ফেব্রুয়ারি ২০২৫</strong>।</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <span>খ. তথ্যসূত্র ও পাঠ্য পরিধি (নোট অনুযায়ী)</span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div class="accordion-panel">
+                <p>এই নোটটি বিসিএস প্রিলিমিনারি সিলেবাসের 'বাংলাদেশের সরকার ব্যবস্থা' টপিকের 'প্রশাসনিক পুনর্গঠন ও সংস্কার' সাবটপিকের জন্য প্রস্তুত করা হয়েছে এবং সকল তথ্য প্রদত্ত উৎস থেকে সংকলিত।</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-callout">
+            <div class="callout-head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>পরীক্ষায় আসে: অধ্যায় ৬-এর সর্বাধিক গুরুত্বপূর্ণ ৪টি প্রশ্ন</span>
+            </div>
+            <ul class="callout-list">
+              <li>স্বাধীনতার পর প্রথম প্রশাসনিক পুনর্গঠন কমিটি: <strong class="digit">সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি, ১৯৭১ (এম এম জামান)</strong>।</li>
+              <li>PARC গঠিত হয় <strong class="digit">১৯৯৭ সালে</strong>।</li>
+              <li>বিচার বিভাগ নির্বাহী বিভাগ থেকে পৃথক হয় <strong class="digit">১ নভেম্বর ২০০৭</strong>।</li>
+              <li>তথ্য অধিকার আইন পাস হয় <strong class="digit">২০০৯ সালে</strong>।</li>
+            </ul>
+          </div>
+
+          <div class="table-tools">
+            <div class="search-field">
+              <label for="search-sec6" class="search-label">প্রশ্ন বা উত্তর খুঁজুন (যেমন: ASRC, PARC, ২৬টি, ২০০৯)</label>
+              <div class="search-input-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input id="search-sec6" type="search" class="search-input" placeholder="প্রশ্নের কীওয়ার্ড লিখুন..." oninput="filterTable('sec6')">
+              </div>
+            </div>
+            <div id="count-sec6" class="search-count">মোট ১০টি তথ্য দেখানো হচ্ছে</div>
+          </div>
+
+          <table class="facts-table" id="table-sec6">
+            <thead>
+              <tr>
+                <th>প্রশ্নের ধরন</th>
+                <th>সঠিক উত্তর</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">স্বাধীনতার পর প্রথম প্রশাসনিক পুনর্গঠন কমিটি কোনটি?</td>
+                <td data-label="সঠিক উত্তর">সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি, ১৯৭১ (এম এম জামান)</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">ASRC-এর সভাপতি কে ছিলেন?</td>
+                <td data-label="সঠিক উত্তর">অধ্যাপক মুজাফফর আহমেদ চৌধুরী (১৯৭২)</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">২৮ ক্যাডারের প্রস্তাব কোন কমিশনের?</td>
+                <td data-label="সঠিক উত্তর">পে অ্যান্ড সার্ভিস কমিশন, ১৯৭৬ (এম এ রশিদ)</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">থানা কবে উপজেলায় উন্নীত হয়?</td>
+                <td data-label="সঠিক উত্তর" class="digit">১৯৮২ সালে</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">বিচার বিভাগ নির্বাহী বিভাগ থেকে পৃথক হয় কবে?</td>
+                <td data-label="সঠিক উত্তর" class="digit">১ নভেম্বর ২০০৭</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">রেগুলেটরি রিফর্ম কমিশনের সভাপতি কে?</td>
+                <td data-label="সঠিক উত্তর">ড. আকবর আলি খান (২০০৭)</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">PARC গঠিত হয় কবে?</td>
+                <td data-label="সঠিক উত্তর" class="digit">১৯৯৭ সালে</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের সভাপতি কে?</td>
+                <td data-label="সঠিক উত্তর">আবদুল মুয়ীদ চৌধুরী; প্রতিবেদন ৫ ফেব্রুয়ারি ২০২৫</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">বর্তমানে বিসিএসে ক্যাডার সংখ্যা কত?</td>
+                <td data-label="সঠিক উত্তর" class="digit">২৬টি</td>
+              </tr>
+              <tr>
+                <td data-label="প্রশ্নের ধরন">তথ্য অধিকার আইন কবে পাস হয়?</td>
+                <td data-label="সঠিক উত্তর" class="digit">২০০৯ সালে</td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="empty-sec6" class="empty-table-msg">আপনার অনুসন্ধানের সাথে কোনো প্রশ্ন মেলেনি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>
+
+          <h3 class="subhead">ফ্ল্যাশকার্ড অনুশীলন (ট্যাপ বা ক্লিক করে উল্টান)</h3>
+          <div id="flashcards-sec6" class="flashcards-grid"></div>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-badge">মূল কথা</span>
+            <span class="mul-kotha-text">সব কমিশনের সভাপতি, সঠিক সাল (১৯৭১, ১৯৭২, ১৯৭৬, ১৯৮২, ১৯৯৭, ২০০৭, ২০০৯, ২০২৪–২৫) এবং ২৬টি ক্যাডার মুখস্থ রাখলেই প্রিলিমিনারি কমন নিশ্চিত।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== মডেল কুইজ ট্যাব (২০টি প্রশ্ন) ==================== -->
+      <section id="panel-quiz" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-quiz">
+        <div class="section-card quiz-shell">
+          <div class="section-header">
+            <h2 class="section-title">বিসিএস মডেল কুইজ (২০টি প্রশ্ন)</h2>
+            <span class="section-subtitle">৬টি অধ্যায় থেকে সমানুপাতিক বণ্টন · তাৎক্ষণিক ব্যাখ্যা</span>
+          </div>
+
+          <div id="quiz-active-view">
+            <div class="quiz-topbar">
+              <span class="quiz-meta-pill">
+                <span>প্রশ্ন:</span>
+                <strong id="quiz-q-counter" class="digit">১ / ২০</strong>
+              </span>
+              <span id="quiz-section-badge" class="quiz-meta-pill">অধ্যায় ১</span>
+              <span class="quiz-meta-pill">
+                <span>স্কোর:</span>
+                <strong id="quiz-live-score" class="digit">০</strong>
+              </span>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div id="quiz-progress-fill" class="progress-fill"></div>
+            </div>
+
+            <div id="quiz-question-box" style="display: grid; gap: var(--space-md); margin-top: var(--space-md);">
+              <div id="quiz-question-text" class="quiz-question-text"></div>
+              <div id="quiz-options-list" class="quiz-options" role="radiogroup" aria-label="প্রশ্নের বিকল্পসমূহ"></div>
+              <div id="quiz-feedback-box" class="quiz-feedback" aria-live="polite">
+                <strong id="quiz-feedback-status"></strong>
+                <p id="quiz-feedback-explanation" style="margin:0;"></p>
+              </div>
+              <div class="quiz-actions">
+                <button type="button" class="btn-ghost" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+                <button type="button" id="quiz-prev-btn" class="btn-secondary" onclick="prevQuizQuestion()">পূর্ববর্তী প্রশ্ন</button>
+                <button type="button" id="quiz-next-btn" class="btn-primary" onclick="nextQuizQuestion()" disabled>পরবর্তী প্রশ্ন</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="quiz-result-view" style="display: none; gap: var(--space-lg);">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div id="result-final-score" class="kpi-value">০ / ২০</div>
+                <div class="kpi-label">চূড়ান্ত প্রাপ্ত নম্বর</div>
+                <div id="result-verdict" class="kpi-note">মূল্যায়ন</div>
+              </div>
+              <div class="kpi-card">
+                <div id="result-accuracy" class="kpi-value">০%</div>
+                <div class="kpi-label">সঠিক উত্তরের হার</div>
+                <div class="kpi-note">২০টি প্রশ্নের ভিত্তিতে</div>
+              </div>
+            </div>
+
+            <div style="display: grid; gap: var(--space-sm);">
+              <h3 class="subhead">অধ্যায়ভিত্তিক ফলাফল বিশ্লেষণ</h3>
+              <div id="result-breakdown-grid" class="breakdown-grid"></div>
+            </div>
+
+            <div class="quiz-actions">
+              <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+              <button type="button" class="btn-ghost" onclick="switchTab('summary')">সারসংক্ষেপে ফিরে যান</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <strong>তথ্যসূত্র (প্রদত্ত নোট অনুযায়ী):</strong>
+      <span>প্রশাসনিক পুনর্গঠন ও সংস্কার (বিসিএস প্রিলিমিনারি সিলেবাসের 'বাংলাদেশের সরকার ব্যবস্থা' টপিক)। মূল উৎসে উল্লিখিত সূত্রসমূহ: দ্য ডেইলি স্টার (৩ অক্টোবর ২০২৪), প্রথম আলো (৫ নভেম্বর ২০২৪), জাগোনিউজ২৪ এবং নিউ এজ।</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ==================== ডেটা ও তথ্যভাণ্ডার ==================== */
+    const TAB_IDS = [`summary`, `sec1`, `sec2`, `sec3`, `sec4`, `sec5`, `sec6`, `quiz`];
+
+    const TIMELINE_DATA = [
+      { era: `british`, year: `১৮৮৬`, title: `এইচিসন কমিশন`, desc: `ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসনকে ঢেলে সাজানোর প্রথম উদ্যোগ।` },
+      { era: `british`, year: `১৯১২`, title: `ইসলিংটন কমিশন`, desc: `ঔপনিবেশিক আমলের প্রশাসনিক সংস্কার কমিশন।` },
+      { era: `british`, year: `১৯২৪`, title: `লি কমিশন`, desc: `ব্রিটিশ আমলের সিভিল সার্ভিস সংস্কার সংক্রান্ত কমিশন।` },
+      { era: `british`, year: `১৯৩০`, title: `সাইমন কমিশন`, desc: `ব্রিটিশ আমলের প্রশাসনিক ও সাংবিধানিক পুনর্গঠনের উদ্যোগ।` },
+      { era: `early`, year: `১৯৭১`, title: `সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR)`, desc: `সভাপতি এম এম জামান; স্বাধীনতার পরপরই যুদ্ধবিধ্বস্ত প্রশাসন পুনরুদ্ধারের উদ্যোগ (সীমিত সাফল্য)।` },
+      { era: `early`, year: `১৯৭২`, title: `ASRC ও জাতীয় বেতন স্কেল কমিশন`, desc: `অধ্যাপক মুজাফফর আহমেদ চৌধুরীর নেতৃত্বে ASRC মন্ত্রণালয় পুনর্গঠন ও বিকেন্দ্রীকরণের সুপারিশ করে (প্রতিবেদন প্রকাশিত হয়নি); একই বছর নতুন বেতন স্কেল কমিশন গঠিত হয়।` },
+      { era: `early`, year: `১৯৭৬`, title: `পে অ্যান্ড সার্ভিস কমিশন (P&SC)`, desc: `সভাপতি এম এ রশিদ; চার স্তরবিশিষ্ট সিভিল সার্ভিস ও ২৮টি ক্যাডারের প্রস্তাব এবং সিনিয়র সার্ভিস পুলের সুপারিশ।` },
+      { era: `early`, year: `১৯৮২–১৯৮৫`, title: `CARC, CARR ও উপজেলা ব্যবস্থা`, desc: `১৯৮২ সালে CARC এবং ১৯৮২-৮৩ সালে এরশাদ আমলে CARR ও মার্শাল ল কমিটিসহ মোট ১০টি কমিশন গঠিত হয়। ১৯৮২ সালে থানা উপজেলায় উন্নীত হয় এবং ১৯৮৫ সালে উপজেলা পরিষদ নির্বাচন হয়।` },
+      { era: `mid`, year: `১৯৯১–১৯৯৩`, title: `পুনর্গঠন কমিটি, উপজেলা বাতিল ও ARC`, desc: `১৯৯১ সালে বিএনপি সরকারের কমিটি সুপারিশ জমা দিতে ব্যর্থ হয় এবং উপজেলা ব্যবস্থা বাতিল হয়; ১৯৯৩ সালে ARC আমলাতান্ত্রিক প্রতিরোধে থমকে যায়।` },
+      { era: `mid`, year: `১৯৯৬–১৯৯৯`, title: `ARC, PARC, উপজেলা আইন ও মাসদার হোসেন মামলা`, desc: `১৯৯৬-৯৭ সালে ARC ও PARC (PARC গঠিত হয় ১৯৯৭ সালে); ১৯৯৮ সালের আইনে উপজেলা পুনঃপ্রবর্তন; ১৯৯৯ সালে মাসদার হোসেন মামলার রায়।` },
+      { era: `mid`, year: `২০০৫–২০০৯`, title: `RRC, বিচার বিভাগ পৃথকীকরণ ও সেবামুখী আইন`, desc: `২০০৫ সালে আইনগত উদ্যোগ; ২০০৬ সালে সরকারি ক্রয় আইন; ২০০৭ সালে ড. আকবর আলি খানের RRC ও ১ নভেম্বর ২০০৭ বিচার বিভাগ পৃথকীকরণ; ২০০৯ সালে PBES ও তথ্য অধিকার আইন।` },
+      { era: `mid`, year: `২০১২ ও ২০১৮`, title: `শুদ্ধাচার কৌশল ও ক্যাডার একীভূতকরণ`, desc: `২০১২ সালে জাতীয় শুদ্ধাচার কৌশল প্রণয়ন এবং ২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসন ক্যাডারে একীভূত হয়ে বর্তমানে ২৬টি ক্যাডার হয়।` },
+      { era: `recent`, year: `৩ অক্টোবর ২০২৪`, title: `জনপ্রশাসন সংস্কার কমিশন গঠন`, desc: `অন্তর্বর্তী সরকার আবদুল মুয়ীদ চৌধুরীর নেতৃত্বে ১১ সদস্যের কমিশন গঠন করে।` },
+      { era: `recent`, year: `৫ ফেব্রুয়ারি ২০২৫`, title: `জনপ্রশাসন সংস্কার কমিশনের প্রতিবেদন দাখিল`, desc: `১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশ—স্বল্প (৬ মাস), মধ্য (১ বছর) ও দীর্ঘমেয়াদি ভাগে বিভক্ত।` }
+    ];
+
+    const FLASHCARDS_BY_SECTION = {
+      sec1: [
+        { q: `ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসন সংস্কারের চারটি কমিশনের সাল ও নাম কী?`, a: `এইচিসন কমিশন (১৮৮৬), ইসলিংটন কমিশন (১৯১২), লি কমিশন (১৯২৪) ও সাইমন কমিশন (১৯৩০)।` },
+        { q: `প্রশাসনিক পুনর্গঠন ও সংস্কারের প্রধান উদ্দেশ্য কী?`, a: `সরকারের কাঠামো, কার্যপদ্ধতি, জনবল ব্যবস্থাপনা ও সেবা প্রদানে পরিবর্তন এনে প্রশাসনকে দক্ষ, স্বচ্ছ, জবাবদিহিমূলক ও জনবান্ধব করা।` },
+        { q: `স্বাধীনতার পর বাংলাদেশের প্রশাসনিক সংস্কারের প্রধান বাস্তবতা কী?`, a: `এক ডজনেরও বেশি কমিশন ও কমিটি গঠিত হলেও বেশিরভাগ সুপারিশই বাস্তবায়িত হয়নি।` }
+      ],
+      sec2: [
+        { q: `স্বাধীনতার পর প্রথম প্রশাসনিক পুনর্গঠন কমিটি কোনটি এবং এর সভাপতি কে ছিলেন?`, a: `সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR), ১৯৭১; সভাপতি ছিলেন এম এম জামান।` },
+        { q: `১৯৭২ সালের ASRC-এর সভাপতি কে ছিলেন এবং এর প্রতিবেদনের কী হয়েছিল?`, a: `সভাপতি ছিলেন অধ্যাপক মুজাফফর আহমেদ চৌধুরী; প্রতিবেদনটি প্রকাশিত হয়নি।` },
+        { q: `২০০৭ সালের রেগুলেটরি রিফর্ম কমিশন (RRC)-এর সভাপতি কে ছিলেন এবং উদ্যোগটি কবে থমকে যায়?`, a: `সভাপতি ছিলেন ড. আকবর আলি খান; ২০০৯ সালে সরকার পরিবর্তনে উদ্যোগটি থমকে যায়।` }
+      ],
+      sec3: [
+        { q: `উপজেলা ব্যবস্থা কবে প্রবর্তিত, বাতিল ও পুনঃপ্রবর্তিত হয় এবং বর্তমানে কতটি উপজেলা পরিষদ রয়েছে?`, a: `১৯৮২ সালে প্রবর্তন, ১৯৮৫ সালে নির্বাচন, ১৯৯১ সালে বাতিল এবং ১৯৯৮ সালে পুনঃপ্রবর্তন; বর্তমানে ৪৯৫টি উপজেলা পরিষদ রয়েছে।` },
+        { q: `বর্তমানে বিসিএস ক্যাডার সংখ্যা কতটি এবং কবে অর্থনৈতিক ক্যাডার প্রশাসনে একীভূত হয়?`, a: `বর্তমানে ২৬টি ক্যাডার রয়েছে; ২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসন ক্যাডারে একীভূত হওয়ার পর।` },
+        { q: `সংবিধানের কোন অনুচ্ছেদ ও কোন মামলার রায়ের ভিত্তিতে বিচার বিভাগ পৃথক করা হয়?`, a: `সংবিধানের ২২ অনুচ্ছেদ ও মাসদার হোসেন মামলার (১৯৯৯) রায়ের ভিত্তিতে ১ নভেম্বর ২০০৭ বিচার বিভাগ পৃথক করা হয়।` }
+      ],
+      sec4: [
+        { q: `২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের গঠন তারিখ, সদস্য সংখ্যা ও প্রতিবেদন দাখিলের তারিখ কী?`, a: `গঠিত ৩ অক্টোবর ২০২৪; ১১ সদস্য; সভাপতি আবদুল মুয়ীদ চৌধুরী; প্রতিবেদন দাখিল ৫ ফেব্রুয়ারি ২০২৫।` },
+        { q: `২০২৪ কমিশনের জরিপ অনুযায়ী কত শতাংশ মানুষ সংস্কার চান এবং কত শতাংশ প্রশাসনকে জনবান্ধব মনে করেন না?`, a: `৮৪.৪% মানুষ সংস্কার প্রয়োজন মনে করেন, ৮০% জনবান্ধব মনে করেন না এবং ৬৪.৪% কর্মচারীদের শাসকের মতো আচরণকারী মনে করেন।` },
+        { q: `২০২৪ কমিশনের প্রস্তাবিত প্রদেশ, বিভাগ, মন্ত্রণালয় গুচ্ছ ও নগর সরকারের সংখ্যা/ধরন কী?`, a: `৪টি প্রদেশ, ২টি নতুন বিভাগ, ৫টি গুচ্ছে মন্ত্রণালয় একত্রীকরণ এবং ঢাকার জন্য দিল্লি-ধাঁচের রাজধানী নগর সরকার।` }
+      ],
+      sec5: [
+        { q: `বাংলাদেশে প্রশাসনিক সংস্কার বাস্তবায়িত না হওয়ার প্রধান ৫টি বাধা কী কী?`, a: `১. রাজনৈতিক সদিচ্ছার অভাব, ২. আমলাতান্ত্রিক প্রতিরোধ, ৩. প্রশাসনের রাজনীতিকীকরণ, ৪. সরকার পরিবর্তন ও ৫. অর্থ ও সক্ষমতার ঘাটতি।` },
+        { q: `বিশ্লেষকদের মতে কোন সময়ের পর থেকে প্রশাসনের নিরপেক্ষতা ক্ষুণ্ণ হয়েছে?`, a: `১৯৯১-এর পর থেকে, বিশেষ করে ২০০৮-এর পর প্রশাসনের নিরপেক্ষতা ক্ষুণ্ণ হয়েছে।` },
+        { q: `সরকার পরিবর্তনের ফলে কোন সংস্কার কমিশনের উদ্যোগ থমকে যাওয়ার উদাহরণ রয়েছে?`, a: `২০০৭ সালের রেগুলেটরি রিফর্ম কমিশন (RRC)-এর উদ্যোগ ২০০৯ সালে সরকার পরিবর্তনে থমকে যায়।` }
+      ],
+      sec6: [
+        { q: `PARC গঠিত হয় কবে এবং এর পূর্ণরূপ কী?`, a: `PARC গঠিত হয় ১৯৯৭ সালে; পূর্ণরূপ পাবলিক অ্যাডমিনিস্ট্রেশন রিফর্ম কমিশন।` },
+        { q: `তথ্য অধিকার আইন, জাতীয় শুদ্ধাচার কৌশল ও সরকারি ক্রয় আইন কত সালে পাস হয়?`, a: `তথ্য অধিকার আইন ২০০৯ সালে, জাতীয় শুদ্ধাচার কৌশল ২০১২ সালে এবং সরকারি ক্রয় আইন ২০০৬ সালে (বিধিমালা ২০০৮)।` },
+        { q: `১৯৭৬ সালের পে অ্যান্ড সার্ভিস কমিশনের সভাপতি কে ছিলেন ও কী প্রস্তাব দিয়েছিলেন?`, a: `সভাপতি এম এ রশিদ; চার স্তরবিশিষ্ট সিভিল সার্ভিস, ২৮টি ক্যাডার এবং সিনিয়র সার্ভিস পুল গঠনের প্রস্তাব দিয়েছিলেন।` }
+      ]
+    };
+
+    /* ২০টি প্রশ্ন: প্রতিটি অধ্যায় থেকে সমানুপাতিক (৩, ৪, ৪, ৩, ৩, ৩ = ২০) */
+    const QUIZ_QUESTIONS = [
+      {
+        secKey: `sec1`,
+        secName: `১. সংস্কার কী ও কেন`,
+        q: `ব্রিটিশ আমলে ঔপনিবেশিক প্রশাসনকে ঢেলে সাজানোর প্রথম উদ্যোগ 'এইচিসন কমিশন' কত সালে গঠিত হয়?`,
+        options: [`১৮৮৬ সালে`, `১৯১২ সালে`, `১৯২৪ সালে`, `১৯৩০ সালে`],
+        ans: 0,
+        exp: `ব্রিটিশ আমলে এইচিসন কমিশন ১৮৮৬ সালে, ইসলিংটন কমিশন ১৯১২ সালে, লি কমিশন ১৯২৪ সালে এবং সাইমন কমিশন ১৯৩০ সালে গঠিত হয়।`
+      },
+      {
+        secKey: `sec1`,
+        secName: `১. সংস্কার কী ও কেন`,
+        q: `ব্রিটিশ আমলের নিচের কোন কমিশনগুলোর সালক্রমটি সঠিক?`,
+        options: [
+        `এইচিসন (১৮৮৬) – ইসলিংটন (১৯১২) – লি (১৯২৪) – সাইমন (১৯৩০)`,
+        `লি (১৯১২) – এইচিসন (১৯২৪) – সাইমন (১৯৩০)`,
+        `সাইমন (১৯১২) – লি (১৯২৪) – ইসলিংটন (১৯৩০)`,
+        `ইসলিংটন (১৮৮৬) – এইচিসন (১৯১২) – লি (১৯২৪)`,
+      ],
+        ans: 0,
+        exp: `সঠিক কালক্রম হলো: এইচিসন কমিশন (১৮৮৬), ইসলিংটন কমিশন (১৯১২), লি কমিশন (১৯২৪) ও সাইমন কমিশন (১৯৩০)।`
+      },
+      {
+        secKey: `sec1`,
+        secName: `১. সংস্কার কী ও কেন`,
+        q: `স্বাধীনতার পর বাংলাদেশের প্রশাসনিক সংস্কারের প্রধান বাস্তবতা কী?`,
+        options: [`মাত্র দুটি কমিশন গঠিত হয়েছে`, `সকল কমিশনের সুপারিশ শতভাগ বাস্তবায়িত হয়েছে`, `এক ডজনেরও বেশি কমিশন ও কমিটি গঠিত হলেও বেশিরভাগ সুপারিশ বাস্তবায়িত হয়নি`, `ব্রিটিশ আমলে কোনো কমিশন গঠিত হয়নি`],
+        ans: 2,
+        exp: `স্বাধীনতার পর থেকে এক ডজনেরও বেশি কমিশন ও কমিটি গঠিত হয়েছে, কিন্তু বেশিরভাগ সুপারিশই বাস্তবায়িত হয়নি—এটাই প্রধান বাস্তবতা।`
+      },
+      {
+        secKey: `sec2`,
+        secName: `২. সংস্কার কমিশনসমূহ`,
+        q: `স্বাধীনতার পর প্রথম প্রশাসনিক পুনর্গঠন কমিটি 'সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR)'-এর সভাপতি কে ছিলেন?`,
+        options: [`অধ্যাপক মুজাফফর আহমেদ চৌধুরী`, `এম এ রশিদ`, `এম এম জামান`, `ড. আকবর আলি খান`],
+        ans: 2,
+        exp: `১৯৭১ সালে যুদ্ধবিধ্বস্ত প্রশাসন পুনর্গঠনে গঠিত সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR)-এর সভাপতি ছিলেন এম এম জামান।`
+      },
+      {
+        secKey: `sec2`,
+        secName: `২. সংস্কার কমিশনসমূহ`,
+        q: `১৯৭২ সালের ASRC-এর সভাপতি কে ছিলেন, যার প্রতিবেদন প্রকাশিত হয়নি?`,
+        options: [
+        `অধ্যাপক মুজাফফর আহমেদ চৌধুরী`,
+        `এম এম জামান`,
+        `এম এ রশিদ`,
+        `আবদুল মুয়ীদ চৌধুরী`,
+      ],
+        ans: 0,
+        exp: `১৯৭২ সালের অ্যাডমিনিস্ট্রেশন অ্যান্ড সার্ভিসেস রি-অর্গানাইজেশন কমিটি (ASRC)-এর সভাপতি ছিলেন অধ্যাপক মুজাফফর আহমেদ চৌধুরী।`
+      },
+      {
+        secKey: `sec2`,
+        secName: `২. সংস্কার কমিশনসমূহ`,
+        q: `১৯৭৬ সালের পে অ্যান্ড সার্ভিস কমিশন (P&SC) কয় স্তরবিশিষ্ট সিভিল সার্ভিস ও কয়টি ক্যাডারের প্রস্তাব দিয়েছিল?`,
+        options: [
+        `৫ স্তর ও ৩০টি ক্যাডার`,
+        `২ স্তর ও ২৪টি ক্যাডার`,
+        `৩ স্তর ও ২৬টি ক্যাডার`,
+        `৪ স্তর ও ২৮টি ক্যাডার`,
+      ],
+        ans: 3,
+        exp: `এম এ রশিদের নেতৃত্বাধীন ১৯৭৬ সালের P&SC চার স্তরবিশিষ্ট সিভিল সার্ভিস ও ২৮টি ক্যাডারের প্রস্তাব দিয়েছিল।`
+      },
+      {
+        secKey: `sec2`,
+        secName: `২. সংস্কার কমিশনসমূহ`,
+        q: `১৯৮২-৮৩ সালে এরশাদ আমলে মোট কয়টি সংস্কার কমিশন গঠিত হয়?`,
+        options: [`৫টি`, `৭টি`, `১০টি`, `১২টি`],
+        ans: 2,
+        exp: `১৯৮২-৮৩ সালে এরশাদ আমলে CARR ও মার্শাল ল কমিটিসহ মোট ১০টি সংস্কার কমিশন গঠিত হয়।`
+      },
+      {
+        secKey: `sec3`,
+        secName: `৩. কাঠামোগত সংস্কার`,
+        q: `থানাকে উপজেলায় উন্নীত করা হয় কত সালে এবং প্রথম উপজেলা পরিষদ নির্বাচন হয় কবে?`,
+        options: [`১৯৮২ সালে উন্নীত ও ১৯৮৫ সালে নির্বাচন`, `১৯৮৩ সালে উন্নীত ও ১৯৮৬ সালে নির্বাচন`, `১৯৯১ সালে উন্নীত ও ১৯৯৮ সালে নির্বাচন`, `১৯৭৬ সালে উন্নীত ও ১৯৮২ সালে নির্বাচন`],
+        ans: 0,
+        exp: `১৯৮২ সালে এরশাদ সরকার থানাকে উপজেলায় উন্নীত করে এবং ১৯৮৫ সালে উপজেলা পরিষদ নির্বাচন অনুষ্ঠিত হয়।`
+      },
+      {
+        secKey: `sec3`,
+        secName: `৩. কাঠামোগত সংস্কার`,
+        q: `উপজেলা ব্যবস্থা কত সালে বাতিল করা হয় এবং কোন সালের আইনে তা পুনঃপ্রবর্তিত হয়?`,
+        options: [
+        `১৯৯৩ সালে বাতিল ও ২০০১ সালের আইনে পুনঃপ্রবর্তন`,
+        `১৯৮৫ সালে বাতিল ও ১৯৯১ সালের আইনে পুনঃপ্রবর্তন`,
+        `১৯৯০ সালে বাতিল ও ১৯৯৬ সালের আইনে পুনঃপ্রবর্তন`,
+        `১৯৯১ সালে বাতিল ও ১৯৯৮ সালের আইনে পুনঃপ্রবর্তন`,
+      ],
+        ans: 3,
+        exp: `১৯৯১ সালে উপজেলা ব্যবস্থা বাতিল করা হয় এবং ১৯৯৮ সালের উপজেলা পরিষদ আইনে তা পুনঃপ্রবর্তিত হয়; বর্তমানে দেশে ৪৯৫টি উপজেলা পরিষদ রয়েছে।`
+      },
+      {
+        secKey: `sec3`,
+        secName: `৩. কাঠামোগত সংস্কার`,
+        q: `কোন সালের অর্থনৈতিক ক্যাডার প্রশাসন ক্যাডারে একীভূত হওয়ার পর বর্তমানে বিসিএসে ২৬টি ক্যাডার রয়েছে?`,
+        options: [`২০১২ সালে`, `২০১৫ সালে`, `২০১৮ সালে`, `২০২৪ সালে`],
+        ans: 2,
+        exp: `২০১৮ সালে অর্থনৈতিক ক্যাডার প্রশাসন ক্যাডারে একীভূত হওয়ার পর বর্তমানে বিসিএসে ২৬টি ক্যাডার রয়েছে।`
+      },
+      {
+        secKey: `sec3`,
+        secName: `৩. কাঠামোগত সংস্কার`,
+        q: `নির্বাহী বিভাগ থেকে বিচার বিভাগ কবে এবং কোন মামলার রায়ের ভিত্তিতে পৃথক করা হয়?`,
+        options: [`১ নভেম্বর ২০০৭; মাসদার হোসেন মামলা (১৯৯৯)`, `১ জানুয়ারি ২০০৭; সংবিধানের ৪৪ অনুচ্ছেদ`, `৫ ফেব্রুয়ারি ২০২৫; RRC প্রস্তাব`, `৩ অক্টোবর ২০২৪; ২২ অনুচ্ছেদ`],
+        ans: 0,
+        exp: `সংবিধানের ২২ অনুচ্ছেদ ও মাসদার হোসেন মামলার (১৯৯৯) রায়ের ভিত্তিতে ১ নভেম্বর ২০০৭ তারিখে বিচার বিভাগ পৃথক করা হয়।`
+      },
+      {
+        secKey: `sec4`,
+        secName: `৪. ২০২৪ কমিশন সুপারিশ`,
+        q: `২০২৪ সালের জনপ্রশাসন সংস্কার কমিশন কবে গঠিত হয় এবং এর সদস্য সংখ্যা কতজন ছিল?`,
+        options: [
+        `১ নভেম্বর ২০২৪; ১৩ সদস্য`,
+        `৩ অক্টোবর ২০২৪; ১৫ সদস্য`,
+        `৫ ফেব্রুয়ারি ২০২৪; ৯ সদস্য`,
+        `৩ অক্টোবর ২০২৪; ১১ সদস্য`,
+      ],
+        ans: 3,
+        exp: `অন্তর্বর্তী সরকার ২০২৪ সালের ৩ অক্টোবর আবদুল মুয়ীদ চৌধুরীর নেতৃত্বে ১১ সদস্যের জনপ্রশাসন সংস্কার কমিশন গঠন করে।`
+      },
+      {
+        secKey: `sec4`,
+        secName: `৪. ২০২৪ কমিশন সুপারিশ`,
+        q: `২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের জরিপে কত শতাংশ মানুষ মনে করেন সরকারি কর্মচারীরা শাসকের মতো আচরণ করেন?`,
+        options: [`৮৪.৪%`, `৮০%`, `৬৪.৪%`, `৫০%`],
+        ans: 2,
+        exp: `কমিশনের জরিপে দেখা যায়, ৮৪.৪% মানুষ সংস্কার প্রয়োজন মনে করেন, ৮০% জনবান্ধব মনে করেন না এবং ৬৪.৪% মনে করেন সরকারি কর্মচারীরা শাসকের মতো আচরণ করেন।`
+      },
+      {
+        secKey: `sec4`,
+        secName: `৪. ২০২৪ কমিশন সুপারিশ`,
+        q: `২০২৪ সালের জনপ্রশাসন সংস্কার কমিশন দেশকে কয়টি প্রদেশে (প্রভিন্স) ভাগ এবং ঢাকার জন্য কোন ধরনের সরকার গঠনের প্রস্তাব দিয়েছে?`,
+        options: [
+        `৮টি প্রদেশ ও প্রাদেশিক পরিষদ`,
+        `৫টি প্রদেশ ও উপজেলা পরিষদ`,
+        `৬টি প্রদেশ ও সিটি কর্পোরেশন`,
+        `৪টি প্রদেশ ও দিল্লি-ধাঁচের রাজধানী নগর সরকার`,
+      ],
+        ans: 3,
+        exp: `কমিশন দেশকে চারটি প্রদেশে ভাগ, দুটি নতুন বিভাগ সৃষ্টি, পাঁচটি গুচ্ছে মন্ত্রণালয় একত্রীকরণ ও ঢাকার জন্য দিল্লি-ধাঁচের রাজধানী নগর সরকার গঠনের প্রস্তাব দিয়েছে।`
+      },
+      {
+        secKey: `sec5`,
+        secName: `৫. বাস্তবায়নের বাধা`,
+        q: `১৯৯১ সালে গণতন্ত্র পুনরুদ্ধারের পর গঠিত প্রশাসনিক পুনর্গঠন কমিটির ফলাফল কী হয়েছিল?`,
+        options: [
+        `উপজেলা ব্যবস্থা প্রবর্তন করে`,
+        `২৬টি ক্যাডার গঠন করে`,
+        `পূর্ণাঙ্গ সংস্কার বাস্তবায়িত হয়`,
+        `কোনো সুপারিশ জমা দিতে ব্যর্থ হয়`,
+      ],
+        ans: 3,
+        exp: `১৯৯১ সালে বিএনপি সরকার গঠিত প্রশাসনিক পুনর্গঠন কমিটি কোনো সুপারিশ জমা দিতে ব্যর্থ হয়।`
+      },
+      {
+        secKey: `sec5`,
+        secName: `৫. বাস্তবায়নের বাধা`,
+        q: `২০০৭ সালের রেগুলেটরি রিফর্ম কমিশন (RRC)-এর সংস্কার উদ্যোগ কেন থমকে গিয়েছিল?`,
+        options: [`তহবিল শূন্য হয়ে যাওয়ায়`, `২০০৯ সালে সরকার পরিবর্তনের কারণে`, `সভাপতি পদত্যাগ করায়`, `সুপারিশ না থাকায়`],
+        ans: 1,
+        exp: `সরকার পরিবর্তনের ফলে নতুন সরকার আগের উদ্যোগ থামিয়ে দেয়—যেমন ২০০৭ সালের RRC-এর উদ্যোগ ২০০৯ সালে সরকার পরিবর্তনে থমকে যায়।`
+      },
+      {
+        secKey: `sec5`,
+        secName: `৫. বাস্তবায়নের বাধা`,
+        q: `বিশ্লেষকদের মতে কোন সময়ের পর থেকে প্রশাসনের নিরপেক্ষতা বিশেষভাবে ক্ষুণ্ণ হয়েছে?`,
+        options: [`১৯৭২-এর পর, বিশেষ করে ১৯৭৬-এর পর`, `১৯৯১-এর পর থেকে, বিশেষ করে ২০০৮-এর পর`, `১৯৮২-এর পর থেকে`, `২০১৮-এর পর থেকে`],
+        ans: 1,
+        exp: `প্রশাসনের রাজনীতিকীকরণের কারণে ১৯৯১-এর পর থেকে, বিশেষ করে ২০০৮-এর পর নিরপেক্ষতা ক্ষুণ্ণ হয়েছে বলে বিশ্লেষকরা মনে করেন।`
+      },
+      {
+        secKey: `sec6`,
+        secName: `৬. একনজরে তথ্যসারণি`,
+        q: `PARC (পাবলিক অ্যাডমিনিস্ট্রেশন রিফর্ম কমিশন) গঠিত হয় কত সালে?`,
+        options: [`১৯৯৩ সালে`, `১৯৯৭ সালে`, `২০০৫ সালে`, `২০০৯ সালে`],
+        ans: 1,
+        exp: `একনজরে তথ্যসারণি অনুযায়ী PARC গঠিত হয় ১৯৯৭ সালে।`
+      },
+      {
+        secKey: `sec6`,
+        secName: `৬. একনজরে তথ্যসারণি`,
+        q: `তথ্য অধিকার আইন এবং জাতীয় শুদ্ধাচার কৌশল যথাক্রমে কত সালে প্রণীত হয়?`,
+        options: [`২০০৬ ও ২০০৮ সালে`, `২০০৯ ও ২০১২ সালে`, `২০০৭ ও ২০০৯ সালে`, `২০১২ ও ২০১৮ সালে`],
+        ans: 1,
+        exp: `তথ্য অধিকার আইন পাস হয় ২০০৯ সালে এবং জাতীয় শুদ্ধাচার কৌশল প্রণীত হয় ২০১২ সালে (সরকারি ক্রয় আইন ২০০৬ ও বিধিমালা ২০০৮)।`
+      },
+      {
+        secKey: `sec6`,
+        secName: `৬. একনজরে তথ্যসারণি`,
+        q: `২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের প্রতিবেদন কবে জমা দেওয়া হয় এবং এতে কয়টি অধ্যায় রয়েছে?`,
+        options: [`৩ অক্টোবর ২০২৪; ১৫ অধ্যায়ে`, `৫ ফেব্রুয়ারি ২০২৫; ১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশ`, `১ নভেম্বর ২০২৪; ১০ অধ্যায়ে`, `৫ ফেব্রুয়ারি ২০২৫; ২০ অধ্যায়ে`],
+        ans: 1,
+        exp: `আবদুল মুয়ীদ চৌধুরীর কমিশন ৫ ফেব্রুয়ারি ২০২৫ তারিখে ১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশসংবলিত প্রতিবেদন দাখিল করে।`
+      }
+    ];
+
+    /* ==================== অ্যাপ স্টেট ==================== */
+    const appState = {
+      theme: `light`,
+      activeTab: `summary`,
+      visitedTabs: [`summary`],
+      flippedCards: {},
+      quizIndex: 0,
+      quizAnswers: {},
+      quizCompleted: false
+    };
+
+    const BN_DIGITS = [`০`, `১`, `২`, `৩`, `৪`, `৫`, `৬`, `৭`, `৮`, `৯`];
+    const OPTION_LETTERS = [`ক`, `খ`, `গ`, `ঘ`];
+
+    function toBn(val) {
+      return String(val).replace(/\d/g, function (d) { return BN_DIGITS[Number(d)]; });
+    }
+
+    /* ==================== স্টেট সেভ ও রিস্টোর ==================== */
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* স্যান্ডবক্সে সেভ ব্যর্থ হলে UI স্বাভাবিক থাকবে */
+        }
+      }
+    }
+
+    async function loadAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.theme === `dark` || saved.theme === `light`) appState.theme = saved.theme;
+            if (typeof saved.activeTab === `string` && TAB_IDS.includes(saved.activeTab)) appState.activeTab = saved.activeTab;
+            if (Array.isArray(saved.visitedTabs)) appState.visitedTabs = saved.visitedTabs;
+            if (saved.flippedCards && typeof saved.flippedCards === `object`) appState.flippedCards = saved.flippedCards;
+            if (typeof saved.quizIndex === `number` && saved.quizIndex >= 0 && saved.quizIndex < QUIZ_QUESTIONS.length) {
+              appState.quizIndex = saved.quizIndex;
+            }
+            if (saved.quizAnswers && typeof saved.quizAnswers === `object`) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizCompleted === `boolean`) appState.quizCompleted = saved.quizCompleted;
+          }
+        } catch (e) {
+          /* প্রথমবার ব্যবহারকারী */
+        }
+      }
+    }
+
+    /* ==================== থিম টগল ==================== */
+    function applyTheme(theme) {
+      document.documentElement.setAttribute(`data-theme`, theme);
+      const btn = document.getElementById(`theme-toggle-btn`);
+      const label = document.getElementById(`theme-label`);
+      const svg = document.getElementById(`theme-icon-svg`);
+      if (btn) btn.setAttribute(`aria-pressed`, theme === `dark` ? `true` : `false`);
+      if (label) label.textContent = theme === `dark` ? `লাইট মোড` : `ডার্ক মোড`;
+      if (svg) {
+        if (theme === `dark`) {
+          svg.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+        } else {
+          svg.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+        }
+      }
+    }
+
+    function toggleTheme() {
+      appState.theme = appState.theme === `light` ? `dark` : `light`;
+      applyTheme(appState.theme);
+      saveAppState();
+    }
+
+    /* ==================== ট্যাব নেভিগেশন ==================== */
+    function switchTab(tabId, skipScroll) {
+      if (!TAB_IDS.includes(tabId)) return;
+      appState.activeTab = tabId;
+      if (!appState.visitedTabs.includes(tabId)) {
+        appState.visitedTabs.push(tabId);
+      }
+
+      TAB_IDS.forEach(function (id) {
+        const btn = document.getElementById(`tab-btn-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isSelected = id === tabId;
+        if (btn) btn.setAttribute(`aria-selected`, isSelected ? `true` : `false`);
+        if (panel) panel.classList.toggle(`active`, isSelected);
+      });
+
+      updateOverallProgress();
+      saveAppState();
+
+      if (!skipScroll) {
+        const navEl = document.querySelector(`.sticky-nav`);
+        if (navEl) {
+          navEl.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      }
+    }
+
+    function updateOverallProgress() {
+      const contentTabs = [`summary`, `sec1`, `sec2`, `sec3`, `sec4`, `sec5`, `sec6`];
+      const visitedCount = contentTabs.filter(function (id) { return appState.visitedTabs.includes(id); }).length;
+      const answeredCount = Object.keys(appState.quizAnswers).length;
+      const totalUnits = contentTabs.length + QUIZ_QUESTIONS.length;
+      const completedUnits = visitedCount + answeredCount;
+      const pct = Math.round((completedUnits / totalUnits) * 100);
+
+      const progText = document.getElementById(`overall-progress-text`);
+      const progFill = document.getElementById(`overall-progress-fill`);
+      if (progText) progText.textContent = `${toBn(pct)}%`;
+      if (progFill) progFill.style.width = `${pct}%`;
+
+      const correctCount = computeQuizScore();
+      const headerScore = document.getElementById(`header-quiz-score`);
+      if (headerScore) headerScore.textContent = `${toBn(correctCount)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+    }
+
+    /* ==================== অ্যাকর্ডিয়ন ==================== */
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute(`aria-expanded`) === `true`;
+      btn.setAttribute(`aria-expanded`, expanded ? `false` : `true`);
+      const panel = btn.nextElementSibling;
+      if (panel) {
+        panel.classList.toggle(`open`, !expanded);
+      }
+    }
+
+    /* ==================== টাইমলাইন ==================== */
+    function renderTimeline(filterEra) {
+      const container = document.getElementById(`timeline-container`);
+      if (!container) return;
+      const items = filterEra === `all`
+        ? TIMELINE_DATA
+        : TIMELINE_DATA.filter(function (item) { return item.era === filterEra; });
+
+      container.innerHTML = items.map(function (item) {
+        return `<article class="timeline-node">
+          <span class="timeline-year">${item.year}</span>
+          <h3 class="subhead">${item.title}</h3>
+          <p style="margin:0;">${item.desc}</p>
+        </article>`;
+      }).join(``);
+    }
+
+    function filterTimeline(era, btn) {
+      const buttons = document.querySelectorAll(`.timeline-filters .filter-chip`);
+      buttons.forEach(function (b) { b.classList.remove(`active`); });
+      if (btn) btn.classList.add(`active`);
+      renderTimeline(era);
+    }
+
+    /* ==================== লাইভ সার্চ টেবিল ==================== */
+    function filterTable(secId) {
+      const input = document.getElementById(`search-${secId}`);
+      const table = document.getElementById(`table-${secId}`);
+      const countEl = document.getElementById(`count-${secId}`);
+      const emptyEl = document.getElementById(`empty-${secId}`);
+      if (!input || !table) return;
+
+      const query = input.value.trim().toLowerCase();
+      const rows = table.querySelectorAll(`tbody tr`);
+      let visible = 0;
+
+      rows.forEach(function (row) {
+        const text = row.textContent.toLowerCase();
+        const match = !query || text.indexOf(query) !== -1;
+        row.style.display = match ? `` : `none`;
+        if (match) visible += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `মোট ${toBn(rows.length)}টি তথ্যের মধ্যে ${toBn(visible)}টি দেখানো হচ্ছে`;
+      }
+      if (emptyEl) {
+        emptyEl.style.display = visible === 0 ? `block` : `none`;
+      }
+    }
+
+    /* ==================== ফ্ল্যাশকার্ড ==================== */
+    function renderAllFlashcards() {
+      Object.keys(FLASHCARDS_BY_SECTION).forEach(function (secId) {
+        const grid = document.getElementById(`flashcards-${secId}`);
+        if (!grid) return;
+        const cards = FLASHCARDS_BY_SECTION[secId];
+        grid.innerHTML = cards.map(function (card, idx) {
+          const cardKey = `${secId}-${idx}`;
+          const isFlipped = Boolean(appState.flippedCards[cardKey]);
+          return `<button type="button" class="flashcard ${isFlipped ? `flipped` : ``}" data-card-key="${cardKey}" aria-pressed="${isFlipped ? `true` : `false`}" onclick="toggleFlashcard('${cardKey}', this)">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <div class="flashcard-tag">
+                  <span>প্রশ্ন ${toBn(idx + 1)}</span>
+                  <span>ট্যাপ করে উল্টান</span>
+                </div>
+                <div class="flashcard-text">${card.q}</div>
+                <div class="flashcard-hint">উত্তর দেখতে ক্লিক বা ট্যাপ করুন</div>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div class="flashcard-tag">
+                  <span>সঠিক উত্তর</span>
+                  <span>ফিরে যান</span>
+                </div>
+                <div class="flashcard-text">${card.a}</div>
+                <div class="flashcard-hint">প্রশ্নে ফিরে যেতে ট্যাপ করুন</div>
+              </div>
+            </div>
+          </button>`;
+        }).join(``);
+      });
+    }
+
+    function toggleFlashcard(cardKey, btn) {
+      const next = !appState.flippedCards[cardKey];
+      appState.flippedCards[cardKey] = next;
+      if (btn) {
+        btn.classList.toggle(`flipped`, next);
+        btn.setAttribute(`aria-pressed`, next ? `true` : `false`);
+      }
+      saveAppState();
+    }
+
+    /* ==================== ২০ প্রশ্নের মডেল কুইজ ==================== */
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (appState.quizAnswers[idx] === q.ans) score += 1;
+      });
+      return score;
+    }
+
+    function renderQuizQuestion() {
+      const activeView = document.getElementById(`quiz-active-view`);
+      const resultView = document.getElementById(`quiz-result-view`);
+      if (!activeView || !resultView) return;
+
+      if (appState.quizCompleted) {
+        activeView.style.display = `none`;
+        resultView.style.display = `grid`;
+        renderQuizResults();
+        return;
+      }
+
+      activeView.style.display = `block`;
+      resultView.style.display = `none`;
+
+      const idx = appState.quizIndex;
+      const item = QUIZ_QUESTIONS[idx];
+      const selected = appState.quizAnswers[idx];
+      const hasAnswered = typeof selected === `number`;
+
+      const counterEl = document.getElementById(`quiz-q-counter`);
+      const secBadgeEl = document.getElementById(`quiz-section-badge`);
+      const liveScoreEl = document.getElementById(`quiz-live-score`);
+      const progFillEl = document.getElementById(`quiz-progress-fill`);
+      const qTextEl = document.getElementById(`quiz-question-text`);
+      const optionsListEl = document.getElementById(`quiz-options-list`);
+      const feedbackBox = document.getElementById(`quiz-feedback-box`);
+      const feedbackStatus = document.getElementById(`quiz-feedback-status`);
+      const feedbackExp = document.getElementById(`quiz-feedback-explanation`);
+      const nextBtn = document.getElementById(`quiz-next-btn`);
+
+      if (counterEl) counterEl.textContent = `${toBn(idx + 1)} / ${toBn(QUIZ_QUESTIONS.length)}`;
+      if (secBadgeEl) secBadgeEl.textContent = item.secName;
+      if (liveScoreEl) liveScoreEl.textContent = toBn(computeQuizScore());
+      if (progFillEl) progFillEl.style.width = `${((idx + (hasAnswered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100}%`;
+      if (qTextEl) qTextEl.textContent = `${toBn(idx + 1)}. ${item.q}`;
+
+      if (optionsListEl) {
+        optionsListEl.innerHTML = item.options.map(function (optText, optIdx) {
+          let cls = `quiz-option`;
+          if (hasAnswered) {
+            if (optIdx === item.ans) cls += ` correct`;
+            else if (optIdx === selected) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectQuizOption(${optIdx})">
+            <span class="quiz-option-letter">${OPTION_LETTERS[optIdx]}</span>
+            <span>${optText}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      if (feedbackBox && feedbackStatus && feedbackExp) {
+        if (hasAnswered) {
+          const isCorrect = selected === item.ans;
+          feedbackBox.className = `quiz-feedback show ${isCorrect ? `is-correct` : `is-wrong`}`;
+          feedbackStatus.textContent = isCorrect
+            ? `সঠিক উত্তর!`
+            : `ভুল উত্তর! সঠিক উত্তর: (${OPTION_LETTERS[item.ans]}) ${item.options[item.ans]}`;
+          feedbackExp.textContent = `ব্যাখ্যা: ${item.exp}`;
+        } else {
+          feedbackBox.className = `quiz-feedback`;
+          feedbackStatus.textContent = ``;
+          feedbackExp.textContent = ``;
+        }
+      }
+
+      if (nextBtn) {
+        nextBtn.disabled = !hasAnswered;
+        var prevBtn = document.getElementById('quiz-prev-btn');
+        if (prevBtn) { prevBtn.disabled = idx === 0; }
+        nextBtn.textContent = idx === QUIZ_QUESTIONS.length - 1 ? `ফলাফল দেখুন` : `পরবর্তী প্রশ্ন`;
+      }
+    }
+
+    function selectQuizOption(optIdx) {
+      const idx = appState.quizIndex;
+      if (typeof appState.quizAnswers[idx] === `number`) return;
+      appState.quizAnswers[idx] = optIdx;
+      updateOverallProgress();
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex < QUIZ_QUESTIONS.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizCompleted = true;
+      }
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+      }
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    function renderQuizResults() {
+      const total = QUIZ_QUESTIONS.length;
+      const score = computeQuizScore();
+      const pct = Math.round((score / total) * 100);
+
+      const finalScoreEl = document.getElementById(`result-final-score`);
+      const verdictEl = document.getElementById(`result-verdict`);
+      const accuracyEl = document.getElementById(`result-accuracy`);
+      const breakdownEl = document.getElementById(`result-breakdown-grid`);
+
+      if (finalScoreEl) finalScoreEl.textContent = `${toBn(score)} / ${toBn(total)}`;
+      if (accuracyEl) accuracyEl.textContent = `${toBn(pct)}%`;
+      if (verdictEl) {
+        if (pct >= 80) verdictEl.textContent = `অসাধারণ প্রস্তুতি! আপনার দখল খুব ভালো।`;
+        else if (pct >= 55) verdictEl.textContent = `ভালো প্রস্তুতি, তবে তথ্যসারণি আরেকবার রিভিশন দিন।`;
+        else verdictEl.textContent = `আরও অনুশীলন প্রয়োজন—অধ্যায়গুলো আবার পড়ুন।`;
+      }
+
+      const sectionOrder = [
+        { key: `sec1`, label: `১. সংস্কার কী ও কেন` },
+        { key: `sec2`, label: `২. সংস্কার কমিশনসমূহ` },
+        { key: `sec3`, label: `৩. কাঠামোগত সংস্কার` },
+        { key: `sec4`, label: `৪. ২০২৪ কমিশন সুপারিশ` },
+        { key: `sec5`, label: `৫. বাস্তবায়নের বাধা` },
+        { key: `sec6`, label: `৬. একনজরে তথ্যসারণি` }
+      ];
+
+      if (breakdownEl) {
+        breakdownEl.innerHTML = sectionOrder.map(function (sec) {
+          let secTotal = 0;
+          let secRight = 0;
+          QUIZ_QUESTIONS.forEach(function (q, idx) {
+            if (q.secKey === sec.key) {
+              secTotal += 1;
+              if (appState.quizAnswers[idx] === q.ans) secRight += 1;
+            }
+          });
+          const secPct = secTotal ? Math.round((secRight / secTotal) * 100) : 0;
+          return `<div class="breakdown-card">
+            <div class="progress-label">
+              <span>${sec.label}</span>
+              <span class="digit">${toBn(secRight)} / ${toBn(secTotal)} (${toBn(secPct)}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${secPct}%;"></div>
+            </div>
+          </div>`;
+        }).join(``);
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+      updateOverallProgress();
+      renderQuizQuestion();
+      saveAppState();
+    }
+
+    /* ==================== দুই-ধাপে ইনলাইন রিসেট ==================== */
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `নিশ্চিত করতে আবার ক্লিক করুন`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `অগ্রগতি রিসেট`;
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `অগ্রগতি রিসেট`;
+
+      appState.visitedTabs = [`summary`];
+      appState.flippedCards = {};
+      appState.quizIndex = 0;
+      appState.quizAnswers = {};
+      appState.quizCompleted = false;
+
+      renderAllFlashcards();
+      renderQuizQuestion();
+      updateOverallProgress();
+      switchTab(`summary`);
+      saveAppState();
+    }
+
+    /* ==================== ইনিশিয়ালাইজেশন ==================== */
+    async function initApp() {
+      await loadAppState();
+      applyTheme(appState.theme);
+      renderTimeline(`all`);
+      renderAllFlashcards();
+      renderQuizQuestion();
+      switchTab(appState.activeTab, true);
+      updateOverallProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+<script>
+(function(){
+  var VISUALS = [{"id": "v345-survey", "kind": "chart", "anchor": "২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের জরিপের চিত্র", "html": "<div class=\"bdviz-block\" id=\"v345-survey\"><h3 class=\"bdviz-title\">২০২৪ সালের জনপ্রশাসন সংস্কার কমিশনের জরিপ: জনগণ কী মনে করে</h3><p class=\"bdviz-note\">পেজের জরিপের চিত্র থেকে নেওয়া।</p><div class=\"bdviz-chart-wrap\"><canvas class=\"bdviz-canvas\" id=\"v345-survey-cv\"></canvas></div></div>"}, {"id": "v345-timeline", "kind": "diagram", "anchor": "২. স্বাধীনতা-পরবর্তী সংস্কার কমিশনসমূহের ধারাবাহিক বিবরণ", "html": "<div class=\"bdviz-block\" id=\"v345-timeline\"><h3 class=\"bdviz-title\">স্বাধীনতার পর সংস্কার কমিশনসমূহের ধারা</h3><p class=\"bdviz-note\">পেজের কমিশন বিবরণ থেকে নেওয়া।</p><div class=\"bdviz-flow\"><div class=\"bdviz-node\"><b>সিভিল অ্যাডমিনিস্ট্রেশন রিস্টোরেশন কমিটি (CAR), ১৯৭১</b>স্বাধীনতার পর প্রথম কমিটি; সভাপতি এম এম জামান</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>ASRC, ১৯৭২</b>সভাপতি অধ্যাপক মুজাফফর আহমেদ চৌধুরী; প্রতিবেদন প্রকাশিত হয়নি</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>পে অ্যান্ড সার্ভিস কমিশন (P&amp;SC), ১৯৭৬</b>সভাপতি এম এ রশিদ; ২৮ ক্যাডার ও ৪ স্তরের প্রস্তাব</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>১৯৮২</b>থানা উপজেলায় উন্নীত; মহকুমা জেলায় উন্নীত; ‘গ্রাম সরকার’ বিলুপ্ত</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>জনপ্রশাসন সংস্কার কমিশন, ২০২৪</b>আবদুল মুয়ীদ চৌধুরীর নেতৃত্বে ১১ সদস্য; গঠন ৩ অক্টোবর ২০২৪; ১৭ অধ্যায়ে ২০০-এর বেশি সুপারিশ; প্রতিবেদন ৫ ফেব্রুয়ারি ২০২৫</div></div></div>"}];
+  var MAPDATA = {};
+  var CHARTDATA = {"v345-survey": {"type": "bar", "data": {"labels": ["জনপ্রশাসনে সংস্কার প্রয়োজন", "প্রশাসন জনবান্ধব নয়", "কর্মচারীরা শাসকের মতো আচরণ করেন"], "datasets": [{"label": "মত দিয়েছেন (%)", "data": [84.4, 80.0, 64.4], "backgroundColor": ["#0f4c5c", "#b3541e", "#6a4c93"]}]}, "options": {"indexAxis": "y", "responsive": true, "plugins": {"legend": {"display": false}}, "scales": {"x": {"beginAtZero": true, "max": 100, "title": {"display": true, "text": "শতাংশ (%)"}}}}}};
+  function doInsert(){
+    for(var k=0;k<VISUALS.length;k++){
+      var v=VISUALS[k];
+      if(document.getElementById(v.id)) continue;
+      var els=document.querySelectorAll('h2,h3,h4,.accordion-trigger span,.section-title');
+      var host=null;
+      for(var i=0;i<els.length;i++){
+        var t=els[i].textContent||'';
+        if(t.indexOf(v.anchor)>=0){ host=els[i]; break; }
+      }
+      if(!host) continue;
+      var wrap=document.createElement('div');
+      wrap.innerHTML=v.html;
+      var node=wrap.firstChild;
+      if(!node) continue;
+      var anc=host;
+      if(host.closest){ anc=host.closest('article,section,.accordion-item')||host; }
+      if(anc.parentNode){ anc.parentNode.insertBefore(node, anc.nextSibling); }
+      if(v.kind==='map'){ initMap(node, v.id); }
+      if(v.kind==='chart'){ initChart(node, v.id); }
+    }
+  }
+  function initMap(node, id){
+    var md=MAPDATA[id]; if(!md) return;
+    var el=node.querySelector('.bdviz-map'); if(!el) return;
+    if(typeof L==='undefined'){ return; }
+    try{
+      var map=L.map(el,{scrollWheelZoom:false}).setView(md.center, md.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      for(var i=0;i<md.markers.length;i++){
+        var m=md.markers[i];
+        L.marker([m.lat,m.lng]).addTo(map).bindPopup('<b>'+m.title+'</b><br>'+m.info);
+      }
+      setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} }, 600);
+    }catch(e){}
+  }
+  function initChart(node, id){
+    var cd=CHARTDATA[id]; if(!cd) return;
+    var cv=node.querySelector('canvas.bdviz-canvas'); if(!cv) return;
+    if(typeof Chart==='undefined'){ return; }
+    try{ new Chart(cv, cd); }catch(e){}
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', doInsert); }
+  else { doInsert(); }
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){ doInsert(); });
+    if(document.body){ mo.observe(document.body,{childList:true,subtree:true}); }
+  }
+})();
+</script>
+
+
+<script id="bdspy-script">
+function bdspySyncTabs() {
+  var active = null;
+  try { if (typeof appState !== 'undefined' && typeof appState.activeTab !== 'undefined') active = String(appState.activeTab); } catch(e){}
+  try { if (active === null && typeof APP_STATE !== 'undefined' && typeof APP_STATE.activeTab !== 'undefined') active = String(APP_STATE.activeTab); } catch(e){}
+  var chips = document.querySelectorAll('#section-nav .nav-chip');
+  chips.forEach(function(chip) {
+    if (active !== null && chip.getAttribute('data-bdtab') === active) chip.classList.add('is-active');
+    else chip.classList.remove('is-active');
+  });
+}
+function setupScrollSpy() {
+  var main = document.getElementById('main-content');
+  if (!main || typeof IntersectionObserver === 'undefined') { bdspySyncTabs(); return; }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) { if (entry.isIntersecting) bdspySyncTabs(); });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  observer.observe(main);
+  bdspySyncTabs();
+}
+document.addEventListener('DOMContentLoaded', function(){ setupScrollSpy(); });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>স্থানীয় সরকার ব্যবস্থা</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-container: #e3eff3;
+      --tertiary: #785008;
+      --highlight-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-container: #fbe8e7;
+
+      /* Semantic */
+      --positive: #1b6b45;
+      --positive-container: #e2f3ea;
+      --warning: #9a5b08;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Bengali Typography */
+      --font-headline: 'Noto Serif Bengali', 'SolaimanLipi', 'Kalpurush', serif;
+      --font-body: 'Hind Siliguri', 'Noto Sans Bengali', 'SolaimanLipi', 'Kalpurush', sans-serif;
+      --font-label: 'Noto Sans Bengali', 'Hind Siliguri', 'SolaimanLipi', sans-serif;
+
+      /* Type Scale */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.65rem);
+      --headline-size: clamp(1.35rem, 1.12rem + 0.8vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.975rem, 0.94rem + 0.18vw, 1.0625rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --shadow-subtle: 0 2px 8px rgba(23, 24, 26, 0.05);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a3038;
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a8aeb8;
+      --outline: #f2f0ea;
+      --outline-variant: #2f3540;
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --on-secondary: #121417;
+      --secondary-container: #1a2c38;
+      --tertiary: #f2b705;
+      --highlight-soft: #2e2918;
+      --error: #f28b82;
+      --on-error: #121417;
+      --error-container: #381c1c;
+      --positive: #5ad49a;
+      --positive-container: #142f23;
+      --warning: #f2b705;
+      --focus: #7cc4e8;
+      --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--outline-variant);
+      z-index: 60;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width 80ms linear;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .page-shell * { min-width: 0; }
+
+    /* Header / Masthead */
+    .site-header {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--section-rule);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover {
+      background-color: var(--surface-container);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .hero-standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.55;
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-subtle);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .figure-note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Sticky Navigation: Section Tabs + Section Chips */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 45;
+      background-color: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-sm) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .tabs-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: var(--space-sm);
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chips-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover, .chip-btn.active-chip {
+      background-color: var(--highlight-soft);
+      color: var(--tertiary);
+    }
+
+    /* Section Header & Content Blocks */
+    .section-stage {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .section-panel {
+      display: grid;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header-block {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .section-subtitle {
+      font-size: var(--body-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Exam Important Box ("পরীক্ষায় আসে") */
+    .exam-important-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 4px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .block-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .block-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .block-badge.secondary {
+      background-color: var(--secondary-container);
+      color: var(--secondary);
+    }
+    .block-badge.source-badge {
+      background-color: var(--highlight-soft);
+      color: var(--tertiary);
+    }
+    .exam-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exam-list li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .exam-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container);
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+      margin-top: 2px;
+    }
+
+    /* Source Verification Box ("সূত্র") */
+    .verification-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .verification-item {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .verification-item:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+    .verification-title {
+      font-weight: 700;
+      color: var(--tertiary);
+      font-size: 0.95rem;
+    }
+    .verification-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    /* Accordions */
+    .accordion-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+    .accordion-chevron {
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+    .accordion-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+      gap: var(--space-md);
+    }
+    .accordion-body.open {
+      display: grid;
+    }
+    .accordion-body p {
+      margin: var(--space-md) 0 0;
+    }
+    .accordion-body ul {
+      margin: var(--space-sm) 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Key-Facts Table + Live Search */
+    .table-module {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .search-bar-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .search-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .search-input {
+      flex: 1 1 240px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+    }
+    .search-input:focus {
+      border-color: var(--secondary);
+    }
+    .search-count {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.facts-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.facts-table thead th {
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      background-color: var(--surface-container);
+    }
+    table.facts-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.facts-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+    .empty-search-msg {
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Section Inline Flashcards */
+    .inline-flashcards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .flashcard-wrap {
+      perspective: 1000px;
+      min-height: 210px;
+    }
+    .flashcard-btn {
+      width: 100%;
+      height: 100%;
+      min-height: 210px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .flashcard-btn.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      overflow-y: auto;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border: var(--card-border);
+      box-shadow: var(--shadow-subtle);
+    }
+    section[id] {
+      scroll-margin-top: 132px;
+    }
+    .flashcard-front {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .flashcard-back {
+      background-color: var(--secondary-container);
+      color: var(--on-surface);
+      border-color: var(--secondary);
+      transform: rotateY(180deg);
+    }
+    .flashcard-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .flashcard-text {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0;
+    }
+    .flashcard-back .flashcard-text {
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+    .flashcard-hint {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* One-line Core Takeaway ("মূল কথা") */
+    .mul-kotha {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-left: 5px solid var(--primary-container);
+    }
+    .mul-kotha-tag {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .mul-kotha-text {
+      margin: 0;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+
+    /* Administrative Structure Schematic */
+    .diagram-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hierarchy-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .hierarchy-branch {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .branch-title {
+      font-family: var(--font-headline);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin: 0;
+    }
+    .ladder-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ladder-step {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .ladder-rank {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Timeline Module */
+    .study-module {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: var(--space-lg);
+      border-left: 2px solid var(--secondary);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .timeline-item {
+      position: relative;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: calc(-1 * var(--space-lg) - 6px);
+      top: 1.15rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--primary-container);
+      border: 2px solid var(--secondary);
+    }
+    .timeline-year {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 1.05rem;
+    }
+    .timeline-text {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+
+    /* Unified Flashcard Deck */
+    .deck-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .deck-filter-select {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+    .deck-stage {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .deck-card-wrap {
+      min-height: 230px;
+      perspective: 1000px;
+    }
+    .deck-card-btn {
+      width: 100%;
+      min-height: 230px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .deck-card-btn.flipped {
+      transform: rotateY(180deg);
+    }
+    .deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn-primary, .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-secondary.mastered {
+      background-color: var(--positive-container);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* 20 MCQ Quiz Module */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-subtle);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-progress-track {
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 5%;
+      background-color: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-question {
+      font-family: var(--font-headline);
+      font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.45;
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-option-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      font-size: var(--body-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-option-btn:disabled {
+      cursor: default;
+    }
+    .quiz-option-btn.correct {
+      background-color: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .quiz-option-btn.wrong {
+      background-color: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .opt-prefix {
+      font-weight: 700;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quiz-feedback.is-correct {
+      background-color: var(--positive-container);
+      border-left: 4px solid var(--positive);
+    }
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-container);
+      border-left: 4px solid var(--error);
+    }
+    .feedback-status {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .feedback-explain {
+      margin: 0;
+      font-size: 0.9375rem;
+    }
+
+    .score-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .breakdown-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .breakdown-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .breakdown-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .breakdown-track {
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .breakdown-fill {
+      height: 100%;
+      background-color: var(--secondary);
+    }
+
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .exam-important-card, .table-module, .quiz-card, .diagram-card {
+        padding: var(--space-md);
+      }
+      .accordion-trigger, .accordion-body {
+        padding-left: var(--space-md);
+        padding-right: var(--space-md);
+      }
+      .table-wrap { overflow-x: visible; }
+      table.facts-table thead { display: none; }
+      table.facts-table, table.facts-table tbody, table.facts-table tr, table.facts-table td { display: block; width: 100%; }
+      table.facts-table tbody tr { border: var(--card-border); border-radius: var(--rounded); margin-bottom: var(--space-sm); padding: var(--space-xs) 0; background-color: var(--surface-container-low); }
+      table.facts-table tbody td { border-bottom: none; padding: var(--space-xs) var(--space-md); }
+      table.facts-table tbody td::before { content: attr(data-label); display: block; font-family: var(--font-label); font-size: var(--label-size); font-weight: 700; color: var(--secondary); }
+      table.facts-table tbody td[data-label=""]::before { display: none; }
+      .tabs-row { flex-wrap: wrap; overflow-x: visible; }
+      .tab-btn { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+  <style id="bdviz-style">
+  /* bdviz: coded visuals (maps/charts/diagrams/sketches) */
+  .bdviz-block{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid var(--outline-variant,#d9d3c5);border-radius:.625rem;background:var(--surface-container-low,#fff)}
+  .bdviz-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;margin:.1rem 0 .5rem;color:var(--on-surface,#17191c)}
+  .bdviz-note{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.9rem;color:var(--on-surface-variant,#4f545c);margin:.2rem 0 .7rem}
+  .bdviz-map{height:420px;width:100%;border-radius:.5rem;border:1px solid var(--outline-variant,#d9d3c5);z-index:1}
+  .bdviz-legend{margin-top:.7rem;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.92rem}
+  .bdviz-legend summary{cursor:pointer;font-weight:600}
+  .bdviz-legend ul{margin:.4rem 0 .2rem;padding-left:1.2rem}
+  .bdviz-legend li{margin:.15rem 0}
+  .bdviz-src{font-size:.82rem;color:var(--on-surface-variant,#4f545c);margin:.6rem 0 0}
+  .bdviz-chart-wrap{position:relative;max-width:640px;margin:.4rem auto}
+  .bdviz-svg{width:100%;height:auto;display:block}
+  .bdviz-flow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;justify-content:center}
+  .bdviz-node{border:1.5px solid var(--primary,#0f4c5c);border-radius:.5rem;padding:.6rem .8rem;background:var(--primary-container,#e0f0f2);color:var(--on-primary-container,#0a3642);font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;text-align:center;max-width:220px}
+  .bdviz-node b{display:block;font-family:'Noto Serif Bengali',serif;font-size:1rem}
+  .bdviz-arrow{align-self:center;font-size:1.3rem;color:var(--primary,#0f4c5c)}
+  .bdviz-table{width:100%;border-collapse:collapse;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.92rem}
+  .bdviz-table th,.bdviz-table td{border:1px solid var(--outline-variant,#d9d3c5);padding:.45rem .6rem;text-align:left}
+  .bdviz-table th{background:var(--surface-container,#f1ede3);font-family:'Noto Serif Bengali',serif}
+  .bdviz-table td.num,.bdviz-table th.num{font-family:'Noto Sans Bengali',sans-serif;text-align:right}
+  .bdviz-cycle{position:relative;max-width:560px;margin:.5rem auto}
+  .bdviz-pill{display:inline-block;border:1px solid var(--outline-variant,#d9d3c5);border-radius:9999px;padding:.2rem .7rem;margin:.15rem;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.88rem}
+  </style>
+
+
+  <style id="bdspy-style">
+  /* bdspy: sticky section-chip nav + scrollspy (437 pattern) */
+  .sticky-nav{position:sticky;top:4px;z-index:40;background:var(--background,#faf7f0);border-bottom:1px solid var(--outline-variant,#dad2c3);padding:var(--space-sm,0.5rem) 0;margin-top:var(--space-md,1rem);margin-bottom:var(--space-xl,1.5rem)}
+  .nav-scroll{display:flex;flex-wrap:wrap;gap:0.45rem;padding-bottom:2px}
+  .nav-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0.35rem 0.85rem;border-radius:var(--rounded,.5rem);border:var(--card-border,1px solid var(--outline-variant,#dad2c3));background:var(--surface-container-low,#fff);color:var(--on-surface,#1b2226);font-family:var(--font-label,'Hind Siliguri','Noto Sans Bengali',sans-serif);font-size:var(--label-size,.9rem);font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro,.15s) var(--ease-out,ease),color var(--dur-micro,.15s) var(--ease-out,ease),border-color var(--dur-micro,.15s) var(--ease-out,ease)}
+  .nav-chip:hover{background:var(--surface-container,#f2ede2)}
+  .nav-chip.is-active{background:var(--secondary,#1b6578);color:var(--on-secondary,#faf7f0);border-color:var(--secondary,#1b6578)}
+  .study-section{scroll-margin-top:76px}
+  </style>
+
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+  </div>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">বিসিএস প্রিলিমিনারি প্রস্তুতি</span>
+          <span class="dossier-meta">বাংলাদেশ বিষয়াবলি · বাংলাদেশের সরকার ব্যবস্থা</span>
+        </div>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle" onclick="toggleTheme()" aria-label="রঙের মোড পরিবর্তন">
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none;">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">রাতের মোড</span>
+        </button>
+      </div>
+
+      <h1 class="hero-title">স্থানীয় সরকার ব্যবস্থা</h1>
+      <p class="hero-standfirst">
+        এককেন্দ্রিক শাসনব্যবস্থায় তৃণমূল পর্যায়ে জনগণের অংশগ্রহণ নিশ্চিত করতে সংবিধানের ৯, ১১, ৫৯ ও ৬০ অনুচ্ছেদের আলোকে গড়ে ওঠা গ্রামীণ, শহরভিত্তিক ও পার্বত্য চট্টগ্রাম বিশেষ স্থানীয় সরকার কাঠামোর পূর্ণাঙ্গ পাঠ্যসহায়িকা, তথ্য-যাচাই এবং ২০ প্রশ্নের অনুশীলন কুইজ।
+      </p>
+
+      <div class="kpi-strip">
+        <div class="figure-card">
+          <span class="figure-label">গ্রামীণ স্থানীয় সরকার স্তর</span>
+          <span class="figure-value">৩টি স্তর</span>
+          <span class="figure-note">ইউনিয়ন, উপজেলা ও জেলা পরিষদ</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">ইউনিয়ন ও উপজেলা পরিষদ</span>
+          <span class="figure-value">৪,৫৭১ / ৪৯৫</span>
+          <span class="figure-note">দ্বিতীয় উৎসে ইউনিয়ন ৪,৫৭৩টি</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">জেলা ও পার্বত্য পরিষদ</span>
+          <span class="figure-value">৬৪টি জেলা</span>
+          <span class="figure-note">৬১টি সাধারণ + ৩টি পার্বত্য + ১টি আঞ্চলিক</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">শহর এলাকার স্থানীয় সরকার</span>
+          <span class="figure-value">১৩টি ও ৩৩০টি</span>
+          <span class="figure-note">১৩টি সিটি কর্পোরেশন ও ৩৩০টি পৌরসভা</span>
+        </div>
+      </div>
+    </header>
+  <nav class="sticky-nav" aria-label="বিভাগ নেভিগেশন">
+    <div class="nav-scroll" id="section-nav">
+      <a class="nav-chip is-active" href="#section-stage" data-bdtab="overview" onclick="selectTab('overview'); setTimeout(bdspySyncTabs,150); return false;">সারসংক্ষেপ</a>
+      <a class="nav-chip" href="#section-stage" data-bdtab="sec1" onclick="selectTab('sec1'); setTimeout(bdspySyncTabs,150); return false;">১. সাংবিধানিক ভিত্তি ও কাঠামো</a>
+      <a class="nav-chip" href="#section-stage" data-bdtab="sec2" onclick="selectTab('sec2'); setTimeout(bdspySyncTabs,150); return false;">২. গ্রামভিত্তিক স্থানীয় সরকার</a>
+      <a class="nav-chip" href="#section-stage" data-bdtab="sec3" onclick="selectTab('sec3'); setTimeout(bdspySyncTabs,150); return false;">৩. শহরভিত্তিক স্থানীয় সরকার</a>
+      <a class="nav-chip" href="#section-stage" data-bdtab="sec4" onclick="selectTab('sec4'); setTimeout(bdspySyncTabs,150); return false;">৪. পার্বত্য চট্টগ্রাম</a>
+      <a class="nav-chip" href="#section-stage" data-bdtab="sec5" onclick="selectTab('sec5'); setTimeout(bdspySyncTabs,150); return false;">৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন</a>
+    </div>
+  </nav>
+
+
+    <nav class="sticky-nav" aria-label="অধ্যায় ও অনুশীলন নেভিগেশন">
+      <div class="tabs-row" id="tabs-row" role="tablist" aria-label="পাঠ্য অধ্যায়সমূহ"></div>
+      <div class="chips-row">
+        <span class="chips-label">দ্রুত গমন:</span>
+        <button type="button" class="chip-btn" onclick="jumpToBlock('sec-exam')">পরীক্ষায় আসে</button>
+        <button type="button" class="chip-btn" onclick="jumpToBlock('sec-verify')">তথ্য যাচাই (সূত্র)</button>
+        <button type="button" class="chip-btn" onclick="jumpToBlock('sec-table')">তথ্য সারণি ও অনুসন্ধান</button>
+        <button type="button" class="chip-btn" onclick="jumpToBlock('timeline-section')">সময়রেখা</button>
+        <button type="button" class="chip-btn" onclick="jumpToBlock('flashcards-section')">ফ্ল্যাশকার্ড অনুশীলন</button>
+        <button type="button" class="chip-btn" onclick="jumpToBlock('quiz-section')">২০ প্রশ্নের কুইজ</button>
+      </div>
+    </nav>
+
+    <main id="section-stage" class="section-stage" aria-live="polite"></main>
+
+    <!-- Global Timeline -->
+    <section id="timeline-section" class="study-module">
+      <div class="section-header-block">
+        <div class="section-kicker-row">
+          <span class="block-badge secondary">কালানুক্রমিক সময়রেখা</span>
+          <span class="dossier-meta">১৮৭০ — ২০২৫</span>
+        </div>
+        <h2 class="section-title">স্থানীয় সরকার ব্যবস্থার গুরুত্বপূর্ণ তারিখ ও আইন</h2>
+        <p class="section-subtitle">উৎস নথিতে উল্লিখিত ঐতিহাসিক সূচনা, আইন প্রণয়ন, সংশোধন ও সাম্প্রতিক সংযোজনসমূহ।</p>
+      </div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <!-- Global Interactive Flashcard Deck -->
+    <section id="flashcards-section" class="study-module">
+      <div class="section-header-block">
+        <div class="section-kicker-row">
+          <span class="block-badge">স্মৃতি অনুশীলন</span>
+          <span id="mastered-counter" class="dossier-meta">আয়ত্ত হয়েছে: ০ / ১৮</span>
+        </div>
+        <h2 class="section-title">ইন্টারেক্টিভ ফ্ল্যাশকার্ড ডেক</h2>
+        <p class="section-subtitle">প্রতিটি অধ্যায় থেকে বাছাইকৃত গুরুত্বপূর্ণ তথ্য দ্রুত ঝালিয়ে নিতে কার্ডের ওপর ক্লিক করুন।</p>
+      </div>
+
+      <div class="deck-controls">
+        <div class="search-bar-row">
+          <label for="deck-filter-select" class="search-label">অধ্যায় অনুযায়ী কার্ড বাছুন</label>
+          <select id="deck-filter-select" class="deck-filter-select" onchange="changeDeckFilter(this.value)">
+            <option value="all">সকল অধ্যায় (১৮টি কার্ড)</option>
+            <option value="overview">সারসংক্ষেপ</option>
+            <option value="sec1">১. সাংবিধানিক ভিত্তি ও কাঠামো</option>
+            <option value="sec2">২. গ্রামভিত্তিক স্থানীয় সরকার</option>
+            <option value="sec3">৩. শহরভিত্তিক স্থানীয় সরকার</option>
+            <option value="sec4">৪. পার্বত্য চট্টগ্রাম বিশেষ ব্যবস্থা</option>
+            <option value="sec5">৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন</option>
+          </select>
+        </div>
+        <div class="dossier-meta" id="deck-position-label">কার্ড ১ / ১৮</div>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck-card-wrap">
+          <button type="button" id="deck-card-btn" class="deck-card-btn" onclick="flipMainDeckCard()" aria-label="ফ্ল্যাশকার্ড উল্টে উত্তর দেখুন">
+            <div class="flashcard-face flashcard-front">
+              <span id="deck-front-tag" class="flashcard-tag">অধ্যায়</span>
+              <p id="deck-front-text" class="flashcard-text"></p>
+              <span class="flashcard-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span id="deck-back-tag" class="flashcard-tag">সঠিক তথ্য</span>
+              <p id="deck-back-text" class="flashcard-text"></p>
+              <span class="flashcard-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="deck-actions">
+          <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="prevDeckCard()">আগের কার্ড</button>
+            <button type="button" class="btn-secondary" onclick="flipMainDeckCard()">কার্ড উল্টান</button>
+            <button type="button" class="btn-primary" onclick="nextDeckCard()">পরের কার্ড</button>
+          </div>
+          <button type="button" id="mark-mastered-btn" class="btn-secondary" onclick="toggleMasteredCard()">আয়ত্ত হয়েছে হিসেবে চিহ্নিত করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 20 MCQ Quiz Module -->
+    <section id="quiz-section" class="study-module">
+      <div class="section-header-block">
+        <div class="section-kicker-row">
+          <span class="block-badge">বিসিএস অনুশীলন পরীক্ষা</span>
+          <span class="dossier-meta">৫ অধ্যায় × ৪ প্রশ্ন = ২০টি প্রশ্ন</span>
+        </div>
+        <h2 class="section-title">২০ প্রশ্নের পূর্ণাঙ্গ এমসিকিউ কুইজ</h2>
+        <p class="section-subtitle">প্রতিটি অধ্যায় থেকে সমানভাবে ৪টি করে মোট ২০টি প্রশ্ন; উত্তর দেওয়ার সাথে সাথে তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখুন।</p>
+      </div>
+
+      <div id="quiz-container" class="quiz-card"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div><strong>তথ্যসূত্র:</strong> ১) বাংলাদেশের সরকার ব্যবস্থা | প্রশাসন ও স্থানীয় সরকার — স্থানীয় সরকার ব্যবস্থা (অধ্যায় ৯–১৩ ও প্রশাসনিক ছক); ২) স্থানীয় সরকার ব্যবস্থা — বিসিএস প্রিলিমিনারি পরীক্ষার উপযোগী নোট (অধ্যায় ১–৮)।</div>
+      <div>সকল তথ্য, সংখ্যা, অনুচ্ছেদ ও সাল প্রদত্ত উৎস নথি থেকে যাচাইকৃত।</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    function toBn(val) {
+      const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(val).replace(/[0-9]/g, function(d) {
+        return digits[Number(d)];
+      });
+    }
+
+    const SECTIONS = [
+      {
+        id: 'overview',
+        tabLabel: `সারসংক্ষেপ`,
+        kicker: `ডসিয়ার সারসংক্ষেপ`,
+        title: `বাংলাদেশের প্রশাসনিক ও স্থানীয় সরকার কাঠামোর একনজরে চিত্র`,
+        subtitle: `কেন্দ্রীয় ও স্থানীয় প্রশাসনের পদসোপান, গ্রামীণ ও শহরাঞ্চলের স্তরবিন্যাস এবং উৎস নথির তথ্য যাচাই।`,
+        examFacts: [
+          `বাংলাদেশ একটি এককেন্দ্রিক (unitary) রাষ্ট্র; শাসনকার্য দেশের প্রান্তে পৌঁছে দিতে তিন স্তরবিশিষ্ট স্থানীয় সরকার ব্যবস্থা গড়ে উঠেছে।`,
+          `সংবিধানের ৫৯(১) ও ৬০ অনুচ্ছেদে স্থানীয় সরকারের গঠন, নির্বাচিত প্রতিনিধিত্ব, কর আরোপ ও নিজস্ব তহবিলের স্পষ্ট বিধান রয়েছে।`,
+          `গ্রামীণ স্তর ৩টি: জেলা পরিষদ (উচ্চ, ৬৪টি), উপজেলা পরিষদ (মধ্য, ৪৯৫টি) এবং ইউনিয়ন পরিষদ (সর্বনিম্ন, ৪,৫৭১ / ৪,৫৭৩টি)।`,
+          `শহর এলাকার স্তর ২টি: পৌরসভা (ছোট শহর, ৩৩০ / ৩২৯টি) এবং সিটি কর্পোরেশন (বড় শহর, ২০২৫ সালে বগুড়াসহ ১৩টি)।`,
+          `বিভাগ পর্যায়ে কোনো স্থানীয় সরকার নেই; সেখানে সরকার নিযুক্ত প্রশাসক হিসেবে বিভাগীয় কমিশনার (যুগ্ম সচিব) দায়িত্ব পালন করেন।`
+        ],
+        verifications: [
+          {
+            title: `ইউনিয়ন পরিষদ ও পৌরসভার সংখ্যাগত পার্থক্য`,
+            detail: `প্রথম উৎসে ইউনিয়ন পরিষদ ৪,৫৭১টি ও পৌরসভা ৩৩০টি উল্লেখ আছে; দ্বিতীয় উৎসে ইউনিয়ন ৪,৫৭৩টি (প্রায়) ও পৌরসভা ৩২৯টি (প্রায়) লেখা হয়েছে। পরীক্ষায় অপশন অনুযায়ী উভয় তথ্যই নজরে রাখা জরুরি।`
+          },
+          {
+            title: `উপজেলার সঠিক সংখ্যা: ৫০০ নয়, ৪৯৫টি`,
+            detail: `প্রথম উৎসের সংশোধনী নোট অনুযায়ী পিডিএফের একটি অংশে ৫০০টি উপজেলা লেখা থাকলেও যাচাইকৃত সঠিক সংখ্যা ৪৯৫টি উপজেলা (দ্বিতীয় উৎসেও ৪৯৫টি)।`
+          },
+          {
+            title: `সিটি কর্পোরেশন: ১২টি বনাম ১৩টি (বগুড়া ২০২৫)`,
+            detail: `দ্বিতীয় উৎসে ১২টি সিটি কর্পোরেশন (ময়মনসিংহ পর্যন্ত) তালিকাভুক্ত থাকলেও, প্রথম উৎসের তালিকা ও সংশোধনী অনুযায়ী ২০২৫ সালে বগুড়া যুক্ত হয়ে মোট সিটি কর্পোরেশন ১৩টি এবং সর্বশেষ সিটি কর্পোরেশন হলো বগুড়া।`
+          }
+        ],
+        showDiagram: true,
+        accordions: [
+          {
+            title: `স্থানীয় সরকার কী এবং কেন প্রয়োজন?`,
+            body: `<p>স্থানীয় সরকার হলো রাষ্ট্রের ভৌগোলিক অবস্থানের ভিত্তিতে বিভক্ত একটি ক্ষুদ্রতর শাসন কাঠামো, যা কেন্দ্রীয় সরকারের বর্ধিত ও সহায়ক অংশ হিসেবে জনগণের ভোটে নির্বাচিত প্রতিনিধিদের মাধ্যমে পরিচালিত হয়।</p>
+            <ul>
+              <li><strong>গণতন্ত্র সুদৃঢ়করণ:</strong> তৃণমূল পর্যায়ে জনগণের সরাসরি অংশগ্রহণ নিশ্চিত করে গণতন্ত্রের ভিত্তি শক্ত করা।</li>
+              <li><strong>নাগরিক সেবা ও অবকাঠামো:</strong> স্বাস্থ্য কমপ্লেক্স স্থাপন, কৃষি ও সেচ উন্নয়ন, গ্রামীণ রাস্তা, কালভার্ট, স্কুল-কলেজ নির্মাণ ও তদারকি।</li>
+              <li><strong>দ্রুত বিরোধ নিষ্পত্তি:</strong> উপজেলা পর্যায়ে ফৌজদারি কোর্ট ও তৃণমূল পর্যায়ে 'গ্রাম আদালত' বা সালিশের মাধ্যমে ছোটখাটো বিরোধের নিষ্পত্তি।</li>
+            </ul>`
+          },
+          {
+            title: `স্থানীয় প্রশাসন বনাম স্থানীয় স্বায়ত্তশাসিত সরকার`,
+            body: `<p>বাংলাদেশে স্থানীয় পর্যায়ে শাসন কাঠামো মূলত দুই ধরনের হয়ে থাকে:</p>
+            <ul>
+              <li><strong>স্থানীয় প্রশাসন:</strong> সরাসরি কেন্দ্রীয় সরকারের নিয়ন্ত্রণে থাকে এবং সরকার কর্তৃক নিযুক্ত প্রশাসক (যেমন—বিভাগীয় কমিশনার, ডিসি, ইউএনও) এর দায়িত্ব পালন করেন।</li>
+              <li><strong>স্থানীয় স্বায়ত্তশাসিত সরকার:</strong> জনগণের সরাসরি বা পরোক্ষ ভোটে নির্বাচিত প্রতিনিধিদের দ্বারা পরিচালিত হয় (যেমন—ইউনিয়ন, উপজেলা, জেলা পরিষদ, পৌরসভা ও সিটি কর্পোরেশন)।</li>
+            </ul>`
+          },
+          {
+            title: `তিন পার্বত্য জেলা ও বিশেষ ব্যবস্থার পরিচিতি`,
+            body: `<p>সমতলের ৬১টি জেলা পরিষদ স্থানীয় সরকার বিভাগের অধীনে থাকলেও, রাঙামাটি, খাগড়াছড়ি ও বান্দরবান—এই ৩টি পার্বত্য জেলা পরিষদ পার্বত্য চট্টগ্রাম বিষয়ক মন্ত্রণালয়ের অধীনে বিশেষ আইন ও ১৯৯৭ সালের ২ ডিসেম্বরের শান্তিচুক্তির আলোকে পরিচালিত হয়। পাশাপাশি সমন্বয়কারী সংস্থা হিসেবে পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ কাজ করে।</p>`
+          }
+        ],
+        tableHeaders: [`অঞ্চল / ধরন`, `স্তর`, `প্রতিষ্ঠান`, `সংখ্যা (উৎসভেদে)`, `প্রধান ও মেয়াদ`],
+        tableRows: [
+          [`গ্রামীণ`, `সর্বনিম্ন স্তর`, `ইউনিয়ন পরিষদ`, `৪,৫৭১টি (২য় উৎস: ৪,৫৭৩টি)`, `চেয়ারম্যান (সরাসরি ভোট, ৫ বছর)`],
+          [`গ্রামীণ`, `মধ্যবর্তী স্তর`, `উপজেলা পরিষদ`, `৪৯৫টি`, `চেয়ারম্যান (সরাসরি ভোট, ৫ বছর)`],
+          [`গ্রামীণ`, `সর্বোচ্চ স্তর`, `জেলা পরিষদ`, `৬৪টি (৬১ সাধারণ + ৩ পার্বত্য)`, `চেয়ারম্যান (পরোক্ষ ভোট/নিযুক্ত, ৫ বছর)`],
+          [`শহরাঞ্চল`, `ছোট শহর`, `পৌরসভা`, `৩৩০টি (২য় উৎস: ৩২৯টি)`, `মেয়র (সরাসরি ভোট, ৫ বছর)`],
+          [`শহরাঞ্চল`, `বড় শহর`, `সিটি কর্পোরেশন`, `১৩টি (১৩তম: বগুড়া ২০২৫; ২য় উৎস: ১২টি)`, `মেয়র (প্রতিমন্ত্রীর মর্যাদা, ৫ বছর)`],
+          [`পার্বত্য চট্টগ্রাম`, `বিশেষ আঞ্চলিক`, `পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ`, `১টি (২৫ সদস্য)`, `চেয়ারম্যান (প্রতিমন্ত্রীর মর্যাদা, ৫ বছর)`]
+        ],
+        flashcards: [
+          { id: `ov-1`, q: `স্থানীয় সরকারের কোন প্রশাসনিক স্তরে কোনো নির্বাচিত পরিষদ নেই?`, a: `বিভাগ পর্যায়ে কোনো স্থানীয় সরকার নেই; এখানে সরকার নিযুক্ত বিভাগীয় কমিশনার (যুগ্ম সচিব) দায়িত্ব পালন করেন।` },
+          { id: `ov-2`, q: `স্থানীয় সরকার সংক্রান্ত বাংলাদেশের সংবিধানের চারটি অনুচ্ছেদ কী কী?`, a: `অনুচ্ছেদ ৯, ১১, ৫৯(১) এবং ৬০।` },
+          { id: `ov-3`, q: `বর্তমানে বাংলাদেশের সর্বশেষ (১৩তম) সিটি কর্পোরেশন কোনটি এবং কবে গঠিত হয়?`, a: `বগুড়া সিটি কর্পোরেশন (২০২৫ সালে গঠিত)।` }
+        ],
+        mulKotha: `বাংলাদেশ এককেন্দ্রিক রাষ্ট্র হওয়ায় কেন্দ্রীয় প্রশাসনের পাশাপাশি গ্রামীণ ৩ স্তর, শহরের ২ ধরন ও পার্বত্য বিশেষ ব্যবস্থার মাধ্যমে জনগণের দোরগোড়ায় শাসন ও সেবা পৌঁছে দেওয়া হয়।`
+      },
+      {
+        id: 'sec1',
+        tabLabel: `১. সাংবিধানিক ভিত্তি ও কাঠামো`,
+        kicker: `অধ্যায় ০১ · সাংবিধানিক ভিত্তি ও প্রশাসনিক পদসোপান`,
+        title: `সংজ্ঞা, সাংবিধানিক অনুচ্ছেদ ও কেন্দ্র থেকে মাঠ পর্যায়ের প্রশাসন`,
+        subtitle: `সংবিধানের ৯, ১১, ৫৯ ও ৬০ অনুচ্ছেদ এবং কেন্দ্রীয় ও স্থানীয় প্রশাসনের দপ্তর ও পদসোপান।`,
+        examFacts: [
+          `অনুচ্ছেদ ৯ ও ১১: স্থানীয় সরকারকে প্রতিনিধিত্বমূলক প্রতিষ্ঠান ও জনগণের গণতান্ত্রিক অংশগ্রহণের মাধ্যম হিসেবে স্বীকৃতি দেয়।`,
+          `অনুচ্ছেদ ৫৯(১): আইন মোতাবেক নির্বাচিত ব্যক্তিদের সমন্বয়ে গঠিত প্রতিষ্ঠানগুলোর ওপর প্রজাতন্ত্রের প্রতিটি প্রশাসনিক একাংশের স্থানীয় শাসনের ভার ন্যস্ত থাকবে।`,
+          `অনুচ্ছেদ ৬০: স্থানীয় সরকার প্রতিষ্ঠানগুলোকে স্থানীয় প্রয়োজনে কর আরোপ, বাজেট প্রস্তুতকরণ এবং নিজস্ব তহবিল রক্ষণাবেক্ষণের ক্ষমতা প্রদান করে।`,
+          `কেন্দ্রীয় পদসোপান (সচিবালয়): রাষ্ট্রপতি → প্রধানমন্ত্রী → মন্ত্রী → সিনিয়র সচিব → সচিব → অতিরিক্ত সচিব → যুগ্ম সচিব → উপসচিব → সিনিয়র সহকারী সচিব → সহকারী সচিব।`,
+          `মাঠ পর্যায়ের পদসোপান: বিভাগীয় কমিশনার (যুগ্ম সচিব) → ডেপুটি কমিশনার বা ডিসি (উপসচিব) → অতিরিক্ত জেলা প্রশাসক (সিনিয়র সহকারী সচিব) → ইউএনও (সিনিয়র সহকারী সচিব) → সহকারী কমিশনার (সহকারী সচিব)।`
+        ],
+        verifications: [
+          {
+            title: `সংবিধানের অনুচ্ছেদ উল্লেখের তারতম্য`,
+            detail: `দ্বিতীয় উৎসে মূলত ৫৯ ও ৬০ অনুচ্ছেদের উল্লেখ রয়েছে; প্রথম উৎসে এর পাশাপাশি অনুচ্ছেদ ৯ ও ১১-কেও স্থানীয় সরকার সংক্রান্ত গুরুত্বপূর্ণ সাংবিধানিক ভিত্তি হিসেবে অন্তর্ভুক্ত করা হয়েছে।`
+          }
+        ],
+        showDiagram: true,
+        accordions: [
+          {
+            title: `সংবিধানের চারটি অনুচ্ছেদের বিস্তারিত ব্যাখ্যা`,
+            body: `<ul>
+              <li><strong>অনুচ্ছেদ ৯:</strong> স্থানীয় শাসন-সংক্রান্ত প্রতিষ্ঠানসমূহের উন্নয়ন ও কৃষক, শ্রমিক ও মহিলাদের প্রতিনিধিত্ব উৎসাহিত করার রাষ্ট্রীয় মূলনীতি।</li>
+              <li><strong>অনুচ্ছেদ ১১:</strong> প্রশাসনের সকল পর্যায়ে নির্বাচিত প্রতিনিধিদের মাধ্যমে জনগণের কার্যকর অংশগ্রহণ নিশ্চিত করার ঘোষণা।</li>
+              <li><strong>অনুচ্ছেদ ৫৯(১):</strong> প্রজাতন্ত্রের প্রতিটি প্রশাসনিক একাংশে আইন অনুযায়ী নির্বাচিত ব্যক্তিদের সমন্বয়ে স্থানীয় শাসন পরিচালিত হবে।</li>
+              <li><strong>অনুচ্ছেদ ৬০:</strong> সংসদ আইন দ্বারা স্থানীয় সরকার প্রতিষ্ঠানসমূহকে স্থানীয় প্রয়োজনে কর আরোপ, বাজেট প্রস্তুত ও নিজস্ব তহবিল রক্ষণাবেক্ষণের ক্ষমতা দেবে।</li>
+            </ul>`
+          },
+          {
+            title: `কেন্দ্রীয় ও স্থানীয় প্রশাসনের দপ্তর বিন্যাস`,
+            body: `<p>প্রশাসনিক কাঠামো দুটি মূল ধারায় বিভক্ত:</p>
+            <ul>
+              <li><strong>কেন্দ্রিয় দপ্তর:</strong> রাষ্ট্রপতির কার্যালয় → প্রধানমন্ত্রীর কার্যালয় → মন্ত্রণালয় → বিভাগ → অধিদপ্তর।</li>
+              <li><strong>স্থানীয় দপ্তর:</strong> বিভাগীয় প্রশাসন → জেলা প্রশাসন → উপজেলা প্রশাসন।</li>
+            </ul>`
+          }
+        ],
+        tableHeaders: [`উপাদান / স্তর`, `বিস্তারিত বিবরণ`, `পদমর্যাদা / গুরুত্ব`],
+        tableRows: [
+          [`অনুচ্ছেদ ৯ ও ১১`, `প্রতিনিধিত্বমূলক প্রতিষ্ঠান ও জনগণের অংশগ্রহণের স্বীকৃতি`, `রাষ্ট্র পরিচালনার মূলনীতি`],
+          [`অনুচ্ছেদ ৫৯(১)`, `নির্বাচিত প্রতিনিধিদের সমন্বয়ে প্রশাসনিক একাংশে স্থানীয় শাসন`, `সাংবিধানিক বাধ্যবাধকতা`],
+          [`অনুচ্ছেদ ৬০`, `স্থানীয় কর আরোপ, বাজেট প্রস্তুত ও নিজস্ব তহবিল রক্ষণাবেক্ষণ`, `আর্থিক ক্ষমতার ভিত্তি`],
+          [`বিভাগীয় কমিশনার`, `বিভাগীয় প্রশাসনের প্রধান (সরকার নিযুক্ত প্রশাসক)`, `যুগ্ম সচিব`],
+          [`ডেপুটি কমিশনার (ডিসি)`, `জেলা প্রশাসনের প্রধান নির্বাহী কর্মকর্তা`, `উপসচিব`],
+          [`অতিরিক্ত জেলা প্রশাসক`, `জেলা প্রশাসনে ডিসি-র সহযোগী কর্মকর্তা`, `সিনিয়র সহকারী সচিব`],
+          [`উপজেলা নির্বাহী কর্মকর্তা (ইউএনও)`, `উপজেলা প্রশাসন ও পরিষদের প্রধান নির্বাহী`, `সিনিয়র সহকারী সচিব`],
+          [`সহকারী কমিশনার`, `মাঠ প্রশাসনের প্রাথমিক স্তরের কর্মকর্তা`, `সহকারী সচিব`]
+        ],
+        flashcards: [
+          { id: `s1-1`, q: `সংবিধানের কোন অনুচ্ছেদে স্থানীয় সরকারকে কর আরোপ ও বাজেট প্রণয়নের ক্ষমতা দেওয়া হয়েছে?`, a: `অনুচ্ছেদ ৬০।` },
+          { id: `s1-2`, q: `মাঠ পর্যায়ে ডেপুটি কমিশনার (ডিসি) ও ইউএনও কোন পদমর্যাদার কর্মকর্তা?`, a: `ডেপুটি কমিশনার (ডিসি) উপসচিব এবং উপজেলা নির্বাহী কর্মকর্তা (ইউএনও) সিনিয়র সহকারী সচিব পদমর্যাদার।` },
+          { id: `s1-3`, q: `কেন্দ্রিয় দপ্তরের কাঠামো ক্রমানুসারে কী কী?`, a: `রাষ্ট্রপতির কার্যালয় → প্রধানমন্ত্রীর কার্যালয় → মন্ত্রণালয় → বিভাগ → অধিদপ্তর।` }
+        ],
+        mulKotha: `সংবিধানের ৯, ১১, ৫৯(১) ও ৬০ অনুচ্ছেদ স্থানীয় সরকারের আইনি ভিত্তি রচনা করেছে এবং কেন্দ্রীয় সচিবালয় থেকে মাঠ প্রশাসন পর্যন্ত সুনির্দিষ্ট পদসোপান কার্যকর রয়েছে।`
+      },
+      {
+        id: 'sec2',
+        tabLabel: `২. গ্রামভিত্তিক স্থানীয় সরকার`,
+        kicker: `অধ্যায় ০২ · ইউনিয়ন, উপজেলা ও জেলা পরিষদ`,
+        title: `গ্রামীণ তিন স্তরবিশিষ্ট স্থানীয় সরকার কাঠামো`,
+        subtitle: `ইউনিয়ন পরিষদ (সর্বনিম্ন), উপজেলা পরিষদ (মধ্যবর্তী) ও জেলা পরিষদের (সর্বোচ্চ) গঠন, আইন, কাজ ও আয়ের উৎস।`,
+        examFacts: [
+          `ইউনিয়ন পরিষদ সর্বনিম্ন ও সবচেয়ে কার্যকর গ্রামীণ স্তর: ১ জন চেয়ারম্যান + ৯টি ওয়ার্ডে ৯ জন সাধারণ সদস্য + ৩ জন সংরক্ষিত নারী সদস্য = মোট ১৩ জন সরাসরি ভোটে নির্বাচিত; দাপ্তরিক কাজে ১ জন বেতনভুক্ত সচিব থাকেন।`,
+          `১৮৭০ সালের গ্রাম চৌকিদারি আইনের অধীনে পল্লী সংস্থা থেকে ইউনিয়নের সৃষ্টি এবং ১৯৭৬ সালে জিয়াউর রহমানের সরকার ইউনিয়ন পরিষদে নারী আসন সংরক্ষণ চালু করে।`,
+          `উপজেলা পরিষদ: ১৯৮২ সালে থানা উপজেলায় উন্নীত হয়, ১৯৯১ সালে বাতিল হয়ে ১৯৯৮ সালের আইনে পুনঃপ্রবর্তিত হয় এবং ২০০৯ ও ২০১১ সালের সংশোধিত আইনে পরিচালিত হচ্ছে। সংশ্লিষ্ট এমপি পরামর্শক এবং ইউএনও প্রধান নির্বাহী।`,
+          `জেলা পরিষদ (আইন ২০০০): মোট ৬৪টির মধ্যে ৬১টি স্থানীয় সরকার বিভাগের অধীনে। ১ জন চেয়ারম্যান, ১৫ জন সাধারণ সদস্য ও ৫ জন সংরক্ষিত নারী সদস্য (মোট ২১ জন) নির্বাচকমণ্ডলীর পরোক্ষ ভোটে নির্বাচিত হন; ডিসি এর প্রধান নির্বাহী।`,
+          `আয়ের গুরুত্বপূর্ণ ভাগ: উপজেলা পরিষদ সম্পত্তি হস্তান্তর রেজিস্ট্রেশন ফির ১% ও ভূমি উন্নয়ন করের ২% পায়; জেলা পরিষদ জমি হস্তান্তর করের ১% ও ভূমি করের ৫% পায়।`
+        ],
+        verifications: [
+          {
+            title: `ইউনিয়ন ও উপজেলার সংখ্যা যাচাই`,
+            detail: `প্রথম উৎসে ইউনিয়ন ৪,৫৭১টি ও দ্বিতীয় উৎসে ৪,৫৭৩টি; আর উপজেলার সংখ্যা প্রথম উৎসের সংশোধনী নোট এবং দ্বিতীয় উৎস উভয় জায়গায়ই ৪৯৫টি (৫০০টি নয়)।`
+          },
+          {
+            title: `উপজেলা পরিষদ আইনের সাল ও জেলা পরিষদের নেতৃত্ব`,
+            detail: `প্রথম উৎসে ২০০৯ সালের আইন বলা হলেও দ্বিতীয় উৎসে স্পষ্ট করা হয়েছে যে মূল আইন ১৯৯৮ সালের, যা ২০০৯ ও ২০১১ সালে সংশোধিত হয়। জেলা পরিষদের ক্ষেত্রে প্রথম উৎসে নির্বাচকমণ্ডলীর পরোক্ষ ভোট এবং দ্বিতীয় উৎসে চেয়ারম্যান বর্তমানে সরকার নিযুক্ত হন বলে উল্লেখ রয়েছে।`
+          }
+        ],
+        showDiagram: false,
+        accordions: [
+          {
+            title: `ইউনিয়ন পরিষদ: গঠন, ইতিহাস, কাজ ও আয়`,
+            body: `<p>সাধারণত ১০–১৫টি গ্রাম ও ১৫–২০ হাজার জনসংখ্যা নিয়ে ৯টি ওয়ার্ডে বিভক্ত হয়ে একটি ইউনিয়ন গঠিত হয়। বর্তমান আইন: স্থানীয় সরকার (ইউনিয়ন পরিষদ) আইন, ২০০৯। মেয়াদ ৫ বছর।</p>
+            <ul>
+              <li><strong>গঠন:</strong> ১ চেয়ারম্যান + ৯ সাধারণ সদস্য + প্রতি ৩ ওয়ার্ডে ১ জন করে ৩ সংরক্ষিত নারী সদস্য (মোট ১৩ জন) এবং ১ জন বেতনভুক্ত সচিব।</li>
+              <li><strong>প্রধান কাজ:</strong> রাস্তা-কালভার্ট নির্মাণ, কৃষি উন্নয়নে সার-বীজ সরবরাহ, জন্ম-মৃত্যু নিবন্ধন, স্যানিটেশন, ভিজিডি/বয়স্ক ভাতা বাস্তবায়ন এবং গ্রাম আদালতের মাধ্যমে সালিশ-বিচার।</li>
+              <li><strong>আয়ের উৎস:</strong> বসতবাড়ির কর, হাট-বাজার ও ফেরিঘাট ইজারা, যানবাহন ও লাইসেন্স ফি এবং সরকারি অনুদান।</li>
+            </ul>`
+          },
+          {
+            title: `উপজেলা পরিষদ: গঠন, আইন ও কার্যাবলি`,
+            body: `<p>১৯৮২ সালে প্রথম গঠিত হয়ে ১৯৯১ সালে বাতিল এবং ১৯৯৮ সালের আইনে পুনঃপ্রবর্তিত হয়ে ২০০৯ সালে প্রথম নির্বাচন অনুষ্ঠিত হয় (সংশোধন ২০০৯, ২০১১)। সংখ্যা: ৪৯৫টি। মেয়াদ: ৫ বছর।</p>
+            <ul>
+              <li><strong>গঠন:</strong> সরাসরি ভোটে নির্বাচিত ১ চেয়ারম্যান, ১ ভাইস চেয়ারম্যান ও ১ মহিলা ভাইস চেয়ারম্যান; এছাড়া উপজেলার অন্তর্ভুক্ত সব ইউনিয়ন চেয়ারম্যান, পৌরসভার মেয়র ও সংরক্ষিত নারী সদস্যদের এক-তৃতীয়াংশ সদস্য থাকেন। সংসদ সদস্য পরামর্শকের ভূমিকায় এবং ইউএনও প্রধান নির্বাহী হিসেবে কাজ করেন।</li>
+              <li><strong>প্রধান কাজ:</strong> ইউনিয়ন পরিষদের উন্নয়ন কাজের সমন্বয়, আন্তঃইউনিয়ন যোগাযোগ উন্নয়ন, কৃষি-মৎস্য-পশুসম্পদ প্রকল্প গ্রহণ, নারী ও শিশু নির্যাতন প্রতিরোধে জনমত গঠন।</li>
+              <li><strong>আয়ের উৎস:</strong> হাট-বাজার ও জলমহাল ইজারা, ব্যবসা-প্রতিষ্ঠানের কর এবং সম্পত্তি হস্তান্তর ফির অংশ (১% রেজিস্ট্রেশন ফি ও ২% ভূমি উন্নয়ন কর)।</li>
+            </ul>`
+          },
+          {
+            title: `জেলা পরিষদ: গঠন, কাজ ও আয়ের উৎস`,
+            body: `<p>স্থানীয় সরকারের সর্বোচ্চ গ্রামীণ স্তর; জেলা পরিষদ আইন, ২০০০ অনুযায়ী পরিচালিত হয়। ৬১টি সাধারণ জেলা পরিষদ স্থানীয় সরকার বিভাগের অধীনে।</p>
+            <ul>
+              <li><strong>গঠন:</strong> ১ জন চেয়ারম্যান, ১৫ জন সদস্য ও ৫ জন সংরক্ষিত নারী সদস্য (মোট ২১ জন)। ইউনিয়ন, উপজেলা ও পৌরসভার প্রতিনিধিদের নিয়ে গঠিত নির্বাচকমণ্ডলীর পরোক্ষ ভোটে নির্বাচিত (দ্বিতীয় উৎস মতে বর্তমানে চেয়ারম্যান সরকার নিযুক্ত)। জেলা প্রশাসক (ডিসি) প্রধান নির্বাহী হিসেবে দায়িত্ব পালন করেন।</li>
+              <li><strong>প্রধান কাজ:</strong> জেলার পঞ্চবার্ষিকী পরিকল্পনা তৈরি, বড় রাস্তা ও কালভার্ট নির্মাণ, সাধারণ পাঠাগার ও ডাকবাংলো রক্ষণাবেক্ষণ, উপজেলার উন্নয়ন কার্যক্রম পর্যবেক্ষণ ও সমন্বয়।</li>
+              <li><strong>আয়ের উৎস:</strong> বিজ্ঞাপন কর, রাস্তা ও ফেরির টোল, জমি হস্তান্তর করের ১ শতাংশ এবং ভূমি করের ৫ শতাংশ।</li>
+            </ul>`
+          }
+        ],
+        tableHeaders: [`পরিষদ`, `আইন ও সাল`, `সদস্য সংখ্যা ও নির্বাচন`, `প্রধান নির্বাহী / দাপ্তরিক প্রধান`, `বিশেষ আয়ের উৎস`],
+        tableRows: [
+          [`ইউনিয়ন পরিষদ`, `ইউনিয়ন পরিষদ আইন, ২০০৯ (সৃষ্টি ১৮৭০)`, `১৩ জন (১+৯+৩), সরাসরি ভোট`, `বেতনভুক্ত সচিব`, `বসতবাড়ি কর, হাট-বাজার ও ফেরিঘাট ইজারা`],
+          [`উপজেলা পরিষদ`, `আইন ১৯৯৮ (সংশোধন ২০০৯, ২০১১); সৃষ্টি ১৯৮২`, `চেয়ারম্যান + ২ ভাইস চেয়ারম্যান + পদাধিকার বলে ইউপি/পৌর প্রধান`, `উপজেলা নির্বাহী কর্মকর্তা (ইউএনও)`, `১% রেজিস্ট্রেশন ফি ও ২% ভূমি উন্নয়ন কর, জলমহাল ইজারা`],
+          [`জেলা পরিষদ`, `জেলা পরিষদ আইন, ২০০০`, `২১ জন (১ চেয়ারম্যান + ১৫ সদস্য + ৫ নারী), পরোক্ষ ভোট / নিযুক্ত`, `জেলা প্রশাসক (ডিসি)`, `বিজ্ঞাপন কর, টোল, জমি হস্তান্তর করের ১%, ভূমি করের ৫%`]
+        ],
+        flashcards: [
+          { id: `s2-1`, q: `ইউনিয়ন পরিষদে মহিলাদের জন্য আসন সংরক্ষণ ব্যবস্থা প্রথম কোন সালে ও কার সময়ে চালু হয়?`, a: `১৯৭৬ সালে জিয়াউর রহমানের সরকারের সময়।` },
+          { id: `s2-2`, q: `উপজেলা পরিষদ সম্পত্তি হস্তান্তর থেকে কত শতাংশ রেজিস্ট্রেশন ফি ও ভূমি উন্নয়ন কর পায়?`, a: `১% রেজিস্ট্রেশন ফি এবং ২% ভূমি উন্নয়ন কর।` },
+          { id: `s2-3`, q: `জেলা পরিষদ মোট কতজন নিয়ে গঠিত এবং এর নির্বাচকমণ্ডলীতে কারা থাকেন?`, a: `২১ জন (১ চেয়ারম্যান, ১৫ সাধারণ সদস্য ও ৫ সংরক্ষিত নারী সদস্য); নির্বাচকমণ্ডলী গঠিত হয় ইউনিয়ন, উপজেলা ও পৌরসভার প্রতিনিধিদের নিয়ে।` }
+        ],
+        mulKotha: `গ্রামীণ স্থানীয় সরকারের ৩টি স্তরের মধ্যে ইউনিয়ন ও উপজেলা সরাসরি ভোটে এবং জেলা পরিষদ নির্বাচকমণ্ডলীর পরোক্ষ ভোটে/মনোনয়নে গঠিত হয়ে ৫ বছর মেয়াদে দায়িত্ব পালন করে।`
+      },
+      {
+        id: 'sec3',
+        tabLabel: `৩. শহরভিত্তিক স্থানীয় সরকার`,
+        kicker: `অধ্যায় ০৩ · পৌরসভা ও সিটি কর্পোরেশন`,
+        title: `শহরাঞ্চলের স্থানীয় সরকার: পৌরসভা ও সিটি কর্পোরেশন`,
+        subtitle: `ছোট ও বড় শহরের স্থানীয় শাসন, ২০০৯ সালের আইন, মেয়রের পদমর্যাদা এবং বগুড়াসহ ১৩টি সিটি কর্পোরেশনের হালনাগাদ।`,
+        examFacts: [
+          `পৌরসভা শহর এলাকার স্থানীয় সরকারের প্রাথমিক স্তর (সাধারণত উপজেলা সদরে অবস্থিত); সংখ্যা ৩৩০টি (দ্বিতীয় উৎসে ৩২৯টি) এবং ২০০৯ সালের আইনে ৫ বছর মেয়াদে গঠিত হয়।`,
+          `সিটি কর্পোরেশন বর্তমানে মোট ১৩টি: ঢাকা উত্তর, ঢাকা দক্ষিণ, চট্টগ্রাম, কুমিল্লা, রাজশাহী, সিলেট, খুলনা, বরিশাল, নারায়ণগঞ্জ, রংপুর, গাজীপুর, ময়মনসিংহ ও বগুড়া (২০২৫)।`,
+          `সিটি কর্পোরেশনের মেয়র জনগণের সরাসরি ভোটে নির্বাচিত হন এবং সরকারের প্রতিমন্ত্রীর মর্যাদা ভোগ করেন।`,
+          `সিটি কর্পোরেশনে প্রতি ওয়ার্ডে ১ জন সাধারণ কাউন্সিলর এবং প্রতি ৩টি ওয়ার্ডের জন্য ১ জন (মোট এক-তৃতীয়াংশ) সংরক্ষিত নারী কাউন্সিলর থাকেন; যেমন রাজশাহী সিটি কর্পোরেশনে ৩০টি ওয়ার্ড রয়েছে।`,
+          `উভয় শহরের প্রতিষ্ঠানই স্থানীয় সরকার (পৌরসভা) আইন, ২০০৯ এবং স্থানীয় সরকার (সিটি কর্পোরেশন) আইন, ২০০৯ অনুযায়ী পরিচালিত হয়।`
+        ],
+        verifications: [
+          {
+            title: `সর্বশেষ সিটি কর্পোরেশন: ময়মনসিংহ নয়, বগুড়া (৫০তম বিসিএস সংশোধনী)`,
+            detail: `প্রথম উৎসের প্রশ্নোত্তর অংশে ময়মনসিংহ লেখা থাকলেও সংশোধনী নোট অনুযায়ী তালিকাভুক্ত ১৩টি সিটি কর্পোরেশনের মধ্যে ২০২৫ সালে গঠিত বগুড়াই বাংলাদেশের সর্বশেষ (১৩তম) সিটি কর্পোরেশন। দ্বিতীয় উৎসে পূর্বের ১২টির তালিকা দেওয়া আছে।`
+          },
+          {
+            title: `পৌরসভার সংখ্যা ৩৩০ বনাম ৩২৯`,
+            detail: `প্রথম উৎসে ৩৩০টি এবং দ্বিতীয় উৎসে ৩২৯টি পৌরসভার উল্লেখ রয়েছে।`
+          }
+        ],
+        showDiagram: false,
+        accordions: [
+          {
+            title: `পৌরসভা: গঠন, কাজ ও আয়ের উৎস`,
+            body: `<p>২০০৯ সালের স্থানীয় সরকার (পৌরসভা) আইন অনুযায়ী ১ জন মেয়র, গেজেট অনুযায়ী আয়তন ও জনসংখ্যার ভিত্তিতে নির্ধারিত সংখ্যক কাউন্সিলর এবং সংরক্ষিত নারী কাউন্সিলর নিয়ে ৫ বছরের জন্য গঠিত হয়।</p>
+            <ul>
+              <li><strong>প্রধান কাজ:</strong> নগর মহাপরিকল্পনা বাস্তবায়ন ও বাড়িঘর নির্মাণের অনুমতি, মোটরগাড়ি ছাড়া অন্যান্য যানবাহনের লাইসেন্স, দেশ প্রহরী নিয়োগ, নিরাপদ পানি ও ডাস্টবিন, হাসপাতাল ও পরিবার পরিকল্পনা কেন্দ্র পরিচালনা, শিক্ষা বৃত্তি ও বয়স্ক শিক্ষা, খাদ্যে ভেজাল রোধ, পশুচিকিৎসা, পার্ক নির্মাণ ও ত্রাণ বিতরণ।</li>
+              <li><strong>আয়ের উৎস:</strong> ঘরবাড়ি ও দোকানের কর (হোল্ডিং ট্যাক্স), পানি ও বিদ্যুৎ সেবার ফি, যানবাহন নিবন্ধন ফি এবং সরকারি বরাদ্দ।</li>
+            </ul>`
+          },
+          {
+            title: `সিটি কর্পোরেশন: ১৩টি কর্পোরেশন, গঠন ও কাজ`,
+            body: `<p>স্থানীয় সরকার (সিটি কর্পোরেশন) আইন, ২০০৯ অনুযায়ী পরিচালিত। সরাসরি ভোটে নির্বাচিত ১ জন মেয়র (প্রতিমন্ত্রীর মর্যাদা) ও ওয়ার্ড কাউন্সিলর (এক-তৃতীয়াংশ নারী সংরক্ষিত আসন) নিয়ে গঠিত।</p>
+            <ul>
+              <li><strong>১৩টি সিটি কর্পোরেশন:</strong> ঢাকা উত্তর, ঢাকা দক্ষিণ, চট্টগ্রাম, কুমিল্লা, রাজশাহী (৩০ ওয়ার্ড), সিলেট, খুলনা, বরিশাল, নারায়ণগঞ্জ, রংপুর, গাজীপুর, ময়মনসিংহ ও বগুড়া (সর্বশেষ ২০২৫)।</li>
+              <li><strong>প্রধান কাজ:</strong> মহানগরীর রাস্তা ও ড্রেনেজ উন্নয়ন, বর্জ্য নিষ্কাশন, হাসপাতাল ও মাতৃসদন পরিচালনা, খাদ্যে ভেজাল রোধ, ছোটখাটো বিচার ও সন্ত্রাস-মাদক প্রতিরোধে মহল্লায় শান্তিরক্ষী নিয়োগ, নৈশ বিদ্যালয়, জাদুঘর, আর্ট গ্যালারি, মুক্তমঞ্চ, বৃক্ষরোপণ ও অবৈধ স্থাপনা উচ্ছেদ।</li>
+              <li><strong>আয়ের উৎস:</strong> সরকারি অনুদান, নিজস্ব সম্পত্তি থেকে আয়, ট্যাক্স, উপকর, রেট, টোল, ট্রেড লাইসেন্স ফি এবং ট্রাস্ট বা বিনিয়োগের মুনাফা।</li>
+            </ul>`
+          }
+        ],
+        tableHeaders: [`প্রতিষ্ঠান`, `সংখ্যা`, `আইন ও মেয়াদ`, `প্রধান ও পদমর্যাদা`, `উল্লেখযোগ্য বৈশিষ্ট্য`],
+        tableRows: [
+          [`পৌরসভা`, `৩৩০টি (২য় উৎস: ৩২৯টি)`, `স্থানীয় সরকার (পৌরসভা) আইন, ২০০৯; ৫ বছর`, `মেয়র (সরাসরি ভোটে নির্বাচিত)`, `মোটরগাড়ি ব্যতীত অন্যান্য যানবাহনের লাইসেন্স ও নগর পরিকল্পনা`],
+          [`সিটি কর্পোরেশন`, `১৩টি (২য় উৎস: ১২টি)`, `স্থানীয় সরকার (সিটি কর্পোরেশন) আইন, ২০০৯; ৫ বছর`, `মেয়র (প্রতিমন্ত্রীর মর্যাদা)`, `এক-তৃতীয়াংশ নারী আসন, সর্বশেষ বগুড়া (২০২৫), রাজশাহীতে ৩০টি ওয়ার্ড`]
+        ],
+        flashcards: [
+          { id: `s3-1`, q: `সিটি কর্পোরেশনের মেয়র সরকারের কোন পদমর্যাদা ভোগ করেন?`, a: `প্রতিমন্ত্রীর মর্যাদা ভোগ করেন।` },
+          { id: `s3-2`, q: `রাজশাহী সিটি কর্পোরেশনে কয়টি সাধারণ ওয়ার্ড রয়েছে এবং নারী আসন কত অংশ?`, a: `৩০টি সাধারণ ওয়ার্ড; প্রতি ৩ ওয়ার্ডে ১ জন অর্থাৎ এক-তৃতীয়াংশ নারী সংরক্ষিত আসন।` },
+          { id: `s3-3`, q: `১৩টি সিটি কর্পোরেশনের নাম ও সর্বশেষটির নাম কী?`, a: `ঢাকা উত্তর, ঢাকা দক্ষিণ, চট্টগ্রাম, কুমিল্লা, রাজশাহী, সিলেট, খুলনা, বরিশাল, নারায়ণগঞ্জ, রংপুর, গাজীপুর, ময়মনসিংহ ও বগুড়া (সর্বশেষ ২০২৫)।` }
+        ],
+        mulKotha: `শহরাঞ্চলে ৩৩০টি পৌরসভা ও বগুড়াসহ ১৩টি সিটি কর্পোরেশন ২০০৯ সালের আইন অনুযায়ী ৫ বছর মেয়াদে নগর পরিকল্পনা, জনস্বাস্থ্য ও নাগরিক সেবা পরিচালনা করে।`
+      },
+      {
+        id: 'sec4',
+        tabLabel: `৪. পার্বত্য চট্টগ্রাম`,
+        kicker: `অধ্যায় ০৪ · বিশেষ স্থানীয় সরকার ব্যবস্থা`,
+        title: `পার্বত্য জেলা পরিষদ ও পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ`,
+        subtitle: `১৯৯৭ সালের ২ ডিসেম্বরের শান্তিচুক্তির আলোকে ৩৪ সদস্যের ৩ পার্বত্য জেলা পরিষদ এবং ২৫ সদস্যের আঞ্চলিক পরিষদ।`,
+        examFacts: [
+          `পটভূমি: ক্ষুদ্র নৃ-গোষ্ঠীর স্বাতন্ত্র্য স্বীকৃতিতে ১৯৯৭ সালের ২ ডিসেম্বর সরকার ও পার্বত্য অধিবাসীদের মধ্যে পার্বত্য চট্টগ্রাম শান্তিচুক্তি স্বাক্ষরিত হয়।`,
+          `৩ পার্বত্য জেলা পরিষদ (রাঙামাটি, খাগড়াছড়ি, বান্দরবান): ১ জন চেয়ারম্যান (অবশ্যই ক্ষুদ্র নৃ-গোষ্ঠীর) ও ৩৩ জন সদস্যসহ মোট ৩৪ জন; ৩ জন নারী সদস্যের অনুপাত ২:১ (২ জন নৃ-গোষ্ঠী, ১ জন বাঙালি)।`,
+          `পার্বত্য জেলা পরিষদের মেয়াদ ৩ বছর থেকে বাড়িয়ে ৫ বছর করা হয়েছে; জাতীয় সংসদে এই অঞ্চলের জন্য ৩টি আসন রয়েছে এবং পরিষদগুলো পার্বত্য চট্টগ্রাম বিষয়ক মন্ত্রণালয়ের অধীনে পরিচালিত হয়।`,
+          `পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ ১৯৯৯ সালের ২৭ মে কার্যক্রম শুরু করে; মোট সদস্য ২৫ জন, চেয়ারম্যান প্রতিমন্ত্রীর মর্যাদা পান এবং পরোক্ষ ভোটে ৩ জেলা পরিষদের চেয়ারম্যানদের দ্বারা নির্বাচিত হন।`,
+          `আঞ্চলিক পরিষদের ১২ ক্ষুদ্র নৃ-গোষ্ঠী সদস্যের বিন্যাস: ৫ চাকমা, ৩ মারমা, ২ ত্রিপুরা, ১ মুরং ও তনচংগা, ১ লুসাই/বম/পাংখো/খুমী/চাক/খিয়াং; সাথে ৬ বাঙালি, ৩ নারী ও ৩ পদাধিকার বলে জেলা চেয়ারম্যান।`
+        ],
+        verifications: [
+          {
+            title: `পার্বত্য জেলা পরিষদের মন্ত্রণালয় ও নামকরণ`,
+            detail: `দ্বিতীয় উৎস স্পষ্ট করেছে যে সমতলের ৬১টি জেলা পরিষদ স্থানীয় সরকার বিভাগের অধীনে হলেও ৩টি পার্বত্য জেলা পরিষদ (রাঙামাটি, বান্দরবান, খাগড়াছড়ি) পার্বত্য চট্টগ্রাম বিষয়ক মন্ত্রণালয়ের অধীনে এবং এদের পার্বত্য জেলা স্থানীয় সরকার পরিষদও বলা হয়।`
+          }
+        ],
+        showDiagram: false,
+        accordions: [
+          {
+            title: `৩টি পার্বত্য জেলা পরিষদ: গঠন, কাজ ও রয়্যালটি আয়`,
+            body: `<p>একজন সরকারি মুখ্য নির্বাহী কর্মকর্তা পরিষদের সচিবের দায়িত্ব পালন করেন। সদস্যগণ সরাসরি জনগণের ভোটে নির্বাচিত হন এবং মেয়াদ বর্তমানে ৫ বছর।</p>
+            <ul>
+              <li><strong>গঠন (৩৪ জন):</strong> ১ জন ক্ষুদ্র নৃ-গোষ্ঠী চেয়ারম্যান + ৩৩ জন সদস্য (যার মধ্যে ২ জন নৃ-গোষ্ঠী নারী ও ১ জন বাঙালি নারী)।</li>
+              <li><strong>প্রধান কার্যাবলি:</strong> স্থানীয় পুলিশ ও আইন-শৃঙ্খলা তদারকি, প্রথাগত ও রীতিনীতি অনুযায়ী বিচার, সংস্কৃতি সংরক্ষণ, শিক্ষা-স্বাস্থ্য, পর্যটন, ভূমি ব্যবস্থাপনা ও পরিবেশ উন্নয়ন।</li>
+              <li><strong>আয়ের উৎস:</strong> হোল্ডিং কর, স্থাবর সম্পত্তি হস্তান্তর কর, টোল, যানবাহন নিবন্ধন, লটারি/মাছ ধরা/চিত্রবিনোদন কর এবং সবচেয়ে গুরুত্বপূর্ণ হলো বনজ ও খনিজ সম্পদ আহরণের সরকারি রয়্যালটির অংশ।</li>
+            </ul>`
+          },
+          {
+            title: `পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ ('পরিষদগুলোর ওপর পরিষদ')`,
+            body: `<p>১৯৯৯ সালের ২৭ মে আনুষ্ঠানিক যাত্রা শুরু; কার্যকাল ৫ বছর। প্রশাসনিক কাজের জন্য একজন নির্বাহী কর্মকর্তা থাকেন।</p>
+            <ul>
+              <li><strong>২৫ সদস্যের বণ্টন:</strong> চেয়ারম্যান ১ জন (ক্ষুদ্র নৃ-গোষ্ঠী থেকে, প্রতিমন্ত্রীর মর্যাদা), ক্ষুদ্র নৃ-গোষ্ঠীর ১২ জন (৫ চাকমা, ৩ মারমা, ২ ত্রিপুরা, ১ মুরং ও তনচংগা, ১ লুসাই/বম/পাংখো/খুমী/চাক/খিয়াং), বাঙালি ৬ জন (প্রতি জেলা হতে ২ জন), মহিলা ৩ জন (২ নৃ-গোষ্ঠী ও ১ বাঙালি), পদাধিকার বলে ৩ পার্বত্য জেলা পরিষদের চেয়ারম্যান ৩ জন।</li>
+              <li><strong>কার্যাবলি:</strong> তিন পার্বত্য জেলা পরিষদ, পৌরসভা ও স্থানীয় পরিষদগুলোর উন্নয়ন তত্ত্বাবধান, সাধারণ প্রশাসন ও আইন-শৃঙ্খলা সমন্বয়, প্রথাগত বিচার তদারকি, ভারী শিল্প স্থাপনে লাইসেন্স প্রদান, দুর্যোগ ব্যবস্থাপনা ও পার্বত্য চট্টগ্রাম উন্নয়ন বোর্ডের কার্যাবলির সার্বিক তত্ত্বাবধান।</li>
+              <li><strong>আয়:</strong> জেলা পরিষদের তহবিলের অংশ, নিজস্ব সম্পত্তির আয়, সরকারি ঋণ ও অনুদান এবং বিনিয়োগের মুনাফা।</li>
+            </ul>`
+          }
+        ],
+        tableHeaders: [`পরিষদ / বিষয়`, `সদস্য সংখ্যা ও নির্বাচন`, `প্রতিনিধিত্বের বিন্যাস`, `মেয়াদ ও মর্যাদা`, `বিশেষ তথ্য`],
+        tableRows: [
+          [`পার্বত্য জেলা পরিষদ (৩টি)`, `৩৪ জন (১ চেয়ারম্যান + ৩৩ সদস্য), সরাসরি ভোট`, `চেয়ারম্যান নৃ-গোষ্ঠীর; ৩ নারী (২:১ অনুপাত)`, `মেয়াদ ৫ বছর (পূর্বে ৩ বছর)`, `সর্বপ্রধান আয়: বনজ ও খনিজ সম্পদের রয়্যালটি; সংসদে ৩ আসন`],
+          [`পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ`, `২৫ জন, ৩ জেলা পরিষদের চেয়ারম্যানদের পরোক্ষ ভোট`, `১ চেয়ারম্যান + ১২ নৃ-গোষ্ঠী + ৬ বাঙালি + ৩ নারী + ৩ জেলা চেয়ারম্যান`, `মেয়াদ ৫ বছর; চেয়ারম্যান প্রতিমন্ত্রীর মর্যাদা`, `শুরু ২৭ মে ১৯৯৯; ভারী শিল্পের লাইসেন্স ও উন্নয়ন বোর্ড তদারকি`]
+        ],
+        flashcards: [
+          { id: `s4-1`, q: `পার্বত্য চট্টগ্রাম শান্তিচুক্তি কবে স্বাক্ষরিত হয় এবং আঞ্চলিক পরিষদ কবে কার্যক্রম শুরু করে?`, a: `শান্তিচুক্তি ২ ডিসেম্বর ১৯৯৭; আঞ্চলিক পরিষদের কার্যক্রম শুরু ২৭ মে ১৯৯৯।` },
+          { id: `s4-2`, q: `আঞ্চলিক পরিষদে ক্ষুদ্র নৃ-গোষ্ঠীর ১২ জন সদস্যের মধ্যে চাকমা, মারমা ও ত্রিপুরা কতজন?`, a: `৫ জন চাকমা, ৩ জন মারমা এবং ২ জন ত্রিপুরা।` },
+          { id: `s4-3`, q: `পার্বত্য জেলা পরিষদের সবচেয়ে গুরুত্বপূর্ণ আয়ের উৎস কোনটি?`, a: `বনজ সম্পদ এবং খনিজ সম্পদ আহরণের জন্য সরকার কর্তৃক প্রাপ্ত রয়্যালটির অংশ।` }
+        ],
+        mulKotha: `১৯৯৭ সালের শান্তিচুক্তির ভিত্তিতে গঠিত ৩টি পার্বত্য জেলা পরিষদ (৩৪ সদস্য) এবং আঞ্চলিক পরিষদ (২৫ সদস্য) পার্বত্য অঞ্চলের স্বাতন্ত্র্য, সমন্বয় ও উন্নয়নের মূল কেন্দ্রবিন্দু।`
+      },
+      {
+        id: 'sec5',
+        tabLabel: `৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন`,
+        kicker: `অধ্যায় ০৫ · অর্থায়ন, প্রাতিষ্ঠানিক দ্বন্দ্ব ও বিসিএস প্রশ্নোত্তর`,
+        title: `স্থানীয় সরকারের অর্থায়ন, চ্যালেঞ্জ ও বিগত বিসিএস প্রশ্নোত্তর`,
+        subtitle: `নিজস্ব আয় বনাম সরকারি অনুদান, ডিসি-ইউএনও ও নির্বাচিত প্রতিনিধিদের দ্বন্দ্ব এবং ১৮তম থেকে ৫০তম বিসিএস প্রশ্নসমূহ।`,
+        examFacts: [
+          `অর্থায়নের দুটি মূল উৎস: নিজস্ব আয় (হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স ফি, ইজারা) এবং সরকারি অনুদান (বার্ষিক উন্নয়ন কর্মসূচি বা এডিপি বরাদ্দ ও থোক বরাদ্দ)।`,
+          `৫০তম বিসিএস-এর তথ্য অনুযায়ী: সংবিধানে আর্থিক ক্ষমতার বিকেন্দ্রীকরণের বিধান থাকা সত্ত্বেও বাস্তবে তা কেন্দ্রীয় সরকারের হাতে অতিকেন্দ্রীভূত থাকাই স্থানীয় সরকারের সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্দ্ব।`,
+          `মাঠ পর্যায়ে নির্বাচিত প্রতিনিধি ও সরকার নিযুক্ত কর্মকর্তার (যেমন—ডিসি ও জেলা পরিষদ এবং ইউএনও ও উপজেলা পরিষদ) মধ্যে ক্ষমতার দ্বন্দ্ব অন্যতম বড় চ্যালেঞ্জ।`,
+          `৪৯তম, ৪৮তম, ৪৭তম, ৪৫তম, ৩৮তম ও ৩৭তম বিসিএস প্রশ্ন: ওয়ারেন্ট অব প্রেসিডেন্সের শীর্ষে রাষ্ট্রপতি, সংবিধানের রক্ষক সুপ্রিম কোর্ট, পল্লী বিদ্যুৎ স্থানীয় সরকার নয়, এবং রাঙামাটি জেলায় মাত্র ১টি সংসদীয় আসন।`,
+          `সংশোধিত উত্তর (৫০তম বিসিএস): বাংলাদেশের সর্বশেষ সিটি কর্পোরেশন বগুড়া (মূল পিডিএফ প্রশ্নোত্তরে ময়মনসিংহ ছিল)।`
+        ],
+        verifications: [
+          {
+            title: `৫০তম বিসিএস সিটি কর্পোরেশন প্রশ্নের সংশোধনী`,
+            detail: `প্রথম উৎসের ১৩নং অধ্যায়ের সারণিতে স্পষ্ট নির্দেশ দেওয়া হয়েছে যে, পিডিএফের প্রশ্নোত্তর অংশে সর্বশেষ সিটি কর্পোরেশন হিসেবে ময়মনসিংহ দেওয়া থাকলেও তালিকায় ২০২৫ সালে গঠিত বগুড়া অন্তর্ভুক্ত থাকায় সঠিক উত্তর বগুড়া।`
+          }
+        ],
+        showDiagram: false,
+        accordions: [
+          {
+            title: `স্থানীয় সরকারের প্রধান কার্যাবলি ও অর্থায়নের সীমাবদ্ধতা`,
+            body: `<ul>
+              <li><strong>প্রধান কাজ:</strong> স্থানীয় উন্নয়ন পরিকল্পনা বাস্তবায়ন, প্রাথমিক শিক্ষা ও স্বাস্থ্যসেবায় সহায়তা, পানি-স্যানিটেশন ও পরিবেশ, সড়ক ও অবকাঠামো, জন্ম-মৃত্যু নিবন্ধন, সামাজিক নিরাপত্তা কর্মসূচি বিতরণ, দুর্যোগ ব্যবস্থাপনা এবং স্থানীয় আইনশৃঙ্খলায় সহযোগিতা।</li>
+              <li><strong>অর্থায়ন ও সীমাবদ্ধতা:</strong> নিজস্ব আয় (হোল্ডিং ট্যাক্স, ট্রেড লাইসেন্স) অপ্রতুল হওয়ায় স্থানীয় সরকার কেন্দ্রীয় অনুদানের (এডিপি ও থোক বরাদ্দ) ওপর বেশি নির্ভরশীল; ফলে প্রকৃত স্বায়ত্তশাসন সীমিত হয়।</li>
+            </ul>`
+          },
+          {
+            title: `স্থানীয় সরকারের প্রধান ৪টি চ্যালেঞ্জ`,
+            body: `<ul>
+              <li>কেন্দ্রীয় নিয়ন্ত্রণ বেশি, আর্থিক স্বাধীনতা ও নিজস্ব রাজস্ব সক্ষমতা কম।</li>
+              <li>নির্বাচিত প্রতিনিধি ও সরকার নিযুক্ত কর্মকর্তার (ডিসি-জেলা পরিষদ, ইউএনও-উপজেলা পরিষদ) মধ্যে ক্ষমতার দ্বন্দ্ব।</li>
+              <li>দক্ষ জনবলের ঘাটতি ও দুর্নীতি।</li>
+              <li>সংরক্ষিত আসন থাকলেও নারী প্রতিনিধিদের কার্যকর অংশগ্রহণ সীমিত।</li>
+            </ul>`
+          }
+        ],
+        tableHeaders: [`বিগত বিসিএস প্রশ্ন (পরীক্ষা)`, `যাচাইকৃত সঠিক উত্তর`],
+        tableRows: [
+          [`বাংলাদেশের সর্বশেষ সিটি কর্পোরেশন কোনটি? (৫০তম)`, `বগুড়া (২০২৫ সালে গঠিত ১৩তম; পিডিএফে ময়মনসিংহ ছিল)`],
+          [`বাংলাদেশে স্থানীয় সরকার ব্যবস্থা দুর্বল হওয়ার পেছনে সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্দ্ব কোনটি? (৫০তম)`, `সংবিধানে আর্থিক ক্ষমতার বিকেন্দ্রীকরণের বিধান থাকা সত্ত্বেও বাস্তবে তা কেন্দ্রীয় সরকারের হাতে অতিকেন্দ্রীভূত`],
+          [`কোন আদালতের সিদ্ধান্তের বিরুদ্ধে আপিল করা যায় না? (৫০তম)`, `সামরিক আদালত`],
+          [`সংস্কার কমিশন নতুন সংস্কার প্রস্তাবে বাংলাদেশের সংসদের উচ্চ কক্ষে কতটি আসন প্রস্তাব করে? (৫০তম)`, `১০০টি`],
+          [`বাংলাদেশের ওয়ারেন্ট অব প্রেসিডেন্স অনুযায়ী সর্বপ্রথম কে অবস্থান করেন? (৪৯তম বিশেষ)`, `রাষ্ট্রপতি`],
+          [`চব্বিশের গণঅভ্যুত্থানের পর বাংলাদেশের জাতীয় সংসদের সংস্কার বিষয়ে ঐকমত্যের অন্যতম প্রস্তাব কী? (৪৯তম বিশেষ)`, `দ্বি-স্তর বিশিষ্ট সংসদ`],
+          [`বাংলাদেশে কখন প্রথম প্রেসিডেন্ট পদ্ধতির সরকার গঠিত হয়? (৪৮তম বিশেষ)`, `১৯৭১`],
+          [`বাংলাদেশের সংসদীয় সরকার ব্যবস্থায় নিয়মতান্ত্রিক প্রধান কে? (৪৮তম বিশেষ)`, `রাষ্ট্রপতি`],
+          [`বাংলাদেশের সংবিধানের রক্ষক (৪৭তম)`, `বাংলাদেশ সুপ্রিম কোর্ট`],
+          [`বাংলাদেশের প্রশাসনিক কাঠামো (৪৭তম)`, `কেন্দ্রীভূত`],
+          [`কোনটি বিচার বিভাগের কাজ নয়? (৪৫তম)`, `সংবিধান প্রণয়ন`],
+          [`বাংলাদেশের জাতীয় সংসদের অধিবেশন আহ্বান করেন কে? (৪৫তম)`, `রাষ্ট্রপতি`],
+          [`মাত্র ১টি সংসদীয় আসন- (৩৭তম)`, `রাঙামাটি জেলায়`],
+          [`বাংলাদেশে বর্তমানে কয় স্তরবিশিষ্ট স্থানীয় সরকার ব্যবস্থা চালু আছে? (২৫তম ও ১৮তম)`, `৩`],
+          [`কোনটি স্থানীয় সরকার নয়? (৩৮তম)`, `পল্লী বিদ্যুৎ`],
+          [`আইন প্রণয়নের ক্ষমতা কার?`, `জাতীয় সংসদের`],
+          [`গণপ্রজাতন্ত্রী বাংলাদেশের রাষ্ট্রপতি পদে নির্বাচিত হবার ন্যূনতম বয়স কত?`, `৩৫ বছর`],
+          [`বাংলাদেশের প্রধান বিচারপতি নিয়োগ দেন কে?`, `রাষ্ট্রপতি`],
+          [`বাংলাদেশের প্রধানমন্ত্রী হবার ন্যূনতম বয়স কত?`, `২৫ বছর`]
+        ],
+        flashcards: [
+          { id: `s5-1`, q: `৫০তম বিসিএস অনুযায়ী স্থানীয় সরকার দুর্বল হওয়ার সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্দ্ব কী?`, a: `সংবিধানে আর্থিক বিকেন্দ্রীকরণের বিধান থাকলেও বাস্তবে তা কেন্দ্রীয় সরকারের হাতে অতিকেন্দ্রীভূত থাকা।` },
+          { id: `s5-2`, q: `৩৮তম ও ৩৭তম বিসিএস অনুযায়ী কোনটি স্থানীয় সরকার নয় এবং কোন জেলায় ১টি সংসদীয় আসন?`, a: `পল্লী বিদ্যুৎ স্থানীয় সরকার নয়; এবং রাঙামাটি জেলায় মাত্র ১টি সংসদীয় আসন রয়েছে।` },
+          { id: `s5-3`, q: `স্থানীয় সরকারের সরকারি অনুদানের প্রধান দুটি খাত কী?`, a: `বার্ষিক উন্নয়ন কর্মসূচি (এডিপি) বরাদ্দ এবং থোক বরাদ্দ।` }
+        ],
+        mulKotha: `স্থানীয় সরকারকে সত্যিকারের কার্যকর করতে হলে কেন্দ্রীয় অনুদাননির্ভরতা ও আমলা-জনপ্রতিনিধি দ্বন্দ্ব দূর করে সাংবিধানিক আর্থিক বিকেন্দ্রীকরণ বাস্তবায়ন জরুরি।`
+      }
+    ];
+
+    const TIMELINE_DATA = [
+      { year: `১৮৭০ সাল`, tag: `ঐতিহাসিক সূচনা`, text: `গ্রাম চৌকিদারি আইনের অধীনে পল্লী সংস্থা গঠনের উদ্যোগ থেকে ইউনিয়ন পরিষদের সৃষ্টি হয়।` },
+      { year: `১৯৭১ সাল`, tag: `সরকার ব্যবস্থা`, text: `বাংলাদেশে প্রথম প্রেসিডেন্ট পদ্ধতির সরকার গঠিত হয় (৪৮তম বিশেষ বিসিএস প্রশ্নোত্তর)।` },
+      { year: `১৯৭৬ সাল`, tag: `নারী প্রতিনিধিত্ব`, text: `জিয়াউর রহমানের সরকার ইউনিয়ন পরিষদে মহিলাদের জন্য আসন সংরক্ষণের ব্যবস্থা চালু করে।` },
+      { year: `১৯৮২ সাল`, tag: `উপজেলা সৃষ্টি`, text: `থানা পর্যায়কে উপজেলায় উন্নীত করে প্রথম উপজেলা পরিষদ গঠন করা হয়।` },
+      { year: `১৯৯১ সাল`, tag: `ব্যবস্থা বাতিল`, text: `তৎকালীন প্রেক্ষাপটে উপজেলা পরিষদ ব্যবস্থা বাতিল করা হয়।` },
+      { year: `২ ডিসেম্বর ১৯৯৭`, tag: `পার্বত্য চুক্তি`, text: `সরকার ও পার্বত্য অধিবাসীদের মধ্যে ঐতিহাসিক পার্বত্য চট্টগ্রাম শান্তিচুক্তি সম্পাদিত হয়।` },
+      { year: `১৯৯৮ সাল`, tag: `পুনঃপ্রবর্তন`, text: `উপজেলা পরিষদ আইন, ১৯৯৮ প্রণয়নের মাধ্যমে উপজেলা পরিষদ ব্যবস্থা পুনঃপ্রবর্তন করা হয়।` },
+      { year: `২৭ মে ১৯৯৯`, tag: `আঞ্চলিক পরিষদ`, text: `শান্তিচুক্তির ধারাবাহিকতায় পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ আনুষ্ঠানিক কার্যক্রম শুরু করে।` },
+      { year: `২০০০ সাল`, tag: `জেলা পরিষদ আইন`, text: `জেলা পরিষদ পরিচালনার জন্য জেলা পরিষদ আইন, ২০০০ প্রণীত হয়।` },
+      { year: `২০০৯ সাল`, tag: `সমন্বিত আইন`, text: `স্থানীয় সরকার (ইউনিয়ন পরিষদ), (পৌরসভা) ও (সিটি কর্পোরেশন) আইন, ২০০৯ প্রণীত হয় এবং উপজেলা পরিষদের প্রথম নির্বাচন অনুষ্ঠিত হয়।` },
+      { year: `২০১১ সাল`, tag: `আইন সংশোধন`, text: `উপজেলা পরিষদ আইন, ১৯৯৮-এর গুরুত্বপূর্ণ সংশোধনী পাস হয়।` },
+      { year: `২০২৫ সাল`, tag: `সর্বশেষ সংযোজন`, text: `বগুড়া সিটি কর্পোরেশন গঠিত হয়ে বাংলাদেশের সর্বশেষ (১৩তম) সিটি কর্পোরেশনের মর্যাদা লাভ করে।` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      // Section 1 (4)
+      {
+        secId: `sec1`, secName: `১. সাংবিধানিক ভিত্তি ও কাঠামো`,
+        q: `বাংলাদেশের সংবিধানের কোন দুটি অনুচ্ছেদে স্থানীয় সরকারের গঠন, কর আরোপ ও বাজেট প্রণয়নের সরাসরি নির্দেশনা রয়েছে?`,
+        opts: [`অনুচ্ছেদ ৫৯ ও ৬০`, `অনুচ্ছেদ ৪৮ ও ৫৫`, `অনুচ্ছেদ ৭৭ ও ১০২`, `অনুচ্ছেদ ৭ ও ৮`],
+        ans: 0,
+        explain: `সংবিধানের ৫৯(১) অনুচ্ছেদে নির্বাচিত ব্যক্তিদের সমন্বয়ে স্থানীয় শাসনের ভার এবং ৬০ অনুচ্ছেদে কর আরোপ, বাজেট প্রস্তুত ও নিজস্ব তহবিল রক্ষণাবেক্ষণের ক্ষমতা দেওয়া হয়েছে।`
+      },
+      {
+        secId: `sec1`, secName: `১. সাংবিধানিক ভিত্তি ও কাঠামো`,
+        q: `বাংলাদেশের কেন্দ্রীয় পদসোপান অনুযায়ী 'অতিরিক্ত সচিব'-এর ঠিক পরবর্তী (নিম্নতর) পদ কোনটি?`,
+        opts: [`যুগ্ম সচিব`, `উপসচিব`, `সিনিয়র সহকারী সচিব`, `সিনিয়র সচিব`],
+        ans: 0,
+        explain: `কেন্দ্রীয় পদসোপানের ক্রম: রাষ্ট্রপতি → প্রধানমন্ত্রী → মন্ত্রী → সিনিয়র সচিব → সচিব → অতিরিক্ত সচিব → যুগ্ম সচিব → উপসচিব → সিনিয়র সহকারী সচিব → সহকারী সচিব।`
+      },
+      {
+        secId: `sec1`, secName: `১. সাংবিধানিক ভিত্তি ও কাঠামো`,
+        q: `প্রশাসনিক কাঠামো অনুযায়ী বিভাগীয় কমিশনার কোন পদমর্যাদার কর্মকর্তা এবং বিভাগ পর্যায়ে স্থানীয় সরকার ব্যবস্থা কেমন?`,
+        opts: [`যুগ্ম সচিব; বিভাগ পর্যায়ে কোনো স্থানীয় সরকার নেই`, `সিনিয়র সহকারী সচিব; পরোক্ষ ভোটে নির্বাচিত পরিষদ`, `অতিরিক্ত সচিব; তিন স্তরবিশিষ্ট পরিষদ`, `উপসচিব; নির্বাচিত পরিষদ রয়েছে`],
+        ans: 0,
+        explain: `বিভাগীয় কমিশনার যুগ্ম সচিব পদমর্যাদার সরকার নিযুক্ত প্রশাসক এবং বিভাগ পর্যায়ে কোনো স্থানীয় সরকার প্রতিষ্ঠান নেই।`
+      },
+      {
+        secId: `sec1`, secName: `১. সাংবিধানিক ভিত্তি ও কাঠামো`,
+        q: `সংবিধানের কোন অনুচ্ছেদে স্থানীয় শাসন সংক্রান্ত প্রতিষ্ঠানগুলোকে প্রতিনিধিত্বমূলক ও জনগণের অংশগ্রহণের মাধ্যম হিসেবে স্বীকৃতি দেওয়া হয়েছে?`,
+        opts: [`অনুচ্ছেদ ৯ ও ১১`, `অনুচ্ছেদ ১৫ ও ১৭`, `অনুচ্ছেদ ২১ ও ২২`, `অনুচ্ছেদ ৬৪ ও ৬৫`],
+        ans: 0,
+        explain: `সংবিধানের অনুচ্ছেদ ৯ ও ১১ অনুযায়ী স্থানীয় শাসন সংক্রান্ত প্রতিষ্ঠানগুলোকে প্রতিনিধিত্বমূলক ও গণতান্ত্রিক অংশগ্রহণের মাধ্যম হিসেবে স্বীকৃতি দেওয়া হয়েছে।`
+      },
+      // Section 2 (4)
+      {
+        secId: `sec2`, secName: `২. গ্রামভিত্তিক স্থানীয় সরকার`,
+        q: `একটি ইউনিয়ন পরিষদে নির্বাচিত মোট সদস্য সংখ্যা কতজন এবং এর মধ্যে সংরক্ষিত নারী আসন কয়টি?`,
+        opts: [`১৩ জন; ৩টি সংরক্ষিত নারী আসন`, `১৫ জন; ৫টি সংরক্ষিত নারী আসন`, `২১ জন; ৫টি সংরক্ষিত নারী আসন`, `১১ জন; ২টি সংরক্ষিত নারী আসন`],
+        ans: 0,
+        explain: `ইউনিয়ন পরিষদে ১ জন চেয়ারম্যান, ৯টি ওয়ার্ড থেকে ৯ জন সাধারণ সদস্য এবং প্রতি ৩ ওয়ার্ডে ১ জন করে মোট ৩ জন সংরক্ষিত নারী সদস্য—সর্বমোট ১৩ জন সরাসরি ভোটে নির্বাচিত হন।`
+      },
+      {
+        secId: `sec2`, secName: `২. গ্রামভিত্তিক স্থানীয় সরকার`,
+        q: `বাংলাদেশে থানা পর্যায়কে প্রথম 'উপজেলা'-য় উন্নীত করা হয় কোন সালে এবং কত সালের আইনের মাধ্যমে তা পুনঃপ্রবর্তিত হয়?`,
+        opts: [`১৯৯১ সালে; ২০০৯ সালের আইনে`, `১৯৭৬ সালে; ১৯৯১ সালের আইনে`, `১৯৮২ সালে; ১৯৯৮ সালের আইনে`, `১৯৮৫ সালে; ২০০০ সালের আইনে`],
+        ans: 2,
+        explain: `১৯৮২ সালে থানা উপজেলায় উন্নীত হয়ে প্রথম উপজেলা পরিষদ গঠিত হয়। ১৯৯১ সালে বাতিল হলেও ১৯৯৮ সালের আইনে পুনঃপ্রবর্তিত হয়ে ২০০৯ ও ২০১১ সালে সংশোধিত হয়।`
+      },
+      {
+        secId: `sec2`, secName: `২. গ্রামভিত্তিক স্থানীয় সরকার`,
+        q: `জেলা পরিষদের আয়ের উৎস হিসেবে জমি হস্তান্তর করের এবং ভূমি করের কত শতাংশ পাওয়া যায়?`,
+        opts: [`রেজিস্ট্রেশন ফির ২% এবং ভূমি উন্নয়ন করের ৩%`, `জমি হস্তান্তর করের ২% এবং ভূমি করের ১%`, `জমি হস্তান্তর করের ১% এবং ভূমি করের ৫%`, `জমি হস্তান্তর করের ৫% এবং ভূমি করের ১০%`],
+        ans: 2,
+        explain: `জেলা পরিষদ জমি হস্তান্তর করের ১ শতাংশ এবং ভূমি করের ৫ শতাংশ পায়। অপরদিকে উপজেলা পরিষদ পায় সম্পত্তি হস্তান্তর রেজিস্ট্রেশন ফির ১% ও ভূমি উন্নয়ন করের ২%।`
+      },
+      {
+        secId: `sec2`, secName: `২. গ্রামভিত্তিক স্থানীয় সরকার`,
+        q: `কোন আইন ও শাসনামলে ইউনিয়ন পরিষদের সৃষ্টি এবং নারী আসন সংরক্ষণের সূচনা হয়েছিল?`,
+        opts: [`১৮৭০ সালের গ্রাম চৌকিদারি আইন; ১৯৭৬ সালে জিয়াউর রহমানের সরকার`, `১৮৮৫ সালের বঙ্গীয় স্থানীয় স্বায়ত্তশাসন আইন; ১৯৮২ সালে`, `১৯১৯ সালের শাসন আইন; ১৯৭৩ সালে`, `১৯৫৯ সালের মৌলিক গণতন্ত্র আদেশ; ১৯৯১ সালে`],
+        ans: 0,
+        explain: `১৮৭০ সালের গ্রাম চৌকিদারি আইনের অধীনে পল্লী সংস্থা গঠনের উদ্যোগ থেকে ইউনিয়নের সৃষ্টি হয় এবং ১৯৭৬ সালে জিয়াউর রহমানের সরকার ইউনিয়ন পরিষদে নারী আসন সংরক্ষণ চালু করে।`
+      },
+      // Section 3 (4)
+      {
+        secId: `sec3`, secName: `৩. শহরভিত্তিক স্থানীয় সরকার`,
+        q: `হালনাগাদ তথ্যানুযায়ী (২০২৫ সালে বগুড়া যুক্ত হওয়ার পর) বাংলাদেশে মোট সিটি কর্পোরেশন কয়টি এবং সর্বশেষ সিটি কর্পোরেশন কোনটি?`,
+        opts: [`১৩টি; কুমিল্লা`, `১২টি; ময়মনসিংহ`, `১৩টি; বগুড়া`, `১২টি; গাজীপুর`],
+        ans: 2,
+        explain: `পূর্বে ১২টি সিটি কর্পোরেশন (সর্বশেষ ময়মনসিংহ) থাকলেও ২০২৫ সালে বগুড়া গঠিত হওয়ায় বর্তমানে মোট সিটি কর্পোরেশন ১৩টি এবং সর্বশেষ ১৩তম সিটি কর্পোরেশন হলো বগুড়া।`
+      },
+      {
+        secId: `sec3`, secName: `৩. শহরভিত্তিক স্থানীয় সরকার`,
+        q: `সিটি কর্পোরেশনের মেয়র সরকারের কোন পদমর্যাদা ভোগ করেন এবং পরিষদের কত অংশ আসন নারীদের জন্য সংরক্ষিত থাকে?`,
+        opts: [`সিনিয়র সচিব; এক-পঞ্চমাংশ`, `পূর্ণ মন্ত্রী; এক-চতুর্থাংশ`, `প্রতিমন্ত্রী; এক-তৃতীয়াংশ`, `উপমন্ত্রী; অর্ধেক`],
+        ans: 2,
+        explain: `সিটি কর্পোরেশনের মেয়র সরকারের প্রতিমন্ত্রীর মর্যাদা ভোগ করেন এবং প্রতি তিনটি ওয়ার্ডের জন্য একজন করে মোট এক-তৃতীয়াংশ আসন নারীদের জন্য সংরক্ষিত থাকে।`
+      },
+      {
+        secId: `sec3`, secName: `৩. শহরভিত্তিক স্থানীয় সরকার`,
+        q: `পৌরসভা বর্তমানে কত সালের স্থানীয় সরকার আইন অনুযায়ী পরিচালিত হয় এবং এর কার্যকাল কত বছর?`,
+        opts: [`১৯৯৮ সালের আইন; ৪ বছর`, `২০০০ সালের আইন; ৩ বছর`, `২০০৯ সালের আইন; ৫ বছর`, `২০১১ সালের আইন; ৫ বছর`],
+        ans: 2,
+        explain: `২০০৯ সালের স্থানীয় সরকার (পৌরসভা) আইন অনুযায়ী ১ জন মেয়র, নির্ধারিত সংখ্যক কাউন্সিলর ও সংরক্ষিত নারী কাউন্সিলর নিয়ে ৫ বছর মেয়াদের পৌরসভা গঠিত হয়।`
+      },
+      {
+        secId: `sec3`, secName: `৩. শহরভিত্তিক স্থানীয় সরকার`,
+        q: `উৎস নথি অনুযায়ী উদাহরণস্বরূপ রাজশাহী সিটি কর্পোরেশনে মোট কতটি সাধারণ ওয়ার্ড রয়েছে?`,
+        opts: [`৩৩টি ওয়ার্ড`, `৩৬টি ওয়ার্ড`, `২৭টি ওয়ার্ড`, `৩০টি ওয়ার্ড`],
+        ans: 3,
+        explain: `দ্বিতীয় উৎসের সিটি কর্পোরেশন অংশে উল্লেখ করা হয়েছে যে রাজশাহী সিটি কর্পোরেশনে ৩০টি ওয়ার্ড রয়েছে।`
+      },
+      // Section 4 (4)
+      {
+        secId: `sec4`, secName: `৪. পার্বত্য চট্টগ্রাম`,
+        q: `পার্বত্য চট্টগ্রাম শান্তিচুক্তি কবে সম্পাদিত হয় এবং পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ কবে আনুষ্ঠানিক কার্যক্রম শুরু করে?`,
+        opts: [`১৫ আগস্ট ১৯৯৭; ২ ডিসেম্বর ১৯৯৮`, `২৬ মার্চ ১৯৯৮; ২৭ মে ২০০০`, `১৬ ডিসেম্বর ১৯৯৬; ১ জানুয়ারি ১৯৯৮`, `২ ডিসেম্বর ১৯৯৭; ২৭ মে ১৯৯৯`],
+        ans: 3,
+        explain: `১৯৯৭ সালের ২ ডিসেম্বর পার্বত্য চট্টগ্রাম শান্তিচুক্তি সম্পাদিত হয় এবং ১৯৯৯ সালের ২৭ মে থেকে পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ আনুষ্ঠানিক কার্যক্রম শুরু করে।`
+      },
+      {
+        secId: `sec4`, secName: `৪. পার্বত্য চট্টগ্রাম`,
+        q: `প্রতিটি পার্বত্য জেলা পরিষদ মোট কতজন সদস্য নিয়ে গঠিত হয় এবং এর নারী সদস্যদের মধ্যে ক্ষুদ্র নৃ-গোষ্ঠী ও বাঙালির অনুপাত কত?`,
+        opts: [`২১ জন; ৩:১`, `৩০ জন; ২:১`, `২৫ জন; ১:১`, `৩৪ জন; ২:১`],
+        ans: 3,
+        explain: `রাঙামাটি, খাগড়াছড়ি ও বান্দরবান—প্রতিটি পার্বত্য জেলা পরিষদ ১ জন চেয়ারম্যান ও ৩৩ জন সদস্যসহ মোট ৩৪ জন নিয়ে গঠিত; ৩ নারী সদস্যের মধ্যে ২ জন নৃ-গোষ্ঠী ও ১ জন বাঙালি (২:১)।`
+      },
+      {
+        secId: `sec4`, secName: `৪. পার্বত্য চট্টগ্রাম`,
+        q: `২৫ সদস্যবিশিষ্ট পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদে ক্ষুদ্র নৃ-গোষ্ঠীর ১২ জন সদস্যের মধ্যে চাকমা, মারমা ও ত্রিপুরা থেকে কতজন করে থাকেন?`,
+        opts: [`৬ জন চাকমা, ৩ জন মারমা, ১ জন ত্রিপুরা`, `৩ জন চাকমা, ৩ জন মারমা, ৩ জন ত্রিপুরা`, `৪ জন চাকমা, ৪ জন মারমা, ২ জন ত্রিপুরা`, `৫ জন চাকমা, ৩ জন মারমা, ২ জন ত্রিপুরা`],
+        ans: 3,
+        explain: `আঞ্চলিক পরিষদের ১২ ক্ষুদ্র নৃ-গোষ্ঠী সদস্যের মধ্যে ৫ জন চাকমা, ৩ জন মারমা, ২ জন ত্রিপুরা, ১ জন মুরং ও তনচংগা এবং ১ জন লুসাই/বম/পাংখো/খুমী/চাক/খিয়াং থেকে থাকেন।`
+      },
+      {
+        secId: `sec4`, secName: `৪. পার্বত্য চট্টগ্রাম`,
+        q: `পার্বত্য জেলা পরিষদের সবচেয়ে গুরুত্বপূর্ণ আয়ের উৎস কোনটি এবং জাতীয় সংসদে এই অঞ্চলের জন্য কয়টি আসন রয়েছে?`,
+        opts: [`বিজ্ঞাপন কর; ২টি আসন`, `বনজ ও খনিজ সম্পদ আহরণের রয়্যালটির অংশ; ৩টি আসন`, `এডিপি থোক বরাদ্দ; ১টি আসন`, `জলমহাল ইজারা; ৫টি আসন`],
+        ans: 1,
+        explain: `বনজ ও খনিজ সম্পদ আহরণের জন্য সরকার কর্তৃক প্রাপ্ত রয়্যালটির অংশ হলো সবচেয়ে গুরুত্বপূর্ণ আয় এবং জাতীয় সংসদে এই অঞ্চলের জন্য ৩টি আসন রয়েছে।`
+      },
+      // Section 5 (4)
+      {
+        secId: `sec5`, secName: `৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন`,
+        q: `৫০তম বিসিএস প্রশ্নোত্তর অনুযায়ী বাংলাদেশে স্থানীয় সরকার ব্যবস্থা দুর্বল হওয়ার পেছনে সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্দ্ব কোনটি?`,
+        opts: [
+          `ইউনিয়ন পরিষদের সংখ্যা কম হওয়া`,
+          `সংবিধানে আর্থিক ক্ষমতার বিকেন্দ্রীকরণের বিধান থাকা সত্ত্বেও বাস্তবে তা কেন্দ্রীয় সরকারের হাতে অতিকেন্দ্রীভূত`,
+          `বিভাগ পর্যায়ে সিটি কর্পোরেশন না থাকা`,
+          `পৌরসভার মেয়াদ কম হওয়া`
+        ],
+        ans: 1,
+        explain: `৫০তম বিসিএস-এর প্রশ্নোত্তর অনুযায়ী, সংবিধানে আর্থিক ক্ষমতার বিকেন্দ্রীকরণের বিধান থাকা সত্ত্বেও বাস্তবে তা কেন্দ্রীয় সরকারের হাতে অতিকেন্দ্রীভূত থাকাই সবচেয়ে বড় প্রাতিষ্ঠানিক দ্বন্দ্ব।`
+      },
+      {
+        secId: `sec5`, secName: `৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন`,
+        q: `বিগত বিসিএস পরীক্ষায় আসা প্রশ্ন অনুযায়ী নিচের কোনটি স্থানীয় সরকার প্রতিষ্ঠান নয় (৩৮তম বিসিএস)?`,
+        opts: [`ইউনিয়ন পরিষদ`, `জেলা পরিষদ`, `পল্লী বিদ্যুৎ`, `পৌরসভা`],
+        ans: 2,
+        explain: `৩৮তম বিসিএস প্রশ্ন অনুযায়ী পল্লী বিদ্যুৎ কোনো স্থানীয় সরকার প্রতিষ্ঠান নয়।`
+      },
+      {
+        secId: `sec5`, secName: `৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন`,
+        q: `বিগত বিসিএস প্রশ্নোত্তর (৪৯তম বিশেষ ও ৩৭তম) অনুযায়ী ওয়ারেন্ট অব প্রেসিডেন্সের শীর্ষে কে অবস্থান করেন এবং মাত্র ১টি সংসদীয় আসন রয়েছে কোন জেলায়?`,
+        opts: [`প্রধানমন্ত্রী; বান্দরবান`, `রাষ্ট্রপতি; রাঙামাটি`, `প্রধান বিচারপতি; খাগড়াছড়ি`, `স্পিকার; মেহেরপুর`],
+        ans: 1,
+        explain: `৪৯তম বিশেষ বিসিএস অনুযায়ী ওয়ারেন্ট অব প্রেসিডেন্সের সর্বপ্রথম অবস্থান করেন রাষ্ট্রপতি এবং ৩৭তম বিসিএস অনুযায়ী মাত্র ১টি সংসদীয় আসন রয়েছে রাঙামাটি জেলায়।`
+      },
+      {
+        secId: `sec5`, secName: `৫. অর্থায়ন, চ্যালেঞ্জ ও বিগত প্রশ্ন`,
+        q: `মাঠপর্যায়ে নির্বাচিত প্রতিনিধি ও সরকার নিযুক্ত কর্মকর্তার মধ্যে ক্ষমতার দ্বন্দ্ব মূলত কাদের মধ্যে দেখা যায়?`,
+        opts: [
+          `ওয়ার্ড মেম্বার ও চৌকিদারের মধ্যে`,
+          `ডিসি ও জেলা পরিষদ এবং ইউএনও ও উপজেলা পরিষদের মধ্যে`,
+          `রাষ্ট্রপতি ও প্রধানমন্ত্রীর মধ্যে`,
+          `মেয়র ও গ্রাম আদালতের মধ্যে`
+        ],
+        ans: 1,
+        explain: `দ্বিতীয় উৎসের চ্যালেঞ্জ অংশ অনুযায়ী, ডিসি বনাম জেলা পরিষদ এবং ইউএনও বনাম উপজেলা পরিষদের ক্ষমতার দ্বন্দ্ব স্থানীয় সরকারের অন্যতম প্রধান চ্যালেঞ্জ।`
+      }
+    ];
+
+    const appState = {
+      activeTab: 'overview',
+      darkMode: false,
+      searchTerms: {},
+      deckFilter: 'all',
+      deckIndex: 0,
+      deckFlipped: false,
+      masteredCards: [],
+      quizIndex: 0,
+      quizAnswers: [],
+      quizFinished: false
+    };
+
+    function getAllFlashcards() {
+      const list = [];
+      SECTIONS.forEach(function(sec) {
+        sec.flashcards.forEach(function(fc) {
+          list.push({
+            id: fc.id,
+            secId: sec.id,
+            secLabel: sec.tabLabel,
+            q: fc.q,
+            a: fc.a
+          });
+        });
+      });
+      return list;
+    }
+
+    function getFilteredDeckCards() {
+      const all = getAllFlashcards();
+      if (appState.deckFilter === 'all') return all;
+      return all.filter(function(item) { return item.secId === appState.deckFilter; });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState({
+            activeTab: appState.activeTab,
+            darkMode: appState.darkMode,
+            deckFilter: appState.deckFilter,
+            deckIndex: appState.deckIndex,
+            masteredCards: appState.masteredCards,
+            quizIndex: appState.quizIndex,
+            quizAnswers: appState.quizAnswers,
+            quizFinished: appState.quizFinished
+          });
+        } catch (err) {
+          // Ignore persistence errors in standalone preview
+        }
+      }
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const label = document.getElementById('theme-toggle-label');
+      const sunIcon = document.getElementById('theme-icon-sun');
+      const moonIcon = document.getElementById('theme-icon-moon');
+      if (appState.darkMode) {
+        root.setAttribute('data-theme', 'dark');
+        if (label) label.textContent = `দিনের মোড`;
+        if (sunIcon) sunIcon.style.display = 'inline';
+        if (moonIcon) moonIcon.style.display = 'none';
+      } else {
+        root.removeAttribute('data-theme');
+        if (label) label.textContent = `রাতের মোড`;
+        if (sunIcon) sunIcon.style.display = 'none';
+        if (moonIcon) moonIcon.style.display = 'inline';
+      }
+    }
+
+    function toggleTheme() {
+      appState.darkMode = !appState.darkMode;
+      applyTheme();
+      persistState();
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('tabs-row');
+      if (!container) return;
+      container.innerHTML = SECTIONS.map(function(sec) {
+        const isActive = sec.id === appState.activeTab;
+        return `<button type="button" role="tab" aria-selected="${isActive ? 'true' : 'false'}" class="tab-btn ${isActive ? 'active' : ''}" onclick="selectTab('${sec.id}')">${sec.tabLabel}</button>`;
+      }).join('');
+    }
+
+    function selectTab(tabId) {
+      appState.activeTab = tabId;
+      renderTabs();
+      renderActiveSection();
+      persistState();
+    }
+
+    function jumpToBlock(targetId) {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const bodyId = btn.getAttribute('aria-controls');
+      const body = bodyId ? document.getElementById(bodyId) : null;
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (body) {
+        if (expanded) {
+          body.classList.remove('open');
+        } else {
+          body.classList.add('open');
+        }
+      }
+    }
+
+    function flipInlineCard(btn) {
+      if (!btn) return;
+      btn.classList.toggle('flipped');
+    }
+
+    function handleTableSearch(secId, query) {
+      appState.searchTerms[secId] = query;
+      renderSectionTableRows(secId);
+    }
+
+    function renderSectionTableRows(secId) {
+      const sec = SECTIONS.find(function(s) { return s.id === secId; });
+      if (!sec) return;
+      const tbody = document.getElementById(`tbody-${secId}`);
+      const countEl = document.getElementById(`search-count-${secId}`);
+      const emptyEl = document.getElementById(`empty-msg-${secId}`);
+      if (!tbody) return;
+
+      const q = (appState.searchTerms[secId] || '').trim().toLowerCase();
+      let rowsSource = sec.tableRows;
+      if (sec.id === 'overview') {
+        rowsSource = [];
+        SECTIONS.forEach(function(item) {
+          if (item.id === 'overview') {
+            item.tableRows.forEach(function(r) {
+              rowsSource.push([`সারসংক্ষেপ`, r[2], r[1], r[3], r[4]]);
+            });
+          } else {
+            item.tableRows.forEach(function(r) {
+              rowsSource.push([item.tabLabel, r[0], r[1] || '', r[2] || '', r[3] || r[1] || '']);
+            });
+          }
+        });
+      }
+
+      const filtered = q
+        ? rowsSource.filter(function(row) {
+            return row.some(function(cell) {
+              return String(cell).toLowerCase().indexOf(q) !== -1;
+            });
+          })
+        : rowsSource;
+
+      if (countEl) {
+        countEl.textContent = `মোট ${toBn(filtered.length)}টি ফলাফল`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        if (emptyEl) emptyEl.style.display = 'block';
+      } else {
+        if (emptyEl) emptyEl.style.display = 'none';
+        const headerCells = tbody.closest('table').querySelectorAll('thead th');
+      const headers = Array.prototype.map.call(headerCells, function(th) { return th.textContent.replace(/"/g, '&quot;'); });
+      tbody.innerHTML = filtered.map(function(row) {
+          return `<tr>${row.map(function(cell, ci) { return `<td data-label="${headers[ci] || ''}">${cell}</td>`; }).join('')}</tr>`;
+        }).join('');
+      }
+    }
+
+    function buildDiagramHtml() {
+      return `
+        <div class="diagram-card">
+          <div class="block-heading-row">
+            <span class="block-badge secondary">প্রশাসনিক কাঠামো ছক</span>
+            <span class="dossier-meta">কেন্দ্র থেকে মাঠ পর্যায় পর্যন্ত</span>
+          </div>
+          <div class="hierarchy-columns">
+            <div class="hierarchy-branch">
+              <h3 class="branch-title">কেন্দ্রিয় প্রশাসন (দপ্তর ও পদসোপান)</h3>
+              <ul class="ladder-list">
+                <li class="ladder-step"><span>রাষ্ট্রপতির কার্যালয়</span><span class="ladder-rank">রাষ্ট্রপতি</span></li>
+                <li class="ladder-step"><span>প্রধানমন্ত্রীর কার্যালয়</span><span class="ladder-rank">প্রধানমন্ত্রী</span></li>
+                <li class="ladder-step"><span>মন্ত্রণালয়</span><span class="ladder-rank">মন্ত্রী</span></li>
+                <li class="ladder-step"><span>বিভাগ</span><span class="ladder-rank">সিনিয়র সচিব / সচিব</span></li>
+                <li class="ladder-step"><span>অধিদপ্তর</span><span class="ladder-rank">অতিরিক্ত সচিব</span></li>
+                <li class="ladder-step"><span>নীতিনির্ধারণী মধ্যস্তর</span><span class="ladder-rank">যুগ্ম সচিব → উপসচিব</span></li>
+                <li class="ladder-step"><span>সহকারী পর্যায়</span><span class="ladder-rank">সিনিয়র সহকারী সচিব → সহকারী সচিব</span></li>
+              </ul>
+            </div>
+            <div class="hierarchy-branch">
+              <h3 class="branch-title">স্থানীয় প্রশাসন (মাঠ পর্যায়ের পদসোপান)</h3>
+              <ul class="ladder-list">
+                <li class="ladder-step"><span>বিভাগীয় প্রশাসন</span><span class="ladder-rank">বিভাগীয় কমিশনার (যুগ্ম সচিব)</span></li>
+                <li class="ladder-step"><span>জেলা প্রশাসন</span><span class="ladder-rank">ডেপুটি কমিশনার বা ডিসি (উপসচিব)</span></li>
+                <li class="ladder-step"><span>জেলা প্রশাসন (সহায়ক)</span><span class="ladder-rank">অতিরিক্ত জেলা প্রশাসক (সিনি: সহ: সচিব)</span></li>
+                <li class="ladder-step"><span>উপজেলা প্রশাসন</span><span class="ladder-rank">উপজেলা নির্বাহী কর্মকর্তা (সিনি: সহ: সচিব)</span></li>
+                <li class="ladder-step"><span>উপজেলা / ভূমি ও সহায়ক</span><span class="ladder-rank">সহকারী কমিশনার (সহকারী সচিব)</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActiveSection() {
+      const stage = document.getElementById('section-stage');
+      if (!stage) return;
+      const sec = SECTIONS.find(function(s) { return s.id === appState.activeTab; }) || SECTIONS[0];
+
+      const examHtml = sec.examFacts.map(function(fact, idx) {
+        return `<li><span class="index-num">${toBn(idx + 1).padStart(2, '০')}</span><span>${fact}</span></li>`;
+      }).join('');
+
+      const verifyHtml = sec.verifications.map(function(v) {
+        return `<div class="verification-item">
+          <div class="verification-title">${v.title}</div>
+          <p class="verification-desc">${v.detail}</p>
+        </div>`;
+      }).join('');
+
+      const accordionsHtml = sec.accordions.map(function(acc, idx) {
+        const isOpen = idx === 0;
+        const bodyId = `acc-body-${sec.id}-${idx}`;
+        return `<div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? 'true' : 'false'}" aria-controls="${bodyId}" onclick="toggleAccordion(this)">
+            <span>${acc.title}</span>
+            <svg class="accordion-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div id="${bodyId}" class="accordion-body ${isOpen ? 'open' : ''}">
+            ${acc.body}
+          </div>
+        </div>`;
+      }).join('');
+
+      const headersToUse = sec.id === 'overview'
+        ? [`অধ্যায়`, `বিষয় / প্রতিষ্ঠান`, `বিবরণ / স্তর`, `সংখ্যা / উত্তর`, `বৈশিষ্ট্য`]
+        : sec.tableHeaders;
+
+      const flashcardsHtml = sec.flashcards.map(function(fc, idx) {
+        return `<div class="flashcard-wrap">
+          <button type="button" class="flashcard-btn" onclick="flipInlineCard(this)" aria-label="ফ্ল্যাশকার্ড ${toBn(idx + 1)} উল্টান">
+            <div class="flashcard-face flashcard-front">
+              <span class="flashcard-tag">কার্ড ${toBn(idx + 1)} · প্রশ্ন</span>
+              <p class="flashcard-text">${fc.q}</p>
+              <span class="flashcard-hint">উত্তর দেখতে ক্লিক করুন</span>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="flashcard-tag">সঠিক উত্তর</span>
+              <p class="flashcard-text">${fc.a}</p>
+              <span class="flashcard-hint">প্রশ্নে ফিরতে আবার ক্লিক করুন</span>
+            </div>
+          </button>
+        </div>`;
+      }).join('');
+
+      const searchVal = appState.searchTerms[sec.id] || '';
+      const searchLabelText = sec.id === 'overview'
+        ? `সকল অধ্যায়ের মূল তথ্যে অনুসন্ধান করুন`
+        : `এই অধ্যায়ের তথ্য সারণিতে খুঁজুন`;
+
+      stage.innerHTML = `
+        <article class="section-panel">
+          <div class="section-header-block">
+            <div class="section-kicker-row">
+              <span class="dossier-pill">${sec.kicker}</span>
+              <span class="dossier-meta">সক্রিয় অধ্যায়</span>
+            </div>
+            <h2 class="section-title">${sec.title}</h2>
+            <p class="section-subtitle">${sec.subtitle}</p>
+          </div>
+
+          <section id="sec-exam" class="exam-important-card">
+            <div class="block-heading-row">
+              <span class="block-badge">পরীক্ষায় আসে</span>
+              <span class="dossier-meta">গুরুত্বপূর্ণ ${toBn(sec.examFacts.length)}টি তথ্য</span>
+            </div>
+            <ul class="exam-list">${examHtml}</ul>
+          </section>
+
+          <section id="sec-verify" class="verification-box">
+            <div class="block-heading-row">
+              <span class="block-badge source-badge">সূত্র · তথ্য যাচাই ও সংশোধনী</span>
+              <span class="dossier-meta">উভয় উৎস নথি তুলনা</span>
+            </div>
+            ${verifyHtml}
+          </section>
+
+          ${sec.showDiagram ? buildDiagramHtml() : ''}
+
+          <section class="accordion-group" aria-label="বিস্তারিত পাঠ্য বিবরণ">
+            ${accordionsHtml}
+          </section>
+
+          <section id="sec-table" class="table-module">
+            <div class="block-heading-row">
+              <span class="block-badge secondary">মূল তথ্য সারণি</span>
+              <span id="search-count-${sec.id}" class="search-count"></span>
+            </div>
+            <div class="search-bar-row">
+              <label for="search-input-${sec.id}" class="search-label">${searchLabelText}</label>
+              <div class="search-controls">
+                <input type="search" id="search-input-${sec.id}" class="search-input" value="${searchVal}" placeholder="কীওয়ার্ড লিখুন... যেমন: ৪৯৫, বগুড়া, অনুচ্ছেদ ৬০, রাঙামাটি" oninput="handleTableSearch('${sec.id}', this.value)">
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="facts-table">
+                <thead>
+                  <tr>${headersToUse.map(function(h) { return `<th>${h}</th>`; }).join('')}</tr>
+                </thead>
+                <tbody id="tbody-${sec.id}"></tbody>
+              </table>
+            </div>
+            <div id="empty-msg-${sec.id}" class="empty-search-msg" style="display: none;">
+              কোনো তথ্য পাওয়া যায়নি। অন্য কোনো শব্দ লিখে আবার খুঁজুন।
+            </div>
+          </section>
+
+          <section class="diagram-card">
+            <div class="block-heading-row">
+              <span class="block-badge">অধ্যায়ভিত্তিক ফ্ল্যাশকার্ড</span>
+              <span class="dossier-meta">ক্লিক করে উল্টে দেখুন</span>
+            </div>
+            <div class="inline-flashcards-grid">${flashcardsHtml}</div>
+          </section>
+
+          <div class="mul-kotha">
+            <span class="mul-kotha-tag">মূল কথা</span>
+            <p class="mul-kotha-text">${sec.mulKotha}</p>
+          </div>
+        </article>
+      `;
+
+      renderSectionTableRows(sec.id);
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timeline-list');
+      if (!container) return;
+      container.innerHTML = TIMELINE_DATA.map(function(item) {
+        return `<div class="timeline-item">
+          <div class="block-heading-row">
+            <span class="timeline-year">${item.year}</span>
+            <span class="block-badge secondary">${item.tag}</span>
+          </div>
+          <p class="timeline-text">${item.text}</p>
+        </div>`;
+      }).join('');
+    }
+
+    function renderMainDeck() {
+      const cards = getFilteredDeckCards();
+      const total = cards.length;
+      if (appState.deckIndex >= total) appState.deckIndex = 0;
+      const card = cards[appState.deckIndex];
+      const btn = document.getElementById('deck-card-btn');
+      const frontTag = document.getElementById('deck-front-tag');
+      const frontText = document.getElementById('deck-front-text');
+      const backTag = document.getElementById('deck-back-tag');
+      const backText = document.getElementById('deck-back-text');
+      const posLabel = document.getElementById('deck-position-label');
+      const masteredCounter = document.getElementById('mastered-counter');
+      const markBtn = document.getElementById('mark-mastered-btn');
+      const allCards = getAllFlashcards();
+
+      if (btn) {
+        if (appState.deckFlipped) btn.classList.add('flipped');
+        else btn.classList.remove('flipped');
+      }
+      if (card) {
+        if (frontTag) frontTag.textContent = `${card.secLabel} · প্রশ্ন`;
+        if (frontText) frontText.textContent = card.q;
+        if (backTag) backTag.textContent = `${card.secLabel} · উত্তর`;
+        if (backText) backText.textContent = card.a;
+        const isMastered = appState.masteredCards.indexOf(card.id) !== -1;
+        if (markBtn) {
+          markBtn.textContent = isMastered ? `আয়ত্ত করা হয়েছে (বাতিল করতে ক্লিক করুন)` : `আয়ত্ত হয়েছে হিসেবে চিহ্নিত করুন`;
+          if (isMastered) markBtn.classList.add('mastered');
+          else markBtn.classList.remove('mastered');
+        }
+      }
+      if (posLabel) posLabel.textContent = `কার্ড ${toBn(appState.deckIndex + 1)} / ${toBn(total)}`;
+      if (masteredCounter) masteredCounter.textContent = `আয়ত্ত হয়েছে: ${toBn(appState.masteredCards.length)} / ${toBn(allCards.length)}`;
+    }
+
+    function changeDeckFilter(val) {
+      appState.deckFilter = val;
+      appState.deckIndex = 0;
+      appState.deckFlipped = false;
+      renderMainDeck();
+      persistState();
+    }
+
+    function flipMainDeckCard() {
+      appState.deckFlipped = !appState.deckFlipped;
+      renderMainDeck();
+    }
+
+    function nextDeckCard() {
+      const cards = getFilteredDeckCards();
+      appState.deckIndex = (appState.deckIndex + 1) % cards.length;
+      appState.deckFlipped = false;
+      renderMainDeck();
+      persistState();
+    }
+
+    function prevDeckCard() {
+      const cards = getFilteredDeckCards();
+      appState.deckIndex = (appState.deckIndex - 1 + cards.length) % cards.length;
+      appState.deckFlipped = false;
+      renderMainDeck();
+      persistState();
+    }
+
+    function toggleMasteredCard() {
+      const cards = getFilteredDeckCards();
+      const card = cards[appState.deckIndex];
+      if (!card) return;
+      const idx = appState.masteredCards.indexOf(card.id);
+      if (idx === -1) appState.masteredCards.push(card.id);
+      else appState.masteredCards.splice(idx, 1);
+      renderMainDeck();
+      persistState();
+    }
+
+    function renderQuiz() {
+      const box = document.getElementById('quiz-container');
+      if (!box) return;
+      const total = QUIZ_QUESTIONS.length;
+
+      if (appState.quizFinished) {
+        let correctCount = 0;
+        const secScores = {};
+        SECTIONS.slice(1).forEach(function(s) {
+          secScores[s.id] = { name: s.tabLabel, correct: 0, total: 0 };
+        });
+
+        QUIZ_QUESTIONS.forEach(function(q, i) {
+          if (secScores[q.secId]) secScores[q.secId].total += 1;
+          if (appState.quizAnswers[i] === q.ans) {
+            correctCount += 1;
+            if (secScores[q.secId]) secScores[q.secId].correct += 1;
+          }
+        });
+
+        const pct = Math.round((correctCount / total) * 100);
+        let remark = `আরও অনুশীলন প্রয়োজন; প্রতিটি অধ্যায়ের 'পরীক্ষায় আসে' অংশটি পুনরায় পড়ুন।`;
+        if (pct >= 85) remark = `অসাধারণ প্রস্তুতি! বিসিএস প্রিলিমিনারির জন্য আপনার ধারণা অত্যন্ত সুদৃঢ়।`;
+        else if (pct >= 65) remark = `ভালো ফলাফল! তথ্য যাচাই ও সংখ্যাগত অংশগুলো আরেকবার ঝালিয়ে নিন।`;
+
+        const breakdownHtml = Object.keys(secScores).map(function(key) {
+          const item = secScores[key];
+          const itemPct = item.total > 0 ? Math.round((item.correct / item.total) * 100) : 0;
+          return `<div class="breakdown-row">
+            <div class="breakdown-meta">
+              <span>${item.name}</span>
+              <span>${toBn(item.correct)} / ${toBn(item.total)} (${toBn(itemPct)}%)</span>
+            </div>
+            <div class="breakdown-track">
+              <div class="breakdown-fill" style="width: ${itemPct}%"></div>
+            </div>
+          </div>`;
+        }).join('');
+
+        box.innerHTML = `
+          <div class="block-heading-row">
+            <span class="block-badge">চূড়ান্ত ফলাফল</span>
+            <span class="dossier-meta">সকল অধ্যায়ের মূল্যায়ন</span>
+          </div>
+          <div class="score-summary-grid">
+            <div class="figure-card">
+              <span class="figure-label">প্রাপ্ত নম্বর</span>
+              <span class="figure-value">${toBn(correctCount)} / ${toBn(total)}</span>
+              <span class="figure-note">সঠিক উত্তর</span>
+            </div>
+            <div class="figure-card">
+              <span class="figure-label">সাফল্যের হার</span>
+              <span class="figure-value">${toBn(pct)}%</span>
+              <span class="figure-note">${remark}</span>
+            </div>
+          </div>
+          <div class="breakdown-list">
+            <h3 class="branch-title">অধ্যায়ভিত্তিক ফলাফল বিশ্লেষণ</h3>
+            ${breakdownHtml}
+          </div>
+          <div>
+            <button type="button" class="btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+          </div>
+        `;
+        return;
+      }
+
+      const qIdx = appState.quizIndex;
+      const q = QUIZ_QUESTIONS[qIdx];
+      const chosen = appState.quizAnswers[qIdx];
+      const answered = typeof chosen === 'number';
+      const optPrefixes = ['ক', 'খ', 'গ', 'ঘ'];
+      const progressPct = Math.round(((qIdx + (answered ? 1 : 0)) / total) * 100);
+
+      const optionsHtml = q.opts.map(function(opt, idx) {
+        let cls = '';
+        if (answered) {
+          if (idx === q.ans) cls = 'correct';
+          else if (idx === chosen) cls = 'wrong';
+        }
+        return `<button type="button" class="quiz-option-btn ${cls}" ${answered ? 'disabled' : ''} onclick="answerQuizQuestion(${idx})">
+          <span class="opt-prefix">${optPrefixes[idx]})</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        const isCorrect = chosen === q.ans;
+        feedbackHtml = `<div class="quiz-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}">
+          <div class="feedback-status">${isCorrect ? 'সঠিক উত্তর!' : `ভুল উত্তর — সঠিক উত্তর: ${optPrefixes[q.ans]}) ${q.opts[q.ans]}`}</div>
+          <p class="feedback-explain"><strong>ব্যাখ্যা:</strong> ${q.explain}</p>
+        </div>`;
+      }
+
+      box.innerHTML = `
+        <div class="block-heading-row">
+          <span class="block-badge secondary">${q.secName}</span>
+          <span class="dossier-meta">প্রশ্ন ${toBn(qIdx + 1)} / ${toBn(total)}</span>
+        </div>
+        <div class="quiz-progress-track" aria-hidden="true">
+          <div class="quiz-progress-fill" style="width: ${Math.max(5, progressPct)}%"></div>
+        </div>
+        <h3 class="quiz-question">${toBn(qIdx + 1)}. ${q.q}</h3>
+        <div class="quiz-options">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="deck-actions">
+          <span class="dossier-meta">${answered ? 'উত্তর সংরক্ষিত হয়েছে' : 'যেকোনো একটি বিকল্প নির্বাচন করুন'}</span>
+          <button type="button" class="btn-secondary" ${qIdx === 0 ? 'disabled' : ''} onclick="prevQuizQuestion()">পূর্ববর্তী প্রশ্ন</button>
+          <button type="button" class="btn-primary" ${answered ? '' : 'disabled'} onclick="nextQuizQuestion()">
+            ${qIdx + 1 === total ? 'চূড়ান্ত ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন'}
+          </button>
+        </div>
+      `;
+    }
+
+    function answerQuizQuestion(optIdx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === 'number') return;
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (appState.quizIndex + 1 >= QUIZ_QUESTIONS.length) {
+        appState.quizFinished = true;
+      } else {
+        appState.quizIndex += 1;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+      }
+      renderQuiz();
+      persistState();
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizAnswers = [];
+      appState.quizFinished = false;
+      renderQuiz();
+      persistState();
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scroll-progress-bar');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (docHeight <= 0) {
+        bar.style.width = '0%';
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100));
+      bar.style.width = `${pct}%`;
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeTab) appState.activeTab = saved.activeTab;
+            if (typeof saved.darkMode === 'boolean') appState.darkMode = saved.darkMode;
+            if (saved.deckFilter) appState.deckFilter = saved.deckFilter;
+            if (typeof saved.deckIndex === 'number') appState.deckIndex = saved.deckIndex;
+            if (Array.isArray(saved.masteredCards)) appState.masteredCards = saved.masteredCards;
+            if (typeof saved.quizIndex === 'number') appState.quizIndex = saved.quizIndex;
+            if (Array.isArray(saved.quizAnswers)) appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.quizFinished === 'boolean') appState.quizFinished = saved.quizFinished;
+          }
+        } catch (err) {
+          // Use defaults if state fetch fails
+        }
+      }
+
+      applyTheme();
+      const filterSelect = document.getElementById('deck-filter-select');
+      if (filterSelect) filterSelect.value = appState.deckFilter;
+
+      renderTabs();
+      renderActiveSection();
+      renderTimeline();
+      renderMainDeck();
+      renderQuiz();
+      updateScrollProgress();
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<script>
+(function(){
+  var VISUALS = [{"id": "v346-compare", "kind": "table", "anchor": "বাংলাদেশের প্রশাসনিক ও স্থানীয় সরকার কাঠামোর একনজরে চিত্র", "html": "<div class=\"bdviz-block\" id=\"v346-compare\"><h3 class=\"bdviz-title\">স্থানীয় সরকারের তিন ধরন একনজরে</h3><p class=\"bdviz-note\">সংবিধানের ৯, ১১, ৫৯ ও ৬০ অনুচ্ছেদের আলোকে গড়ে ওঠা কাঠামো। সংখ্যাগুলো এই পেজের যাচাইকৃত তথ্য (উপজেলা ৫০০ নয়, ৪৯৫টি; সিটি কর্পোরেশন ১২টি নয়, ১৩টি — সর্বশেষ বগুড়া ২০২৫)।</p><table class=\"bdviz-table\"><thead><tr><th>ধরন</th><th>স্তর</th><th>সংখ্যা ও বিবরণ</th></tr></thead><tbody><tr><td>গ্রামীণ</td><td>৩ স্তর</td><td>ইউনিয়ন পরিষদ ৪,৫৭১টি; উপজেলা পরিষদ ৪৯৫টি; জেলা পরিষদ ৬৪টি (৬১ সাধারণ + ৩ পার্বত্য + ১ আঞ্চলিক)</td></tr><tr><td>শহরভিত্তিক</td><td>২ স্তর</td><td>সিটি কর্পোরেশন ১৩টি; পৌরসভা ৩৩০টি — মেয়র ও কাউন্সিলর, মেয়াদ ৫ বছর</td></tr><tr><td>পার্বত্য বিশেষ</td><td>বিশেষ ব্যবস্থা</td><td>৩ পার্বত্য জেলা পরিষদ + পার্বত্য চট্টগ্রাম আঞ্চলিক পরিষদ (২৫ জন; শুরু ২৭ মে ১৯৯৯; চেয়ারম্যান প্রতিমন্ত্রীর মর্যাদা; গঠন: ১ চেয়ারম্যান + ১২ নৃ-গোষ্ঠী + ৬ বাঙালি + ৩ নারী + ৩ জেলা চেয়ারম্যান)</td></tr></tbody></table></div>"}];
+  var MAPDATA = {};
+  var CHARTDATA = {};
+  function doInsert(){
+    for(var k=0;k<VISUALS.length;k++){
+      var v=VISUALS[k];
+      if(document.getElementById(v.id)) continue;
+      var els=document.querySelectorAll('h2,h3,h4,.accordion-trigger span,.section-title');
+      var host=null;
+      for(var i=0;i<els.length;i++){
+        var t=els[i].textContent||'';
+        if(t.indexOf(v.anchor)>=0){ host=els[i]; break; }
+      }
+      if(!host) continue;
+      var wrap=document.createElement('div');
+      wrap.innerHTML=v.html;
+      var node=wrap.firstChild;
+      if(!node) continue;
+      var anc=host;
+      if(host.closest){ anc=host.closest('article,section,.accordion-item')||host; }
+      if(anc.parentNode){ anc.parentNode.insertBefore(node, anc.nextSibling); }
+      if(v.kind==='map'){ initMap(node, v.id); }
+      if(v.kind==='chart'){ initChart(node, v.id); }
+    }
+  }
+  function initMap(node, id){
+    var md=MAPDATA[id]; if(!md) return;
+    var el=node.querySelector('.bdviz-map'); if(!el) return;
+    if(typeof L==='undefined'){ return; }
+    try{
+      var map=L.map(el,{scrollWheelZoom:false}).setView(md.center, md.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      for(var i=0;i<md.markers.length;i++){
+        var m=md.markers[i];
+        L.marker([m.lat,m.lng]).addTo(map).bindPopup('<b>'+m.title+'</b><br>'+m.info);
+      }
+      setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} }, 600);
+    }catch(e){}
+  }
+  function initChart(node, id){
+    var cd=CHARTDATA[id]; if(!cd) return;
+    var cv=node.querySelector('canvas.bdviz-canvas'); if(!cv) return;
+    if(typeof Chart==='undefined'){ return; }
+    try{ new Chart(cv, cd); }catch(e){}
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', doInsert); }
+  else { doInsert(); }
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){ doInsert(); });
+    if(document.body){ mo.observe(document.body,{childList:true,subtree:true}); }
+  }
+})();
+</script>
+
+
+<script id="bdspy-script">
+function bdspySyncTabs() {
+  var active = null;
+  try { if (typeof appState !== 'undefined' && typeof appState.activeTab !== 'undefined') active = String(appState.activeTab); } catch(e){}
+  try { if (active === null && typeof APP_STATE !== 'undefined' && typeof APP_STATE.activeTab !== 'undefined') active = String(APP_STATE.activeTab); } catch(e){}
+  var chips = document.querySelectorAll('#section-nav .nav-chip');
+  chips.forEach(function(chip) {
+    if (active !== null && chip.getAttribute('data-bdtab') === active) chip.classList.add('is-active');
+    else chip.classList.remove('is-active');
+  });
+}
+function setupScrollSpy() {
+  var main = document.getElementById('section-stage');
+  if (!main || typeof IntersectionObserver === 'undefined') { bdspySyncTabs(); return; }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) { if (entry.isIntersecting) bdspySyncTabs(); });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  observer.observe(main);
+  bdspySyncTabs();
+}
+document.addEventListener('DOMContentLoaded', function(){ setupScrollSpy(); });
+</script>
+
+</body>
+</html>

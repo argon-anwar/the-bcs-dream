@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>উন্নয়ন পরিকল্পনা প্রেক্ষিত, জাতীয় আয়-ব্যয়</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #faf8f2;
+      --surface-container-low: #ffffff;
+      --surface-container: #f2efe5;
+      --surface-container-high: #e7e2d3;
+      --on-surface: #182026;
+      --on-surface-variant: #4f5961;
+      --outline: #134e5e;
+      --outline-variant: #dcd5c5;
+      --primary: #134e5e;
+      --on-primary: #faf8f2;
+      --primary-container: #f5e6bf;
+      --on-primary-container: #182026;
+      --secondary: #1e6b7b;
+      --tertiary: #7a5409;
+      --highlight-soft: #fdf5de;
+      --highlight-border: #d4a437;
+      --positive: #1b6b46;
+      --positive-bg: #e7f4ed;
+      --warning: #8f5600;
+      --warning-bg: #fef3dc;
+      --error: #a62626;
+      --error-bg: #fbeaea;
+      --on-error: #ffffff;
+      --focus: #134e5e;
+      --shadow-sm: 0 2px 8px rgba(19, 78, 94, 0.06);
+      --shadow-md: 0 6px 20px rgba(19, 78, 94, 0.09);
+
+      --font-headline: 'Noto Serif Bengali', serif;
+      --font-subhead: 'SolaimanLipi', 'Noto Sans Bengali', sans-serif;
+      --font-body: 'Kalpurush', 'Noto Sans Bengali', sans-serif;
+      --font-label: 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      --font-digits: 'Noto Sans Bengali', sans-serif;
+
+      --display-size: clamp(1.65rem, 1.25rem + 1.8vw, 2.5rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.75rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+      --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.08rem);
+      --label-size: 0.84rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      --rounded: 0.5rem;
+      --rounded-lg: 0.875rem;
+      --rounded-pill: 999px;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 240ms;
+      --dur-long: 420ms;
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --background: #141a1e;
+      --surface-container-low: #1c242a;
+      --surface-container: #232d34;
+      --surface-container-high: #2b3840;
+      --on-surface: #eef1f0;
+      --on-surface-variant: #b3bec4;
+      --outline: #56b3c6;
+      --outline-variant: #32404a;
+      --primary: #4ca8ba;
+      --on-primary: #10181d;
+      --primary-container: #38311e;
+      --on-primary-container: #f5df9d;
+      --secondary: #76c7d6;
+      --tertiary: #e6bc5c;
+      --highlight-soft: #28261a;
+      --highlight-border: #c29838;
+      --positive: #5fd19a;
+      --positive-bg: #183226;
+      --warning: #f0b84c;
+      --warning-bg: #332917;
+      --error: #f27979;
+      --error-bg: #381c1c;
+      --on-error: #141a1e;
+      --focus: #76c7d6;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .num {
+      font-family: var(--font-digits);
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* Scroll progress bar */
+    .scroll-progress-wrap {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--surface-container-high);
+      z-index: 60;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 80ms linear;
+    }
+
+    /* Header */
+    .hero-header {
+      background: var(--surface-container-low);
+      border-bottom: 2px solid var(--outline);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--highlight-border);
+    }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-pill);
+      padding: 0.45rem 0.9rem;
+      min-height: 44px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .theme-toggle:hover { background: var(--surface-container-high); }
+
+    .hero-header h1 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+    .hero-intro {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    /* Sticky jump chips */
+    .sticky-nav {
+      position: sticky;
+      top: 4px;
+      z-index: 40;
+      background: var(--background);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .jump-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-pill);
+      padding: 0.4rem 0.85rem;
+      min-height: 40px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .jump-chip:hover, .jump-chip.active-chip {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Main Layout */
+    main {
+      padding: var(--space-lg) 0 var(--space-2xl);
+    }
+    .section-block {
+      margin-bottom: var(--space-2xl);
+      scroll-margin-top: 76px;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 2px solid var(--outline);
+      padding-bottom: var(--space-sm);
+    }
+    .section-subhead {
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .tab-btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.55rem 0.9rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--surface-container-high); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-sm);
+      overflow-wrap: break-word;
+    }
+    .stat-card {
+      border-top: 3px solid var(--primary);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-val {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.45rem;
+      color: var(--primary);
+      line-height: 1.25;
+      margin-bottom: var(--space-xs);
+    }
+    .stat-note {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .intro-para {
+      max-width: 68ch;
+      margin: var(--space-sm) 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .clean-list {
+      margin: var(--space-sm) 0;
+      padding-right: 0;
+      padding-left: 1.25rem;
+    }
+    .clean-list li { margin-bottom: 0.45rem; }
+
+    /* Callouts */
+    .exam-callout {
+      background: var(--highlight-soft);
+      border: 1px solid var(--highlight-border);
+      border-left: 5px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .exam-callout-title {
+      font-family: var(--font-subhead);
+      font-weight: 700;
+      color: var(--tertiary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .conflict-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--highlight-border);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: 0.85rem var(--space-md);
+      margin: var(--space-md) 0;
+      font-size: 0.94rem;
+    }
+    .conflict-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--warning);
+      margin: 0 0 0.25rem;
+    }
+
+    .summary-line {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      padding: 0.7rem var(--space-md);
+      border-radius: var(--rounded);
+      margin-top: var(--space-md);
+      font-family: var(--font-subhead);
+      font-weight: 600;
+    }
+
+    /* Tables */
+    .table-wrap {
+      margin: var(--space-md) 0;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--outline);
+    }
+    .data-table td {
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Accordions */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .accordion-item {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .accordion-trigger {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: none;
+      padding: 0.85rem var(--space-md);
+      min-height: 48px;
+      font-family: var(--font-subhead);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface-container); }
+    .accordion-chevron {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .accordion-item.open .accordion-body { display: block; }
+
+    /* Timeline */
+    .timeline-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .timeline-list {
+      position: relative;
+      padding-left: 1.75rem;
+      border-left: 2px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .timeline-entry {
+      position: relative;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.85rem var(--space-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -2.22rem;
+      top: 1.1rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid var(--background);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .timeline-year {
+      display: inline-block;
+      font-family: var(--font-digits);
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.15rem 0.55rem;
+      border-radius: var(--rounded);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Search box */
+    .search-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+      margin: var(--space-md) 0;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .select-input { padding-right: 2rem; }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1000px;
+      max-width: 620px;
+      margin: var(--space-md) auto;
+    }
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: transform 420ms var(--ease-out);
+      border: none;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: var(--highlight-soft);
+      border-color: var(--highlight-border);
+    }
+    .fc-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .fc-text {
+      font-family: var(--font-subhead);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+    }
+    .fc-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.95rem;
+      min-height: 44px;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) { opacity: 0.92; background: var(--primary); }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-md);
+    }
+    .quiz-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded-pill);
+      overflow: hidden;
+      margin: var(--space-sm) 0 var(--space-md);
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .quiz-option {
+      text-align: left;
+      min-height: 48px;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) { background: var(--surface-container-high); }
+    .quiz-option.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-option.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      border-radius: var(--rounded);
+      padding: 0.85rem var(--space-md);
+      margin: var(--space-sm) 0 var(--space-md);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--positive-bg); border-left: 4px solid var(--positive); }
+    .quiz-feedback.bad { background: var(--error-bg); border-left: 4px solid var(--error); }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .breakdown-item {
+      background: var(--surface-container);
+      padding: 0.75rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    footer {
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      padding: var(--space-lg) 0;
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Mobile-first 360px & <=640px responsive stacking */
+    @media (max-width: 640px) {
+      .container { padding: 0 0.75rem; }
+      .search-controls { grid-template-columns: 1fr; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .tab-btn, .btn { width: 100%; justify-content: center; }
+      .fc-controls .btn { width: 100%; }
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+      }
+      .data-table tr {
+        border-bottom: 2px solid var(--outline-variant);
+        padding: 0.5rem 0;
+      }
+      .data-table td {
+        border-bottom: none;
+        padding: 0.35rem 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+      .data-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-label);
+        font-weight: 700;
+        font-size: 0.78rem;
+        color: var(--secondary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style id="bdviz-style">
+  /* bdviz: coded visuals (maps/charts/diagrams/sketches) */
+  .bdviz-block{margin:1.25rem 0;padding:1rem 1.1rem;border:1px solid var(--outline-variant,#d9d3c5);border-radius:.625rem;background:var(--surface-container-low,#fff)}
+  .bdviz-title{font-family:'Noto Serif Bengali',serif;font-size:1.15rem;margin:.1rem 0 .5rem;color:var(--on-surface,#17191c)}
+  .bdviz-note{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.9rem;color:var(--on-surface-variant,#4f545c);margin:.2rem 0 .7rem}
+  .bdviz-map{height:420px;width:100%;border-radius:.5rem;border:1px solid var(--outline-variant,#d9d3c5);z-index:1}
+  .bdviz-legend{margin-top:.7rem;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.92rem}
+  .bdviz-legend summary{cursor:pointer;font-weight:600}
+  .bdviz-legend ul{margin:.4rem 0 .2rem;padding-left:1.2rem}
+  .bdviz-legend li{margin:.15rem 0}
+  .bdviz-src{font-size:.82rem;color:var(--on-surface-variant,#4f545c);margin:.6rem 0 0}
+  .bdviz-chart-wrap{position:relative;max-width:640px;margin:.4rem auto}
+  .bdviz-svg{width:100%;height:auto;display:block}
+  .bdviz-flow{display:flex;flex-wrap:wrap;gap:.6rem;align-items:stretch;justify-content:center}
+  .bdviz-node{border:1.5px solid var(--primary,#0f4c5c);border-radius:.5rem;padding:.6rem .8rem;background:var(--primary-container,#e0f0f2);color:var(--on-primary-container,#0a3642);font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;text-align:center;max-width:220px}
+  .bdviz-node b{display:block;font-family:'Noto Serif Bengali',serif;font-size:1rem}
+  .bdviz-arrow{align-self:center;font-size:1.3rem;color:var(--primary,#0f4c5c)}
+  .bdviz-table{width:100%;border-collapse:collapse;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.92rem}
+  .bdviz-table th,.bdviz-table td{border:1px solid var(--outline-variant,#d9d3c5);padding:.45rem .6rem;text-align:left}
+  .bdviz-table th{background:var(--surface-container,#f1ede3);font-family:'Noto Serif Bengali',serif}
+  .bdviz-table td.num,.bdviz-table th.num{font-family:'Noto Sans Bengali',sans-serif;text-align:right}
+  .bdviz-cycle{position:relative;max-width:560px;margin:.5rem auto}
+  .bdviz-pill{display:inline-block;border:1px solid var(--outline-variant,#d9d3c5);border-radius:9999px;padding:.2rem .7rem;margin:.15rem;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:.88rem}
+  </style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style id="bdspy-style">
+  /* bdspy: sticky section-chip nav + scrollspy (437 pattern) */
+  .sticky-nav{position:sticky;top:4px;z-index:40;background:var(--background,#faf7f0);border-bottom:1px solid var(--outline-variant,#dad2c3);padding:var(--space-sm,0.5rem) 0;margin-top:var(--space-md,1rem);margin-bottom:var(--space-xl,1.5rem)}
+  .nav-scroll{display:flex;flex-wrap:wrap;gap:0.45rem;padding-bottom:2px}
+  .nav-chip{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0.35rem 0.85rem;border-radius:var(--rounded,.5rem);border:var(--card-border,1px solid var(--outline-variant,#dad2c3));background:var(--surface-container-low,#fff);color:var(--on-surface,#1b2226);font-family:var(--font-label,'Hind Siliguri','Noto Sans Bengali',sans-serif);font-size:var(--label-size,.9rem);font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color var(--dur-micro,.15s) var(--ease-out,ease),color var(--dur-micro,.15s) var(--ease-out,ease),border-color var(--dur-micro,.15s) var(--ease-out,ease)}
+  .nav-chip:hover{background:var(--surface-container,#f2ede2)}
+  .nav-chip.is-active{background:var(--secondary,#1b6578);color:var(--on-secondary,#faf7f0);border-color:var(--secondary,#1b6578)}
+  .study-section{scroll-margin-top:76px}
+  </style>
+
+</head>
+<body>
+  <div class="scroll-progress-wrap" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <header class="hero-header">
+    <div class="container">
+      <div class="hero-top-row">
+        <span class="dossier-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          বিসিএস প্রস্তুতি • বাংলাদেশ বিষয়াবলি
+        </span>
+        <button type="button" class="theme-toggle" id="themeToggleBtn" onclick="toggleTheme()" aria-label="থিম পরিবর্তন করুন">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="themeLabel">ডার্ক মোড</span>
+        </button>
+      </div>
+      <h1>উন্নয়ন পরিকল্পনা প্রেক্ষিত, জাতীয় আয়-ব্যয়</h1>
+      <p class="hero-intro">
+        দেশের পরিসংখ্যান ও জরিপ, দারিদ্র্য পরিমাপ, পঞ্চবার্ষিক ও দীর্ঘমেয়াদি প্রেক্ষিত পরিকল্পনা, বদ্বীপ পরিকল্পনা ২১০০, টেকসই উন্নয়ন অভীষ্ট (SDG), অর্থনৈতিক সমীক্ষা ও জাতীয় বাজেট ২০২৬–২৭-এর প্রামাণ্য তথ্য এক পাতায় সাজানো হয়েছে।
+      </p>
+    </div>
+  </header>
+  <nav class="sticky-nav" aria-label="বিভাগ নেভিগেশন">
+    <div class="nav-scroll" id="section-nav">
+      <a class="nav-chip is-active" href="#sec-chapters">বিষয়ভিত্তিক অধ্যায় ও সারস…</a>
+      <a class="nav-chip" href="#sec-timeline">উন্নয়ন পরিকল্পনা, শুমারি …</a>
+      <a class="nav-chip" href="#sec-search">সমন্বিত মূল তথ্য সারণি ও …</a>
+      <a class="nav-chip" href="#sec-flashcards">ফ্ল্যাশকার্ড অনুশীলন (প্র…</a>
+      <a class="nav-chip" href="#sec-quiz">মডেল কুইজ ও মূল্যায়ন (২০ট…</a>
+    </div>
+  </nav>
+
+
+  <nav class="sticky-nav" aria-label="দ্রুত নেভিগেশন">
+    <div class="container">
+      <div class="chip-row">
+        <a href="#sec-chapters" class="jump-chip">অধ্যায়সমূহ (৮ ট্যাব)</a>
+        <a href="#sec-timeline" class="jump-chip">সময়রেখা (১৯৭২–২১০০)</a>
+        <a href="#sec-search" class="jump-chip">মূল তথ্য অনুসন্ধান</a>
+        <a href="#sec-flashcards" class="jump-chip">ফ্ল্যাশকার্ড (<span class="num">২১</span>)</a>
+        <a href="#sec-quiz" class="jump-chip">মডেল কুইজ (<span class="num">২০</span>)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- CHAPTERS SECTION -->
+    <section id="sec-chapters" class="study-section section-block">
+      <h2 class="section-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        বিষয়ভিত্তিক অধ্যায় ও সারসংক্ষেপ
+      </h2>
+
+      <div class="tabs-bar" role="tablist" aria-label="অধ্যায়সমূহ">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview" onclick="switchTab('overview')">সারসংক্ষেপ</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="surveys" onclick="switchTab('surveys')">১. জরিপ ও শুমারি</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="poverty" onclick="switchTab('poverty')">২. দারিদ্র্য ও বৈষম্য</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="fiveyear" onclick="switchTab('fiveyear')">৩. পঞ্চবার্ষিক ও কৌশলগত কাঠামো</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="longterm" onclick="switchTab('longterm')">৪. প্রেক্ষিত, বদ্বীপ ও SDG</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="institutions" onclick="switchTab('institutions')">৫. পরিকল্পনার প্রতিষ্ঠান</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="natinc" onclick="switchTab('natinc')">৬. জাতীয় আয়-ব্যয় ও সমীক্ষা</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="budget" onclick="switchTab('budget')">৭. জাতীয় বাজেট ২০২৬–২৭</button>
+      </div>
+
+      <!-- TAB 0: OVERVIEW -->
+      <div id="tab-overview" class="tab-panel active">
+        <p class="intro-para">
+          উৎসের সকল নথি বিশ্লেষণ করে পুরো পাঠ্যবিষয়কে ৭টি মূল অধ্যায়ে ভাগ করা হয়েছে। সরকার তথ্য সংগ্রহ করে শুমারি ও জরিপের মাধ্যমে, তার ভিত্তিতে পরিকল্পনা করে এবং প্রতি বছর অর্থনৈতিক সমীক্ষা ও বাজেটের মাধ্যমে আয়-ব্যয় নির্ধারণ করে।
+        </p>
+
+        <div class="card-grid">
+          <div class="card stat-card">
+            <div class="stat-label">দারিদ্র্য ও অতিদারিদ্র্য (HIES ২০২২)</div>
+            <div class="stat-val num">১৮.৭% / ৫.৬%</div>
+            <p class="stat-note">গিনি সহগ ০.৪৯৯; সর্বোচ্চ দারিদ্র্য বরিশালে (২৬.৯%) ও সর্বনিম্ন খুলনায় (১৪.৮%)।</p>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">মাথাপিছু আয় (সমীক্ষা ২০২৫ / ২০২৫–২৬)</div>
+            <div class="stat-val num">২,৮২০ / ৩,০২০ ডলার</div>
+            <p class="stat-note">সমীক্ষা ২০২৫-এ জিডিপি প্রবৃদ্ধি ৩.৯৭% (চূড়ান্তে ৩.৪৯%) এবং সেবার অবদান ৫১.৬২%।</p>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">উন্নয়ন পরিকল্পনা</div>
+            <div class="stat-val num">৮টি পঞ্চবার্ষিক</div>
+            <p class="stat-note">অষ্টমের (২০২০–২৫) পর জুলাই ২০২৬–জুন ২০৩১ মেয়াদি কৌশলগত কাঠামো গৃহীত।</p>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">জাতীয় বাজেট ২০২৬–২৭ (৫৫তম)</div>
+            <div class="stat-val num">৯,৩৮,০০০ কোটি টাকা</div>
+            <p class="stat-note">ঘাটতি ২,৪৩,০০০ কোটি টাকা (জিডিপির ৩.৬%); এডিপি ৩,০০,০০০ কোটি টাকা।</p>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">অন্তর্ভুক্ত ৭টি মূল অধ্যায়ের তালিকা</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>ক্রম</th><th>অধ্যায়</th><th>মূল আলোচ্য বিষয়</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="num" data-label="ক্রম">০১</td><td data-label="অধ্যায়">শুমারি ও বড় জরিপ</td><td data-label="বিষয়">HIES ২০২২, LFS, অর্থনৈতিক শুমারি ২০২৪, কৃষি শুমারি ২০১৯, জনশুমারি ২০২২, SVRS, MICS, BDHS, MPI ও কৃষি বর্ষগ্রন্থ</td></tr>
+              <tr><td class="num" data-label="ক্রম">০২</td><td data-label="অধ্যায়">দারিদ্র্য ও বৈষম্য</td><td data-label="বিষয়">CBN পদ্ধতি, গ্রাম-শহর ও ৮ বিভাগের দারিদ্র্যের হার (২০১৬ বনাম ২০২২), গিনি সহগ ও ৩০ বছরের ধারা</td></tr>
+              <tr><td class="num" data-label="ক্রম">০৩</td><td data-label="অধ্যায়">পঞ্চবার্ষিক ও কৌশলগত পরিকল্পনা</td><td data-label="বিষয়">১৯৭৩–৭৮ ১ম থেকে ২০২০–২৫ ৮ম, দ্বিবার্ষিক (১৯৭৮–৮০), PRSP যুগ ও ২০২৬–৩১ কৌশলগত কাঠামো</td></tr>
+              <tr><td class="num" data-label="ক্রম">০৪</td><td data-label="অধ্যায়">প্রেক্ষিত, বদ্বীপ ও SDG</td><td data-label="বিষয়">রূপকল্প ২০২১ ও ২০৪১, বদ্বীপ পরিকল্পনা ২১০০-এর ৬ হটস্পট ও লক্ষ্য, SDG (১৭/১৬৯/২৩১) বনাম MDG</td></tr>
+              <tr><td class="num" data-label="ক্রম">০৫</td><td data-label="অধ্যায়">পরিকল্পনার প্রতিষ্ঠান ও চক্র</td><td data-label="বিষয়">পরিকল্পনা কমিশন (জিইডি), পরিকল্পনা মন্ত্রণালয় (IMED, SID/বিবিএস), এনইসি ও একনেক (৫০ কোটি সীমা)</td></tr>
+              <tr><td class="num" data-label="ক্রম">০৬</td><td data-label="অধ্যায়">জাতীয় আয়-ব্যয় ও অর্থনৈতিক সমীক্ষা</td><td data-label="বিষয়">GDP, GNI, GNP, NNP, ৩ বৃহৎ ও ১৯ উপখাত, সমীক্ষা ২০২৪, ২০২৫ ও ২০২৫–২৬-এর সর্বশেষ সূচক</td></tr>
+              <tr><td class="num" data-label="ক্রম">০৭</td><td data-label="অধ্যায়">জাতীয় বাজেট ২০২৬–২৭ ও রাজস্বনীতি</td><td data-label="বিষয়">সাংবিধানিক অনুচ্ছেদ (৮৭–৯২, ১৫২), বাজেটের প্রকারভেদ, এনবিআর কর, এডিপি ও ৫৫তম বাজেটের হিসাব</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="conflict-box">
+          <div class="conflict-title">উৎস যাচাই ও পরস্পরবিরোধী তথ্যের সংশোধন</div>
+          <ul class="clean-list">
+            <li><strong>নবম পরিকল্পনা বনাম কৌশলগত কাঠামো:</strong> পুরোনো নোট ("অর্থনীতি - ১")-এ "৯ম পঞ্চবার্ষিক নিয়ে কাজ চলছে" লেখা থাকলেও সাম্প্রতিক নথি অনুযায়ী নবম পঞ্চবার্ষিক নেওয়া হয়নি; এর বদলে "সংস্কার ও উন্নয়নের পাঁচ বছর মেয়াদি কৌশলগত কাঠামো (জুলাই ২০২৬–জুন ২০৩১)" ১৮ মে ২০২৬ এনইসিতে অনুমোদিত হয় (সূত্র: অন্যান্য সমীক্ষা ও পরিকল্পনা)।</li>
+            <li><strong>বাজেটে সংবিধানের অনুচ্ছেদ:</strong> পুরোনো পিডিএফে ভুলবশত "৬০ অনুচ্ছেদ" ছিল; ৬০ অনুচ্ছেদ স্থানীয় সরকারের কর-বাজেট বিষয়ক, সঠিক অনুচ্ছেদ <strong>৮৭</strong> ("বার্ষিক আর্থিক বিবৃতি") (সূত্র: অর্থনীতি পার্ট-১ ও জাতীয় বাজেট ২০২৬–২৭)।</li>
+            <li><strong>২০২৬–২৭ বাজেট ঘাটতির অঙ্ক:</strong> বিস্তারিত বাজেট শিটে ঘাটতি <strong>২,৪৩,০০০ কোটি টাকা</strong> (জিডিপির ৩.৬%); তবে "অর্থনীতি পার্ট ২" সারসংক্ষেপে "প্রায় ২.৫১ লাখ কোটি টাকা" উল্লেখ আছে (সূত্র: জাতীয় বাজেট ২০২৬–২৭)।</li>
+            <li><strong>জিডিপির খাত ও শীর্ষ রপ্তানি গন্তব্য:</strong> পুরোনো ৪৮তম বিসিএস প্রশ্নে ১৫টি খাত (২০০৫–০৬ ভিত্তি) ও ৩৭তম বিসিএস রপ্তানিতে "চীন" ছিল—বর্তমান ২০১৫–১৬ ভিত্তিবছরে <strong>৩টি প্রধান খাতের অধীনে ১৯টি উপখাত</strong>, আর রপ্তানির শীর্ষ গন্তব্য <strong>যুক্তরাষ্ট্র</strong> এবং আমদানির শীর্ষ উৎস চীন (সূত্র: অর্থনীতি পার্ট-১)।</li>
+            <li><strong>সোভিয়েত প্রথম পঞ্চবার্ষিক পরিকল্পনা:</strong> একটি পুরোনো শিটে ১৯২১ লেখা থাকলেও সঠিক সাল <strong>১৯২৮</strong> (জোসেফ স্তালিন প্রবর্তিত) (সূত্র: অন্যান্য সমীক্ষা ও পরিকল্পনা)।</li>
+          </ul>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — সার্বিক প্রস্তুতি</div>
+          <ul class="clean-list">
+            <li>৪৩তম বিসিএস: ২০১৫ সালে কোনো কৃষি শুমারি অনুষ্ঠিত হয়নি (সঠিক সাল: ১৯৭৭, ১৯৮৩–৮৪, ১৯৯৬, ২০০৮, ২০১৯)।</li>
+            <li>৩৮তম বিসিএস: জিডিপিতে কৃষি খাতের অবদান ক্রমহ্রাসমান (প্রায় ১১%); কর্মসংস্থানে এখনও কৃষি শীর্ষে।</li>
+            <li>৪৬তম বিসিএস: দ্বিতীয় প্রেক্ষিত পরিকল্পনার (রূপকল্প ২০৪১) মেয়াদ শেষ হবে ২০৪১ সালে।</li>
+            <li>৫০তম বিসিএস: বাংলাদেশের GDP হিসাব করে বিবিএস; মধ্যম আয়ের ফাঁদের ঝুঁকি ধীর গতির মোট উৎপাদনশীলতার (TFP) সঙ্গে যুক্ত।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: পরিসংখ্যান (বিবিএস) ভিত্তি দেয়, পরিকল্পনা (জিইডি ও এনইসি) পথ দেখায়, আর সমীক্ষা ও বাজেট (অর্থ বিভাগ) বাস্তবায়নের হিসাব রাখে।</div>
+      </div>
+
+      <!-- TAB 1: SURVEYS & CENSUS -->
+      <div id="tab-surveys" class="tab-panel">
+        <p class="intro-para">
+          সরকার উন্নয়ন পরিকল্পনা প্রণয়নের আগে দেশের প্রকৃত অবস্থা মাপে দুইভাবে—শুমারি (Census) ও নমুনা জরিপ (Sample Survey)। প্রায় সব বড় শুমারি ও জরিপ করে বাংলাদেশ পরিসংখ্যান ব্যুরো (বিবিএস), যা পরিকল্পনা মন্ত্রণালয়ের SID বিভাগের অধীন।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3 class="section-subhead">শুমারি (Census)</h3>
+            <p>দেশের প্রতিটি একক (সব মানুষ, খামার বা প্রতিষ্ঠান) গণনা করা হয়। ব্যয়বহুল হওয়ায় সাধারণত ১০ বছর পরপর হয় এবং এটি নমুনা জরিপের "ফ্রেম" তৈরি করে।</p>
+          </div>
+          <div class="card">
+            <h3 class="section-subhead">নমুনা জরিপ (Sample Survey)</h3>
+            <p>কয়েক হাজার খানা বেছে নিয়ে পুরো দেশের পরিসংখ্যান প্রাক্কলন করা হয়। কম খরচে দ্রুত হয় বলে প্রতি বছর বা ত্রৈমাসিক ভিত্তিতে পরিচালিত হয়।</p>
+          </div>
+        </div>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>প্রধান শুমারি ও জরিপের বিস্তারিত তথ্য (বিবিএস ও নিপোর্ট)</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul class="clean-list">
+                <li><strong>খানা আয় ও ব্যয় জরিপ (HIES):</strong> বিবিএস; প্রথম ১৯৭৩–৭৪ (তখন HES), ২০২২ পর্যন্ত ১৭ দফা। সর্বশেষ HIES ২০২২ (জানুয়ারি–ডিসেম্বর ২০২২, প্রথমবার CAPI): দারিদ্র্য ১৮.৭%, অতিদারিদ্র্য ৫.৬%, গিনি সহগ ০.৪৯৯, খানার গড় মাসিক আয় ৩২,৪২২ টাকা ও ব্যয় ৩১,৫০০ টাকা।</li>
+                <li><strong>শ্রমশক্তি জরিপ (LFS):</strong> বিবিএস; ২০২২-এর পর ত্রৈমাসিক। LFS ২০২২ অনুযায়ী শ্রমশক্তি প্রায় ৭.৩ কোটি, বেকারত্ব ৩.৫৩%, অনানুষ্ঠানিক কাজ ৮৪.৯%, নারীর অংশগ্রহণ প্রায় ৪২%। অক্টোবর–ডিসেম্বর ২০২৪ থেকে আইএলওর ১৯তম ICLS সংজ্ঞায় বেকারত্ব ৪.৪৬% (২৫.৩ লাখ)।</li>
+                <li><strong>অর্থনৈতিক শুমারি ২০২৪:</strong> বিবিএস; চতুর্থ শুমারি (১০–২৬ ডিসেম্বর ২০২৪, প্রথমবার CAPI)। চূড়ান্ত অর্থনৈতিক ইউনিট ১,১৭,০২,৭৯২টি (২০১৩-এর চেয়ে ৪৯.৬৮% বেশি); ৯১.২৩% সেবা খাতে; গ্রামে ৭৩.৮৬ লাখ ও শহরে ৪৩.১৭ লাখ।</li>
+                <li><strong>কৃষি শুমারি ২০১৯:</strong> বিবিএস (FAO নির্দেশনায়); স্বাধীনতার পর ৫ বার (১৯৭৭, ১৯৮৩–৮৪, ১৯৯৬, ২০০৮, ২০১৯; ১৯৬০ ধরলে ৬ বার)। কৃষি খানা ১ কোটি ৬৮ লাখ ৮১ হাজার। ২০১৫ সালে হয়নি।</li>
+                <li><strong>জনশুমারি ও গৃহগণনা ২০২২:</strong> বিবিএস; ষষ্ঠ ও প্রথম ডিজিটাল শুমারি (১৫–২১ জুন ২০২২, মডিফাইড ডি-ফ্যাক্টো)। সমন্বিত জনসংখ্যা প্রায় ১৬.৯৮ কোটি।</li>
+                <li><strong>SVRS ২০২৩:</strong> বিবিএস (১৯৮০ থেকে বার্ষিক); গড় আয়ু ৭২.৩ বছর (পুরুষ ৭০.৮, নারী ৭৩.৮), TFR ২.১৭, শিশুমৃত্যু হাজারে ২৭, স্থূল জন্মহার ১৯.৪।</li>
+                <li><strong>MICS ২০২৫:</strong> বিবিএস ও ইউনিসেফ; ৫ বছরের কম শিশুমৃত্যু হাজারে ৩৩, শিশুশ্রম ৯.২%, ১২–৫৯ মাসের ৩৮% শিশুর রক্তে সীসা ৫ μg/dL-এর বেশি, কৃশতা ১২.৯%, হাসপাতালে প্রসব ৭১%।</li>
+                <li><strong>BDHS ২০২২:</strong> নিপোর্ট (স্বাস্থ্য শিক্ষা ও পরিবার কল্যাণ বিভাগ—বিবিএস নয়!); TFR ২.৩, জন্মনিয়ন্ত্রণ পদ্ধতি ব্যবহার প্রায় ৬৪%।</li>
+                <li><strong>জাতীয় বহুমাত্রিক দারিদ্র্য সূচক (MPI) ২০২৫:</strong> জিইডি (বিবিএস ও OPHI সহায়তায়); সর্বোচ্চ সিলেট (০.১৭৭), সর্বনিম্ন খুলনা (০.০৬৪)।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>কৃষি পরিসংখ্যান বর্ষগ্রন্থ ২০২৫: ফসল উৎপাদনে শীর্ষ জেলা ও বিভাগ</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>ফসল / বিষয়</th><th>শীর্ষ জেলা</th><th>শীর্ষ বিভাগ বা মন্তব্য</th></tr></thead>
+                  <tbody>
+                    <tr><td data-label="ফসল">ধান (মোট)</td><td data-label="শীর্ষ জেলা">ময়মনসিংহ</td><td data-label="মন্তব্য">বিভাগে রংপুর; একক ফসলে বেশি বোরো (বোরোতে বিভাগ রাজশাহী)</td></tr>
+                    <tr><td data-label="ফসল">আউশ</td><td data-label="শীর্ষ জেলা">কুমিল্লা</td><td data-label="মন্তব্য">বিভাগে চট্টগ্রাম</td></tr>
+                    <tr><td data-label="ফসল">গম</td><td data-label="শীর্ষ জেলা">চাঁপাইনবাবগঞ্জ</td><td data-label="মন্তব্য">২০২৩–২৪ পর্যন্ত ঠাকুরগাঁও ছিল</td></tr>
+                    <tr><td data-label="ফসল">ভুট্টা / আলু</td><td data-label="শীর্ষ জেলা">দিনাজপুর / রংপুর</td><td data-label="মন্তব্য">আলুতে পুরোনো বইয়ে মুন্সীগঞ্জ ও পরে বগুড়া ছিল</td></tr>
+                    <tr><td data-label="ফসল">পাট / চা</td><td data-label="শীর্ষ জেলা">ফরিদপুর / মৌলভীবাজার</td><td data-label="মন্তব্য">পাটে বিভাগ ঢাকা</td></tr>
+                    <tr><td data-label="ফসল">তুলা / তামাক</td><td data-label="শীর্ষ জেলা">ঝিনাইদহ / কুষ্টিয়া</td><td data-label="মন্তব্য">তামাকে বিভাগ খুলনা</td></tr>
+                    <tr><td data-label="ফসল">আম / পেঁয়াজ / আখ / বনভূমি</td><td data-label="শীর্ষ জেলা">চাঁপাইনবাবগঞ্জ / পাবনা / নাটোর / রাঙামাটি</td><td data-label="মন্তব্য">ফসলের নিবিড়তা ১৯৮%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">প্রধান জরিপ ও শুমারির সারণি</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>জরিপ / শুমারি</th><th>সংস্থা</th><th>সর্বশেষ ও বৈশিষ্ট্য</th></tr></thead>
+            <tbody>
+              <tr><td data-label="নাম">HIES</td><td data-label="সংস্থা">বিবিএস</td><td data-label="সর্বশেষ">২০২২ (১৭তম, দারিদ্র্যের সরকারি উৎস)</td></tr>
+              <tr><td data-label="নাম">LFS</td><td data-label="সংস্থা">বিবিএস</td><td data-label="সর্বশেষ">২০২২-এর পর ত্রৈমাসিক (১৯তম ICLS)</td></tr>
+              <tr><td data-label="নাম">অর্থনৈতিক শুমারি</td><td data-label="সংস্থা">বিবিএস</td><td data-label="সর্বশেষ">২০২৪ (চতুর্থ, CAPI, ১.১৭ কোটি ইউনিট)</td></tr>
+              <tr><td data-label="নাম">কৃষি শুমারি</td><td data-label="সংস্থা">বিবিএস</td><td data-label="সর্বশেষ">২০১৯ (স্বাধীনতার পর ৫ম, ২০১৫-য় নয়)</td></tr>
+              <tr><td data-label="নাম">জনশুমারি ও গৃহগণনা</td><td data-label="সংস্থা">বিবিএস</td><td data-label="সর্বশেষ">২০২২ (ষষ্ঠ ও প্রথম ডিজিটাল)</td></tr>
+              <tr><td data-label="নাম">SVRS / MICS</td><td data-label="সংস্থা">বিবিএস / বিবিএস-ইউনিসেফ</td><td data-label="সর্বশেষ">SVRS ২০২৩ / MICS ২০২৫</td></tr>
+              <tr><td data-label="নাম">BDHS / MPI</td><td data-label="সংস্থা">নিপোর্ট / জিইডি</td><td data-label="সর্বশেষ">BDHS ২০২২ / MPI ২০২৫</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — ফাঁদ চেনার কৌশল</div>
+          <ul class="clean-list">
+            <li>BDHS জরিপ বিবিএস নয়, স্বাস্থ্য মন্ত্রণালয়ের অধীন <strong>নিপোর্ট</strong> পরিচালনা করে।</li>
+            <li>"কৃষি পরিসংখ্যান বর্ষগ্রন্থ" প্রকাশ করে বিবিএস (কৃষি মন্ত্রণালয় বা BARC নয়)।</li>
+            <li>আয়ের দারিদ্র্যে সবচেয়ে গরিব বরিশাল (HIES ২০২২), কিন্তু বহুমাত্রিক দারিদ্র্যে (MPI ২০২৫) সবচেয়ে পিছিয়ে সিলেট।</li>
+            <li>অর্থনৈতিক শুমারি ২০২৪-এ প্রথমবার CAPI (ট্যাবলেটে সাক্ষাৎকার) ব্যবহৃত হয়েছে।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: জনশুমারি (৬ষ্ঠ, ২০২২), কৃষি শুমারি (৫ম, ২০১৯) ও অর্থনৈতিক শুমারি (৪র্থ, ২০২৪)—সবগুলোর কেন্দ্রবিন্দু বিবিএস; ব্যতিক্রম BDHS (নিপোর্ট) ও MPI (জিইডি)।</div>
+      </div>
+
+      <!-- TAB 2: POVERTY & INEQUALITY -->
+      <div id="tab-poverty" class="tab-panel">
+        <p class="intro-para">
+          বাংলাদেশে সরকারি দারিদ্র্য মাপা হয় মৌলিক চাহিদা ব্যয় (Cost of Basic Needs — CBN) পদ্ধতিতে। দৈনিক ২,১২২ কিলোক্যালরি খাদ্য ও ন্যূনতম খাদ্য-বহির্ভূত ব্যয় ধরে উচ্চ দারিদ্র্যরেখা (দারিদ্র্য) ও নিম্ন দারিদ্র্যরেখা (অতিদারিদ্র্য) নির্ণীত হয়।
+        </p>
+
+        <div class="card-grid">
+          <div class="card stat-card">
+            <div class="stat-label">জাতীয় দারিদ্র্য (HIES ২০২২)</div>
+            <div class="stat-val num">১৮.৭%</div>
+            <p class="stat-note">গ্রামে ২০.৫% ও শহরে ১৪.৭%। ২০১৬ সালে ছিল ২৪.৩%।</p>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">জাতীয় অতিদারিদ্র্য (HIES ২০২২)</div>
+            <div class="stat-val num">৫.৬%</div>
+            <p class="stat-note">২০১৬ সালে ছিল ১২.৯%; বরিশালে সর্বোচ্চ ১১.৮%।</p>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">আয়ের গিনি সহগ (বৈষম্য)</div>
+            <div class="stat-val num">০.৪৯৯</div>
+            <p class="stat-note">২০১৬-তে ০.৪৮২; শহরে ০.৫৩৯ ও গ্রামে ০.৪৪৬—বৈষম্য বেড়েছে।</p>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">বিভাগভিত্তিক দারিদ্র্যের তুলনা (২০১৬ বনাম ২০২২)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>বিভাগ</th><th>HIES ২০১৬</th><th>HIES ২০২২</th><th>পরিবর্তন ও বৈশিষ্ট্য</th></tr></thead>
+            <tbody>
+              <tr><td data-label="বিভাগ">বরিশাল</td><td class="num" data-label="২০১৬">২৬.৫%</td><td class="num" data-label="২০২২">২৬.৯%</td><td data-label="পরিবর্তন">সর্বোচ্চ দারিদ্র্য ও অতিদারিদ্র্য (১১.৮%); বেড়েছে ০.৪% পয়েন্ট</td></tr>
+              <tr><td data-label="বিভাগ">রংপুর</td><td class="num" data-label="২০১৬">৪৭.২%</td><td class="num" data-label="২০২২">২৪.৮%</td><td data-label="পরিবর্তন">২০১৬-তে শীর্ষ ছিল; কমেছে ২২.৪% পয়েন্ট (প্রায় অর্ধেক)</td></tr>
+              <tr><td data-label="বিভাগ">ময়মনসিংহ</td><td class="num" data-label="২০১৬">৩২.৮%</td><td class="num" data-label="২০২২">২৪.২%</td><td data-label="পরিবর্তন">কমেছে ৮.৬% পয়েন্ট</td></tr>
+              <tr><td data-label="বিভাগ">ঢাকা</td><td class="num" data-label="২০১৬">১৬.০%</td><td class="num" data-label="২০২২">১৭.৯%</td><td data-label="পরিবর্তন">বেড়েছে ১.৯% পয়েন্ট</td></tr>
+              <tr><td data-label="বিভাগ">সিলেট</td><td class="num" data-label="২০১৬">১৬.২%</td><td class="num" data-label="২০২২">১৭.৪%</td><td data-label="পরিবর্তন">বেড়েছে ১.২% পয়েন্ট; বহুমাত্রিক দারিদ্র্যে (MPI ০.১৭৭) শীর্ষ</td></tr>
+              <tr><td data-label="বিভাগ">রাজশাহী</td><td class="num" data-label="২০১৬">২৮.৯%</td><td class="num" data-label="২০২২">১৬.৭%</td><td data-label="পরিবর্তন">কমেছে ১২.২% পয়েন্ট</td></tr>
+              <tr><td data-label="বিভাগ">চট্টগ্রাম</td><td class="num" data-label="২০১৬">১৮.৪%</td><td class="num" data-label="২০২২">১৫.৮%</td><td data-label="পরিবর্তন">কমেছে ২.৬% পয়েন্ট</td></tr>
+              <tr><td data-label="বিভাগ">খুলনা</td><td class="num" data-label="২০১৬">২৭.৫%</td><td class="num" data-label="২০২২">১৪.৮%</td><td data-label="পরিবর্তন">সর্বনিম্ন দারিদ্র্য; MPI-তেও সবচেয়ে ভালো (০.০৬৪)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="section-subhead">৩০ বছরে দারিদ্র্যের ধারাবাহিক হ্রাস (HIES ১৯৯১–৯২ থেকে ২০২২)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>জরিপ বছর</th><th>১৯৯১–৯২</th><th>১৯৯৫–৯৬</th><th>২০০০</th><th>২০০৫</th><th>২০১০</th><th>২০১৬</th><th>২০২২</th></tr></thead>
+            <tbody>
+              <tr><td data-label="সূচক">দারিদ্র্য (উচ্চ রেখা)</td><td class="num" data-label="১৯৯১–৯২">৫৬.৭%</td><td class="num" data-label="১৯৯৫–৯৬">৫০.১%</td><td class="num" data-label="২০০০">৪৮.৯%</td><td class="num" data-label="২০০৫">৪০.০%</td><td class="num" data-label="২০১০">৩১.৫%</td><td class="num" data-label="২০১৬">২৪.৩%</td><td class="num" data-label="২০২২">১৮.৭%</td></tr>
+              <tr><td data-label="সূচক">অতিদারিদ্র্য (নিম্ন রেখা)</td><td class="num" data-label="১৯৯১–৯২">৪১.১%</td><td class="num" data-label="১৯৯৫–৯৬">৩৫.১%</td><td class="num" data-label="২০০০">৩৪.৩%</td><td class="num" data-label="২০০৫">২৫.১%</td><td class="num" data-label="২০১০">১৭.৬%</td><td class="num" data-label="২০১৬">১২.৯%</td><td class="num" data-label="২০২২">৫.৬%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — দারিদ্র্য ও বৈষম্য</div>
+          <ul class="clean-list">
+            <li>CBN পদ্ধতিতে দৈনিক খাদ্যমানের ভিত্তি ২,১২২ কিলোক্যালরি।</li>
+            <li>২০১৬-তে সর্বোচ্চ দারিদ্র্য ছিল রংপুরে (৪৭.২%), আর ২০২২-এ সর্বোচ্চ বরিশালে (২৬.৯%)।</li>
+            <li>২০১৬ থেকে ২০২২-এ দারিদ্র্যের হার বেড়েছে তিনটি বিভাগে: বরিশাল, ঢাকা ও সিলেট।</li>
+            <li>দারিদ্র্য কমলেও আয়ের গিনি সহগ ০.৪৮২ থেকে বেড়ে ০.৪৯৯ হওয়ায় আয়বৈষম্য বৃদ্ধি পেয়েছে।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: তিন দশকে দারিদ্র্য ৫৬.৭% থেকে ১৮.৭%-এ নামলেও আয়ের গিনি সহগ ০.৪৯৯-এ পৌঁছে বৈষম্য বাড়ার ইঙ্গিত দিচ্ছে।</div>
+      </div>
+
+      <!-- TAB 3: FIVE-YEAR PLANS & STRATEGIC FRAMEWORK -->
+      <div id="tab-fiveyear" class="tab-panel">
+        <p class="intro-para">
+          পাঁচ বছর মেয়াদি উন্নয়ন পরিকল্পনার ধারণা আসে সোভিয়েত ইউনিয়ন থেকে (১৯২৮ সালে জোসেফ স্তালিন চালু করেন)। বাংলাদেশ মিশ্র অর্থনীতির দেশ হিসেবে স্বাধীনতার পর থেকে ৮টি পঞ্চবার্ষিক ও ১টি দ্বিবার্ষিক পরিকল্পনা বাস্তবায়ন করেছে।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3 class="section-subhead">পরিকল্পনার মূল মাইলফলক</h3>
+            <ul class="clean-list">
+              <li><strong>১ম পঞ্চবার্ষিক (১৯৭৩–৭৮):</strong> যুদ্ধ-পরবর্তী পুনর্গঠন; পরিকল্পনা কমিশনের ডেপুটি চেয়ারম্যান অধ্যাপক নুরুল ইসলাম।</li>
+              <li><strong>দ্বিবার্ষিক পরিকল্পনা (১৯৭৮–৮০):</strong> একমাত্র দুই বছরের পরিকল্পনা; পঞ্চবার্ষিকের হিসাবে ধরা হয় না।</li>
+              <li><strong>বিরতি ও PRSP যুগ:</strong> ১৯৯৫–৯৭ কোনো পরিকল্পনা ছিল না; এরপর ২০০৩–২০১১ মেয়াদে দারিদ্র্য বিমোচন কৌশলপত্র (PRSP: অন্তর্বর্তী ২০০৩, পূর্ণ ২০০৫, দ্বিতীয় ২০০৯–১১)।</li>
+              <li><strong>সপ্তম (২০১৬–২০):</strong> প্রথম পরিকল্পনা যাতে SDG যুক্ত হয়।</li>
+              <li><strong>অষ্টম (জুলাই ২০২০–জুন ২০২৫):</strong> সর্বশেষ পঞ্চবার্ষিক; প্রবৃদ্ধি লক্ষ্য ৮.৫১%, দারিদ্র্য ১৫.৬% ও অতিদারিদ্র্য ৭.৪%।</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="section-subhead">নতুন পাঁচ বছর মেয়াদি কৌশলগত কাঠামো (২০২৬–৩১)</h3>
+            <p>অষ্টমের পর নবম পঞ্চবার্ষিক নেওয়া হয়নি। ১৮ মে ২০২৬ এনইসিতে অনুমোদিত এবং ১৯ আগস্ট ২০২৬ মোড়ক উন্মোচিত <em>"Five Year Strategic Framework for Reform and Development (July 2026 – June 2031)"</em> একটি বার্ষিক হালনাগাদযোগ্য "জীবন্ত দলিল" (সহায়ক খণ্ড: Strategic Action Matrix)।</p>
+            <ul class="clean-list">
+              <li><strong>তিন ধাপ (বাজেটের 3R কৌশল):</strong> ১ম–২য় বছর পুনরুদ্ধার, ৩য় বছর পুনঃপ্রতিষ্ঠা ও উত্তরণ, শেষ ২ বছর পুনর্গঠন ও গতি।</li>
+              <li><strong>লক্ষ্য:</strong> ২০৩০-এর মধ্যে ১ কোটি কর্মসংস্থান, ২০৩৪-এ ১ ট্রিলিয়ন ডলারের অর্থনীতি, ২০২৯–৩০-এ রাজস্ব-জিডিপি অনুপাত ১১%।</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">পঞ্চবার্ষিক ও কৌশলগত পরিকল্পনার পূর্ণ তালিকা (১৯৭৩–২০৩১)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>পরিকল্পনা</th><th>মেয়াদ</th><th>মূল প্রতিপাদ্য / বৈশিষ্ট্য</th></tr></thead>
+            <tbody>
+              <tr><td data-label="পরিকল্পনা">প্রথম পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">১৯৭৩–১৯৭৮</td><td data-label="বৈশিষ্ট্য">যুদ্ধ-পরবর্তী পুনর্গঠন; রাষ্ট্রায়ত্ত খাতের প্রাধান্য</td></tr>
+              <tr><td data-label="পরিকল্পনা">দ্বিবার্ষিক পরিকল্পনা</td><td class="num" data-label="মেয়াদ">১৯৭৮–১৯৮০</td><td data-label="বৈশিষ্ট্য">দেশের একমাত্র দুই বছরের পরিকল্পনা</td></tr>
+              <tr><td data-label="পরিকল্পনা">দ্বিতীয় পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">১৯৮০–১৯৮৫</td><td data-label="বৈশিষ্ট্য">খাদ্যে স্বয়ংসম্পূর্ণতা ও গ্রামীণ উন্নয়ন</td></tr>
+              <tr><td data-label="পরিকল্পনা">তৃতীয় পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">১৯৮৫–১৯৯০</td><td data-label="বৈশিষ্ট্য">বেসরকারি খাত ও বিরাষ্ট্রীয়করণে জোর</td></tr>
+              <tr><td data-label="পরিকল্পনা">চতুর্থ পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">১৯৯০–১৯৯৫</td><td data-label="বৈশিষ্ট্য">১৯৯১-এ মুক্তবাজার অর্থনীতি; এরপর ১৯৯৫–৯৭ বিরতি</td></tr>
+              <tr><td data-label="পরিকল্পনা">পঞ্চম পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">১৯৯৭–২০০২</td><td data-label="বৈশিষ্ট্য">এরপর PRSP যুগ (২০০৩–২০১১)</td></tr>
+              <tr><td data-label="পরিকল্পনা">ষষ্ঠ পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">অর্থবছর ২০১১–২০১৫</td><td data-label="বৈশিষ্ট্য">Accelerating Growth and Reducing Poverty; ১ম প্রেক্ষিতের প্রথম ধাপ</td></tr>
+              <tr><td data-label="পরিকল্পনা">সপ্তম পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">অর্থবছর ২০১৬–২০২০</td><td data-label="বৈশিষ্ট্য">Accelerating Growth, Empowering Citizens; প্রথম SDG যুক্ত</td></tr>
+              <tr><td data-label="পরিকল্পনা">অষ্টম পঞ্চবার্ষিক</td><td class="num" data-label="মেয়াদ">জুলাই ২০২০–জুন ২০২৫</td><td data-label="বৈশিষ্ট্য">Promoting Prosperity, Fostering Inclusiveness; রূপকল্প ২০৪১-এর প্রথম ধাপ</td></tr>
+              <tr><td data-label="পরিকল্পনা">কৌশলগত কাঠামো</td><td class="num" data-label="মেয়াদ">জুলাই ২০২৬–জুন ২০৩১</td><td data-label="বৈশিষ্ট্য">সংস্কার ও উন্নয়ন; এনইসি অনুমোদন ১৮ মে ২০২৬, উন্মোচন ১৯ আগস্ট ২০২৬</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — পঞ্চবার্ষিক পরিকল্পনা</div>
+          <ul class="clean-list">
+            <li>৪৫তম বিসিএস: বাংলাদেশে মোট ৮টি পঞ্চবার্ষিক পরিকল্পনা বাস্তবায়িত হয়েছে (দ্বিবার্ষিক ১টি)।</li>
+            <li>অষ্টম পঞ্চবার্ষিক পরিকল্পনার মেয়াদ জুলাই ২০২০ থেকে জুন ২০২৫ (অনেক অপশনে জুন–জুলাই উল্টে দিয়ে ফাঁদ পাতা হয়)।</li>
+            <li>অষ্টমের পর নবম পঞ্চবার্ষিক নয়, ২০২৬–৩১ মেয়াদি "পাঁচ বছর মেয়াদি কৌশলগত কাঠামো" গৃহীত হয়েছে।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: ১৯৭৩ থেকে ২০২৫ পর্যন্ত ৮টি পঞ্চবার্ষিক ও ১টি দ্বিবার্ষিক পরিকল্পনার পর ২০২৬–৩১ মেয়াদে নমনীয় কৌশলগত কাঠামোর যুগ শুরু হয়েছে।</div>
+      </div>
+
+      <!-- TAB 4: LONG-TERM, DELTA PLAN & SDG -->
+      <div id="tab-longterm" class="tab-panel">
+        <p class="intro-para">
+          মধ্যমেয়াদি ৫ বছরের পরিকল্পনার পাশাপাশি রাষ্ট্র ২০ বছর মেয়াদি দুটি প্রেক্ষিত পরিকল্পনা, ১০০ বছর মেয়াদি বদ্বীপ পরিকল্পনা ২১০০ এবং জাতিসংঘের ১৫ বছর মেয়াদি টেকসই উন্নয়ন অভীষ্ট (SDG) অনুসরণ করে।
+        </p>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>প্রেক্ষিত পরিকল্পনা (২০১০–২১ ও ২০২১–৪১) এবং বদ্বীপ পরিকল্পনা ২১০০</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul class="clean-list">
+                <li><strong>প্রথম প্রেক্ষিত পরিকল্পনা (২০১০–২০২১):</strong> "রূপকল্প ২০২১" বাস্তবায়নের রূপরেখা (৬ষ্ঠ ও ৭ম পঞ্চবার্ষিক); বাংলাদেশ ২০১৫ সালে বিশ্বব্যাংকের নিম্ন-মধ্যম আয়ের দেশ হয়।</li>
+                <li><strong>দ্বিতীয় প্রেক্ষিত পরিকল্পনা (২০২১–২০৪১):</strong> "রূপকল্প ২০৪১"—২০৩১ সালে উচ্চ-মধ্যম আয়ের দেশ ও অতিদারিদ্র্য দূর, আর ২০৪১ সালে উন্নত (উচ্চ আয়ের) দেশ, দারিদ্র্য ৩%-এর নিচে ও গড় আয়ু ৮০ বছর।</li>
+                <li><strong>বাংলাদেশ বদ্বীপ পরিকল্পনা ২১০০:</strong> ৪ সেপ্টেম্বর ২০১৮ এনইসিতে অনুমোদিত; নেদারল্যান্ডসের সহায়তায় জিইডি প্রণীত ১০০ বছরের পানি-জমি-জলবায়ু পরিকল্পনা। ধাপ তিনটি: স্বল্পমেয়াদি ২০৩০, মধ্যমেয়াদি ২০৫০, দীর্ঘমেয়াদি ২১০০। প্রথম ধাপে ৮০টি প্রকল্প (৬৫ অবকাঠামো, ১৫ প্রাতিষ্ঠানিক), ব্যয় প্রায় ৩,৭০০ কোটি ডলার (প্রতি বছর জিডিপির ~২.৫% বিনিয়োগ)।</li>
+              </ul>
+              <p><strong>বদ্বীপ পরিকল্পনার উচ্চতর ৩ লক্ষ্য:</strong> (১) ২০৩০-এর মধ্যে অতিদারিদ্র্য দূর, (২) ২০৩০-এর মধ্যে উচ্চ-মধ্যম আয়ের দেশ, (৩) ২০৪১-এর পরে সমৃদ্ধ দেশ।</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>টেকসই উন্নয়ন অভীষ্ট (SDG: ২০১৬–২০৩০) ও ১৭ অভীষ্ট</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>২৫ সেপ্টেম্বর ২০১৫ জাতিসংঘে গৃহীত, কার্যকর ১ জানুয়ারি ২০১৬ ও মেয়াদ ৩১ ডিসেম্বর ২০৩০। এর আগে ছিল MDG (২০০০–২০১৫, ৮টি লক্ষ্য; শিশুমৃত্যু কমানোয় বাংলাদেশ ২০১০-এ জাতিসংঘের MDG পুরস্কার পায়)। SDG-তে <strong>১৭টি অভীষ্ট, ১৬৯টি লক্ষ্যমাত্রা ও ২৩১টি স্বতন্ত্র সূচক</strong> রয়েছে। মূলনীতি: "কাউকে পিছনে ফেলে নয়"। বাংলাদেশে সমন্বয় করে জিইডি।</p>
+              <ol class="clean-list num">
+                <li>দারিদ্র্য বিলোপ</li><li>ক্ষুধামুক্তি</li><li>সুস্বাস্থ্য ও কল্যাণ</li><li>মানসম্মত শিক্ষা</li>
+                <li>লিঙ্গসমতা</li><li>নিরাপদ পানি ও স্যানিটেশন</li><li>সাশ্রয়ী ও দূষণমুক্ত জ্বালানি</li><li>শোভন কাজ ও অর্থনৈতিক প্রবৃদ্ধি</li>
+                <li>শিল্প, উদ্ভাবন ও অবকাঠামো</li><li>অসমতা হ্রাস (গিনি সহগ)</li><li>টেকসই নগর ও জনপদ</li><li>পরিমিত ভোগ ও উৎপাদন</li>
+                <li>জলবায়ু কার্যক্রম</li><li>জলজ জীবন (ব্লু ইকোনমি)</li><li>স্থলজ জীবন</li><li>শান্তি, ন্যায়বিচার ও শক্তিশালী প্রতিষ্ঠান</li>
+                <li>অভীষ্ট অর্জনে অংশীদারত্ব</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">বদ্বীপ পরিকল্পনা ২১০০-এর ৬টি হটস্পট ও ঝুঁকিমুক্ত জেলা</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>হটস্পট</th><th>জেলা ও আয়তন</th><th>প্রধান ঝুঁকি ও করণীয়</th></tr></thead>
+            <tbody>
+              <tr><td data-label="হটস্পট">নদী অঞ্চল ও মোহনা</td><td class="num" data-label="জেলা ও আয়তন">২৯ জেলা • ৩৫,২০৪ বর্গকিমি</td><td data-label="ঝুঁকি">সবচেয়ে বড় হটস্পট; নদীভাঙন, বন্যা, চর; নদী খনন ও তীর রক্ষা</td></tr>
+              <tr><td data-label="হটস্পট">উপকূলীয় অঞ্চল</td><td class="num" data-label="জেলা ও আয়তন">১৯ জেলা • ২৭,৭৩৮ বর্গকিমি</td><td data-label="ঝুঁকি">ঘূর্ণিঝড়, জলোচ্ছ্বাস, লবণাক্ততা; বাঁধ-পোল্ডার মেরামত ও বনায়ন</td></tr>
+              <tr><td data-label="হটস্পট">বরেন্দ্র ও খরাপ্রবণ অঞ্চল</td><td class="num" data-label="জেলা ও আয়তন">১৮ জেলা • ২২,৮৪৮ বর্গকিমি</td><td data-label="ঝুঁকি">খরা ও ভূগর্ভস্থ পানি হ্রাস; ভূ-উপরিস্থ পানি সংরক্ষণ ও সাশ্রয়ী সেচ</td></tr>
+              <tr><td data-label="হটস্পট">নগর অঞ্চল</td><td class="num" data-label="জেলা ও আয়তন">৭ জেলা • ১৯,৮২৩ বর্গকিমি</td><td data-label="ঝুঁকি">জলাবদ্ধতা, পানি ও বর্জ্য ব্যবস্থাপনা (বিভাগীয় শহর)</td></tr>
+              <tr><td data-label="হটস্পট">হাওর ও আকস্মিক বন্যাপ্রবণ</td><td class="num" data-label="জেলা ও আয়তন">৭ জেলা • ১৬,৫৭৪ বর্গকিমি</td><td data-label="ঝুঁকি">এপ্রিলের পাহাড়ি ঢলে বোরো ধান নষ্ট; ডুবন্ত বাঁধ ও আগাম জাত</td></tr>
+              <tr><td data-label="হটস্পট">পার্বত্য চট্টগ্রাম</td><td class="num" data-label="জেলা ও আয়তন">৩ জেলা • ১৩,২৯৫ বর্গকিমি</td><td data-label="ঝুঁকি">সবচেয়ে ছোট হটস্পট; ভূমিধস, পানির সংকট ও বন উজাড়</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="stat-note"><strong>তুলনামূলক কম ঝুঁকির ৬ জেলা (কোনো হটস্পটে নেই):</strong> গাজীপুর, ঝিনাইদহ, মাগুরা, ময়মনসিংহ, নীলফামারী, শেরপুর।</p>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — প্রেক্ষিত, বদ্বীপ ও SDG</div>
+          <ul class="clean-list">
+            <li>বদ্বীপ পরিকল্পনা ২১০০ অনুমোদিত হয় ৪ সেপ্টেম্বর ২০১৮; সহযোগী দেশ নেদারল্যান্ডস; হটস্পট ৬টি।</li>
+            <li>আয়তনে ও জেলায় বড় হটস্পট "নদী অঞ্চল ও মোহনা" (২৯ জেলা), ছোট "পার্বত্য চট্টগ্রাম" (৩ জেলা)।</li>
+            <li>SDG কার্যকর মেয়াদ <strong>২০১৬–২০৩০</strong> (২০১৫–৩০ অপশনটি গ্রহণের সাল ধরে তৈরি ফাঁদ)।</li>
+            <li>SDG-তে ১৭টি অভীষ্ট, ১৬৯টি লক্ষ্যমাত্রা ও ২৩১টি স্বতন্ত্র সূচক।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: ২০ বছরের রূপকল্প ২০৪১, ১০০ বছরের বদ্বীপ পরিকল্পনা (৬ হটস্পট) এবং ১৫ বছরের SDG (২০১৬–৩০) দীর্ঘমেয়াদি উন্নয়নের মূল স্তম্ভ।</div>
+      </div>
+
+      <!-- TAB 5: INSTITUTIONS -->
+      <div id="tab-institutions" class="tab-panel">
+        <p class="intro-para">
+          বাংলাদেশের উন্নয়ন চক্র চলে সমন্বিত প্রাতিষ্ঠানিক কাঠামোয়: বিবিএস তথ্য দেয়, জিইডি পরিকল্পনা লেখে, এনইসি নীতি ও এডিপি অনুমোদন করে, একনেক বড় প্রকল্প পাস করে এবং IMED বাস্তবায়ন তদারকি করে।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3 class="section-subhead">পরিকল্পনা কমিশন ও জিইডি</h3>
+            <p>গঠিত <strong>৩১ জানুয়ারি ১৯৭২</strong>। চেয়ারপারসন প্রধানমন্ত্রী, ভাইস চেয়ারপারসন পরিকল্পনামন্ত্রী (অর্থ ও পরিকল্পনামন্ত্রী আমীর খসরু মাহমুদ চৌধুরী; পরিকল্পনা প্রতিমন্ত্রী জোনায়েদ সাকি); সদস্যরা সচিব পদমর্যাদার। প্রথম ডেপুটি চেয়ারম্যান ছিলেন অধ্যাপক নুরুল ইসলাম। এর <strong>৬টি বিভাগ</strong>, যার মধ্যে সাধারণ অর্থনীতি বিভাগ (জিইডি) পঞ্চবার্ষিক, প্রেক্ষিত, বদ্বীপ ও SDG সমন্বয় করে এবং কার্যক্রম বিভাগ এডিপির খসড়া করে।</p>
+          </div>
+          <div class="card">
+            <h3 class="section-subhead">পরিকল্পনা মন্ত্রণালয় ও গবেষণা সংস্থা</h3>
+            <p>এর অধীনে <strong>৩টি বিভাগ</strong>: (১) পরিকল্পনা বিভাগ (কমিশনের সচিবালয়), (২) বাস্তবায়ন পরিবীক্ষণ ও মূল্যায়ন বিভাগ (IMED — প্রকল্প তদারকি), (৩) পরিসংখ্যান ও তথ্য ব্যবস্থাপনা বিভাগ (SID — যার অধীনে বিবিএস, প্রতিষ্ঠা ১৯৭৪ ও পরিসংখ্যান আইন ২০১৩)। গবেষণা ও প্রশিক্ষণ সংস্থা: BIDS (১৯৫৭) ও NAPD (১৯৮০)।</p>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">এনইসি (NEC) বনাম একনেক (ECNEC) তুলনা</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>প্রতিষ্ঠান</th><th>সভাপতি ও সদস্য</th><th>মূল দায়িত্ব ও অনুমোদনের সীমা</th></tr></thead>
+            <tbody>
+              <tr><td data-label="প্রতিষ্ঠান">জাতীয় অর্থনৈতিক পরিষদ (NEC)</td><td data-label="গঠন">সভাপতি প্রধানমন্ত্রী; সদস্য মন্ত্রিসভার সকল সদস্য</td><td data-label="কাজ">দেশের সর্বোচ্চ অর্থনৈতিক নীতিনির্ধারণী ফোরাম; পঞ্চবার্ষিক ও দীর্ঘমেয়াদি পরিকল্পনা, এডিপি ও আরএডিপি চূড়ান্ত অনুমোদন (প্রতিষ্ঠা ১৯৮২)</td></tr>
+              <tr><td data-label="প্রতিষ্ঠান">একনেক (ECNEC)</td><td data-label="গঠন">সভাপতি প্রধানমন্ত্রী; সদস্য নির্দিষ্ট কয়েকজন মন্ত্রী</td><td data-label="কাজ"><strong>৫০ কোটি টাকার বেশি</strong> ব্যয়ের সরকারি উন্নয়ন প্রকল্প অনুমোদন; ৫০ কোটি টাকা পর্যন্ত অনুমোদন দেন পরিকল্পনামন্ত্রী</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — প্রতিষ্ঠান ও ক্ষমতা</div>
+          <ul class="clean-list">
+            <li>৪৩তম বিসিএস: একনেক (ECNEC)-এর প্রধান/সভাপতি প্রধানমন্ত্রী।</li>
+            <li>৪০ কোটি টাকার প্রকল্প অনুমোদন করেন পরিকল্পনামন্ত্রী; ৫০ কোটি টাকার বেশি হলে একনেক।</li>
+            <li>এডিপি চূড়ান্ত অনুমোদন দেয় এনইসি (NEC), আর এডিপির খসড়া করে কার্যক্রম বিভাগ।</li>
+            <li>বিবিএস গঠিত হয় ১৯৭৪ সালে এবং এটি SID-এর অধীনে কাজ করে।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: পরিকল্পনা লেখে জিইডি, এডিপি ও নীতি অনুমোদন করে এনইসি, ৫০ কোটির বেশি প্রকল্প পাস করে একনেক এবং তদারকি করে IMED।</div>
+      </div>
+
+      <!-- TAB 6: NATIONAL INCOME & ECONOMIC REVIEW -->
+      <div id="tab-natinc" class="tab-panel">
+        <p class="intro-para">
+          বাংলাদেশ অর্থনৈতিক সমীক্ষা (Bangladesh Economic Review) অর্থ মন্ত্রণালয়ের অর্থ বিভাগের বার্ষিক প্রকাশনা, যেখানে বিগত অর্থবছরের অর্থনৈতিক অর্জন পর্যালোচনা করা হয়। সর্বশেষ প্রকাশিত "অর্থনৈতিক সমীক্ষা ২০২৫" মূলত ২০২৪–২৫ অর্থবছরের তথ্য ধারণ করে এবং এতে ১৫টি অধ্যায় রয়েছে (৬ সামষ্টিক, ৫ খাতভিত্তিক, ৪ অগ্রাধিকারপ্রাপ্ত বিষয়)।
+        </p>
+
+        <div class="accordion-group">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>জাতীয় আয় পরিমাপের মূল ধারণা: GDP, GNI, GNP, NNP ও মূল্যস্ফীতি</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <ul class="clean-list">
+                <li><strong>GDP (মোট দেশজ উৎপাদন):</strong> দেশের ভৌগোলিক সীমার ভেতরে (দেশি + বিদেশির) উৎপাদিত চূড়ান্ত পণ্য ও সেবার বাজারমূল্য। বিবিএস ৩টি বৃহৎ খাতের (কৃষি, শিল্প, সেবা) অধীনে ১৯টি উপখাতের মূল্য সংযোজন যোগ করে GDP হিসাব করে।</li>
+                <li><strong>GNP / GNI:</strong> নাগরিকত্ব গুরুত্বপূর্ণ (দেশে + বিদেশে নাগরিকদের উৎপাদন)। <code>GNI = GDP + বিদেশ থেকে নিট উপাদান আয় (প্রধানত রেমিট্যান্স)</code>। রেমিট্যান্সের কারণে বাংলাদেশের মাথাপিছু GNI মাথাপিছু GDP-র চেয়ে বেশি।</li>
+                <li><strong>NNP:</strong> GNP থেকে যন্ত্রপাতির ক্ষয় বা অবচয় (Depreciation) বাদ দিলে NNP পাওয়া যায়।</li>
+                <li><strong>Nominal বনাম Real GDP:</strong> চলতি বাজারমূল্যে Nominal GDP; ভিত্তিবছরের স্থির মূল্যে Real GDP। <code>GDP Deflator = (Nominal GDP ÷ Real GDP) × ১০০</code>।</li>
+                <li><strong>জাতীয় আয় পরিমাপের ৩ পদ্ধতি:</strong> উৎপাদন/সংযোজিত মূল্য পদ্ধতি, আয় পদ্ধতি (খাজনা+মজুরি+সুদ+মুনাফা), ব্যয় পদ্ধতি (ভোগ+বিনিয়োগ+সরকারি ব্যয়+[রপ্তানি−আমদানি])।</li>
+                <li><strong>মূল্যস্ফীতির ধরন:</strong> Inflation = দাম দ্রুত বাড়ছে; Disinflation = দাম বৃদ্ধির হার কমছে; Deflation = দাম কমছে; Stagflation = অধিক বেকারত্ব ও মূল্যস্ফীতির সমন্বয়। মূল্যস্ফীতি নিয়ন্ত্রণে বাংলাদেশ ব্যাংক নীতি সুদহার ১০% করেছে।</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button type="button" class="accordion-trigger" onclick="toggleAccordion(this)">
+              <span>জিডিপি ও শ্রমশক্তিতে ৩ বৃহৎ খাত (আয়ে সেবা, কাজে কৃষি)</span>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="accordion-body">
+              <p>সমীক্ষা ২০২৫ (২০২৪–২৫) অনুযায়ী জিডিপিতে অবদান ও শ্রমশক্তি জরিপ ২০২৪ অনুযায়ী কর্মসংস্থানের অংশ:</p>
+              <ul class="clean-list">
+                <li><strong>কৃষি খাত:</strong> জিডিপিতে অবদান <strong>১০.৯৪%</strong>, কিন্তু শ্রমশক্তিতে অংশ <strong>৪৪.৬৭%</strong> (কাজ বেশি, উৎপাদনশীলতা কম)।</li>
+                <li><strong>শিল্প খাত:</strong> জিডিপিতে অবদান <strong>৩৭.৪৪%</strong> (সবচেয়ে বড় উপখাত ম্যানুফ্যাকচারিং ২৪.৯৯%), শ্রমশক্তিতে অংশ <strong>১৭.৩৭%</strong>।</li>
+                <li><strong>সেবা খাত:</strong> জিডিপিতে সর্বোচ্চ অবদান <strong>৫১.৬২%</strong> (পাইকারি-খুচরা বাণিজ্য ১৫.৫১%), শ্রমশক্তিতে অংশ <strong>৩৭.৯৬%</strong>।</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">অর্থনৈতিক সূচকের ড্যাশবোর্ড: সমীক্ষা ২০২৪, ২০২৫ ও সর্বশেষ (২০২৫–২৬)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>সূচক</th><th>সমীক্ষা ২০২৪</th><th>সমীক্ষা ২০২৫ (২০২৪–২৫)</th><th>সর্বশেষ (২০২৫–২৬ / বিবিএস)</th></tr></thead>
+            <tbody>
+              <tr><td data-label="সূচক">জিডিপি প্রবৃদ্ধি (স্থির মূল্য)</td><td class="num" data-label="২০২৪">৫.৮২% (চূড়ান্ত ৪.২২%)</td><td class="num" data-label="২০২৫">৩.৯৭% (চূড়ান্ত ৩.৪৯%)</td><td class="num" data-label="সর্বশেষ">৪.১৪%</td></tr>
+              <tr><td data-label="সূচক">মাথাপিছু জাতীয় আয় (GNI)</td><td class="num" data-label="২০২৪">২,৭৮৪ ডলার</td><td class="num" data-label="২০২৫">২,৮২০ ডলার</td><td class="num" data-label="সর্বশেষ">৩,০২০ ডলার (৩,৬৮,৮৭৩ টাকা)</td></tr>
+              <tr><td data-label="সূচক">মাথাপিছু জিডিপি</td><td class="num" data-label="২০২৪">২,৬৭৫ ডলার</td><td class="num" data-label="২০২৫">২,৬৭১ ডলার</td><td class="num" data-label="সর্বশেষ">২,৮৬৬ ডলার</td></tr>
+              <tr><td data-label="সূচক">জিডিপির আকার (চলতি মূল্য)</td><td data-label="২০২৪">—</td><td class="num" data-label="২০২৫">৫৫,৫২,৭৫৩ কোটি টাকা (৪৬২ বি. ডলার)</td><td class="num" data-label="সর্বশেষ">৬১,২০,২০৯ কোটি টাকা (~৫০১ বি. ডলার)</td></tr>
+              <tr><td data-label="সূচক">খাত অবদান (কৃষি/শিল্প/সেবা)</td><td class="num" data-label="২০২৪">১১.০২ / ৩৭.৯৫ / ৫১.০৪%</td><td class="num" data-label="২০২৫">১০.৯৪ / ৩৭.৪৪ / ৫১.৬২%</td><td class="num" data-label="সর্বশেষ">১০.৯২ / ৩৬.৯৮ / ৫২.০৯%</td></tr>
+              <tr><td data-label="সূচক">মূল্যস্ফীতি</td><td class="num" data-label="২০২৪">৯.৭৪% (গড়)</td><td class="num" data-label="২০২৫">৮.৪৮% (জুন ২০২৫, পয়েন্ট-টু-পয়েন্ট)</td><td class="num" data-label="সর্বশেষ">৮.৬৮% (২০২৫–২৬ গড়)</td></tr>
+              <tr><td data-label="সূচক">মোট বিনিয়োগ (জিডিপির %)</td><td class="num" data-label="২০২৪">৩০.৯৮% (সরকারি ৭.৪৭, বেস. ২৩.৫১)</td><td class="num" data-label="২০২৫">২৯.৩৮% (সরকারি ৬.৯০, বেস. ২২.৪৮)</td><td class="num" data-label="সর্বশেষ">বেসরকারি ২১.৫৩%</td></tr>
+              <tr><td data-label="সূচক">রেমিট্যান্স ও রপ্তানি (ইপিবি)</td><td data-label="২০২৪">—</td><td class="num" data-label="২০২৫">রেমিট্যান্স ৩০.৩৩ বি. / রপ্তানি ৪৮.৩ বি. ডলার</td><td class="num" data-label="সর্বশেষ">রেমিট্যান্স ৩৫.৫৬ বি. / রপ্তানি ৪৮.০০ বি. ডলার</td></tr>
+              <tr><td data-label="সূচক">বৈদেশিক মুদ্রার রিজার্ভ ও ব্যাংক</td><td data-label="২০২৪">৬১টি তফসিলি ব্যাংক</td><td class="num" data-label="২০২৫">৩১.৭২ বি. ডলার (গ্রস); ৬১টি ব্যাংক</td><td class="num" data-label="সর্বশেষ">৩৭.৫৮ বি. (গ্রস); BPM6: ৩২.৯৩ বি. ডলার</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — অর্থনৈতিক সমীক্ষা</div>
+          <ul class="clean-list">
+            <li>বাংলাদেশ অর্থনৈতিক সমীক্ষা প্রণয়ন ও প্রকাশ করে <strong>অর্থ মন্ত্রণালয়ের অর্থ বিভাগ</strong> (বিবিএস বা পরিকল্পনা কমিশন নয়)।</li>
+            <li>সমীক্ষা ২০২৫ মানে ২০২৪–২৫ অর্থবছরের তথ্য (এক বছর পিছিয়ে)।</li>
+            <li>বৈদেশিক মুদ্রা অর্জনে প্রধান খাত তৈরি পোশাক; শীর্ষ বাজার যুক্তরাষ্ট্র; আমদানির শীর্ষ উৎস চীন।</li>
+            <li>জাতীয় সঞ্চয় (২৯.০১%) দেশজ সঞ্চয়ের (২৩.২৫%) চেয়ে বেশি এবং মাথাপিছু GNI মাথাপিছু GDP-র চেয়ে বেশি—প্রবাসী রেমিট্যান্সের কারণে।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: জিডিপিতে সেবার অংশ (৫১.৬২%) ও কর্মসংস্থানে কৃষি (৪৪.৬৭%) শীর্ষে; প্রবাসী আয়ের কারণে জাতীয় আয় ও সঞ্চয় দেশজ আয়-সঞ্চয়ের চেয়ে বেশি।</div>
+      </div>
+
+      <!-- TAB 7: NATIONAL BUDGET 2026-27 -->
+      <div id="tab-budget" class="tab-panel">
+        <p class="intro-para">
+          "বাজেট" শব্দটি এসেছে ফরাসি <em>Bougette</em> (ছোট চামড়ার থলে) থেকে। বাংলাদেশের সংবিধানে "বাজেট" শব্দটি নেই; অনুচ্ছেদ ৮৭ অনুযায়ী এর সাংবিধানিক নাম <strong>"বার্ষিক আর্থিক বিবৃতি" (Annual Financial Statement)</strong> এবং অনুচ্ছেদ ১৫২ অনুযায়ী অর্থবছর ১ জুলাই–৩০ জুন (১৭ আগস্ট ২০২৬ মন্ত্রিসভার সিদ্ধান্ত অনুযায়ী ২০২৮–২৯ থেকে ১ এপ্রিল–৩১ মার্চ করার প্রস্তাব গৃহীত হয়েছে)।
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3 class="section-subhead">বাজেটের ইতিহাস ও সাংবিধানিক ধাপ</h3>
+            <ul class="clean-list">
+              <li><strong>প্রথম বাজেট (১৯৭২–৭৩):</strong> ৩০ জুন ১৯৭২ তাজউদ্দীন আহমদ উপস্থাপন করেন; আকার ৭৮৬ কোটি টাকা (রাজস্ব ২৮৫ + উন্নয়ন ৫০১)।</li>
+              <li><strong>সর্বোচ্চ বাজেট উপস্থাপক:</strong> এম. সাইফুর রহমান (১২টি) ও আবুল মাল আবদুল মুহিত (১২টি)।</li>
+              <li><strong>অনুচ্ছেদ ৮৭–৯২:</strong> ৮৭ বার্ষিক আর্থিক বিবৃতি পেশ → ৮৮ দায়মুক্ত ব্যয় → ৮৯ মঞ্জুরি দাবি → ৯০ নির্দিষ্টকরণ বিল → ৯১ সম্পূরক বাজেট → ৯২ Vote on Account (৬০ দিন) → ৯৩(৩) সংসদ না থাকলে অধ্যাদেশ।</li>
+              <li><strong>আইন:</strong> সরকারি অর্থ ও বাজেট ব্যবস্থা আইন, ২০০৯।</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="section-subhead">রাজস্ব, কর ও এডিপি (ADP)</h3>
+            <ul class="clean-list">
+              <li><strong>জাতীয় রাজস্ব বোর্ড (NBR):</strong> গঠিত ১৯৭২ সালে; স্লোগান "উন্নয়নের অক্সিজেন রাজস্ব"; ভ্যাট হেল্পলাইন ১৬৫৫৫। কর রাজস্বের ক্রম: <strong>ভ্যাট &gt; আয়কর &gt; শুল্ক</strong>।</li>
+              <li><strong>প্রত্যক্ষ বনাম পরোক্ষ কর:</strong> প্রত্যক্ষ (আয়কর, ভূমিকর—বোঝা চাপানো যায় না); পরোক্ষ (ভ্যাট, আমদানি শুল্ক—অন্যের ওপর চাপানো যায়)।</li>
+              <li><strong>এডিপি ও আরএডিপি:</strong> খসড়া করে পরিকল্পনা কমিশনের কার্যক্রম বিভাগ, অনুমোদন দেয় এনইসি। এডিপিতে বছরের পর বছর শীর্ষ খাত <strong>পরিবহন ও যোগাযোগ</strong>।</li>
+              <li><strong>ঘাটতি বাজেট:</strong> বাংলাদেশের বাজেট বরাবরই ঘাটতি বাজেট; সহনীয় সীমা ধরা হয় জিডিপির ৫%।</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="section-subhead">৫৫তম জাতীয় বাজেট ২০২৬–২৭ এক নজরে (তুলনাসহ)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>বিষয়</th><th>২০২৫–২৬ (৫৪তম)</th><th>২০২৬–২৭ (৫৫তম, প্রস্তাবিত)</th></tr></thead>
+            <tbody>
+              <tr><td data-label="বিষয়">উপস্থাপক ও তারিখ</td><td data-label="২০২৫–২৬">ড. সালেহউদ্দিন আহমেদ (২ জুন ২০২৫, বিটিভি—অধ্যাদেশ)</td><td data-label="২০২৬–২৭">অর্থমন্ত্রী আমীর খসরু মাহমুদ চৌধুরী (১১ জুন ২০২৬, সংসদ)</td></tr>
+              <tr><td data-label="বিষয়">শিরোনাম</td><td data-label="২০২৫–২৬">বৈষম্যহীন ও টেকসই অর্থনৈতিক ব্যবস্থা গড়ার প্রত্যয়</td><td data-label="২০২৬–২৭">গণতান্ত্রিক, মানবিক ও অন্তর্ভুক্তিমূলক অর্থনীতির অভিযাত্রা</td></tr>
+              <tr><td data-label="বিষয়">বাজেটের মোট আকার</td><td class="num" data-label="২০২৫–২৬">৭,৯০,০০০ কোটি টাকা (সংশোধিত ৭,৮৮,০০০ কোটি)</td><td class="num" data-label="২০২৬–২৭">৯,৩৮,০০০ কোটি টাকা (জিডিপির ১৩.৭%)</td></tr>
+              <tr><td data-label="বিষয়">মোট রাজস্ব লক্ষ্য</td><td class="num" data-label="২০২৫–২৬">৫,৬৪,০০০ কোটি (এনবিআর ৪,৯৯,০০০ কোটি)</td><td class="num" data-label="২০২৬–২৭">৬,৯৫,০০০ কোটি (এনবিআর ৬,০৪,০০০; বহির্ভূত কর ২৫,০০০; কর-বহির্ভূত ৬৬,০০০)</td></tr>
+              <tr><td data-label="বিষয়">বাজেট ঘাটতি</td><td class="num" data-label="২০২৫–২৬">২,২৬,০০০ কোটি (জিডিপির ৩.৬%)</td><td class="num" data-label="২০২৬–২৭">২,৪৩,০০০ কোটি টাকা (জিডিপির ৩.৬%)</td></tr>
+              <tr><td data-label="বিষয়">এডিপি (ADP)</td><td class="num" data-label="২০২৫–২৬">২,৩০,০০০ কোটি (সংশোধিত ২,০০,০০০ কোটি)</td><td class="num" data-label="২০২৬–২৭">প্রায় ৩,০০,০০০ কোটি টাকা (জিডিপির ~৪.৪%)</td></tr>
+              <tr><td data-label="বিষয়">প্রবৃদ্ধি ও মূল্যস্ফীতি লক্ষ্য</td><td class="num" data-label="২০২৫–২৬">৫.৫% / ৬.৫%</td><td class="num" data-label="২০২৬–২৭">৬.৫% / ৭.৫%</td></tr>
+              <tr><td data-label="বিষয়">সাধারণ করমুক্ত আয়সীমা</td><td class="num" data-label="২০২৫–২৬">৩,৫০,০০০ টাকা</td><td class="num" data-label="২০২৬–২৭">৪,০০,০০০ টাকা</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="exam-callout">
+          <div class="exam-callout-title">পরীক্ষায় আসে — বাজেট ও সংবিধান</div>
+          <ul class="clean-list">
+            <li>জাতীয় বাজেট প্রস্তুতের মূল সমন্বয়ক অর্থ মন্ত্রণালয়ের <strong>অর্থ বিভাগ</strong>; সংসদে পেশ করেন অর্থমন্ত্রী ও পাস করে জাতীয় সংসদ।</li>
+            <li>অর্থবিল কি না সে বিষয়ে চূড়ান্ত সিদ্ধান্ত দেন স্পিকার (অনুচ্ছেদ ৮১(৩))।</li>
+            <li>২০২৬–২৭ বাজেট স্বাধীন বাংলাদেশের ৫৫তম (অন্তর্বর্তীকালীনসহ ৫৬তম) এবং সবচেয়ে বড় বাজেট (৯,৩৮,০০০ কোটি টাকা)।</li>
+            <li>উন্নয়ন ব্যয়ের অংশ ২৭.৩% থেকে ৩৩.৭%-এ উন্নীত করার পরিকল্পনা রয়েছে।</li>
+          </ul>
+        </div>
+        <div class="summary-line">মূল কথা: ৭৮৬ কোটি টাকায় শুরু হওয়া বাংলাদেশের বাজেট ১,১৯৩ গুণ বেড়ে ২০২৬–২৭ অর্থবছরে ৯,৩৮,০০০ কোটি টাকায় পৌঁছেছে।</div>
+      </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section id="sec-timeline" class="study-section section-block">
+      <h2 class="section-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        উন্নয়ন পরিকল্পনা, শুমারি ও বাজেটের সময়রেখা (১৯৭২–২১০০)
+      </h2>
+      <p class="intro-para">
+        স্বাধীনতা-পরবর্তী প্রতিষ্ঠান গঠন থেকে শুরু করে এক শতাব্দীর বদ্বীপ পরিকল্পনা ২১০০ পর্যন্ত গুরুত্বপূর্ণ সালসমূহ বিভাগ অনুযায়ী ফিল্টার করে দেখুন।
+      </p>
+      <div class="timeline-filter-row" role="group" aria-label="সময়রেখা ফিল্টার">
+        <button type="button" class="jump-chip active-chip" onclick="filterTimeline('all', this)">সব ঘটনা</button>
+        <button type="button" class="jump-chip" onclick="filterTimeline('plan', this)">পরিকল্পনা ও রূপকল্প</button>
+        <button type="button" class="jump-chip" onclick="filterTimeline('survey', this)">শুমারি ও প্রতিষ্ঠান</button>
+        <button type="button" class="jump-chip" onclick="filterTimeline('budget', this)">বাজেট ও বৈশ্বিক</button>
+      </div>
+      <div class="timeline-list" id="timelineContainer"></div>
+    </section>
+
+    <!-- LIVE SEARCH KEY-FACTS SECTION -->
+    <section id="sec-search" class="study-section section-block">
+      <h2 class="section-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        সমন্বিত মূল তথ্য সারণি ও তাৎক্ষণিক অনুসন্ধান
+      </h2>
+      <p class="intro-para">
+        সকল অধ্যায়ের গুরুত্বপূর্ণ সংখ্যা, সাল ও সংস্থার নাম একত্রে খুঁজুন। যেকোনো বাংলা বা ইংরেজি শব্দ (যেমন: বরিশাল, গিনি, একনেক, HIES, ৯,৩৮,০০০) লিখলেই তালিকা তাৎক্ষণিক ফিল্টার হবে।
+      </p>
+
+      <div class="search-controls">
+        <div class="field-group">
+          <label for="factSearchInput" class="field-label">তথ্য বা সংখ্যা অনুসন্ধান করুন</label>
+          <input type="search" id="factSearchInput" class="text-input" placeholder="যেমন: দারিদ্র্য, বদ্বীপ, ১৯৭২, মাথাপিছু, একনেক..." oninput="filterFacts()">
+        </div>
+        <div class="field-group">
+          <label for="factCategorySelect" class="field-label">অধ্যায় অনুযায়ী বাছাই</label>
+          <select id="factCategorySelect" class="select-input" onchange="filterFacts()">
+            <option value="all">সকল অধ্যায়</option>
+            <option value="জরিপ ও শুমারি">১. জরিপ ও শুমারি</option>
+            <option value="দারিদ্র্য ও বৈষম্য">২. দারিদ্র্য ও বৈষম্য</option>
+            <option value="পঞ্চবার্ষিক পরিকল্পনা">৩. পঞ্চবার্ষিক ও কৌশলগত</option>
+            <option value="প্রেক্ষিত, বদ্বীপ ও SDG">৪. প্রেক্ষিত, বদ্বীপ ও SDG</option>
+            <option value="পরিকল্পনার প্রতিষ্ঠান">৫. পরিকল্পনার প্রতিষ্ঠান</option>
+            <option value="জাতীয় আয় ও সমীক্ষা">৬. জাতীয় আয় ও সমীক্ষা</option>
+            <option value="জাতীয় বাজেট">৭. জাতীয় বাজেট</option>
+          </select>
+        </div>
+      </div>
+
+      <p class="stat-note" id="factCountStatus">মোট ৩৫টি মূল তথ্য প্রদর্শিত হচ্ছে</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>অধ্যায়</th><th>বিষয়</th><th>মূল তথ্য ও সংখ্যা</th></tr></thead>
+          <tbody id="factsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS SECTION -->
+    <section id="sec-flashcards" class="study-section section-block">
+      <h2 class="section-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M6 2h12"/></svg>
+        ফ্ল্যাশকার্ড অনুশীলন (প্রতি অধ্যায়ে ৩টি করে মোট ২১টি কার্ড)
+      </h2>
+      <p class="intro-para">
+        কার্ডের ওপর ক্লিক বা ট্যাপ করলে উত্তর ও ব্যাখ্যা উল্টে দেখা যাবে। অধ্যায় বেছে নিয়েও রিভিশন দেওয়া যাবে।
+      </p>
+
+      <div class="field-group" style="max-width: 340px; margin-bottom: var(--space-md);">
+        <label for="fcSectionFilter" class="field-label">ফ্ল্যাশকার্ড অধ্যায় নির্বাচন করুন</label>
+        <select id="fcSectionFilter" class="select-input" onchange="changeFlashcardSection(this.value)">
+          <option value="all">সকল অধ্যায় (২১টি কার্ড)</option>
+          <option value="১. জরিপ ও শুমারি">১. জরিপ ও শুমারি (৩টি)</option>
+          <option value="২. দারিদ্র্য ও বৈষম্য">২. দারিদ্র্য ও বৈষম্য (৩টি)</option>
+          <option value="৩. পঞ্চবার্ষিক পরিকল্পনা">৩. পঞ্চবার্ষিক ও কৌশলগত (৩টি)</option>
+          <option value="৪. প্রেক্ষিত, বদ্বীপ ও SDG">৪. প্রেক্ষিত, বদ্বীপ ও SDG (৩টি)</option>
+          <option value="৫. পরিকল্পনার প্রতিষ্ঠান">৫. পরিকল্পনার প্রতিষ্ঠান (৩টি)</option>
+          <option value="৬. জাতীয় আয় ও সমীক্ষা">৬. জাতীয় আয় ও সমীক্ষা (৩টি)</option>
+          <option value="৭. জাতীয় বাজেট">৭. জাতীয় বাজেট (৩টি)</option>
+        </select>
+      </div>
+
+      <div class="flashcard-stage">
+        <button type="button" class="flashcard" id="flashcardEl" onclick="flipFlashcard()" aria-label="ফ্ল্যাশকার্ড উল্টান">
+          <div class="flashcard-face flashcard-front">
+            <span class="fc-meta" id="fcFrontMeta">অধ্যায় • প্রশ্ন</span>
+            <div class="fc-text" id="fcFrontText">লোড হচ্ছে...</div>
+            <span class="fc-hint">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <span class="fc-meta" id="fcBackMeta">উত্তর ও ব্যাখ্যা</span>
+            <div class="fc-text" id="fcBackText">লোড হচ্ছে...</div>
+            <span class="fc-hint">পুনরায় প্রশ্নে ফিরতে ক্লিক করুন</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="fc-controls">
+        <button type="button" class="btn" onclick="prevFlashcard()">পূর্ববর্তী কার্ড</button>
+        <span class="num" id="fcCounter" style="font-weight: 700;">১ / ২১</span>
+        <button type="button" class="btn btn-primary" onclick="nextFlashcard()">পরবর্তী কার্ড</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="sec-quiz" class="study-section section-block">
+      <h2 class="section-heading">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        মডেল কুইজ ও মূল্যায়ন (২০টি প্রশ্ন)
+      </h2>
+      <p class="intro-para">
+        ৭টি অধ্যায় থেকে সমানুপাতিকভাবে ২০টি বহুনির্বাচনি প্রশ্ন সাজানো হয়েছে। একটি করে প্রশ্ন আসবে, উত্তরে ক্লিক করলেই তাৎক্ষণিক ফলাফল ও ব্যাখ্যা দেখা যাবে।
+      </p>
+
+      <div class="quiz-card" id="quizStage">
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+          <span class="dossier-badge" id="quizSectionBadge">অধ্যায়</span>
+          <span class="num" id="quizCounter" style="font-weight:700;">প্রশ্ন ১ / ২০</span>
+        </div>
+        <div class="quiz-progress-bar" aria-hidden="true">
+          <div class="quiz-progress-fill" id="quizProgressFill" style="width: 5%;"></div>
+        </div>
+        <h3 class="section-subhead" id="quizQuestionText" style="color:var(--on-surface); margin-top:0.5rem;">প্রশ্ন লোড হচ্ছে...</h3>
+        <div class="quiz-options" id="quizOptionsWrap"></div>
+        <div class="quiz-feedback" id="quizFeedbackBox">
+          <strong id="quizFeedbackTitle"></strong>
+          <p id="quizFeedbackExplain" style="margin:0.35rem 0 0;"></p>
+        </div>
+        <div style="display:flex; justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="quizPrevBtn" onclick="prevQuestion()" style="display:none;">পূর্ববর্তী প্রশ্ন</button>
+          <button type="button" class="btn btn-primary" id="quizNextBtn" onclick="nextQuestion()" style="display:none;">পরবর্তী প্রশ্ন</button>
+        </div>
+      </div>
+
+      <div class="quiz-card" id="quizResultStage" style="display:none;">
+        <h3 class="section-subhead" style="margin-top:0;">মূল্যায়নের ফলাফল</h3>
+        <p class="stat-val num" id="quizFinalScore">০ / ২০</p>
+        <p id="quizFinalRemark" class="intro-para"></p>
+        <h4 style="font-family:var(--font-subhead); margin-bottom:0.5rem;">অধ্যায়ভিত্তিক ফলাফল:</h4>
+        <div class="breakdown-grid" id="quizBreakdownGrid"></div>
+        <button type="button" class="btn btn-primary" onclick="restartQuiz()">আবার চেষ্টা করি</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>তথ্যসূত্র:</strong> নোটবুকে প্রদত্ত উৎসসমূহ — বাংলাদেশ অর্থনৈতিক সমীক্ষা (২০২৪ ও ২০২৫), জাতীয় বাজেট ২০২৬–২৭ সারাংশ, বাংলাদেশের অর্থনীতি (পার্ট ১ ও ২), উন্নয়ন পরিকল্পনা প্রেক্ষিত ও জাতীয় আয়-ব্যয়, এবং অন্যান্য সমীক্ষা ও পরিকল্পনা নথি।
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+
+  <script>
+    const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+    function toBn(num) {
+      return String(num).replace(/\d/g, d => bnDigits[Number(d)]);
+    }
+
+    const timelineData = [
+      { year: `১৯৭২`, cat: `survey`, title: `পরিকল্পনা কমিশন, এনবিআর ও প্রথম বাজেট`, desc: `৩১ জানুয়ারি ১৯৭২ পরিকল্পনা কমিশন গঠিত; ৩০ জুন ১৯৭২ তাজউদ্দীন আহমদ ৭৮৬ কোটি টাকার প্রথম বাজেট পেশ করেন; একই বছর এনবিআর গঠিত হয়।` },
+      { year: `১৯৭৩–৭৮`, cat: `plan`, title: `প্রথম পঞ্চবার্ষিক পরিকল্পনা`, desc: `জুলাই ১৯৭৩–জুন ১৯৭৮ মেয়াদে যুদ্ধবিধ্বস্ত অর্থনীতির পুনর্গঠন; পরিকল্পনা কমিশনের ডেপুটি চেয়ারম্যান ছিলেন অধ্যাপক নুরুল ইসলাম।` },
+      { year: `১৯৭৪`, cat: `survey`, title: `বিবিএস প্রতিষ্ঠা ও প্রথম জনশুমারি`, desc: `কয়েকটি দপ্তর মিলিয়ে বাংলাদেশ পরিসংখ্যান ব্যুরো (বিবিএস) গঠিত হয় এবং দেশের প্রথম জনশুমারি অনুষ্ঠিত হয় (HIES শুরু ১৯৭৩–৭৪-এ)।` },
+      { year: `১৯৭৭`, cat: `survey`, title: `স্বাধীন বাংলাদেশে প্রথম কৃষি শুমারি`, desc: `১৯৭৭ সালে প্রথম কৃষি শুমারি অনুষ্ঠিত হয় (পরবর্তী শুমারিসমূহ: ১৯৮৩–৮৪, ১৯৯৬, ২০০৮, ২০১৯; ২০১৫ সালে হয়নি)।` },
+      { year: `১৯৭৮–৮০`, cat: `plan`, title: `একমাত্র দ্বিবার্ষিক পরিকল্পনা`, desc: `জিয়াউর রহমান সরকারের সময়ে দেশের ইতিহাসে একমাত্র দুই বছর মেয়াদি পরিকল্পনা বাস্তবায়িত হয়।` },
+      { year: `১৯৮২`, cat: `survey`, title: `জাতীয় অর্থনৈতিক পরিষদ (এনইসি) গঠন`, desc: `দেশের সর্বোচ্চ অর্থনৈতিক নীতিনির্ধারণী ফোরাম এনইসি গঠিত হয়; সভাপতি প্রধানমন্ত্রী ও সদস্য মন্ত্রিসভার সবাই।` },
+      { year: `১৯৯১`, cat: `budget`, title: `মুক্তবাজার অর্থনীতি চালু`, desc: `১৯৯১ সালে বাংলাদেশে আনুষ্ঠানিকভাবে মুক্তবাজার অর্থনীতি চালু হয় (চতুর্থ পঞ্চবার্ষিক ১৯৯০–৯৫ চলাকালে)।` },
+      { year: `২০০৩–১১`, cat: `plan`, title: `দারিদ্র্য বিমোচন কৌশলপত্র (PRSP) যুগ`, desc: `অন্তর্বর্তী PRSP ২০০৩, পূর্ণ PRSP ২০০৫ এবং দ্বিতীয় PRSP ২০০৯–১১; এই সময়ে পঞ্চবার্ষিক পরিকল্পনা স্থগিত ছিল।` },
+      { year: `২০১০–২১`, cat: `plan`, title: `প্রথম প্রেক্ষিত পরিকল্পনা (রূপকল্প ২০২১)`, desc: `ষষ্ঠ (২০১১–১৫) ও সপ্তম (২০১৬–২০) পঞ্চবার্ষিক পরিকল্পনার মাধ্যমে বাস্তবায়িত; বাংলাদেশ ২০১৫ সালে নিম্ন-মধ্যম আয়ের দেশে উন্নীত হয়।` },
+      { year: `২০১৬–৩০`, cat: `budget`, title: `টেকসই উন্নয়ন অভীষ্ট (SDG) কার্যকর`, desc: `২৫ সেপ্টেম্বর ২০১৫ জাতিসংঘে গৃহীত ও ১ জানুয়ারি ২০১৬ থেকে কার্যকর (১৭ অভীষ্ট, ১৬৯ লক্ষ্যমাত্রা, ২৩১ সূচক)।` },
+      { year: `২০১৮`, cat: `plan`, title: `বাংলাদেশ বদ্বীপ পরিকল্পনা ২১০০ অনুমোদন`, desc: `৪ সেপ্টেম্বর ২০১৮ এনইসি সভায় নেদারল্যান্ডসের সহায়তায় প্রণীত ১০০ বছর মেয়াদি ও ৬ হটস্পটভিত্তিক পরিকল্পনা অনুমোদিত হয়।` },
+      { year: `২০১৯`, cat: `survey`, title: `সর্বশেষ (পঞ্চম) কৃষি শুমারি`, desc: `৯–২০ জুন ২০১৯ মডিউলার পদ্ধতিতে অনুষ্ঠিত হয়; দেশে কৃষি খানা ১ কোটি ৬৮ লাখ ৮১ হাজার।` },
+      { year: `২০২০–২৫`, cat: `plan`, title: `অষ্টম পঞ্চবার্ষিক পরিকল্পনা`, desc: `জুলাই ২০২০–জুন ২০২৫ মেয়াদি সর্বশেষ পঞ্চবার্ষিক পরিকল্পনা; এটি রূপকল্প ২০৪১-এর প্রথম ধাপ ছিল।` },
+      { year: `২০২১–৪১`, cat: `plan`, title: `দ্বিতীয় প্রেক্ষিত পরিকল্পনা (রূপকল্প ২০৪১)`, desc: `২০৩১ সালে উচ্চ-মধ্যম আয়ের দেশ ও অতিদারিদ্র্য দূর এবং ২০৪১ সালে উন্নত ও সমৃদ্ধ বাংলাদেশ গড়ার লক্ষ্য।` },
+      { year: `২০২২`, cat: `survey`, title: `ষষ্ঠ জনশুমারি ও HIES ২০২২`, desc: `প্রথম ডিজিটাল জনশুমারিতে জনসংখ্যা ~১৬.৯৮ কোটি এবং HIES ২০২২-এ দারিদ্র্য ১৮.৭% ও অতিদারিদ্র্য ৫.৬% নির্ণীত হয়।` },
+      { year: `২০২৪`, cat: `survey`, title: `চতুর্থ অর্থনৈতিক শুমারি`, desc: `১০–২৬ ডিসেম্বর ২০২৪ প্রথমবার CAPI পদ্ধতিতে ১,১৭,০২,৭৯২টি অর্থনৈতিক ইউনিট গণনা করা হয়।` },
+      { year: `২০২৫`, cat: `survey`, title: `MICS ২০২৫ ও জাতীয় MPI ২০২৫`, desc: `নভেম্বর ২০২৫-এ MICS-এর প্রাথমিক ফল ও জিইডি কর্তৃক প্রথম জাতীয় বহুমাত্রিক দারিদ্র্য সূচক (MPI) প্রকাশিত হয়।` },
+      { year: `২০২৬–৩১`, cat: `budget`, title: `কৌশলগত কাঠামো ও ৫৫তম জাতীয় বাজেট`, desc: `১৮ মে ২০২৬ এনইসিতে ২০২৬–৩১ কৌশলগত কাঠামো অনুমোদন এবং ১১ জুন ২০২৬ সংসদে ৯,৩৮,০০০ কোটি টাকার বাজেট পেশ (১৯ আগস্ট কাঠামোর মোড়ক উন্মোচন)।` },
+      { year: `২০২৮–২৯`, cat: `budget`, title: `প্রস্তাবিত নতুন অর্থবছরের সিদ্ধান্ত`, desc: `১৭ আগস্ট ২০২৬ মন্ত্রিসভার সিদ্ধান্ত অনুযায়ী ২০২৮–২৯ থেকে অর্থবছর ১ এপ্রিল–৩১ মার্চ করার পরিকল্পনা (সংবিধান সংশোধন সাপেক্ষ)।` },
+      { year: `২১০০`, cat: `plan`, title: `বদ্বীপ পরিকল্পনা ২১০০-এর দীর্ঘমেয়াদি দিগন্ত`, desc: `বন্যা, জলবায়ু ও নদীভাঙন মোকাবিলা করে নিরাপদ বদ্বীপ গড়ার শতবর্ষী লক্ষ্যমাত্রা।` }
+    ];
+
+    const factsData = [
+      { cat: `জরিপ ও শুমারি`, topic: `HIES ২০২২ ও দারিদ্র্যের উৎস`, val: `বিবিএস (১৭ দফা); দারিদ্র্য ১৮.৭%, অতিদারিদ্র্য ৫.৬%, গিনি সহগ ০.৪৯৯` },
+      { cat: `জরিপ ও শুমারি`, topic: `অর্থনৈতিক শুমারি ২০২৪`, val: `৪র্থ শুমারি (১০–২৬ ডিসে ২০২৪, CAPI); মোট ইউনিট ১,১৭,০২,৭৯২টি (৯১.২৩% সেবা)` },
+      { cat: `জরিপ ও শুমারি`, topic: `কৃষি শুমারি (স্বাধীনতার পর)`, val: `৫ বার (১৯৭৭, ১৯৮৩–৮৪, ১৯৯৬, ২০০৮, ২০১৯); ২০১৫ সালে অনুষ্ঠিত হয়নি` },
+      { cat: `জরিপ ও শুমারি`, topic: `জনশুমারি ও গৃহগণনা ২০২২`, val: `৬ষ্ঠ ও প্রথম ডিজিটাল শুমারি (১৫–২১ জুন ২০২২); সমন্বিত জনসংখ্যা ~১৬.৯৮ কোটি` },
+      { cat: `জরিপ ও শুমারি`, topic: `BDHS ২০২২ বনাম MICS ২০২৫`, val: `BDHS করে নিপোর্ট (TFR ২.৩); MICS করে বিবিএস ও ইউনিসেফ (শিশুমৃত্যু ৩৩/হাজার)` },
+      { cat: `জরিপ ও শুমারি`, topic: `SVRS ২০২৩`, val: `গড় আয়ু ৭২.৩ বছর (পুরুষ ৭০.৮, নারী ৭৩.৮), TFR ২.১৭, শিশুমৃত্যু ২৭/হাজার` },
+      { cat: `জরিপ ও শুমারি`, topic: `কৃষি বর্ষগ্রন্থ ২০২৫ শীর্ষ জেলা`, val: `মোট ধান ময়মনসিংহ, আউশ কুমিল্লা, গম চাঁপাইনবাবগঞ্জ, আলু রংপুর, পাট ফরিদপুর, বনভূমি রাঙামাটি` },
+      { cat: `দারিদ্র্য ও বৈষম্য`, topic: `দারিদ্র্য পরিমাপের পদ্ধতি`, val: `মৌলিক চাহিদা ব্যয় (CBN); দৈনিক ২,১২২ কিলোক্যালরি খাদ্য ও খাদ্য-বহির্ভূত ব্যয়` },
+      { cat: `দারিদ্র্য ও বৈষম্য`, topic: `বিভাগে সর্বোচ্চ ও সর্বনিম্ন দারিদ্র্য`, val: `আয়ে সর্বোচ্চ বরিশাল (২৬.৯%) ও সর্বনিম্ন খুলনা (১৪.৮%); বহুমাত্রিক MPI-তে শীর্ষ সিলেট (০.১৭৭)` },
+      { cat: `দারিদ্র্য ও বৈষম্য`, topic: `গ্রাম ও শহরে দারিদ্র্য (HIES ২০২২)`, val: `গ্রামে ২০.৫% ও শহরে ১৪.৭%; তবে শহরে গিনি সহগ বেশি (০.৫৩৯ বনাম গ্রামে ০.৪৪৬)` },
+      { cat: `দারিদ্র্য ও বৈষম্য`, topic: `৩০ বছরের দারিদ্র্য হ্রাসের ধারা`, val: `১৯৯১–৯২-এ ৫৬.৭% থেকে ধাপে ধাপে কমে ২০২২-এ ১৮.৭%` },
+      { cat: `দারিদ্র্য ও বৈষম্য`, topic: `খানার মাসিক আয় ও ব্যয়`, val: `HIES ২০২২-এ গড় মাসিক আয় ৩২,৪২২ টাকা ও ব্যয় ৩১,৫০০ টাকা` },
+      { cat: `পঞ্চবার্ষিক পরিকল্পনা`, topic: `পাঁচ বছর পরিকল্পনার জনক`, val: `সোভিয়েত ইউনিয়ন (১৯২৮ সালে জোসেফ স্তালিন); ভারত ১৯৫১ ও পাকিস্তান ১৯৫৫` },
+      { cat: `পঞ্চবার্ষিক পরিকল্পনা`, topic: `প্রথম পঞ্চবার্ষিক পরিকল্পনা`, val: `জুলাই ১৯৭৩–জুন ১৯৭৮; ডেপুটি চেয়ারম্যান অধ্যাপক নুরুল ইসলাম` },
+      { cat: `পঞ্চবার্ষিক পরিকল্পনা`, topic: `দ্বিবার্ষিক ও বিরতির সময়`, val: `দ্বিবার্ষিক ১টি (১৯৭৮–৮০); বিরতি ১৯৯৫–৯৭; PRSP যুগ ২০০৩–১১` },
+      { cat: `পঞ্চবার্ষিক পরিকল্পনা`, topic: `অষ্টম পঞ্চবার্ষিক পরিকল্পনা`, val: `জুলাই ২০২০–জুন ২০২৫; প্রবৃদ্ধি লক্ষ্য ৮.৫১%, দারিদ্র্য ১৫.৬%` },
+      { cat: `পঞ্চবার্ষিক পরিকল্পনা`, topic: `কৌশলগত কাঠামো ২০২৬–৩১`, val: `নবম পঞ্চবার্ষিক হয়নি; ১৮ মে ২০২৬ এনইসি অনুমোদন, ২০৩০-এ ১ কোটি কর্মসংস্থান লক্ষ্য` },
+      { cat: `প্রেক্ষিত, বদ্বীপ ও SDG`, topic: `প্রেক্ষিত পরিকল্পনা ২টি`, val: `প্রথম ২০১০–২১ (রূপকল্প ২০২১); দ্বিতীয় ২০২১–৪১ (রূপকল্প ২০৪১: দারিদ্র্য <৩%, আয়ু ৮০ বছর)` },
+      { cat: `প্রেক্ষিত, বদ্বীপ ও SDG`, topic: `বদ্বীপ পরিকল্পনা ২১০০`, val: `অনুমোদন ৪ সেপ্টে ২০১৮; নেদারল্যান্ডসের সহায়তা; ৬ হটস্পট; ৮০ প্রকল্প (১ম ধাপ)` },
+      { cat: `প্রেক্ষিত, বদ্বীপ ও SDG`, topic: `বদ্বীপের বড় ও ছোট হটস্পট`, val: `সবচেয়ে বড় নদী অঞ্চল ও মোহনা (২৯ জেলা); সবচেয়ে ছোট পার্বত্য চট্টগ্রাম (৩ জেলা); ঝুঁকিমুক্ত ৬ জেলা` },
+      { cat: `প্রেক্ষিত, বদ্বীপ ও SDG`, topic: `SDG সংখ্যা ও মেয়াদ`, val: `কার্যকর ১ জানু ২০১৬–৩১ ডিসে ২০৩০; ১৭ অভীষ্ট, ১৬৯ লক্ষ্যমাত্রা, ২৩১ স্বতন্ত্র সূচক` },
+      { cat: `প্রেক্ষিত, বদ্বীপ ও SDG`, topic: `MDG মেয়াদ ও পুরস্কার`, val: `২০০০–২০১৫ (৮টি লক্ষ্য); শিশুমৃত্যু হ্রাসে বাংলাদেশ ২০১০-এ জাতিসংঘের MDG পুরস্কার পায়` },
+      { cat: `পরিকল্পনার প্রতিষ্ঠান`, topic: `পরিকল্পনা কমিশন ও জিইডি`, val: `গঠিত ৩১ জানু ১৯৭২; ৬টি বিভাগ—জিইডি পরিকল্পনা লেখে, কার্যক্রম বিভাগ এডিপি করে` },
+      { cat: `পরিকল্পনার প্রতিষ্ঠান`, topic: `পরিকল্পনা মন্ত্রণালয়ের ৩ বিভাগ`, val: `পরিকল্পনা বিভাগ, বাস্তবায়ন পরিবীক্ষণ ও মূল্যায়ন বিভাগ (IMED) এবং SID (অধীনে বিবিএস)` },
+      { cat: `পরিকল্পনার প্রতিষ্ঠান`, topic: `এনইসি (NEC) ও একনেক (ECNEC)`, val: `দুটোরই সভাপতি প্রধানমন্ত্রী; এনইসি এডিপি অনুমোদন দেয়, একনেক ৫০ কোটির বেশি প্রকল্প পাস করে` },
+      { cat: `পরিকল্পনার প্রতিষ্ঠান`, topic: `৫০ কোটি টাকার নিচে প্রকল্প`, val: `৫০ কোটি টাকা পর্যন্ত সরকারি প্রকল্প অনুমোদন করেন পরিকল্পনামন্ত্রী` },
+      { cat: `জাতীয় আয় ও সমীক্ষা`, topic: `অর্থনৈতিক সমীক্ষা প্রকাশক`, val: `অর্থ মন্ত্রণালয়ের অর্থ বিভাগ; সমীক্ষা ২০২৫ মানে ২০২৪–২৫ অর্থবছরের ১৫ অধ্যায়ের তথ্য` },
+      { cat: `জাতীয় আয় ও সমীক্ষা`, topic: `মাথাপিছু আয় ও জিডিপি (সমীক্ষা ২০২৫)`, val: `মাথাপিছু GNI ২,৮২০ ডলার (২০২৫–২৬ বিবিএস: ৩,০২০ ডলার); মাথাপিছু GDP ২,৬৭১ ডলার` },
+      { cat: `জাতীয় আয় ও সমীক্ষা`, topic: `জিডিপি প্রবৃদ্ধি ও খাত অবদান`, val: `প্রবৃদ্ধি ৩.৯৭% (চূড়ান্ত ৩.৪৯%); কৃষি ১০.৯৪%, শিল্প ৩৭.৪৪%, সেবা ৫১.৬২% (১৯ উপখাত)` },
+      { cat: `জাতীয় আয় ও সমীক্ষা`, topic: `শ্রমশক্তি ও বৈদেশিক খাত`, val: `শ্রমশক্তিতে কৃষি ৪৪.৬৭%; রেমিট্যান্স ৩০.৩৩ বি. ডলার (২০২৫–২৬: ৩৫.৫৬ বি.); রিজার্ভ ৩১.৭২ বি. ডলার` },
+      { cat: `জাতীয় বাজেট`, topic: `সংবিধানে বাজেট ও অর্থবছর`, val: `অনুচ্ছেদ ৮৭: বার্ষিক আর্থিক বিবৃতি; অনুচ্ছেদ ১৫২: অর্থবছর ১ জুলাই–৩০ জুন; উৎস ফরাসি Bougette` },
+      { cat: `জাতীয় বাজেট`, topic: `প্রথম ও সর্বোচ্চ বাজেট`, val: `প্রথম ১৯৭২–৭৩ (৭৮৬ কোটি টাকা, তাজউদ্দীন আহমদ); সর্বোচ্চ ১২ বার করে সাইফুর রহমান ও মুহিত` },
+      { cat: `জাতীয় বাজেট`, topic: `২০২৬–২৭ বাজেট (৫৫তম)`, val: `৯,৩৮,০০০ কোটি টাকা (জিডিপির ১৩.৭%); উপস্থাপক আমীর খসরু মাহমুদ চৌধুরী (১১ জুন ২০২৬)` },
+      { cat: `জাতীয় বাজেট`, topic: `২০২৬–২৭ রাজস্ব, ঘাটতি ও এডিপি`, val: `রাজস্ব ৬,৯৫,০০০ কোটি (এনবিআর ৬,০৪,০০০); ঘাটতি ২,৪৩,০০০ কোটি (৩.৬%); এডিপি ৩,০০,০০০ কোটি` },
+      { cat: `জাতীয় বাজেট`, topic: `প্রবৃদ্ধি, মূল্যস্ফীতি ও করমুক্ত সীমা`, val: `২০২৬–২৭ বাজেটে প্রবৃদ্ধি লক্ষ্য ৬.৫%, মূল্যস্ফীতি ৭.৫%, সাধারণ করমুক্ত আয়সীমা ৪,০০,০০০ টাকা` }
+    ];
+
+    const flashcardsData = [
+      { cat: `১. জরিপ ও শুমারি`, q: `বাংলাদেশ জনমিতি ও স্বাস্থ্য জরিপ (BDHS) কোন সংস্থা পরিচালনা করে এবং সর্বশেষ ফলাফল কী?`, a: `নিপোর্ট (স্বাস্থ্য মন্ত্রণালয়ের অধীন; বিবিএস নয়)। BDHS ২০২২ অনুযায়ী TFR ২.৩ এবং জন্মনিয়ন্ত্রণ পদ্ধতি ব্যবহার প্রায় ৬৪%।` },
+      { cat: `১. জরিপ ও শুমারি`, q: `স্বাধীনতার পর বাংলাদেশে কৃষি শুমারি কতবার ও কোন কোন সালে হয়েছে?`, a: `৫ বার: ১৯৭৭, ১৯৮৩–৮৪, ১৯৯৬, ২০০৮ এবং সর্বশেষ ২০১৯ সালে। ২০১৫ সালে কোনো কৃষি শুমারি হয়নি।` },
+      { cat: `১. জরিপ ও শুমারি`, q: `চতুর্থ অর্থনৈতিক শুমারি ২০২৪ কবে, কোন পদ্ধতিতে হয় এবং অর্থনৈতিক ইউনিট কতটি?`, a: `১০–২৬ ডিসেম্বর ২০২৪ প্রথমবার CAPI (ট্যাবলেট) পদ্ধতিতে; চূড়ান্ত ইউনিট ১,১৭,০২,৭৯২টি (৯১.২৩% সেবা খাত)।` },
+
+      { cat: `২. দারিদ্র্য ও বৈষম্য`, q: `HIES ২০২২ অনুযায়ী বাংলাদেশের দারিদ্র্য, অতিদারিদ্র্য ও আয়ের গিনি সহগ কত?`, a: `দারিদ্র্য ১৮.৭% (গ্রামে ২০.৫%, শহরে ১৪.৭%), অতিদারিদ্র্য ৫.৬% এবং আয়ের গিনি সহগ ০.৪৯৯ (২০১৬-তে ০.৪৮২)।` },
+      { cat: `২. দারিদ্র্য ও বৈষম্য`, q: `HIES ২০২২ ও MPI ২০২৫ অনুযায়ী সবচেয়ে দারিদ্র্যপীড়িত ও সবচেয়ে ভালো বিভাগ কোনটি?`, a: `আয়ের দারিদ্র্যে (HIES) সর্বোচ্চ বরিশাল (২৬.৯%) ও সর্বনিম্ন খুলনা (১৪.৮%); বহুমাত্রিক দারিদ্র্যে (MPI) সর্বোচ্চ সিলেট (০.১৭৭) ও সর্বনিম্ন খুলনা (০.০৬৪)।` },
+      { cat: `২. দারিদ্র্য ও বৈষম্য`, q: `বাংলাদেশে সরকারি দারিদ্র্য কোন পদ্ধতিতে এবং কত কিলোক্যালরির ভিত্তিতে মাপা হয়?`, a: `মৌলিক চাহিদা ব্যয় (Cost of Basic Needs — CBN) পদ্ধতিতে, দৈনিক ২,১২২ কিলোক্যালরি খাদ্য ও খাদ্য-বহির্ভূত ব্যয়ের ভিত্তিতে।` },
+
+      { cat: `৩. পঞ্চবার্ষিক পরিকল্পনা`, q: `বাংলাদেশের প্রথম পঞ্চবার্ষিক ও একমাত্র দ্বিবার্ষিক পরিকল্পনার মেয়াদ কত ছিল?`, a: `প্রথম পঞ্চবার্ষিক: জুলাই ১৯৭৩–জুন ১৯৭৮ (ডেপুটি চেয়ারম্যান অধ্যাপক নুরুল ইসলাম); একমাত্র দ্বিবার্ষিক: ১৯৭৮–১৯৮০।` },
+      { cat: `৩. পঞ্চবার্ষিক পরিকল্পনা`, q: `কত বছর পঞ্চবার্ষিক পরিকল্পনা বন্ধ ছিল এবং অষ্টমের মেয়াদ কত?`, a: `১৯৯৫–৯৭ বিরতি ও ২০০৩–১১ PRSP যুগে পঞ্চবার্ষিক পরিকল্পনা ছিল না। সর্বশেষ অষ্টম পরিকল্পনার মেয়াদ জুলাই ২০২০–জুন ২০২৫।` },
+      { cat: `৩. পঞ্চবার্ষিক পরিকল্পনা`, q: `অষ্টম পঞ্চবার্ষিক পরিকল্পনার পর নতুন কোন পাঁচ বছর মেয়াদি দলিল গৃহীত হয়েছে?`, a: `নবম পঞ্চবার্ষিক হয়নি; ১৮ মে ২০২৬ এনইসিতে "Five Year Strategic Framework for Reform and Development (July 2026 – June 2031)" অনুমোদিত হয়।` },
+
+      { cat: `৪. প্রেক্ষিত, বদ্বীপ ও SDG`, q: `বদ্বীপ পরিকল্পনা ২১০০ কবে অনুমোদিত হয়, সহযোগী দেশ কে এবং হটস্পট কয়টি?`, a: `৪ সেপ্টেম্বর ২০১৮ এনইসিতে অনুমোদিত, সহযোগী দেশ নেদারল্যান্ডস; হটস্পট ৬টি (সবচেয়ে বড় নদী ও মোহনা ২৯ জেলা, ছোট পার্বত্য ৩ জেলা)।` },
+      { cat: `৪. প্রেক্ষিত, বদ্বীপ ও SDG`, q: `SDG-র মেয়াদ, অভীষ্ট, লক্ষ্যমাত্রা ও সূচক সংখ্যা কত?`, a: `কার্যকর ১ জানুয়ারি ২০১৬–৩১ ডিসেম্বর ২০৩০; ১৭টি অভীষ্ট, ১৬৯টি লক্ষ্যমাত্রা ও ২৩১টি স্বতন্ত্র সূচক (সমন্বয় করে জিইডি)।` },
+      { cat: `৪. প্রেক্ষিত, বদ্বীপ ও SDG`, q: `দ্বিতীয় প্রেক্ষিত পরিকল্পনার (রূপকল্প ২০৪১) প্রধান দুটি মাইলফলক কী?`, a: `২০৩১ সালে উচ্চ-মধ্যম আয়ের দেশ ও অতিদারিদ্র্য দূর, এবং ২০৪১ সালে উন্নত দেশ (দারিদ্র্য ৩%-এর নিচে ও গড় আয়ু ৮০ বছর)।` },
+
+      { cat: `৫. পরিকল্পনার প্রতিষ্ঠান`, q: `পরিকল্পনা কমিশন কবে গঠিত হয় এবং এর কোন বিভাগ পঞ্চবার্ষিক ও দীর্ঘমেয়াদি পরিকল্পনা লেখে?`, a: `৩১ জানুয়ারি ১৯৭২; সাধারণ অর্থনীতি বিভাগ (জিইডি) পঞ্চবার্ষিক, প্রেক্ষিত, বদ্বীপ পরিকল্পনা ও SDG সমন্বয় করে।` },
+      { cat: `৫. পরিকল্পনার প্রতিষ্ঠান`, q: `জাতীয় অর্থনৈতিক পরিষদ (NEC) ও একনেক (ECNEC)-এর কাজের মূল পার্থক্য কী?`, a: `এনইসি (পুরো মন্ত্রিসভা) নীতি, পরিকল্পনা ও এডিপি অনুমোদন করে; একনেক ৫০ কোটি টাকার বেশি ব্যয়ের প্রকল্প অনুমোদন করে। দুটোরই সভাপতি প্রধানমন্ত্রী।` },
+      { cat: `৫. পরিকল্পনার প্রতিষ্ঠান`, q: `পরিকল্পনা মন্ত্রণালয়ের ৩টি বিভাগ কী কী এবং বিবিএস কোনটির অধীন?`, a: `পরিকল্পনা বিভাগ, IMED (প্রকল্প তদারকি) এবং SID (পরিসংখ্যান ও তথ্য ব্যবস্থাপনা বিভাগ)—বিবিএস SID-এর অধীন।` },
+
+      { cat: `৬. জাতীয় আয় ও সমীক্ষা`, q: `অর্থনৈতিক সমীক্ষা কে প্রকাশ করে এবং সমীক্ষা ২০২৫ অনুযায়ী মাথাপিছু আয় ও প্রবৃদ্ধি কত?`, a: `অর্থ মন্ত্রণালয়ের অর্থ বিভাগ প্রকাশ করে। সমীক্ষা ২০২৫ (২০২৪–২৫ তথ্য): প্রবৃদ্ধি ৩.৯৭% (চূড়ান্ত ৩.৪৯%), মাথাপিছু GNI ২,৮২০ ডলার (২০২৫–২৬-এ ৩,০২০ ডলার)।` },
+      { cat: `৬. জাতীয় আয় ও সমীক্ষা`, q: `GDP ও GNI-এর পার্থক্য কী এবং বাংলাদেশে GNI কেন GDP-র চেয়ে বেশি?`, a: `GDP ভৌগোলিক সীমার উৎপাদন আর GNI নাগরিকদের আয়। প্রবাসীদের পাঠানো নিট উপাদান আয় (রেমিট্যান্স) যোগ হওয়ায় GNI > GDP।` },
+      { cat: `৬. জাতীয় আয় ও সমীক্ষা`, q: `সমীক্ষা ২০২৫ ও LFS ২০২৪ অনুযায়ী জিডিপি ও শ্রমশক্তিতে কৃষি, শিল্প ও সেবার অংশ কত?`, a: `জিডিপিতে: কৃষি ১০.৯৪%, শিল্প ৩৭.৪৪%, সেবা ৫১.৬২%। শ্রমশক্তিতে: কৃষি ৪৪.৬৭%, শিল্প ১৭.৩৭%, সেবা ৩৭.৯৬%।` },
+
+      { cat: `৭. জাতীয় বাজেট`, q: `সংবিধানে বাজেটের নাম, অনুচ্ছেদ ও অর্থবছরের সময়কাল কী?`, a: `অনুচ্ছেদ ৮৭ অনুযায়ী "বার্ষিক আর্থিক বিবৃতি" (Annual Financial Statement); অনুচ্ছেদ ১৫২ অনুযায়ী অর্থবছর ১ জুলাই–৩০ জুন।` },
+      { cat: `৭. জাতীয় বাজেট`, q: `স্বাধীন বাংলাদেশের প্রথম বাজেট এবং ২০২৬–২৭ সালের ৫৫তম বাজেটের আকার কত?`, a: `প্রথম বাজেট ১৯৭২–৭৩ সালে ৭৮৬ কোটি টাকা (তাজউদ্দীন আহমদ); ২০২৬–২৭ বাজেট ৯,৩৮,০০০ কোটি টাকা (আমীর খসরু মাহমুদ চৌধুরী)।` },
+      { cat: `৭. জাতীয় বাজেট`, q: `২০২৬–২৭ বাজেটে রাজস্ব, এনবিআর লক্ষ্য, বাজেট ঘাটতি ও এডিপি কত?`, a: `মোট রাজস্ব ৬,৯৫,০০০ কোটি (এনবিআর ৬,০৪,০০০ কোটি), ঘাটতি ২,৪৩,০০০ কোটি (জিডিপির ৩.৬%) এবং এডিপি প্রায় ৩,০০,০০০ কোটি টাকা।` }
+    ];
+
+    const quizData = [
+      { cat: `১. জরিপ ও শুমারি`, q: `৪৩তম বিসিএস: নিচের কোন সালে বাংলাদেশে কৃষি শুমারি অনুষ্ঠিত হয়নি?`, opts: [`১৯৭৭`, `২০০৮`, `২০১৯`, `২০১৫`], ans: 3, exp: `স্বাধীনতার পর কৃষি শুমারি হয়েছে ১৯৭৭, ১৯৮৩–৮৪, ১৯৯৬, ২০০৮ ও ২০১৯ সালে। ২০১৫ সালে কোনো কৃষি শুমারি হয়নি।` },
+      { cat: `১. জরিপ ও শুমারি`, q: `বাংলাদেশ জনমিতি ও স্বাস্থ্য জরিপ (BDHS) কোন প্রতিষ্ঠান পরিচালনা করে?`, opts: [`নিপোর্ট`, `বিবিএস`, `জিইডি`, `ইউনিসেফ`], ans: 0, exp: `BDHS পরিচালনা করে স্বাস্থ্য মন্ত্রণালয়ের অধীন নিপোর্ট (NIPORT); আর MICS করে বিবিএস ও ইউনিসেফ যৌথভাবে।` },
+      { cat: `১. জরিপ ও শুমারি`, q: `অর্থনৈতিক শুমারি ২০২৪-এ কোন পদ্ধতিতে তথ্য সংগ্রহ করা হয়েছে?`, opts: [`PAPI (কাগজে)`, `CATI (ফোনে)`, `CAPI (ট্যাবলেটে মুখোমুখি)`, `অনলাইন ফরম`], ans: 2, exp: `চতুর্থ অর্থনৈতিক শুমারি ২০২৪-এ প্রথমবার CAPI (Computer Assisted Personal Interviewing) পদ্ধতি ব্যবহৃত হয়েছে।` },
+
+      { cat: `২. দারিদ্র্য ও বৈষম্য`, q: `HIES ২০২২ অনুযায়ী বাংলাদেশের কোন বিভাগে দারিদ্র্যের হার সবচেয়ে বেশি?`, opts: [`রংপুর`, `ময়মনসিংহ`, `সিলেট`, `বরিশাল`], ans: 3, exp: `HIES ২০২২-এ সর্বোচ্চ দারিদ্র্য বরিশালে (২৬.৯%) এবং সর্বনিম্ন খুলনায় (১৪.৮%)। ২০১৬ সালে শীর্ষে ছিল রংপুর (৪৭.২%)।` },
+      { cat: `২. দারিদ্র্য ও বৈষম্য`, q: `বহুমাত্রিক দারিদ্র্য সূচক (MPI ২০২৫) অনুযায়ী সবচেয়ে পিছিয়ে কোন বিভাগ?`, opts: [`সিলেট`, `বরিশাল`, `রংপুর`, `খুলনা`], ans: 0, exp: `আয়ের দারিদ্র্যে বরিশাল শীর্ষে হলেও বহুমাত্রিক দারিদ্র্য সূচকে সবচেয়ে পিছিয়ে সিলেট (০.১৭৭) ও সবচেয়ে ভালো খুলনা (০.০৬৪)।` },
+      { cat: `২. দারিদ্র্য ও বৈষম্য`, q: `HIES ২০২২ অনুযায়ী দেশে দারিদ্র্য কমলেও আয়ের গিনি সহগ ০.৪৮২ থেকে বেড়ে কত হয়েছে?`, opts: [`০.৪৫৫`, `০.৪৯৯`, `০.৫৩৯`, `০.৪৪৬`], ans: 1, exp: `জাতীয় আয়ের গিনি সহগ ০.৪৯৯ (শহরে ০.৫৩৯ ও গ্রামে ০.৪৪৬), যা আয়বৈষম্য বৃদ্ধির নির্দেশক।` },
+
+      { cat: `৩. পঞ্চবার্ষিক পরিকল্পনা`, q: `বাংলাদেশের প্রথম পঞ্চবার্ষিক পরিকল্পনার মেয়াদ কত ছিল?`, opts: [`১৯৭৩–১৯৭৮`, `১৯৭২–১৯৭৭`, `১৯৭৪–১৯৭৯`, `১৯৭৫–১৯৮০`], ans: 0, exp: `জুলাই ১৯৭৩ থেকে জুন ১৯৭৮ পর্যন্ত প্রথম পঞ্চবার্ষিক পরিকল্পনা বাস্তবায়িত হয়।` },
+      { cat: `৩. পঞ্চবার্ষিক পরিকল্পনা`, q: `বাংলাদেশে এ পর্যন্ত কয়টি দ্বিবার্ষিক পরিকল্পনা গ্রহণ করা হয়েছে?`, opts: [`১টি`, `২টি`, `৩টি`, `৪টি`], ans: 0, exp: `বাংলাদেশে একমাত্র দ্বিবার্ষিক পরিকল্পনা (১৯৭৮–১৯৮০) নেওয়া হয়েছিল। মোট পঞ্চবার্ষিক পরিকল্পনা ৮টি।` },
+      { cat: `৩. পঞ্চবার্ষিক পরিকল্পনা`, q: `অষ্টম পঞ্চবার্ষিক পরিকল্পনার (২০২০–২৫) পর সরকার নতুন কোন পরিকল্পনা গ্রহণ করেছে?`, opts: [`নবম পঞ্চবার্ষিক পরিকল্পনা`, `তৃতীয় প্রেক্ষিত পরিকল্পনা`, `নতুন PRSP`, `পাঁচ বছর মেয়াদি কৌশলগত কাঠামো (২০২৬–৩১)`], ans: 3, exp: `অষ্টমের পর নবম পঞ্চবার্ষিক হয়নি; ১৮ মে ২০২৬ এনইসিতে "পাঁচ বছর মেয়াদি কৌশলগত কাঠামো (জুলাই ২০২৬–জুন ২০৩১)" অনুমোদিত হয়।` },
+
+      { cat: `৪. প্রেক্ষিত, বদ্বীপ ও SDG`, q: `বদ্বীপ পরিকল্পনা ২১০০-এর ৬টি হটস্পটের মধ্যে কোন হটস্পটে সবচেয়ে বেশি জেলা রয়েছে?`, opts: [`উপকূলীয় অঞ্চল`, `বরেন্দ্র ও খরাপ্রবণ`, `হাওর ও আকস্মিক বন্যাপ্রবণ`, `নদী অঞ্চল ও মোহনা`], ans: 3, exp: `নদী অঞ্চল ও মোহনা সবচেয়ে বড় হটস্পট (২৯ জেলা, ৩৫,২০৪ বর্গকিমি); পার্বত্য চট্টগ্রাম সবচেয়ে ছোট (৩ জেলা)।` },
+      { cat: `৪. প্রেক্ষিত, বদ্বীপ ও SDG`, q: `টেকসই উন্নয়ন অভীষ্ট (SDG)-র মেয়াদ ও লক্ষ্যমাত্রা (target) সংখ্যা কত?`, opts: [`২০১৫–৩০ ও ১৭টি`, `২০১৬–৩০ ও ১৬৯টি`, `২০১৬–৩০ ও ২৩১টি`, `২০০০–১৫ ও ৮টি`], ans: 1, exp: `SDG-র কার্যকর মেয়াদ ১ জানুয়ারি ২০১৬ থেকে ৩১ ডিসেম্বর ২০৩০; এতে ১৭ অভীষ্ট, ১৬৯ লক্ষ্যমাত্রা ও ২৩১ স্বতন্ত্র সূচক আছে।` },
+      { cat: `৪. প্রেক্ষিত, বদ্বীপ ও SDG`, q: `৪৬তম বিসিএস: বাংলাদেশের দ্বিতীয় প্রেক্ষিত পরিকল্পনার (রূপকল্প ২০৪১) মেয়াদ কবে শেষ হবে?`, opts: [`২০৩০`, `২০৩৫`, `২০৪১`, `২১০০`], ans: 2, exp: `দ্বিতীয় প্রেক্ষিত পরিকল্পনার মেয়াদ ২০২১–২০৪১; প্রথম প্রেক্ষিত ছিল ২০১০–২০২১।` },
+
+      { cat: `৫. পরিকল্পনার প্রতিষ্ঠান`, q: `৪০ কোটি টাকা ব্যয়ের একটি সরকারি প্রকল্প কে অনুমোদন করবেন?`, opts: [`একনেক (ECNEC)`, `এনইসি (NEC)`, `অর্থসচিব`, `পরিকল্পনামন্ত্রী`], ans: 3, exp: `৫০ কোটি টাকা পর্যন্ত সরকারি প্রকল্প পরিকল্পনামন্ত্রী অনুমোদন করেন; ৫০ কোটি টাকার বেশি হলে একনেক (ECNEC) অনুমোদন করে।` },
+      { cat: `৫. পরিকল্পনার প্রতিষ্ঠান`, q: `পরিকল্পনা কমিশনের কোন বিভাগ পঞ্চবার্ষিক, প্রেক্ষিত ও বদ্বীপ পরিকল্পনা প্রণয়ন করে?`, opts: [`কার্যক্রম বিভাগ`, `সাধারণ অর্থনীতি বিভাগ (জিইডি)`, `IMED`, `SID`], ans: 1, exp: `জিইডি পরিকল্পনা প্রণয়ন ও SDG সমন্বয় করে; কার্যক্রম বিভাগ এডিপির খসড়া করে এবং IMED বাস্তবায়ন তদারকি করে।` },
+
+      { cat: `৬. জাতীয় আয় ও সমীক্ষা`, q: `'বাংলাদেশ অর্থনৈতিক সমীক্ষা' কোন প্রতিষ্ঠান প্রণয়ন ও প্রকাশ করে?`, opts: [`বিবিএস`, `পরিকল্পনা কমিশন`, `অর্থ মন্ত্রণালয়ের অর্থ বিভাগ`, `বাংলাদেশ ব্যাংক`], ans: 2, exp: `বিবিএস ও বাংলাদেশ ব্যাংক তথ্য সরবরাহ করে; অর্থ মন্ত্রণালয়ের অর্থ বিভাগ প্রতি বছর সমীক্ষা প্রণয়ন ও প্রকাশ করে।` },
+      { cat: `৬. জাতীয় আয় ও সমীক্ষা`, q: `অর্থনৈতিক সমীক্ষা ২০২৫ অনুযায়ী বাংলাদেশের জিডিপিতে কোন খাতের অবদান সবচেয়ে বেশি?`, opts: [`কৃষি (১০.৯৪%)`, `শিল্প (৩৭.৪৪%)`, `সেবা (৫১.৬২%)`, `নির্মাণ (৯.৪৮%)`], ans: 2, exp: `জিডিপিতে সেবা খাতের অবদান সর্বোচ্চ (৫১.৬২%), তবে কর্মসংস্থানে কৃষি শীর্ষে (৪৪.৬৭%)।` },
+      { cat: `৬. জাতীয় আয় ও সমীক্ষা`, q: `বাংলাদেশে মাথাপিছু জাতীয় আয় (২,৮২০ ডলার) মাথাপিছু জিডিপির (২,৬৭১ ডলার) চেয়ে বেশি কেন?`, opts: [`মূল্যস্ফীতির কারণে`, `বিদেশ থেকে নিট উপাদান আয়, প্রধানত রেমিট্যান্সের কারণে`, `সরকারি ব্যয় বেশি বলে`, `আমদানি বেশি বলে`], ans: 1, exp: `GNI = GDP + বিদেশ থেকে নিট উপাদান আয়। প্রবাসীদের রেমিট্যান্স যোগ হওয়ায় মাথাপিছু GNI বেশি হয়।` },
+
+      { cat: `৭. জাতীয় বাজেট`, q: `বাংলাদেশের সংবিধানের কোন অনুচ্ছেদে বাজেটকে 'বার্ষিক আর্থিক বিবৃতি' বলা হয়েছে?`, opts: [`অনুচ্ছেদ ৬০`, `অনুচ্ছেদ ৮৭`, `অনুচ্ছেদ ৯১`, `অনুচ্ছেদ ১৫২`], ans: 1, exp: `সংবিধানের ৮৭ অনুচ্ছেদে বাজেট 'বার্ষিক আর্থিক বিবৃতি' হিসেবে বর্ণিত; অনুচ্ছেদ ১৫২-তে অর্থবছরের সংজ্ঞা রয়েছে।` },
+      { cat: `৭. জাতীয় বাজেট`, q: `২০২৬–২৭ অর্থবছরের (৫৫তম) প্রস্তাবিত জাতীয় বাজেটের মোট আকার কত?`, opts: [`৭,৯০,০০০ কোটি টাকা`, `৮,৯৫,০০০ কোটি টাকা`, `৯,৩৮,০০০ কোটি টাকা`, `৯,৭৫,০০০ কোটি টাকা`], ans: 2, exp: `অর্থমন্ত্রী আমীর খসরু মাহমুদ চৌধুরী ১১ জুন ২০২৬ সংসদে ৯,৩৮,০০০ কোটি টাকার (জিডিপির ১৩.৭%) বাজেট উপস্থাপন করেন।` },
+      { cat: `৭. জাতীয় বাজেট`, q: `জাতীয় বাজেট ২০২৬–২৭-এ মোট রাজস্ব আয় ও বাজেট ঘাটতির লক্ষ্যমাত্রা কত?`, opts: [`রাজস্ব ৬,৯৫,০০০ ও ঘাটতি ২,৪৩,০০০ কোটি`, `রাজস্ব ৬,০৪,০০০ ও ঘাটতি ২,২৬,০০০ কোটি`, `রাজস্ব ৫,৬৪,০০০ ও ঘাটতি ২,৫৬,০০০ কোটি`, `রাজস্ব ৭,০০,০০০ ও ঘাটতি ৩,০০,০০০ কোটি`], ans: 0, exp: `২০২৬–২৭ বাজেটে মোট রাজস্ব লক্ষ্য ৬,৯৫,০০০ কোটি টাকা (এনবিআর ৬,০৪,০০০ কোটি) এবং ঘাটতি ২,৪৩,০০০ কোটি টাকা (জিডিপির ৩.৬%)।` }
+    ];
+
+    let appState = {
+      theme: 'light',
+      activeTab: 'overview',
+      timelineFilter: 'all',
+      fcFilter: 'all',
+      fcIndex: 0,
+      fcFlipped: false,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswers: [],
+      quizFinished: false
+    };
+
+    function applyTheme(theme) {
+      appState.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const label = document.getElementById('themeLabel');
+      const icon = document.getElementById('themeIcon');
+      if (label) label.textContent = theme === 'dark' ? 'লাইট মোড' : 'ডার্ক মোড';
+      if (icon) {
+        icon.innerHTML = theme === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      }
+    }
+
+    function toggleTheme() {
+      applyTheme(appState.theme === 'dark' ? 'light' : 'dark');
+      saveAppState();
+    }
+
+    function switchTab(tabId, skipSave) {
+      appState.activeTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+      });
+      if (!skipSave) saveAppState();
+    }
+
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    function renderTimeline(filter) {
+      const container = document.getElementById('timelineContainer');
+      if (!container) return;
+      const list = filter === 'all' ? timelineData : timelineData.filter(t => t.cat === filter);
+      container.innerHTML = list.map(item => `
+        <article class="timeline-entry">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <span class="timeline-year">${item.year}</span>
+          <h3 class="section-subhead" style="margin:0 0 0.25rem;">${item.title}</h3>
+          <p style="margin:0;">${item.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    function filterTimeline(cat, btnEl) {
+      appState.timelineFilter = cat;
+      document.querySelectorAll('.timeline-filter-row .jump-chip').forEach(c => c.classList.remove('active-chip'));
+      if (btnEl) btnEl.classList.add('active-chip');
+      renderTimeline(cat);
+      saveAppState();
+    }
+
+    function filterFacts() {
+      const input = document.getElementById('factSearchInput');
+      const select = document.getElementById('factCategorySelect');
+      const tbody = document.getElementById('factsTableBody');
+      const status = document.getElementById('factCountStatus');
+      if (!tbody) return;
+      const q = (input ? input.value : '').trim().toLowerCase();
+      const cat = select ? select.value : 'all';
+
+      const filtered = factsData.filter(f => {
+        const catOk = cat === 'all' || f.cat === cat;
+        const textOk = !q || f.cat.toLowerCase().includes(q) || f.topic.toLowerCase().includes(q) || f.val.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+
+      if (status) {
+        status.textContent = filtered.length > 0
+          ? `মোট ${toBn(filtered.length)}টি মূল তথ্য প্রদর্শিত হচ্ছে`
+          : `কোনো তথ্য পাওয়া যায়নি—অন্য শব্দ দিয়ে খুঁজুন`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:1.25rem;">আপনার অনুসন্ধানের সাথে মিলে এমন কোনো তথ্য পাওয়া যায়নি।</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(f => `
+        <tr>
+          <td data-label="অধ্যায়"><strong>${f.cat}</strong></td>
+          <td data-label="বিষয়">${f.topic}</td>
+          <td data-label="মূল তথ্য">${f.val}</td>
+        </tr>
+      `).join('');
+    }
+
+    function getFilteredFlashcards() {
+      if (appState.fcFilter === 'all') return flashcardsData;
+      return flashcardsData.filter(c => c.cat === appState.fcFilter);
+    }
+
+    function renderFlashcard() {
+      const list = getFilteredFlashcards();
+      if (list.length === 0) return;
+      if (appState.fcIndex >= list.length) appState.fcIndex = 0;
+      const card = list[appState.fcIndex];
+      const el = document.getElementById('flashcardEl');
+      const fm = document.getElementById('fcFrontMeta');
+      const ft = document.getElementById('fcFrontText');
+      const bm = document.getElementById('fcBackMeta');
+      const bt = document.getElementById('fcBackText');
+      const cnt = document.getElementById('fcCounter');
+
+      if (el) el.classList.toggle('flipped', appState.fcFlipped);
+      if (fm) fm.textContent = `${card.cat} • প্রশ্ন`;
+      if (ft) ft.textContent = card.q;
+      if (bm) bm.textContent = `${card.cat} • উত্তর`;
+      if (bt) bt.textContent = card.a;
+      if (cnt) cnt.textContent = `${toBn(appState.fcIndex + 1)} / ${toBn(list.length)}`;
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      const el = document.getElementById('flashcardEl');
+      if (el) el.classList.toggle('flipped', appState.fcFlipped);
+      saveAppState();
+    }
+
+    function nextFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex + 1) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function prevFlashcard() {
+      const list = getFilteredFlashcards();
+      appState.fcIndex = (appState.fcIndex - 1 + list.length) % list.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function changeFlashcardSection(val) {
+      appState.fcFilter = val;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const stage = document.getElementById('quizStage');
+      const resStage = document.getElementById('quizResultStage');
+      if (!stage || !resStage) return;
+
+      if (appState.quizFinished) {
+        stage.style.display = 'none';
+        resStage.style.display = 'block';
+        renderQuizResult();
+        return;
+      }
+
+      stage.style.display = 'block';
+      resStage.style.display = 'none';
+
+      const q = quizData[appState.quizIndex];
+      const total = quizData.length;
+      const badge = document.getElementById('quizSectionBadge');
+      const counter = document.getElementById('quizCounter');
+      const fill = document.getElementById('quizProgressFill');
+      const qText = document.getElementById('quizQuestionText');
+      const optsWrap = document.getElementById('quizOptionsWrap');
+      const fbBox = document.getElementById('quizFeedbackBox');
+      const fbTitle = document.getElementById('quizFeedbackTitle');
+      const fbExplain = document.getElementById('quizFeedbackExplain');
+      const nextBtn = document.getElementById('quizNextBtn');
+
+      if (badge) badge.textContent = q.cat;
+      if (counter) counter.textContent = `প্রশ্ন ${toBn(appState.quizIndex + 1)} / ${toBn(total)}`;
+      if (fill) fill.style.width = `${Math.round(((appState.quizIndex + 1) / total) * 100)}%`;
+      if (qText) qText.textContent = q.q;
+
+      const answeredChoice = appState.quizAnswers[appState.quizIndex];
+      const hasAnswered = typeof answeredChoice === 'number';
+
+      if (optsWrap) {
+        const letters = ['ক', 'খ', 'গ', 'ঘ'];
+        optsWrap.innerHTML = q.opts.map((opt, idx) => {
+          let cls = 'quiz-option';
+          if (hasAnswered) {
+            if (idx === q.ans) cls += ' correct';
+            else if (idx === answeredChoice) cls += ' wrong';
+          }
+          return `<button type="button" class="${cls}" ${hasAnswered ? 'disabled' : ''} onclick="selectOption(${idx})"><strong>${letters[idx]}.</strong> ${opt}</button>`;
+        }).join('');
+      }
+
+      if (fbBox && fbTitle && fbExplain && nextBtn) {
+        if (hasAnswered) {
+          const isOk = answeredChoice === q.ans;
+          fbBox.className = 'quiz-feedback show ' + (isOk ? 'ok' : 'bad');
+          fbTitle.textContent = isOk ? 'সঠিক উত্তর!' : 'ভুল উত্তর';
+          fbExplain.textContent = q.exp;
+          nextBtn.style.display = 'inline-flex';
+          nextBtn.textContent = appState.quizIndex === total - 1 ? 'চূড়ান্ত ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন';
+        } else {
+          fbBox.className = 'quiz-feedback';
+          nextBtn.style.display = 'none';
+        }
+        const prevBtn = document.getElementById('quizPrevBtn');
+        if (prevBtn) {
+          prevBtn.style.display = hasAnswered ? 'inline-flex' : 'none';
+          prevBtn.disabled = appState.quizIndex === 0;
+        }
+      }
+    }
+
+    function selectOption(idx) {
+      if (typeof appState.quizAnswers[appState.quizIndex] === 'number') return;
+      appState.quizAnswers[appState.quizIndex] = idx;
+      if (idx === quizData[appState.quizIndex].ans) {
+        appState.quizScore += 1;
+      }
+      renderQuiz();
+      saveAppState();
+    }
+
+    function nextQuestion() {
+      if (appState.quizIndex < quizData.length - 1) {
+        appState.quizIndex += 1;
+      } else {
+        appState.quizFinished = true;
+      }
+      renderQuiz();
+      saveAppState();
+    }
+
+    function prevQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function renderQuizResult() {
+      const scoreEl = document.getElementById('quizFinalScore');
+      const remarkEl = document.getElementById('quizFinalRemark');
+      const gridEl = document.getElementById('quizBreakdownGrid');
+      const total = quizData.length;
+      if (scoreEl) scoreEl.textContent = `${toBn(appState.quizScore)} / ${toBn(total)} (${toBn(Math.round((appState.quizScore / total) * 100))}%)`;
+      if (remarkEl) {
+        if (appState.quizScore >= 17) remarkEl.textContent = 'চমৎকার প্রস্তুতি! প্রতিটি অধ্যায়ের তথ্য ও সূচক আপনার দারুণভাবে আয়ত্তে রয়েছে।';
+        else if (appState.quizScore >= 12) remarkEl.textContent = 'ভালো প্রস্তুতি হয়েছে। যে অধ্যায়গুলোতে ভুল হয়েছে, সেগুলোর ফ্ল্যাশকার্ড ও "পরীক্ষায় আসে" বক্স আরেকবার দেখে নিন।';
+        else remarkEl.textContent = 'আরও অনুশীলন প্রয়োজন। প্রতিটি অধ্যায়ের সারণি ও সারসংক্ষেপ পড়ে পুনরায় চেষ্টা করুন।';
+      }
+
+      if (gridEl) {
+        const stats = {};
+        quizData.forEach((q, i) => {
+          if (!stats[q.cat]) stats[q.cat] = { total: 0, right: 0 };
+          stats[q.cat].total += 1;
+          if (appState.quizAnswers[i] === q.ans) stats[q.cat].right += 1;
+        });
+        gridEl.innerHTML = Object.entries(stats).map(([cat, s]) => `
+          <div class="breakdown-item">
+            <div class="stat-label">${cat}</div>
+            <div class="num" style="font-weight:700; font-size:1.15rem; color:var(--primary);">${toBn(s.right)} / ${toBn(s.total)} সঠিক</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizIndex = 0;
+      appState.quizScore = 0;
+      appState.quizAnswers = [];
+      appState.quizFinished = false;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateScrollProgress() {
+      const bar = document.getElementById('scrollProgressBar');
+      if (!bar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = pct + '%';
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {}
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {}
+
+      applyTheme(appState.theme || 'light');
+      switchTab(appState.activeTab || 'overview', true);
+      renderTimeline(appState.timelineFilter || 'all');
+      filterFacts();
+
+      const fcSelect = document.getElementById('fcSectionFilter');
+      if (fcSelect) fcSelect.value = appState.fcFilter || 'all';
+      renderFlashcard();
+      renderQuiz();
+      updateScrollProgress();
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<script>
+(function(){
+  var VISUALS = [{"id": "v336-map", "kind": "map", "anchor": "বদ্বীপ পরিকল্পনা ২১০০-এর ৬টি হটস্পট ও ঝুঁকিমুক্ত জেলা", "html": "<div class=\"bdviz-block\" id=\"v336-map\"><h3 class=\"bdviz-title\">বদ্বীপ পরিকল্পনা ২১০০-এর ৬টি হটস্পট — মানচিত্র</h3><p class=\"bdviz-note\">অনুমোদন ৪ সেপ্টেম্বর ২০১৮; সহযোগী দেশ নেদারল্যান্ডস। পিনে ট্যাপ করলে হটস্পটের জেলা, আয়তন ও ঝুঁকি দেখা যাবে।</p><div class=\"bdviz-map\" id=\"map336\"></div><details class=\"bdviz-legend\"><summary>৬ হটস্পট ও ঝুঁকিমুক্ত জেলা (পেজের সারণি অনুযায়ী)</summary><ul><li><b>নদী অঞ্চল ও মোহনা</b> — ২৯ জেলা • ৩৫,২০৪ বর্গকিমি; সবচেয়ে বড়; নদীভাঙন, বন্যা, চর; নদী খনন ও তীর রক্ষা।</li><li><b>উপকূলীয় অঞ্চল</b> — ১৯ জেলা • ২৭,৭৩৮ বর্গকিমি; ঘূর্ণিঝড়, জলোচ্ছ্বাস, লবণাক্ততা।</li><li><b>বরেন্দ্র ও খরাপ্রবণ অঞ্চল</b> — ১৮ জেলা • ২২,৮৪৮ বর্গকিমি; খরা ও ভূগর্ভস্থ পানি হ্রাস।</li><li><b>নগর অঞ্চল</b> — ৭ জেলা • ১৯,৮২৩ বর্গকিমি; জলাবদ্ধতা, পানি ও বর্জ্য ব্যবস্থাপনা।</li><li><b>হাওর ও আকস্মিক বন্যাপ্রবণ</b> — ৭ জেলা • ১৬,৫৭৪ বর্গকিমি; এপ্রিলের পাহাড়ি ঢলে বোরো ধান নষ্ট।</li><li><b>পার্বত্য চট্টগ্রাম</b> — ৩ জেলা • ১৩,২৯৫ বর্গকিমি; সবচেয়ে ছোট; ভূমিধস, পানির সংকট ও বন উজাড়।</li><li><b>তুলনামূলক কম ঝুঁকির ৬ জেলা (কোনো হটস্পটে নেই)</b> — গাজীপুর, ঝিনাইদহ, মাগুরা, ময়মনসিংহ, নীলফামারী, শেরপুর।</li></ul></details><p class=\"bdviz-src\">তথ্যসূত্র: এই পেজের ‘বদ্বীপ পরিকল্পনা ২১০০-এর ৬টি হটস্পট ও ঝুঁকিমুক্ত জেলা’ সেকশন।</p></div>"}];
+  var MAPDATA = {"v336-map": {"center": [23.9, 90.6], "zoom": 7, "markers": [{"lat": 23.2513, "lng": 90.6891, "title": "নদী অঞ্চল ও মোহনা", "info": "২৯ জেলা • ৩৫,২০৪ বর্গকিমি। সবচেয়ে বড় হটস্পট; নদীভাঙন, বন্যা, চর।"}, {"lat": 22.45, "lng": 89.6, "title": "উপকূলীয় অঞ্চল", "info": "১৯ জেলা • ২৭,৭৩৮ বর্গকিমি। ঘূর্ণিঝড়, জলোচ্ছ্বাস, লবণাক্ততা।"}, {"lat": 24.3745, "lng": 88.6042, "title": "বরেন্দ্র ও খরাপ্রবণ অঞ্চল", "info": "১৮ জেলা • ২২,৮৪৮ বর্গকিমি। খরা ও ভূগর্ভস্থ পানি হ্রাস।"}, {"lat": 23.8103, "lng": 90.4125, "title": "নগর অঞ্চল", "info": "৭ জেলা • ১৯,৮২৩ বর্গকিমি। জলাবদ্ধতা, পানি ও বর্জ্য ব্যবস্থাপনা (বিভাগীয় শহর)।"}, {"lat": 25.0658, "lng": 91.395, "title": "হাওর ও আকস্মিক বন্যাপ্রবণ", "info": "৭ জেলা • ১৬,৫৭৪ বর্গকিমি। এপ্রিলের পাহাড়ি ঢলে বোরো ধান নষ্ট।"}, {"lat": 22.7324, "lng": 92.2985, "title": "পার্বত্য চট্টগ্রাম", "info": "৩ জেলা • ১৩,২৯৫ বর্গকিমি। সবচেয়ে ছোট হটস্পট; ভূমিধস, পানির সংকট ও বন উজাড়।"}]}};
+  var CHARTDATA = {};
+  function doInsert(){
+    for(var k=0;k<VISUALS.length;k++){
+      var v=VISUALS[k];
+      if(document.getElementById(v.id)) continue;
+      var els=document.querySelectorAll('h2,h3,h4,.accordion-trigger span,.section-title');
+      var host=null;
+      for(var i=0;i<els.length;i++){
+        var t=els[i].textContent||'';
+        if(t.indexOf(v.anchor)>=0){ host=els[i]; break; }
+      }
+      if(!host) continue;
+      var wrap=document.createElement('div');
+      wrap.innerHTML=v.html;
+      var node=wrap.firstChild;
+      if(!node) continue;
+      var anc=host;
+      if(host.closest){ anc=host.closest('article,section,.accordion-item')||host; }
+      if(anc.parentNode){ anc.parentNode.insertBefore(node, anc.nextSibling); }
+      if(v.kind==='map'){ initMap(node, v.id); }
+      if(v.kind==='chart'){ initChart(node, v.id); }
+    }
+  }
+  function initMap(node, id){
+    var md=MAPDATA[id]; if(!md) return;
+    var el=node.querySelector('.bdviz-map'); if(!el) return;
+    if(typeof L==='undefined'){ return; }
+    try{
+      var map=L.map(el,{scrollWheelZoom:false}).setView(md.center, md.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      for(var i=0;i<md.markers.length;i++){
+        var m=md.markers[i];
+        L.marker([m.lat,m.lng]).addTo(map).bindPopup('<b>'+m.title+'</b><br>'+m.info);
+      }
+      setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} }, 600);
+    }catch(e){}
+  }
+  function initChart(node, id){
+    var cd=CHARTDATA[id]; if(!cd) return;
+    var cv=node.querySelector('canvas.bdviz-canvas'); if(!cv) return;
+    if(typeof Chart==='undefined'){ return; }
+    try{ new Chart(cv, cd); }catch(e){}
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', doInsert); }
+  else { doInsert(); }
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){ doInsert(); });
+    if(document.body){ mo.observe(document.body,{childList:true,subtree:true}); }
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  var VISUALS = [{"id": "v336-pov", "kind": "chart", "anchor": "৩০ বছরে দারিদ্র্যের ধারাবাহিক হ্রাস (HIES ১৯৯১–৯২ থেকে ২০২২)", "html": "<div class=\"bdviz-block\" id=\"v336-pov\"><h3 class=\"bdviz-title\">দারিদ্র্য ও অতিদারিদ্র্যের ধারা, ১৯৯১–৯২ → ২০২২ (HIES)</h3><p class=\"bdviz-note\">পেজের ‘৩০ বছরে দারিদ্র্যের ধারাবাহিক হ্রাস’ সারণি থেকে নেওয়া। ২০২২-এ গ্রামে ২০.৫% ও শহরে ১৪.৭%; গিনি সহগ ০.৪৯৯।</p><div class=\"bdviz-chart-wrap\"><canvas class=\"bdviz-canvas\" id=\"v336-pov-cv\"></canvas></div></div>"}, {"id": "v336-flow", "kind": "diagram", "anchor": "এনইসি (NEC) বনাম একনেক (ECNEC) তুলনা", "html": "<div class=\"bdviz-block\" id=\"v336-flow\"><h3 class=\"bdviz-title\">পরিকল্পনা ও প্রকল্প অনুমোদনের ধাপ</h3><p class=\"bdviz-note\">পেজের এনইসি/একনেক বিবরণ থেকে নেওয়া।</p><div class=\"bdviz-flow\"><div class=\"bdviz-node\"><b>১. খসড়া</b>এডিপির খসড়া করে কার্যক্রম বিভাগ</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>২. চূড়ান্ত অনুমোদন</b>এনইসি (সভাপতি প্রধানমন্ত্রী; সদস্য মন্ত্রিসভার সকল সদস্য)</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>৩ক. ≤ ৫০ কোটি টাকা</b>পরিকল্পনামন্ত্রী অনুমোদন দেন</div><span class=\"bdviz-arrow\">→</span><div class=\"bdviz-node\"><b>৩খ. &gt; ৫০ কোটি টাকা</b>একনেক অনুমোদন দেয় (সভাপতি প্রধানমন্ত্রী; সদস্য নির্দিষ্ট কয়েকজন মন্ত্রী)</div></div></div>"}];
+  var MAPDATA = {};
+  var CHARTDATA = {"v336-pov": {"type": "line", "data": {"labels": ["১৯৯১–৯২", "১৯৯৫–৯৬", "২০০০", "২০০৫", "২০১০", "২০১৬", "২০২২"], "datasets": [{"label": "দারিদ্র্য (%)", "data": [56.7, 50.1, 48.9, 40.0, 31.5, 24.3, 18.7], "borderColor": "#0f4c5c", "backgroundColor": "#0f4c5c", "tension": 0.2, "fill": false}, {"label": "অতিদারিদ্র্য (%)", "data": [41.1, 35.1, 34.3, 25.1, 17.6, 12.9, 5.6], "borderColor": "#a63a33", "backgroundColor": "#a63a33", "tension": 0.2, "fill": false}]}, "options": {"responsive": true, "plugins": {"legend": {"display": true}}, "scales": {"y": {"beginAtZero": true, "title": {"display": true, "text": "হার (%)"}}}}}};
+  function doInsert(){
+    for(var k=0;k<VISUALS.length;k++){
+      var v=VISUALS[k];
+      if(document.getElementById(v.id)) continue;
+      var els=document.querySelectorAll('h2,h3,h4,.accordion-trigger span,.section-title');
+      var host=null;
+      for(var i=0;i<els.length;i++){
+        var t=els[i].textContent||'';
+        if(t.indexOf(v.anchor)>=0){ host=els[i]; break; }
+      }
+      if(!host) continue;
+      var wrap=document.createElement('div');
+      wrap.innerHTML=v.html;
+      var node=wrap.firstChild;
+      if(!node) continue;
+      var anc=host;
+      if(host.closest){ anc=host.closest('article,section,.accordion-item')||host; }
+      if(anc.parentNode){ anc.parentNode.insertBefore(node, anc.nextSibling); }
+      if(v.kind==='map'){ initMap(node, v.id); }
+      if(v.kind==='chart'){ initChart(node, v.id); }
+    }
+  }
+  function initMap(node, id){
+    var md=MAPDATA[id]; if(!md) return;
+    var el=node.querySelector('.bdviz-map'); if(!el) return;
+    if(typeof L==='undefined'){ return; }
+    try{
+      var map=L.map(el,{scrollWheelZoom:false}).setView(md.center, md.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+      for(var i=0;i<md.markers.length;i++){
+        var m=md.markers[i];
+        L.marker([m.lat,m.lng]).addTo(map).bindPopup('<b>'+m.title+'</b><br>'+m.info);
+      }
+      setTimeout(function(){ try{ map.invalidateSize(); }catch(e){} }, 600);
+    }catch(e){}
+  }
+  function initChart(node, id){
+    var cd=CHARTDATA[id]; if(!cd) return;
+    var cv=node.querySelector('canvas.bdviz-canvas'); if(!cv) return;
+    if(typeof Chart==='undefined'){ return; }
+    try{ new Chart(cv, cd); }catch(e){}
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', doInsert); }
+  else { doInsert(); }
+  if(window.MutationObserver){
+    var mo=new MutationObserver(function(){ doInsert(); });
+    if(document.body){ mo.observe(document.body,{childList:true,subtree:true}); }
+  }
+})();
+</script>
+
+
+<script id="bdspy-script">
+function setupScrollSpy() {
+  var sections = document.querySelectorAll('.study-section[id]');
+  var chips = document.querySelectorAll('#section-nav .nav-chip');
+  if (!sections.length || !chips.length || typeof IntersectionObserver === 'undefined') return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var targetId = '#' + entry.target.id;
+        chips.forEach(function(chip) {
+          if (chip.getAttribute('href') === targetId) { chip.classList.add('is-active'); }
+          else { chip.classList.remove('is-active'); }
+        });
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0.01 });
+  sections.forEach(function(sec) { observer.observe(sec); });
+}
+function bdspyChipClick(ev) {
+  var chip = ev.currentTarget;
+  var href = chip.getAttribute('href');
+  if (!href || href.charAt(0) !== '#') return;
+  var target = document.getElementById(href.slice(1));
+  if (!target) return;
+  var panel = null;
+  var anc = target;
+  while (anc) {
+    if (anc.classList && (anc.classList.contains('tab-panel') || (anc.id && anc.id.indexOf('tab-') === 0 && anc.tagName === 'MAIN'))) { panel = anc; break; }
+    anc = anc.parentElement;
+  }
+  if (!panel) return;
+  var isHidden = panel.classList.contains('hidden') || !panel.classList.contains('active');
+  var cs = window.getComputedStyle ? window.getComputedStyle(panel) : null;
+  if (cs && cs.display === 'none') isHidden = true;
+  if (!isHidden) return;
+  ev.preventDefault();
+  var tabName = panel.id.replace(/^tab-/, '');
+  var btn = document.querySelector("[onclick*='" + tabName + "']");
+  if (btn) { btn.click(); }
+  setTimeout(function(){ try { target.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){} }, 120);
+}
+document.addEventListener('DOMContentLoaded', function(){
+  setupScrollSpy();
+  var chips = document.querySelectorAll('#section-nav .nav-chip');
+  chips.forEach(function(c){ c.addEventListener('click', bdspyChipClick); });
+});
+</script>
+
+</body>
+</html>
